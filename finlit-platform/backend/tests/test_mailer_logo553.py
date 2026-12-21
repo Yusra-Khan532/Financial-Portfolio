@@ -21,8 +21,8 @@ def test_the_designed_mail_opens_with_the_new_lockup_from_the_site():
     imgs = re.findall(r"<img [^>]*>", html)
     assert len(imgs) == 1                                                                   # the logo, and nothing else to load
     img = imgs[0]
-    assert 'src="https://finlitventures.com/brand/finlit-lockup-light@1x.png"' in img       # absolute: mail clients load it from the live site
-    assert 'alt="FinLit Ventures"' in img and 'width="160"' in img and 'height="48"' in img  # 1212 x 367 at 160 wide; the name when pictures are off
+    assert 'src="https://finlitventures.com/brand/finlit-lockup-light@1x.png?v=900"' in img  # absolute: mail clients load it from the live site
+    assert 'alt="FinLit Ventures"' in img and 'width="163"' in img and 'height="48"' in img  # task #900: 1250 x 367 at 48 high; the name when pictures are off
     assert html.index("<img") < html.index("Hi Asha,")                                     # at the top, above the words
     assert '<a href="https://finlitventures.com" style="text-decoration:none"><img' in html
 
@@ -41,6 +41,6 @@ def test_no_mail_carries_the_old_logo_and_the_text_mails_stay_text():
 def test_the_logo_file_is_the_packs_and_the_console_preview_may_show_it():
     png = FRONT / "public" / "brand" / "finlit-lockup-light@1x.png"
     b = png.read_bytes()
-    assert b[:8] == b"\x89PNG\r\n\x1a\n" and (int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")) == (1212, 367)
-    assert hashlib.sha256(b).hexdigest() == "0f0159f3c37b88389a02798bd3d9e5bfb529d16430202ce817e63ad24d9ac4a0"   # the pack's file, byte for byte
+    assert b[:8] == b"\x89PNG\r\n\x1a\n" and (int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")) == (1250, 367)   # task #900
+    assert hashlib.sha256(b).hexdigest() == "b6a41fb05d4a539f01d3fa45e815784f34e8637b0273830ac008dc64b23e7cef"   # task #900: made from the team's light PNG (make-logo-900.py)
     assert "img-src https://finlitventures.com" in mailer.PREVIEW_CSP and "default-src 'none'" in mailer.PREVIEW_CSP and "script" not in mailer.PREVIEW_CSP

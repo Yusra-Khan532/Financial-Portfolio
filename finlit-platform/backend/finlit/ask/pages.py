@@ -1072,7 +1072,7 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
         args = args if isinstance(args, dict) else {}
         sym = str(args.get("symbol") or "").upper()
         sym = sym if re.fullmatch(r"[A-Z0-9&\-\.]{1,20}", sym) else ""
-        if name in ("get_company_card", "get_company_section", "get_stock_quote", "get_company_profile", "get_financials", "get_ratios",
+        if name in ("get_company_card", "get_company_section", "get_company_brief", "get_stock_quote", "get_company_profile", "get_financials", "get_ratios",
                     "get_shareholding", "get_price_history", "get_finlit_score") and sym:
             add(f"/stocks/{sym}", f"{sym} company report")
         elif name == "get_finlit_prism" and sym:

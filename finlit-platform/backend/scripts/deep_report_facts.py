@@ -132,6 +132,18 @@ def split_of(companies: List[Dict[str, Any]], industry: str, by: str = "basic_in
             "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included."}
 
 
+MONTHS = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def apart(a: str, b: str, months: int) -> bool:
+    """Are two quarter labels ("Sep 2025", "Sep 2026") exactly `months` apart? False when either cannot be read."""
+    try:
+        (ma, ya), (mb, yb) = (str(a).split()[:2]), (str(b).split()[:2])
+        return (int(yb) * 12 + MONTHS[mb[:3]]) - (int(ya) * 12 + MONTHS[ma[:3]]) == months
+    except Exception:   # noqa: BLE001
+        return False
+
+
 def classify(base: str, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
     """Task #776: NSE's four levels of each company from FinLit's classification table (/api/taxonomy/companies, 200 a call), the table the
     nightly figures read, so the fact file and the night count the same companies."""
@@ -164,7 +176,16 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[
             out[sym] = get(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials")
         except Exception as exc:   # noqa: BLE001
             out[sym] = {"error": type(exc).__name__}
-    return out
+    # task #907: a period whose figures equal an earlier period's is blank with its reason, also when the site read is older than the check (the
+    # route serves it guarded since #907); no quarter, growth rate or four-quarter profit below is worked out from it
+    from finlit.normalize.duplicates import guard_financials
+    return {k: (guard_financials(v)[0] if isinstance(v, dict) and not v.get("error") else v) for k, v in out.items()}
+
+
+def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The periods shown blank in one company's financials (task #907), as the facts file names them."""
+    from finlit.normalize.duplicates import blanked_of
+    return [{k: b.get(k) for k in ("table", "period", "sameAs", "reason")} for b in blanked_of(f)]
 
 
 def q_rows(f: Dict[str, Any]) -> Any:
@@ -176,11 +197,31 @@ KPI_KEY = {"Banks": "banks", "Cement & Cement Products": "cement", "IT - Softwar
            "Automobiles": "autos"}      # task #763's industries (finlit/ask/kpis.py INDUSTRY)
 
 
-def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional[List[str]] = None) -> Dict[str, Any]:
+def registry_kpis(base: str, name: str, symbols: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
+    """Task #887 (UPGRADE-PLAN.md L1a): the Industry KPI registry's per-company table (public, /api/kpi-registry/industry/<slug>): every listed
+    company of the industry or basic industry, five quarters, each figure with its document, page and line, each blank with its reason. None when
+    the registry does not cover the industry (or the route is not live yet), so the older source is used."""
+    from finlit.kpireg import registry as kreg
+    from finlit.kpireg import report as krep
+    if kreg.find(name) is None:
+        return None
+    path = f"/api/kpi-registry/industry/{kreg.slug(name)}"
+    try:
+        body = get(base, path, tries=1)
+    except Exception:   # noqa: BLE001 - not live yet: the older source
+        return None
+    return krep.fact_block(body, base + path, symbols)
+
+
+def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional[List[str]] = None, group: Optional[str] = None) -> Dict[str, Any]:
     """Task #766 (the comparison's items 1 and 6): each company's operating figures from its own filings, as task #763 keeps them (each value with
-    its document, page and quote). Never worked out here; when FinLit cannot give them yet, the reason is recorded so the writer says so."""
+    its document, page and quote). Never worked out here; when FinLit cannot give them yet, the reason is recorded so the writer says so.
+    Task #887: an industry the KPI registry covers takes its table (its basic industry's, for a sub-industry report: `group`)."""
     if level in ("macro", "sector"):
         return {"status": f"not at the {level} level: the KPIs from filings are read per industry (task #763); the industry reports carry them"}
+    reg = registry_kpis(base, group if level == "sub" and group else industry, symbols)
+    if reg is not None:
+        return reg
     key = KPI_KEY.get(industry)
     if not key:
         return {"status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"}
@@ -193,6 +234,110 @@ def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional
     rows = [c for c in (got.get("companies") or []) if c.get("values") and (symbols is None or c.get("symbol") in symbols)]
     return {"status": "ok" if rows else "no values read yet", "source": f"{base}/api/kpis/industry/{key}", "measures": got.get("measures") or [],
             "companies": rows, "rule": "Each figure is the company's own, from the document and page given with it; quote it with its period and source."}
+
+
+def ownership_of(base: str, level: str, name: str, companies: List[Dict[str, Any]], as_of: Optional[str]) -> Dict[str, Any]:
+    """Task #888 (UPGRADE-PLAN.md L1): the group's ownership and pledges (/api/industry-facts/ownership): each company's promoter, FII, DII and
+    retail holdings and promoter pledge in the last two quarters, the counts that rose and fell, the medians; plus, worked out here, the
+    holdings weighted by market value with this fact file's prices (`weighted`), over the companies with both quarters. When FinLit cannot give
+    them, the reason is recorded so the writer says so."""
+    path = f"/api/industry-facts/ownership?level={urllib.parse.quote(level)}&name={urllib.parse.quote(name)}"
+    try:
+        got = get(base, path, tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: {path} answered {exc.code}"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    if not got.get("companies"):
+        return {"status": got.get("why") or "no shareholding filings in FinLit's data for this group yet", "source": base + path}
+    return {"status": "ok", "source": base + path, **got, "weighted": weighted_holdings(got, companies, as_of)}
+
+
+def weighted_holdings(got: Dict[str, Any], companies: List[Dict[str, Any]], as_of: Optional[str]) -> Dict[str, Any]:
+    """The group's holdings weighted by each company's market value (this fact file's prices), at both quarters, over the companies with both
+    figures and a market value; the companies left out are counted. Pure: tested."""
+    mcap = {c["symbol"]: c.get("market_cap") for c in companies if c.get("market_cap")}
+    out: Dict[str, Any] = {"basis": f"weighted by market value at the prices of {as_of or 'this fact file'} (the same weights for both quarters), "
+                                    f"over the companies with both quarters' figures", "from": got.get("from"), "to": got.get("to")}
+    for h in ("promoter", "fii", "dii", "public"):
+        num_a = num_b = den = 0.0
+        used = 0
+        for c in got.get("companies") or []:
+            x = (c.get("holders") or {}).get(h) or {}
+            w = mcap.get(c["symbol"])
+            if x.get("from") is None or x.get("to") is None or not w:
+                continue
+            num_a += w * x["from"]
+            num_b += w * x["to"]
+            den += w
+            used += 1
+        out[h] = ({"from": round(num_a / den, 2), "to": round(num_b / den, 2), "change": round((num_b - num_a) / den, 2), "companies": used}
+                  if den else {"why": "no company with both quarters and a market value"})
+    return out
+
+
+def fpi_flows_of(base: str, level: str, name: str, companies: List[Dict[str, Any]], fortnights: int = 6) -> Dict[str, Any]:
+    """Task #888 (UPGRADE-PLAN.md L1), step b: foreign portfolio investors' net buying of the group's sector, from NSDL's fortnightly sector
+    report (/api/flows/sectors). NSDL reports by the exchanges' 22 sectors (NSE's sector names), never by industry: an industry or sub-industry
+    report gets its sector's figures, said as the sector's (`scope`), never as the industry's own. The last `fortnights` reports NSDL posted,
+    each with its net equity investment and the holdings at its end, their sum, and the holdings' change; a fortnight NSDL has not posted keeps
+    its reason. DIIs are not published by sector by anyone, and the block says so. Pure apart from the one GET."""
+    if level in ("macro",):
+        sectors = sorted({c.get("cls_sector") or c.get("nse_sector") for c in companies if c.get("cls_sector") or c.get("nse_sector")})
+    elif level == "sector":
+        sectors = [name]
+    else:
+        seen: Dict[str, int] = {}
+        for c in companies:
+            sec = c.get("cls_sector") or c.get("nse_sector")
+            if sec:
+                seen[sec] = seen.get(sec, 0) + 1
+        sectors = [max(seen, key=lambda k: seen[k])] if seen else []
+    if not sectors:
+        return {"status": "no NSE sector for these companies in the fact file, so no NSDL sector to read"}
+    try:
+        got = get(base, "/api/flows/sectors", tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: /api/flows/sectors answered {exc.code}"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    return {"status": "ok", "source": base + "/api/flows/sectors", **fpi_summary(got, sectors, level, name, fortnights)}
+
+
+def fpi_summary(got: Dict[str, Any], sectors: List[str], level: str, name: str, fortnights: int = 6) -> Dict[str, Any]:
+    """The NSDL block of the fact file from /api/flows/sectors' payload. Pure: tested."""
+    ok = [f for f in got.get("fortnights") or [] if f.get("status") == "ok"]
+    ok.sort(key=lambda f: f["end"], reverse=True)
+    last = ok[:fortnights]
+    missing = [{"label": f.get("label"), "reason": f.get("reason")} for f in got.get("fortnights") or []
+               if f.get("status") != "ok" and (not last or f.get("end", "") >= last[-1]["end"])]
+    out: Dict[str, Any] = {"nsdlSource": (got.get("source") or {}).get("url"), "sectors": {}, "missing": missing,
+                           "dii": (got.get("dii") or {}).get("reason"),
+                           "scope": (f"NSDL reports FPI investment by sector only: these are the figures of the {', '.join(sectors)} sector"
+                                     f"{'s' if len(sectors) > 1 else ''}{'' if level in ('macro', 'sector') else ', of which ' + name + ' is a part'}; "
+                                     f"never quote them as {name}'s own."),
+                           "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); "
+                                   "holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."}
+    for sec in sectors:
+        rows = []
+        for f in last:
+            hit = next((x for x in f.get("sectors") or [] if (x.get("sector") or "").lower() == sec.lower()), None)
+            if hit:
+                rows.append({"fortnight": f["label"], "end": f["end"], "equityNetCr": hit.get("equityNetCr"),
+                             "equityHoldingsCr": hit.get("equityHoldingsCr"), "url": f.get("url")})
+        if not rows:
+            out["sectors"][sec] = {"why": f"NSDL's reports name no sector {sec!r}"}
+            continue
+        nets = [r["equityNetCr"] for r in rows if r["equityNetCr"] is not None]
+        first, newest = rows[-1], rows[0]
+        out["sectors"][sec] = {
+            "fortnights": rows, "netCrSum": round(sum(nets), 1) if nets else None,
+            "netCrSumText": inr(sum(nets)) if nets else None, "period": f"{first['fortnight']} to {newest['fortnight']}",
+            "boughtIn": sum(1 for x in nets if x > 0), "soldIn": sum(1 for x in nets if x < 0),
+            "holdingsCrLatest": newest.get("equityHoldingsCr"),
+            "holdingsChangeCr": (round(newest["equityHoldingsCr"] - first["equityHoldingsCr"], 1)
+                                 if newest.get("equityHoldingsCr") is not None and first.get("equityHoldingsCr") is not None else None)}
+    return out
 
 
 def unlisted_of(doc_id: str) -> Dict[str, Any]:
@@ -224,7 +369,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     now_rows = {}
     for r in near:
         k = cls.get(r["symbol"]) or {}
-        if groups.member(g, k):
+        if groups.member(g, k) and not r.get("not_trading"):      # task #789: a listing that no longer trades is not a company of the group
             now_rows[r["symbol"]] = dict(r, basic_industry=k.get("basic_industry"))
     as_of = uni.get("as_of")
     if prices_from:        # task #766: the results and measures of today over the prices of the fact file the report was written from
@@ -235,6 +380,11 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     else:
         rows = list(now_rows.values())
     twice = measures.listed_twice(rows)        # task #776: one company under its BSE code and its NSE symbol (same ISIN) counts once
+    if prices_from:     # task #817: the old file's companies are already counted once; its own record of the pairs carries over
+        have = {r["symbol"] for r in rows}
+        for e in (old.get("aggregate") or {}).get("listed_twice") or []:
+            if e.get("kept") in have and e.get("left_out") not in twice:
+                twice[e["left_out"]] = e["kept"]
     rows = [r for r in rows if r["symbol"] not in twice]
     no_longer = measures.gone(r["symbol"] for r in rows)       # A3 batch 1: a listing left after a merger is not a company of the group
     if prices_from:     # task #817: the old file's companies were already filtered; its record of the listings left out carries over
@@ -256,7 +406,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     fin = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
     for c in companies:
         per, qr = q_rows(fin.get(c["symbol"]) or {})
-        c["ttm_net_profit"] = figures.ttm_rows(qr) if per else None          # continuing operations where material (task #770)
+        ends = (((fin.get(c["symbol"]) or {}).get("quarterly") or {}).get("pl") or {}).get("periodEnds")
+        c["ttm_net_profit"] = figures.ttm_rows(qr, ends) if per else None     # continuing operations where material (task #770); four quarters in a row only (task #789)
         c["ttm_quarters"] = per[-4:] if c["ttm_net_profit"] is not None else None
         c["pe_ttm"] = figures.pe_ttm(c)
         # the stored P/E (the screener's, often the data provider's own on its own date: task #770) beside the report's basis
@@ -326,9 +477,14 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                 "net_profit": r1(npf), "other_income": r1(oth), "total_income": r1(tot)}
         if len(rev) == 5:
             item["latest_quarter"] = qp[-1]
-            item["revenue_yoy_pct"] = pct(rev[-1], rev[0])
-            item["revenue_qoq_pct"] = pct(rev[-1], rev[-2])
-            item["net_profit_yoy_pct"] = pct(npf[-1], npf[0]) if len(npf) == 5 else None
+            # task #810 (found by A3 batch 3: Timken's stored quarters skipped Sep 2025, so its "year on year" compared with Jan-Mar 2025):
+            # a growth rate only between quarters exactly a year (or a quarter) apart; otherwise None and the gap named
+            yoy_ok, qoq_ok = apart(qp[0], qp[-1], 12), apart(qp[-2], qp[-1], 3)
+            if not (yoy_ok and qoq_ok):
+                item["quarters_gap"] = "the stored quarters are not consecutive: " + ", ".join(qp)
+            item["revenue_yoy_pct"] = pct(rev[-1], rev[0]) if yoy_ok else None
+            item["revenue_qoq_pct"] = pct(rev[-1], rev[-2]) if qoq_ok else None
+            item["net_profit_yoy_pct"] = pct(npf[-1], npf[0]) if len(npf) == 5 and yoy_ok else None
             is_l = lender_of.get(c["symbol"])
             base_ = tot if (is_l and len(tot) == 5) else rev        # the margin's base is the measures': a bank's is its total income
             item["op_margin_pct"] = [round(100 * o / r, 1) if (o is not None and r) else None for o, r in zip(op, base_)] if len(op) == 5 else None
@@ -336,7 +492,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             item["net_profit_text"] = [inr(x) for x in npf]
             if len(tot) == 5 and all(x is not None for x in tot):
                 item["other_income_text"], item["total_income_text"] = [inr(x) for x in oth], [inr(x) for x in tot]
-                item["total_income_yoy_pct"] = pct(tot[-1], tot[0])
+                item["total_income_yoy_pct"] = pct(tot[-1], tot[0]) if yoy_ok else None
         yp = yper[-5:]
         yrev, ynp = last(yr, "revenue", 5), last(yr, "net_profit", 5)
         item["years"] = yp
@@ -351,6 +507,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         if len(yrev) == 5 and yrev[0] and yrev[-1] and yrev[0] > 0:
             item["revenue_cagr_4y_pct"] = round(((yrev[-1] / yrev[0]) ** (1 / 4) - 1) * 100, 1)
         item["ttm_net_profit"], item["pe_ttm"] = c["ttm_net_profit"], c["pe_ttm"]
+        if blanked_periods(f):
+            item["blanked"] = blanked_periods(f)
         results.append(item)
 
     left = {e["leave_out"] for e in overlap}
@@ -397,8 +555,31 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                       "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly "
                               "figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."},
             "measures": measures.of_group(c.get("cls_industry") for c in companies) if g["level"] in ("macro", "sector") else measures.of(industry),
-            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]),
+            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies], g.get("value")),
+            "ownership": ownership_of(base, g["level"], g["value"], companies, as_of),
+            "fpi_flows": fpi_flows_of(base, g["level"], g["value"], companies),
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
+
+
+REFRESHABLE = ("kpis", "ownership")
+
+
+def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
+    """Task #887: rewrite only the named blocks of an existing fact file (`kpis`: the KPI registry's per-company table), over the same companies,
+    so a report written from it keeps every other figure, price and date as it was. Returns the file's new content."""
+    facts = json.loads(path.read_text(encoding="utf-8"))
+    g = facts.get("group") or {"level": "industry", "value": facts.get("industry")}
+    symbols = [c["symbol"] for c in facts.get("companies") or []]
+    for key in keys:
+        if key == "kpis":
+            facts["kpis"] = kpis_of(base, facts.get("industry") or g.get("value"), g.get("level") or "industry", symbols, g.get("value"))
+        elif key == "ownership":           # task #888: the group's ownership and pledges, weighted with this file's own prices
+            facts["ownership"] = ownership_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"),
+                                              facts.get("companies") or [], facts.get("as_of"))
+        else:
+            raise SystemExit(f"--refresh takes {', '.join(REFRESHABLE)}, not {key!r}")
+    facts.setdefault("refreshed", {}).update({k: datetime.now(timezone.utc).isoformat(timespec="seconds") for k in keys})
+    return facts
 
 
 def main() -> None:
@@ -408,9 +589,18 @@ def main() -> None:
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts"))
     ap.add_argument("--prices-from", help="keep the companies and prices of this fact file (the date a report was written on); results are fetched now")
+    ap.add_argument("--refresh", help="rewrite only these blocks of the existing fact file, comma-separated (" + ", ".join(REFRESHABLE) + "); "
+                                      "every other figure, price and date stays as it was")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.refresh:
+        p = out / f"{a.doc_id}.json"
+        facts = refresh(p, a.base.rstrip("/"), [k.strip() for k in a.refresh.split(",") if k.strip()])
+        p.write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding="utf-8")
+        k = facts.get("kpis") or {}
+        print(p, "kpis:", k.get("status"), json.dumps(k.get("coverage") or {}))
+        return
     facts = build(a.doc_id, a.base.rstrip("/"), a.top, Path(a.prices_from) if a.prices_from else None)
     p = out / f"{a.doc_id}.json"
     p.write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding="utf-8")

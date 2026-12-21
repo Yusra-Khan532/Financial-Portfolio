@@ -114,7 +114,7 @@ async def run(store, settings=None, *, symbols: Optional[Sequence[str]] = None, 
         if full:   # a fund that is no longer active or listed has no score any more
             removed = int((await conn.execute("DELETE FROM mf_scores WHERE run_date < $1", run_date)).split()[-1])
     if mails and mailer is not None:
-        await scorehist.send_mails(mails, mailer, getattr(settings, "public_site_url", "") or "")
+        await scorehist.send_mails(mails, mailer, getattr(settings, "public_site_url", "") or "", store.pool)
     out = {"status": "ok", "alertsFired": len(mails), "runDate": run_date.isoformat(), "universe": len(funds), "written": len(rows), "removed": removed, "partial": not full,
            "seconds": round(time.perf_counter() - t0, 1), "loadSeconds": round(t_load, 1), "scoreSeconds": round(t_score, 1), **summarise(scores)}
     log.info("score-mf: %s", json.dumps({k: v for k, v in out.items() if k not in ("zeroRules", "states", "groups")}, default=str))

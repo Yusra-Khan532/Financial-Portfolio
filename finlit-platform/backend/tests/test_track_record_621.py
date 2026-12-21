@@ -171,7 +171,7 @@ class Mail:
     def __init__(self):
         self.sent = []
 
-    async def send(self, to, subject, text):
+    async def send(self, to, subject, text, headers=None):      # the mailer's interface (task #668 added the headers)
         self.sent.append((to, subject, text))
 
 

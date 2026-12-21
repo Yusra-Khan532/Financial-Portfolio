@@ -66,7 +66,7 @@ export function WorldGaugesPage() {
               </section>
               <section className="card wd-box" aria-labelledby="wd-gr-h">
                 <h2 id="wd-gr-h">Report a problem</h2>
-                <p>If a figure, an input or a credit line looks wrong, write to us with the gauge and the day. We reply within two working days.</p>
+                <p>If a figure, an input or a credit line looks wrong, write to us with the gauge and the day. A person reads every message; we usually reply within one working day.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("FinLit gauges: report a problem")}`}>{COMPANY.email}</a>
               </section>
               <p className="wd-disc">{withFixed(q.data?.disclaimer)}</p>

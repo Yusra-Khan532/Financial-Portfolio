@@ -108,6 +108,87 @@ def plain_words(text: str) -> str:
     return "\n".join(out)
 
 
+# Task #867 (the owner's signed-in check of 21 Dec 2026): an answer about TCS's dividends ended with two different "Sources:" lines. plain_words()
+# drops only a line repeated word for word, and tidy() keeps the first and drops the rest with their sources. one_sources() merges every
+# "Sources:" line, written inline ("Sources: A; B.") or as a list under a bare "Sources:" line, into one line where the last one stood, each
+# source once, in the order written. Sources are split on ";" only: a source's own name can hold commas ("TCS annual report, FY26").
+_SRC_ITEM = re.compile(r"^\s*(?:[-•*·▪–]|\d{1,2}[.)])\s+(.+?)\s*$")
+
+
+def one_sources(text: str) -> str:
+    lines = (text or "").split("\n")
+    blocks: List[tuple] = []                       # (first line, last line + 1, items)
+    i = 0
+    while i < len(lines):
+        if not _SOURCES.match(lines[i]):
+            i += 1
+            continue
+        start, rest = i, _SOURCES.sub("", lines[i], count=1).strip()
+        items = [x for x in (y.strip() for y in rest.split(";")) if x]
+        i += 1
+        if not items:                              # "Sources:" alone: the list under it
+            while i < len(lines) and _SRC_ITEM.match(lines[i]):
+                items.append(_SRC_ITEM.match(lines[i]).group(1))
+                i += 1
+        blocks.append((start, i, items))
+    if len(blocks) < 2:
+        return text
+    seen, merged = set(), []
+    for _, _, items in blocks:
+        for item in items:
+            item = item.rstrip(" .")
+            key = re.sub(r"\s+", " ", item.lower())
+            if item and key not in seen:
+                seen.add(key)
+                merged.append(item)
+    out: List[str] = []
+    drop = {n for a, b, _ in blocks[:-1] for n in range(a, b)}
+    last_a, last_b, _ = blocks[-1]
+    for n, line in enumerate(lines):
+        if n in drop or last_a < n < last_b:
+            continue
+        out.append("Sources: " + "; ".join(merged) + "." if n == last_a else line)
+    text = "\n".join(out)
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
+# Task #867 (the owner's member run of 20 Dec 2026): an answer named its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal
+# name of the tool it called. tool_names() writes each tool's own title instead ("Portfolio risk"), with or without code marks around it, wherever
+# the model wrote the name; a word that is not a tool's name is never touched. Every answer goes through it, whichever engine wrote it.
+def tool_names(text: str, titles: Dict[str, str]) -> str:
+    names = sorted((n for n in titles if "_" in n), key=len, reverse=True)       # only snake_case names: never an everyday word
+    if not text or not names:
+        return text or ""
+    pat = re.compile(r"`?\b(" + "|".join(re.escape(n) for n in names) + r")\b`?")
+    return pat.sub(lambda m: titles[m.group(1)], text)
+
+
+# Task #867 (point 4): never a competitor as a source. A credit ("via Multibagg", "(Multibagg)", "from Multibagg's page") and a link to a
+# competitor's site are taken out of every answer; the source the competitor named stays ("UltraTech presentation"). Counted by the caller.
+COMPETITOR_NAMES = ("Multibagg",)
+_COMP_NAME = "|".join(re.escape(n) for n in COMPETITOR_NAMES)
+_COMP_LINK = re.compile(r"\[[^\]\n]{0,120}\]\(https?://(?:www\.)?(?:" + _COMP_NAME.lower() + r")\.[a-z.]{2,8}[^)\s]*\)", re.I)
+_COMP_URL = re.compile(r"https?://(?:www\.)?(?:" + _COMP_NAME.lower() + r")\.[a-z.]{2,8}\S*", re.I)
+_COMP_CREDIT = re.compile(r"(?:,\s*|\s+)(?:via|from|on|per|according to|as shown on|as per)\s+(?:the\s+)?(?:" + _COMP_NAME + r")(?:'s)?(?:\.(?:ai|com|in))?"
+                          r"(?:\s+(?:page|site|website|data|platform|AI|Iris))?\b", re.I)
+_COMP_LEAD = re.compile(r"(^|(?<=[.!?]\s)|(?<=\n))(?:as per|according to|per|from|on)\s+(?:the\s+)?(?:" + _COMP_NAME + r")(?:'s)?(?:\.(?:ai|com|in))?"
+                        r"(?:\s+(?:page|site|website|data|platform|AI|Iris))?\s*,\s*(\w)", re.I | re.M)
+_COMP_PAREN = re.compile(r"\s*\((?:" + _COMP_NAME + r")(?:\.(?:ai|com|in))?\)", re.I)
+
+
+def competitors(text: str) -> str:
+    """The answer without a competitor's credit or link (task #867). Pure: tested."""
+    if not text or not re.search(_COMP_NAME, text, re.I):
+        return text or ""
+    out = _COMP_LINK.sub("", text)
+    out = _COMP_URL.sub("", out)
+    out = _COMP_LEAD.sub(lambda m: m.group(1) + m.group(2).upper(), out)           # "As per Multibagg data, margins rose." -> "Margins rose."
+    out = _COMP_CREDIT.sub("", out)
+    out = _COMP_PAREN.sub("", out)
+    out = re.sub(r":[ \t]*(?:and|,)[ \t]+", ": ", out)                            # "Source: [link] and RBI" -> "Source: RBI"
+    return re.sub(r"[ \t]+([,.;)])", r"\1", re.sub(r"[ \t]{2,}", " ", out))
+
+
 def measure(text: str) -> Dict[str, Any]:
     """Task #601: a comparison table counts as one block ("tables", its rows in "tableRows"); its cells are not counted as words, points or
     paragraphs, so a comparison answer is measured on the lead line and the points around the table."""

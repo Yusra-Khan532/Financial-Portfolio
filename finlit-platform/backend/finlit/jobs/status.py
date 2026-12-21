@@ -271,11 +271,18 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     out["credentials"] = cred
     resultsLate = [r["name"] for r in rows if r["name"] in ("results", "results-light", "calendars") and (r["late"] or r["overdue"]) and not r["disabledByConfig"]]
     out["resultsDelayed"] = bool(resultsLate)
-    out["healthy"] = bool(alive and db_ok and not overdue and not cred and out["canary"].get("ok") is not False and out["data"].get("dataFresh") is not False)
+    # 21 Dec 2026 (the owner's permanent fix): how many of the top 1,000 and 2,500 have their report stored, measured by the jobs in the database after
+    # each ingest and prune run (finlit/stored_coverage.py) and judged here against COVERAGE_MIN_TOP1000_PCT / COVERAGE_MIN_TOP2500_PCT: 484 of the top
+    # 2,500 had gone (a prune keeping only 500) while every job stayed green
+    from .. import stored_coverage
+    out["storedCoverage"] = stored_coverage.judge(await stored_coverage.load(store), env, now)
+    covered = out["storedCoverage"]["ok"] is not False
+    out["healthy"] = bool(alive and db_ok and not overdue and not cred and out["canary"].get("ok") is not False and out["data"].get("dataFresh") is not False
+                          and covered)
     out["healthNote"] = ("healthy" if out["healthy"] else "; ".join(x for x in (
         None if alive else "supervisor not reporting", None if db_ok else "database unreadable", f"overdue: {', '.join(overdue)}" if overdue else None,
         "credentials refused" if cred else None, "canary mismatch" if out["canary"].get("ok") is False else None,
-        "stale data" if out["data"].get("dataFresh") is False else None) if x))
+        "stale data" if out["data"].get("dataFresh") is False else None, None if covered else out["storedCoverage"]["reason"]) if x))
     try:   # Global Desk Part 16: the release switches (world_desk, world_company_stats, world_alerts, world_public_metrics), state only
         from ..world.flags import states as world_flag_states
         out["worldFlags"] = await world_flag_states(store.pool)

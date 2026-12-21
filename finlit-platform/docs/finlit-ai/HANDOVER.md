@@ -22,6 +22,165 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 21 Dec 2026, 15:55 UTC (21:25 IST): changes since 14:10 (read this first, then the 14:10 section)
+
+- **#2014 merged** at 14:50 UTC as 0be3c19, after one re-run of an intermittent shard. It also fixes `test_a3auto_862_kpis`, which was red on main.
+- **#2016 is the next merge.** It fixes the stale `tests/ci_timings.json` entry and measures `test_webmem_ram` in a fresh process with the same bound. Its head is 9ba1a1a.
+  - The scratchpad `merge2016.sh` waits for it to go green, then squash-merges.
+  - Once it lands, tell every session.
+- **Then, in this order:**
+  1. #2024 and #2015, tagged `[jobs-urgent]`.
+  2. #2005 and #2032.
+  3. The rest of the approved list: #2018 #1988 #2021 #2020 #2022 #2023 #2025 #2027 #2028 #2029 #2030 #2033 #2034 #1885 #1888 #1980 #1992 #2001 #2008-#2013 and the older approved ones.
+- **Holds:**
+  - 1888 after 1885 (retarget #1888 to main once #1885 merges);
+  - 2032 after 2016;
+  - 2034 after 2010;
+  - 2005 after 2024 and 2015.
+- **`mergeknown.sh <pr> [tag]`** (scratchpad) merges a PR whose only failing tests are the two that already fail on main and are fixed there: `test_ci_shards`, fixed by #2016, and `test_a3auto_862_kpis::test_a_kpi_source_that_would_mislead...`, fixed by #2014. Use it only after #2016 is on main.
+- **Option A replaces the 23 Dec report deadline.** The owner told A12b, and the coordinator applied it to every held report: a held deep report publishes now with gap notes. The open report PRs are:
+  - A12b: #1885, #1888;
+  - A3-odd: #2010, #2034, #1980;
+  - A3-odd-2: #2029, #2030, #1992, #2001;
+  - A3-even-2: #2003 and batch 2;
+  - data-even: batch 8, which opens as Task #910.
+- **New PRs since 14:10:**
+  - #2025: storedCoverage and lenders progress in /api/jobs/status;
+  - #2027: #789 data guards. Rrp Semiconductor's negative revenue shows as reported, with a note, and its ratios are blank as not meaningful;
+  - #2028: PG and Redis settings from env, today's defaults, nothing restarts on merge;
+  - #2029 and #2030: 14 reports;
+  - #2031: autovacuum, still a draft. It recreates db on deploy, so it goes only in a later quiet gap;
+  - #2032: CI concurrency and the main-red alarm. pr_freshness.py opens after it;
+  - #2033: odd-rank holds and the batch runner;
+  - #2034: batch 10.
+- **Memory step moved to 22 Dec, 21:30-23:00 IST.** #2028 can't deploy before tonight's gap ends.
+  - First the owner runs MEM's readings A-M from the scratchpad file `owner_chrome_pending.txt` (copied in the 14:10 section).
+  - Then: add `PG_SHARED_BUFFERS=128MB` to `.env.aws`, recreate only db, check `SHOW shared_buffers`, and take the after readings.
+- **Intermittent `test_report_kpi_chart_890`** ("coroutine raised StopIteration") was sent to A14 to make deterministic. Never skip or weaken it.
+- **No questions to the owner.** Sessions send decisions to the coordinator and act on their own recommendation after 15 minutes. The coordinator decides itself (the owner, 21 Dec: "go with what will be right ... without any loss") and tells him afterwards.
+- **Owner tonight:** one browser prompt after the deploy. It covers D16's 9 checks and B3-1..B3-4, both from the scratchpad file `owner_chrome_pending.txt`.
+
+## 21 Dec 2026, 14:10 UTC (19:40 IST): newest state; a new coordinator starts HERE
+
+**The owner's prompt for a new Claude:** "Pick up the FinLit AI handover: read finlit-platform/docs/finlit-ai/HANDOVER.md and continue."
+The old coordinator was session `session_01BUFeL6xBz8c1EHHE7fuFQb`; every session below reports to it, so tell each one your id (Start here,
+step 5). The owner approved EVERY PR and merge ("all permission given to you, all approval is given to you"): never ask him to approve a
+merge. He also said (21 Dec 14:10 UTC) "go with what is right, without any loss": decide yourself and tell him after.
+
+**Main and the deploy (the first thing to finish):**
+- Main has been red since #1959 (3d34a71, 11:07 UTC); nothing after 54c611f is live. Two failures, each fixed by an open PR:
+  1. `test_a3auto_862_kpis` is fixed by **#2014** (A14; head 7e50cdc, tree equal to c5330ca, reviewed OK by A3-auto). Its shard 0 failed on
+     an intermittent figcheck test (D16 and A14 both passed it 3/3); the failed jobs were re-run at 14:04 UTC. Merge it when green, guarded on
+     head 7e50cdc. If its only red is `test_ci_shards::test_the_committed_timings_balance_the_shards`, merge anyway: that is fix 2.
+  2. `test_ci_shards` (stale tests/ci_timings.json after #1976 deleted a file) is fixed by **#2016** (CI speed, head 98fb417). When #2014 is
+     on main, ping CI speed; it merges main into #2016 within minutes (tested locally), then merge #2016. That is the first green main and it
+     deploys (auto-deploy.sh needs Platform CI and Security green on the commit).
+- Then merge **#2015** (C2, [jobs-urgent]: overdue results/calendars/market-mood take the run-alone turn) with the `[jobs-urgent]` title tag.
+- At 14:08 UTC the coordinator cancelled 10 superseded main CI runs that were bound to fail (the owner: "go with what is right"); the newest
+  main run (4752091) was kept.
+
+**Tonight (21 Dec) and tomorrow:**
+- Jobs stall, measured: host MemAvailable 259 MB minus the 250 MB reserve (keep it: the 18 Dec outage) leaves ~9 MB, so results have not run
+  since 06:35 UTC. No stray process (the owner's ps). Permanent fix: new session **MEM** (below).
+- Missing company reports: the nightly prune keeps INGEST_LIMIT=500 (set on the server, read by the owner) and drops every other company not
+  opened in 21 days (240 on 20 Dec). 484 of the top 2,500 have no stored report (data-even's count; list in its scratchpad
+  stale/fin2500.json). C2's PR in progress: prune gets its own PRUNE_KEEP (default 2500, never below INGEST_LIMIT) plus guards (>= Rs 1,000 Cr,
+  results in 30 days, companies in merged report fact files). Do NOT raise INGEST_LIMIT (it widens the nightly ingest on a full host). The
+  nightly ingest rebuilds missing reports first, so they come back once prune stops deleting them. Disk: 9.8G free of 38G.
+- "busy" on company pages = our sessions' shared IP spending the website's 30-an-hour build queue. Rule to all sessions: batch routes only
+  (/api/batch/*), 1 call per 15 s, 15-minute pause after a 429, no single-company /api/stocks/<sym>/ calls. #2018 (A13) makes the fact
+  builder batch-only by default.
+- Report decision: reports whose medians would miss pruned companies wait for the refill; deadline **23 Dec 06:00 IST**, then they go out
+  with a gap note naming the companies (A12b #1885/#1888, A3-even-2 #2003 and batch 2, data-even batch 8).
+- Lenders (#858): tonight's ingest moves ~165 lenders to the after-interest basis; #2013 covers the rest. Read lendersPending tomorrow.
+- Owner steps still to send (one at a time, verified commands only): kpi-registry rerun after #1988 is live (check Utkarsh SFB ROA is
+  negative); D16's 9-check member prompt after the deploy; MEM's before/after memory commands and any restart, only 21:30-23:00 IST.
+
+**Permanent fixes the owner asked for (21 Dec 14:05 UTC: "work on permanent solution"), each a PR:**
+| Agent | Fix |
+|---|---|
+| CI speed | Concurrency: one main run plus one pending per workflow, PR pushes cancel their older run; auto-deploy takes the newest green commit; a main-red alarm (an issue or a #796 post) |
+| MEM `session_01BUFeL6Eawjsu9xQ2G3oGzh` (new) | >= 300 MB permanent MemAvailable: DB pools and backends, Postgres settings, workers, MALLOC_ARENA_MAX; branch claude/memory-headroom |
+| C2 | Prune keep and guards (above), plus #2015 |
+| data-even | Stored-coverage figure and healthy=false thresholds in /api/jobs/status; live lendersPending |
+| B7 | Ask figure check fails closed when the check or the flag read errors (D16's finding, #2022 adds the diagnostics) |
+
+**Approved and waiting for green main (merge in this order after #2014/#2016/#2015):** #2018, #1988, #2021 (A13); #2020 (audit check for
+leftover template text; A3-auto); #2022 (D16); #2017, #2019 (CI speed, after #2016); #2013 (data-even); #2008 (data-even, SCILAL fix
+pushed); #2010 and #1980 (A3-odd); #1992, #2001 (A3-odd-2); #2000 (B3); #2007, #2012 (B7); #1810, #1996 (A12b); #2009 (this handover).
+Held: #1885 and #1888 (refill), #2003 (rebuild after the refill). The coordinator's merge helper only squash-merges a PR whose checks are all
+green and which has no conflict (PUT pulls/N/merge with sha); recreate it if the scratchpad is gone.
+
+**Report count:** 108 deep reports on main; 49 more in open PRs; ~62 being written; target ~219 (227 industries, 8 redirects get none).
+
+**Hourly:** read notifications, merge, post the live state to workspace #796 (x-member-id 5), keep this section current.
+
+## 21 Dec 2026, 11:55 UTC (17:25 IST): launch 25 Dec, the freeze, thirteen sessions
+
+**Launch date 25 Dec 2026** (the owner, 21 Dec: "Yeah, 25 is the launch date"). **Freeze:** risky merges by 24 Dec 18:00 IST; on 25 Dec
+only fixes go in. Every session was told. FinEdge access lasts until 26 Dec (the owner); the finedge-capture and data-shadow jobs keep
+running until then.
+
+**The owner does manual steps when asked** (21 Dec: "mention me with the Chrome extensions prompt. So I will do that and paste here the
+output"). Give him one server command at a time, guarded (it waits for 15:31 IST or for no job of 150 MB or more to be running, then runs),
+and say where it runs (the window whose prompt starts `ubuntu@ip-`). On 21 Dec he ran:
+- refresh-quotes at 13:33 IST (3,336 updated) and 15:47 IST (3,257 updated, 4,251 of 4,251 reached; closing prices live);
+- kpi-registry at about 14:10 IST (184 filings read, 466 values; the big banks blank, fixed by #1988, so one more run once it is live).
+
+Browser prompts for him are read-only, never click a Data source switch, and never put a member's email in the report.
+
+**Sessions (all children of the coordinator; ids in `list_sessions children=true`):**
+
+| Session | Work now |
+|---|---|
+| B7 | P3 research report rendering (#2007), then P4 links. #809 vectors stay Outside for launch. |
+| C2 | Job memory and moves (#1969 and #1971 merged). Today's filings #1960, #1965, quotes fallback guard #2005, ingest capacity after #1991. |
+| data-even | #1991 ingest order, #1993 (#908, 79 not-trading listings), #2006 (#812 technicals), batch 7 (#906), then 20 even ranks. |
+| A3-odd | Batches 9 and 10 (ranks 165-195), #1998 Aegis overlap, #1980. |
+| A12b | #1996 (#907 duplicated periods), #1885 and #1888 (held for the Aegis rebuild), #1810, then #1946. |
+| B3 | #2000 never-rank card. |
+| D16 | #867 done (7 points plus #1979 and #1984). The owner's 9-check member prompt is drafted; send it once it is live. |
+| A3-auto | #862 pipeline. deep_auto_publish stays OFF. |
+| A13 | #1988 bank reader v2, #2004 (#888 ownership facts), then #888 b-d and insurance reader v2. |
+| A14 | #2002 KPI trend chart; P1/P2 owner page checks after 22 Dec 01:00 UTC. |
+| CI speed | #1986, #1994, #1995, #1997, #1999. #1995 has a 15-minute revert promise and is not merged after 23 Dec 12:00 IST. |
+| A3-even-2 | #904, 28 even ranks (FMCG, Consumer Services, Media, Consumer Durables). |
+| A3-odd-2 | #903 (#1992, #2001) and #909 (14 even ranks taken from data-even). |
+
+**Even-rank split (21 Dec):** A3-odd-2 has 102, 104, 106, 110, 114, 118, 122, 126, 130, 144, 148, 150, 156, 158. data-even has 116, 120,
+128, 134, 136, 140, 168, 170, 174, 176, 178, 186, 188, 190, 192, 204, 206, 208, 210, 220. Redirect sub-industries 60, 62, 124, 152, 160,
+166, 200 and 219 get no report.
+
+**Migrations:** 325 C2 (#885), 326 C2 (BSE route), 327 A12b (#896). 328 was offered to A12b for #907 and is unused, so the next free is 328.
+
+**Crawl rules (21 Dec):**
+- Closed sites: acuite.in (all hosts), India Ratings and pib.gov.in. Nothing read from them before they closed is published (A3-odd-2
+  dropped one Acuité figure set).
+- Agency sites: one request per command, one writer per site at a time, ICRA at least 62 s apart.
+- Live-site reads by sessions: at most one every 5 s, stopping at the first 429.
+
+**Merge mechanics:**
+- `watch_approved.sh` in the coordinator's scratchpad merges approved PRs (approved.txt) when green and clean, holding pairs in holds.txt.
+  Run it with the 2-hour background limit and restart it when it stops.
+- `mergeurgent.sh <pr>` squashes with `[jobs-urgent]` so the jobs container moves without the 240-minute spacing. Urgent PRs are kept OFF
+  approved.txt so the plain watcher never merges them without the tag.
+- When main's Platform CI piles up, cancel intermediate main runs. Keep the newest, the one before it, any running run and any urgent commit.
+
+**Found and routed on 21 Dec:**
+- Not-trading listings worth Rs 1,48,690 Cr still counted: #908 / #1993.
+- Wrong vs-EMA200 across an unexplained break (JSWDULUX -68.71%): #2006.
+- The nightly ingest re-did the top ranks while lenders' pages stayed days old: #1991.
+- Duplicated periods at 88 companies: #1996.
+- Aegis Vopak double-counted inside Aegis Logistics: #1998.
+- Big-bank KPI tables unread: #1988.
+- A FinEdge fallback price could overwrite a newer one after 26 Dec: #2005.
+- Timing tests flaking on loaded runners: #1997, #1999.
+
+**After launch:**
+- Shared-list OVERLAP should name the side to drop (Firstsource inside RPSG Ventures).
+- One-off worker commands use migrate=False.
+- The "System restart required" reboot, in a quiet gap with the owner's go-ahead.
+
 ## Coordinator change (20 Dec 2026, 03:55 UTC)
 The coordinator is now session `session_01BUFeL6xBz8c1EHHE7fuFQb`, in a different Claude account from the sessions below. Its hourly
 check-in is `trig_017F6WiJV8DdhnK7VA1zzcyH` (cron `48 * * * *`, into its own session). The old check-in
@@ -52,6 +211,7 @@ them merges: the coordinator merges a PR only once the owner approves its number
 | `session_01BUFeL7AoWZNwNG6eWRhPtD` | data, A12b plus D9, D10, D11, C3 and C4: #1822, #1832, #1837, #1815, #1855, #1850, #1867; the #1794 and #1810 chain |
 | `session_01BUFeL6vLcKH7oNV4Su8yyi` | B3: #1748 (the base), then #1833, #1834, #1836, #1844, #1848, #1852; then #843 |
 | `session_01BUFeL7eTQVWnX562MZdBVW` | D12 and D16-D18: #1755; StressLab A4.7, F3-world (287), D15 (319); the #769 live check |
+| `session_01BUFeL5vewaAXMQjZMFULss` | (added 12:20 UTC) A3-auto, task #862: the pipeline writes the deep reports (steps a-f), the Sunday server job, the weekly coverage loop; migration 322 |
 
 **Green and clean on 20 Dec, waiting for the owner's approval by number:** #1753, #1766 (after #1753), #1775, #1779, #1783, #1808,
 #1816, #1827, #1840, #1845, #1846, #1851, #1863, #1866, #1868. On 20 Dec the owner wrote "all every kind of permission is given",
@@ -60,6 +220,118 @@ while also asking that merges be approved per PR number. So the coordinator stil
 **C0 is urgent.** `filing-feed-check` had still not run at 20 Dec 09:14 IST. Its window opens at 16:00 IST, and FinEdge ends at 23:59 IST.
 Its fixes, #1861 and #1865, are merged and wait for main's CI and the deploy. At that time the live version was b54eb60, which already
 includes #1770, #1744 and C2.
+
+## Rules added on 20 Dec 2026 (keep them)
+- **Every PR and every merge is approved (the owner, 20 Dec 08:08 and 11:45 UTC).** "All permission given to you, all approval is
+  given to you, to all PRs and merge." Never ask the owner for approval of anything, and never list PR numbers for approval. The
+  coordinator squash-merges each PR as soon as all its checks are green and it has no conflict with main. Sessions mark a PR that is not
+  ready to ship as a draft (`gh api -X POST repos/Yusra-Khan532/Financial-Portfolio/pulls/<n>/ccr/convert_to_draft`) and send the
+  coordinator any must-merge-after pair; the watcher skips drafts and holds a PR until the one it follows has merged. For PRs outside
+  FinLit AI work (dependabot, other tasks), two more guards keep main and the site safe: the checks must have run in the last 72 hours
+  (older checks ran against an old main; the PR needs main merged in first), and a PR that changes the server setup (Docker, deploy,
+  Redis, nginx) merges only in the quiet gap 21:30-23:00 IST.
+- **C0 merge gate (20 Dec 11:32 UTC).** Every main merge deploys, and each deploy moves the jobs container and restarts the jobs'
+  memory settle. While an urgent job is waiting for its first run (filing-feed-check on FinEdge's last day), hold the other merges
+  and merge only the fix for that job (#1877).
+- **`PLAN.md` conflicts (05:30 UTC).** Almost every merge to main made the open PRs conflict on `docs/finlit-ai/PLAN.md` PROGRESS, and
+  each re-merge restarted that PR's CI. When a PR resolves a conflict, it takes main's `PLAN.md` exactly
+  (`git checkout origin/main -- finlit-platform/docs/finlit-ai/PLAN.md`) and puts its line in the PR body under "PROGRESS line for
+  PLAN.md". New PRs leave `PLAN.md` alone. The coordinator applies the PROGRESS lines of merged PRs in one batched PR every few hours.
+  This departs on purpose from "update PROGRESS in the same pull request", for CI throughput.
+- **Main's CI pile-up (05:50 UTC).** Each merge starts a full Platform CI run on main. With many merges, the runs of the intermediate
+  commits starve the one that matters. Auto-deploy ships only the newest green main commit, so the coordinator may cancel the queued or
+  running Platform CI runs of intermediate main commits (`POST .../actions/runs/<id>/cancel`; any of them can be re-run). It keeps the
+  newest commit, the one before it, and any commit an urgent deploy waits on. No test is skipped: the newest commits run the full suite.
+  On 20 Dec, 18 runs were cancelled this way, and the C0 fixes went live 15 minutes later.
+- **Shared usage budget (07:15 UTC).** All sessions share one account's 5-hour usage limit. It stopped every session from 06:00 to 06:50
+  UTC on 20 Dec. So: no sleeping or polling inside a turn (waits run as background tasks or through `send_later`), at most 3 subagents per
+  session at a time, and short turns.
+- **The shared OVERLAP/GONE list** (`measures.py`, on #1776's branch) has one editor, the A3-odd session. Other sessions send it
+  entries, each proven by a filing (`/filing/<id>/<page>` or the company's own consolidated results), and merge its branch up their
+  stacks.
+
+## 20 Dec 2026, 21:45 UTC (03:15 IST 21 Dec): live 232aa20, checksum chain, document base
+- **Live:** web and jobs on 232aa20 (web about 20:55 UTC; the jobs container moved by itself at 20:55:19 through the deploy gate, no
+  owner step). It carries #1891 (job backlog fix), #1908 (charts, live-checked by A14 in 4 views), #1898 (own reports first, live-checked
+  by B3), #1915. Its last CI job waited about an hour for a runner; 12 stale or superseded runs were cancelled to free one.
+- **Merged since 19:48 UTC:** #1909, #1850, #1894, #1917, #1896 (KPI registry Banks), #1913 (filing links), #1829 (A6 schemes), #1900,
+  #1916, #1914, #1911 (audit rules), #1820, #1856 (A3 batch 4: 45 deep reports on main), #1918 (data-shadow records why).
+- **Tool checksum chain (keep main green):** PRs that change TOOLS_SHA256 / SYSTEM_SHA256 / OPEN_SHA256 merge one at a time, each with
+  main merged in and the hashes recomputed: #1899 > #1844 > B3's #883 PR (not open yet) > #1902 > #1901 > #1904 > #1810 > #892 > #884.
+  Holds are in the coordinator's holds.txt; every new PR that adds a tool or a rule line joins the end.
+- **Job backlog (#881) on the new code, 21:27 UTC:** 52 waiting / 15 late / 11 overdue / 18 never succeeded (20:53 old code 50/17/12/20;
+  18:13 66/19/15/19; 14:46 58/19/17/18). Never-run jobs that got turns: doc-kpis, insider-trades. Still queued: learning-loop, alt-data,
+  learn-tell-me, data-shadow; the run-alone queue (connection-map, company-brief) is the remaining wait. C2 measures again at 21:56.
+- **Document base (UPGRADE-PLAN.md 5c, the owner's question):** target 600 documents live and fresh by 31 Jan 2027, about 2,500 with every
+  listed company. A4 #1802 (one document per listed company) is first in B7's queue, in CI at 2b31243; A7 #1831 waits for #1920 (offload
+  task order fix, C2).
+- **In CI or next:** A14 #1919 then #1923 (all five #890 steps built); A13 #1910, #1921, then #1897; A3-odd #1857, #1924 and batches 6-8;
+  data-even #1912, #1817; C2 #1920, #1925 (confirm before a not-ready dataset switch); B7 #1802, #1922, #1809; A12b #1892, #1810 (chain),
+  #892 (MF holdings behind MF_HOLDINGS_SERVE, off until the first quiet-gap run is checked by hand).
+
+## 20 Dec 2026 night (19:20 UTC, 00:50 IST 21 Dec): FinEdge ended, offload keys in, date tests
+- **FinEdge stopped at 20 Dec 23:59 IST** with every dataset still on FinEdge (Console > Data source: 0 of 18 ready). Task **#899**
+  (urgent, C2). What holds: the safety net in `dataplatform.py` (key refused twice → platform → `finedge_raw`), widened by C2's
+  #1916 to 401/402/403/410. Visitors get figures, no error pages (C2, 18:50 UTC). The owner switched **Announcements → FinLit Data**
+  at 00:43 IST (switch log, Undo). The other 17 stay in Shadow. C2 is checking why the Data source nightly comparison stopped after 17 Dec,
+  adding a confirmation for a not-ready dataset switch, and verifying platform-served announcements in Monday market hours.
+- **Offload keys (`BROWSER-OFFLOAD.md`):** the fine-grained token `finlit-offload-dispatch` (this repo, Actions read/write, expires
+  21 Dec 2027) and a fresh 64-character OFFLOAD_SECRET are set in GitHub Actions and in `/opt/finlit/.env.aws` (backup
+  `.env.aws.bak-20261221`, checksum matched; checked by name and length only). **Done the same night (the owner asked to do it at once; 01:00 IST, no job running):** `FINEDGE_ROUTE=platform` added (backup `.env.aws.bak-21dec`), `deploy.sh restart app` (in place, about 45 s held), `deploy.sh jobs force`; Console > Data health > Offloaded work reads both keys "set". The FinEdge export (642 MB, 128 files) is copied to the backup server `~/finedge_capture_20261221/`, sha256 ALL-MATCH (docs/STORAGE.md, 21 Dec). The first full offload is due 21 Dec from 23:00 IST (tonight's reduced results were already in). The earlier scheduled GitHub runs all failed with "not-set-up secret=0" (no secret then). Browser prompts: `BROWSER-OFFLOAD.md`, `BROWSER-CUTOVER.md`, `BROWSER-AFTER-RESTART.md`.
+- **Main red at 00:00 IST:** test_fpi_sectors (date-driven) → #1915 merged by hand (232aa20). Every older main run was cancelled.
+  Module-load date flakes (test_seo_next_results663, test_ask_whatsnew) → B7's #1917. The other 11 date constants were audited as safe.
+  A PR that failed only on these needs main merged in, not a re-run.
+- **universe** is Sunday-only (it ran 18:18 UTC after its countdown; measured peak 55 MB against 150 MB declared). Light jobs behind
+  run-alone turns are D16 (#861). Weights come down to measured p95+10% (C2, #898 route 2).
+- **Migrations:** 325 C2 #885, 326 C2 #898 (feed_items.bse_link). Next free: 327.
+
+## 20 Dec 2026 evening (15:10 UTC): the upgrade plan, C0 done, merges flowing
+- **The owner's Multibagg member run (M1-M8)** is recorded in `runs/MULTIBAGG-2026-12-20.md`, routed in `runs/MULTIBAGG-2026-12-20-ACTIONS.md`
+  (tasks #866-#880), and turned into the standing plan **`UPGRADE-PLAN.md`** (the owner: "100x better", work to it without stopping):
+  five report layers (L1 facts with the Industry KPI registry #887, #888, #889; L2 aspects #871; L3 writing #862; L4 presentation with
+  charts and filing links #890; L5 checks #872), the AI reading order (#866, #867, #868), measured targets, order of work. Two new
+  sessions: A13 (registry and facts; #870 moved into #887) and A14 (presentation). Migrations: 323 to A12b (#884) if needed, 324 to A13.
+- **C0 done:** filing-feed-check ran 14:48 UTC (20:18 IST), platform complete (19 of 19 on 20 Dec, 218 for 208 on 19 Dec); #773 done.
+  The server's 2 GB leaves jobs about 0-50 MB even idle, so every job runs alone after a settle; C2's #1891 (task #881) shortens the
+  settle when nothing runs and memory is steady. Server size is on #881 for the team (#542).
+- **Merges flowing since 14:55 UTC** (watcher gate lifted): 1776 1790 1791 1794 1796 1800 1804 1805 1814 1815 1834 1839 1840 1860 1876
+  1878 1879 1880 and more; conflicted PRs handed back to their sessions to merge main in. Intermediate main CI runs cancelled (kept the
+  newest two and #1886's).
+
+## 20 Dec 2026 afternoon (12:45 UTC): what changed
+- **C0:** #1877 (filing-feed-check gets its turn: it had no time promise, so the supervisor never counted it late) merged as 48e2612 at
+  12:29 UTC. The superseded main run for 1860df3 was cancelled. The merge watcher holds all other merges until `/api/jobs/status` shows
+  filing-feed-check's `lastSuccessAt`, then releases them, #1776 first. C2 reports the first measured day on #773. If the job has not run by
+  20:30 IST, the team's fallback is one forced run on the server (team only).
+- **Task #861, fair turn (D16):** five FinLit AI jobs (own-embed, doc-kpis, learning-loop, learn-tell-me, connection-map) had never run,
+  because world-* jobs are always late and the jobs container idles at 40-190 MB free. D16 built the fix on `claude/861-fair-turn` (no
+  migration). A due job that has waited longer than its rhythm + 3 h counts as starved and goes before the late light jobs. In a 24 h
+  simulation on the live table, own-embed went from 0 to 5 runs. Starvation notes are on #759, #763, #811, #821 and #845.
+- **Task #862, A3-auto (the 8th session, `session_01BUFeL5vewaAXMQjZMFULss`):** the owner asked that "the pipeline write the documents
+  automatically in their vector format". The plan:
+  - Code fills every number from the fact file, and a free model writes only the prose around fixed placeholders, on the offload runner
+    (#1818's contract; Actions, with Kaggle as the second route).
+  - The audit, advice, aspect and live-mark checks run on the runner and again on the server, and a failing section is held.
+  - Sections are stored as versioned DB sections, then cut into Learn pieces with own-embed vectors.
+  - A shadow run on the 65 session-written reports comes first. A Console switch stays off until the numbers match the sessions'.
+  - Migration 322 is reserved for it; the next free number is 323.
+- **Sunday job (the owner, 12:40 UTC):** the server side of A3-auto runs as a weekly Sunday job, because the market is closed and the
+  server is fairly free: fact rebuilds, checks, publish, pieces, vectors, and the coverage loop. The prose is written off the server the
+  night before. Weeknights keep only A5 prices and C2 filing-day lines. First, the session measures one Sunday of `/api/jobs/status`
+  (21 Dec) and builds on #861. A heavy first backfill runs only in batches in the 21:30-23:00 IST window.
+- **Coverage and upgrade loop (the owner, 12:35 UTC):** "Make strong documents, deep documents, everything should be covered so that the
+  question user asks." Each week, every doc is tested against the question bank, B8's set, D9's unanswered and thumbs-down questions and
+  the competitor coverage notes. Each gap becomes a new aspect, a new fact or a section rewrite, and each doc gets a "questions answered"
+  score. The A3-odd and data-even sessions also cover their industry's question-bank questions in each report they write.
+- **Multibagg read as a subscriber:** `docs/finlit-ai/BROWSER-MULTIBAGG.md` holds eight prompts (M1-M8) for the owner to paste into the
+  browser extension, signed in to Multibagg and FinLit. They cover reports, a five-industry side-by-side, company pages, the filing feed,
+  Iris against FinLit AI (13 head-to-head prompts plus 30 industry prompts), member features, and their checked faults. Each FINAL REPORT
+  comes to the coordinator; its gaps go to the A3-auto coverage loop, STANDARD.md, B8 or new tasks, and its faults become audit checks.
+  The team's full 26-prompt file of 6 Dec is still not in the repository (13 of its prompts are in `iris_h2h.json`).
+- **Workspace tasks marked done with live evidence on 20 Dec:** #760 (B2), #764 (A5), #762 (B4, by B3; the member-only view is for the
+  team to check). Sessions marked #777, #776 and #770 done.
+- **Progress report:** a 6-page PDF made for the owner on 20 Dec. Of the plan's 55 steps: Done 3, Live 21, Part live 7, Deploying 2,
+  In review 19, Building 1, Parked 2. Deep reports: 5 on main, 60 in PRs, about 30 being written, 132 not started.
 
 ## Final state when the old coordinator ended (18 Dec 2026, 13:25 UTC)
 The old coordinator session has ended. Its merge watchers and live-checks ran inside it and have stopped with it. Its hourly check-in
@@ -274,7 +546,7 @@ Still to start: F8 (the switch-off, last), B8's 13 missing Iris prompts (when th
   (market-mood since 07:45 UTC, offload-dispatch since 04:25). Host: about 250-300 MB available and 1.25 GB of swap. Fixes:
   - #1861 (C0 first) is approved;
   - the scheduler fix is being built (C2 session);
-  - a bigger server is the owner's decision.
+  - a bigger server is the owner's decision; on 20 Dec 15:43 UTC the owner decided there is no budget now: everything fits the current 2 GB server, nothing compromised (UPGRADE-PLAN.md 5a, task #898, C2).
 
   Read the state with `/api/jobs/status`, read-only. Never touch the server.
 - **C0 (FinEdge ends 20 Dec 23:59 IST)**: the job `filing-feed-check` has never run yet (memory). If anything about C0 is open at
@@ -325,3 +597,4 @@ coordinator creates its own (cron `48 * * * *`, into its own session) and disabl
 - 18 Dec 2026, 13:05 UTC: full refresh before the coordinator session ends (approved PRs, decisions on sources, ICRA, F5, storage,
   jobs starvation, the register to 320, every session's queue).
 - 20 Dec 2026, 03:55 UTC: coordinator changed to `session_01BUFeL6xBz8c1EHHE7fuFQb`; 5 approved PRs merged; parallel sessions not reachable.
+- 20 Dec 2026, 08:00 UTC: rules added (PLAN.md conflicts, main CI pile-up, shared usage budget, one editor for the OVERLAP list); C0 fixes live at 06:05 UTC; 25 PRs merged since 03:45 UTC.

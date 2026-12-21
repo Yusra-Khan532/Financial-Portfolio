@@ -1,0 +1,1751 @@
+{
+ "doc_id": "A-I-fast-moving-consumer-goods--cigarettes-tobacco-products",
+ "industry": "Cigarettes & Tobacco Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:32:40+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Cigarettes & Tobacco Products",
+  "column": "industry",
+  "value": "Cigarettes & Tobacco Products",
+  "industry": null,
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-fast-moving-consumer-goods--cigarettes-tobacco-products",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "dbl",
+    "name": "Desai Brothers Limited",
+    "cin": null,
+    "basic_industry": "Cigarettes & Tobacco Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Pune company owned and managed by the Desai family that makes and sells beedis under the Desai Beedi brand, with a smaller snacks business (Pitaara, Chipseez).",
+    "aliases": [
+     "DBL",
+     "Desai Beedi"
+    ],
+    "site": null
+   },
+   {
+    "key": "aoiipl",
+    "name": "Alliance One Industries India Private Limited",
+    "cin": null,
+    "basic_industry": "Cigarettes & Tobacco Products",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "Joint venture of the Narendranath family (51%) and Pyxus (49%)",
+    "what": "Threshes and re-dries green leaf tobacco at two units in Guntur, Andhra Pradesh, and exports it mainly to its parent group, which supplies cigarette makers worldwide.",
+    "aliases": [
+     "AOIIPL",
+     "Alliance One India"
+    ],
+    "site": null
+   },
+   {
+    "key": "dcpl",
+    "name": "DS Chewing Products LLP",
+    "cin": null,
+    "basic_industry": "Cigarettes & Tobacco Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Dharampal Satyapal (DS) Group promoters",
+    "what": "A limited liability partnership of the DS Group's promoters that processes and markets flavoured chewing tobacco (zarda) under the Tulsi brand from units in Noida, Guwahati and Kandla.",
+    "aliases": [
+     "DCPL",
+     "Tulsi"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "dbl",
+    "measure": "revenue",
+    "label": "Operating income (standalone, provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1859.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 4,
+    "quote": "Operating income 1701.2 1859.8"
+   },
+   {
+    "company": "dbl",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1701.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 4,
+    "quote": "Operating income 1701.2 1859.8"
+   },
+   {
+    "company": "dbl",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone, provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 285.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 4,
+    "quote": "PAT 205.0 285.8"
+   },
+   {
+    "company": "dbl",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 205.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 4,
+    "quote": "PAT 205.0 285.8"
+   },
+   {
+    "company": "dbl",
+    "measure": "operating_margin",
+    "label": "OPBDIT to operating income",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 17.8,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 4,
+    "quote": "OPBDIT/OI 13.1% 17.8%"
+   },
+   {
+    "company": "dbl",
+    "measure": "operating_margin",
+    "label": "OPBDIT to operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13.1,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 4,
+    "quote": "OPBDIT/OI 13.1% 17.8%"
+   },
+   {
+    "company": "dbl",
+    "measure": "segment_share",
+    "label": "Share of total revenue from the beedi division",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 87,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 2,
+    "quote": "DBL derives around 87% of its total revenue from the beedi division and around 12% from the snacks segment"
+   },
+   {
+    "company": "dbl",
+    "measure": "distribution_agents",
+    "label": "Agents distributing its beedis",
+    "period": "Jul 2026",
+    "period_end": "2026-07-31",
+    "value": 323,
+    "unit": "agents",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 2,
+    "quote": "established network of around 323 agents, who facilitate the movement of goods from depots to wholesalers and retailers"
+   },
+   {
+    "company": "dbl",
+    "measure": "gst_rate_before",
+    "label": "GST rate on beedis before February 2026",
+    "period": "Jan 2026",
+    "period_end": "2026-01-31",
+    "value": 28,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 3,
+    "quote": "Effective February 2026, while the GST rate applicable to beedis was reduced from 28% to 18%,"
+   },
+   {
+    "company": "dbl",
+    "measure": "gst_rate_after",
+    "label": "GST rate on beedis from February 2026",
+    "period": "Feb 2026",
+    "period_end": "2026-02-28",
+    "value": 18,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 3,
+    "quote": "Effective February 2026, while the GST rate applicable to beedis was reduced from 28% to 18%,"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 642.64,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 509.91 642.64 388.28"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 509.91,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 509.91 642.64 388.28"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "operating_profit",
+    "label": "PBILDT (operating profit)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 53.99,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 39.62 53.99 38.56"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 31.15,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 22.71 31.15 27.33"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 22.71,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 22.71 31.15 27.33"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "revenue_from_group",
+    "label": "Share of revenue from supplies to its parent and group entities",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 95,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "AOIIPL generates more than 95% of its revenue by supplying products to its parent and group entities"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "order_book",
+    "label": "Outstanding order book for FY25 supplies",
+    "period": "15 Jul 2024",
+    "period_end": "2024-07-15",
+    "value": 950,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "the company has an outstanding order book of approximately ₹950 crore for supplying"
+   },
+   {
+    "company": "dcpl",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 445.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 3,
+    "quote": "Operating income 281.5 445.2"
+   },
+   {
+    "company": "dcpl",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 281.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 3,
+    "quote": "Operating income 281.5 445.2"
+   },
+   {
+    "company": "dcpl",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 74.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 3,
+    "quote": "PAT 32.4 74.3"
+   },
+   {
+    "company": "dcpl",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 32.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 3,
+    "quote": "PAT 32.4 74.3"
+   },
+   {
+    "company": "dcpl",
+    "measure": "operating_margin",
+    "label": "OPBDIT to operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 21.0,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 3,
+    "quote": "OPBDIT/OI 0.2% 21.0%"
+   },
+   {
+    "company": "dcpl",
+    "measure": "operating_margin",
+    "label": "OPBDIT to operating income",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 0.2,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 3,
+    "quote": "OPBDIT/OI 0.2% 21.0%"
+   },
+   {
+    "company": "dcpl",
+    "measure": "gross_sales",
+    "label": "Gross sale of products (value of invoices raised)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2367.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 1,
+    "quote": "gross sale of products (value of invoices raised) stood at Rs. 1,956.1 crore in FY2024, which grew to Rs. 2,367.4 crore in FY2025."
+   },
+   {
+    "company": "dcpl",
+    "measure": "gross_sales",
+    "label": "Gross sale of products (value of invoices raised)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1956.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 1,
+    "quote": "gross sale of products (value of invoices raised) stood at Rs. 1,956.1 crore in FY2024, which grew to Rs. 2,367.4 crore in FY2025."
+   },
+   {
+    "company": "dcpl",
+    "measure": "volume",
+    "label": "Product volume sold, lakh kg",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 21.8,
+    "unit": "lakh kg",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 1,
+    "quote": "the firm’s product volume sold rose to 21.8 lakh kg in FY2025 from 18.9 lakh kg in FY2024"
+   },
+   {
+    "company": "dcpl",
+    "measure": "volume",
+    "label": "Product volume sold, lakh kg",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 18.9,
+    "unit": "lakh kg",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 1,
+    "quote": "the firm’s product volume sold rose to 21.8 lakh kg in FY2025 from 18.9 lakh kg in FY2024"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "realisation_per_kg",
+    "label": "Average realisation per kg of tobacco",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 284.7,
+    "unit": "rupees per kg",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 1,
+    "quote": "improvement in average realisations from ₹244.21/kg in FY23 to ₹284.70/kg in FY24"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "realisation_per_kg",
+    "label": "Average realisation per kg of tobacco",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 244.21,
+    "unit": "rupees per kg",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 1,
+    "quote": "improvement in average realisations from ₹244.21/kg in FY23 to ₹284.70/kg in FY24"
+   },
+   {
+    "company": "aoiipl",
+    "measure": "working_capital_days",
+    "label": "Working capital cycle",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 132,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The working capital cycle extended from 110 days in FY23 to 132 days in FY24 due to a longer inventory holding period"
+   },
+   {
+    "company": "dcpl",
+    "measure": "realisation_growth",
+    "label": "Growth in realisation",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 18,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 1,
+    "quote": "and its realisation grew by around 18%."
+   },
+   {
+    "company": "dbl",
+    "measure": "revenue_growth",
+    "label": "Growth in revenue",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 9.3,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767",
+    "page": 1,
+    "quote": "In FY2026, DBL’s revenues grew by around 9.3% to Rs. 1,859.8 crore (provisional) from Rs. 1,701.2 crore in FY2025"
+   },
+   {
+    "company": "dcpl",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 401.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458",
+    "page": 2,
+    "quote": "The operating income in FY2024 fell to Rs. 281.5 crore from Rs. 401.4 crore in FY2023"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 7,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 29865,
+  "total_value_text": "29,865",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 11.1,
+  "median_pb": 2.0,
+  "median_roe": 20.1,
+  "median_roce": 23.7,
+  "median_operating_margin": 10.9,
+  "median_sales_cagr": 27.9,
+  "median_profit_cagr": 25.9,
+  "median_return_1y": -30.4,
+  "median_dividend_yield": 1.3,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 11.2,
+  "with_pe_ttm": 4,
+  "rose_1y": 0,
+  "fell_1y": 2,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [
+   {
+    "symbol": "GODFRYPHLP",
+    "pe_stored": 21.68,
+    "pe_ttm": 20.61,
+    "differs_pct": 5.2
+   },
+   {
+    "symbol": "ELITECON",
+    "pe_stored": 3.34,
+    "pe_ttm": 2.46,
+    "differs_pct": 35.8
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    2083.4,
+    2682.1,
+    4175.2,
+    4681.6,
+    5042.6
+   ],
+   "net_profit": [
+    364.9,
+    403.6,
+    638.3,
+    240.9,
+    231.0
+   ],
+   "revenue_text": [
+    "2,083",
+    "2,682",
+    "4,175",
+    "4,682",
+    "5,043"
+   ],
+   "net_profit_text": [
+    "365",
+    "404",
+    "638",
+    "241",
+    "231"
+   ],
+   "revenue_yoy_pct": 142.0,
+   "revenue_qoq_pct": 7.7,
+   "net_profit_yoy_pct": -36.7,
+   "net_profit_qoq_pct": -4.1,
+   "op_margin_pct": [
+    18.9,
+    17.4,
+    18.2,
+    4.9,
+    5.1
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "GODFRYPHLP",
+   "isin": "INE260B01028",
+   "name": "Godfrey Phillips India Ltd",
+   "market_cap": 25830.59,
+   "pe": 21.68,
+   "pb": 4.46,
+   "roe": 20.55,
+   "roce": 21.83,
+   "dividend_yield": 2.6,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 25.23,
+   "profit_cagr": 32.3,
+   "operating_margin": 10.09,
+   "return_1y": -37.89,
+   "ret_3m": -9.67,
+   "ret_6m": -20.64,
+   "pct_from_high": 42.9,
+   "sector": "Cigarettes & Tobacco Products",
+   "market_cap_text": "25,831",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Cigarettes & Tobacco Products",
+   "nse_industry": "Cigarettes & Tobacco Products",
+   "basic_industry": "Cigarettes & Tobacco Products",
+   "ttm_net_profit": 1253.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.61,
+   "pe_stored_vs_ttm_pct": 5.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 86.5
+  },
+  {
+   "symbol": "VSTIND",
+   "isin": "INE710A01016",
+   "name": "VST Industries Ltd",
+   "market_cap": 3259.3,
+   "pe": 12.56,
+   "pb": 2.47,
+   "roe": 19.64,
+   "roce": 25.66,
+   "dividend_yield": 6.25,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.79,
+   "profit_cagr": -1.22,
+   "operating_margin": 11.79,
+   "return_1y": -22.99,
+   "ret_3m": -7.81,
+   "ret_6m": -25.54,
+   "pct_from_high": 33.0,
+   "sector": "Cigarettes & Tobacco Products",
+   "market_cap_text": "3,259",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Cigarettes & Tobacco Products",
+   "nse_industry": "Cigarettes & Tobacco Products",
+   "basic_industry": "Cigarettes & Tobacco Products",
+   "ttm_net_profit": 260.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.52,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.9
+  },
+  {
+   "symbol": "ELITECON",
+   "isin": "INE669R01026",
+   "name": "Elitecon International Ltd",
+   "market_cap": 541.9,
+   "pe": 3.34,
+   "pb": 1.55,
+   "roe": 46.4,
+   "roce": 34.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.81,
+   "sales_cagr": 824.78,
+   "profit_cagr": 132.6,
+   "operating_margin": 4.56,
+   "return_1y": null,
+   "ret_3m": -56.52,
+   "ret_6m": -88.42,
+   "pct_from_high": 97.35,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "542",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Cigarettes & Tobacco Products",
+   "nse_industry": "Cigarettes & Tobacco Products",
+   "basic_industry": "Cigarettes & Tobacco Products",
+   "ttm_net_profit": 219.99,
+   "ttm_quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "pe_ttm": 2.46,
+   "pe_stored_vs_ttm_pct": 35.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "NTCIND",
+   "isin": "INE920C01017",
+   "name": "NTC Industries Ltd",
+   "market_cap": 196.5,
+   "pe": 9.68,
+   "pb": 0.9,
+   "roe": 9.32,
+   "roce": 11.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": 30.49,
+   "profit_cagr": 19.47,
+   "operating_margin": 25.04,
+   "return_1y": null,
+   "ret_3m": 1.87,
+   "ret_6m": null,
+   "pct_from_high": 37.83,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "196",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Cigarettes & Tobacco Products",
+   "nse_industry": "Cigarettes & Tobacco Products",
+   "basic_industry": "Cigarettes & Tobacco Products",
+   "ttm_net_profit": 20.01,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 9.82,
+   "pe_stored_vs_ttm_pct": -1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "509887",
+   "isin": "INE896E01023",
+   "name": "Sinnar Bidi Udyog Ltd",
+   "market_cap": 23.69,
+   "pe": null,
+   "pb": 5.89,
+   "roe": -16.14,
+   "roce": -8.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -0.59,
+   "profit_cagr": -5.27,
+   "operating_margin": -15.76,
+   "return_1y": -26.01,
+   "ret_3m": -15.43,
+   "ret_6m": -26.5,
+   "pct_from_high": 39.25,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "24",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Cigarettes & Tobacco Products",
+   "nse_industry": "Cigarettes & Tobacco Products",
+   "basic_industry": "Cigarettes & Tobacco Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "SHANTHALA",
+   "isin": "INE0Q9Q01017",
+   "name": "Shanthala FMCG Products Ltd",
+   "market_cap": 7.37,
+   "pe": null,
+   "pb": 0.37,
+   "roe": -33.48,
+   "roce": -31.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 18.51,
+   "profit_cagr": null,
+   "operating_margin": 1.14,
+   "return_1y": -62.0,
+   "ret_3m": -33.93,
+   "ret_6m": -50.45,
+   "pct_from_high": 72.5,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "7",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Cigarettes & Tobacco Products",
+   "nse_industry": "Cigarettes & Tobacco Products",
+   "basic_industry": "Cigarettes & Tobacco Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526813",
+   "isin": "INE753B01014",
+   "name": "Raghunath International Ltd",
+   "market_cap": 5.34,
+   "pe": 11.11,
+   "pb": 0.31,
+   "roe": 2.76,
+   "roce": 3.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -10.74,
+   "profit_cagr": -7.99,
+   "operating_margin": 50.16,
+   "return_1y": -12.9,
+   "ret_3m": 0.66,
+   "ret_6m": -2.02,
+   "pct_from_high": 22.06,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "5",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Cigarettes & Tobacco Products",
+   "nse_industry": "Cigarettes & Tobacco Products",
+   "basic_industry": "Cigarettes & Tobacco Products",
+   "ttm_net_profit": 0.48,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.12,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "GODFRYPHLP",
+   "name": "Godfrey Phillips India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1632.2,
+    2189.9,
+    3485.5,
+    3819.6,
+    4198.2
+   ],
+   "operating_profit": [
+    314.3,
+    380.0,
+    552.8,
+    181.4,
+    213.2
+   ],
+   "net_profit": [
+    305.0,
+    343.3,
+    521.5,
+    198.4,
+    189.9
+   ],
+   "other_income": [
+    37.2,
+    44.6,
+    46.3,
+    78.3,
+    43.6
+   ],
+   "total_income": [
+    1669.4,
+    2234.5,
+    3531.9,
+    3897.8,
+    4241.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 157.2,
+   "revenue_qoq_pct": 9.9,
+   "net_profit_yoy_pct": -37.7,
+   "op_margin_pct": [
+    19.3,
+    17.4,
+    15.9,
+    4.8,
+    5.1
+   ],
+   "revenue_text": [
+    "1,632",
+    "2,190",
+    "3,486",
+    "3,820",
+    "4,198"
+   ],
+   "net_profit_text": [
+    "305",
+    "343",
+    "522",
+    "198",
+    "190"
+   ],
+   "other_income_text": [
+    "37",
+    "45",
+    "46",
+    "78",
+    "44"
+   ],
+   "total_income_text": [
+    "1,669",
+    "2,235",
+    "3,532",
+    "3,898",
+    "4,242"
+   ],
+   "total_income_yoy_pct": 154.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3229,
+    4260,
+    5305,
+    6767,
+    9121
+   ],
+   "net_profit_yearly": [
+    438,
+    690,
+    883,
+    1072,
+    1526
+   ],
+   "operating_profit_yearly": [
+    633,
+    804,
+    892,
+    1177,
+    1585
+   ],
+   "op_margin_yearly_pct": [
+    19.6,
+    18.9,
+    16.8,
+    17.4,
+    17.4
+   ],
+   "revenue_cagr_4y_pct": 29.6,
+   "ttm_net_profit": 1253.14,
+   "pe_ttm": 20.61
+  },
+  {
+   "symbol": "VSTIND",
+   "name": "VST Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    450.4,
+    491.9,
+    689.4,
+    861.7,
+    844.1
+   ],
+   "operating_profit": [
+    78.6,
+    85.9,
+    208.4,
+    49.7,
+    43.2
+   ],
+   "net_profit": [
+    59.2,
+    60.2,
+    116.7,
+    42.4,
+    41.0
+   ],
+   "other_income": [
+    11.9,
+    9.1,
+    9.5,
+    19.8,
+    20.9
+   ],
+   "total_income": [
+    462.3,
+    500.9,
+    698.9,
+    881.5,
+    864.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 87.4,
+   "revenue_qoq_pct": -2.0,
+   "net_profit_yoy_pct": -30.7,
+   "op_margin_pct": [
+    17.5,
+    17.5,
+    30.2,
+    5.8,
+    5.1
+   ],
+   "revenue_text": [
+    "450",
+    "492",
+    "689",
+    "862",
+    "844"
+   ],
+   "net_profit_text": [
+    "59",
+    "60",
+    "117",
+    "42",
+    "41"
+   ],
+   "other_income_text": [
+    "12",
+    "9",
+    "9",
+    "20",
+    "21"
+   ],
+   "total_income_text": [
+    "462",
+    "501",
+    "699",
+    "881",
+    "865"
+   ],
+   "total_income_yoy_pct": 87.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1561,
+    1673,
+    1838,
+    1809,
+    2046
+   ],
+   "net_profit_yearly": [
+    320,
+    327,
+    302,
+    290,
+    292
+   ],
+   "operating_profit_yearly": [
+    412,
+    383,
+    353,
+    279,
+    450
+   ],
+   "op_margin_yearly_pct": [
+    26.4,
+    22.9,
+    19.2,
+    15.4,
+    22.0
+   ],
+   "revenue_cagr_4y_pct": 7.0,
+   "ttm_net_profit": 260.38,
+   "pe_ttm": 12.52
+  },
+  {
+   "symbol": "ELITECON",
+   "name": "Elitecon International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "revenue": [
+    313.2,
+    524.9,
+    2192.1,
+    1741.3,
+    1880.7
+   ],
+   "operating_profit": [
+    42.9,
+    73.4,
+    153.6,
+    134.1,
+    -74.8
+   ],
+   "net_profit": [
+    43.0,
+    72.1,
+    117.2,
+    103.6,
+    -72.9
+   ],
+   "other_income": [
+    0.7,
+    0.0,
+    3.8,
+    7.7,
+    0.7
+   ],
+   "total_income": [
+    313.9,
+    524.9,
+    2195.9,
+    1749.0,
+    1881.4
+   ],
+   "latest_quarter": "Mar 2026",
+   "revenue_yoy_pct": 500.6,
+   "revenue_qoq_pct": 8.0,
+   "net_profit_yoy_pct": -269.6,
+   "op_margin_pct": [
+    13.7,
+    14.0,
+    7.0,
+    7.7,
+    -4.0
+   ],
+   "revenue_text": [
+    "313",
+    "525",
+    "2,192",
+    "1,741",
+    "1,881"
+   ],
+   "net_profit_text": [
+    "43",
+    "72",
+    "117",
+    "104",
+    "−73"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "4",
+    "8",
+    "1"
+   ],
+   "total_income_text": [
+    "314",
+    "525",
+    "2,196",
+    "1,749",
+    "1,881"
+   ],
+   "total_income_yoy_pct": 499.4,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    549,
+    5075
+   ],
+   "net_profit_yearly": [
+    70,
+    162
+   ],
+   "operating_profit_yearly": [
+    69,
+    231
+   ],
+   "op_margin_yearly_pct": [
+    12.6,
+    4.5
+   ],
+   "ttm_net_profit": 219.99,
+   "pe_ttm": 2.46
+  },
+  {
+   "symbol": "NTCIND",
+   "name": "NTC Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    29.4,
+    23.1,
+    27.4,
+    32.4,
+    26.6
+   ],
+   "operating_profit": [
+    5.7,
+    0.7,
+    4.3,
+    6.9,
+    6.6
+   ],
+   "net_profit": [
+    5.7,
+    4.4,
+    3.8,
+    5.7,
+    6.1
+   ],
+   "other_income": [
+    4.0,
+    6.8,
+    2.9,
+    2.4,
+    3.2
+   ],
+   "total_income": [
+    33.4,
+    29.9,
+    30.3,
+    34.7,
+    29.8
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": -9.5,
+   "revenue_qoq_pct": -17.7,
+   "net_profit_yoy_pct": 7.9,
+   "op_margin_pct": [
+    19.5,
+    2.9,
+    15.6,
+    21.4,
+    24.8
+   ],
+   "revenue_text": [
+    "29",
+    "23",
+    "27",
+    "32",
+    "27"
+   ],
+   "net_profit_text": [
+    "6",
+    "4",
+    "4",
+    "6",
+    "6"
+   ],
+   "other_income_text": [
+    "4",
+    "7",
+    "3",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "33",
+    "30",
+    "30",
+    "35",
+    "30"
+   ],
+   "total_income_yoy_pct": -10.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    33,
+    52,
+    45,
+    63,
+    116
+   ],
+   "net_profit_yearly": [
+    9,
+    6,
+    5,
+    11,
+    20
+   ],
+   "operating_profit_yearly": [
+    8,
+    8,
+    5,
+    14,
+    21
+   ],
+   "op_margin_yearly_pct": [
+    24.4,
+    15.9,
+    10.2,
+    22.6,
+    18.4
+   ],
+   "revenue_cagr_4y_pct": 36.8,
+   "ttm_net_profit": 20.01,
+   "pe_ttm": 9.82
+  },
+  {
+   "symbol": "509887",
+   "name": "Sinnar Bidi Udyog Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SHANTHALA",
+   "name": "Shanthala FMCG Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526813",
+   "name": "Raghunath International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.8,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "operating_profit": [
+    0.6,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.2
+   ],
+   "net_profit": [
+    0.7,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "other_income": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    1.1,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -65.9,
+   "revenue_qoq_pct": 0.0,
+   "net_profit_yoy_pct": -87.1,
+   "op_margin_pct": [
+    75.3,
+    -37.0,
+    -55.6,
+    -44.8,
+    -58.6
+   ],
+   "revenue_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -73.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    0,
+    3,
+    1
+   ],
+   "operating_profit_yearly": [
+    1,
+    -1,
+    -1,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    55.0,
+    -111.4,
+    -72.3,
+    -203.6,
+    29.4
+   ],
+   "revenue_cagr_4y_pct": -13.1,
+   "ttm_net_profit": 0.48,
+   "pe_ttm": 11.12
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "7 listed companies, worth ₹0.31 lakh Cr. Reported revenue rose 187% in Jul–Sep 2026 only because it now includes the excise duty i ; profit fell 36%, as it did at ITC.",
+     "text": "Companies 7 4 with full data, 100% of value Total market value ₹30,593 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −35.9% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 11.5× Companies with a profit Median 1-year move −28.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "The cigarette excise duty inflated revenue and cut profits.",
+     "text": "5 Nov Godfrey Phillips : reported revenue ₹4,202 Cr (+157%) includes excise; net of excise, revenue grew about 4% to ₹1,342 Cr, and profit fell 38% to ₹190 Cr. Jul–Sep VST revenue +87.4%, profit −30.7% (FinLit). 2 Nov ITC (in Diversified FMCG): cigarette net revenue −21% after the excise duty. 1 Feb The excise duty i took effect on top of 40% GST."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make cigarettes and other tobacco products, apart from ITC (which sits in Diversified FMCG).",
+     "text": "Godfrey Phillips makes Marlboro (under licence) and Four Square; VST makes Charms and Charminar. Taxes are most of the retail price, so tax changes drive results. Who does what Company What it does Godfrey Phillips India Marlboro (licence), Four Square cigarettes VST Industries Charms, Charminar cigarettes NTC Industries Cigarettes"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Cigarettes Godfrey Phillips India , VST Industries , NTC Industries ₹0.30 lakh Cr +140.0% ₹237 Cr −35.9% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Cigarettes & Tobacco Products 7 4 ₹30,593 Cr +186.6% −35.9% 11.5× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "ITC's cigarette net revenue fell 21% in Jul–Sep 2026 after the new duty.",
+     "text": "Measure Latest Period What it tells you ITC cigarette net revenue −21% Jul–Sep 2026 Industry demand Godfrey Phillips revenue (gross) ₹4,202 Cr +157% Jul–Sep 2026 Includes excise Godfrey Phillips net revenue ₹1,342 Cr about +4% Jul–Sep 2026 Excluding excise Sources: ITC, 2 Nov 2026; FinLit."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Makers earn on volume and price after taxes that take most of the retail price. Operating margin was 5.1% against 19.3%.",
+     "text": "Volumes. Fell after the tax rise. Pricing. Passing on taxes. Excise duty on cigarettes i . In gross revenue. Leaf costs. Tobacco prices."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a company here",
+     "lead": "Use net revenue, not gross; the excise duty inflates reported revenue.",
+     "text": "Check What it tells you Net revenue Real sales Volumes Demand Margins Pricing power Tax changes Budget Median P/E here is 11.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 4 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 39.6% below its high and moved −9.7% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 4 11 Dec 2026 Within 10% of 52-week high 0 of 4 11 Dec 2026 Median from 52-week high −39.6% Latest price Median 3-month move −9.7% Weekly closes Value-weighted 3 months −11.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will volumes recover after the tax rise? ITC's cigarette net revenue fell 21%.",
+     "text": "Supporting Pressuring Price rises Volumes down Strong brands Illicit cigarettes Dividends More tax risk What would answer it: volumes in Oct–Dec and the Budget."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 186.6% and net profit fell 35.9%. Profit grew at 1 of 4; the median company's sales grew 122.3%.",
+     "text": "Companies reported 4 of 4 Jul–Sep 2026 Revenue +186.6% ₹6,950 Cr combined Operating profit −32.2% Margin 5.1% (was 19.3%) Net profit −35.9% ₹237 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Godfrey Phillips India ₹4,198 Cr +157.2% −32.2% 5.1% ₹190 Cr −37.7% VST Industries ₹844 Cr +87.4% – 5.1% ₹41 Cr −30.7% Elitecon International ₹1,881 Cr +500.6% – -4.0% ₹−73 Cr Loss NTC Industries ₹27 Cr −9.5% – 24.8% ₹6 Cr +7.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. Reported revenue includes the excise duty on cigarettes from 1 Feb 2026, so the +187% revenue growth reflects tax, not sales."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Godfrey Phillips India is the largest at ₹26,682 Cr, 87% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Godfrey Phillips India Marlboro (licence), Four Square cigarettes 26,682 22.1× 20.6% +157.2% −32.9% VST Industries Charms, Charminar cigarettes 3,230 12.5× 19.6% +87.4% −23.9% Elitecon International None 483 3.3× 46.4% +500.6% – NTC Industries Cigarettes 198 10.5× 9.3% −9.5% – Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 7.6% (−0.11 pts in a year) and domestic institutions 3.7% (−0.58 pts); promoters hold 68.0%.",
+     "text": "Foreign institutions 7.6% −0.11 pts in a year Domestic institutions 3.7% −0.58 pts in a year Promoters 68.0% −0.01 pts in a year Over the year, cut most at Elitecon International (−1.87 pts). Company Promoter Change Foreign Change Domestic Change Godfrey Phillips India 72.58% 0.00 pts 7.86% −0.08 pts 3.50% −0.63 pts VST Industries 32.16% 0.00 pts 1.25% −0.13 pts 5.91% −0.33 pts Elitecon International 59.43% −0.57 pts 36.43% −1.87 pts 0.00% 0.00 pts NTC Industries 54.34% 0.00 pts 5.67% −0.27 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 4 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Cigarettes carry 40% GST plus an excise duty since 1 Feb 2026, and COTPA bans tobacco ads.",
+     "text": "Rule What it does Source Excise duty on cigarettes i From 1 Feb 2026, on top of 40% GST. Ministry of Finance Tobacco control (COTPA) Ad bans and warnings. Ministry of Health Leaf auctions Tobacco Board prices. Tobacco Board"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "More tax, lower volumes and illicit trade would show first.",
+     "text": "Risk The number that would show it early Taxes Budget Volumes Demand Illicit trade Share"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 7 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Why did revenue nearly triple? It now includes the excise duty; net sales fell. Where is ITC? In Diversified FMCG."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "ITC results, 2 Nov 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +186.6%, profit −35.9%. Source: FinLit. Tax. Revenue includes excise. Source: FinLit; ITC. Valuation. Median P/E 11.5×; median one-year return −28.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +186.6%, operating profit −32.2%, net profit −35.9% on a year earlier, across 4 companies; operating margin 5.1% against 19.3%.",
+     "text": "Revenue ₹6,950 Cr +186.6% YoY Operating profit ₹213 Cr −32.2% YoY Operating margin 5.1% was 19.3% Net profit ₹237 Cr −35.9% YoY Profit grew at 1 of 4 Year on year In a loss 1 of 4 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +9.9% and operating profit +17.5%. FinLit quarterly results data. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 9.3% to 46.4%, median 20.1%; median P/E 11.5×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Godfrey Phillips India 26,682 22.1× 4.54× 17.4× 20.6% 21.8% 0.01 17.4% 25.2% −32.9% VST Industries 3,230 12.5× 2.45× 7.2× 19.6% 25.7% 0.00 22.0% 6.8% −23.9% Elitecon International 483 3.3× 1.52× 3.2× 46.4% 34.2% 0.81 4.5% – – NTC Industries 198 10.5× 0.98× 8.1× 9.3% 11.1% 0.37 18.4% 30.5% – FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹16,358 Cr of annual revenue. Godfrey Phillips India sells the most (56%).",
+     "text": "ITC dominates cigarettes; Godfrey Phillips and VST are the next largest. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Godfrey Phillips India 9,121 55.8% 1,526 16.7% 21.8% 25.2% Elitecon International 5,075 31.0% 162 3.2% 34.2% – VST Industries 2,046 12.5% 292 14.3% 25.7% 6.8% NTC Industries 116 0.7% 20 16.9% 11.1% 30.5% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 4 companies with a figure hold more cash than debt; median debt is 0.19× equity. Most stretched: NTC Industries, with net debt 3.5× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Godfrey Phillips India 0.01× 0.1× 21.8% 20.6% VST Industries 0.00× Net cash 25.7% 19.6% Elitecon International 0.81× 1.2× 34.2% 46.4% NTC Industries 0.37× 3.5× 11.1% 9.3% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "ITC's cigarette net revenue fell 21%: taxes and volumes drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Taxes Prices Excise duty Volumes Sales Down Brands Pricing Premium"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Godfrey Phillips' net revenue grew about 4% but profit fell 38%; VST's profit changed −30.7%.",
+     "text": "Company What management said When Godfrey Phillips Reported revenue ₹4,202 Cr (+157%, including excise); net revenue about ₹1,342 Cr (+4%); profit ₹190 Cr (−38%). Results, 5 Nov 2026 VST Gross revenue +87.4%; profit −30.7% (FinLit). Jul–Sep 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 11.5×, median P/B 1.99×, median EV/EBITDA 7.7×. Lowest P/B: NTC Industries (0.98×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Godfrey Phillips India 22.1× 4.54× 17.4× 2.51% VST Industries 12.5× 2.45× 7.2× 6.32% Elitecon International 3.3× 1.52× 3.2× 0.00% NTC Industries 10.5× 0.98× 8.1× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 7.6% (−0.11 pts in a year) and domestic institutions 3.7% (−0.58 pts); promoters hold 68.0%.",
+     "text": "Over the year, cut most at Elitecon International (−1.87 pts). Company Promoter Change Foreign Change Domestic Change Godfrey Phillips India 72.58% 0.00 pts 7.86% −0.08 pts 3.50% −0.63 pts VST Industries 32.16% 0.00 pts 1.25% −0.13 pts 5.91% −0.33 pts Elitecon International 59.43% −0.57 pts 36.43% −1.87 pts 0.00% 0.00 pts NTC Industries 54.34% 0.00 pts 5.67% −0.27 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Godfrey Phillips India holds 87% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Godfrey Phillips India 26,682 87.2% ₹9,121 Cr VST Industries 3,230 10.6% ₹2,046 Cr Elitecon International 483 1.6% ₹5,075 Cr NTC Industries 198 0.6% ₹116 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −9.7%; over a year −28.4%, against −31.9% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Godfrey Phillips India −1.3% −11.7% −32.9% −41.8% VST Industries −3.0% −7.6% −23.9% −33.7% Elitecon International −47.4% −59.5% – −97.6% NTC Industries +14.7% +5.0% – −37.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Godfrey Phillips India ₹26,682 Cr Marlboro (licence), Four Square cigarettes Jul–Sep 2026: revenue ₹4,198 Cr ( +157.2% ), operating profit ₹213 Cr ( −32.2% ), net profit ₹190 Cr ( −37.7% ). P/E 22.1×, ROE 20.6%, debt/equity 0.01, 1 year −32.9% . Open the company report VST Industries ₹3,230 Cr Charms, Charminar cigarettes Jul–Sep 2026: revenue ₹844 Cr ( +87.4% ), operating profit ₹43 Cr (–), net profit ₹41 Cr ( −30.7% ). P/E 12.5×, ROE 19.6%, debt/equity 0.00, 1 year −23.9% . Open the company report Elitecon International ₹483 Cr . Jul–Sep 2026: revenue ₹1,881 Cr ( +500.6% ), operating profit ₹−75 Cr (–), net profit ₹−73 Cr. P/E 3.3×, ROE 46.4%, debt/equity 0.81, 1 year –. Open the company report NTC Industries ₹198 Cr Cigarettes Jul–Sep 2026: revenue ₹27 Cr ( −9.5% ), operating profit ₹7 Cr (–), net profit ₹6 Cr ( +7.9% ). P/E 10.5×, ROE 9.3%, debt/equity 0.37, 1 year –. Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "More tax, lower volumes and illicit trade would show first.",
+     "text": "Risk Most exposed Why Taxes Companies here Budget Volumes Companies here Demand Illicit trade Companies here Share"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Volumes are the test after the tax rise cut ITC's cigarette net revenue 21%.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Cigarettes Pricing Taxes Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Why did revenue nearly triple? It now includes the excise duty; net sales fell. Where is ITC? In Diversified FMCG."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Excise duty on cigarettes A central tax per 1,000 sticks, levied from 1 Feb 2026 on top of 40% GST; it replaced the GST compensation cess and is included in gross revenue."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources ITC results, 2 Nov 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

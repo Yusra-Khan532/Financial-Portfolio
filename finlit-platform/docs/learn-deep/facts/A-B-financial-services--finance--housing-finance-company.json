@@ -1,0 +1,3516 @@
+{
+ "doc_id": "A-B-financial-services--finance--housing-finance-company",
+ "industry": "Finance",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T07:19:14+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Housing Finance Company",
+  "column": "basic_industry",
+  "value": "Housing Finance Company",
+  "industry": "Finance",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-financial-services--finance--housing-finance-company",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "tchfl",
+    "name": "Tata Capital Housing Finance Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Tata Capital Limited (100%, per ICRA, 19 Jun 2026), a Tata group company",
+    "what": "Lends for homes and against property, and to developers; registered with the National Housing Bank as a housing finance company since lending began in July 2009.",
+    "aliases": [
+     "Tata Capital Housing Finance",
+     "TCHFL"
+    ],
+    "site": null
+   },
+   {
+    "key": "abhfl",
+    "name": "Aditya Birla Housing Finance Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Aditya Birla Capital Limited (85.51%; Advent International entity Indriya Limited 14.29%, fully diluted, 30 Jun 2026, per ICRA); a step-down subsidiary of Grasim Industries",
+    "what": "Lends affordable and prime home loans, loans against property and construction finance; a non-deposit-taking housing finance company registered with the National Housing Bank.",
+    "aliases": [
+     "Aditya Birla Housing Finance",
+     "ABHFL"
+    ],
+    "site": null
+   },
+   {
+    "key": "icici_hfc",
+    "name": "ICICI Home Finance Company Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "ICICI Bank Limited (wholly owned, per ICRA, 8 May 2026)",
+    "what": "Lends home loans, loans against property and construction finance; a housing finance company registered with the National Housing Bank.",
+    "aliases": [
+     "ICICI Home Finance",
+     "ICICI HFC"
+    ],
+    "site": null
+   },
+   {
+    "key": "iifl_home",
+    "name": "IIFL Home Finance Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": null,
+    "what": "A housing finance company of the IIFL group, registered with the National Housing Bank.",
+    "aliases": [
+     "IIFL Home Finance"
+    ],
+    "site": null
+   },
+   {
+    "key": "truhome",
+    "name": "Truhome Finance Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A housing finance company registered with the National Housing Bank, formerly Shriram Housing Finance.",
+    "aliases": [
+     "Truhome Finance"
+    ],
+    "site": null
+   },
+   {
+    "key": "sundaram_home",
+    "name": "Sundaram Home Finance Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": null,
+    "what": "A housing finance company of the Sundaram Finance group, registered with the National Housing Bank.",
+    "aliases": [
+     "Sundaram Home Finance"
+    ],
+    "site": null
+   },
+   {
+    "key": "hinduja_housing",
+    "name": "Hinduja Housing Finance Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": null,
+    "what": "A housing finance company of the Hinduja group, registered with the National Housing Bank.",
+    "aliases": [
+     "Hinduja Housing Finance"
+    ],
+    "site": null
+   },
+   {
+    "key": "smfg_home",
+    "name": "SMFG India Home Finance Company Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": null,
+    "what": "A housing finance company of Japan's Sumitomo Mitsui group, registered with the National Housing Bank.",
+    "aliases": [
+     "SMFG India Home Finance"
+    ],
+    "site": null
+   },
+   {
+    "key": "vastu",
+    "name": "Vastu Housing Finance Corporation Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A housing finance company registered with the National Housing Bank that lends affordable home loans.",
+    "aliases": [
+     "Vastu Housing Finance"
+    ],
+    "site": null
+   },
+   {
+    "key": "mahindra_rural",
+    "name": "Mahindra Rural Housing Finance Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": null,
+    "what": "A housing finance company of the Mahindra group, registered with the National Housing Bank, lending for homes in rural and semi-urban India.",
+    "aliases": [
+     "Mahindra Rural Housing Finance"
+    ],
+    "site": null
+   },
+   {
+    "key": "godrej_housing",
+    "name": "Godrej Housing Finance Limited",
+    "cin": null,
+    "basic_industry": "Housing Finance Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": null,
+    "what": "A housing finance company of the Godrej group, registered with the National Housing Bank.",
+    "aliases": [
+     "Godrej Housing Finance"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "tchfl",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹87,799.47 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 87799.47,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "4 Tata Capital Housing Finance Limited 87,799.47"
+   },
+   {
+    "company": "abhfl",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹45,029.62 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 45029.62,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "5 Aditya Birla Housing Finance Limited 45,029.62"
+   },
+   {
+    "company": "icici_hfc",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹34,401.20 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 34401.2,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "7 ICICI Home Finance Company Limited 34,401.20"
+   },
+   {
+    "company": "iifl_home",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹31,444.04 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 31444.04,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "8 IIFL Home Finance Limited 31,444.04"
+   },
+   {
+    "company": "truhome",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹19,557.03 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 19557.03,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "11 Truhome Finance Limited 19,557.03"
+   },
+   {
+    "company": "sundaram_home",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹17,937.70 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 17937.7,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "12 Sundaram Home Finance Limited 17,937.70"
+   },
+   {
+    "company": "hinduja_housing",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹13,063.38 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 13063.38,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "15 Hinduja Housing Finance Limited 13,063.38"
+   },
+   {
+    "company": "smfg_home",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹12,048.66 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 12048.66,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "16 SMFG India Home Finance Company Limited 12,048.66"
+   },
+   {
+    "company": "vastu",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹10,372.55 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 10372.55,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "18 Vastu Housing Finance Corporation Limited 10,372.55"
+   },
+   {
+    "company": "mahindra_rural",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹9,584.78 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 9584.78,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "21 Mahindra Rural Housing Finance Limited 9,584.78"
+   },
+   {
+    "company": "godrej_housing",
+    "measure": "total_assets",
+    "label": "Asset size, 31 Mar 2026 (₹8,840.92 crore, provisional)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 8840.92,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 1,
+    "quote": "22 Godrej Housing Finance Limited 8,840.92"
+   },
+   {
+    "company": "tchfl",
+    "measure": "total_income",
+    "label": "Total income, standalone, FY26 (₹8,639 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 8639,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143699",
+    "page": 4,
+    "quote": "Total income 5,189 6,975 8,639 18,198 28,370 31,583"
+   },
+   {
+    "company": "tchfl",
+    "measure": "net_profit",
+    "label": "Profit after tax (reported), standalone, FY26 (₹1,836 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1836,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143699",
+    "page": 4,
+    "quote": "Profit after tax (reported) 1,148 1,499 1,836 3,327 3,655 4,891"
+   },
+   {
+    "company": "tchfl",
+    "measure": "aum",
+    "label": "Net assets under management, 31 Mar 2026 (₹86,653 crore)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 86653,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143699",
+    "page": 4,
+    "quote": "had net AUM of Rs. 86,653 crore as on March 31, 2026"
+   },
+   {
+    "company": "tchfl",
+    "measure": "gross_stage3_pct",
+    "label": "Gross stage 3, FY26 (0.7%)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 0.7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143699",
+    "page": 4,
+    "quote": "Gross stage 3 0.9% 0.8% 0.7% 1.5% 1.9% 2.0%"
+   },
+   {
+    "company": "abhfl",
+    "measure": "total_income",
+    "label": "Total income, FY26 (₹4,066 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 4066,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146203",
+    "page": 6,
+    "quote": "Total income 2,656 4,066 1,256"
+   },
+   {
+    "company": "abhfl",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26 (₹647 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 647,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146203",
+    "page": 6,
+    "quote": "PAT 323 647 233"
+   },
+   {
+    "company": "abhfl",
+    "measure": "aum",
+    "label": "Assets under management, 30 Jun 2026 (₹51,833 crore)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 51833,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146203",
+    "page": 3,
+    "quote": "ABHFL’s AUM increased sharply by 49.8% YoY to Rs. 51,833 crore as on June 30, 2026"
+   },
+   {
+    "company": "abhfl",
+    "measure": "gross_stage3_pct",
+    "label": "Gross stage 3, FY26 (0.4%)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 0.4,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146203",
+    "page": 6,
+    "quote": "Gross stage 3 0.7% 0.4% 0.4%"
+   },
+   {
+    "company": "icici_hfc",
+    "measure": "total_income",
+    "label": "Total income, standalone, FY26 (₹4,064 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 4064,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142927",
+    "page": 4,
+    "quote": "Total income 3,450 4,064"
+   },
+   {
+    "company": "icici_hfc",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, FY26 (₹860 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 860,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142927",
+    "page": 4,
+    "quote": "Profit after tax 744 860"
+   },
+   {
+    "company": "icici_hfc",
+    "measure": "aum",
+    "label": "Assets under management, 31 Mar 2026 (₹47,823 crore)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 47823,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142927",
+    "page": 4,
+    "quote": "ICICI HFC’s AUM stood at Rs. 47,823 crore as on March 31, 2026"
+   },
+   {
+    "company": "icici_hfc",
+    "measure": "gross_stage3_pct",
+    "label": "Gross stage 3, FY26 (1.39%)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1.39,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142927",
+    "page": 4,
+    "quote": "Gross stage 3 1.52% 1.39%"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "hfc_count",
+    "label": "Housing finance companies on NHB's list, 31 Mar 2026 (91)",
+    "period": "31 Mar 2026",
+    "value": 91,
+    "unit": "companies",
+    "source_kind": "regulator_table",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+    "page": 3,
+    "quote": "91 Swarna Pragati Housing Microfinance Private Limited 16.16"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 20,
+  "companies_100cr_plus": 13,
+  "total_value_cr": 204692,
+  "total_value_text": "2,04,692",
+  "top5_share_pct": 77.8,
+  "top10_share_pct": 98.5,
+  "median_pe": 9.9,
+  "median_pb": 1.5,
+  "median_roe": 13.1,
+  "median_roce": 9.3,
+  "median_operating_margin": 81.6,
+  "median_sales_cagr": 19.5,
+  "median_profit_cagr": 19.4,
+  "median_return_1y": -19.4,
+  "median_dividend_yield": 0.7,
+  "median_debt_to_equity": null,
+  "median_pe_ttm": 11.2,
+  "with_pe_ttm": 9,
+  "rose_1y": 2,
+  "fell_1y": 11,
+  "with_return_1y": 13,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 12,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 13,
+   "revenue": [
+    17843.9,
+    18024.0,
+    17435.7,
+    17898.6,
+    18711.8
+   ],
+   "net_profit": [
+    3913.1,
+    3974.1,
+    -4044.2,
+    4145.0,
+    4370.1
+   ],
+   "revenue_text": [
+    "17,844",
+    "18,024",
+    "17,436",
+    "17,899",
+    "18,712"
+   ],
+   "net_profit_text": [
+    "3,913",
+    "3,974",
+    "−4,044",
+    "4,145",
+    "4,370"
+   ],
+   "revenue_yoy_pct": 4.9,
+   "revenue_qoq_pct": 4.5,
+   "net_profit_yoy_pct": 11.7,
+   "net_profit_qoq_pct": 5.4,
+   "op_margin_pct": [
+    89.0,
+    89.6,
+    72.6,
+    92.2,
+    91.7
+   ]
+  },
+  "quarter_profit_grew": 9,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "BAJAJHFL",
+   "isin": "INE377Y01014",
+   "name": "Bajaj Housing Finance Ltd",
+   "market_cap": 65883.77,
+   "pe": 23.45,
+   "pb": 2.74,
+   "roe": 11.68,
+   "roce": 7.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 25.31,
+   "profit_cagr": 26.73,
+   "operating_margin": 91.16,
+   "return_1y": -16.46,
+   "ret_3m": -4.45,
+   "ret_6m": -7.83,
+   "pct_from_high": 19.59,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "65,884",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 2806.33,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.48,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 32.2
+  },
+  {
+   "symbol": "LICHSGFIN",
+   "isin": "INE115A01026",
+   "name": "LIC Housing Finance Ltd",
+   "market_cap": 31119.84,
+   "pe": 5.36,
+   "pb": 0.72,
+   "roe": 13.44,
+   "roce": 8.5,
+   "dividend_yield": 1.77,
+   "debt_to_equity": null,
+   "sales_cagr": 7.72,
+   "profit_cagr": 15.38,
+   "operating_margin": 94.78,
+   "return_1y": 7.61,
+   "ret_3m": 1.97,
+   "ret_6m": 7.11,
+   "pct_from_high": 9.58,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "31,120",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 5895.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.28,
+   "pe_stored_vs_ttm_pct": 1.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.2
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "isin": "INE572E01012",
+   "name": "PNB Housing Finance Ltd",
+   "market_cap": 28972.71,
+   "pe": 12.32,
+   "pb": 1.43,
+   "roe": 11.61,
+   "roce": 9.88,
+   "dividend_yield": 0.72,
+   "debt_to_equity": null,
+   "sales_cagr": 2.26,
+   "profit_cagr": 19.76,
+   "operating_margin": 92.3,
+   "return_1y": 23.96,
+   "ret_3m": -1.96,
+   "ret_6m": 10.66,
+   "pct_from_high": 9.36,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "28,973",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 2350.04,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.33,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.2
+  },
+  {
+   "symbol": "AADHARHFC",
+   "isin": "INE883F01010",
+   "name": "Aadhar Housing Finance Ltd",
+   "market_cap": 17437.09,
+   "pe": 14.67,
+   "pb": 2.11,
+   "roe": 14.42,
+   "roce": 10.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 21.59,
+   "profit_cagr": 26.24,
+   "operating_margin": 75.12,
+   "return_1y": -17.21,
+   "ret_3m": -13.84,
+   "ret_6m": -18.23,
+   "pct_from_high": 29.35,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "17,437",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 1182.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.74,
+   "pe_stored_vs_ttm_pct": -0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.5
+  },
+  {
+   "symbol": "SAMMAANCAP",
+   "isin": "INE148I01020",
+   "name": "Sammaan Capital Ltd",
+   "market_cap": 15862.13,
+   "pe": null,
+   "pb": 0.76,
+   "roe": -37.19,
+   "roce": -4.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -3.83,
+   "profit_cagr": null,
+   "operating_margin": 47.4,
+   "return_1y": -11.66,
+   "ret_3m": -11.93,
+   "ret_6m": -27.32,
+   "pct_from_high": 34.12,
+   "sector": "Financial Services",
+   "market_cap_text": "15,862",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": -7231.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.7
+  },
+  {
+   "symbol": "CANFINHOME",
+   "isin": "INE477A01020",
+   "name": "Can Fin Homes Ltd",
+   "market_cap": 9908.03,
+   "pe": 8.59,
+   "pb": 1.54,
+   "roe": 17.97,
+   "roce": 8.79,
+   "dividend_yield": 2.02,
+   "debt_to_equity": null,
+   "sales_cagr": 15.87,
+   "profit_cagr": 18.94,
+   "operating_margin": 91.55,
+   "return_1y": -19.42,
+   "ret_3m": -4.42,
+   "ret_6m": -15.8,
+   "pct_from_high": 23.29,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "9,908",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 1152.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.59,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.8
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "isin": "INE481N01025",
+   "name": "Home First Finance Company India Ltd",
+   "market_cap": 9410.64,
+   "pe": 15.26,
+   "pb": 2.03,
+   "roe": 13.28,
+   "roce": 9.53,
+   "dividend_yield": 0.57,
+   "debt_to_equity": null,
+   "sales_cagr": 32.04,
+   "profit_cagr": 40.09,
+   "operating_margin": 77.81,
+   "return_1y": -23.51,
+   "ret_3m": -23.14,
+   "ret_6m": -20.44,
+   "pct_from_high": 31.45,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "9,411",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.6
+  },
+  {
+   "symbol": "AAVAS",
+   "isin": "INE216P01012",
+   "name": "Aavas Financiers Ltd",
+   "market_cap": 8607.4,
+   "pe": 12.21,
+   "pb": 1.59,
+   "roe": 13.05,
+   "roce": 9.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 19.46,
+   "profit_cagr": 17.73,
+   "operating_margin": 72.36,
+   "return_1y": -25.43,
+   "ret_3m": -15.5,
+   "ret_6m": -26.04,
+   "pct_from_high": 29.86,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "8,607",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 704.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.22,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.2
+  },
+  {
+   "symbol": "APTUS",
+   "isin": "INE852O01025",
+   "name": "Aptus Value Housing Finance India Ltd",
+   "market_cap": 8213.62,
+   "pe": 8.01,
+   "pb": 1.5,
+   "roe": 18.76,
+   "roce": 14.08,
+   "dividend_yield": 2.74,
+   "debt_to_equity": null,
+   "sales_cagr": 28.85,
+   "profit_cagr": 26.34,
+   "operating_margin": 81.63,
+   "return_1y": -41.95,
+   "ret_3m": -30.92,
+   "ret_6m": -39.8,
+   "pct_from_high": 46.9,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "8,214",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 1025.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.01,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.0
+  },
+  {
+   "symbol": "INDIASHLTR",
+   "isin": "INE922K01024",
+   "name": "India Shelter Finance Corporation Ltd",
+   "market_cap": 6217.68,
+   "pe": 11.22,
+   "pb": 1.82,
+   "roe": 16.25,
+   "roce": 11.47,
+   "dividend_yield": 1.76,
+   "debt_to_equity": null,
+   "sales_cagr": 37.86,
+   "profit_cagr": 48.26,
+   "operating_margin": 70.95,
+   "return_1y": -31.55,
+   "ret_3m": -16.49,
+   "ret_6m": -25.88,
+   "pct_from_high": 33.64,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "6,218",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 552.65,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.25,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.0
+  },
+  {
+   "symbol": "REPCOHOME",
+   "isin": "INE612J01015",
+   "name": "Repco Home Finance Ltd",
+   "market_cap": 2039.52,
+   "pe": 4.33,
+   "pb": 0.5,
+   "roe": 11.48,
+   "roce": 9.27,
+   "dividend_yield": 3.06,
+   "debt_to_equity": null,
+   "sales_cagr": 5.46,
+   "profit_cagr": 9.63,
+   "operating_margin": 86.08,
+   "return_1y": -14.2,
+   "ret_3m": -5.24,
+   "ret_6m": -7.61,
+   "pct_from_high": 25.91,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "2,040",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "GICHSGFIN",
+   "isin": "INE289B01019",
+   "name": "GIC Housing Finance Ltd",
+   "market_cap": 658.94,
+   "pe": 4.04,
+   "pb": 0.31,
+   "roe": 7.66,
+   "roce": 7.87,
+   "dividend_yield": 3.68,
+   "debt_to_equity": null,
+   "sales_cagr": -1.5,
+   "profit_cagr": -2.81,
+   "operating_margin": 82.33,
+   "return_1y": -23.56,
+   "ret_3m": -9.55,
+   "ret_6m": -20.33,
+   "pct_from_high": 33.46,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "659",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "SRGHFL",
+   "isin": "INE559N01010",
+   "name": "SRG Housing Finance Ltd",
+   "market_cap": 132.85,
+   "pe": 3.88,
+   "pb": 0.45,
+   "roe": 11.51,
+   "roce": 10.87,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 22.05,
+   "profit_cagr": 11.52,
+   "operating_margin": 60.23,
+   "return_1y": -68.51,
+   "ret_3m": -34.0,
+   "ret_6m": -69.54,
+   "pct_from_high": 75.63,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "133",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 34.18,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 3.89,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "RHFL",
+   "isin": "INE217K01011",
+   "name": "Reliance Home Finance Ltd",
+   "market_cap": 70.33,
+   "pe": 2.9,
+   "pb": null,
+   "roe": null,
+   "roce": -84.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -83.08,
+   "profit_cagr": null,
+   "operating_margin": -1447.71,
+   "return_1y": -50.51,
+   "ret_3m": -16.67,
+   "ret_6m": -34.39,
+   "pct_from_high": 53.67,
+   "sector": "Housing Finance Company",
+   "market_cap_text": "70",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 24.17,
+   "ttm_quarters": [
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "pe_ttm": 2.91,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "523465",
+   "isin": "INE969D01012",
+   "name": "Ind Bank Housing Ltd",
+   "market_cap": 47.94,
+   "pe": 12.26,
+   "pb": null,
+   "roe": null,
+   "roce": 17.41,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 7.21,
+   "profit_cagr": -14.09,
+   "operating_margin": 67.74,
+   "return_1y": 22.17,
+   "ret_3m": -9.41,
+   "ret_6m": -1.48,
+   "pct_from_high": 23.17,
+   "sector": "Financial Services",
+   "market_cap_text": "48",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 3.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.26,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "530979",
+   "isin": "INE274E01015",
+   "name": "India Home Loan Ltd",
+   "market_cap": 43.03,
+   "pe": 502.17,
+   "pb": 1.04,
+   "roe": 0.2,
+   "roce": 6.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -13.82,
+   "profit_cagr": -38.79,
+   "operating_margin": 50.54,
+   "return_1y": -17.56,
+   "ret_3m": -6.43,
+   "ret_6m": -4.23,
+   "pct_from_high": 23.53,
+   "sector": "Financial Services",
+   "market_cap_text": "43",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 0.08,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 537.88,
+   "pe_stored_vs_ttm_pct": -6.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539017",
+   "isin": null,
+   "name": "Star Housing Finance Ltd",
+   "market_cap": 26.0,
+   "pe": 8.16,
+   "pb": 0.39,
+   "roe": 4.53,
+   "roce": 11.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 42.23,
+   "profit_cagr": 17.1,
+   "operating_margin": 61.63,
+   "return_1y": -66.08,
+   "ret_3m": -18.24,
+   "ret_6m": -48.16,
+   "pct_from_high": 78.76,
+   "sector": "Financial Services",
+   "market_cap_text": "26",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "511533",
+   "isin": "INE135C01012",
+   "name": "Sahara Housingfina Corporation Ltd",
+   "market_cap": 24.23,
+   "pe": 48.97,
+   "pb": 0.46,
+   "roe": 0.94,
+   "roce": 2.79,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -10.83,
+   "profit_cagr": -30.31,
+   "operating_margin": 27.61,
+   "return_1y": -16.52,
+   "ret_3m": -11.3,
+   "ret_6m": -13.18,
+   "pct_from_high": 36.48,
+   "sector": "Financial Services",
+   "market_cap_text": "24",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "530537",
+   "isin": "INE948I01015",
+   "name": "Manraj Housing Finance Ltd",
+   "market_cap": 16.08,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -1.03,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -29.52,
+   "profit_cagr": null,
+   "operating_margin": -466.67,
+   "return_1y": -42.41,
+   "ret_3m": -5.38,
+   "ret_6m": null,
+   "pct_from_high": 33.85,
+   "sector": "Financial Services",
+   "market_cap_text": "16",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": -0.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "509650",
+   "isin": "INE083O01019",
+   "name": "Hindustan Housing Co Ltd",
+   "market_cap": 0.09,
+   "pe": 0.04,
+   "pb": 0.0,
+   "roe": 3.3,
+   "roce": 3.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 5.46,
+   "profit_cagr": 14.78,
+   "operating_margin": 37.69,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Financial Services",
+   "market_cap_text": "0",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 2.25,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 0.04,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "BAJAJHFL",
+   "name": "Bajaj Housing Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2754.8,
+    2885.9,
+    2902.6,
+    3063.0,
+    3250.6
+   ],
+   "operating_profit": [
+    2502.2,
+    2623.1,
+    2640.3,
+    2830.1,
+    2989.2
+   ],
+   "net_profit": [
+    643.0,
+    664.9,
+    669.2,
+    715.3,
+    757.0
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.0,
+    0.5
+   ],
+   "total_income": [
+    2755.0,
+    2886.0,
+    2902.7,
+    3063.1,
+    3251.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.0,
+   "revenue_qoq_pct": 6.1,
+   "net_profit_yoy_pct": 17.7,
+   "op_margin_pct": [
+    90.8,
+    90.9,
+    91.0,
+    92.4,
+    92.0
+   ],
+   "revenue_text": [
+    "2,755",
+    "2,886",
+    "2,903",
+    "3,063",
+    "3,251"
+   ],
+   "net_profit_text": [
+    "643",
+    "665",
+    "669",
+    "715",
+    "757"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "2,755",
+    "2,886",
+    "2,903",
+    "3,063",
+    "3,251"
+   ],
+   "total_income_yoy_pct": 18.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5665,
+    7617,
+    9576,
+    11147
+   ],
+   "net_profit_yearly": [
+    1258,
+    1731,
+    2163,
+    2560
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    8790,
+    10137
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    91.8,
+    90.9
+   ],
+   "ttm_net_profit": 2806.33,
+   "pe_ttm": 23.48
+  },
+  {
+   "symbol": "LICHSGFIN",
+   "name": "LIC Housing Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7179.2,
+    7208.9,
+    7211.9,
+    7082.6,
+    7194.2
+   ],
+   "operating_profit": [
+    6728.9,
+    6730.6,
+    6748.5,
+    6872.6,
+    6971.2
+   ],
+   "net_profit": [
+    1349.2,
+    1398.0,
+    1492.5,
+    1498.8,
+    1506.5
+   ],
+   "other_income": [
+    0.5,
+    5.4,
+    0.1,
+    3.0,
+    0.2
+   ],
+   "total_income": [
+    7179.8,
+    7214.3,
+    7212.0,
+    7085.6,
+    7194.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.2,
+   "revenue_qoq_pct": 1.6,
+   "net_profit_yoy_pct": 11.7,
+   "op_margin_pct": [
+    93.7,
+    93.4,
+    93.6,
+    97.0,
+    96.9
+   ],
+   "revenue_text": [
+    "7,179",
+    "7,209",
+    "7,212",
+    "7,083",
+    "7,194"
+   ],
+   "net_profit_text": [
+    "1,349",
+    "1,398",
+    "1,493",
+    "1,499",
+    "1,506"
+   ],
+   "other_income_text": [
+    "1",
+    "5",
+    "0",
+    "3",
+    "0"
+   ],
+   "total_income_text": [
+    "7,180",
+    "7,214",
+    "7,212",
+    "7,086",
+    "7,194"
+   ],
+   "total_income_yoy_pct": 0.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    19974,
+    22714,
+    27277,
+    28110,
+    28837
+   ],
+   "net_profit_yearly": [
+    2286,
+    2891,
+    4763,
+    5442,
+    5604
+   ],
+   "operating_profit_yearly": [
+    16963,
+    19750,
+    24518,
+    26501,
+    26986
+   ],
+   "op_margin_yearly_pct": [
+    84.9,
+    87.0,
+    89.9,
+    94.3,
+    93.6
+   ],
+   "revenue_cagr_4y_pct": 9.6,
+   "ttm_net_profit": 5895.86,
+   "pe_ttm": 5.28
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "name": "PNB Housing Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2127.9,
+    2119.0,
+    2181.5,
+    2263.4,
+    2423.2
+   ],
+   "operating_profit": [
+    2040.3,
+    1935.8,
+    2129.5,
+    2071.5,
+    2227.2
+   ],
+   "net_profit": [
+    581.6,
+    520.4,
+    655.8,
+    557.3,
+    616.5
+   ],
+   "other_income": [
+    2.7,
+    1.6,
+    -9.6,
+    1.9,
+    0.8
+   ],
+   "total_income": [
+    2130.6,
+    2120.7,
+    2171.9,
+    2265.4,
+    2423.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.9,
+   "revenue_qoq_pct": 7.1,
+   "net_profit_yoy_pct": 6.0,
+   "op_margin_pct": [
+    95.9,
+    91.4,
+    97.6,
+    91.5,
+    91.9
+   ],
+   "revenue_text": [
+    "2,128",
+    "2,119",
+    "2,182",
+    "2,263",
+    "2,423"
+   ],
+   "net_profit_text": [
+    "582",
+    "520",
+    "656",
+    "557",
+    "617"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "−10",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "2,131",
+    "2,121",
+    "2,172",
+    "2,265",
+    "2,424"
+   ],
+   "total_income_yoy_pct": 13.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6196,
+    6527,
+    7050,
+    7665,
+    8505
+   ],
+   "net_profit_yearly": [
+    836,
+    1046,
+    1508,
+    1936,
+    2291
+   ],
+   "operating_profit_yearly": [
+    5197,
+    5309,
+    6259,
+    7067,
+    8037
+   ],
+   "op_margin_yearly_pct": [
+    83.9,
+    81.3,
+    88.8,
+    92.2,
+    94.5
+   ],
+   "revenue_cagr_4y_pct": 8.2,
+   "ttm_net_profit": 2350.04,
+   "pe_ttm": 12.33
+  },
+  {
+   "symbol": "AADHARHFC",
+   "name": "Aadhar Housing Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    897.1,
+    942.7,
+    984.6,
+    992.9,
+    1047.8
+   ],
+   "operating_profit": [
+    689.5,
+    729.2,
+    744.2,
+    744.8,
+    795.8
+   ],
+   "net_profit": [
+    266.5,
+    281.2,
+    310.9,
+    282.4,
+    308.3
+   ],
+   "other_income": [
+    2.1,
+    1.1,
+    8.0,
+    4.3,
+    0.1
+   ],
+   "total_income": [
+    899.3,
+    943.8,
+    992.5,
+    997.2,
+    1047.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.8,
+   "revenue_qoq_pct": 5.5,
+   "net_profit_yoy_pct": 15.7,
+   "op_margin_pct": [
+    76.9,
+    77.3,
+    75.6,
+    75.0,
+    75.9
+   ],
+   "revenue_text": [
+    "897",
+    "943",
+    "985",
+    "993",
+    "1,048"
+   ],
+   "net_profit_text": [
+    "266",
+    "281",
+    "311",
+    "282",
+    "308"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "8",
+    "4",
+    "0"
+   ],
+   "total_income_text": [
+    "899",
+    "944",
+    "993",
+    "997",
+    "1,048"
+   ],
+   "total_income_yoy_pct": 16.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2043,
+    2587,
+    3108,
+    3673
+   ],
+   "net_profit_yearly": [
+    545,
+    750,
+    912,
+    1096
+   ],
+   "operating_profit_yearly": [
+    null,
+    1967,
+    2371,
+    2804
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    76.0,
+    76.3,
+    76.3
+   ],
+   "ttm_net_profit": 1182.8,
+   "pe_ttm": 14.74
+  },
+  {
+   "symbol": "SAMMAANCAP",
+   "name": "Sammaan Capital Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2250.6,
+    2157.5,
+    1357.7,
+    1651.9,
+    1850.0
+   ],
+   "operating_profit": [
+    1722.3,
+    1897.5,
+    -1897.5,
+    1650.5,
+    1743.5
+   ],
+   "net_profit": [
+    308.5,
+    314.1,
+    -8101.4,
+    243.3,
+    312.3
+   ],
+   "other_income": [
+    9.9,
+    0.3,
+    3.7,
+    30.9,
+    0.9
+   ],
+   "total_income": [
+    2260.5,
+    2157.9,
+    1361.3,
+    1682.8,
+    1850.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -17.8,
+   "revenue_qoq_pct": 12.0,
+   "net_profit_yoy_pct": 1.3,
+   "op_margin_pct": [
+    76.5,
+    87.9,
+    -139.8,
+    99.9,
+    94.2
+   ],
+   "revenue_text": [
+    "2,251",
+    "2,158",
+    "1,358",
+    "1,652",
+    "1,850"
+   ],
+   "net_profit_text": [
+    "308",
+    "314",
+    "−8,101",
+    "243",
+    "312"
+   ],
+   "other_income_text": [
+    "10",
+    "0",
+    "4",
+    "31",
+    "1"
+   ],
+   "total_income_text": [
+    "2,261",
+    "2,158",
+    "1,361",
+    "1,683",
+    "1,851"
+   ],
+   "total_income_yoy_pct": -18.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8983,
+    8719,
+    8475,
+    8623,
+    8166
+   ],
+   "net_profit_yearly": [
+    1178,
+    1130,
+    1214,
+    -1807,
+    -7145
+   ],
+   "operating_profit_yearly": [
+    7864,
+    7319,
+    6890,
+    2439,
+    3397
+   ],
+   "op_margin_yearly_pct": [
+    87.5,
+    83.9,
+    81.3,
+    28.3,
+    41.6
+   ],
+   "revenue_cagr_4y_pct": -2.4,
+   "ttm_net_profit": -7231.69,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CANFINHOME",
+   "name": "Can Fin Homes Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1049.5,
+    1072.8,
+    1073.7,
+    1096.2,
+    1130.8
+   ],
+   "operating_profit": [
+    974.1,
+    987.6,
+    990.5,
+    1000.6,
+    1044.0
+   ],
+   "net_profit": [
+    251.4,
+    264.8,
+    345.7,
+    267.8,
+    274.6
+   ],
+   "other_income": [
+    0.0,
+    0.3,
+    1.6,
+    0.2,
+    0.4
+   ],
+   "total_income": [
+    1049.5,
+    1073.2,
+    1075.2,
+    1096.3,
+    1131.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.7,
+   "revenue_qoq_pct": 3.2,
+   "net_profit_yoy_pct": 9.2,
+   "op_margin_pct": [
+    92.8,
+    92.1,
+    92.3,
+    91.3,
+    92.3
+   ],
+   "revenue_text": [
+    "1,049",
+    "1,073",
+    "1,074",
+    "1,096",
+    "1,131"
+   ],
+   "net_profit_text": [
+    "251",
+    "265",
+    "346",
+    "268",
+    "275"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "2",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1,049",
+    "1,073",
+    "1,075",
+    "1,096",
+    "1,131"
+   ],
+   "total_income_yoy_pct": 7.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1988,
+    2742,
+    3523,
+    3878,
+    4216
+   ],
+   "net_profit_yearly": [
+    471,
+    621,
+    751,
+    857,
+    1086
+   ],
+   "operating_profit_yearly": [
+    1798,
+    2536,
+    3200,
+    3577,
+    3882
+   ],
+   "op_margin_yearly_pct": [
+    90.4,
+    92.5,
+    90.8,
+    92.2,
+    92.1
+   ],
+   "revenue_cagr_4y_pct": 20.7,
+   "ttm_net_profit": 1152.88,
+   "pe_ttm": 8.59
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "name": "Home First Finance Company India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AAVAS",
+   "name": "Aavas Financiers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    667.0,
+    674.2,
+    714.7,
+    708.7,
+    736.3
+   ],
+   "operating_profit": [
+    497.1,
+    504.5,
+    516.0,
+    523.4,
+    552.6
+   ],
+   "net_profit": [
+    163.9,
+    170.1,
+    181.7,
+    171.3,
+    181.5
+   ],
+   "other_income": [
+    0.4,
+    0.4,
+    0.1,
+    0.4,
+    0.5
+   ],
+   "total_income": [
+    667.5,
+    674.6,
+    714.8,
+    709.1,
+    736.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.4,
+   "revenue_qoq_pct": 3.9,
+   "net_profit_yoy_pct": 10.7,
+   "op_margin_pct": [
+    74.5,
+    74.8,
+    72.2,
+    73.9,
+    75.1
+   ],
+   "revenue_text": [
+    "667",
+    "674",
+    "715",
+    "709",
+    "736"
+   ],
+   "net_profit_text": [
+    "164",
+    "170",
+    "182",
+    "171",
+    "182"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "667",
+    "675",
+    "715",
+    "709",
+    "737"
+   ],
+   "total_income_yoy_pct": 10.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1304,
+    1608,
+    2018,
+    2355,
+    2683
+   ],
+   "net_profit_yearly": [
+    357,
+    430,
+    491,
+    574,
+    655
+   ],
+   "operating_profit_yearly": [
+    955,
+    1167,
+    1483,
+    1773,
+    1977
+   ],
+   "op_margin_yearly_pct": [
+    73.2,
+    72.6,
+    73.5,
+    75.3,
+    73.7
+   ],
+   "revenue_cagr_4y_pct": 19.8,
+   "ttm_net_profit": 704.51,
+   "pe_ttm": 12.22
+  },
+  {
+   "symbol": "APTUS",
+   "name": "Aptus Value Housing Finance India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    544.0,
+    568.5,
+    593.1,
+    600.3,
+    623.6
+   ],
+   "operating_profit": [
+    452.8,
+    469.7,
+    491.6,
+    491.9,
+    504.6
+   ],
+   "net_profit": [
+    226.6,
+    236.2,
+    260.9,
+    260.9,
+    267.4
+   ],
+   "other_income": [
+    9.7,
+    0.0,
+    0.0,
+    10.4,
+    11.1
+   ],
+   "total_income": [
+    553.7,
+    568.5,
+    593.1,
+    610.6,
+    634.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.6,
+   "revenue_qoq_pct": 3.9,
+   "net_profit_yoy_pct": 18.0,
+   "op_margin_pct": [
+    83.2,
+    82.6,
+    82.9,
+    81.9,
+    80.9
+   ],
+   "revenue_text": [
+    "544",
+    "569",
+    "593",
+    "600",
+    "624"
+   ],
+   "net_profit_text": [
+    "227",
+    "236",
+    "261",
+    "261",
+    "267"
+   ],
+   "other_income_text": [
+    "10",
+    "0",
+    "0",
+    "10",
+    "11"
+   ],
+   "total_income_text": [
+    "554",
+    "569",
+    "593",
+    "611",
+    "635"
+   ],
+   "total_income_yoy_pct": 14.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    815,
+    1093,
+    1365,
+    1750,
+    2245
+   ],
+   "net_profit_yearly": [
+    370,
+    503,
+    612,
+    751,
+    943
+   ],
+   "operating_profit_yearly": [
+    670,
+    901,
+    1139,
+    1479,
+    1873
+   ],
+   "op_margin_yearly_pct": [
+    82.2,
+    82.4,
+    83.4,
+    84.5,
+    83.4
+   ],
+   "revenue_cagr_4y_pct": 28.8,
+   "ttm_net_profit": 1025.46,
+   "pe_ttm": 8.01
+  },
+  {
+   "symbol": "INDIASHLTR",
+   "name": "India Shelter Finance Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    368.9,
+    389.5,
+    410.6,
+    432.4,
+    450.4
+   ],
+   "operating_profit": [
+    270.6,
+    276.6,
+    300.8,
+    309.3,
+    319.7
+   ],
+   "net_profit": [
+    121.8,
+    123.9,
+    140.1,
+    143.0,
+    145.6
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    368.9,
+    389.5,
+    410.7,
+    432.4,
+    450.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.1,
+   "revenue_qoq_pct": 4.2,
+   "net_profit_yoy_pct": 19.5,
+   "op_margin_pct": [
+    73.3,
+    71.0,
+    73.2,
+    71.5,
+    71.0
+   ],
+   "revenue_text": [
+    "369",
+    "390",
+    "411",
+    "432",
+    "450"
+   ],
+   "net_profit_text": [
+    "122",
+    "124",
+    "140",
+    "143",
+    "146"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "369",
+    "390",
+    "411",
+    "432",
+    "450"
+   ],
+   "total_income_yoy_pct": 22.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    584,
+    829,
+    1164,
+    1530
+   ],
+   "net_profit_yearly": [
+    155,
+    247,
+    377,
+    505
+   ],
+   "operating_profit_yearly": [
+    null,
+    585,
+    844,
+    1112
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    70.6,
+    72.5,
+    72.7
+   ],
+   "ttm_net_profit": 552.65,
+   "pe_ttm": 11.25
+  },
+  {
+   "symbol": "REPCOHOME",
+   "name": "Repco Home Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GICHSGFIN",
+   "name": "GIC Housing Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SRGHFL",
+   "name": "SRG Housing Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    41.7,
+    47.8,
+    50.5,
+    57.2,
+    54.0
+   ],
+   "operating_profit": [
+    25.1,
+    29.3,
+    31.2,
+    35.6,
+    35.1
+   ],
+   "net_profit": [
+    6.8,
+    8.2,
+    8.2,
+    9.2,
+    8.5
+   ],
+   "other_income": [
+    1.0,
+    0.6,
+    0.8,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    42.7,
+    48.5,
+    51.2,
+    57.3,
+    54.0
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 29.3,
+   "revenue_qoq_pct": -5.7,
+   "net_profit_yoy_pct": 24.9,
+   "op_margin_pct": [
+    60.1,
+    61.3,
+    61.9,
+    62.2,
+    65.0
+   ],
+   "revenue_text": [
+    "42",
+    "48",
+    "50",
+    "57",
+    "54"
+   ],
+   "net_profit_text": [
+    "7",
+    "8",
+    "8",
+    "9",
+    "8"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "43",
+    "48",
+    "51",
+    "57",
+    "54"
+   ],
+   "total_income_yoy_pct": 26.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    79,
+    91,
+    125,
+    152,
+    199
+   ],
+   "net_profit_yearly": [
+    20,
+    17,
+    21,
+    24,
+    32
+   ],
+   "operating_profit_yearly": [
+    57,
+    59,
+    81,
+    96,
+    123
+   ],
+   "op_margin_yearly_pct": [
+    72.0,
+    64.8,
+    64.8,
+    63.2,
+    61.9
+   ],
+   "revenue_cagr_4y_pct": 26.0,
+   "ttm_net_profit": 34.18,
+   "pe_ttm": 3.89
+  },
+  {
+   "symbol": "RHFL",
+   "name": "Reliance Home Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2024",
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "revenue": [
+    0.2,
+    0.2,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "operating_profit": [
+    -5.3,
+    -0.1,
+    -0.4,
+    -2.2,
+    -0.5
+   ],
+   "net_profit": [
+    -6.8,
+    -0.4,
+    27.2,
+    -1.9,
+    -0.7
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    6.7,
+    0.3,
+    0.0
+   ],
+   "total_income": [
+    0.2,
+    0.2,
+    6.7,
+    0.3,
+    0.0
+   ],
+   "latest_quarter": "Mar 2025",
+   "revenue_yoy_pct": -100.0,
+   "revenue_qoq_pct": -100.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -2944.4,
+    -50.0,
+    -1900.0,
+    -11100.0,
+    null
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−7",
+    "−0",
+    "27",
+    "−2",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "7",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "7",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -100.0,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    803,
+    291,
+    382,
+    1,
+    0
+   ],
+   "net_profit_yearly": [
+    -1520,
+    -5440,
+    5419,
+    -4,
+    24
+   ],
+   "operating_profit_yearly": [
+    -1118,
+    -6512,
+    9315,
+    -2,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    -139.2,
+    -2240.3,
+    2437.4,
+    -380.6,
+    -1463.6
+   ],
+   "revenue_cagr_4y_pct": -87.1,
+   "ttm_net_profit": 24.17,
+   "pe_ttm": 2.91
+  },
+  {
+   "symbol": "523465",
+   "name": "Ind Bank Housing Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.2,
+    0.2,
+    3.2,
+    0.3
+   ],
+   "operating_profit": [
+    -0.0,
+    0.1,
+    -0.0,
+    2.6,
+    -0.0
+   ],
+   "net_profit": [
+    -0.0,
+    0.1,
+    -0.0,
+    3.9,
+    -0.0
+   ],
+   "other_income": [],
+   "total_income": [
+    0.1,
+    0.2,
+    0.2,
+    3.2,
+    0.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 333.3,
+   "revenue_qoq_pct": -91.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -33.3,
+    35.3,
+    -9.5,
+    80.3,
+    -3.8
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "3",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "−0",
+    "4",
+    "−0"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "3",
+    "0"
+   ],
+   "total_income_yoy_pct": 333.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "net_profit_yearly": [
+    0,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -156.5,
+    -329.2,
+    -230.0,
+    -110.7,
+    -17.6
+   ],
+   "revenue_cagr_4y_pct": 22.0,
+   "ttm_net_profit": 3.91,
+   "pe_ttm": 12.26
+  },
+  {
+   "symbol": "530979",
+   "name": "India Home Loan Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.5,
+    3.3,
+    3.7,
+    2.5,
+    3.0
+   ],
+   "operating_profit": [
+    2.0,
+    1.9,
+    1.8,
+    1.3,
+    1.5
+   ],
+   "net_profit": [
+    0.1,
+    0.0,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    3.5,
+    3.3,
+    3.7,
+    2.5,
+    3.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -15.7,
+   "revenue_qoq_pct": 19.4,
+   "net_profit_yoy_pct": -85.7,
+   "op_margin_pct": [
+    56.9,
+    57.1,
+    48.9,
+    51.0,
+    50.5
+   ],
+   "revenue_text": [
+    "4",
+    "3",
+    "4",
+    "2",
+    "3"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "3",
+    "4",
+    "2",
+    "3"
+   ],
+   "total_income_yoy_pct": -12.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30,
+    22,
+    12,
+    14,
+    15
+   ],
+   "net_profit_yearly": [
+    2,
+    1,
+    -3,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    21,
+    13,
+    6,
+    8,
+    8
+   ],
+   "op_margin_yearly_pct": [
+    68.5,
+    59.9,
+    52.3,
+    60.1,
+    51.8
+   ],
+   "revenue_cagr_4y_pct": -16.2,
+   "ttm_net_profit": 0.08,
+   "pe_ttm": 537.88
+  },
+  {
+   "symbol": "539017",
+   "name": "Star Housing Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "511533",
+   "name": "Sahara Housingfina Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "530537",
+   "name": "Manraj Housing Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1
+   ],
+   "net_profit": [
+    -0.0,
+    -0.1,
+    -0.0,
+    -0.0,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.0,
+   "revenue_qoq_pct": 0.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -600.0,
+    -600.0,
+    -600.0,
+    -500.0,
+    -800.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 0.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -342.9,
+    -2100.0,
+    -271.4,
+    -38.9,
+    -1300.0
+   ],
+   "revenue_cagr_4y_pct": -13.1,
+   "ttm_net_profit": -0.2,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "509650",
+   "name": "Hindustan Housing Co Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.3,
+    1.5,
+    1.4,
+    1.5,
+    1.6
+   ],
+   "operating_profit": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "net_profit": [
+    0.5,
+    0.5,
+    0.4,
+    0.9,
+    0.5
+   ],
+   "other_income": [
+    0.4,
+    0.3,
+    0.2,
+    0.9,
+    0.4
+   ],
+   "total_income": [
+    1.7,
+    1.8,
+    1.6,
+    2.4,
+    1.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.8,
+   "revenue_qoq_pct": 6.0,
+   "net_profit_yoy_pct": 0.0,
+   "op_margin_pct": [
+    21.1,
+    21.4,
+    19.7,
+    20.8,
+    20.9
+   ],
+   "revenue_text": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "2"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_yoy_pct": 13.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5,
+    6,
+    6,
+    5,
+    6
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    28.4,
+    27.4,
+    28.8,
+    22.7,
+    20.8
+   ],
+   "revenue_cagr_4y_pct": 2.8,
+   "ttm_net_profit": 2.25,
+   "pe_ttm": 0.04
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "20 listed companies; FinLit covers 5, worth ₹1.59 lakh Cr. Revenue rose 4% and profit +11.2% in Jul–Sep 2026; Bajaj Housing's AUM grew 25%, LIC Housing's loans 5%. The median stock trades at 14.2× earnings and is down 13% in a year.",
+     "text": "Companies 20 5 with full data Total market value ₹1.59 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +11.2% 5 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 14.2× Companies with a profit Median 1-year move −13.0% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 11.2% on revenue up 3.7%: Bajaj Housing grew fastest, and the RBI raised the repo rate twice, to 6.00% on 4 Dec.",
+     "text": "16 Oct Bajaj Housing Finance : revenue ₹3,251 Cr (+18%); profit ₹757 Cr (+17.7%); AUM ₹1.58 lakh Cr (+25%); disbursements ₹19,930 Cr (+25%). 28 Oct PNB Housing Finance : profit ₹617 Cr (+6%); loan assets ₹95,079 Cr (+19%); disbursements ₹9,609 Cr (+60%); gross NPA i 0.91%. 30 Oct LIC Housing Finance : revenue ₹7,175 Cr (+1.4%); profit ₹1,509 Cr (+11.4%); loan book ₹3.26 lakh Cr (+5%); net interest margin i 2.58%. 4 Dec The RBI raised the repo rate by 0.5 point to 6.00%, after a 0.25-point rise in October. RBI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Lenders that specialise in home loans, loans against property and builder loans, regulated by the RBI and supervised by the National Housing Bank.",
+     "text": "LIC Housing Finance has the largest loan book among listed HFCs at ₹3.26 lakh Cr; Bajaj Housing Finance is the most valuable and grows fastest. PNB Housing Finance and Aadhar Housing Finance lend more to self-employed and lower-income buyers; Sammaan Capital (formerly Indiabulls Housing Finance) is rebuilding its retail lending. HFCs borrow from banks, bond markets and the NHB, so funding costs and the RBI's repo rate drive their margins. Who does what Company What it does Bajaj Housing Finance Home loans (Bajaj Finance group) LIC Housing Finance Home loans (LIC group) PNB Housing Finance Home loans, affordable and self-employed Aadhar Housing Finance Affordable home loans Sammaan Capital Formerly Indiabulls Housing Finance"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Prime home loans Bajaj Housing Finance , LIC Housing Finance ₹0.96 lakh Cr +5.1% ₹2,263 Cr +13.6% Mid-market and affordable PNB Housing Finance , Aadhar Housing Finance ₹0.48 lakh Cr +14.7% ₹925 Cr +9.1% Rebuilding Sammaan Capital ₹0.16 lakh Cr −17.8% ₹312 Cr +1.2% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Profit, Jul–Sep 2026 Loans or AUM Lending and quality Reported Bajaj Housing Finance ₹757 Cr, +17.7% AUM ₹1.58 lakh Cr, +25% Disbursements ₹19,930 Cr, +25% 16 Oct LIC Housing Finance ₹1,509 Cr, +11.4% Loans ₹3.26 lakh Cr, +5% Disbursements ₹18,127 Cr, +11%; margin 2.58% 30 Oct PNB Housing Finance ₹617 Cr, +6% Loans ₹95,079 Cr, +19% Disbursements ₹9,609 Cr, +60%; gross NPA 0.91% 28 Oct Aadhar Housing Finance ₹308 Cr, +15.7% AUM ₹32,643 Cr, +18% Disbursements ₹2,577 Cr, +22% 5 Nov Sammaan Capital ₹312 Cr, +1.2% (FinLit) AUM ₹59,188 Cr Disbursements ₹6,278 Cr, +62% on Apr–Jun 14 Nov Can Fin Homes ₹275 Cr, +9.2% (FinLit) Revenue +7.8% (FinLit) Salaried home loans; no sub-industry in FinLit FinLit Home First Finance ₹170 Cr, +29.1% (FinLit) Revenue +18.8% (FinLit) Affordable home loans; no sub-industry in FinLit FinLit Aavas Financiers ₹182 Cr, +10.7% (FinLit) Revenue +10.4% (FinLit) Affordable home loans; no sub-industry in FinLit FinLit Aptus Value Housing ₹267 Cr, +18.0% (FinLit) Revenue +14.6% (FinLit) Affordable loans in the south; no sub-industry in FinLit FinLit India Shelter Finance ₹146 Cr, +19.5% (FinLit) Revenue +22.1% (FinLit) Affordable home loans; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists housing lenders FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Individual home loans reached ₹40.07 lakh Cr in July 2026, up 9.6% in a year; HFCs held about 19%.",
+     "text": "Measure Latest Period What it tells you Individual home loans, all lenders ₹40.07 lakh Cr Jul 2026 Market size; +9.6% on Jul 2025 Held by HFCs ₹7.44 lakh Cr Jul 2026 About 19% of the total Repo rate 6.00% From 4 Dec 2026 Funding costs Inflation (CPI) 6.09% Oct 2026 Why rates are rising Bajaj Housing disbursements +25% Jul–Sep 2026 New lending Sources: National Housing Bank , provisional (growth worked out from its July 2025 total of ₹36.55 lakh Cr); RBI , 4 Dec 2026; MoSPI ; Bajaj Housing Finance."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "HFCs earn the spread between what they charge borrowers and what they pay to borrow; LIC Housing's margin was 2.58%.",
+     "text": "Spread. Interest earned minus funding cost, the net interest margin i ; banks compete hard on prime home loans. Mix. Loans against property, builder loans and affordable loans earn more than prime home loans. Credit costs. Provisions for bad loans; PNB Housing's gross NPA i was 0.91%. Growth. Disbursements today become interest income for years."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a housing finance company",
+     "lead": "Read loan growth, margin and bad loans first; the P/E comes after.",
+     "text": "Check What it tells you Loan or AUM growth Momentum Net interest margin i Spread Gross NPA i Asset quality Cost of funds Effect of rate rises Capital adequacy Room to grow Median P/E here is 14.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 5 stocks are above their 50-day average and 2 trade within 10% of their 52-week high; the median stock is 21.6% below its high and moved −7.2% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 2 of 5 11 Dec 2026 Within 10% of 52-week high 2 of 5 11 Dec 2026 Median from 52-week high −21.6% Latest price Median 3-month move −7.2% Weekly closes Value-weighted 3 months −4.5% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will rate rises squeeze margins? The RBI has raised the repo rate by 0.75 point since October, to 6.00%.",
+     "text": "Supporting Pressuring Home loans +9.6% (NHB, July) Repo rate up 0.75 point Bajaj Housing AUM +25% Banks competing on prime loans PNB Housing disbursements +60% Inflation 6.09% What would answer it: margins and disbursements in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 5 companies that reported, revenue rose 3.7% and net profit rose 11.2%. Profit grew at 5 of 5; the median company's sales grew 13.9%.",
+     "text": "Companies reported 5 of 5 Jul–Sep 2026 Revenue +3.7% ₹15,766 Cr combined Net profit +11.2% ₹3,501 Cr combined Company Revenue Revenue YoY Net profit Profit YoY Bajaj Housing Finance ₹3,251 Cr +18.0% ₹757 Cr +17.7% LIC Housing Finance ₹7,194 Cr +0.2% ₹1,506 Cr +11.7% PNB Housing Finance ₹2,423 Cr +13.9% ₹617 Cr +6.0% Aadhar Housing Finance ₹1,048 Cr +16.8% ₹308 Cr +15.7% Sammaan Capital ₹1,850 Cr −17.8% ₹312 Cr +1.2% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 5 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Bajaj Housing Finance is the largest at ₹64,259 Cr, 40% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Bajaj Housing Finance Home loans (Bajaj Finance group) 64,259 23.6× 11.7% +18.0% −16.7% LIC Housing Finance Home loans (LIC group) 31,549 5.5× 13.4% +0.2% +9.6% PNB Housing Finance Home loans, affordable and self-employed 29,445 12.8× 11.6% +13.9% +30.9% Aadhar Housing Finance Affordable home loans 18,404 15.7× 14.4% +16.8% −13.0% Sammaan Capital Formerly Indiabulls Housing Finance 15,647 – -37.2% −17.8% −13.2% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 5 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.1% (−1.25 pts in a year) and domestic institutions 15.5% (+0.82 pts); promoters hold 59.8%.",
+     "text": "Foreign institutions 9.1% −1.25 pts in a year Domestic institutions 15.5% +0.82 pts in a year Promoters 59.8% +1.21 pts in a year Over the year, cut most at PNB Housing Finance (−4.42 pts); domestic institutions added most at PNB Housing Finance (+8.60 pts). Company Promoter Change Foreign Change Domestic Change Bajaj Housing Finance 86.70% −2.00 pts 0.90% 0.00 pts 1.09% +0.55 pts LIC Housing Finance 45.24% 0.00 pts 18.93% −1.24 pts 21.64% −0.50 pts PNB Housing Finance 28.01% −0.03 pts 14.19% −4.42 pts 49.29% +8.60 pts Aadhar Housing Finance 64.51% −10.81 pts 4.11% −1.99 pts 11.50% +3.25 pts Sammaan Capital 33.32% +33.32 pts 19.50% +0.45 pts 3.89% −12.94 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 5 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The RBI regulates HFCs; the National Housing Bank supervises them and refinances their loans.",
+     "text": "Rule What it does Source Regulation Rules on capital, lending and disclosure. RBI Supervision and refinance Monthly home loan data and refinance. NHB Repo rate 6.00% from 4 Dec 2026. RBI Housing for All (PMAY-Urban 2.0) Interest subsidy for affordable homes. PMAY-Urban"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Rate rises, bank competition and bad loans in affordable segments would show first.",
+     "text": "Risk The number that would show it early Funding costs Margins Bank competition Loan growth Bad loans Gross NPA Property prices Collateral"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 20 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did housing finance companies do in Jul–Sep 2026? Profit rose 11.2% and revenue 3.7% (FinLit); Bajaj Housing's profit rose 17.7%. Why do rate rises matter for HFCs? They borrow from banks and bond markets, so a higher repo rate raises their funding costs. How big is the home loan market? ₹40.07 lakh Cr of individual home loans in July 2026 (NHB); HFCs held about 19%."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "National Housing Bank : home loans outstanding, July 2026 RBI : monetary policy, 4 Dec 2026 MoSPI : CPI, October 2026 Company results for Jul–Sep 2026: Bajaj Housing Finance, LIC Housing Finance, PNB Housing Finance, Aadhar Housing Finance, Sammaan Capital FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +3.7%, profit +11.2%. Source: FinLit. Bajaj Housing. AUM +25%. Source: Bajaj Housing Finance. Rates. Repo 6.00% from 4 Dec. Source: RBI. Market. Home loans ₹40.07 lakh Cr in July. Source: NHB. Valuation. Median P/E 14.2×; median one-year return −13.0%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +3.7%, net profit +11.2% on a year earlier, across 5 companies.",
+     "text": "Revenue ₹15,766 Cr +3.7% YoY Net profit ₹3,501 Cr +11.2% YoY Profit grew at 5 of 5 Year on year In a loss 0 of 5 Jul–Sep 2026 FinLit quarterly results data. Figures cover 5 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 5 banks side by side. ROE runs from -37.2% to 14.4%, median 11.7%; median P/B 1.48×.",
+     "text": "Bank Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year Bajaj Housing Finance 64,259 23.6× 2.75× 11.7% 0.00% – −16.7% LIC Housing Finance 31,549 5.5× 0.74× 13.4% 1.75% 7.7% +9.6% PNB Housing Finance 29,445 12.8× 1.48× 11.6% 0.71% 2.3% +30.9% Aadhar Housing Finance 18,404 15.7× 2.25× 14.4% 0.00% – −13.0% Sammaan Capital 15,647 – 0.76× -37.2% 0.00% -3.8% −13.2% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 5 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹60,328 Cr of annual revenue. LIC Housing Finance sells the most (48%).",
+     "text": "Banks hold about 81% of individual home loans (NHB, July 2026). Among HFCs, LIC Housing has the largest loan book and Bajaj Housing grows fastest; Can Fin Homes, Aavas, Aptus, Home First and India Shelter focus on smaller and affordable loans. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr LIC Housing Finance 28,837 47.8% 5,604 19.4% 13.4% 7.7% Bajaj Housing Finance 11,147 18.5% 2,560 23.0% 11.7% – PNB Housing Finance 8,505 14.1% 2,291 26.9% 11.6% 2.3% Sammaan Capital 8,166 13.5% −7,145 -87.5% -37.2% -3.8% Aadhar Housing Finance 3,673 6.1% 1,096 29.8% 14.4% – FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 5 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 11.2%: loan growth, margins, credit costs and rates drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Loan growth Disbursements Bajaj Housing AUM +25% Margins i Spread over funding LIC Housing 2.58% Credit costs Bad loans PNB Housing gross NPA 0.91% Rates Repo rate 6.00% from 4 Dec"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Sammaan Capital targets ₹1,400 Cr of profit in FY27; PNB Housing posted record retail disbursements.",
+     "text": "Company What management said When Sammaan Capital FY27 targets: AUM ₹70,700 Cr, loan book ₹53,000 Cr, profit ₹1,400 Cr. Results, 14 Nov 2026 PNB Housing Finance Retail disbursements a record ₹9,250 Cr; loan assets +19%. Results, 28 Oct 2026 Bajaj Housing Finance AUM ₹1.58 lakh Cr (+25%); disbursements ₹19,930 Cr (+25%). Results, 16 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 1.48×, median P/E 14.2×. Lowest P/B: LIC Housing Finance (0.74×).",
+     "text": "Bank P/B ROE P/E Dividend yield Bajaj Housing Finance 2.75× 11.7% 23.6× 0.00% LIC Housing Finance 0.74× 13.4% 5.5× 1.75% PNB Housing Finance 1.48× 11.6% 12.8× 0.71% Aadhar Housing Finance 2.25× 14.4% 15.7× 0.00% Sammaan Capital 0.76× -37.2% – 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.1% (−1.25 pts in a year) and domestic institutions 15.5% (+0.82 pts); promoters hold 59.8%.",
+     "text": "Over the year, cut most at PNB Housing Finance (−4.42 pts); domestic institutions added most at PNB Housing Finance (+8.60 pts). Company Promoter Change Foreign Change Domestic Change Bajaj Housing Finance 86.70% −2.00 pts 0.90% 0.00 pts 1.09% +0.55 pts LIC Housing Finance 45.24% 0.00 pts 18.93% −1.24 pts 21.64% −0.50 pts PNB Housing Finance 28.01% −0.03 pts 14.19% −4.42 pts 49.29% +8.60 pts Aadhar Housing Finance 64.51% −10.81 pts 4.11% −1.99 pts 11.50% +3.25 pts Sammaan Capital 33.32% +33.32 pts 19.50% +0.45 pts 3.89% −12.94 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "5 companies; Bajaj Housing Finance holds 40% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Bajaj Housing Finance 64,259 40.3% ₹11,147 Cr LIC Housing Finance 31,549 19.8% ₹28,837 Cr PNB Housing Finance 29,445 18.5% ₹8,505 Cr Aadhar Housing Finance 18,404 11.6% ₹3,673 Cr Sammaan Capital 15,647 9.8% ₹8,166 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 5 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.2%; over a year −13.0%, against −1.9% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Bajaj Housing Finance −4.6% −7.2% −16.7% −21.6% LIC Housing Finance +5.5% +5.4% +9.6% −8.3% PNB Housing Finance +3.4% −2.1% +30.9% −7.9% Aadhar Housing Finance −4.1% −7.3% −13.0% −25.4% Sammaan Capital −7.2% −14.9% −13.2% −35.0% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 5 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Bajaj Housing Finance ₹64,259 Cr Home loans (Bajaj Finance group) Jul–Sep 2026: revenue ₹3,251 Cr ( +18.0% ), net profit ₹757 Cr ( +17.7% ). P/E 23.6×, ROE 11.7%, debt/equity –, 1 year −16.7% . Open the company report LIC Housing Finance ₹31,549 Cr Home loans (LIC group) Jul–Sep 2026: revenue ₹7,194 Cr ( +0.2% ), net profit ₹1,506 Cr ( +11.7% ). P/E 5.5×, ROE 13.4%, debt/equity –, 1 year +9.6% . Open the company report PNB Housing Finance ₹29,445 Cr Home loans, affordable and self-employed Jul–Sep 2026: revenue ₹2,423 Cr ( +13.9% ), net profit ₹617 Cr ( +6.0% ). P/E 12.8×, ROE 11.6%, debt/equity –, 1 year +30.9% . Open the company report Aadhar Housing Finance ₹18,404 Cr Affordable home loans Jul–Sep 2026: revenue ₹1,048 Cr ( +16.8% ), net profit ₹308 Cr ( +15.7% ). P/E 15.7×, ROE 14.4%, debt/equity –, 1 year −13.0% . Open the company report Sammaan Capital ₹15,647 Cr Formerly Indiabulls Housing Finance Jul–Sep 2026: revenue ₹1,850 Cr ( −17.8% ), net profit ₹312 Cr ( +1.2% ). P/E –, ROE -37.2%, debt/equity –, 1 year −13.2% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Rate rises, bank competition and bad loans in affordable segments would show first.",
+     "text": "Risk Most exposed Why Funding costs Companies here Margins Bank competition Companies here Loan growth Bad loans Companies here Gross NPA Property prices Companies here Collateral"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Loan demand is steady; funding costs after two rate rises decide margins.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Prime home loans Steady demand Bank competition Margins Affordable loans Smaller towns Bad loans Gross NPA Builder loans Project finance Property cycle Disbursements Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: RBI policy on Fri 5 Feb 2027; Oct–Dec results by 14 Feb 2027.",
+     "text": "Mon 14 Dec 2026 November CPI · MoSPI Inflation. Fri 5 Feb 2027 RBI policy decision · RBI Repo rate. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did housing finance companies do in Jul–Sep 2026? Profit rose 11.2% and revenue 3.7% (FinLit); Bajaj Housing's profit rose 17.7%. Why do rate rises matter for HFCs? They borrow from banks and bond markets, so a higher repo rate raises their funding costs. How big is the home loan market? ₹40.07 lakh Cr of individual home loans in July 2026 (NHB); HFCs held about 19%."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Gross NPA Loans more than 90 days overdue, as a share of all loans. Lower is better. Net interest margin Interest earned minus interest paid, as a share of loans. Lenders that charge more, or borrow cheaper, have wider margins."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 5 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources National Housing Bank : home loans outstanding, July 2026 RBI : monetary policy, 4 Dec 2026 MoSPI : CPI, October 2026 Company results for Jul–Sep 2026: Bajaj Housing Finance, LIC Housing Finance, PNB Housing Finance, Aadhar Housing Finance, Sammaan Capital FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

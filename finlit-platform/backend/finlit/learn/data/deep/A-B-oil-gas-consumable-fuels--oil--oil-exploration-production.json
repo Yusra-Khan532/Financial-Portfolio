@@ -1,0 +1,531 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-exploration-production",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/oil/oil-exploration-production",
+ "title": "Oil Exploration & Production",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed oil and gas producers earn: crude realisations, falling field output, the gas price cap, taxes and capital spending, their Jul–Sep 2026 results, and every producer side by side, listed and unlisted, from FinLit data, PPAC's official figures and filings.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--oil--oil-exploration-production.json",
+ "type": "full",
+ "questions": [
+  "Why did ONGC's and Oil India's profits jump in Jul–Sep 2026?",
+  "Is India's oil and gas output rising or falling?",
+  "Is there a windfall tax on crude?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The 6 listed exploration and production companies in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,60,189</span> Cr; the 4 with five quarters of results grew Jul–Sep 2026 net profit 56.4% as crude realisations rose.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The 6 listed companies in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,60,189</span> Cr together; <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a> alone is <span class=\"lv\" data-lv=\"c:ONGC:share_of_value_pct:1\">75.9</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a> <span class=\"lv\" data-lv=\"c:OIL:share_of_value_pct:1\">19.2</span>%.</span></li><li><b>Results.</b> <span>The 4 companies with five quarters of results earned revenue of ₹2,10,421 Cr in Jul–Sep 2026, up 25.7%, and net profit attributable to shareholders of ₹19,129 Cr, up 56.4%; profit grew at all 4.</span></li><li><b>Prices.</b> <span>ONGC realised $92.33 a barrel for its crude in Jul–Sep 2026, up 37%, and Oil India $92.24 against $68.19; the Indian crude basket averaged $119.91 a barrel in October 2026 against $65.08 a year earlier (PPAC).</span></li><li><b>Output.</b> <span>Oil India raised crude output 20% to 1.021 million tonnes in Jul–Sep 2026 while ONGC's fell 4%; India produced 28.0 million tonnes of crude oil and condensate in FY26, down from 28.7 (PPAC).</span></li><li><b>Gas.</b> <span>ONGC and Oil India were paid a ceiling of $7.00 per mmBtu for gas from older fields in November 2026, against a formula price of $12.00 (PPAC).</span></li><li><b>Imports.</b> <span>Imports met 88.7% of India's crude needs in October 2026 (PPAC).</span></li><li><b>Valuation.</b> <span>Across the 4 companies worth ₹100 Cr or more with a profit over the last four quarters, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); ONGC's dividend yield is 7.02%.</span></li><li><b>Unlisted.</b> <span>Essar Oil and Gas Exploration and Production, a private coal bed methane producer, reported operating income of ₹878.4 Cr and profit of ₹245.2 Cr in FY25; ONGC Videsh, ONGC's overseas arm, produced about 10 million tonnes of oil equivalent in FY25 (ICRA).</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 258
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts 6 listed exploration and production companies in its data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,60,189</span> Cr together; ONGC alone is 75.9% of that value and Oil India <span class=\"lv\" data-lv=\"c:OIL:share_of_value_pct:1\">19.2</span>%.",
+   "body_html": "<p>Exploration and production (E&amp;P) companies look for crude oil and natural gas under the ground and the sea bed, drill wells, and sell what comes up. In India the business is dominated by two state companies. ONGC produces about two-thirds of India's crude and much of its gas; Oil India produces mainly in Assam and Rajasthan. Both sell crude at prices linked to world prices, and most of their gas at a price the government caps. A handful of private producers work smaller fields, and some produce coal bed methane, gas held in coal seams.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The six listed companies and what they do</caption><thead><tr><th>Company</th><th>What it does</th><th>Owner</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a></td><td>India's largest oil and gas producer; owns the refiners HPCL and MRPL, so its consolidated results include refining</td><td>State</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a></td><td>Oil and gas producer, mainly in Assam and Rajasthan; owns most of Numaligarh Refinery</td><td>State</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VOGL\">Vedanta Oil &amp; Gas</a></td><td>Oil and gas producer listed in FinLit's data with results from Jan–Mar 2026</td><td>Private</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a></td><td>Small oil and gas producer</td><td>Private</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a></td><td>Small oil and gas producer</td><td>Private</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PRABHA\">Prabha Energy</a></td><td>Small exploration and production company</td><td>Private</td></tr></tbody></table></div><p><b>The value chain.</b> The government awards exploration blocks; the Directorate General of Hydrocarbons (DGH) runs open acreage bidding rounds. A producer explores, drills and builds the wells and pipelines, then sells crude to refiners, mostly India's own, and gas into pipelines to fertiliser, power, city gas and industrial buyers. Two of the producers also own refiners: ONGC owns HPCL and MRPL, and Oil India owns most of Numaligarh Refinery. That is why their consolidated revenue is far larger than their own production would earn, and why this report reads their standalone statements beside the consolidated figures.</p><p><b>The shape of the group.</b> The six listed companies in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,60,189</span> Cr together. <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a> is <span class=\"lv\" data-lv=\"c:ONGC:share_of_value_pct:1\">75.9</span>% of that value, <a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a> <span class=\"lv\" data-lv=\"c:OIL:share_of_value_pct:1\">19.2</span>% and <a class=\"kd-lk2\" href=\"/stocks/VOGL\">Vedanta Oil &amp; Gas</a> <span class=\"lv\" data-lv=\"c:VOGL:share_of_value_pct:1\">2.7</span>%; <a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a>, <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a> and <a class=\"kd-lk2\" href=\"/stocks/PRABHA\">Prabha Energy</a> are each under 1% (prices of 21 Dec 2026). The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.3</span>%. Every one of the six is worth ₹100 Cr or more, so every median in this report covers all six that have the figure.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry in eight figures</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">6</td><td>21 Dec 2026</td><td>The sub-industry in FinLit's data of 21 Dec 2026</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,60,189</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>What the six are worth together</td></tr><tr><td>ONGC's share of that value</td><td class=\"kd-r\">75.9%</td><td>21 Dec 2026</td><td>How concentrated the group is</td></tr><tr><td>Crude oil and condensate produced in India</td><td class=\"kd-r\">28.0 million tonnes (28.7 in FY25)</td><td>FY26</td><td>PPAC</td></tr><tr><td>Gross natural gas produced in India</td><td class=\"kd-r\">34,776 million cubic metres (36,113 in FY25)</td><td>FY26</td><td>PPAC</td></tr><tr><td>Import dependency of crude oil</td><td class=\"kd-r\">88.7%</td><td>Oct 2026</td><td>How much of India's crude is bought abroad (PPAC)</td></tr><tr><td>Indian crude basket</td><td class=\"kd-r\">$119.91 a barrel ($65.08 a year earlier)</td><td>Oct 2026</td><td>The world price Indian crude follows (PPAC)</td></tr><tr><td>Ceiling on gas from older fields</td><td class=\"kd-r\">$7.00 per mmBtu (formula $12.00)</td><td>Nov 2026</td><td>What ONGC and Oil India get for most of their gas (PPAC)</td></tr></tbody></table></div><p><b>Who produces India's crude.</b> PPAC's table of output by participating interest, the share each company owns in the fields, gave ONGC 71.6% of India's crude oil and condensate in Apr–Oct 2026 and Oil India 14.5%. Producers labelled VEDANTA (3.8%), CEHL (3.2%), RIL (2.4%), SUN (1.8%) and Other (2.6%) made the rest. Of October 2026's output, 78.7% came from nomination fields, the blocks given to ONGC and Oil India before bidding rounds began, 11.8% from pre-NELP fields and 9.3% from NELP fields.</p><p><b>Where it sits.</b> Oil Exploration &amp; Production is one of the sub-industries of the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/oil\">Oil industry report</a>, which also covers oil storage and oilfield services. That report sets out India's fuel demand, refining and imports; this one goes into the producers: their realisations, output, gas prices, costs and capital spending, company by company. The 6 listed producers in FinLit's data of 21 Dec 2026 are the part of the Oil industry this report covers.</p><p><b>Unlisted producers.</b> Two unlisted producers have figures in sources FinLit may use: Essar Oil and Gas Exploration and Production, which produces coal bed methane from its Raniganj block in West Bengal, and ONGC Videsh, ONGC's fully owned overseas arm, whose results sit inside ONGC's.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 489
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India produced 28.0 million tonnes of crude oil and condensate in FY26, down from 28.7, and imported 246.6 million tonnes; imports met 88.7% of crude needs in October 2026 (PPAC).",
+   "body_html": "<p>For a producer, demand is never the problem: India buys far more crude and gas than it makes. The question is how much the producers can get out of the ground and at what price. PPAC, the Ministry of Petroleum and Natural Gas' analysis cell, publishes both every month.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>India's oil and gas output and imports (PPAC; Mt = million tonnes, mcm = million cubic metres, Mtoe = million tonnes of oil equivalent)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">Apr–Oct 2026 (Apr–Oct 2025)</th></tr></thead><tbody><tr><td>Crude oil and condensate produced</td><td class=\"kd-r\">28.0 Mt</td><td class=\"kd-r\">28.7 Mt</td><td class=\"kd-r\">15.9 Mt (16.5 Mt)</td></tr><tr><td>Of which crude oil / condensate</td><td class=\"kd-r\">26.0 / 2.0 Mt</td><td class=\"kd-r\">26.5 / 2.2 Mt</td><td class=\"kd-r\">14.9 / 1.0 Mt (15.4 / 1.2 Mt)</td></tr><tr><td>Gross natural gas produced</td><td class=\"kd-r\">34,776 mcm</td><td class=\"kd-r\">36,113 mcm</td><td class=\"kd-r\">19,542 mcm (20,539 mcm)</td></tr><tr><td>Oil and oil-equivalent gas produced</td><td class=\"kd-r\">62.7 Mtoe</td><td class=\"kd-r\">64.8 Mtoe</td><td class=\"kd-r\">35.5 Mtoe (37.1 Mtoe)</td></tr><tr><td>Produced abroad by Indian companies</td><td class=\"kd-r\">19.2 Mtoe</td><td class=\"kd-r\">20.2 Mtoe</td><td class=\"kd-r\">11.1 Mtoe (11.3 Mtoe)</td></tr><tr><td>Crude oil imports</td><td class=\"kd-r\">246.6 Mt</td><td class=\"kd-r\">243.2 Mt</td><td class=\"kd-r\">146.6 Mt (142.8 Mt)</td></tr><tr><td>Import dependency of crude oil (consumption basis)</td><td class=\"kd-r\">88.6%</td><td class=\"kd-r\">88.3%</td><td class=\"kd-r\">88.1% (88.4%)</td></tr><tr><td>Indian crude basket, average</td><td class=\"kd-r\">$70.99 a barrel</td><td class=\"kd-r\">$78.56 a barrel</td><td class=\"kd-r\">$119.91 in Oct 2026</td></tr></tbody></table></div><p><b>Output is falling.</b> India produced 28.0 million tonnes of crude oil and condensate in FY26 against 28.7 million in FY25, and 15.9 million in Apr–Oct 2026 against 16.5 million a year earlier. Gross natural gas output fell to 34,776 million cubic metres in FY26 from 36,113, and to 19,542 million in Apr–Oct 2026 from 20,539. Oil and oil-equivalent gas together fell to 62.7 million tonnes of oil equivalent from 64.8. Most of India's crude comes from nomination fields, 21.2 million tonnes in FY26; pre-NELP blocks gave 3.7 million and NELP blocks 2.94 million.</p><p><b>Imports fill the gap.</b> India imported 246.6 million tonnes of crude in FY26, and import dependency, the share of consumption met by imports, was 88.6% for the year and 88.7% in October 2026. Gas import dependence was 52.8% in October 2026. Every barrel the producers add replaces an imported one, which is why output is the measure the government and the market watch most.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shares of India's crude oil and condensate output by participating interest, as PNGRB labels the producers (PPAC)</caption><thead><tr><th>Producer, as labelled</th><th class=\"kd-r\">Apr–Oct 2026</th><th class=\"kd-r\">Apr–Oct 2025</th></tr></thead><tbody><tr><td>ONGC</td><td class=\"kd-r\">71.6%</td><td class=\"kd-r\">73.3%</td></tr><tr><td>OIL (Oil India)</td><td class=\"kd-r\">14.5%</td><td class=\"kd-r\">12.0%</td></tr><tr><td>VEDANTA</td><td class=\"kd-r\">3.8%</td><td class=\"kd-r\">4.5%</td></tr><tr><td>CEHL</td><td class=\"kd-r\">3.2%</td><td class=\"kd-r\">3.7%</td></tr><tr><td>RIL</td><td class=\"kd-r\">2.4%</td><td class=\"kd-r\">2.0%</td></tr><tr><td>SUN</td><td class=\"kd-r\">1.8%</td><td class=\"kd-r\">1.9%</td></tr><tr><td>Other</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">2.6%</td></tr></tbody></table></div><p><b>Shares are shifting.</b> Oil India's share of India's crude output rose to 14.5% in Apr–Oct 2026 from 12.0% a year earlier, while ONGC's fell to 71.6% from 73.3% and VEDANTA's to 3.8% from 4.5% (PPAC, by participating interest). Oil India said it reached its highest daily crude output in a decade, 11,300 tonnes, on 29 Sep 2026, and drilled 42 wells in Apr–Sep 2026; ONGC's crude output fell 4% in Jul–Sep 2026.</p><p><b>Abroad.</b> Indian companies produced 19.2 million tonnes of oil equivalent abroad in FY26 against 20.2 million in FY25 (PPAC). ONGC Videsh produced about 10 million tonnes of oil equivalent in FY25 and about 7 million in Apr–Dec 2025, its parent's rating agency reports.</p><p><b>End markets.</b> Crude goes to refiners, mostly in India; gas from older fields is allotted first to households and city gas companies, FinLit's report of 11 Dec 2026 notes. Essar Oil and Gas sells its gas to GAIL under a long-term agreement and to other buyers at a premium of $3-4 per mmBtu over GAIL prices, its rating agency reports. FinLit's sources give no split of the producers' sales by customer industry.</p><p><b>Capacity.</b> Production capacity in this business is the fields themselves; FinLit's sources do not give the listed companies' reserves or field capacity. Essar Oil and Gas had commissioned 348 wells by FY18 and 106 more since, and targets 94 more by the end of FY27.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 438
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "ONGC turned ₹1,98,263 Cr of Jul–Sep 2026 revenue into ₹37,130 Cr of operating profit, an 18.7% margin, and ₹16,744 Cr of net profit attributable to shareholders; Oil India earned a 33.3% margin.",
+   "body_html": "<p>A producer earns the gap between what it gets for each barrel or unit of gas and what it costs to lift it. The price is set outside the company: crude follows world prices, with a discount, and most gas from older fields is capped by the government. So profit swings with the world price, and volumes decide how much of that price a producer captures.</p><p><b>Crude.</b> The realisation, the price a producer actually receives per barrel, follows world prices. ONGC realised $92.33 a barrel in Jul–Sep 2026, up 37%, and Oil India $92.24 against $68.19 a year earlier, while the Indian basket averaged $119.91 in October 2026.</p><p><b>Gas.</b> ONGC and Oil India get a ceiling price for most of their gas: $7.00 per mmBtu in November 2026, against a formula price of $12.00 (PPAC). Gas from new, deep-water and difficult fields earns more; the ceiling for high-pressure, high-temperature gas was $9.89 for Oct 2026 to Mar 2027. Essar Oil and Gas sells under a Brent-linked contract with GAIL, its rating agency says.</p><p><b>Volumes.</b> Old fields decline; new wells and enhanced recovery offset it. Exploration spending is what keeps output from falling.</p><p><b>A worked example.</b> ONGC's Jul–Sep 2026 quarter, consolidated, shows the business and the refiners it owns. Its revenue from operations, the sales of its main business, was ₹1,98,263 Cr, up 25.6% on a year earlier; it includes the refiners HPCL and MRPL, which is why it is far larger than ONGC's own revenue. Operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹37,130 Cr, a margin of 18.7%. Other income added ₹3,195 Cr, for total income of ₹2,01,458 Cr. Net profit attributable to shareholders, consolidated and after minority interests, was ₹16,744 Cr, up 55.3%. ONGC's own standalone profit, from production alone, was ₹15,489 Cr, up 57%, the company reported on 5 Nov 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The two state producers' Jul–Sep 2026 quarter, consolidated, ₹ Cr</caption><thead><tr><th>Line</th><th class=\"kd-r\">ONGC</th><th class=\"kd-r\">Oil India</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">1,98,263</td><td class=\"kd-r\">11,915</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">37,130</td><td class=\"kd-r\">3,971</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">18.7%</td><td class=\"kd-r\">33.3%</td></tr><tr><td>Other income</td><td class=\"kd-r\">3,195</td><td class=\"kd-r\">389</td></tr><tr><td>Total income</td><td class=\"kd-r\">2,01,458</td><td class=\"kd-r\">12,304</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">16,744</td><td class=\"kd-r\">2,309</td></tr><tr><td>Revenue growth on Jul–Sep 2025</td><td class=\"kd-r\">+25.6%</td><td class=\"kd-r\">+29.9%</td></tr><tr><td>Net profit growth on Jul–Sep 2025</td><td class=\"kd-r\">+55.3%</td><td class=\"kd-r\">+61.6%</td></tr></tbody></table></div><p><b>Oil India beside it.</b> Oil India's revenue was ₹11,915 Cr, up 29.9%, its operating margin 33.3% and its net profit ₹2,309 Cr, up 61.6% in FinLit's data. Its own release gave a standalone profit of ₹2,259 Cr (+116%) and a consolidated profit of ₹2,521 Cr (+53%); the consolidated figure differs from FinLit's, and FinLit's sources do not say why.</p><p><b>Pure producers.</b> The small private producers show the margin of production alone. <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a> earned an operating margin of 68.8% in Jul–Sep 2026, and unlisted Essar Oil and Gas 68.4% in FY25. The PSU upstream and midstream companies together made a profit after tax of ₹44,318 Cr on turnover of ₹2,90,757 Cr in FY26, and ₹24,196 Cr on ₹93,099 Cr in Apr–Jun 2026 (PPAC).</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 431
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 4 companies with five quarters of results grew Jul–Sep 2026 revenue 25.7% to ₹2,10,421 Cr and net profit 56.4% to ₹19,129 Cr; profit grew at all 4 and none made a loss.",
+   "body_html": "<p>FinLit holds five quarters of results to Jul–Sep 2026 for four of the listed companies: ONGC, Oil India, Hindustan Oil Exploration and Antelopus Selan Energy. Together, in Jul–Sep 2026, they reported revenue of ₹2,10,421 Cr, up 25.7% on a year earlier but 3.5% below Apr–Jun 2026, and net profit attributable to shareholders of ₹19,129 Cr, up 56.4% on a year earlier and 22.7% on Apr–Jun 2026. Their combined operating margin was 19.6% against 17.2% a year earlier. Profit grew at all 4 and none made a loss. ONGC is most of the sum: ₹1,98,263 Cr of the revenue.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 results of the 4 listed companies with five quarters of results, ₹ Cr (operating margin against Jul–Sep 2025)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Op. margin a year earlier</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a></td><td class=\"kd-r\">1,98,263</td><td class=\"kd-r\"><span class=\"kd-up\">+25.6%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−3.3%</span></td><td class=\"kd-r\">18.7%</td><td class=\"kd-r\">16.8%</td><td class=\"kd-r\">16,744</td><td class=\"kd-r\"><span class=\"kd-up\">+55.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a></td><td class=\"kd-r\">11,915</td><td class=\"kd-r\"><span class=\"kd-up\">+29.9%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−7.5%</span></td><td class=\"kd-r\">33.3%</td><td class=\"kd-r\">25.1%</td><td class=\"kd-r\">2,309</td><td class=\"kd-r\"><span class=\"kd-up\">+61.6%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a></td><td class=\"kd-r\">124</td><td class=\"kd-r\"><span class=\"kd-dn\">−60.6%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+8.8%</span></td><td class=\"kd-r\">24.1%</td><td class=\"kd-r\">6.3%</td><td class=\"kd-r\">19</td><td class=\"kd-r\"><span class=\"kd-up\">+566.4%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a></td><td class=\"kd-r\">119</td><td class=\"kd-r\"><span class=\"kd-up\">+116.0%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−9.1%</span></td><td class=\"kd-r\">68.8%</td><td class=\"kd-r\">53.4%</td><td class=\"kd-r\">57</td><td class=\"kd-r\"><span class=\"kd-up\">+385.1%</span></td></tr><tr><td><b>All 4</b></td><td class=\"kd-r\"><b>2,10,421</b></td><td class=\"kd-r\"><span class=\"kd-up\">+25.7%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−3.5%</span></td><td class=\"kd-r\">19.6%</td><td class=\"kd-r\">17.2%</td><td class=\"kd-r\"><b>19,129</b></td><td class=\"kd-r\"><span class=\"kd-up\">+56.4%</span></td></tr></tbody></table></div><p><b>Who grew most.</b> <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a>'s revenue rose 116.0% and its profit 385.1%, to ₹57 Cr. <a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a>'s revenue rose 29.9% and its profit 61.6%, and its margin widened to 33.3% from 25.1%. <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a>'s revenue rose 25.6% and its profit 55.3%. <a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a>'s revenue fell 60.6% to ₹124 Cr while its profit rose 566.4% to ₹19 Cr from a small base. Hindustan Oil Exploration's revenue is recorded as negative (−₹206 Cr) in Jan–Mar 2026 in FinLit's data; FinLit's sources do not explain it, so it is shown as recorded.</p><p><b>Why profit rose faster than revenue.</b> The companies' own statements give the reason for the two state producers: higher crude realisations. ONGC's standalone profit rose 57% on a realisation of $92.33 a barrel, up 37%, though its crude output fell 4% (5 Nov 2026). Oil India's standalone profit rose 116% on output up 20% and a realisation of $92.24 (12 Nov 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 4 companies' combined results, five quarters, ₹ Cr</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">1,67,457</td><td class=\"kd-r\">12,228</td><td class=\"kd-r\">17.2%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">1,76,681</td><td class=\"kd-r\">11,248</td><td class=\"kd-r\">15.8%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">1,83,714</td><td class=\"kd-r\">12,965</td><td class=\"kd-r\">15.6%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">2,18,119</td><td class=\"kd-r\">15,589</td><td class=\"kd-r\">9.8%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">2,10,421</td><td class=\"kd-r\">19,129</td><td class=\"kd-r\">19.6%</td></tr></tbody></table></div><p><b>The quarter in its run.</b> The four companies' revenue rose from ₹1,67,457 Cr in Jul–Sep 2025 to ₹2,18,119 Cr in Apr–Jun 2026, then eased to ₹2,10,421 Cr. Their margin dipped to 9.8% in Apr–Jun 2026, when ONGC's consolidated margin was 7.6%, and recovered to 19.6% in Jul–Sep 2026. Net profit rose in each of the last three quarters, from ₹11,248 Cr in Oct–Dec 2025 to ₹19,129 Cr. Five quarters are too few to show a seasonal pattern in these companies' results.</p><p><b>Companies without five quarters.</b> Vedanta Oil &amp; Gas has results only from Jan–Mar 2026 in FinLit's data, and FY26 revenue of ₹366 Cr with a loss of ₹191 Cr; Prabha Energy has none in FinLit's results data. Neither is in the sums.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 382
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "ONGC is worth ₹2,73,219 Cr, 75.9% of the sub-industry, at 5.5 times earnings; across the 4 companies worth ₹100 Cr or more with a profit, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>×.",
+   "body_html": "<p>All six listed companies are in the table, with value, valuation, returns on capital, margin, dividend yield and the year's share price move.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The six listed exploration and production companies, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a></td><td class=\"kd-r\">2,73,219</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONGC:share_of_value_pct:1\">75.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONGC:pe_ttm:1\">5.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONGC:pb:2\">0.68</span>×</td><td class=\"kd-r\">12.3%</td><td class=\"kd-r\">11.7%</td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONGC:dividend_yield:2\">7.02</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ONGC:return_1y:1s\">−6.3</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a></td><td class=\"kd-r\">69,277</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OIL:share_of_value_pct:1\">19.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OIL:pe_ttm:1\">7.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OIL:pb:2\">1.09</span>×</td><td class=\"kd-r\">14.4%</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">31.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OIL:dividend_yield:2\">3.52</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:OIL:return_1y:1s\">+7.5</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VOGL\">Vedanta Oil &amp; Gas</a></td><td class=\"kd-r\">9,776</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VOGL:share_of_value_pct:1\">2.7</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−0.7%</td><td class=\"kd-r\">−35.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VOGL:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a></td><td class=\"kd-r\">2,767</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:share_of_value_pct:1\">0.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:pe_ttm:1\">67.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:pb:2\">1.98</span>×</td><td class=\"kd-r\">2.9%</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">33.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:return_1y:1s\">+37.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a></td><td class=\"kd-r\">2,653</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:share_of_value_pct:1\">0.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:pe_ttm:1\">14.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:pb:2\">3.37</span>×</td><td class=\"kd-r\">23.2%</td><td class=\"kd-r\">26.7%</td><td class=\"kd-r\">57.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:return_1y:1s\">+83.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PRABHA\">Prabha Energy</a></td><td class=\"kd-r\">2,498</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PRABHA:share_of_value_pct:1\">0.7</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PRABHA:pb:2\">5.53</span>×</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">22.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PRABHA:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:PRABHA:return_1y:1s\">−3.7</span>%</span></td></tr></tbody></table></div><p><b>What it shows.</b> The two state producers are large, profitable and priced low against their earnings. <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a> trades at <span class=\"lv\" data-lv=\"c:ONGC:pe_ttm:1\">5.5</span>× earnings and <span class=\"lv\" data-lv=\"c:ONGC:pb:2\">0.68</span>× book value, with an ROE of 12.3% and a dividend yield of <span class=\"lv\" data-lv=\"c:ONGC:dividend_yield:2\">7.02</span>%. <a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a> trades at <span class=\"lv\" data-lv=\"c:OIL:pe_ttm:1\">7.5</span>×, with an ROE of 14.4% and a yield of <span class=\"lv\" data-lv=\"c:OIL:dividend_yield:2\">3.52</span>%. The small private producers trade at higher multiples: <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a> at <span class=\"lv\" data-lv=\"c:ANTELOPUS:pe_ttm:1\">14.9</span>× with an ROE of 23.2%, <a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a> at <span class=\"lv\" data-lv=\"c:HINDOILEXP:pe_ttm:1\">67.2</span>× with an ROE of 2.9%. <a class=\"kd-lk2\" href=\"/stocks/PRABHA\">Prabha Energy</a> trades at <span class=\"lv\" data-lv=\"c:PRABHA:pb:2\">5.53</span>× its book value with an ROE of 0.3%. The median ROE across the six is 12.3% and the median ROCE 7.2%.</p><p><b>Growth.</b> Over five years ONGC's sales grew 12.9% a year and Oil India's 10.5%; the small producers grew faster from small bases, Antelopus Selan 41.7% a year and Prabha Energy 54.7%. In FY26 ONGC sold ₹6,62,247 Cr and Oil India ₹37,050 Cr, consolidated.</p><p><b>Share moves.</b> In output, Oil India gained share of India's crude production, 14.5% in Apr–Oct 2026 against 12.0%, while ONGC's fell to 71.6% from 73.3% (PPAC). In value, over the year Oil India's shares <span class=\"lv\" data-lv=\"w:c:OIL:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:OIL:return_1y:1\">7.5</span>% and ONGC's fell 6.3%.</p><p><b>Unlisted producers.</b> Essar Oil and Gas Exploration and Production reported operating income of ₹878.4 Cr in FY25, more than the FY26 revenue of any of the three small listed producers whose FY26 results FinLit holds. ONGC Videsh produced about 10 million tonnes of oil equivalent in FY25; its results are inside ONGC's and it is in no sum here. Neither has a share price, a market value or a place in any median.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted producers with published figures, ₹ Cr</caption><thead><tr><th>Company</th><th>Owner</th><th>Business</th><th class=\"kd-r\">Operating income</th><th class=\"kd-r\">Profit after tax</th><th class=\"kd-r\">Operating margin</th><th>Output</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Essar Oil and Gas Exploration and Production</td><td>Private (Essar Global Fund, through a Mauritius holding company)</td><td>Coal bed methane, Raniganj</td><td class=\"kd-r\">878.4</td><td class=\"kd-r\">245.2</td><td class=\"kd-r\">68.4%</td><td>0.93 mmscmd of gas</td><td>FY25</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860\">ICRA, 12 Feb 2026</a></td></tr><tr><td>ONGC Videsh</td><td>ONGC (listed), 100%; inside ONGC's results</td><td>Oil and gas abroad, 30 projects in 14 countries</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>About 10 Mtoe</td><td>FY25</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699\">ICRA (ONGC), 19 Mar 2026</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 298
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 4 companies' operating margin was 19.6% in Jul–Sep 2026 against 17.2% a year earlier; Oil India widened to 33.3% from 25.1% and Antelopus Selan to 68.8% from 53.4%.",
+   "body_html": "<p>Operating margin, operating profit as a share of revenue, means something different for each company here. ONGC's consolidated margin mixes high-margin production with low-margin refining and fuel retailing; the small producers' margins show production alone.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a></td><td class=\"kd-r\">16.8%</td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">14.6%</td><td class=\"kd-r\">7.6%</td><td class=\"kd-r\">18.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a></td><td class=\"kd-r\">25.1%</td><td class=\"kd-r\">27.5%</td><td class=\"kd-r\">32.8%</td><td class=\"kd-r\">45.0%</td><td class=\"kd-r\">33.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a></td><td class=\"kd-r\">6.3%</td><td class=\"kd-r\">32.4%</td><td class=\"kd-r\">−11.5%</td><td class=\"kd-r\">2.8%</td><td class=\"kd-r\">24.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a></td><td class=\"kd-r\">53.4%</td><td class=\"kd-r\">62.9%</td><td class=\"kd-r\">56.5%</td><td class=\"kd-r\">70.2%</td><td class=\"kd-r\">68.8%</td></tr><tr><td><b>All 4</b></td><td class=\"kd-r\">17.2%</td><td class=\"kd-r\">15.8%</td><td class=\"kd-r\">15.6%</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\">19.6%</td></tr></tbody></table></div><p><b>Five quarters.</b> The four companies' combined margin was 17.2% in Jul–Sep 2025, 15.8% in Oct–Dec 2025, 15.6% in Jan–Mar 2026, 9.8% in Apr–Jun 2026 and 19.6% in Jul–Sep 2026. Oil India widened in three quarters running, from 25.1% to 45.0% in Apr–Jun 2026, then 33.3%. ONGC dropped to 7.6% in Apr–Jun 2026 and recovered to 18.7%. Antelopus Selan stayed above 50% throughout, at 68.8% in the latest quarter. Hindustan Oil Exploration swung between −11.5% and 32.4%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly operating margin, FY22 to FY26, and net profit attributable to shareholders (₹ Cr) in FY22 and FY26</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">FY22 profit</th><th class=\"kd-r\">FY26 profit</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a></td><td class=\"kd-r\">15.0%</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\">13.4%</td><td class=\"kd-r\">15.6%</td><td class=\"kd-r\">45,522</td><td class=\"kd-r\">41,424</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a></td><td class=\"kd-r\">35.0%</td><td class=\"kd-r\">37.2%</td><td class=\"kd-r\">34.4%</td><td class=\"kd-r\">31.0%</td><td class=\"kd-r\">28.2%</td><td class=\"kd-r\">5,622</td><td class=\"kd-r\">6,620</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a></td><td class=\"kd-r\">50.7%</td><td class=\"kd-r\">54.5%</td><td class=\"kd-r\">40.0%</td><td class=\"kd-r\">38.5%</td><td class=\"kd-r\">37.0%</td><td class=\"kd-r\">20</td><td class=\"kd-r\">63</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a></td><td class=\"kd-r\">9.6%</td><td class=\"kd-r\">26.7%</td><td class=\"kd-r\">23.3%</td><td class=\"kd-r\">34.3%</td><td class=\"kd-r\">56.9%</td><td class=\"kd-r\">10</td><td class=\"kd-r\">90</td></tr></tbody></table></div><p><b>Five years.</b> ONGC's yearly margin moved between 11.0% (FY23) and 16.0% (FY24) and was 15.6% in FY26; its profit was ₹45,522 Cr in FY22, ₹35,440 Cr in FY23, ₹49,221 Cr in FY24, ₹36,226 Cr in FY25 and ₹41,424 Cr in FY26. Oil India's margin narrowed from 37.2% in FY23 to 28.2% in FY26 while its profit stayed between ₹6,335 Cr and ₹6,620 Cr after ₹8,729 Cr in FY23. Antelopus Selan's margin rose from 9.6% in FY22 to 56.9% in FY26 and Hindustan Oil Exploration's fell from 54.5% in FY23 to 37.0%.</p><p><b>Pricing power.</b> Producers take the world price; they set none. History shows it: the Indian basket averaged $78.56 a barrel in FY25 and $70.99 in FY26 (PPAC), and Oil India's yearly margin narrowed in both years, to 31.0% and 28.2%. When crude rose to $119.91 in October 2026, the producers' realisations and profits rose with it. On gas, the government sets the price: the ceiling stayed at $7.00 per mmBtu from April 2026 while the formula price rose to $12.00 in November 2026.</p><p><b>Costs.</b> A producer's main costs are the field's operating costs, depreciation of wells and the royalty and cess the government levies. PPAC lists a 20% cess on crude oil. FinLit's results data does not split production costs, energy or labour out of operating costs, so lifting cost per barrel is not measured here.</p><p><b>Entry.</b> Exploration takes years and large sums before any revenue: Essar Oil and Gas' 94 planned wells carry an estimated outlay of ₹578 Cr, and ONGC spent ₹34,939 Cr on capital projects in FY26 (PPAC).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 373
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "ONGC's net debt was 1.4 times a year's operating profit and Oil India's 3.3 times on 10 Dec 2026; ONGC spent ₹34,939 Cr on capital projects in FY26 and Oil India ₹11,623 Cr (PPAC, provisional).",
+   "body_html": "<p>The producers carry moderate debt and spend heavily on wells and fields. The median debt across the six is 0.1 times equity and the median ROCE (operating profit before interest as a share of all the capital in the business) 7.2%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheets of the six (net debt to EBITDA of 10 Dec 2026, from FinLit's report of 11 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt/equity</th><th class=\"kd-r\">Net debt/EBITDA</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a></td><td class=\"kd-r\">0.38</td><td class=\"kd-r\">1.4×</td><td class=\"kd-r\">11.7%</td><td class=\"kd-r\">12.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a></td><td class=\"kd-r\">0.63</td><td class=\"kd-r\">3.3×</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">14.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VOGL\">Vedanta Oil &amp; Gas</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−0.7%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a></td><td class=\"kd-r\">0.15</td><td class=\"kd-r\">–</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">2.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">–</td><td class=\"kd-r\">26.7%</td><td class=\"kd-r\">23.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PRABHA\">Prabha Energy</a></td><td class=\"kd-r\">0.12</td><td class=\"kd-r\">–</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">0.3%</td></tr></tbody></table></div><p><b>Debt.</b> <a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a> owes 0.63 times its equity, and its net debt (borrowings less cash) was 3.3 times a year's operating profit on 10 Dec 2026; <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a> owes 0.38 times, with net debt of 1.4 times. Both figures are consolidated and include the refiners' borrowings. <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a> has no debt, and <a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a> owes 0.15 times equity. Among unlisted producers, Essar Oil and Gas had a cash balance of ₹149.5 Cr on 30 Nov 2025 and works under a lenders' resolution plan that requires their approval for capital spending and new debt, its rating agency reports.</p><p><b>Capital spending.</b> PPAC publishes the PSU companies' capital spending, including investment in joint ventures and subsidiaries. ONGC spent ₹34,939 Cr in FY26, down from ₹61,110 Cr in FY25, and targets ₹30,000 Cr in FY27, of which it had spent ₹18,120 Cr by October 2026. Oil India spent ₹11,623 Cr in FY26, up from ₹7,624 Cr, and targets ₹8,653 Cr in FY27 (₹6,718 Cr by October). ONGC Videsh spent ₹5,387 Cr in FY26. Each company counts its own spending in its own way, so the figures are given one by one.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Capital spending of the state producers, ₹ Cr (PPAC, provisional; includes investment in joint ventures and subsidiaries)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">FY27 target</th><th class=\"kd-r\">Apr–Oct 2026</th></tr></thead><tbody><tr><td>ONGC</td><td class=\"kd-r\">61,110</td><td class=\"kd-r\">34,939</td><td class=\"kd-r\">30,000</td><td class=\"kd-r\">18,120</td></tr><tr><td>Oil India</td><td class=\"kd-r\">7,624</td><td class=\"kd-r\">11,623</td><td class=\"kd-r\">8,653</td><td class=\"kd-r\">6,718</td></tr><tr><td>ONGC Videsh (unlisted, inside ONGC)</td><td class=\"kd-r\">5,023</td><td class=\"kd-r\">5,387</td><td class=\"kd-r\">7,265</td><td class=\"kd-r\">5,775</td></tr></tbody></table></div><p><b>Working capital.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured. Returns on capital are modest for the size of the profits: ONGC's ROCE is 11.7% and Oil India's 12.9%.</p><p><b>The industry's own measures.</b> Producers are judged by production, volumes and realisation; refining measures (throughput, gross refining margin, marketing margin) apply to the refiners ONGC and Oil India own. Oil India reported crude output of 1.021 million tonnes in Jul–Sep 2026, up 20%, by its own measure. FinLit's KPI registry does not cover this sub-industry yet; each company defines its own output and realisation, so the figures are given one by one and never ranked.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>A value with its period, where a source gives one</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Production</td><td>ONGC: crude output −4% (Jul–Sep 2026). Oil India: 1.021 million tonnes of crude (+20%), and 11,300 tonnes on 29 Sep 2026, its highest daily output in a decade. Essar Oil and Gas (unlisted): 0.95 mmscmd of gas (Apr–Sep 2025)</td><td>Not read yet: FinLit's KPI registry does not cover Oil Exploration &amp; Production yet (the registry's task, UPGRADE-PLAN layer L1a); the figures shown are each company's own, from its results or rating rationale</td></tr><tr><td>Volumes</td><td>As production; India's crude and condensate output was 28.0 million tonnes in FY26 (PPAC)</td><td>Not read yet: FinLit's KPI registry does not cover Oil Exploration &amp; Production yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Realisation (price per barrel received)</td><td>ONGC: $92.33 a barrel (+37%). Oil India: $92.24 (from $68.19), Jul–Sep 2026</td><td>Not read yet: FinLit's KPI registry does not cover Oil Exploration &amp; Production yet (the registry's task, UPGRADE-PLAN layer L1a); the figures are the companies' own</td></tr><tr><td>Throughput</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Oil Exploration &amp; Production yet (the registry's task, UPGRADE-PLAN layer L1a); a refining measure, which applies here only to ONGC's and Oil India's refining subsidiaries</td></tr><tr><td>Gross refining margin</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Oil Exploration &amp; Production yet (the registry's task, UPGRADE-PLAN layer L1a); a refining measure (HPCL, MRPL, Numaligarh)</td></tr><tr><td>Marketing margin</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Oil Exploration &amp; Production yet (the registry's task, UPGRADE-PLAN layer L1a); a fuel retailing measure (HPCL)</td></tr><tr><td>Reserves</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Oil Exploration &amp; Production yet (the registry's task, UPGRADE-PLAN layer L1a); no source this report may use gives the listed companies' reserves</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 353
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Crude prices, field output, the gas price cap and capital spending drive the producers: ONGC realised $92.33 a barrel in Jul–Sep 2026, up 37%, and Oil India raised crude output 20%.",
+   "body_html": "<p>Four forces account for the producers' results in FinLit's figures and sources. The first and third are prices the producers do not set; the second and fourth are what they do in their own fields. Each is shown with its evidence and its period.</p><h3>1. The crude price</h3><p>Brent averaged $124.77 a barrel in October 2026 against $64.75 a year earlier, and the Indian basket $119.91 against $65.08 (PPAC). The producers' realisations follow with a lag and a discount: ONGC $92.33 a barrel in Jul–Sep 2026 (+37%), Oil India $92.24 (from $68.19). The two state producers' statements tie their profit rise to these higher realisations; the four companies with results grew profit 56.4%. The basket averaged $70.99 in FY26, well below October 2026's level.</p><h3>2. Field output</h3><p>India's crude and condensate output fell to 28.0 million tonnes in FY26 from 28.7, and to 15.9 million in Apr–Oct 2026 from 16.5 (PPAC). Oil India went the other way, raising crude output 20% to 1.021 million tonnes in Jul–Sep 2026, drilling 42 wells in Apr–Sep and reaching its highest daily output in a decade, 11,300 tonnes, on 29 Sep 2026. ONGC's crude output fell 4%. Essar Oil and Gas raised gas output from 0.54 mmscmd in FY21 to 0.93 in FY25 and 0.95 in Apr–Sep 2025.</p><h3>3. The gas price</h3><p>Most gas from ONGC's and Oil India's older fields is paid at a ceiling, $7.00 per mmBtu since April 2026, after $6.75 in March 2026. The formula price that the ceiling caps rose to $10.76 in April 2026 and $12.00 in November 2026 (PPAC). The cap holds back the producers' gas earnings when the formula price is above it, as it was in every month from April to November 2026. Gas from new and difficult fields is paid more: the high-pressure, high-temperature ceiling is $9.89 for Oct 2026 to Mar 2027.</p><h3>4. Capital spending and new technology</h3><p>Output depends on drilling. Oil India raised its capital spending to ₹11,623 Cr in FY26 from ₹7,624 Cr, while ONGC's fell to ₹34,939 Cr from ₹61,110 Cr (PPAC). Essar Oil and Gas is weighing horizontal drilling beside vertical wells, and coal bed methane, gas from coal seams, is a newer source than oil fields. Abroad, Indian companies produced 19.2 million tonnes of oil equivalent in FY26, down from 20.2. FinLit's sources record no merger or sale in the sub-industry; Vedanta Oil &amp; Gas' results in FinLit's data start in Jan–Mar 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 406
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The government capped gas from older fields at $7.00 per mmBtu in November 2026 against a formula price of $12.00, scrapped the windfall tax on crude from 2 Dec 2024 and levies a 20% cess on crude (PPAC).",
+   "body_html": "<p>The government sets the gas price, awards the blocks and taxes the crude. Each of these moves the producers' earnings directly.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and dates that matter here (PPAC, DGH, Ministry of Finance)</caption><thead><tr><th>Measure</th><th>Level or date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Gas price ceiling for ONGC and Oil India</td><td>$7.00 per mmBtu from April 2026 (was $6.75 in March 2026)</td><td>ONGC, Oil India</td></tr><tr><td>Ceiling for high-pressure, high-temperature gas</td><td>$9.89 per mmBtu, Oct 2026 to Mar 2027</td><td>Producers of deep and difficult gas</td></tr><tr><td>Special additional excise duty (windfall tax) on crude</td><td>Scrapped from 2 Dec 2024</td><td>Every crude producer</td></tr><tr><td>Cess on crude oil</td><td>20% (with Rs.1 and Rs.50 a tonne in other levies)</td><td>Every crude producer</td></tr><tr><td>Exploration blocks</td><td>Awarded by the government through open acreage bidding (DGH)</td><td>Every explorer</td></tr><tr><td>Union Budget 2027-28</td><td>1 Feb 2027</td><td>Taxes and duties</td></tr></tbody></table></div><p><b>Gas pricing.</b> Domestic gas from older fields is priced by a government formula with a ceiling. The ceiling for ONGC and Oil India was $6.75 per mmBtu in March 2026 and $7.00 from April 2026, while the formula price was $10.76 in April and $12.00 in November 2026 (PPAC). The ceiling therefore set the price the two received in each of those months.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Domestic gas from older fields: formula price and the ceiling ONGC and Oil India receive, per mmBtu (PPAC, GCV basis)</caption><thead><tr><th>Month</th><th class=\"kd-r\">Formula (calculated) price</th><th class=\"kd-r\">Ceiling</th></tr></thead><tbody><tr><td>March 2026</td><td class=\"kd-r\">$6.81</td><td class=\"kd-r\">$6.75</td></tr><tr><td>April 2026</td><td class=\"kd-r\">$10.76</td><td class=\"kd-r\">$7.00</td></tr><tr><td>November 2026</td><td class=\"kd-r\">$12.00</td><td class=\"kd-r\">$7.00</td></tr></tbody></table></div><p><b>Windfall tax.</b> The special additional excise duty on crude, a windfall tax on domestic production, was scrapped with effect from 2 Dec 2024, PPAC records, so the rise of crude to $119.91 a barrel in October 2026 reached the producers without it. Excise on crude still includes a 20% cess, with Rs.1 and Rs.50 a tonne in other levies. FinLit's sources do not give the royalty rates producers pay.</p><p><b>Blocks.</b> The DGH awards exploration blocks through open acreage bidding rounds. Fields given to ONGC and Oil India on nomination, before bidding began, still supplied 78.7% of India's crude in October 2026 (PPAC).</p><p><b>GST.</b> Crude oil and natural gas are outside GST until the GST Council recommends a date, PPAC notes. The Union Budget 2027-28 is due on 1 Feb 2027.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 214
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Across the 4 companies worth ₹100 Cr or more with a profit over the last four quarters, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); ONGC trades at 5.5× and 0.68 times book, with a 7.02% dividend yield.",
+   "body_html": "<p>Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders, worked out by FinLit on one basis. Across the 4 companies worth ₹100 Cr or more with a profit over those quarters, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>×; across the six with the figure, the median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.0</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and price moves, prices of 21 Dec 2026 (EV/EBITDA of 10 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">EV/EBITDA</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">Below 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONGC:pe_ttm:1\">5.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONGC:pb:2\">0.68</span>×</td><td class=\"kd-r\">3.6×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONGC:dividend_yield:2\">7.02</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ONGC:ret_3m:1s\">−6.7</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ONGC:return_1y:1s\">−6.3</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONGC:pct_from_high:1\">29.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OIL:pe_ttm:1\">7.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OIL:pb:2\">1.09</span>×</td><td class=\"kd-r\">6.0×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OIL:dividend_yield:2\">3.52</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:OIL:ret_3m:1s\">−9.6</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:OIL:return_1y:1s\">+7.5</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OIL:pct_from_high:1\">19.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VOGL\">Vedanta Oil &amp; Gas</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VOGL:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:VOGL:ret_3m:1s\">−25.9</span>%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VOGL:pct_from_high:1\">47.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:pe_ttm:1\">67.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:pb:2\">1.98</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:ret_3m:1s\">+17.0</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:return_1y:1s\">+37.0</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDOILEXP:pct_from_high:1\">13.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:pe_ttm:1\">14.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:pb:2\">3.37</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:ret_3m:1s\">−33.4</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:return_1y:1s\">+83.0</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANTELOPUS:pct_from_high:1\">41.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PRABHA\">Prabha Energy</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PRABHA:pb:2\">5.53</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PRABHA:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:PRABHA:ret_3m:1s\">−26.2</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:PRABHA:return_1y:1s\">−3.7</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PRABHA:pct_from_high:1\">34.9</span>%</td></tr></tbody></table></div><p><b>The state producers.</b> <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a> trades at <span class=\"lv\" data-lv=\"c:ONGC:pe_ttm:1\">5.5</span>× earnings, <span class=\"lv\" data-lv=\"c:ONGC:pb:2\">0.68</span>× book value and, on FinLit's figures of 10 Dec 2026, 3.6 times EV/EBITDA (enterprise value over a year's operating profit); its dividend yield is <span class=\"lv\" data-lv=\"c:ONGC:dividend_yield:2\">7.02</span>%. <a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a> trades at <span class=\"lv\" data-lv=\"c:OIL:pe_ttm:1\">7.5</span>× earnings, <span class=\"lv\" data-lv=\"c:OIL:pb:2\">1.09</span>× book and 6.0 times EV/EBITDA, yielding <span class=\"lv\" data-lv=\"c:OIL:dividend_yield:2\">3.52</span>%. Their profits rest on crude prices that were far higher in Jul–Sep 2026 than in FY26, which a P/E on four quarters only partly shows.</p><p><b>The small producers.</b> <a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a> trades at <span class=\"lv\" data-lv=\"c:HINDOILEXP:pe_ttm:1\">67.2</span>× earnings with an ROE of 2.9%; <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a> at <span class=\"lv\" data-lv=\"c:ANTELOPUS:pe_ttm:1\">14.9</span>× with an ROE of 23.2%. <a class=\"kd-lk2\" href=\"/stocks/VOGL\">Vedanta Oil &amp; Gas</a> and <a class=\"kd-lk2\" href=\"/stocks/PRABHA\">Prabha Energy</a> have no P/E on this report's basis. This report describes the multiples and makes no judgement on them.</p><p><b>Over the year.</b> 3 of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">5</span> companies with a one-year price record rose over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+7.5</span>%. <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a> rose 83.0% and <a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a> 37.0%; <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a> fell 6.3%. Over three months five of the six fell, <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a> by 33.4% and <a class=\"kd-lk2\" href=\"/stocks/VOGL\">Vedanta Oil &amp; Gas</a> by 25.9%, while <a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Hindustan Oil Exploration Company</a> rose 17.0%; <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a> trades <span class=\"lv\" data-lv=\"c:ONGC:pct_from_high:1\">29.4</span>% below its 52-week high.</p><p><b>Ownership and flows.</b> The government is the promoter of both state producers: it held 58.89% of ONGC and 56.66% of Oil India at 30 Sep 2026, unchanged over the year. Weighted by value, foreign institutions held 8.3% of the two (+1.18 points in a year) and domestic institutions 19.1% (−0.75 points). Foreign investors added most at ONGC (+1.58 points); domestic institutions added most at Oil India (+1.44 points).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns the two state producers, 30 Sep 2026, and the change on 30 Sep 2025</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a></td><td class=\"kd-r\">58.89%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">8.56%</td><td class=\"kd-r\">+1.58 pts</td><td class=\"kd-r\">18.66%</td><td class=\"kd-r\">−1.30 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OIL\">Oil India</a></td><td class=\"kd-r\">56.66%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">7.14%</td><td class=\"kd-r\">−0.42 pts</td><td class=\"kd-r\">20.67%</td><td class=\"kd-r\">+1.44 pts</td></tr><tr><td><b>Both, weighted by value (11 Dec 2026)</b></td><td class=\"kd-r\">58.4%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">8.3%</td><td class=\"kd-r\">+1.18 pts</td><td class=\"kd-r\">19.1%</td><td class=\"kd-r\">−0.75 pts</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 354
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A fall in crude from $119.91 a barrel (October 2026), output that fell to 28.0 million tonnes in FY26, the $7.00 gas cap, the return of windfall taxes and concentration in ONGC are the five main exposures.",
+   "body_html": "<p>Five risks stand out in FinLit's figures and sources. For each, the companies most exposed are named from the data, not from a forecast.</p><h3>1. A fall in crude prices</h3><p>The producers' profits rose with crude: the Indian basket averaged $119.91 a barrel in October 2026, against $65.08 a year earlier and $70.99 across FY26 (PPAC). A fall would show first in realisations, $92.33 at ONGC and $92.24 at Oil India in Jul–Sep 2026. The small producers, whose revenue is production alone, are most exposed; <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Antelopus Selan Energy</a>'s margin is 68.8%.</p><h3>2. Declining fields</h3><p>India's crude output fell to 28.0 million tonnes in FY26 from 28.7 and gas output to 34,776 million cubic metres from 36,113 (PPAC). ONGC's crude output fell 4% in Jul–Sep 2026, and its share of India's output slipped to 71.6% from 73.3%. ONGC, with most of the nomination fields that still give 78.7% of output, is most exposed to their decline.</p><h3>3. The gas price cap</h3><p>The ceiling of $7.00 per mmBtu stood below the formula price of $12.00 in November 2026. ONGC and Oil India sell most of their gas at the ceiling, so they do not capture rises in the formula price; FinLit's sources do not give each company's gas share of revenue.</p><h3>4. Taxes on windfalls</h3><p>The special additional excise duty on crude was scrapped from 2 Dec 2024 (PPAC). The duty existed until then, and FinLit's report of 11 Dec 2026 lists government notifications as the number that would show such a tax first. Every crude producer would be exposed, ONGC most by size: its standalone profit was ₹15,489 Cr in Jul–Sep 2026.</p><h3>5. Concentration in one company and one field</h3><p><a class=\"kd-lk2\" href=\"/stocks/ONGC\">Oil &amp; Natural Gas Corporation</a> is <span class=\"lv\" data-lv=\"c:ONGC:share_of_value_pct:1\">75.9</span>% of the group's value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), so the group moves with one share. Among unlisted producers, Essar Oil and Gas earns 99% of its revenue from the Raniganj block, which its rating agency calls an asset concentration risk. The small listed producers are each under 1% of the value, and their quarters swing widely: Hindustan Oil Exploration's revenue fell 60.6% in Jul–Sep 2026.</p><p><b>Currency and disclosures.</b> Crude is priced in dollars, so a weaker rupee raises the producers' rupee realisations; the rupee was at 95.51 to the dollar in October 2026, against 88.31 on average in FY26 (PPAC). FinLit does not hold the companies' BRSR sustainability disclosures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 398
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PPAC's November figures in late December 2026 and the Oct–Dec 2026 results, due by 14 Feb 2027, will show whether ONGC's $92.33 realisation held and whether output kept falling from 15.9 million tonnes.",
+   "body_html": "<p>The next figures that will show where the producers stand are already scheduled. None is a forecast; each is a number to read when it comes.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch, and when</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Whether ONGC's $92.33 and Oil India's $92.24 realisation held, and the 4 companies' 19.6% margin</td><td>By 14 Feb 2027</td></tr><tr><td>PPAC monthly production</td><td>Whether output keeps falling: 15.9 million tonnes in Apr–Oct 2026 against 16.5</td><td>Late Dec 2026, for November</td></tr><tr><td>Indian crude basket and Brent</td><td>Realisations: $119.91 and $124.77 a barrel in Oct 2026</td><td>Monthly (PPAC)</td></tr><tr><td>Gas formula price and ceiling</td><td>$12.00 against $7.00 in Nov 2026</td><td>Monthly (PPAC)</td></tr><tr><td>Union Budget</td><td>Taxes and duties on crude</td><td>1 Feb 2027</td></tr><tr><td>Oil India's output</td><td>1.021 million tonnes of crude in Jul–Sep 2026, up 20%</td><td>With its results</td></tr></tbody></table></div><p><b>Monthly.</b> PPAC publishes output, imports, crude prices and the gas price every month; November's figures come in late December 2026. They will show whether India's output keeps falling, 15.9 million tonnes in Apr–Oct 2026 against 16.5 a year earlier, and whether Oil India's gains continue.</p><p><b>Results.</b> The Oct–Dec 2026 results, due by 14 Feb 2027, will show the realisations the producers got after crude averaged $119.91 in October, and whether the four companies' 19.6% margin held. The Union Budget on 1 Feb 2027 sets taxes and duties.</p><p><b>Unlisted.</b> Essar Oil and Gas' figures change when its rating agency next reviews it; its rationale of 12 Feb 2026 expected gas output to rise towards about 1.5 mmscmd over the following 12-15 months, by the management's own estimate.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 152
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "ONGC, worth ₹2,73,219 Cr, grew Jul–Sep 2026 profit 55.3%; Oil India's rose 61.6% as its crude output climbed 20%; unlisted Essar Oil and Gas reported ₹245.2 Cr of FY25 profit.",
+   "body_html": "<p>All six listed companies by value, then the two unlisted producers with figures in sources FinLit may use. Market values and ratios are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results are FinLit's for Jul–Sep 2026, against Jul–Sep 2025, unless a year is named. No listed company is left out, so no table of the next largest is needed.</p><h3>Oil &amp; Natural Gas Corporation</h3><p>Oil &amp; Natural Gas Corporation (ONGC) is India's largest oil and gas producer and owns the refiners HPCL and MRPL, so its consolidated results include refining and fuel retailing. Worth ₹<span class=\"lv\" data-lv=\"c:ONGC:market_cap:0g\">2,73,219</span> Cr (<span class=\"lv\" data-lv=\"c:ONGC:share_of_value_pct:1\">75.9</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹1,98,263 Cr (+25.6%), operating margin 18.7% against 16.8%, net profit ₹16,744 Cr (+55.3%). P/E <span class=\"lv\" data-lv=\"c:ONGC:pe_ttm:1\">5.5</span>×, P/B <span class=\"lv\" data-lv=\"c:ONGC:pb:2\">0.68</span>×, ROE 12.3%, dividend yield <span class=\"lv\" data-lv=\"c:ONGC:dividend_yield:2\">7.02</span>%, 1 year <span class=\"lv\" data-lv=\"c:ONGC:return_1y:1s\">−6.3</span>%. Its standalone profit, from production, was ₹15,489 Cr (+57%) on a crude realisation of $92.33 a barrel (+37%), while its crude output fell 4% (5 Nov 2026). It held 71.6% of India's crude output by participating interest in Apr–Oct 2026 and spent ₹34,939 Cr on capital projects in FY26 (PPAC). <a class=\"kd-lk2\" href=\"/stocks/ONGC\">Open the company report</a></p><h3>Oil India</h3><p>Oil India produces oil and gas mainly in Assam and Rajasthan and owns most of Numaligarh Refinery. Worth ₹<span class=\"lv\" data-lv=\"c:OIL:market_cap:0g\">69,277</span> Cr (<span class=\"lv\" data-lv=\"c:OIL:share_of_value_pct:1\">19.2</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹11,915 Cr (+29.9%), operating margin 33.3% against 25.1%, net profit ₹2,309 Cr (+61.6%). P/E <span class=\"lv\" data-lv=\"c:OIL:pe_ttm:1\">7.5</span>×, P/B <span class=\"lv\" data-lv=\"c:OIL:pb:2\">1.09</span>×, ROE 14.4%, dividend yield <span class=\"lv\" data-lv=\"c:OIL:dividend_yield:2\">3.52</span>%, 1 year <span class=\"lv\" data-lv=\"c:OIL:return_1y:1s\">+7.5</span>%. Its crude output rose 20% to 1.021 million tonnes, at a realisation of $92.24 a barrel, and it reached its highest daily output in a decade, 11,300 tonnes, on 29 Sep 2026; its share of India's output rose to 14.5% from 12.0% (Apr–Oct, PPAC). Its net debt was 3.3 times a year's operating profit (10 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/OIL\">Open the company report</a></p><h3>Vedanta Oil &amp; Gas</h3><p>Vedanta Oil &amp; Gas is a listed oil and gas producer whose quarterly results in FinLit's data start in Jan–Mar 2026. Worth ₹<span class=\"lv\" data-lv=\"c:VOGL:market_cap:0g\">9,776</span> Cr (<span class=\"lv\" data-lv=\"c:VOGL:share_of_value_pct:1\">2.7</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. In FY26 it reported revenue of ₹366 Cr and a loss of ₹191 Cr, an operating margin of −28.0%. It has no P/E on this report's basis and no one-year price record in FinLit's data; its shares are <span class=\"lv\" data-lv=\"c:VOGL:pct_from_high:1\">47.6</span>% below their 52-week high and <span class=\"lv\" data-lv=\"w:c:VOGL:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:VOGL:ret_3m:1\">25.9</span>% over three months. <a class=\"kd-lk2\" href=\"/stocks/VOGL\">Open the company report</a></p><h3>Hindustan Oil Exploration Company</h3><p>Hindustan Oil Exploration Company is a small private oil and gas producer. Worth ₹<span class=\"lv\" data-lv=\"c:HINDOILEXP:market_cap:0g\">2,767</span> Cr (<span class=\"lv\" data-lv=\"c:HINDOILEXP:share_of_value_pct:1\">0.8</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹124 Cr (−60.6%), operating margin 24.1% against 6.3%, net profit ₹19 Cr (+566.4%). P/E <span class=\"lv\" data-lv=\"c:HINDOILEXP:pe_ttm:1\">67.2</span>×, P/B <span class=\"lv\" data-lv=\"c:HINDOILEXP:pb:2\">1.98</span>×, ROE 2.9%, dividend yield <span class=\"lv\" data-lv=\"c:HINDOILEXP:dividend_yield:2\">0.00</span>%, 1 year <span class=\"lv\" data-lv=\"c:HINDOILEXP:return_1y:1s\">+37.0</span>%. Its yearly revenue rose from ₹156 Cr in FY22 to ₹749 Cr in FY24 and was ₹263 Cr in FY26, with profit of ₹63 Cr; its Jan–Mar 2026 revenue is recorded as negative in FinLit's data. <a class=\"kd-lk2\" href=\"/stocks/HINDOILEXP\">Open the company report</a></p><h3>Antelopus Selan Energy</h3><p>Antelopus Selan Energy is a small private oil and gas producer with no debt. Worth ₹<span class=\"lv\" data-lv=\"c:ANTELOPUS:market_cap:0g\">2,653</span> Cr (<span class=\"lv\" data-lv=\"c:ANTELOPUS:share_of_value_pct:1\">0.7</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹119 Cr (+116.0%), operating margin 68.8% against 53.4%, net profit ₹57 Cr (+385.1%). P/E <span class=\"lv\" data-lv=\"c:ANTELOPUS:pe_ttm:1\">14.9</span>×, P/B <span class=\"lv\" data-lv=\"c:ANTELOPUS:pb:2\">3.37</span>×, ROE 23.2%, dividend yield <span class=\"lv\" data-lv=\"c:ANTELOPUS:dividend_yield:2\">0.00</span>%, 1 year <span class=\"lv\" data-lv=\"c:ANTELOPUS:return_1y:1s\">+83.0</span>%. Its margin was the highest of the four with results in every quarter, and its yearly revenue rose from ₹77 Cr in FY22 to ₹279 Cr in FY26 and profit from ₹10 Cr to ₹90 Cr. <a class=\"kd-lk2\" href=\"/stocks/ANTELOPUS\">Open the company report</a></p><h3>Prabha Energy</h3><p>Prabha Energy is a small exploration and production company. Worth ₹<span class=\"lv\" data-lv=\"c:PRABHA:market_cap:0g\">2,498</span> Cr (<span class=\"lv\" data-lv=\"c:PRABHA:share_of_value_pct:1\">0.7</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/B <span class=\"lv\" data-lv=\"c:PRABHA:pb:2\">5.53</span>×, ROE 0.3%, 1 year <span class=\"lv\" data-lv=\"c:PRABHA:return_1y:1s\">−3.7</span>%. FinLit's results data holds no quarters for it, so it has no P/E on this report's basis. Its sales grew 54.7% a year over five years and its trailing operating margin is 22.9%, with debt of 0.12 times equity. <a class=\"kd-lk2\" href=\"/stocks/PRABHA\">Open the company report</a></p><h3>Essar Oil and Gas Exploration and Production (unlisted)</h3><p>Essar Oil and Gas Exploration and Production, incorporated on 10 May 2016, is wholly owned by Essar Exploration &amp; Production Limited, Mauritius, the holding company of the E&amp;P assets of Essar Global Fund. It holds the Raniganj and Mehsana blocks and produces coal bed methane at Raniganj in West Bengal, which brings 99% of its revenue, selling to GAIL under a long-term Brent-linked agreement through the Urja Ganga pipeline. It reported operating income of ₹878.4 Cr and profit after tax of ₹245.2 Cr in FY25, an operating margin of 68.4%, and ₹398.3 Cr and ₹137.8 Cr in Apr–Sep 2025. Its gas output averaged 0.93 mmscmd in FY25. <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860\">Read the source: ICRA, 12 Feb 2026</a></p><h3>ONGC Videsh (unlisted)</h3><p>ONGC Videsh is ONGC's fully owned overseas exploration and production arm, and holds equity stakes in 30 projects across 14 countries. It produced about 10 million tonnes of oil equivalent in FY25 and about 7 million in Apr–Dec 2025, its parent's rating agency reports, and spent ₹5,387 Cr on capital projects in FY26 and plans ₹7,265 Cr for FY27 (PPAC). ONGC consolidates it in full, so its results are inside ONGC's and it is in no sum or median here; its own revenue and profit are not in the sources this report may use. <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699\">Read the source: ICRA (ONGC), 19 Mar 2026</a> · <a href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">PPAC, November 2026</a></p><h3>How the producers compare</h3><p>The six listed companies split into two groups. The two state producers earn almost all the profit: ONGC's and Oil India's Jul–Sep 2026 net profit was ₹16,744 Cr and ₹2,309 Cr, against ₹57 Cr at Antelopus Selan and ₹19 Cr at Hindustan Oil Exploration. They also pay dividends, which the four small producers do not in FinLit's data. The small producers earn higher margins on production alone and carry little or no debt, but their quarters swing widely and two of them, Vedanta Oil &amp; Gas and Prabha Energy, have no four quarters of results in FinLit's data. Among unlisted producers, Essar Oil and Gas' FY25 profit of ₹245.2 Cr was larger than any small listed producer's FY26 profit.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1057
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "ONGC's profit rose 55.3% in Jul–Sep 2026 on a crude realisation of $92.33 a barrel; eight common questions on crude prices, output, gas, windfall tax, dividends, debt, valuation and unlisted producers, answered with figures.",
+   "body_html": "<details><summary>Why did ONGC's and Oil India's profits jump in Jul–Sep 2026?</summary><p>Higher crude realisations. ONGC realised $92.33 a barrel, up 37%, and its standalone profit rose 57% to ₹15,489 Cr though its crude output fell 4%. Oil India realised $92.24 against $68.19 and raised output 20%; its standalone profit rose 116%. In FinLit's consolidated figures ONGC's profit rose 55.3% and Oil India's 61.6%.</p></details><details><summary>Is India's oil and gas output rising or falling?</summary><p>Falling. India produced 28.0 million tonnes of crude oil and condensate in FY26 against 28.7 million in FY25, and 15.9 million in Apr–Oct 2026 against 16.5 million; gas output fell to 34,776 million cubic metres in FY26 from 36,113 (PPAC). Oil India is the exception, its crude output up 20% in Jul–Sep 2026.</p></details><details><summary>How much does a crude price rise help the producers?</summary><p>The producers sell crude at world-linked prices with a discount: the Indian basket averaged $119.91 a barrel in October 2026 against $65.08 a year earlier, and ONGC's realisation in Jul–Sep 2026 was $92.33. Most of their gas does not follow: it is paid a ceiling of $7.00 per mmBtu against a formula price of $12.00 (Nov 2026).</p></details><details><summary>Is there a windfall tax on crude?</summary><p>Not now. The special additional excise duty on crude was scrapped from 2 Dec 2024, PPAC records; crude still carries a 20% cess under excise. FinLit's sources do not give the royalty rates.</p></details><details><summary>What dividends do the producers pay?</summary><p>ONGC's dividend yield is 7.02% and Oil India's <span class=\"lv\" data-lv=\"c:OIL:dividend_yield:2\">3.52</span>% at prices of 21 Dec 2026; the four small producers pay none in FinLit's data. The government, holding 58.89% of ONGC and 56.66% of Oil India, receives most of it.</p></details><details><summary>How much debt do they carry?</summary><p>Oil India owes 0.63 times its equity and its net debt was 3.3 times a year's operating profit on 10 Dec 2026; ONGC owes 0.38 times, with net debt of 1.4 times. Both include their refiners' borrowings. Antelopus Selan has no debt.</p></details><details><summary>How are the producers valued?</summary><p>Across the 4 companies worth ₹100 Cr or more with a profit over the last four quarters, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). ONGC trades at 5.5× and 0.68 times book; Oil India at <span class=\"lv\" data-lv=\"c:OIL:pe_ttm:1\">7.5</span>×; Antelopus Selan at 14.9× and Hindustan Oil Exploration at 67.2×. FinLit describes the multiples and makes no judgement on them.</p></details><details><summary>Which producers are not listed, and how big are their reserves?</summary><p>Essar Oil and Gas Exploration and Production, a private coal bed methane producer, reported operating income of ₹878.4 Cr in FY25, and ONGC Videsh, inside ONGC, produced about 10 million tonnes of oil equivalent abroad in FY25. The producers labelled CEHL, RIL and SUN in PPAC's tables are not described there. FinLit's sources for this report do not give the listed companies' reserves.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 466
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms used in this report, from realisation and APM gas to coal bed methane and participating interest, in plain English.",
+   "body_html": "<dl><dt>Exploration and production (E&amp;P)</dt><dd>Finding crude oil and natural gas and bringing it to the surface; also called upstream.</dd><dt>Realisation</dt><dd>The price a producer actually gets for each barrel of crude it sells, after discounts.</dd><dt>APM gas and the gas price ceiling</dt><dd>Domestic gas from older fields, priced by a government formula with a ceiling, and allotted first to households and city gas companies.</dd><dt>mmBtu</dt><dd>Million British thermal units, the unit gas is priced in.</dd><dt>mmscmd</dt><dd>Million standard cubic metres a day, a measure of gas output.</dd><dt>Coal bed methane (CBM)</dt><dd>Natural gas held in coal seams and produced through wells drilled into them.</dd><dt>Nomination, pre-NELP, NELP and OALP fields</dt><dd>Fields given to ONGC and Oil India before bidding began (nomination), and blocks awarded in the government's successive bidding rounds.</dd><dt>Participating interest</dt><dd>A company's share in a field's output and costs.</dd><dt>Windfall tax (special additional excise duty, SAED)</dt><dd>A duty on domestic crude production, scrapped from 2 Dec 2024.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after minority interests: the profit earnings per share are quoted on.</dd><dt>P/E, P/B, ROE and ROCE</dt><dd>Market value over the last four quarters' profit attributable to shareholders, or over book value; a year's profit as a share of shareholders' money; operating profit before interest as a share of all the capital in the business.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 243
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; official figures from PPAC (Ministry of Petroleum and Natural Gas); unlisted producers from ICRA's rationales.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 6 listed companies, in FinLit's data of 21 Dec 2026, that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Oil Exploration &amp; Production of the Oil industry: ONGC, Oil India, Vedanta Oil &amp; Gas, Hindustan Oil Exploration Company, Antelopus Selan Energy and Prabha Energy. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. All six are worth ₹100 Cr or more, so medians and rose/fell counts cover the six, each median over those with the figure (P/E: the 4 with a profit over the last four quarters in FinLit's results data; one-year return: the 5 with a price record). Ratios such as ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing-year figures. Net debt to operating profit and EV/EBITDA are FinLit's figures of 10 Dec 2026 as carried in FinLit's report of 11 Dec 2026, which covered ONGC and Oil India; their shareholding at 30 Sep 2026 comes from the same report. No company of this sub-industry sits inside another's results in FinLit's list and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. ONGC's and Oil India's consolidated figures include their refining subsidiaries (HPCL and MRPL; Numaligarh Refinery). Their own releases give standalone figures, quoted here only with that basis.</p><p><b>P/E.</b> Every P/E is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit so every company is on one basis. It can differ from the P/E on a company's stock page; for Antelopus Selan Energy the two differ by 2.4%. Vedanta Oil &amp; Gas and Prabha Energy have no four quarters of results in FinLit's data and so no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 4 companies with those quarters. Yearly figures are FY22 to FY26. FinLit's report of 11 Dec 2026 gave quarter totals over 2 companies, which differ from the 4-company sums here; this report uses the sums of 21 Dec 2026. The companies' statements (realisations, output, standalone profits) are from that analyst-written report, which cites the companies' results filings of 5 and 12 Nov 2026. Oil India's own consolidated profit (₹2,521 Cr) differs from FinLit's (₹2,309 Cr); both are given.</p><p><b>Official figures.</b> Output, imports, prices, the gas price ceiling, taxes, PSU capital spending and the output shares by participating interest (which PPAC sources from PNGRB and labels by producer) are from PPAC's Snapshot of India's Oil &amp; Gas data of November 2026, read on 21 Dec 2026. Gas import dependence (52.8% in October 2026) is as carried in FinLit's report of 11 Dec 2026.</p><p><b>Unlisted producers.</b> Essar Oil and Gas Exploration and Production's figures are from ICRA's rationale of 12 Feb 2026 (standalone; FY24 and FY25 audited, Apr–Sep 2025 provisional). ONGC Videsh's output and holdings are from ICRA's rationale on ONGC of 19 Mar 2026 and its capital spending from PPAC; its own annual report on its site could not be reached on 21 Dec 2026, so its revenue and profit are not given. ICRA is a SEBI-registered rating agency, allowed for an unlisted company's figures only. Both rationales were read on 21 Dec 2026 with plain requests, one at a time. Neither producer is in any sum, share of value or median, and neither has a market value, P/E or return. The producers PPAC labels CEHL, RIL and SUN are named only as PPAC labels them; other private producers are left out because no source this report may use gave their figures.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">PPAC (Ministry of Petroleum and Natural Gas)</a>: Snapshot of India's Oil &amp; Gas data, November 2026 (data to October 2026)</li><li><a class=\"kd-lk2\" href=\"https://dghindia.gov.in\">Directorate General of Hydrocarbons</a>: exploration licensing and bidding rounds (page read 21 Dec 2026)</li><li>Company results for Jul–Sep 2026 on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: ONGC 5 Nov 2026, Oil India 12 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://www.mospi.gov.in\">MoSPI</a> and the <a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: price indices, October 2026</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026</li><li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860\">ICRA, Essar Oil and Gas Exploration and Production Limited</a>: rationale of 12 Feb 2026, read 21 Dec 2026 14:45 IST</li><li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699\">ICRA, Oil and Natural Gas Corporation Limited (for ONGC Videsh)</a>: rationale of 19 Mar 2026, read 21 Dec 2026 14:47 IST</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 6 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised</b>: Exploration and production is licensed by the government block by block; FinLit's sources give output shares by producer but no organised and unorganised split, which does not arise in a licensed business</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split energy, labour and logistics costs, or lifting cost per barrel, out of the companies' operating costs</li><li><b>Unit economics</b>: FinLit does not yet hold revenue or profit per barrel or per tonne from the companies' filings; their realisations per barrel are in Demand, How companies make money and the KPI table</li><li><b>Working capital and cash conversion</b>: FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's sources for this report record no dated merger, demerger or share sale in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings (plan A10)</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes</b>: No central scheme for oil and gas producers is in FinLit's sources for this report; the government's role here is gas pricing, block awards and taxes, covered in Policy</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1126
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Exploration and production (E&amp;P) companies look for crude oil and natural gas"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain."
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "and to other buyers at a premium of $3-4 per mmBtu"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India produced 28.0 million tonnes of crude oil and condensate in FY26 against 28.7 million in FY25"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India imported 246.6 million tonnes of crude in FY26"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Their margin dipped to 9.8% in Apr–Jun 2026"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the Indian basket averaged $78.56 a barrel in FY25 and $70.99 in"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Essar Oil and Gas had commissioned 348 wells by FY18"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "PPAC lists a 20% cess on crude oil"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Oil India's yearly margin narrowed in both years"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "sales of its main business, was"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "ONGC's yearly margin moved between 11.0% (FY23) and 16.0% (FY24)"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "ONGC spent ₹34,939 Cr in FY26, down from ₹61,110 Cr in FY25"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "net debt (borrowings less cash) was 3.3 times"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "they reported revenue of"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The four companies' combined margin was"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at all 4 and none made a loss"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "standalone profit rose 57% on a realisation of $92.33 a barrel"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "book value, with an ROE of"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "In FY26 it reported revenue of ₹366 Cr and a loss of ₹191 Cr"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Oil India gained share of India's crude production, 14.5% in Apr–Oct 2026 against 12.0%"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "it held 58.89% of ONGC and 56.66% of Oil India at 30 Sep 2026"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Essar Oil and Gas Exploration and Production reported operating income of ₹878.4 Cr in FY25"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The ceiling for ONGC and Oil India was $6.75 per"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "was scrapped with effect from 2 Dec 2024"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Brent averaged $124.77 a barrel in October 2026 against $64.75 a year earlier"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the rupee was at 95.51 to the"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "book value and, on FinLit's figures of 10 Dec 2026, 3.6 times EV/EBITDA"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies with a one-year price record rose over the year to"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign investors added most at ONGC (+1.58 points)"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Essar Oil and Gas is weighing horizontal drilling beside vertical wells"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "A fall would show first in realisations"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results, due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Oil India reported crude output of 1.021 million tonnes in Jul–Sep 2026, up 20%"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are the part of the Oil industry this report covers"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 6 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "Exploration and production is licensed by the government block by block; FinLit's sources give output shares by producer but no organised and unorganised split, which does not arise in a licensed business"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split energy, labour and logistics costs, or lifting cost per barrel, out of the companies' operating costs"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold revenue or profit per barrel or per tonne from the companies' filings; their realisations per barrel are in Demand, How companies make money and the KPI table"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report record no dated merger, demerger or share sale in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings (plan A10)"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "No central scheme for oil and gas producers is in FinLit's sources for this report; the government's role here is gas pricing, block awards and taxes, covered in Policy"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  }
+ }
+}

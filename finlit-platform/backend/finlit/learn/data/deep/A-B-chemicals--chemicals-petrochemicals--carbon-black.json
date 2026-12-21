@@ -1,0 +1,552 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--carbon-black",
+ "path": "/learn/sectors/chemicals/chemicals-petrochemicals/carbon-black",
+ "title": "Carbon Black",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed carbon black makers earn a margin over feedstock, what Himadri's Jul–Sep 2026 results, India's output and trade, debt and valuations show, and the unlisted makers beside them, from FinLit data, DCPC's statistics and ICRA's rationale.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-chemicals--chemicals-petrochemicals--carbon-black.json",
+ "type": "full",
+ "questions": [
+  "How did Himadri Speciality Chemical do in Jul–Sep 2026?",
+  "Does India export or import carbon black, and how much?",
+  "How do Himadri, PCBL and Birla Carbon compare?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed carbon black makers are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">37,999</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Himadri Speciality Chemical's Jul–Sep 2026 revenue rose 57.9% to ₹1,691 Cr, and India exported 4,00,034 tonnes of carbon black in FY25 against 1,52,897 imported.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">37,999</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a> holds <span class=\"lv\" data-lv=\"c:HSCL:share_of_value_pct:1\">74.1</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a> <span class=\"lv\" data-lv=\"c:PCBL:share_of_value_pct:1\">25.9</span>%.</span></li><li><b>Results.</b> <span>Himadri Speciality Chemical, the one company with five quarters of stored results, reported Jul–Sep 2026 revenue of ₹1,691 Cr (+57.9% on a year earlier) and net profit attributable to shareholders of ₹232 Cr (+31.5%); its operating margin was 18.6% against 21.7%.</span></li><li><b>Output.</b> <span>Plants reporting to DCPC made 548.5 thousand tonnes of carbon black in FY25, on installed capacity of 772.0 thousand tonnes.</span></li><li><b>Trade.</b> <span>India exported 4,00,034 tonnes of carbon black in FY25 and imported 1,52,897, net exports of 2,47,137 tonnes; it has been a net exporter since FY22 (DCPC, from DGCIS data).</span></li><li><b>Five years.</b> <span>Himadri's revenue grew from ₹2,791 Cr in FY22 to ₹4,661 Cr in FY26 and its net profit from ₹41 Cr to ₹751 Cr; its operating margin rose from 5.6% to 20.6%.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a> moved <span class=\"lv\" data-lv=\"c:HSCL:return_1y:1s\">+16.6</span>% and <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a> <span class=\"lv\" data-lv=\"c:PCBL:return_1y:1s\">−19.4</span>%.</span></li><li><b>Unlisted.</b> <span>Birla Carbon India, an Aditya Birla Group company, reported consolidated operating income of ₹4,329.8 Cr in FY25 and has a domestic market share of about 30%, ICRA's rationale of 11 Mar 2026 states.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 214
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies make carbon black, a fine black powder that strengthens rubber, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">37,999</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Himadri Speciality Chemical holds <span class=\"lv\" data-lv=\"c:HSCL:share_of_value_pct:1\">74.1</span>% of that value.",
+   "body_html": "<p>Carbon black is a fine black powder made by burning heavy oils in a controlled way; it strengthens rubber, and most of it goes into tyres, FinLit's report of 11 Dec 2026 explains. It is also used in plastics, inks and coatings, where special grades earn higher margins. A tyre maker buys carbon black by the tonne, much as it buys natural and synthetic rubber, so carbon black makers sell mostly to a handful of large customers. Birla Carbon India, for example, earns 90-95% of its revenue from the automobile industry and about 68% from its top five customers, MRF, Apollo, JK Tyres, Ceat and Bridgestone, ICRA's rationale of 11 Mar 2026 states.</p><p><b>Who does what.</b> <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a> makes carbon black, coal-tar pitch for aluminium smelters and newer materials for batteries, FinLit's report of 11 Dec 2026 states. <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a> is described in the same report as India's largest carbon black maker; it makes carbon black for tyres and plastics. Two large makers are not listed: Birla Carbon India, part of the Aditya Birla Group's global carbon black business, and Continental Carbon India, which the report names among Himadri's competitors with PCBL and Birla Carbon. Importers compete too.</p><p><b>The value chain.</b> The raw material is a heavy oil, carbon black feedstock, refined from petroleum residues or from coal tar; Himadri works from coal tar, which also gives it pitch for aluminium smelters. Carbon black prices follow feedstock oil costs with a lag, FinLit's report of 11 Dec 2026 notes. A plant burns the feedstock in a reactor, collects the powder and pellets it; the hot gases left over can make power, and Birla Carbon owns co-generation plants of 73.7 MW, ICRA states. The buyers are tyre makers first, then makers of rubber goods, plastics, inks and coatings, and, for Himadri's newer products, battery makers.</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">37,999</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a> holds <span class=\"lv\" data-lv=\"c:HSCL:share_of_value_pct:1\">74.1</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a> the rest, <span class=\"lv\" data-lv=\"c:PCBL:share_of_value_pct:1\">25.9</span>%; the largest five are therefore the whole group, <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%. Both are worth ₹100 Cr or more. In output, the sub-industry is also concentrated: Birla Carbon India alone has a share of about 30% of the domestic carbon black industry, its rationale states.</p><p><b>Where it sits.</b> Carbon Black is one of NSE's basic industries inside Chemicals &amp; Petrochemicals. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals?view=full\">Chemicals &amp; Petrochemicals deep report</a> covers the whole industry; its siblings are covered in the <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals/commodity-chemicals\">Commodity Chemicals report</a> and the <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals/specialty-chemicals\">Specialty Chemicals report</a>. This report goes deeper on carbon black only. The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">37,999</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), are the carbon black part of that industry.</p><p><b>Listed and unlisted.</b> DCPC's figures count the output of large and medium plants that file monthly production reports, without naming the makers, and no official count of all carbon black makers is in FinLit's sources, so the listed share of the market is not measured. Birla Carbon India's own sales of 3,47,582 tonnes in FY25 compare with DCPC's production of 548.5 thousand tonnes for the plants it covers; the two sources measure on different bases and the data does not say how much of the market each covers. Sums, shares of value and medians in this report cover listed companies only.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">2</span></td><td>21 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">37,999</span> Cr</td><td>21 Dec 2026</td><td>Listed companies only</td></tr><tr><td>Himadri's revenue</td><td>₹1,691 Cr</td><td>Jul–Sep 2026</td><td>+57.9% on a year earlier</td></tr><tr><td>Himadri's net profit</td><td>₹232 Cr</td><td>Jul–Sep 2026</td><td>+31.5% on a year earlier</td></tr><tr><td>Carbon black production (DCPC)</td><td>548.5 thousand tonnes</td><td>FY25</td><td>Large and medium plants</td></tr><tr><td>Installed capacity (DCPC)</td><td>772.0 thousand tonnes</td><td>FY25</td><td>Large and medium plants</td></tr><tr><td>Net exports</td><td>2,47,137 tonnes</td><td>FY25</td><td>Exports less imports (DGCIS)</td></tr><tr><td>Core industries output</td><td>+10.9%</td><td>Oct 2026</td><td>Office of the Economic Adviser</td></tr><tr><td>Wholesale price inflation</td><td>12.29%</td><td>Oct 2026</td><td>Input costs (Office of the Economic Adviser)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 550
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's carbon black consumption, as DCPC works it out, was 301.4 thousand tonnes in FY25 against 594.3 thousand in FY18, while production by reporting plants rose to 548.5 thousand tonnes and exports to 4,00,034 tonnes.",
+   "body_html": "<p>Demand for carbon black comes mainly from tyres, then from other rubber goods, plastics, inks and coatings. FinLit holds no official series of tyre production, so the dated official figures here are DCPC's for carbon black itself, from its Chemical and Petrochemical Statistics at a Glance 2025.</p><p><b>Production and capacity.</b> Plants reporting to DCPC made 530.4 thousand tonnes of carbon black in FY18, 546.4 thousand in FY19, 500.1 thousand in FY20, 384.8 thousand in FY21, 456.5 thousand in FY22, 447.0 thousand in FY23, 484.4 thousand in FY24 and 548.5 thousand in FY25, growth of 0.5% a year over the period. Their installed capacity was 696.0 thousand tonnes in FY23, 771.0 thousand in FY24 and 772.0 thousand in FY25. The table's capacity utilisation column, headed 2023-24, shows 71.0%.</p><p><b>Consumption.</b> DCPC works out consumption as production plus imports less exports: 594.3 thousand tonnes in FY18, 702.1 thousand in FY19, 553.6 thousand in FY20, 436.5 thousand in FY21, 408.9 thousand in FY22, 349.2 thousand in FY23, 321.9 thousand in FY24 and 301.4 thousand in FY25. The fall comes from the arithmetic of the three series: exports rose much faster than production. It covers the reporting plants only, so it is not a full measure of how much carbon black India's tyre makers use.</p><p><b>Exports and imports.</b> India exported 1,22,287 tonnes of carbon black in FY18 and 4,00,034 tonnes in FY25, worth ₹4,24,980 lakh (₹4,250 Cr) in FY25, DGCIS figures in DCPC's tables show. Imports were 2,78,531 tonnes in FY19 and 1,52,897 tonnes in FY25 (₹1,718 Cr). India became a net exporter in FY22, with net exports of 47,605 tonnes, rising to 97,764 tonnes in FY23, 1,62,440 tonnes in FY24 and 2,47,137 tonnes in FY25. Carbon black's net exports of ₹2,532 Cr in FY25 put it among the chemicals DCPC lists with net exports above ₹1,000 Cr.</p><p><b>What the makers say about demand.</b> ICRA notes that the European Union's ban on carbon black imports from Russia led to a large influx of Russian carbon black into India, and that the ban also presented an opportunity to Indian exporters, in its rationale for Birla Carbon India of 11 Mar 2026. Industrial activity rose: core industries output grew 10.9% and capital goods output 22.5% in October 2026 (Office of the Economic Adviser; MoSPI).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Carbon black in India: DCPC's figures (thousand tonnes)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Capacity</th><th class=\"kd-r\">Production</th><th class=\"kd-r\">Consumption</th></tr></thead><tbody><tr><td>FY18</td><td class=\"kd-r\">–</td><td class=\"kd-r\">530.4</td><td class=\"kd-r\">594.3</td></tr><tr><td>FY19</td><td class=\"kd-r\">–</td><td class=\"kd-r\">546.4</td><td class=\"kd-r\">702.1</td></tr><tr><td>FY20</td><td class=\"kd-r\">–</td><td class=\"kd-r\">500.1</td><td class=\"kd-r\">553.6</td></tr><tr><td>FY21</td><td class=\"kd-r\">–</td><td class=\"kd-r\">384.8</td><td class=\"kd-r\">436.5</td></tr><tr><td>FY22</td><td class=\"kd-r\">–</td><td class=\"kd-r\">456.5</td><td class=\"kd-r\">408.9</td></tr><tr><td>FY23</td><td class=\"kd-r\">696.0</td><td class=\"kd-r\">447.0</td><td class=\"kd-r\">349.2</td></tr><tr><td>FY24</td><td class=\"kd-r\">771.0</td><td class=\"kd-r\">484.4</td><td class=\"kd-r\">321.9</td></tr><tr><td>FY25</td><td class=\"kd-r\">772.0</td><td class=\"kd-r\">548.5</td><td class=\"kd-r\">301.4</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Carbon black trade (tonnes, DGCIS in DCPC's tables)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Exports</th><th class=\"kd-r\">Imports</th><th class=\"kd-r\">Net exports</th></tr></thead><tbody><tr><td>FY18</td><td class=\"kd-r\">1,22,287</td><td class=\"kd-r\">1,86,224</td><td class=\"kd-r\">−63,937</td></tr><tr><td>FY22</td><td class=\"kd-r\">2,03,936</td><td class=\"kd-r\">1,56,331</td><td class=\"kd-r\">47,605</td></tr><tr><td>FY23</td><td class=\"kd-r\">2,24,439</td><td class=\"kd-r\">1,26,675</td><td class=\"kd-r\">97,764</td></tr><tr><td>FY24</td><td class=\"kd-r\">3,19,171</td><td class=\"kd-r\">1,56,731</td><td class=\"kd-r\">1,62,440</td></tr><tr><td>FY25</td><td class=\"kd-r\">4,00,034</td><td class=\"kd-r\">1,52,897</td><td class=\"kd-r\">2,47,137</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 377
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Himadri Speciality Chemical turned ₹1,691 Cr of Jul–Sep 2026 revenue into ₹315 Cr of operating profit, an 18.6% margin, and ₹232 Cr of net profit attributable to shareholders.",
+   "body_html": "<p>Carbon black makers earn a margin per tonne over the cost of their oil-based feedstock, FinLit's report of 11 Dec 2026 explains; prices follow feedstock costs with a lag, and special grades for plastics, inks and coatings and newer battery materials earn more. The measure the industry is read by is operating profit per tonne (EBITDA per tonne), which needs tonnes sold from each company's filings; FinLit does not hold them for the listed companies yet.</p><p><b>A worked example: Himadri Speciality Chemical, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹1,691 Cr, against ₹1,071 Cr a year earlier, up 57.9%, and ₹1,432 Cr in Apr–Jun 2026. After operating costs, operating profit (EBITDA: before interest, depreciation, other income and tax) of ₹315 Cr, up 35.3%, a margin of 18.6% against 21.7% a year earlier. Other income, earnings outside the main business such as interest on cash, was ₹42 Cr; total income was ₹1,733 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹232 Cr, up 31.5%. The company's release of 16 Oct 2026 gave standalone revenue of ₹1,543 Cr (+44%), so its subsidiaries added the rest, and profit of ₹460 Cr for Apr–Sep 2026 (+29%) on revenue of ₹3,123 Cr (+43%).</p><p><b>Revenue grew faster than profit.</b> Himadri's revenue rose 57.9% in the quarter and its net profit 31.5%, so its margin narrowed: the operating margin was 21.7%, 20.5%, 18.8%, 20.1% and 18.6% over the five quarters. FinLit's report of 11 Dec 2026 links the growth to carbon materials and the newer battery materials business; the results data does not split the margin by product.</p><p><b>The unlisted model.</b> Birla Carbon India's figures show the same arithmetic at a larger carbon black maker: consolidated operating income of ₹4,329.8 Cr in FY25 and profit after tax of ₹341.6 Cr, with an operating margin of 10.4% against 13.9% in FY24. It sold 3,47,582 tonnes in FY25, and ICRA records its margin falling to about 7.6% in H1 FY26 from about 10.3% in FY25 as Russian carbon black flowed into India.</p><p><b>Unit economics.</b> Birla Carbon's sales of 3,47,582 tonnes on operating income of ₹4,329.8 Cr in FY25 are the one pair of volume and revenue figures in FinLit's sources; FinLit does not work out a revenue per tonne from them, because operating income includes power and other sales. The listed companies' volumes are not yet read from their filings.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 401
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Himadri Speciality Chemical, the one company with stored results, reported Jul–Sep 2026 revenue of ₹1,691 Cr, up 57.9% on a year earlier and 18.1% on Apr–Jun, and net profit of ₹232 Cr, up 31.5% and 1.2%.",
+   "body_html": "<p>Of the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, only Himadri Speciality Chemical has its quarterly results in FinLit's stored data. PCBL Chemical's statements were not stored in FinLit's copies when the fact file was built on 21 Dec 2026, so its results are in no sum here; not stored is not the same as having no results, and they are added back once FinLit's refresh stores them. The quarter's figures below are therefore one company's, not the sub-industry's.</p><p><b>The quarter.</b> Himadri's revenue was ₹1,691 Cr in Jul–Sep 2026, against ₹1,071 Cr a year earlier (+57.9%) and ₹1,432 Cr in Apr–Jun 2026 (+18.1%). Operating profit was ₹315 Cr, up 35.3% on a year earlier; the operating margin was 18.6% against 21.7%. Net profit attributable to shareholders was ₹232 Cr, against ₹177 Cr a year earlier (+31.5%) and ₹230 Cr in Apr–Jun (+1.2%). Profit grew at the one company with both quarters, and none was in a loss.</p><p><b>Five quarters.</b> Revenue rose every quarter: ₹1,071 Cr, ₹1,184 Cr, ₹1,288 Cr, ₹1,432 Cr and ₹1,691 Cr. Net profit rose too: ₹177 Cr, ₹192 Cr, ₹201 Cr, ₹230 Cr and ₹232 Cr. Five quarters of rising revenue give no seasonal pattern to read; the yearly figures below are the longer record.</p><p><b>What the company said.</b> Himadri reported on 16 Oct 2026 revenue of ₹1,691 Cr (+57.9%) and profit of ₹232 Cr (+31.5%), Apr–Sep profit of ₹460 Cr (+29%), and standalone revenue up 44% to ₹1,543 Cr, with subsidiaries adding the rest of the growth. It gave no numeric guidance. FinLit's report of 11 Dec 2026 records that Himadri grew carbon materials and its newer battery materials business.</p><p><b>Who grew and who fell.</b> With one company's results stored, the spread across the sub-industry cannot be shown: Himadri's net profit grew, and PCBL's quarter is not in FinLit's stored data. Birla Carbon India, unlisted, publishes no quarterly figures in FinLit's sources; its rationale records its margin at about 7.6% in H1 FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Himadri Speciality Chemical, five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">1,071</td><td class=\"kd-r\">233</td><td class=\"kd-r\">21.7%</td><td class=\"kd-r\">36</td><td class=\"kd-r\">177</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">1,184</td><td class=\"kd-r\">243</td><td class=\"kd-r\">20.5%</td><td class=\"kd-r\">47</td><td class=\"kd-r\">192</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">1,288</td><td class=\"kd-r\">242</td><td class=\"kd-r\">18.8%</td><td class=\"kd-r\">62</td><td class=\"kd-r\">201</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">1,432</td><td class=\"kd-r\">288</td><td class=\"kd-r\">20.1%</td><td class=\"kd-r\">56</td><td class=\"kd-r\">230</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">1,691</td><td class=\"kd-r\">315</td><td class=\"kd-r\">18.6%</td><td class=\"kd-r\">42</td><td class=\"kd-r\">232</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 323
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Himadri Speciality Chemical is worth ₹28,145 Cr and PCBL Chemical ₹9,854 Cr (prices of 21 Dec 2026); Himadri's ROE is 16.6% against PCBL's 6.7%, and PCBL's debt to equity 1.21 against 0.23.",
+   "body_html": "<p>The table sets the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies side by side (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis: market value over the last four quarters' net profit attributable to shareholders; PCBL has none here because its four quarters are not stored. ROE, ROCE, operating margin, five-year sales growth and debt to equity are FinLit's trailing figures.</p><p><b>Himadri against PCBL.</b> <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a> earns more on its capital on FinLit's trailing figures: an ROE of 16.6% and an ROCE of 22.0%, against 6.7% and 10.0% at <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a>. Its trailing operating margin is 20.9% against 8.9%. Both grew sales fast over five years, Himadri 22.6% a year and PCBL 25.2%, but their profit went different ways: Himadri's five-year profit growth is 73.7% a year and PCBL's −8.8%. PCBL carries more debt, 1.21 times its equity against Himadri's 0.23.</p><p><b>Revenue over five years.</b> Himadri's revenue was ₹2,791 Cr in FY22, ₹4,172 Cr in FY23, ₹4,185 Cr in FY24, ₹4,613 Cr in FY25 and ₹4,661 Cr in FY26. FinLit's results data does not hold PCBL's yearly figures in this fact file, so the two companies' share of revenue is not compared here.</p><p><b>The unlisted maker beside them.</b> Birla Carbon India, wholly owned by SKI Carbon Black (Mauritius) Limited and part of the Aditya Birla Group, reported consolidated operating income of ₹4,329.8 Cr in FY25 against ₹4,269.1 Cr in FY24, and profit after tax of ₹341.6 Cr against ₹446.4 Cr, ICRA's rationale of 11 Mar 2026 states; its operating margin (OPBDIT over operating income) was 10.4% against 13.9%. It has production capacity of 3,82,200 tonnes a year and a domestic market share of about 30%. Its operating income is close to Himadri's FY25 revenue of ₹4,613 Cr. It has no share price and is in no sum, share of value or median. Continental Carbon India, also unlisted, is named as a competitor in FinLit's report; no figures for it from a source this report may use were found.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth 5y</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HSCL:market_cap:0g\">28,145</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HSCL:pe_ttm:1\">32.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HSCL:pb:2\">5.48</span>×</td><td class=\"kd-r\">16.6%</td><td class=\"kd-r\">22.0%</td><td class=\"kd-r\">20.9%</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\">0.23</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HSCL:return_1y:1s\">+16.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PCBL:market_cap:0g\">9,854</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PCBL:pb:2\">2.43</span>×</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">25.2%</td><td class=\"kd-r\">1.21</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PCBL:return_1y:1s\">−19.4</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted carbon black maker with published accounts (₹ Cr)</caption><thead><tr><th>Company</th><th>Basis</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Profit after tax</th><th class=\"kd-r\">Op. margin</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Birla Carbon India</td><td>Consolidated, audited</td><td class=\"kd-r\">4,329.8</td><td class=\"kd-r\">341.6</td><td class=\"kd-r\">10.4%</td><td>FY25</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496\">ICRA, 11 Mar 2026</a></td></tr><tr><td>Birla Carbon India</td><td>Consolidated, audited</td><td class=\"kd-r\">4,269.1</td><td class=\"kd-r\">446.4</td><td class=\"kd-r\">13.9%</td><td>FY24</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496\">ICRA, 11 Mar 2026</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 327
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Himadri's operating margin rose from 5.6% in FY22 to 20.6% in FY26, then eased from 21.7% in Jul–Sep 2025 to 18.6% in Jul–Sep 2026; Birla Carbon's fell from 13.9% in FY24 to 10.4% in FY25.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. Himadri's ran at 21.7% in Jul–Sep 2025, 20.5% in Oct–Dec 2025, 18.8% in Jan–Mar 2026, 20.1% in Apr–Jun 2026 and 18.6% in Jul–Sep 2026, so it narrowed by about three points over the year while revenue rose by more than half.</p><p><b>Five years.</b> Over FY22 to FY26 Himadri's margin climbed every year: 5.6%, 9.6%, 15.4%, 18.5% and 20.6%. Its net profit rose from ₹41 Cr to ₹216 Cr, ₹411 Cr, ₹556 Cr and ₹751 Cr, and its revenue from ₹2,791 Cr to ₹4,661 Cr, a 13.7% yearly rate. Profit grew much faster than revenue, which the margin explains: operating profit went from ₹156 Cr to ₹962 Cr.</p><p><b>Cycles.</b> DCPC's production series shows the downturn of FY21, when reporting plants made 384.8 thousand tonnes against 500.1 thousand in FY20, and the recovery to 548.5 thousand by FY25. Himadri's yearly record starts in FY22, after that low; its FY22 margin of 5.6% was the lowest of its five years. This is history, not a guide to the next turn.</p><p><b>Input costs and pricing power.</b> Feedstock oil is the main cost, and prices follow it with a lag, FinLit's report of 11 Dec 2026 notes. FinLit holds no official carbon black feedstock price series. Wholesale prices across the economy rose 12.29% in October 2026 and consumer prices 6.09% (Office of the Economic Adviser; MoSPI). Pricing power shows in the history: Birla Carbon's margin fell from 13.9% in FY24 to 10.4% in FY25 and about 7.6% in H1 FY26, which ICRA ties to Russian carbon black flowing into India and oversupply in the domestic market, so domestic prices were set by supply rather than by the makers.</p><p><b>Entry barriers.</b> A carbon black plant needs large capital and secure feedstock: Birla Carbon's new capacity of around 120 thousand tonnes, under its subsidiary Birla Carbon AP, is to cost about ₹1,500 crore, and Birla Carbon's buyers are a few large tyre makers whose approvals a new maker must win. Against that, imports of 1,52,897 tonnes in FY25 show that foreign makers reach Indian buyers.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Himadri Speciality Chemical by year (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">2,791</td><td class=\"kd-r\">156</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">41</td></tr><tr><td>FY23</td><td class=\"kd-r\">4,172</td><td class=\"kd-r\">399</td><td class=\"kd-r\">9.6%</td><td class=\"kd-r\">216</td></tr><tr><td>FY24</td><td class=\"kd-r\">4,185</td><td class=\"kd-r\">645</td><td class=\"kd-r\">15.4%</td><td class=\"kd-r\">411</td></tr><tr><td>FY25</td><td class=\"kd-r\">4,613</td><td class=\"kd-r\">854</td><td class=\"kd-r\">18.5%</td><td class=\"kd-r\">556</td></tr><tr><td>FY26</td><td class=\"kd-r\">4,661</td><td class=\"kd-r\">962</td><td class=\"kd-r\">20.6%</td><td class=\"kd-r\">751</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 355
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PCBL Chemical's debt is 1.21 times its equity and Himadri's 0.23 on FinLit's trailing figures; Birla Carbon plans a ₹1,500 crore expansion funded partly by debt.",
+   "body_html": "<p>The two listed companies' balance sheets differ. <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a>'s debt is 0.23 times its equity on FinLit's trailing figures, its ROE 16.6% and its ROCE 22.0%. <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a>'s debt is 1.21 times its equity, its ROE 6.7% and its ROCE 10.0%. The median of the two companies' debt to equity, both worth ₹100 Cr or more, is 0.7, and their median ROE 11.7%; with two companies, the medians are the midpoint of the pair.</p><p><b>Cash and capital spending.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much profit turns into cash and what each spends on plants is not measured from filings. FinLit's sources name one dated plan: Birla Carbon India's 100% subsidiary Birla Carbon AP is spending about ₹1,500 crore on new capacity of around 120 thousand tonnes, funded partly by equity from Birla Carbon's cash flows and the rest by debt, which ICRA expects to raise the group's leverage during the building period. Birla Carbon's loans and advances to other group companies stood at about ₹1,682 crore at 30 Sep 2025, its rationale states.</p><p><b>The industry's KPIs.</b> A carbon black maker is judged by the chemicals family's measures and by its own: tonnes sold, realisation per tonne, capacity and its use, EBITDA per tonne, the share of special grades, new capacity and feedstock cost. FinLit's KPI registry does not read them from the companies' filings for this sub-industry yet, so the table says where FinLit stands on each. Capacity is stated by each company on its own basis and is not ranked across companies here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Profit growth 5y</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a></td><td class=\"kd-r\">0.23</td><td class=\"kd-r\">16.6%</td><td class=\"kd-r\">22.0%</td><td class=\"kd-r\">73.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HSCL:dividend_yield:2\">0.14</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a></td><td class=\"kd-r\">1.21</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\">−8.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PCBL:dividend_yield:2\">1.80</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Volumes (tonnes sold)</td><td>Chemicals family</td><td>Not read yet: FinLit's KPI registry does not cover Carbon Black yet (the registry's task, UPGRADE-PLAN layer L1a); unlisted: Birla Carbon India sold 3,47,582 tonnes in FY25 (ICRA)</td></tr><tr><td>Realisation (price per tonne)</td><td>Chemicals family</td><td>Not read yet: FinLit's KPI registry does not cover Carbon Black yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity utilisation</td><td>Chemicals family</td><td>Not read yet: FinLit's KPI registry does not cover Carbon Black yet (the registry's task, UPGRADE-PLAN layer L1a); industry: 71.0% in DCPC's column headed 2023-24</td></tr><tr><td>Subsidy receivables</td><td>Chemicals family</td><td>Not applicable in FinLit's sources: no subsidy for carbon black is named in them</td></tr><tr><td>EBITDA per tonne</td><td>FinLit's report of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Carbon Black yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Specialty share of sales</td><td>FinLit's report of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Carbon Black yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>New capacity</td><td>FinLit's report of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Carbon Black yet (the registry's task, UPGRADE-PLAN layer L1a); unlisted: Birla Carbon AP's capex is to add around 120 thousand tonnes (ICRA)</td></tr><tr><td>Feedstock cost</td><td>FinLit's report of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Carbon Black yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 265
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Tyre demand, feedstock costs, exports and new materials drive carbon black: India's net exports rose from 47,605 tonnes in FY22 to 2,47,137 in FY25, and Himadri's revenue rose 57.9% in Jul–Sep 2026.",
+   "body_html": "<h3>Tyres and the automobile industry</h3><p>Tyres take most of India's carbon black. Birla Carbon India earns 90-95% of its revenue from the automobile industry, as carbon black is a critical raw material for tyres, and about 68% from its top five customers, MRF, Apollo, JK Tyres, Ceat and Bridgestone, ICRA states. A tyre maker's output therefore sets the volume a carbon black maker sells. FinLit holds no official tyre production series; capital goods output, which includes vehicles and machinery, rose 22.5% in October 2026 (MoSPI). Core industries output rose 10.9% in the same month. Because a few tyre makers buy most of the output, a change in their orders reaches every carbon black maker at once.</p><h3>Exports and world supply</h3><p>India turned from a net importer of 63,937 tonnes in FY18 into a net exporter of 2,47,137 tonnes in FY25, DCPC's tables show; exports rose from 1,22,287 to 4,00,034 tonnes. ICRA writes that the European Union's ban on carbon black from Russia presented an opportunity to Indian exporters, while Russian carbon black diverted to India pressed domestic prices. World supply thus moves Indian makers both ways: export demand and import competition. Exports were worth ₹4,250 Cr in FY25 and imports ₹1,718 Cr, DCPC's summary lists show, so trade now matters to the makers' revenue in both directions.</p><h3>Feedstock and coal tar</h3><p>Carbon black prices follow feedstock oil costs with a lag, FinLit's report of 11 Dec 2026 notes, so a rise in oil-based feedstock squeezes margins until prices catch up. Himadri works from coal tar, which also yields coal-tar pitch for aluminium smelters; its margin narrowed from 21.7% to 18.6% over the year to Jul–Sep 2026. Birla Carbon benefits from the Aditya Birla Group's central procurement of feedstock, ICRA notes. Wholesale prices rose 12.29% in October 2026. FinLit holds no official feedstock price series, so the makers' margins are the only dated measure of feedstock pressure in this report.</p><h3>Special grades and battery materials</h3><p>The makers are moving beyond tyre grades. Special grades for plastics, inks and coatings earn higher margins, and Himadri has built a business in materials for electric vehicle batteries, FinLit's report of 11 Dec 2026 states; Himadri's standalone revenue rose 44% to ₹1,543 Cr in Jul–Sep 2026 while its consolidated revenue rose 57.9%. The technology changes with these moves: new grades, new feedstocks and power from waste gas, as at Birla Carbon's 73.7 MW co-generation plants. Birla Carbon also plans around 120 thousand tonnes of new capacity, at a cost of about ₹1,500 crore, through its subsidiary Birla Carbon AP.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 424
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "No rule in FinLit's sources is written for carbon black alone: the European Union's ban on Russian carbon black, anti-dumping duties and product standards shape it, and India's net exports reached 2,47,137 tonnes in FY25.",
+   "body_html": "<p>Carbon black makers are reached by rules on trade, standards and pollution rather than by a rule of their own. FinLit's report of 11 Dec 2026 lists anti-dumping duties on imports, from the Ministry of Commerce, product standards from the Bureau of Indian Standards, and pollution rules among the measures that shape carbon black; it gives no rate in force and no date for them, and this report adds none. The monthly core industries index and index of industrial production are the official reads on the customers' activity.</p><p><b>Trade abroad.</b> The European Union's ban on carbon black imports from Russia changed the trade, ICRA's rationale of 11 Mar 2026 states: Russian carbon black flowed into India while Indian exporters gained an opening. India's exports rose to 4,00,034 tonnes in FY25, DCPC's tables show. The rationale gives no date for the ban, and FinLit's sources hold no official Indian measure on Russian carbon black.</p><p><b>Disclosure.</b> As listed companies, Himadri and PCBL file quarterly results with the exchanges; Birla Carbon India, unlisted, is rated by ICRA, whose rationale is published under SEBI's rules for rating agencies. DCPC publishes production, capacity and trade for carbon black each year in its Statistics at a Glance; the 2025 edition gives FY25 production of 548.5 thousand tonnes and exports of 4,00,034 tonnes.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Anti-dumping duties on carbon black imports (Ministry of Commerce)</td><td>Named in FinLit's report of 11 Dec 2026</td><td>Makers and importers</td></tr><tr><td>Product standards (BIS)</td><td>Named in FinLit's report of 11 Dec 2026</td><td>All makers</td></tr><tr><td>Pollution rules</td><td>Named in FinLit's report of 11 Dec 2026</td><td>All plants</td></tr><tr><td>European Union ban on Russian carbon black</td><td>Described in ICRA's rationale of 11 Mar 2026</td><td>Exporters, and makers facing diverted imports</td></tr><tr><td>Rating rationales published under SEBI's rules</td><td>11 Mar 2026 (Birla Carbon India)</td><td>Unlisted makers with rated debt</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 216
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Himadri Speciality Chemical trades at <span class=\"lv\" data-lv=\"c:HSCL:pe_ttm:1\">32.9</span>× its last four quarters' profit of ₹855 Cr and <span class=\"lv\" data-lv=\"c:HSCL:pb:2\">5.48</span>× book (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); PCBL Chemical has no P/E here, and trades at <span class=\"lv\" data-lv=\"c:PCBL:pb:2\">2.43</span>× book.",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders. Only <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a> has four quarters of results in FinLit's stored data, so it is the only company with a P/E: <span class=\"lv\" data-lv=\"c:HSCL:pe_ttm:1\">32.9</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), on a four-quarter profit of ₹855 Cr. A median over one company is that company's own figure, so this report gives no group median P/E. <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a> has no P/E here because its results were not stored.</p><p><b>Book value and dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a> trades at <span class=\"lv\" data-lv=\"c:HSCL:pb:2\">5.48</span>× its book value and <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a> at <span class=\"lv\" data-lv=\"c:PCBL:pb:2\">2.43</span>×; the median of the two is <span class=\"lv\" data-lv=\"a:median_pb:1\">4.0</span>×. <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a>'s dividend yield is <span class=\"lv\" data-lv=\"c:PCBL:dividend_yield:2\">1.80</span>% and <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a>'s <span class=\"lv\" data-lv=\"c:HSCL:dividend_yield:2\">0.14</span>%. EV/EBITDA, the value of the whole business with debt over a year's operating profit, was 23.8× for Himadri in FinLit's figures of 10 Dec 2026.</p><p><b>Against growth and returns.</b> Himadri's ROE is 16.6% and its five-year profit growth 73.7% a year; PCBL's ROE is 6.7% and its five-year profit growth −8.8% a year. These are comparisons of the figures, not a view on either share.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell: <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Himadri Speciality Chemical</a> moved <span class=\"lv\" data-lv=\"c:HSCL:return_1y:1s\">+16.6</span>% and <a class=\"kd-lk2\" href=\"/stocks/PCBL\">PCBL Chemical</a> <span class=\"lv\" data-lv=\"c:PCBL:return_1y:1s\">−19.4</span>%; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−1.4</span>%. Over three months Himadri moved <span class=\"lv\" data-lv=\"c:HSCL:ret_3m:1s\">−17.5</span>% and PCBL <span class=\"lv\" data-lv=\"c:PCBL:ret_3m:1s\">−25.9</span>%; Himadri is <span class=\"lv\" data-lv=\"c:HSCL:pct_from_high:1\">31.9</span>% below its 52-week high and PCBL <span class=\"lv\" data-lv=\"c:PCBL:pct_from_high:1\">33.1</span>%.</p><p><b>Ownership and flows.</b> FinLit's group shareholding figures for this sub-industry were not available when the fact file was built. For Himadri, promoters held 52.49% at 30 Sep 2026 (+0.92 points in a year), foreign institutions 7.32% (+1.58 points) and domestic institutions 2.85% (−0.37 points), FinLit's shareholding data in its report of 11 Dec 2026 shows. Birla Carbon India, unlisted, is wholly owned by SKI Carbon Black (Mauritius) Limited.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 316
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Imports and feedstock are the main risks: Birla Carbon's margin fell to about 7.6% in H1 FY26 as Russian carbon black flowed in, and Himadri's narrowed to 18.6% in Jul–Sep 2026 from 21.7%.",
+   "body_html": "<h3>Imports and diverted supply</h3><p>Imports of 1,52,897 tonnes in FY25 show foreign carbon black reaching Indian buyers. ICRA ties Birla Carbon's fall in operating margin to about 7.6% in H1 FY26 from about 10.3% in FY25 to a large influx of Russian carbon black after the European Union's ban, and to oversupply in the domestic market. The makers that sell mostly tyre grades in India are most exposed; PCBL's trailing operating margin is 8.9% and Himadri's 20.9%.</p><h3>Feedstock prices</h3><p>Prices follow feedstock oil costs with a lag, so a sharp rise in feedstock narrows margins first. Wholesale prices rose 12.29% in October 2026. Himadri's operating margin narrowed from 21.7% to 18.6% over the year to Jul–Sep 2026 while its revenue rose 57.9%; the results data does not split the change between feedstock and product mix. FinLit holds no official feedstock price series.</p><h3>Tyre demand and customer concentration</h3><p>Birla Carbon earns 90-95% of its revenue from the automobile industry and about 68% from five tyre makers, ICRA states, and names the cyclicality of the domestic automobile industry as a constraint. A slowdown in tyre output reaches every maker; those with the fewest other products, special grades or battery materials, are most exposed. FinLit holds no official tyre output series, so the exposure is shown by the makers' own customer figures.</p><h3>Debt and capital spending</h3><p>PCBL's debt is 1.21 times its equity, the higher of the two listed companies; Himadri's is 0.23. Birla Carbon's ₹1,500 crore expansion is partly debt-funded, and ICRA expects its leverage to rise in FY2027 and FY2028 before the new capacity ramps up. Large new capacity, around 120 thousand tonnes at Birla Carbon alone, also adds supply to a market whose prices were under pressure in H1 FY26.</p><h3>New products and execution</h3><p>Himadri's newer battery materials business is early-stage, FinLit's report of 11 Dec 2026 notes, naming execution as the risk to watch. Himadri's standalone revenue of ₹1,543 Cr against consolidated revenue of ₹1,691 Cr in Jul–Sep 2026 shows how much now comes from its subsidiaries; the results data does not split profit by business. A delay in the new business would show first in Himadri's consolidated revenue, ₹1,691 Cr in Jul–Sep 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 365
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027, PCBL's results once stored, the core industries index for November around 21 Dec 2026 and the Union Budget on 1 Feb 2027.",
+   "body_html": "<p>The numbers that will show where carbon black is heading are the makers' next results, the trade figures and the customers' activity. Himadri's Oct–Dec 2026 results, due by 14 Feb 2027, will show whether its margin holds near the 18.6% of Jul–Sep 2026 as revenue grows; PCBL's results will be added once FinLit stores them, and with them the sub-industry's first two-company sums. The Union Budget on 1 Feb 2027 sets customs duties. DCPC's next yearly statistics will give FY26 production, capacity and trade; the FY25 figures were 548.5 thousand tonnes made and 4,00,034 tonnes exported. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p><p><b>What each will show.</b> The results will show whether Himadri's revenue keeps rising from ₹1,691 Cr and whether its standalone business, ₹1,543 Cr in Jul–Sep 2026, grows as fast as its subsidiaries. DCPC's FY26 trade figures will show whether net exports, 2,47,137 tonnes in FY25, kept rising. For Birla Carbon, ICRA's next rationale would give its FY26 accounts and the progress of its ₹1,500 crore expansion.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Core industries index, November 2026</td><td>Industrial activity</td><td>Around 21 Dec 2026</td></tr><tr><td>Oct–Dec 2026 results</td><td>Volumes, margins and battery materials</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Customs duties</td><td>1 Feb 2027</td></tr><tr><td>Index of industrial production</td><td>Vehicles and machinery output</td><td>Monthly (MoSPI)</td></tr><tr><td>DCPC's yearly statistics</td><td>Production, capacity and trade for FY26</td><td>Yearly (DCPC)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 177
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Himadri Speciality Chemical holds the larger share of the listed value and the only stored results; PCBL Chemical's results were not stored; Birla Carbon India, unlisted, reported ₹4,329.8 Cr of operating income in FY25.",
+   "body_html": "<p>Both listed companies are profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), then the unlisted Birla Carbon India; each snapshot is followed by a longer look at what FinLit's sources hold for it.</p><h3>Himadri Speciality Chemical</h3><p>Himadri makes carbon black, coal-tar pitch for aluminium smelters and newer materials for batteries. In Jul–Sep 2026 its revenue was ₹1,691 Cr (+57.9% on a year earlier), its operating margin 18.6% and its net profit ₹232 Cr (+31.5%). FY26 revenue was ₹4,661 Cr and net profit ₹751 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:HSCL:market_cap:0g\">28,145</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/E of <span class=\"lv\" data-lv=\"c:HSCL:pe_ttm:1\">32.9</span>×, a P/B of <span class=\"lv\" data-lv=\"c:HSCL:pb:2\">5.48</span>×, an ROE of 16.6% and debt to equity of 0.23; the share moved <span class=\"lv\" data-lv=\"c:HSCL:return_1y:1s\">+16.6</span>% in a year. Promoters held 52.49% at 30 Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/HSCL\">Open the Himadri Speciality Chemical report</a></p><h3>Himadri Speciality Chemical in more detail</h3><p><b>Growth.</b> Himadri's revenue rose in each of the five quarters to Jul–Sep 2026, from ₹1,071 Cr to ₹1,691 Cr, and its net profit from ₹177 Cr to ₹232 Cr. Over FY22 to FY26 its revenue grew from ₹2,791 Cr to ₹4,661 Cr and its operating margin from 5.6% to 20.6%, while net profit rose from ₹41 Cr to ₹751 Cr. Its five-year sales growth on FinLit's trailing figures is 22.6% a year and its profit growth 73.7%.</p><p><b>Where the growth came from.</b> The company's release of 16 Oct 2026 gave standalone revenue of ₹1,543 Cr, up 44%, with subsidiaries adding the rest, and profit of ₹460 Cr for Apr–Sep 2026, up 29%, on revenue of ₹3,123 Cr, up 43%. FinLit's report of 11 Dec 2026 attributes the growth to carbon materials and the newer battery materials business; it gave no numeric guidance.</p><p><b>Margins and other income.</b> Its operating margin narrowed from 21.7% to 18.6% over the year, while revenue grew by more than half. Other income was ₹42 Cr in Jul–Sep 2026, against ₹36 Cr a year earlier and ₹62 Cr in Jan–Mar 2026. Operating profit was ₹315 Cr in the quarter, up from ₹233 Cr a year earlier.</p><p><b>Ownership and the share.</b> Foreign institutions held 7.32% at 30 Sep 2026 (+1.58 points in a year) and domestic institutions 2.85% (−0.37 points). Over three months the share moved <span class=\"lv\" data-lv=\"c:HSCL:ret_3m:1s\">−17.5</span>% and over six months <span class=\"lv\" data-lv=\"c:HSCL:ret_6m:1s\">−16.9</span>%; it is <span class=\"lv\" data-lv=\"c:HSCL:pct_from_high:1\">31.9</span>% below its 52-week high. Its dividend yield is <span class=\"lv\" data-lv=\"c:HSCL:dividend_yield:2\">0.14</span>%.</p><h3>PCBL Chemical</h3><p>PCBL Chemical, described in FinLit's report of 11 Dec 2026 as India's largest carbon black maker, makes carbon black for tyres and plastics. Its results were not stored in FinLit's copies of company statements when this report was built, so no quarter and no P/E are given; they are added once FinLit's refresh stores them. It is worth ₹<span class=\"lv\" data-lv=\"c:PCBL:market_cap:0g\">9,854</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:PCBL:pb:2\">2.43</span>×; FinLit's trailing figures give an ROE of 6.7%, an ROCE of 10.0%, an operating margin of 8.9% and debt to equity of 1.21. The share moved <span class=\"lv\" data-lv=\"c:PCBL:return_1y:1s\">−19.4</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/PCBL\">Open the PCBL Chemical report</a></p><h3>PCBL Chemical in more detail</h3><p><b>Growth and returns.</b> PCBL's five-year sales growth on FinLit's trailing figures is 25.2% a year, faster than Himadri's 22.6%, but its five-year profit growth is −8.8% a year, so its profit has not kept up with its sales. Its trailing operating margin of 8.9% compares with Himadri's 20.9%, and its ROCE of 10.0% with Himadri's 22.0%.</p><p><b>Debt and dividends.</b> PCBL's debt is 1.21 times its equity, against Himadri's 0.23. Its dividend yield is 1.80%, the higher of the two (prices of 21 Dec 2026). Over three months the share moved <span class=\"lv\" data-lv=\"c:PCBL:ret_3m:1s\">−25.9</span>% and over six months <span class=\"lv\" data-lv=\"c:PCBL:ret_6m:1s\">−18.5</span>%; it is <span class=\"lv\" data-lv=\"c:PCBL:pct_from_high:1\">33.1</span>% below its 52-week high.</p><p><b>What is missing.</b> With PCBL's statements not stored, this report cannot give its latest quarter, its five-quarter margins or its share of the two companies' revenue, and the sub-industry's quarterly sums cover Himadri alone. The gap is FinLit's, not the company's: PCBL files its results with the exchanges, and they will be folded back in after the refill.</p><h3>Birla Carbon India (unlisted)</h3><p>Birla Carbon India, an Aditya Birla Group company wholly owned by SKI Carbon Black (Mauritius) Limited, makes carbon black at Renukoot, Gummidipoondi and Patalganga. It took over Aditya Birla Nuvo's carbon black business in April 2013. Its consolidated operating income was ₹4,329.8 Cr in FY25 against ₹4,269.1 Cr in FY24, and profit after tax ₹341.6 Cr against ₹446.4 Cr. It has capacity of 3,82,200 tonnes a year, sold 3,47,582 tonnes in FY25 and has a domestic market share of about 30%, ICRA states. <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496\">ICRA rationale, 11 Mar 2026</a></p><h3>Birla Carbon India in more detail</h3><p><b>Customers.</b> Birla Carbon earns 90-95% of its revenue from the automobile industry and about 68% from its top five customers, MRF, Apollo, JK Tyres, Ceat and Bridgestone, the rationale states. Its plants date from 1988 at Renukoot, 1998 at Gummidipoondi and 2010 at Patalganga, with research at Taloja, and its co-generation plants have 73.7 MW of capacity.</p><p><b>Margins.</b> Its operating margin was 13.9% in FY24, 10.4% in FY25 and about 7.6% in H1 FY26, ICRA's figures show; ICRA ties the fall to Russian carbon black flowing into India after the European Union's ban, and to domestic oversupply. It sold 1,80,705 tonnes in H1 FY26.</p><p><b>Expansion and group links.</b> Its 100% subsidiary Birla Carbon AP is spending about ₹1,500 crore on around 120 thousand tonnes of new capacity, partly debt-funded. Birla Carbon's loans and advances to other group companies were about ₹1,682 crore at 30 Sep 2025. ICRA takes a consolidated view of the two companies. Birla Carbon has no share price and is in no sum, share of value or median here.</p><h3>Other makers named</h3><p>Continental Carbon India is named in FinLit's report of 11 Dec 2026 among Himadri's competitors, with PCBL and Birla Carbon; FinLit found no figures for it on a source this report may use, so it is named only. Importers are the other competitors: 1,52,897 tonnes came in during FY25, against 2,78,531 tonnes in FY19.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1001
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with its figure: India exported 4,00,034 tonnes of carbon black in FY25.",
+   "body_html": "<details><summary>What is carbon black used for?</summary><p>Mostly to strengthen tyres and other rubber; also in plastics, inks and coatings. Birla Carbon India earns 90-95% of its revenue from the automobile industry, ICRA's rationale of 11 Mar 2026 states.</p></details><details><summary>How did Himadri do in Jul–Sep 2026?</summary><p>Revenue rose 57.9% to ₹1,691 Cr and net profit 31.5% to ₹232 Cr, while the operating margin narrowed to 18.6% from 21.7%. Its standalone revenue rose 44% to ₹1,543 Cr.</p></details><details><summary>Is PCBL in this sub-industry?</summary><p>Yes: FinLit's classification places PCBL Chemical in Carbon Black. Its results were not stored in FinLit's copies when this report was built, so its quarter is not in the sums; FinLit's report of 11 Dec 2026 called it India's largest carbon black maker.</p></details><details><summary>Does India export or import carbon black?</summary><p>It exports more than it imports: 4,00,034 tonnes exported and 1,52,897 imported in FY25, net exports of 2,47,137 tonnes; it has been a net exporter since FY22 (DCPC, from DGCIS data).</p></details><details><summary>How much carbon black does India make?</summary><p>Plants reporting to DCPC made 548.5 thousand tonnes in FY25 on capacity of 772.0 thousand tonnes. DCPC's figures cover large and medium plants that file monthly reports.</p></details><details><summary>Why did carbon black margins fall?</summary><p>ICRA ties Birla Carbon's fall in operating margin to about 7.6% in H1 FY26, from about 10.3% in FY25, to Russian carbon black flowing into India after the European Union's ban and to domestic oversupply.</p></details><details><summary>What is the P/E of carbon black stocks?</summary><p>Himadri trades at <span class=\"lv\" data-lv=\"c:HSCL:pe_ttm:1\">32.9</span>× its last four quarters' profit (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). PCBL has no P/E here because its results were not stored, so no group median is given.</p></details><details><summary>Who are the unlisted makers?</summary><p>Birla Carbon India, with consolidated operating income of ₹4,329.8 Cr in FY25 and a domestic market share of about 30%, and Continental Carbon India, named as a competitor without figures.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 311
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Ten terms used in this report, each in plain words; P/E here is market value over 4 quarters' profit.",
+   "body_html": "<dl><dt>Carbon black</dt><dd>A fine black powder made from heavy oils that strengthens rubber; most of it goes into tyres.</dd><dt>Carbon black feedstock</dt><dd>The heavy oil, from petroleum residues or coal tar, that a carbon black plant burns to make the powder.</dd><dt>Coal-tar pitch</dt><dd>A product of coal tar used to make the electrodes of aluminium smelters.</dd><dt>Specialty grades</dt><dd>Carbon black made for plastics, inks and coatings, sold at higher margins than tyre grades.</dd><dt>Capacity utilisation</dt><dd>Production as a share of installed capacity.</dd><dt>Net exports</dt><dd>Exports less imports; a negative figure means net imports.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Net profit</dt><dd>Consolidated net profit attributable to shareholders, after minority interests.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd><dt>OPBDIT/OI</dt><dd>A rating agency's operating margin: operating profit before depreciation, interest and tax over operating income.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 151
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, results to Jul–Sep 2026; output and trade from DCPC's Statistics at a Glance 2025; unlisted figures from ICRA's rationale.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 2 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Carbon Black, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 2 companies worth ₹100 Cr or more, each median over those with the figure (P/E: the 1 with a profit over the last four quarters in FinLit's results data, so no group median P/E is given; one-year return: both). ROE, ROCE, operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing figures; EV/EBITDA is FinLit's figure of 10 Dec 2026 as carried in FinLit's report of 11 Dec 2026. Neither company sits inside the other's results in FinLit's list and neither has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Himadri's standalone revenue of ₹1,543 Cr.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; for Himadri the two agree within 2%. A company without four quarters of stored results has no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the quarter's figures are Himadri Speciality Chemical's alone. One company worth ₹100 Cr or more was not stored in FinLit's copies of company statements when the fact file was built on 21 Dec 2026: PCBL Chemical. Its results are in no sum and no P/E median: not stored, which is not the same as having no results. They are added back once FinLit's refresh stores them again. Yearly figures are FY22 to FY26. A quarter label names the quarter's last month. FinLit's report of 11 Dec 2026 covered one company, Himadri, as this report's results do. The companies' statements, Himadri's shareholding at 30 Sep 2026 and the dates ahead are from FinLit's analyst-written report of 11 Dec 2026, which cites the companies' filings and the official sources named.</p><p><b>Official and unlisted figures.</b> India's carbon black capacity, production, consumption and trade are from DCPC's Chemical and Petrochemical Statistics at a Glance 2025: Table 3 (page 151), Table 5 (page 155), Tables 16, 17 and 18 (pages 174, 177 and 179) and its summary lists of products traded above ₹1,000 Cr, read on 22 Dec 2026 at 00:23 IST. Its production and capacity cover large and medium plants that file monthly reports with DCPC; its trade figures are DGCIS's; consumption is production plus imports less exports. Its Table 3 heads the capacity utilisation column 2023-24, and this report gives the figure as the table heads it. Birla Carbon India's figures are from ICRA's rating rationale of 11 Mar 2026 (pages 1, 2 and 3), a SEBI-registered rating agency's published rationale, read on 21 Dec 2026 at 23:48 IST; its FY24 and FY25 figures are consolidated with its subsidiary Birla Carbon AP and audited, and its H1 FY26 margin is ICRA's approximate figure. ICRA's rationale for Birla Carbon AP of the same date was read and not used separately, since ICRA takes a consolidated view of the two. Continental Carbon India and other unlisted makers are named only: no rationale or filing for them on a host this report may use was found. No unlisted company is in any sum, share of value or median, and none has a market value, P/E or return.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf\">Department of Chemicals and Petrochemicals</a>: Chemical and Petrochemical Statistics at a Glance 2025 (published 2025), Tables 3, 5, 16, 17 and 18</li><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: index of eight core industries and wholesale price index, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production and consumer prices, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Himadri Speciality Chemical results for Jul–Sep 2026, 16 Oct 2026</li><li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496\">ICRA</a>: rating rationale for Birla Carbon India Private Limited, 11 Mar 2026</li><li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141495\">ICRA</a>: rating rationale for Birla Carbon AP Private Limited, 11 Mar 2026 (read, not used separately)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Sector Pulse, 9 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> DCPC's production figures cover large and medium plants only, and FinLit holds no official split between organised and unorganised carbon black makers</li><li><b>Product split within the industry:</b> No filing or official table in FinLit's sources splits the sub-industry's revenue or output between tyre grades, special grades and other products</li><li><b>Unit economics:</b> FinLit does not yet hold tonnes sold, realisation or EBITDA per tonne from the listed companies' filings; its KPI registry does not cover Carbon Black yet</li><li><b>Working capital and cash conversion:</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured</li><li><b>Who grew and who fell:</b> Only one of the two listed companies has stored results for the quarter (PCBL Chemical's were not stored when the fact file was built), so how many grew and fell across the sub-industry cannot be shown</li><li><b>Market-share moves:</b> With PCBL Chemical's results not stored, the two listed companies' shares of revenue cannot be compared from FinLit's figures</li><li><b>Seasonality:</b> One company's five rising quarters in FinLit's stored results are too few to show which quarters are usually strong or weak</li><li><b>Deals, mergers, demergers and IPOs:</b> FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes:</b> FinLit's sources for this report name no central scheme for carbon black makers, and FinLit does not yet hold the ministries' scheme pages</li><li><b>Taxes and duties:</b> FinLit's sources name anti-dumping duties on carbon black but give no rates in force, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>Currency and interest rates:</b> FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split power, fuel, staff or freight costs, and no official cost series for carbon black makers is in FinLit's sources</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Carbon Black yet, so no per-company table of volumes, realisation and capacity use for five quarters can be shown; the fact file's kpis hold no rows for this family</li><li><b>Mid-size and new listings:</b> The sub-industry has only two listed companies, both profiled in full, and no listing in FinLit's sources is recent, so there are no mid-size or new listings to show</li><li><b>Named mid-size companies:</b> The sub-industry has only two listed companies, both profiled in full; there are no companies beyond the largest to name</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1398
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Carbon black is a fine black powder made by burning heavy oils"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The raw material is a heavy oil, carbon black feedstock"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the largest five are therefore the whole group"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are the carbon black part of that industry"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "earns 90-95% of its revenue from the automobile industry"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "DCPC works out consumption as production plus imports less exports: 594.3 thousand"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India became a net exporter in FY22, with net exports of 47,605 tonnes"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Their installed capacity was 696.0 thousand tonnes in FY23"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹1,691 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Himadri's revenue was ₹1,691 Cr in Jul–Sep 2026"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Himadri reported on 16 Oct 2026 revenue of ₹1,691 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue rose every quarter: ₹1,071 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "an ROE of 16.6% and an ROCE of 22.0%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "reported consolidated operating income of ₹4,329.8 Cr in FY25 against ₹4,269.1 Cr in FY24"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Over FY22 to FY26 Himadri's margin climbed every year"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "DCPC's production series shows the downturn of FY21"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Wholesale prices across the economy rose 12.29% in October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Pricing power shows in the history"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "A carbon black plant needs large capital and secure feedstock"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "'s debt is 1.21 times its equity, its ROE 6.7%"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "is spending about ₹1,500 crore on new capacity"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "industry: 71.0% in DCPC's column headed 2023-24"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The technology changes with these moves"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "India turned from a net importer of 63,937 tonnes in FY18"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "India's exports rose to 4,00,034 tonnes in FY25"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "so it is the only company with a P/E"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 52.49% at 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions 7.32% (+1.58 points)"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Imports of 1,52,897 tonnes in FY25 show foreign carbon black reaching Indian buyers"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "DCPC's production figures cover large and medium plants only, and FinLit holds no official split between organised and unorganised carbon black makers"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing or official table in FinLit's sources splits the sub-industry's revenue or output between tyre grades, special grades and other products"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold tonnes sold, realisation or EBITDA per tonne from the listed companies' filings; its KPI registry does not cover Carbon Black yet"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured"
+  },
+  "spread": {
+   "status": "no_data",
+   "reason": "Only one of the two listed companies has stored results for the quarter (PCBL Chemical's were not stored when the fact file was built), so how many grew and fell across the sub-industry cannot be shown"
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "With PCBL Chemical's results not stored, the two listed companies' shares of revenue cannot be compared from FinLit's figures"
+  },
+  "seasonality": {
+   "status": "no_data",
+   "reason": "One company's five rising quarters in FinLit's stored results are too few to show which quarters are usually strong or weak"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central scheme for carbon black makers, and FinLit does not yet hold the ministries' scheme pages"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources name anti-dumping duties on carbon black but give no rates in force, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power, fuel, staff or freight costs, and no official cost series for carbon black makers is in FinLit's sources"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Carbon Black yet, so no per-company table of volumes, realisation and capacity use for five quarters can be shown; the fact file's kpis hold no rows for this family"
+  },
+  "mid_new": {
+   "status": "no_data",
+   "reason": "The sub-industry has only two listed companies, both profiled in full, and no listing in FinLit's sources is recent, so there are no mid-size or new listings to show"
+  },
+  "named_midsize": {
+   "status": "no_data",
+   "reason": "The sub-industry has only two listed companies, both profiled in full; there are no companies beyond the largest to name"
+  }
+ },
+ "standard": 2
+}

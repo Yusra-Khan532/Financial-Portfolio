@@ -57,7 +57,9 @@ async def test_prune_drops_the_heavy_part_and_keeps_every_score(ingested):
     store = ingested
     async with store.pool.acquire() as conn:
         await store._upsert_score(conn, {"symbol": "GHOSTCO", "statement": "consolidated", "model": "v1", "overall": 40})
-    out = await store.prune(0)                         # nothing is in the kept set and nobody opened anything lately
+    # nothing is in the kept set and nobody opened anything lately (for #899 prune's guard would keep RELIANCE, a large company in a deep report:
+    # off here, this test is about the heavy part going and every score staying; the guard has its own tests in test_prune_guard_899.py)
+    out = await store.prune(0, guard=False)
     c = await counts(store, "RELIANCE")
     assert c["snapshots"] == 0 and c["price_daily"] == 0 and c["scores"] == 1, (c, out)
     assert (await counts(store, "GHOSTCO"))["scores"] == 0      # not in the symbol list any more: gone

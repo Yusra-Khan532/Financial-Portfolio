@@ -1,0 +1,550 @@
+{
+ "doc_id": "A-I-fast-moving-consumer-goods--cigarettes-tobacco-products",
+ "path": "/learn/sectors/fast-moving-consumer-goods/cigarettes-tobacco-products",
+ "title": "Cigarettes & Tobacco Products",
+ "level": "industry",
+ "view": "full",
+ "eb": "Industry · Deep report",
+ "sub": "India's listed cigarette and tobacco makers outside ITC: the Jul–Sep 2026 results after the new excise duty, the tax history, the leaf chain, the unlisted beedi and chewing tobacco makers, and every listed company side by side.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-I-fast-moving-consumer-goods--cigarettes-tobacco-products.json",
+ "type": "full",
+ "questions": [
+  "Why did cigarette makers' revenue nearly triple in Jul–Sep 2026 while their profit fell?",
+  "What taxes apply to cigarettes and beedis since 1 Feb 2026?",
+  "Which large tobacco companies in India are not listed?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">29,865</span> Cr; in Jul–Sep 2026 reported revenue of the three with results rose 142.0% because it now includes the excise duty, while their net profit fell 36.7%.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span><span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">29,865</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a> alone is <span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>% of that value. Source: FinLit data.</span></li><li><b>Revenue.</b> <span>The three companies with Jul–Sep 2026 results reported revenue of ₹5,043 Cr, up 142.0% on ₹2,083 Cr a year earlier and 7.7% on Apr–Jun 2026. Since 1 Feb 2026 that figure includes the new excise duty on cigarettes. Source: FinLit results data.</span></li><li><b>Profit.</b> <span>Their net profit attributable to shareholders was ₹231 Cr, down 36.7% from ₹365 Cr; it fell at all three. Source: FinLit results data.</span></li><li><b>Margin.</b> <span>Their combined operating margin was 5.1% in Jul–Sep 2026, against 18.9% a year earlier, because the duty sits in revenue as well as in costs. Source: FinLit results data.</span></li><li><b>Net of the duty.</b> <span>Godfrey Phillips said on 5 Nov 2026 that its reported revenue of ₹4,202 Cr includes excise; net of excise, revenue grew about 4% to ₹1,342 Cr and profit fell 38% to ₹190 Cr. Source: company results.</span></li><li><b>Outside this industry.</b> <span>ITC, which FinLit classifies in Diversified FMCG, reported cigarette net revenue down 21% in Jul–Sep 2026 after the duty. Source: ITC results, 2 Nov 2026.</span></li><li><b>Unlisted makers.</b> <span>Unlisted beedi maker Desai Brothers reported operating income of ₹1,859.8 Cr in FY26 (provisional), and Tulsi chewing tobacco maker DS Chewing Products ₹445.2 Cr in FY25. Source: ICRA rationales.</span></li><li><b>Prices.</b> <span>Both companies worth ₹100 Cr or more with a one-year price record fell over the year; the median move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−30.4</span>%, and the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>× across the 4 with four quarters of profit. Source: FinLit data.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 263
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">29,865</span> Cr make cigarettes and other tobacco products; Godfrey Phillips India alone is <span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>% of that value, and ITC sits in Diversified FMCG.",
+   "body_html": "<p>This industry holds the listed companies that make and sell cigarettes and other tobacco products in India, other than ITC. FinLit's classification, which follows NSE Indices, places ITC in Diversified FMCG, so its figures are not in this report. What is left is a small group: <a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a>, which makes Marlboro cigarettes under licence and its own Four Square brand; <a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a>, which makes Charms and Charminar; <a class=\"kd-lk2\" href=\"/stocks/NTCIND\">NTC Industries</a>, a cigarette maker; and four smaller companies the classification table places here.</p><p>The value chain starts on farms. Farmers grow leaf tobacco, and the Tobacco Board's leaf auctions set its prices, in the team's report. Processors such as unlisted Alliance One Industries India, whose figures are below, threshes and re-dries leaf at two units in Guntur, Andhra Pradesh, and sells mostly to its overseas parent group, which supplies cigarette makers across the world. Beedis, made with tendu leaves, and chewing tobacco such as zarda are made by unlisted companies such as Desai Brothers and DS Chewing Products, and ICRA names an unorganised beedi segment beside them. Taxes are most of the retail price, in the team's words, so tax changes drive results.</p><p>The industry is very concentrated. Its <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies were worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">29,865</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Godfrey Phillips India alone is worth ₹<span class=\"lv\" data-lv=\"c:GODFRYPHLP:market_cap:0g\">25,831</span> Cr, or <span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>% of the total, and VST Industries ₹<span class=\"lv\" data-lv=\"c:VSTIND:market_cap:0g\">3,259</span> Cr, or <span class=\"lv\" data-lv=\"c:VSTIND:share_of_value_pct:1\">10.9</span>%. The largest five hold 100.0% of the value once rounded, because the last two companies are worth under ₹10 Cr each (prices of 21 Dec 2026). Only 4 of the companies are worth ₹100 Cr or more, so the medians in this report are over those 4.</p><p>By sales the picture is less one-sided. In FY26 the four companies worth ₹100 Cr or more had revenue of ₹16,358 Cr together: Godfrey Phillips India 55.8%, <a class=\"kd-lk2\" href=\"/stocks/ELITECON\">Elitecon International</a> 31.0%, VST Industries 12.5% and NTC Industries 0.7%. Elitecon International, worth ₹<span class=\"lv\" data-lv=\"c:ELITECON:market_cap:0g\">542</span> Cr, has the second-largest revenue but a thin operating margin.</p><p>All <span class=\"lv\" data-lv=\"a:companies:0\">7</span> companies sit in one NSE basic industry, Cigarettes &amp; Tobacco Products, so the industry has no split by sub-industry: its single sub-industry holds the same companies and has its own report, which goes into the operating detail company by company. This report keeps the wider view: the industry inside the FMCG economy, the tax history, policy, trade and the leaf value chain.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry at a glance, 21 Dec 2026</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">7</span></td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">Companies FinLit's classification places here; ITC is in Diversified FMCG</td></tr><tr><td>Market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">29,865</span> Cr</td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">Godfrey Phillips India is most of it</td></tr><tr><td>Largest five's share of value</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%</td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">One of the most concentrated groups in FinLit's data</td></tr><tr><td>Revenue, three companies</td><td class=\"kd-r\">₹5,043 Cr</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Includes the excise duty since 1 Feb 2026</td></tr><tr><td>Revenue growth, year on year</td><td class=\"kd-r\">+142.0%</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Mostly tax, not sales</td></tr><tr><td>Net profit, three companies</td><td class=\"kd-r\">₹231 Cr</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Down 36.7% on a year earlier</td></tr><tr><td>ITC cigarette net revenue</td><td class=\"kd-r\">−21%</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">The largest maker's demand signal, outside this industry</td></tr><tr><td>GST on cigarettes</td><td class=\"kd-r\">40%</td><td class=\"kd-r\">2026</td><td class=\"kd-r\">Plus the excise duty from 1 Feb 2026</td></tr><tr><td>Consumer price inflation</td><td class=\"kd-r\">6.09%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">Household budgets</td></tr></tbody></table></div><p>No regulator or industry body publishes a count of all cigarette, beedi and chewing tobacco makers in a form FinLit holds, so this report cannot give a count of listed and unlisted makers together. The unlisted beedi maker Desai Brothers, the Tulsi chewing tobacco firm DS Chewing Products and the leaf processor Alliance One Industries India show how large the players outside the listed set can be; their reported figures are in the peer section and the company snapshots. ICRA's rationale for Desai Brothers (31 Jul 2026) also notes competition from the unorganised beedi segment, whose small makers sell cheaper beedis, without a figure for its share.</p><p>The operating environment in late 2026 is set by tax. From 1 Feb 2026 an excise duty per 1,000 sticks has applied to cigarettes on top of 40% GST, replacing the GST compensation cess, and companies include it in their reported revenue. Consumer price inflation was 6.09% and wholesale price inflation 12.29% in Oct 2026, according to MoSPI and the Office of the Economic Adviser.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 574
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "ITC's cigarette net revenue fell 21% in Jul–Sep 2026 after the excise duty, while Godfrey Phillips said its revenue net of excise grew about 4% to ₹1,342 Cr.",
+   "body_html": "<p>Demand for tobacco products comes from users of cigarettes, beedis and chewing tobacco such as zarda. Cigarettes are the part the listed companies here sell, by the team's descriptions; the beedi and chewing tobacco makers with published figures are unlisted. India does not publish an official yearly figure for the value or volume of the tobacco products market in a form FinLit holds, so this section reads demand from the companies' own results and the dated statements in FinLit's report of 11 Dec 2026.</p><p><b>Cigarettes.</b> The clearest demand signal in Jul–Sep 2026 came from outside this industry. ITC said on 2 Nov 2026 that its cigarette net revenue fell 21% after the excise duty. Inside the industry, Godfrey Phillips India said on 5 Nov 2026 that net of excise its revenue grew about 4% to ₹1,342 Cr, though profit fell 38% to ₹190 Cr. The two statements describe different companies and do not say how much of the change came from volumes and how much from prices, so FinLit does not split them.</p><p><b>Reported revenue against net revenue.</b> A reader needs to separate the two. Reported (gross) revenue now includes the excise duty, which the company collects and passes to the government. Godfrey Phillips India's reported revenue was ₹4,198 Cr in Jul–Sep 2026 in FinLit's data, up 157.2% on a year earlier, against the ₹1,342 Cr it gives net of excise. VST Industries' reported revenue rose 87.4% to ₹844 Cr; FinLit holds no net-of-excise figure for it. The jump in reported revenue is therefore mostly tax, not more cigarettes sold.</p><p><b>Beedis.</b> Desai Brothers, an unlisted beedi maker, reported operating income of ₹1,859.8 Cr in FY26 (provisional) against ₹1,701.2 Cr in FY25, according to ICRA's rationale of 31 Jul 2026. Around 87% of its total revenue comes from beedis, and the rationale says its beedi division recovered in FY26 after a shortage of good tendu leaves in FY25. Its markets are Rajasthan, Haryana and Madhya Pradesh. The rationale adds that the unorganised segment sells cheaper beedis.</p><p><b>Chewing tobacco.</b> DS Chewing Products, which sells Tulsi zarda, sold 21.8 lakh kg in FY25 against 18.9 lakh kg in FY24, and its realisation grew by around 18%, according to ICRA's rationale of 8 Dec 2025. Its operating income fell in FY24, when the GST structure was revised, to ₹281.5 Cr, and rose to ₹445.2 Cr in FY25.</p><p><b>Exports of leaf.</b> Some demand for Indian tobacco comes from abroad. Alliance One Industries India, a leaf processor, earns more than 95% of its revenue from supplies to its parent group, which sells to cigarette makers worldwide; CARE's rationale of 10 Oct 2024 names Philip Morris International, Japan Tobacco International, Korea Tobacco &amp; Ginseng, China Tobacco International and Imperial among the end customers. FinLit holds no official figure for India's tobacco exports, so the size of this export demand is not given here.</p><p><b>Household budgets.</b> Consumer price inflation was 6.09% in Oct 2026 (MoSPI).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand signals for tobacco products</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Period</th><th class=\"kd-r\">Source</th><th class=\"kd-r\">What it tells you</th></tr></thead><tbody><tr><td>ITC cigarette net revenue</td><td class=\"kd-r\"><span class=\"kd-dn\">−21%</span></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">ITC, 2 Nov 2026</td><td class=\"kd-r\">Cigarette demand after the duty, at the largest maker</td></tr><tr><td>Godfrey Phillips revenue net of excise</td><td class=\"kd-r\">₹1,342 Cr, about +4%</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Company, 5 Nov 2026</td><td class=\"kd-r\">Sales without the tax</td></tr><tr><td>Godfrey Phillips reported revenue</td><td class=\"kd-r\">₹4,198 Cr, <span class=\"kd-up\">+157.2%</span></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">FinLit results data</td><td class=\"kd-r\">Includes excise</td></tr><tr><td>VST Industries reported revenue</td><td class=\"kd-r\">₹844 Cr, <span class=\"kd-up\">+87.4%</span></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">FinLit results data</td><td class=\"kd-r\">Includes excise</td></tr><tr><td>Desai Brothers operating income</td><td class=\"kd-r\">₹1,859.8 Cr</td><td class=\"kd-r\">FY26 (provisional)</td><td class=\"kd-r\">ICRA, 31 Jul 2026</td><td class=\"kd-r\">Beedi demand at a large unlisted maker</td></tr><tr><td>DS Chewing Products volume sold</td><td class=\"kd-r\">21.8 lakh kg</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">ICRA, 8 Dec 2025</td><td class=\"kd-r\">Chewing tobacco volumes</td></tr><tr><td>Consumer price inflation</td><td class=\"kd-r\">6.09%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">MoSPI</td><td class=\"kd-r\">Household budgets</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 487
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Godfrey Phillips India turned ₹4,198 Cr of Jul–Sep 2026 revenue, most of it excise duty, into ₹213 Cr of operating profit and ₹190 Cr of net profit attributable to shareholders.",
+   "body_html": "<p>Taxes are most of the retail price of cigarettes, in the team's words, so tax changes drive results. India's tobacco control law (COTPA) bans tobacco advertising; because of the ban, ICRA writes, tobacco makers rely on point-of-sale advertisement and a dedicated distribution network to keep market share.</p><p>Since 1 Feb 2026 a reader has to look at the results in two layers. The excise duty is now part of reported revenue from operations and also part of costs, so it inflates revenue and shrinks the operating margin, even when the money the company keeps does not change in the same way. FinLit's measures stay as filed: revenue is revenue from operations (sales), with other income not in it; operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); net profit is consolidated and attributable to shareholders.</p><h3>A worked example: Godfrey Phillips India, Jul–Sep 2026</h3><p>Godfrey Phillips India reported revenue from operations of ₹4,198 Cr in Jul–Sep 2026, including excise. Its operating profit was ₹213 Cr, an operating margin of 5.1%, against ₹314 Cr and 19.3% a year earlier. It added ₹44 Cr of other income for total income of ₹4,242 Cr. After depreciation, interest and tax, its net profit attributable to shareholders was ₹190 Cr, down 37.7%. The company's own figure for revenue net of excise was ₹1,342 Cr, so most of the ₹4,198 Cr was the duty it collects for the government.</p><p>The same layers show at VST Industries. It reported ₹844 Cr of revenue, ₹43 Cr of operating profit (5.1%), ₹21 Cr of other income and ₹41 Cr of net profit. Its other income was half of its net profit, a larger share than at Godfrey Phillips.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to net profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\">4,198</td><td class=\"kd-r\">213</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">44</td><td class=\"kd-r\">4,242</td><td class=\"kd-r\">190</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\">844</td><td class=\"kd-r\">43</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">21</td><td class=\"kd-r\">865</td><td class=\"kd-r\">41</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526813\">Raghunath International</a></td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">−0.2</td><td class=\"kd-r\">−58.6%</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">0.1</td></tr></tbody></table></div><p><b>Before the duty.</b> The yearly figures show the business model before the tax change. In FY25 Godfrey Phillips India turned ₹6,767 Cr of revenue into ₹1,177 Cr of operating profit (17.4%) and ₹1,072 Cr of net profit; VST Industries turned ₹1,809 Cr into ₹279 Cr (15.4%) and ₹290 Cr. A net profit close to operating profit, as at VST, means low depreciation and interest and a large other income.</p><p><b>Beedis and chewing tobacco.</b> The unlisted makers show other models. Desai Brothers sells beedis through around 323 agents, who move goods from depots to wholesalers and retailers; its operating margin (OPBDIT to operating income) was 17.8% in FY26 against 13.1% in FY25, by ICRA's figures. DS Chewing Products sells one brand, Tulsi, and pays a royalty to the group company that owns it; its margin was 21.0% in FY25 after 0.2% in FY24. A leaf processor such as Alliance One Industries India earns a thinner margin on processing: its operating profit was ₹53.99 Cr on ₹642.64 Cr of operating income in FY24.</p><p><b>Unit economics.</b> FinLit holds no per-stick figures for the listed cigarette makers. Two unlisted companies give per-unit figures in their rationales: Alliance One Industries India's average realisation rose from ₹244.21 per kg in FY23 to ₹284.70 per kg in FY24, and DS Chewing Products' realisation grew by around 18% in FY25 while its volume rose to 21.8 lakh kg.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 514
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The three companies with Jul–Sep 2026 results reported revenue of ₹5,043 Cr, up 142.0% because it includes excise, and net profit attributable to shareholders of ₹231 Cr, down 36.7%.",
+   "body_html": "<p>Three companies have results for Jul–Sep 2026 in FinLit's data: Godfrey Phillips India, VST Industries and Raghunath International. FinLit's stored results for NTC Industries end in Apr–Jun 2026 and for Elitecon International in Jan–Mar 2026, and FinLit holds no quarterly results for Sinnar Bidi Udyog or Shanthala FMCG Products, so the quarterly sums cover the three. Raghunath International is too small to move them; the sums are almost entirely Godfrey Phillips India and VST Industries.</p><p>Together the three reported revenue of ₹5,043 Cr in Jul–Sep 2026, up 142.0% on ₹2,083 Cr in Jul–Sep 2025 and 7.7% on ₹4,682 Cr in Apr–Jun 2026. Their net profit attributable to shareholders was ₹231 Cr, down 36.7% on ₹365 Cr a year earlier and 4.1% on ₹241 Cr in Apr–Jun 2026. The combined operating margin was 5.1%, against 18.9% a year earlier.</p><p>The reason revenue and profit moved in opposite directions is the excise duty that took effect on 1 Feb 2026. Reported revenue includes it, so the first full quarters under the duty, Apr–Jun and Jul–Sep 2026, show revenue more than double the year before, while profit did not rise with it. FinLit's report of 11 Dec 2026 put it plainly: the revenue growth reflects tax, not sales.</p><p><b>Who grew and who fell.</b> Profit fell at all three companies with Jul–Sep 2026 results and grew at none; none was in a loss. Godfrey Phillips India's net profit fell 37.7% to ₹190 Cr, VST Industries' 30.7% to ₹41 Cr and Raghunath International's to ₹0.1 Cr. Revenue rose most at Godfrey Phillips India (157.2%) and less at VST Industries (87.4%). Of the two companies outside the sum, NTC Industries' Apr–Jun 2026 revenue fell 9.5% to ₹27 Cr while its profit rose 7.9% to ₹6 Cr, and Elitecon International's Jan–Mar 2026 revenue rose 500.6% to ₹1,881 Cr while it lost ₹73 Cr.</p><p><b>Management's own words.</b> Godfrey Phillips India said in its results of 5 Nov 2026 that reported revenue of ₹4,202 Cr (+157%) includes excise, and that net of excise its revenue grew about 4% to ₹1,342 Cr while profit fell 38% to ₹190 Cr. The company's ₹4,202 Cr and FinLit's ₹4,198 Cr differ slightly; FinLit keeps its own stored figure in the tables. ITC, outside this industry, said on 2 Nov 2026 that its cigarette net revenue fell 21%.</p><p><b>Seasonality.</b> Five quarters are too few to read a season, and the duty hides any pattern. Combined revenue rose in every quarter, from ₹2,083 Cr in Jul–Sep 2025 to ₹2,682 Cr in Oct–Dec 2025, ₹4,175 Cr in Jan–Mar 2026 (the quarter the duty began), ₹4,682 Cr in Apr–Jun 2026 and ₹5,043 Cr in Jul–Sep 2026, while profit peaked at ₹638 Cr in Jan–Mar 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The three companies with Jul–Sep 2026 results, five quarters</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">2,083</td><td class=\"kd-r\">365</td><td class=\"kd-r\">18.9%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">2,682</td><td class=\"kd-r\">404</td><td class=\"kd-r\">17.4%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">4,175</td><td class=\"kd-r\">638</td><td class=\"kd-r\">18.2%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">4,682</td><td class=\"kd-r\">241</td><td class=\"kd-r\">4.9%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">5,043</td><td class=\"kd-r\">231</td><td class=\"kd-r\">5.1%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Latest quarter by company</caption><thead><tr><th>Company</th><th class=\"kd-r\">Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">4,198</td><td class=\"kd-r\"><span class=\"kd-up\">+157.2%</span></td><td class=\"kd-r\">190</td><td class=\"kd-r\"><span class=\"kd-dn\">−37.7%</span></td><td class=\"kd-r\">5.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">844</td><td class=\"kd-r\"><span class=\"kd-up\">+87.4%</span></td><td class=\"kd-r\">41</td><td class=\"kd-r\"><span class=\"kd-dn\">−30.7%</span></td><td class=\"kd-r\">5.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526813\">Raghunath International</a></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\"><span class=\"kd-dn\">−65.9%</span></td><td class=\"kd-r\">0.1</td><td class=\"kd-r\"><span class=\"kd-dn\">−87.1%</span></td><td class=\"kd-r\">−58.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELITECON\">Elitecon International</a></td><td class=\"kd-r\">Jan–Mar 2026</td><td class=\"kd-r\">1,881</td><td class=\"kd-r\"><span class=\"kd-up\">+500.6%</span></td><td class=\"kd-r\">−73</td><td class=\"kd-r\">Loss</td><td class=\"kd-r\">−4.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NTCIND\">NTC Industries</a></td><td class=\"kd-r\">Apr–Jun 2026</td><td class=\"kd-r\">27</td><td class=\"kd-r\"><span class=\"kd-dn\">−9.5%</span></td><td class=\"kd-r\">6</td><td class=\"kd-r\"><span class=\"kd-up\">+7.9%</span></td><td class=\"kd-r\">24.8%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 448
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Godfrey Phillips India holds <span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>% of the industry's value and VST Industries <span class=\"lv\" data-lv=\"c:VSTIND:share_of_value_pct:1\">10.9</span>%; unlisted Desai Brothers reported ₹1,859.8 Cr of FY26 operating income.",
+   "body_html": "<p>The peer table sets all <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies side by side on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Return on equity (ROE) is a year's net profit as a share of shareholders' money; return on capital employed (ROCE) adds borrowings to that base and uses operating profit. The operating margin in the table is FinLit's trailing-year figure, which already carries some quarters with the excise duty in revenue. P/E is the market value over the last four quarters' profit attributable to shareholders; a dash means no profit over four quarters in FinLit's stored results.</p><p>Three things stand out. First, the two established cigarette makers earn similar returns: Godfrey Phillips India an ROE of 20.6% and ROCE of 21.8%, VST Industries 19.6% and 25.7%. Second, growth has differed widely: Godfrey Phillips India's sales grew 25.2% a year on average over five years and VST Industries' 6.8%. Third, the smaller companies vary from Elitecon International, with an ROE of 46.4% on a thin operating margin of 4.6%, to Sinnar Bidi Udyog and Shanthala FMCG Products, both with negative returns.</p><p><b>Market-share moves.</b> FinLit holds no industry-wide volume shares, so share moves are read from revenue. Godfrey Phillips India's reported revenue rose 157.2% in Jul–Sep 2026 against 87.4% at VST Industries, so its share of the two companies' combined revenue rose; part of that gap can come from the duty, and the data does not say how much. Over five years the gap is clearer: Godfrey Phillips India's yearly revenue grew from ₹3,229 Cr in FY22 to ₹9,121 Cr in FY26, a 29.6% yearly rate, against VST Industries' 7.0%, from ₹1,561 Cr to ₹2,046 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Peer table, 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:market_cap:0g\">25,831</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:pe_ttm:1\">20.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:pb:2\">4.46</span>×</td><td class=\"kd-r\">20.6%</td><td class=\"kd-r\">21.8%</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">25.2%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:return_1y:1s\">−37.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTIND:market_cap:0g\">3,259</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTIND:share_of_value_pct:1\">10.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTIND:pe_ttm:1\">12.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTIND:pb:2\">2.47</span>×</td><td class=\"kd-r\">19.6%</td><td class=\"kd-r\">25.7%</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">6.8%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:VSTIND:return_1y:1s\">−23.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELITECON\">Elitecon International</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELITECON:market_cap:0g\">542</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELITECON:share_of_value_pct:1\">1.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELITECON:pe_ttm:1\">2.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELITECON:pb:2\">1.55</span>×</td><td class=\"kd-r\">46.4%</td><td class=\"kd-r\">34.2%</td><td class=\"kd-r\">4.6%</td><td class=\"kd-r\">824.8%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NTCIND\">NTC Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NTCIND:market_cap:0g\">196</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NTCIND:share_of_value_pct:1\">0.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NTCIND:pe_ttm:1\">9.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NTCIND:pb:2\">0.90</span>×</td><td class=\"kd-r\">9.3%</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">25.0%</td><td class=\"kd-r\">30.5%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/509887\">Sinnar Bidi Udyog</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:509887:market_cap:0g\">24</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:509887:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:509887:pb:2\">5.89</span>×</td><td class=\"kd-r\">−16.1%</td><td class=\"kd-r\">−8.9%</td><td class=\"kd-r\">−15.8%</td><td class=\"kd-r\">−0.6%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:509887:return_1y:1s\">−26.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHANTHALA\">Shanthala FMCG Products</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHANTHALA:market_cap:0g\">7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHANTHALA:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHANTHALA:pb:2\">0.37</span>×</td><td class=\"kd-r\">−33.5%</td><td class=\"kd-r\">−31.7%</td><td class=\"kd-r\">1.1%</td><td class=\"kd-r\">18.5%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:SHANTHALA:return_1y:1s\">−62.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526813\">Raghunath International</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526813:market_cap:0g\">5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526813:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526813:pe_ttm:1\">11.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526813:pb:2\">0.31</span>×</td><td class=\"kd-r\">2.8%</td><td class=\"kd-r\">3.1%</td><td class=\"kd-r\">50.2%</td><td class=\"kd-r\">−10.7%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:526813:return_1y:1s\">−12.9</span>%</span></td></tr></tbody></table></div><p><b>Unlisted players.</b> Three unlisted companies with reported figures show the scale outside the listed set. They have no share price, so no market value, P/E or return; their figures are reported figures with their period and source, and the listed-only sums and medians above leave them out.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted tobacco players, reported figures</caption><thead><tr><th>Company</th><th class=\"kd-r\">What it does</th><th class=\"kd-r\">Period</th><th class=\"kd-r\">Operating income ₹ Cr</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>Desai Brothers</td><td class=\"kd-r\">Beedis (Desai Beedi), snacks</td><td class=\"kd-r\">FY26 (provisional)</td><td class=\"kd-r\">1,859.8</td><td class=\"kd-r\">285.8</td><td class=\"kd-r\"><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767\">ICRA, 31 Jul 2026</a></td></tr><tr><td>Desai Brothers</td><td class=\"kd-r\">Beedis (Desai Beedi), snacks</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">1,701.2</td><td class=\"kd-r\">205.0</td><td class=\"kd-r\"><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767\">ICRA, 31 Jul 2026</a></td></tr><tr><td>Alliance One Industries India</td><td class=\"kd-r\">Leaf tobacco threshing and export</td><td class=\"kd-r\">FY24</td><td class=\"kd-r\">642.64</td><td class=\"kd-r\">31.15</td><td class=\"kd-r\"><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf\">CARE, 10 Oct 2024</a></td></tr><tr><td>DS Chewing Products</td><td class=\"kd-r\">Tulsi chewing tobacco</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">445.2</td><td class=\"kd-r\">74.3</td><td class=\"kd-r\"><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458\">ICRA, 8 Dec 2025</a></td></tr></tbody></table></div><p>Desai Brothers' FY26 operating income of ₹1,859.8 Cr is close to VST Industries' FY26 revenue of ₹2,046 Cr, so a single beedi maker with published figures is close in revenue to the second-largest listed cigarette maker by value. DS Chewing Products' gross sale of products (the value of invoices raised) was ₹2,367.4 Cr in FY25 against its operating income of ₹445.2 Cr; ICRA does not break down the difference. The unlisted figures are standalone, from rating rationales, and cover different years, so they are not added to the listed sums.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 406
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Godfrey Phillips India's yearly operating margin stayed between 16.8% and 19.6% from FY22 to FY26, but its quarterly margin was 5.1% in Jul–Sep 2026 once the excise duty sat in revenue.",
+   "body_html": "<p>Margins here have to be read with the tax change in mind. Until Jan–Mar 2026 the operating margin was measured on revenue without the excise duty; from Apr–Jun 2026 the duty is in revenue, so the margin falls even if profit per stick holds. The yearly figures before the change show how the leaders' margins moved over five years.</p><p><b>Five years.</b> Godfrey Phillips India's yearly operating margin moved within a narrow band: 19.6% in FY22, 18.9% in FY23, 16.8% in FY24 and 17.4% in both FY25 and FY26, while its net profit rose every year, from ₹438 Cr to ₹1,526 Cr. VST Industries' margin fell from 26.4% in FY22 to 22.9%, 19.2% and 15.4% in FY25, then rose to 22.0% in FY26; its net profit stayed between ₹290 Cr and ₹327 Cr. NTC Industries' margin swung from 24.4% in FY22 to 10.2% in FY24 and 18.4% in FY26. FY26 ended on 31 Mar 2026, so it holds two months under the new duty.</p><p><b>Five quarters.</b> Godfrey Phillips India's quarterly margin was 19.3% in Jul–Sep 2025, 17.4% and 15.9% in the next two quarters, then 4.8% in Apr–Jun 2026 and 5.1% in Jul–Sep 2026. VST Industries' was 17.5% in the two quarters to Dec 2025, 30.2% in Jan–Mar 2026, then 5.8% and 5.1%. The quarterly results do not say why VST's margin peaked in Jan–Mar 2026, so FinLit gives no reason. Operating profit fell in money terms too: Godfrey Phillips India's from ₹314 Cr to ₹213 Cr and VST Industries' from ₹79 Cr to ₹43 Cr between Jul–Sep 2025 and Jul–Sep 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\">19.3%</td><td class=\"kd-r\">17.4%</td><td class=\"kd-r\">15.9%</td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\">5.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\">17.5%</td><td class=\"kd-r\">17.5%</td><td class=\"kd-r\">30.2%</td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\">5.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526813\">Raghunath International</a></td><td class=\"kd-r\">75.3%</td><td class=\"kd-r\">−37.0%</td><td class=\"kd-r\">−55.6%</td><td class=\"kd-r\">−44.8%</td><td class=\"kd-r\">−58.6%</td></tr><tr><td><b>The three combined</b></td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">17.4%</td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">5.1%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Net profit attributable to shareholders, five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\">305</td><td class=\"kd-r\">343</td><td class=\"kd-r\">522</td><td class=\"kd-r\">198</td><td class=\"kd-r\">190</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\">59</td><td class=\"kd-r\">60</td><td class=\"kd-r\">117</td><td class=\"kd-r\">42</td><td class=\"kd-r\">41</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly operating margin, FY22 to FY26</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\">19.6%</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">16.8%</td><td class=\"kd-r\">17.4%</td><td class=\"kd-r\">17.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\">26.4%</td><td class=\"kd-r\">22.9%</td><td class=\"kd-r\">19.2%</td><td class=\"kd-r\">15.4%</td><td class=\"kd-r\">22.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NTCIND\">NTC Industries</a></td><td class=\"kd-r\">24.4%</td><td class=\"kd-r\">15.9%</td><td class=\"kd-r\">10.2%</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\">18.4%</td></tr></tbody></table></div><p><b>Pricing power.</b> The record is mixed but mostly steady. Godfrey Phillips India held a yearly operating margin between 16.8% and 19.6% from FY22 to FY26 while growing revenue 29.6% a year, and said net of excise its revenue still grew about 4% in Jul–Sep 2026. Among the unlisted makers, ICRA says DS Chewing Products' sales growth in FY25 came from higher product prices and volumes, with its realisation up around 18%, and that Desai Brothers has raised beedi prices since April 2026. The weaker case is VST Industries, whose margin fell for three years to 15.4% in FY25.</p><h3>Entry barriers</h3><p>The sources name several barriers for a new maker. The ban on tobacco advertising under COTPA means a new brand cannot be advertised; ICRA's rationale for DS Chewing Products (8 Dec 2025) says the ban, imposed more than a decade ago, acts as an entry barrier, and that makers rely on distribution networks instead. ICRA ties distribution to market share: Desai Brothers reaches shops through around 323 agents. Global brands come under licence, as Marlboro does at Godfrey Phillips India, which holds <span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>% of the listed value.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 449
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median debt to equity across the 4 companies worth ₹100 Cr or more is 0.2; VST Industries holds more cash than debt, while NTC Industries' net debt was 3.5 times a year's operating profit.",
+   "body_html": "<p>The listed tobacco makers carry very little debt. The median debt to equity across the 4 companies worth ₹100 Cr or more is 0.2. Godfrey Phillips India's is 0.01 and VST Industries' 0.0; FinLit's report of 11 Dec 2026 put VST's net position as net cash (more cash than debt) and Godfrey Phillips India's net debt at 0.1 times a year's operating profit. Debt sits at the two smaller companies: Elitecon International's debt is 0.81 times its equity and NTC Industries' 0.37 times, and that report put NTC's net debt at 3.5 times a year's operating profit, the most stretched in the group, and Elitecon's at 1.2 times.</p><p><b>Returns on capital.</b> Godfrey Phillips India's ROCE is 21.8% and VST Industries' 25.7%, with the median for the 4 companies worth ₹100 Cr or more at 23.7%; the median ROE is 20.1%. Elitecon International's returns are higher, an ROCE of 34.2% and ROE of 46.4%, on a short record of two years of results in FinLit's data. The three smallest companies earn low or negative returns: Raghunath International an ROE of 2.8%, Sinnar Bidi Udyog −16.1% and Shanthala FMCG Products −33.5%.</p><p><b>Cash and other income.</b> Other income, income outside the main business such as interest on cash, was ₹44 Cr at Godfrey Phillips India and ₹21 Cr at VST Industries in Jul–Sep 2026, against net profit of ₹190 Cr and ₹41 Cr. They also pay out: VST Industries' dividend yield is <span class=\"lv\" data-lv=\"c:VSTIND:dividend_yield:2\">6.25</span>% and Godfrey Phillips India's <span class=\"lv\" data-lv=\"c:GODFRYPHLP:dividend_yield:1\">2.6</span>% (prices of 21 Dec 2026).</p><p><b>Working capital.</b> FinLit's fact file holds no cash-flow statements for the listed makers. One unlisted processor shows how leaf buying ties up money: CARE's rationale for Alliance One Industries India says its working capital cycle lengthened to 132 days in FY24, because it held stock longer.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheets</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">Net debt / EBITDA</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\">0.01</td><td class=\"kd-r\">0.1×</td><td class=\"kd-r\">21.8%</td><td class=\"kd-r\">20.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">Net cash</td><td class=\"kd-r\">25.7%</td><td class=\"kd-r\">19.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELITECON\">Elitecon International</a></td><td class=\"kd-r\">0.81</td><td class=\"kd-r\">1.2×</td><td class=\"kd-r\">34.2%</td><td class=\"kd-r\">46.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NTCIND\">NTC Industries</a></td><td class=\"kd-r\">0.37</td><td class=\"kd-r\">3.5×</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">9.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/509887\">Sinnar Bidi Udyog</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−8.9%</td><td class=\"kd-r\">−16.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHANTHALA\">Shanthala FMCG Products</a></td><td class=\"kd-r\">0.02</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−31.7%</td><td class=\"kd-r\">−33.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526813\">Raghunath International</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">–</td><td class=\"kd-r\">3.1%</td><td class=\"kd-r\">2.8%</td></tr><tr><td><b>Median, 4 worth ₹100 Cr or more</b></td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">–</td><td class=\"kd-r\">23.7%</td><td class=\"kd-r\">20.1%</td></tr></tbody></table></div><p><b>The industry's own measures.</b> FinLit has no KPI list for this industry yet: the filings-based measures (volume growth, rural and urban growth, gross margin and advertising spend for the FMCG family) are collected so far only for banks, cement, IT, pharma and autos (task #763). The unlisted rationales give a few operating figures instead: DS Chewing Products sold 21.8 lakh kg in FY25, and Desai Brothers can make about six crore beedi sticks a day (ICRA, 31 Jul 2026).</p><p>Net debt to EBITDA is borrowings less cash divided by a year's operating profit, from FinLit's report of 11 Dec 2026; the other ratios are FinLit data of 21 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 408
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Tax drives this industry: after the excise duty of 1 Feb 2026, revenue of the three companies with Jul–Sep 2026 results rose 142.0% while their net profit fell 36.7%.",
+   "body_html": "<p>Four things have driven this industry's results: tax, brands and prices, volumes, and the leaf tobacco chain that links Indian farms to world buyers. Each is set out with its evidence; none is a forecast.</p><h3>Tax and how it is passed on</h3><p>Tax is the largest single driver. From 1 Feb 2026 the excise duty per 1,000 sticks replaced the GST compensation cess on cigarettes, on top of 40% GST. The change moved reported revenue far more than sales: the three companies with Jul–Sep 2026 results showed revenue up 142.0% and net profit down 36.7%. Earlier tax changes moved the unlisted makers in the same way: ICRA says DS Chewing Products' profitability fell in FY2023 after an excise revision, and its operating income fell to ₹281.5 Cr in FY24 after a GST revision, when its margin dropped to 0.2%.</p><h3>Brands and premium cigarettes</h3><p>The two leaders' brands and growth differ. Godfrey Phillips India, with Marlboro under licence and Four Square, grew yearly revenue from ₹3,229 Cr in FY22 to ₹9,121 Cr in FY26 and net profit from ₹438 Cr to ₹1,526 Cr. VST Industries, with Charms and Charminar, grew revenue 7.0% a year, from ₹1,561 Cr to ₹2,046 Cr, and its net profit was ₹292 Cr in FY26 against ₹320 Cr in FY22. Godfrey Phillips India's value of ₹<span class=\"lv\" data-lv=\"c:GODFRYPHLP:market_cap:0g\">25,831</span> Cr against VST Industries' ₹<span class=\"lv\" data-lv=\"c:VSTIND:market_cap:0g\">3,259</span> Cr reflects that difference in growth.</p><h3>Volumes after the tax rise</h3><p>Volumes are the open question. ITC said its cigarette net revenue fell 21% in Jul–Sep 2026 after the duty; Godfrey Phillips India said its revenue net of excise grew about 4%. The two do not settle whether smokers are buying fewer cigarettes, switching to beedis or chewing tobacco, or buying illicit cigarettes, which pay no tax. FinLit's report of 11 Dec 2026 named illicit cigarettes as one of the pressures. In beedis, Desai Brothers' revenue grew 9.3% in FY26 on higher volumes and prices, according to ICRA, after a tendu leaf shortage cut FY25.</p><h3>The leaf chain and the world</h3><p>India is also a supplier of leaf to the world's cigarette makers. Alliance One Industries India earns more than 95% of its revenue from supplies to its parent group, which sells to makers worldwide, and its average realisation rose from ₹244.21 to ₹284.70 per kg between FY23 and FY24. CARE's rationale of 10 Oct 2024 says reduced supplies from Zimbabwe and Brazil raised demand for Indian leaf and prices at the Andhra Pradesh auctions. The processor runs grower-management and inventory systems to track leaf quality, the main technology change the filings read here describe.</p><h3>Past cycles</h3><p>VST Industries' operating margin fell from 26.4% in FY22 to 15.4% in FY25 before recovering to 22.0% in FY26, and DS Chewing Products' operating income fell to ₹281.5 Cr in FY24 from ₹401.4 Cr in FY23 after a GST revision, then rose to ₹445.2 Cr in FY25. ICRA ties the DS Chewing Products swing to the GST revision; the sources read here give no reason for VST's.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 500
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Since 1 Feb 2026 cigarettes carry an excise duty per 1,000 sticks on top of 40% GST, replacing the GST compensation cess; beedi GST was cut from 28% to 18% with a new 10% excise.",
+   "body_html": "<p>Tobacco's tax rules changed in 2025 and 2026. Tobacco products carried GST plus a compensation cess, and with that cess due to end, Parliament passed the Central Excise (Amendment) Bill, 2025 on 4 Dec 2025, amending the Central Excise Act, 1944. All India Radio's report of that day says the amendment raises excise duties on cigarettes, cigars, hookah tobacco, chewing tobacco, zarda and scented tobacco, to give the government room to raise the central excise duty and protect the tax incidence after the cess ends.</p><p>The duty took effect on 1 Feb 2026, per 1,000 sticks for cigarettes, on top of 40% GST, and replaced the GST compensation cess. The Finance Minister told the Rajya Sabha that the higher duties on cigarettes will be shared with the states and that it is an excise duty, not a cess. Beedis were treated differently: ICRA's rationale for Desai Brothers says that from February 2026 the GST rate on beedis was cut from 28% to 18%, while a new excise duty of 10% more than offset the cut, so the overall tax on beedis rose slightly.</p><p>Beyond tax, the tobacco control law (COTPA), administered by the Ministry of Health, bans tobacco advertising and requires health warnings on packs; the Tobacco Board's leaf auctions set leaf prices, in the team's report. The Finance Minister also said in the same debate of 4 Dec 2025 that schemes such as crop diversification help tobacco farmers move to other crops. The next date that can change taxes is the Union Budget on 1 Feb 2027.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules that matter</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">Who it affects</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>Central Excise (Amendment) Bill, 2025 passed</td><td class=\"kd-r\">4 Dec 2025</td><td class=\"kd-r\">All tobacco makers</td><td class=\"kd-r\">All India Radio report</td></tr><tr><td>Excise duty on cigarettes per 1,000 sticks, replacing the GST compensation cess</td><td class=\"kd-r\">1 Feb 2026</td><td class=\"kd-r\">Godfrey Phillips India, VST Industries, NTC Industries; ITC outside this industry</td><td class=\"kd-r\">Ministry of Finance (FinLit report of 11 Dec 2026)</td></tr><tr><td>GST on cigarettes, 40%</td><td class=\"kd-r\">In force in 2026</td><td class=\"kd-r\">Cigarette makers</td><td class=\"kd-r\">Ministry of Finance</td></tr><tr><td>GST on beedis cut from 28% to 18%, with an excise duty of 10%</td><td class=\"kd-r\">Feb 2026</td><td class=\"kd-r\">Beedi makers such as Desai Brothers</td><td class=\"kd-r\">ICRA rationale, 31 Jul 2026</td></tr><tr><td>COTPA: advertising ban and pack warnings</td><td class=\"kd-r\">Standing law</td><td class=\"kd-r\">Every tobacco maker</td><td class=\"kd-r\">Ministry of Health</td></tr><tr><td>Leaf tobacco auctions</td><td class=\"kd-r\">Each season</td><td class=\"kd-r\">Farmers, processors, makers</td><td class=\"kd-r\">Tobacco Board</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">1 Feb 2027</td><td class=\"kd-r\">All makers; any tax change</td><td class=\"kd-r\">Ministry of Finance</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 258
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>× across the 4 companies with four quarters of profit; Godfrey Phillips India trades at <span class=\"lv\" data-lv=\"c:GODFRYPHLP:pe_ttm:1\">20.6</span>× and VST Industries at <span class=\"lv\" data-lv=\"c:VSTIND:pe_ttm:1\">12.5</span>×, and the median one-year move is <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−30.4</span>%.",
+   "body_html": "<p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>× across the 4 companies with four quarters of profit in FinLit's stored results. P/E here is the market value over the last four quarters' profit attributable to shareholders. The median price to book (P/B) is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.0</span>× and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.3</span>%, both across the 4 companies worth ₹100 Cr or more.</p><p>The companies sit far apart. Godfrey Phillips India trades at <span class=\"lv\" data-lv=\"c:GODFRYPHLP:pe_ttm:1\">20.6</span> times its last four quarters' profit of ₹1,253 Cr and <span class=\"lv\" data-lv=\"c:GODFRYPHLP:pb:2\">4.46</span> times book; it has grown sales 25.2% a year over five years. VST Industries trades at <span class=\"lv\" data-lv=\"c:VSTIND:pe_ttm:1\">12.5</span> times profit of ₹260 Cr and <span class=\"lv\" data-lv=\"c:VSTIND:pb:2\">2.47</span> times book, with five-year sales growth of 6.8% and a dividend yield of <span class=\"lv\" data-lv=\"c:VSTIND:dividend_yield:2\">6.25</span>%. NTC Industries trades at 9.8 times profit of ₹20 Cr and below its book value, at 0.90 times (prices of 21 Dec 2026). Elitecon International's P/E of <span class=\"lv\" data-lv=\"c:ELITECON:pe_ttm:1\">2.5</span>× is worked out on four quarters to Jan–Mar 2026, the last FinLit holds, including a loss in that quarter.</p><p><b>Price moves.</b> Of the 4 companies worth ₹100 Cr or more, 2 have a one-year price record, and <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> rose while <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−30.4</span>%. Godfrey Phillips India <span class=\"lv\" data-lv=\"w:c:GODFRYPHLP:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:GODFRYPHLP:return_1y:1\">37.9</span>% and VST Industries <span class=\"lv\" data-lv=\"w:c:VSTIND:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:VSTIND:return_1y:1\">23.0</span>%. Godfrey Phillips India is <span class=\"lv\" data-lv=\"c:GODFRYPHLP:pct_from_high:1\">42.9</span>% below its 52-week high, and Elitecon International <span class=\"lv\" data-lv=\"c:ELITECON:pct_from_high:1\">97.3</span>% below, after a <span class=\"lv\" data-lv=\"c:ELITECON:ret_6m:1s\">−88.4</span>% move over six months.</p><p><b>Against history.</b> FinLit's report of 11 Dec 2026 gave a median one-year move of −28.4% at that date's prices, and a median EV/EBITDA (enterprise value over a year's operating profit) of 7.7×, with Godfrey Phillips India at 17.4× and VST Industries at 7.2×. FinLit does not hold a longer valuation history for this industry, so no comparison with past years is made.</p><p><b>Ownership and flows.</b> At 30 Sep 2026, weighted by value across the 4 companies worth ₹100 Cr or more, promoters held 68.0%, foreign institutions 7.6% (0.11 points less than a year earlier) and domestic institutions 3.7% (0.58 points less). Godfrey Phillips India's promoters hold 72.58% and VST Industries' 32.16%; foreign institutions hold 36.43% of Elitecon International, down 1.87 points, the largest cut in the group.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation, 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:pe_ttm:1\">20.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:pb:2\">4.46</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:dividend_yield:1\">2.6</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:return_1y:1s\">−37.9</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODFRYPHLP:pct_from_high:1\">42.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTIND:pe_ttm:1\">12.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTIND:pb:2\">2.47</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTIND:dividend_yield:2\">6.25</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:VSTIND:return_1y:1s\">−23.0</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTIND:pct_from_high:1\">33.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELITECON\">Elitecon International</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELITECON:pe_ttm:1\">2.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELITECON:pb:2\">1.55</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELITECON:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELITECON:pct_from_high:1\">97.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NTCIND\">NTC Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NTCIND:pe_ttm:1\">9.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NTCIND:pb:2\">0.90</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NTCIND:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NTCIND:pct_from_high:1\">37.8</span>%</td></tr><tr><td><b>Median, 4 worth ₹100 Cr or more</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">2.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−30.4</span>%</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership, 30 Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Change in a year</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Change in a year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Godfrey Phillips India</a></td><td class=\"kd-r\">72.58%</td><td class=\"kd-r\">7.86%</td><td class=\"kd-r\">−0.08 pts</td><td class=\"kd-r\">3.50%</td><td class=\"kd-r\">−0.63 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTIND\">VST Industries</a></td><td class=\"kd-r\">32.16%</td><td class=\"kd-r\">1.25%</td><td class=\"kd-r\">−0.13 pts</td><td class=\"kd-r\">5.91%</td><td class=\"kd-r\">−0.33 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELITECON\">Elitecon International</a></td><td class=\"kd-r\">59.43%</td><td class=\"kd-r\">36.43%</td><td class=\"kd-r\">−1.87 pts</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.00 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NTCIND\">NTC Industries</a></td><td class=\"kd-r\">54.34%</td><td class=\"kd-r\">5.67%</td><td class=\"kd-r\">−0.27 pts</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.00 pts</td></tr><tr><td><b>Weighted by value</b></td><td class=\"kd-r\">68.0%</td><td class=\"kd-r\">7.6%</td><td class=\"kd-r\">−0.11 pts</td><td class=\"kd-r\">3.7%</td><td class=\"kd-r\">−0.58 pts</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 362
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The margin of the three companies with Jul–Sep 2026 results fell to 5.1% from 18.9% after the excise duty; more tax, lower volumes and illicit trade are the clearest risks in the data.",
+   "body_html": "<p>Five risks stand out in the data. Each names the companies most exposed, from FinLit's figures and the filings read for this report; none is a forecast.</p><h3>More tax</h3><p>Tax has already cut the margins: the operating margin of the three companies with Jul–Sep 2026 results fell to 5.1% from 18.9% once the excise duty sat in revenue, and their net profit fell 36.7%. Any further rise, in a Budget or by notification, lands first on the cigarette makers that depend on one product. Godfrey Phillips India and VST Industries are most exposed by size; among unlisted makers, ICRA names revisions in excise and GST as the main constraint on DS Chewing Products.</p><h3>Lower volumes</h3><p>The team's report lists lower volumes among the pressures. ITC's cigarette net revenue fell 21% in Jul–Sep 2026, and FinLit holds no volume figures for the listed makers to show how far the fall reached them. VST Industries, with five-year sales growth of 6.8% and a profit that has not grown since FY22, has the slower growth of the two leaders; Godfrey Phillips India's revenue net of excise still grew about 4% in the same quarter.</p><h3>Illicit trade and cheaper substitutes</h3><p>FinLit's report of 11 Dec 2026 named illicit cigarettes as a pressure, and ICRA says unorganised beedi makers sell cheaper beedis. No official figure in FinLit's data measures illicit trade, so its size is not given. Most exposed: the listed cigarette makers; VST Industries' net profit fell 30.7% in Jul–Sep 2026.</p><h3>One company, one brand</h3><p>Concentration is itself a risk for anyone reading the industry's figures. Godfrey Phillips India is <span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>% of the value and most of the revenue, and it sells Marlboro under licence. Among unlisted makers, DS Chewing Products relies on one brand, Tulsi, that a group company owns, and Alliance One Industries India earns more than 95% of its revenue from its parent group. A change at one company moves the whole group.</p><h3>Raw materials, health rules and thin data at the small end</h3><p>Leaf and tendu leaf supply can swing: Desai Brothers' beedi division was hit by a tendu leaf shortage in FY25, and Alliance One Industries India's working capital cycle lengthened to 132 days in FY24. Health rules under COTPA restrict advertising. At the small end, FinLit's results stop in Jan–Mar 2026 for Elitecon International, whose price moved <span class=\"lv\" data-lv=\"c:ELITECON:ret_6m:1s\">−88.4</span>% over six months, and FinLit holds no quarterly results for Sinnar Bidi Udyog or Shanthala FMCG Products.</p><p><b>Currency and rates.</b> FinLit holds no RBI or FBIL series in this report's data. With debt to equity of 0.01 at Godfrey Phillips India and 0.0 at VST Industries, the large makers carry little borrowing; Alliance One Industries India's buyers are abroad.</p><p><b>Disclosures.</b> FinLit does not yet hold the Business Responsibility and Sustainability Reports (BRSR) for the companies here, so their environmental and social measures are not shown.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 477
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Oct–Dec 2026 results, due by 14 Feb 2027, and the Union Budget on 1 Feb 2027 will show whether net revenue and margins hold after the excise duty of 1 Feb 2026.",
+   "body_html": "<p>The next results will be the first to compare a full quarter under the duty with a quarter that already had some of it. They will show whether net revenue keeps growing and whether margins stay near 5.1% of reported revenue. These are the numbers and dates to follow; none is a forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Why it matters</th><th class=\"kd-r\">When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results of Godfrey Phillips India and VST Industries</td><td class=\"kd-r\">Revenue net of excise, profit and margins in the first year-on-year quarter with the duty in only one of the two quarters' base</td><td class=\"kd-r\">By 14 Feb 2027</td></tr><tr><td>ITC's cigarette net revenue (in Diversified FMCG)</td><td class=\"kd-r\">The largest maker's demand signal after its −21% in Jul–Sep 2026</td><td class=\"kd-r\">With ITC's Oct–Dec 2026 results</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">Any change to the excise duty or GST on tobacco</td><td class=\"kd-r\">1 Feb 2027</td></tr><tr><td>Consumer and wholesale price inflation</td><td class=\"kd-r\">Household budgets (CPI was 6.09% in Oct 2026) and input costs (WPI 12.29%)</td><td class=\"kd-r\">Monthly, MoSPI and the Office of the Economic Adviser</td></tr><tr><td>Tobacco Board leaf auction prices</td><td class=\"kd-r\">The cost of leaf for makers and the income of processors</td><td class=\"kd-r\">During the auction season</td></tr><tr><td>Results of NTC Industries and Elitecon International</td><td class=\"kd-r\">FinLit's stored results end in Apr–Jun 2026 and Jan–Mar 2026</td><td class=\"kd-r\">When filed on the exchanges</td></tr></tbody></table></div><p>How to read them when they come. The gap between reported and net revenue shows how much duty sits in reported revenue; ITC's cigarette net revenue against its −21%, and Godfrey Phillips India's and VST Industries' margins against 5.1% of reported revenue, are the figures to set beside this quarter's, while a Budget change to the excise duty would reset the comparison again. For the unlisted makers, the next rating rationales of Desai Brothers and DS Chewing Products are where their FY26 and FY27 figures would appear. The Union Budget on 1 Feb 2027, which sets taxes and spending, is the next date that can change the duty itself. FinLit makes no forecast of any of these.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 170
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Godfrey Phillips India is worth ₹<span class=\"lv\" data-lv=\"c:GODFRYPHLP:market_cap:0g\">25,831</span> Cr and made ₹190 Cr of profit in Jul–Sep 2026; unlisted Desai Brothers reported ₹1,859.8 Cr of FY26 operating income.",
+   "body_html": "<p>The <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies follow, largest first, then the three unlisted players with reported figures. Values and ratios are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results are FinLit results data for each company's latest stored quarter.</p><h3>Godfrey Phillips India</h3><p>The largest company in this industry by value, it makes Marlboro under licence and its own Four Square brand. It is worth ₹<span class=\"lv\" data-lv=\"c:GODFRYPHLP:market_cap:0g\">25,831</span> Cr, <span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>% of the industry. In Jul–Sep 2026 its reported revenue rose 157.2% to ₹4,198 Cr, including excise; the company put revenue net of excise at ₹1,342 Cr, up about 4%. Its operating margin was 5.1% against 19.3%, and net profit attributable to shareholders fell 37.7% to ₹190 Cr. It trades at <span class=\"lv\" data-lv=\"c:GODFRYPHLP:pe_ttm:1\">20.6</span> times its last four quarters' profit of ₹1,253 Cr, with an ROE of 20.6% and almost no debt. Its FY26 revenue was ₹9,121 Cr. <a class=\"kd-lk2\" href=\"/stocks/GODFRYPHLP\">Open the company report</a></p><h3>VST Industries</h3><p>The maker of Charms and Charminar cigarettes, worth ₹<span class=\"lv\" data-lv=\"c:VSTIND:market_cap:0g\">3,259</span> Cr. Its Jul–Sep 2026 reported revenue rose 87.4% to ₹844 Cr and fell 2.0% on Apr–Jun 2026; operating profit was ₹43 Cr, a 5.1% margin against 17.5% a year earlier, and net profit fell 30.7% to ₹41 Cr, with other income of ₹21 Cr. It carries no debt, earns an ROCE of 25.7% and has the highest dividend yield in the group, 6.25% (prices of 21 Dec 2026). Its yearly net profit has stayed between ₹290 Cr and ₹327 Cr since FY22. It trades at <span class=\"lv\" data-lv=\"c:VSTIND:pe_ttm:1\">12.5</span>× earnings. <a class=\"kd-lk2\" href=\"/stocks/VSTIND\">Open the company report</a></p><h3>Elitecon International</h3><p>FinLit's classification table places it in this industry; neither FinLit's report nor a filing read for this report says what it makes, so only its figures are given. It is worth ₹<span class=\"lv\" data-lv=\"c:ELITECON:market_cap:0g\">542</span> Cr. Its revenue rose from ₹549 Cr in FY25 to ₹5,075 Cr in FY26, with net profit of ₹162 Cr and an operating margin of 4.5%. FinLit's stored results end in Jan–Mar 2026, when revenue was ₹1,881 Cr and it lost ₹73 Cr. Its ROE is 46.4% and debt 0.81 times equity. Its share price moved <span class=\"lv\" data-lv=\"c:ELITECON:ret_6m:1s\">−88.4</span>% over six months, and foreign institutions held 36.43% at 30 Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/ELITECON\">Open the company report</a></p><h3>NTC Industries</h3><p>A cigarette maker worth ₹<span class=\"lv\" data-lv=\"c:NTCIND:market_cap:0g\">196</span> Cr. In Apr–Jun 2026, its latest quarter in FinLit's data, revenue fell 9.5% to ₹27 Cr while net profit rose 7.9% to ₹6 Cr, and its operating margin was 24.8%. Other income is large against its size: ₹3 Cr in that quarter. Its yearly revenue grew from ₹33 Cr in FY22 to ₹116 Cr in FY26, a 36.8% yearly rate, and net profit reached ₹20 Cr. Its debt is 0.37 times equity, and FinLit's report of 11 Dec 2026 put its net debt at 3.5 times operating profit. It trades at <span class=\"lv\" data-lv=\"c:NTCIND:pe_ttm:1\">9.8</span>× earnings and <span class=\"lv\" data-lv=\"c:NTCIND:pb:2\">0.90</span>× book. <a class=\"kd-lk2\" href=\"/stocks/NTCIND\">Open the company report</a></p><h3>Sinnar Bidi Udyog</h3><p>A small company FinLit's classification table places in this industry, worth ₹<span class=\"lv\" data-lv=\"c:509887:market_cap:0g\">24</span> Cr. FinLit's stored results hold no quarterly or yearly figures for it, and neither FinLit's report nor a filing read here describes its business, so only its ratios are given. Its trailing-year operating margin is −15.8% and its ROE −16.1%, with no debt. It trades at <span class=\"lv\" data-lv=\"c:509887:pb:2\">5.89</span> times book value, and its share price <span class=\"lv\" data-lv=\"w:c:509887:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:509887:return_1y:1\">26.0</span>% over the year. Its sales have shrunk 0.6% a year on average over five years. <a class=\"kd-lk2\" href=\"/stocks/509887\">Open the company report</a></p><h3>Shanthala FMCG Products</h3><p>A small company worth ₹<span class=\"lv\" data-lv=\"c:SHANTHALA:market_cap:0g\">7</span> Cr that FinLit's classification table places here; FinLit holds no quarterly results for it and no description from its filings, so only its ratios are given. Its sales grew 18.5% a year on average over five years, but its trailing-year operating margin is 1.1% and its ROE −33.5%. It trades at 0.37 times book, and its share price fell 62.0% over the year, the largest fall in the group (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/SHANTHALA\">Open the company report</a></p><h3>Raghunath International</h3><p>The smallest company here by value, worth ₹5 Cr (prices of 21 Dec 2026). Its revenue was ₹0.3 Cr in Jul–Sep 2026, down 65.9% on a year earlier, and it made an operating loss of ₹0.2 Cr; other income of ₹0.3 Cr kept its net profit at ₹0.1 Cr. Most of its income is other income, not sales, which is why its trailing-year operating margin reads 50.2% while its quarterly one is negative. It has no debt, an ROE of 2.8%, and trades at <span class=\"lv\" data-lv=\"c:526813:pe_ttm:1\">11.1</span>× earnings and <span class=\"lv\" data-lv=\"c:526813:pb:2\">0.31</span>× book. <a class=\"kd-lk2\" href=\"/stocks/526813\">Open the company report</a></p><h3>Desai Brothers (unlisted)</h3><p>A Pune company owned and managed by the Desai family, among the leading players in the organised beedi segment, ICRA says, selling under the Desai Beedi brand, with a smaller snacks business (Pitaara, Chipseez). ICRA's rationale of 31 Jul 2026 gives its FY26 operating income as ₹1,859.8 Cr (provisional), against ₹1,701.2 Cr in FY25, and profit after tax as ₹285.8 Cr against ₹205.0 Cr; its operating margin rose to 17.8% from 13.1%. Around 87% of revenue comes from beedis, sold through about 323 agents mostly in Rajasthan, Haryana and Madhya Pradesh. As an unlisted company it has no market value, P/E or return. Source: <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767\">ICRA rationale, 31 Jul 2026</a>.</p><h3>Alliance One Industries India (unlisted)</h3><p>A leaf tobacco processor incorporated in 1994 as a joint venture of the Narendranath family and Pyxus with shares of 51% and 49%. It threshes and re-dries green leaf tobacco at two units in Guntur and supplies it mainly to its parent group, which sells to cigarette makers worldwide; more than 95% of its revenue comes from the group. CARE's rationale of 10 Oct 2024 gives its FY24 operating income as ₹642.64 Cr against ₹509.91 Cr in FY23, operating profit as ₹53.99 Cr and profit after tax as ₹31.15 Cr; it also reported an order book of about ₹950 Cr at 15 Jul 2024. As an unlisted company it has no market value, P/E or return. Source: <a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf\">CARE rationale, 10 Oct 2024</a>.</p><h3>DS Chewing Products (unlisted)</h3><p>A limited liability partnership of the Dharampal Satyapal (DS) Group's promoters, set up in November 2014 to process and market flavoured chewing tobacco (zarda) under the Tulsi brand from units in Noida, Guwahati and Kandla. ICRA's rationale of 8 Dec 2025 gives its FY25 operating income as ₹445.2 Cr against ₹281.5 Cr in FY24, and profit after tax as ₹74.3 Cr against ₹32.4 Cr; its operating margin was 21.0% after 0.2%. Its gross sale of products was ₹2,367.4 Cr and it sold 21.8 lakh kg. As an unlisted firm it has no market value, P/E or return. Source: <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458\">ICRA rationale, 8 Dec 2025</a>.</p><p><b>Beyond the top 15.</b> The industry has <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies in FinLit's data, fewer than 15, so every one has its own snapshot above and there are no further mid-size companies to name.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1125
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Reported revenue of the three companies with Jul–Sep 2026 results rose 142.0% because it includes the excise duty, while their net profit fell 36.7%; the answers below explain the rest.",
+   "body_html": "<details><summary>Why did revenue nearly triple while profit fell?</summary><p>Since 1 Feb 2026 the excise duty on cigarettes is included in reported revenue. The three companies with Jul–Sep 2026 results reported revenue up 142.0% to ₹5,043 Cr, but their net profit attributable to shareholders fell 36.7% to ₹231 Cr. Godfrey Phillips India said its revenue net of excise grew only about 4%, to ₹1,342 Cr.</p></details><details><summary>Where is ITC, and how does its cigarette business compare?</summary><p>FinLit's classification places ITC in Diversified FMCG, so its figures are in that report, not here. ITC said its cigarette net revenue fell 21% in Jul–Sep 2026. This report holds no ITC margin, so it cannot set ITC's operating margin beside the 5.1% of the makers here.</p></details><details><summary>What taxes apply to cigarettes and beedis?</summary><p>Cigarettes carry 40% GST plus, since 1 Feb 2026, an excise duty per 1,000 sticks that replaced the GST compensation cess. For beedis, ICRA says GST was cut from 28% to 18% from February 2026 while an excise duty of 10% was added, so the overall tax rose slightly. Parliament passed the law behind the change on 4 Dec 2025.</p></details><details><summary>Who are the biggest companies in this industry?</summary><p>Godfrey Phillips India, worth ₹<span class=\"lv\" data-lv=\"c:GODFRYPHLP:market_cap:0g\">25,831</span> Cr, is <span class=\"lv\" data-lv=\"c:GODFRYPHLP:share_of_value_pct:1\">86.5</span>% of the industry's value; VST Industries is <span class=\"lv\" data-lv=\"c:VSTIND:share_of_value_pct:1\">10.9</span>%. By FY26 revenue, Godfrey Phillips India had 55.8% of the ₹16,358 Cr of the four companies worth ₹100 Cr or more and Elitecon International 31.0%.</p></details><details><summary>Which large tobacco companies are not listed?</summary><p>Beedi maker Desai Brothers reported ₹1,859.8 Cr of operating income in FY26 (provisional), DS Chewing Products (Tulsi) ₹445.2 Cr in FY25, and leaf processor Alliance One Industries India ₹642.64 Cr in FY24, according to their rating rationales. They have no share price, so no market value or P/E.</p></details><details><summary>How is the industry valued?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>× across the 4 companies with four quarters of profit, and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">2.0</span>×. Godfrey Phillips India trades at <span class=\"lv\" data-lv=\"c:GODFRYPHLP:pe_ttm:1\">20.6</span>× and VST Industries at <span class=\"lv\" data-lv=\"c:VSTIND:pe_ttm:1\">12.5</span>×; both fell over the year, and the median one-year move is <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−30.4</span>%.</p></details><details><summary>Do these companies carry much debt?</summary><p>Little. The median debt to equity across the 4 companies worth ₹100 Cr or more is 0.2; VST Industries holds more cash than debt and Godfrey Phillips India's debt is 0.01 times equity. NTC Industries is the most stretched, with net debt of 3.5 times a year's operating profit in FinLit's report of 11 Dec 2026.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 409
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The words below are used throughout this report, from excise duty and net revenue to P/E.",
+   "body_html": "<dl><dt>Excise duty on cigarettes</dt><dd>A central tax charged per 1,000 sticks, levied from 1 Feb 2026 on top of GST; it replaced the GST compensation cess and is included in reported revenue.</dd><dt>GST compensation cess</dt><dd>An extra levy under GST on goods such as tobacco; on tobacco it gave way to the excise duty.</dd><dt>Reported (gross) revenue</dt><dd>Revenue from operations as filed, which for cigarette makers now includes the excise duty they collect for the government.</dd><dt>Net revenue</dt><dd>Revenue after taking out the excise duty, as a company states it; closer to what it keeps from sales.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Operating margin</dt><dd>Operating profit as a share of revenue; it falls when a tax is added to revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after the share that belongs to minority holders; the profit EPS is based on.</dd><dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>P/B</dt><dd>Market value divided by shareholders' money (book value).</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit as a share of the money shareholders and lenders have put in.</dd><dt>COTPA</dt><dd>India's tobacco control law, which bans tobacco advertising and requires health warnings on packs.</dd><dt>Threshing and re-drying</dt><dd>Processing green leaf tobacco by separating the leaf from the stem and drying it to a set moisture, so it can be stored and exported.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 237
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies; unlisted players' figures come from rating rationales, and the tax rules from official and rated sources dated below.",
+   "body_html": "<p><b>What the figures cover.</b> The industry is the <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies FinLit's classification table places in Cigarettes &amp; Tobacco Products (NSE Indices' classification); all sit in one basic industry of the same name. ITC is classified in Diversified FMCG and is not counted. Market values, ratios (P/B, ROE, ROCE, debt to equity, operating margin, five-year growth, dividend yield) and price moves are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Medians and the counts of stocks that rose or fell cover the 4 companies worth ₹100 Cr or more, each over those with the figure; the one-year move is over the 2 with a one-year price record.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders, worked out by FinLit the same way for every company, over the four quarters each company's stored results hold (to Jul–Sep 2026 for Godfrey Phillips India, VST Industries and Raghunath International, to Apr–Jun 2026 for NTC Industries and to Jan–Mar 2026 for Elitecon International). The median P/E of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.2</span>× is over the 4 companies with four quarters and a profit. The screener's own stored P/E can differ where it is the data provider's figure of an earlier date (for Godfrey Phillips India and Elitecon International).</p><p><b>Results.</b> Quarterly and yearly results are FinLit results data, consolidated where the company reports consolidated figures. Revenue is revenue from operations (sales); other income is not in it, and total income is the two together. Since 1 Feb 2026 the cigarette makers' revenue includes the excise duty. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax. <b>Net profit</b> is the consolidated net profit attributable to shareholders, after minority interests: the basis EPS is quoted on. A company's own release can give a different figure (Godfrey Phillips India's ₹4,202 Cr against FinLit's ₹4,198 Cr). The quarterly sums cover the 3 companies with Jul–Sep 2026 results (Godfrey Phillips India, VST Industries and Raghunath International). Quarter labels name the quarter's months: Jul–Sep 2026 is the quarter to 30 Sep 2026. No company here is inside another's results, so nothing is left out of the sums, and no listing in the group is recorded as no longer trading.</p><p><b>Figures from FinLit's report of 11 Dec 2026.</b> The companies' statements (Godfrey Phillips India, 5 Nov 2026; ITC, 2 Nov 2026), net debt to EBITDA, EV/EBITDA, shareholding at 30 Sep 2026, FY26 revenue shares and the inflation figures come from FinLit's analyst-written report of that date, which uses market values of 11 Dec 2026.</p><p><b>Sources.</b></p><ul><li>Excise law: <a href=\"https://newsonair.gov.in/parliament-passes-central-excise-amendment-bill-2025-to-raise-tobacco-duties/?noshow=1\">All India Radio, Parliament passes the Central Excise (Amendment) Bill, 2025</a>, 4 Dec 2025 (page read 21 Dec 2026).</li><li>Desai Brothers, beedi taxes: <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=144767\">ICRA rating rationale</a>, 31 Jul 2026 (FY25 and FY26 provisional figures).</li><li>DS Chewing Products: <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=139458\">ICRA rating rationale</a>, 8 Dec 2025 (FY24 and FY25 figures).</li><li>Alliance One Industries India: <a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202410131004_Alliance_One_Industries_India_Private_Limited.pdf\">CARE rating rationale</a>, 10 Oct 2024 (FY23 and FY24 figures).</li><li>Company results and statements: filings on <a href=\"https://www.nseindia.com/\">NSE</a>, Jul–Sep 2026 results (Nov 2026).</li><li>Inflation: <a href=\"https://www.mospi.gov.in/\">MoSPI</a>, consumer prices for Oct 2026; wholesale prices from the Office of the Economic Adviser, Oct 2026.</li></ul><p><b>Unlisted players.</b> The three unlisted companies and their figures come from FinLit's checked, source-cited file of unlisted players (checked on 21 Dec 2026), read from the published rationales of SEBI-registered rating agencies. They are standalone figures with their period, never estimates and never live, and the listed-only sums, shares of value and medians leave them out. Other leaf exporters' rationales read for this report (Mittapalli Agro Exports, CARE, 14 Apr 2026) carried no financial figures because the issuer did not co-operate, and the most recent rationale found for the beedi firm Mangalore Ganesh Beedi Works was too old to use.</p><p>FinLit describes the industry and makes no forecast and no recommendation.</p><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No official figure for the organised or listed share of the cigarette, beedi or chewing tobacco market is in FinLit's data; the rating rationale for Desai Brothers names the unorganised beedi segment without a share</li><li><b>Market size and growth</b>: FinLit holds no official yearly figure for the value or volume of India's tobacco products market; demand is read from the companies' results and statements instead</li><li><b>Exports and imports</b>: FinLit holds no official export or import figures for tobacco or tobacco products in this report's data; the commerce ministry's trade data are not yet collected for this industry</li><li><b>Raw materials and input costs</b>: FinLit holds no official leaf tobacco or tendu leaf price series for this report, so input costs cannot be shown against margins; the Tobacco Board's auction prices have to be added to the fact builder first</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split costs into staff, power and freight, so the costs other than materials that move margins cannot be shown; the cost lines come with the companies' filings (plan A2)</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow statements or receivable and inventory days for the listed makers, so how much profit turned into cash cannot be shown for them; the cash-flow lines come with the companies' filings (plan A2)</li><li><b>Capital spending</b>: FinLit's fact file holds no cash-flow statements or announced plant spending for these makers, so capital spending cannot be shown; it comes with the companies' filings (plan A2)</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's data and the filings read for this report record no dated merger, demerger or listing in this industry, and the cause of Elitecon International's revenue jump is not stated in them; corporate actions come with the exchange filings (plan A2)</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and SAST disclosures (plan A10)</li><li><b>Currency and interest rates</b>: FinLit holds no RBI or FBIL series in this report's data, and the companies' foreign-currency exposure is not in their stored results; only the leaf exporters' overseas sales are described</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures, and no dated ESG rule for tobacco is in this report's sources; they come with the companies' filings (plan A2)</li><li><b>The industry's own measures</b>: FinLit has no KPI list for this industry yet: task #763 covers banks, cement, IT, pharma and autos, so volume growth, rural and urban growth, gross margin and advertising spend are not held for these makers</li><li><b>Product split within the industry</b>: No filing or official source in FinLit's data splits the industry's revenue or volume by product (cigarettes, beedis, chewing tobacco, leaf); only single companies' splits are given</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet for the FMCG family, and the fact file holds no company KPI rows, so no per-company KPI table can be given</li><li><b>Named mid-size companies</b>: The industry has 7 companies in FinLit's data of 21 Dec 2026, fewer than 15, so every company has its own snapshot and there is no company beyond the top 15 to name</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1196
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "which makes Marlboro cigarettes under licence and its own Four Square brand"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Farmers grow leaf tobacco, and the Tobacco Board's leaf auctions set its prices"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "sit in one NSE basic industry, Cigarettes &amp; Tobacco Products"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The largest five hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Around 87% of its total revenue comes from beedis"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Desai Brothers can make about six crore beedi sticks a day (ICRA, 31 Jul 2026)"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Combined revenue rose in every quarter"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "VST Industries' operating margin fell from 26.4% in FY22 to 15.4% in FY25"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "held a yearly operating margin between 16.8% and 19.6% from FY22 to FY26"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its operating profit was ₹213 Cr, an operating margin of 5.1%"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "average realisation rose from ₹244.21 per kg in FY23 to ₹284.70 per kg in FY24"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "19.6% in FY22, 18.9% in FY23, 16.8% in FY24"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The median debt to equity across the 4 companies worth ₹100 Cr or more is 0.2"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together the three reported revenue of ₹5,043 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Godfrey Phillips India's quarterly margin was 19.3% in Jul–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit fell at all three companies with Jul–Sep 2026 results"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Godfrey Phillips India said in its results of 5 Nov 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Godfrey Phillips India an ROE of 20.6% and ROCE of 21.8%"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "In Apr–Jun 2026, its latest quarter in FinLit's data, revenue fell 9.5%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so its share of the two companies' combined revenue rose"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 68.0%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Desai Brothers' FY26 operating income of ₹1,859.8 Cr"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Parliament passed the Central Excise (Amendment) Bill, 2025 on 4 Dec 2025"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "schemes such as crop diversification help tobacco farmers move to other crops"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "the GST rate on beedis was cut from 28% to 18%"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "earns more than 95% of its revenue from supplies to its parent group"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "gave a median one-year move of −28.4% at that date's prices"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "2 have a one-year price record"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions 7.6% (0.11 points less than a year earlier)"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The processor runs grower-management and inventory systems to track leaf quality"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "fell to 5.1% from 18.9% once the excise duty sat in revenue"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "By 14 Feb 2027"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Their combined operating margin was 5.1% in Jul–Sep 2026"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Desai Brothers reaches shops through around 323 agents"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No official figure for the organised or listed share of the cigarette, beedi or chewing tobacco market is in FinLit's data; the rating rationale for Desai Brothers names the unorganised beedi segment without a share"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "FinLit holds no official yearly figure for the value or volume of India's tobacco products market; demand is read from the companies' results and statements instead"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit holds no official export or import figures for tobacco or tobacco products in this report's data; the commerce ministry's trade data are not yet collected for this industry"
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit holds no official leaf tobacco or tendu leaf price series for this report, so input costs cannot be shown against margins; the Tobacco Board's auction prices have to be added to the fact builder first"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split costs into staff, power and freight, so the costs other than materials that move margins cannot be shown; the cost lines come with the companies' filings (plan A2)"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements or receivable and inventory days for the listed makers, so how much profit turned into cash cannot be shown for them; the cash-flow lines come with the companies' filings (plan A2)"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements or announced plant spending for these makers, so capital spending cannot be shown; it comes with the companies' filings (plan A2)"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's data and the filings read for this report record no dated merger, demerger or listing in this industry, and the cause of Elitecon International's revenue jump is not stated in them; corporate actions come with the exchange filings (plan A2)"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and SAST disclosures (plan A10)"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit holds no RBI or FBIL series in this report's data, and the companies' foreign-currency exposure is not in their stored results; only the leaf exporters' overseas sales are described"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures, and no dated ESG rule for tobacco is in this report's sources; they come with the companies' filings (plan A2)"
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit has no KPI list for this industry yet: task #763 covers banks, cement, IT, pharma and autos, so volume growth, rural and urban growth, gross margin and advertising spend are not held for these makers"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing or official source in FinLit's data splits the industry's revenue or volume by product (cigarettes, beedis, chewing tobacco, leaf); only single companies' splits are given"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet for the FMCG family, and the fact file holds no company KPI rows, so no per-company KPI table can be given"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The industry has 7 companies in FinLit's data of 21 Dec 2026, fewer than 15, so every company has its own snapshot and there is no company beyond the top 15 to name"
+  }
+ }
+}

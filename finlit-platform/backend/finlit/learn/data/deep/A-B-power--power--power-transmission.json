@@ -1,0 +1,557 @@
+{
+ "doc_id": "A-B-power--power--power-transmission",
+ "path": "/learn/sectors/power/power/power-transmission",
+ "title": "Power - Transmission",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's transmission business earns, from Power Grid, the one listed company, to the unlisted state networks and private project companies: tariffs and bidding, lines built against the plan, the Jul–Sep 2026 results, debt and valuation.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-power--power--power-transmission.json",
+ "type": "full",
+ "questions": [
+  "How does Power Grid earn money from its transmission lines?",
+  "How much transmission did India add in 2026, against the target?",
+  "Which big transmission companies are not listed?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid</a>, the only listed company here, is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,48,047</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); its Jul–Sep 2026 profit rose 8.4% to ₹3,866 Cr; India added 6,108 ckm of lines in Apr–Sep 2026 against 16,554 ckm targeted for FY27.",
+   "body_html": "<ul><li><b>One listed company.</b> FinLit's classification table places 1 listed company in Power - Transmission: <a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a>, worth ₹<span class=\"lv\" data-lv=\"c:POWERGRID:market_cap:0g\">2,48,047</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. State transmission companies and private project companies own the rest of the network without a share listing.</li><li><b>Results.</b> Power Grid's revenue from operations rose 3.0% to ₹11,816 Cr in Jul–Sep 2026 on a year earlier, operating profit rose 6.7% to ₹9,720 Cr and net profit attributable to shareholders rose 8.4% to ₹3,866 Cr; the operating margin was 82.3% against 79.4%.</li><li><b>Lines built.</b> India added 6,108 circuit kilometres (ckm) of transmission lines in Apr–Sep 2026, 1,807 ckm of them in September, against a target of 16,554 ckm for FY27; the national network of 220 kV and above was 5,12,621 ckm on 30 Sep 2026 (CEA).</li><li><b>Spending.</b> Power Grid spent ₹16,864 Cr on capital works in Apr–Sep 2026, kept its network available 99.81% of the time and won six projects through tariff-based competitive bidding in Jul–Sep 2026.</li><li><b>Unlisted state networks.</b> Gujarat's state transmission company ran 79,086 ckm of lines on 31 Dec 2025, Maharashtra's 51,862 ckm and Karnataka's 42,990 ckm on 31 Mar 2024 (CARE rating rationales); none is listed.</li><li><b>Valuation and returns.</b> Power Grid trades at <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.3</span>× its last four quarters' profit and 2.32× its book value, with a dividend yield of 2.81%; its share price moved +3.3% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</li><li><b>The plan ahead.</b> The National Electricity Plan puts over 1.91 lakh ckm of new lines in FY23–FY32 and an investment opportunity of over ₹9,15,000 Cr in transmission (Ministry of Power annual report 2024-25).</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 271
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "One listed company, <a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a> (₹2,48,047 Cr on 21 Dec 2026), makes up the sub-industry; state utilities and private project companies own the rest of India's 5,12,621 ckm network (30 Sep 2026).",
+   "body_html": "<p>A transmission company builds and runs the high-voltage lines and substations that carry electricity from power stations to the places where it is used. It does not make power and it does not sell power to households. Its customers are the users of its network: state distribution companies, which buy power from plants far away, and generators that need their output carried. A line at 220 kilovolts (kV) or more is counted in the national transmission network; below that, the wires belong to the distribution companies covered in the <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-distribution\">Power Distribution</a> report. Inter-state lines, which cross state borders, are planned centrally; intra-state lines are built by each state's own transmission company.</p><p>The value chain runs from the plan to the tariff. The Central Electricity Authority (CEA) and the Ministry of Power plan where lines are needed, mostly to connect new solar and wind zones and to move power between regions. A project is then given to a builder in one of two ways: older and some new projects are given to a company that is paid a tariff set on its costs by the Central Electricity Regulatory Commission (CERC), and newer inter-state projects are auctioned through tariff-based competitive bidding (TBCB), in which the bidder asking the lowest yearly charge, usually for 35 years, wins. Equipment makers supply towers, conductors and transformers; the transmission company builds, runs and maintains the line; the users pay monthly charges, collected centrally and passed on to each line's owner.</p><p><b>Where this report sits.</b> Power - Transmission is one of the basic industries NSE uses inside the Power industry; FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/power/power?view=full\">Power deep report</a> covers all of India's listed power companies and the demand and policy they share, and the sibling reports <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-generation?view=full\">Power Generation</a>, <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/integrated-power-utilities\">Integrated Power Utilities</a> and <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-distribution\">Power Distribution</a> cover the generators, the utilities that both generate and supply, and the distribution companies. <a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a>, worth ₹<span class=\"lv\" data-lv=\"c:POWERGRID:market_cap:0g\">2,48,047</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, is the Power industry's one listed transmission company in FinLit's classification, so this report is in part a study of one company and in part a study of the network it shares with unlisted state and private owners.</p><p><b>Size and concentration.</b> FinLit counts 1 listed company in the sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,48,047</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; Power Grid holds 100.0% of the listed value. The listed share of the network is a different question. The Ministry of Power's annual report for 2024-25 puts Power Grid's own network at about 1,79,594 ckm on 31 Dec 2024, and CEA counted 5,12,621 ckm of lines of 220 kV and above across India on 30 Sep 2026. The two dates differ, so this report does not work out a share from them. Other listed groups also own transmission lines but are classed elsewhere: Adani Energy Solutions sits in Power Distribution and Tata Power in Integrated Power Utilities, and two listed infrastructure trusts, IndiGrid and the Power Grid InvIT, own operating lines but are trusts, not companies in FinLit's company data.</p><p><b>Listed and unlisted.</b> Much of the network has no listed owner. Each state has a state transmission utility, usually a company wholly owned by the state government: Gujarat Energy Transmission Corporation (GETCO) ran 79,086 ckm of lines and 2,474 substations on 31 Dec 2025; Maharashtra State Electricity Transmission Company (MSETCL) ran 51,862 ckm and 742 extra high voltage substations, and Karnataka Power Transmission Corporation (KPTCL) 42,990 ckm and 1,384 substations, on 31 Mar 2024. Private developers win inter-state lines through bidding: Resonia, owned 51% by the Sterlite group and 49% by GIC, held 14 transmission project companies in February 2026. Their figures, from CARE rating rationales, are in Scale and peers and Company snapshots, and none is in any listed sum.</p><p><b>The operating environment.</b> Demand for new lines comes from new power plants more than from power use itself. India added 28.78 GW of renewable capacity in Apr–Oct 2026, according to FinLit's report of 11 Dec 2026, and power use rose 11% in November 2026 to 136.54 billion units (BU). The network can move 1,20,340 MW between regions (30 Sep 2026). The pace of building is the constraint the official figures track: 6,108 ckm were added in Apr–Sep 2026 against a full-year target of 16,554 ckm.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry's main indicators</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">1</td><td>21 Dec 2026</td><td>Power Grid only, in FinLit's classification</td></tr><tr><td>Listed value</td><td class=\"kd-r\">₹2,48,047 Cr</td><td>21 Dec 2026</td><td>Market value of Power Grid</td></tr><tr><td>National network, 220 kV and above</td><td class=\"kd-r\">5,12,621 ckm</td><td>30 Sep 2026</td><td>Every owner's lines (CEA)</td></tr><tr><td>Lines added</td><td class=\"kd-r\">6,108 ckm</td><td>Apr–Sep 2026</td><td>Against 16,554 ckm targeted for FY27 (CEA)</td></tr><tr><td>Inter-regional capacity</td><td class=\"kd-r\">1,20,340 MW</td><td>30 Sep 2026</td><td>Power that can move between regions (CEA)</td></tr><tr><td>Power use</td><td class=\"kd-r\">136.54 BU (+11%)</td><td>Nov 2026</td><td>Demand on the grid (Ministry of Power)</td></tr><tr><td>Power Grid's network</td><td class=\"kd-r\">1,79,594 ckm</td><td>31 Dec 2024</td><td>Its own lines (Ministry of Power)</td></tr><tr><td>GETCO's network (unlisted)</td><td class=\"kd-r\">79,086 ckm</td><td>31 Dec 2025</td><td>Gujarat's state transmission company (CARE)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 708
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India added 6,108 ckm of transmission lines in Apr–Sep 2026 against an FY27 target of 16,554 ckm; yearly additions fell from 28,114 ckm in FY16 to 14,203 ckm in FY24 (Ministry of Power).",
+   "body_html": "<p>Demand for a transmission company is demand for new lines and substations, not for electricity as such. A line earns once it is built and available, whatever power flows through it, so the business grows when plans call for more lines. Three things set that demand, each with an official figure.</p><p><b>New power plants, mostly renewable.</b> Solar and wind farms are built in a few sunny and windy zones, often far from cities, and each needs a line to the grid. India added 28.78 GW of renewable capacity in Apr–Oct 2026 (FinLit's report of 11 Dec 2026). The Ministry of Power's annual report for 2024-25 says inter-state lines for about 161.9 GW of renewable capacity were under construction or under bidding, and about 24 GW is to be connected to state networks under the Green Energy Corridor scheme. Renewable plants take less time to build than lines, the Ministry notes, so lines have to be planned ahead of the plants.</p><p><b>Moving power between regions.</b> The inter-regional capacity, how much power the grid can move from one region to another, was 1,20,340 MW on 30 Sep 2026 (CEA). The National Electricity Plan, as the Ministry of Power's annual report describes it, plans to raise it to 143 GW by 2027 and 168 GW by 2032.</p><p><b>Power use.</b> India used 136.54 BU of electricity in November 2026, 11% more than a year earlier (Ministry of Power). Rising use calls for more substations and stronger lines near cities, which state transmission companies mostly build.</p><p><b>Market size.</b> The national network of lines at 220 kV and above was 5,12,621 ckm on 30 Sep 2026 (CEA). From April 2014 to December 2024, India added 2,00,168 ckm of lines at that voltage and above, the Ministry of Power reports. The yearly additions in the table below show the pace: 22,101 ckm in FY15 and 28,114 ckm in FY16, then between 11,664 ckm and 16,750 ckm a year from FY20 to FY24. In calendar 2024, 11,116 ckm were added against a target of 14,360 ckm (77.41%). For FY27 the target is 16,554 ckm, and 6,108 ckm were added in Apr–Sep 2026; Power Grid's own FY27 target is 4,799 ckm (FinLit's report of 11 Dec 2026).</p><p><b>The plan ahead, as written.</b> The National Electricity Plan for FY23–FY32 plans over 1.91 lakh ckm of new lines, and the Ministry says it gives visibility of an investment opportunity of over ₹9,15,000 Cr in transmission. These are the plan's numbers, not FinLit's forecast.</p><p><b>Segments and capacity.</b> Two groups of buyers use the network: distribution companies, which pay to bring power to their consumers, and generators. The network's own capacity is measured in circuit kilometres of line and in megavolt-amperes (MVA) of transformation in its substations: 70,728 MVA were added in FY24 (Ministry of Power). Exports and imports matter little here: lines are built and paid for in India, and cross-border links to Nepal, Bhutan and Bangladesh are a small part of the plan.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Transmission lines added in India, 220 kV and above</caption><thead><tr><th>Year</th><th class=\"kd-r\">Lines added (ckm)</th><th>Source</th></tr></thead><tbody><tr><td>FY15</td><td class=\"kd-r\">22,101</td><td>Ministry of Power</td></tr><tr><td>FY16</td><td class=\"kd-r\">28,114</td><td>Ministry of Power</td></tr><tr><td>FY19</td><td class=\"kd-r\">22,437</td><td>Ministry of Power</td></tr><tr><td>FY20</td><td class=\"kd-r\">11,664</td><td>Ministry of Power</td></tr><tr><td>FY21</td><td class=\"kd-r\">16,750</td><td>Ministry of Power</td></tr><tr><td>FY22</td><td class=\"kd-r\">14,895</td><td>Ministry of Power</td></tr><tr><td>FY23</td><td class=\"kd-r\">14,625</td><td>Ministry of Power</td></tr><tr><td>FY24</td><td class=\"kd-r\">14,203</td><td>Ministry of Power</td></tr><tr><td>Calendar 2024</td><td class=\"kd-r\">11,116 (target 14,360)</td><td>Ministry of Power</td></tr><tr><td>Apr–Sep 2026</td><td class=\"kd-r\">6,108 (FY27 target 16,554)</td><td>CEA</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 492
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Power Grid turned ₹11,816 Cr of Jul–Sep 2026 revenue into ₹9,720 Cr of operating profit (82.3%) and ₹3,866 Cr of net profit: a transmission line's costs are mostly paid before it opens, and its charges then run for decades.",
+   "body_html": "<p><b>How the money comes in.</b> A transmission company earns charges for keeping its lines available, not for the power that flows. There are two ways the charge is set. On older inter-state assets, the CERC sets a tariff that covers the asset's costs and a return on the equity invested in it, so revenue grows as new assets are added and falls slowly as old ones are paid off. On newer assets won through tariff-based competitive bidding, the company bid a fixed yearly charge, usually for 35 years, and keeps that charge whatever its costs turn out to be. A bid project's return depends on how cheaply and quickly it is built. In both cases the company earns incentives when its lines are available more than a set level of the time: KPTCL, Karnataka's state transmission company, received an incentive of ₹24.77 Cr in FY24 for 99.19% system availability in FY22 (CARE).</p><p><b>How the money goes out.</b> Running costs are small: staff, repairs and the upkeep of substations. The large costs are below operating profit: depreciation, as the cost of each line is spread over its life, and interest on the debt that paid for it. That is why the operating margin is high and the net margin much lower. Most of the capital goes in before a line opens, so a project earns nothing until it is commissioned, and a delay postpones the revenue without postponing the interest.</p><p><b>A worked example: Power Grid's Jul–Sep 2026 quarter.</b> Revenue from operations, the charges from its lines and its other services, was ₹11,816 Cr. Operating costs left an operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) of ₹9,720 Cr, an operating margin of 82.3%. Other income, mostly interest and dividends, added ₹239 Cr, making total income ₹12,055 Cr. After depreciation, interest and tax, the company's profit before tax was ₹4,568 Cr, up 17.8% (its results of 1 Nov 2026), and net profit attributable to shareholders, the basis earnings per share are quoted on, was ₹3,866 Cr, up 8.4% on Jul–Sep 2025.</p><p><b>Unit economics.</b> FinLit has no per-kilometre revenue for Power Grid. The bid projects show what a line is worth to its owner: Rajasthan IV 4B Power Transmission, a private project company, won a charge of ₹555.625 Cr a year for a substation at Merta-II and three lines, on a project cost of ₹5,991 Cr, to be funded with debt and equity of 77:23 (CARE, 16 Jun 2025). A smaller one, Tumkur-II REZ Power Transmission, has a project cost of ₹448.04 Cr. A state transmission company earns on its cost base instead: MERC, Maharashtra's commission, assessed MSETCL's aggregate revenue requirement, the yearly revenue its tariff must recover, at ₹6,483 Cr for FY25.</p><p><b>Spending today, earnings later.</b> Power Grid spent ₹16,864 Cr on capital works in Apr–Sep 2026 (FinLit's report of 11 Dec 2026); the lines that spending builds will earn only once they are commissioned. Its revenue grew 2.9% a year from FY22 to FY26 in FinLit's yearly data, slower than the network: the regulated charges on old assets shrink as they are paid off, while new assets add charges as they open.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Power Grid's Jul–Sep 2026 quarter, from revenue to profit</caption><thead><tr><th>Line</th><th class=\"kd-r\">₹ Cr</th><th>Note</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">11,816</td><td>+3.0% on Jul–Sep 2025</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">9,720</td><td>Margin 82.3% (79.4% a year earlier)</td></tr><tr><td>Other income</td><td class=\"kd-r\">239</td><td>Interest, dividends and gains</td></tr><tr><td>Total income</td><td class=\"kd-r\">12,055</td><td>Revenue plus other income</td></tr><tr><td>Profit before tax</td><td class=\"kd-r\">4,568</td><td>+17.8% (company's results, 1 Nov 2026)</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">3,866</td><td>+8.4% on Jul–Sep 2025</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 527
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The sub-industry's one listed company earned ₹11,816 Cr of revenue in Jul–Sep 2026, 3.0% more than a year earlier and 2.8% more than in Apr–Jun; net profit rose 8.4% to ₹3,866 Cr.",
+   "body_html": "<p>With one listed company in FinLit's data of 21 Dec 2026, the sub-industry's quarter is Power Grid's quarter. Its revenue from operations was ₹11,816 Cr in Jul–Sep 2026, up 3.0% on Jul–Sep 2025 (₹11,476 Cr) and 2.8% on Apr–Jun 2026 (₹11,497 Cr). Operating profit rose 6.7% to ₹9,720 Cr, and the operating margin was 82.3% against 79.4% a year earlier. Net profit attributable to shareholders rose 8.4% to ₹3,866 Cr on a year earlier and 7.4% on the quarter before. Profit grew at 1 of 1 company and no company was in a loss.</p><p><b>What explains it, as reported.</b> Revenue grew slowly while profit grew faster. Power Grid's own release of 1 Nov 2026 reported profit before tax of ₹4,568 Cr, up 17.8%, and total income of ₹12,055 Cr. The fact file does not split the gap between the 3.0% rise in revenue and the 8.4% rise in profit into its parts (lower costs, interest, depreciation or tax), so this report does not name a cause.</p><p><b>Seasonality.</b> Transmission charges do not follow the seasons the way power use does, and the five quarters show it. Revenue ran between ₹11,476 Cr and ₹12,395 Cr; the highest quarter was Oct–Dec 2025, when operating profit was also highest at ₹10,653 Cr and the margin 85.9%. Jan–Mar 2026 had the lowest margin, 77.7%, but the highest net profit, ₹4,546 Cr. Quarters move with the commissioning of new assets, one-off items and regulatory true-ups more than with the weather.</p><p><b>Who grew and who fell.</b> With one company there is no spread to show among listed peers. The unlisted state companies report only yearly: GETCO's total operating income rose from ₹5,799 Cr in FY24 to ₹6,504 Cr in FY25 and its profit after tax from ₹1,556 Cr to ₹1,687 Cr; MSETCL's income rose from ₹4,918.70 Cr in FY23 to ₹6,570.43 Cr in FY24 and KPTCL's from ₹4,932.28 Cr to ₹5,590.72 Cr (CARE). Resonia, a developer still building most of its projects, reported total operating income of ₹2,641 Cr and a loss of ₹100 Cr in Apr–Dec 2025, unaudited.</p><p><b>Management's own words.</b> Power Grid's results of 1 Nov 2026, as carried in FinLit's report of 11 Dec 2026, reported capital spending of ₹16,864 Cr in Apr–Sep 2026, system availability of 99.81% over the same months, six projects won through competitive bidding in the quarter, and an interim dividend of ₹3 a share. Its board approved selling the company's whole stake in Central Transmission Utility of India (CTUIL) to Grid Controller of India the same day.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Power Grid, five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">11,476</td><td class=\"kd-r\">9,114</td><td class=\"kd-r\">194</td><td class=\"kd-r\">11,670</td><td class=\"kd-r\">3,566</td><td class=\"kd-r\">79.4%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">12,395</td><td class=\"kd-r\">10,653</td><td class=\"kd-r\">204</td><td class=\"kd-r\">12,599</td><td class=\"kd-r\">4,185</td><td class=\"kd-r\">85.9%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">11,666</td><td class=\"kd-r\">9,066</td><td class=\"kd-r\">305</td><td class=\"kd-r\">11,971</td><td class=\"kd-r\">4,546</td><td class=\"kd-r\">77.7%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">11,497</td><td class=\"kd-r\">9,536</td><td class=\"kd-r\">200</td><td class=\"kd-r\">11,697</td><td class=\"kd-r\">3,598</td><td class=\"kd-r\">82.9%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">11,816</td><td class=\"kd-r\">9,720</td><td class=\"kd-r\">239</td><td class=\"kd-r\">12,055</td><td class=\"kd-r\">3,866</td><td class=\"kd-r\">82.3%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 418
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a> (₹2,48,047 Cr, prices of 21 Dec 2026) is the only listed company; among unlisted owners GETCO ran 79,086 ckm and earned ₹6,504 Cr in FY25, and MSETCL earned ₹6,570.43 Cr in FY24.",
+   "body_html": "<p><b>The listed company.</b> <a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a> is worth ₹<span class=\"lv\" data-lv=\"c:POWERGRID:market_cap:0g\">2,48,047</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. It earned ₹46,733 Cr of revenue and ₹15,928 Cr of net profit in FY26, a net margin of 34.1%. Its return on equity (ROE, net profit over shareholders' funds) is 15.2% and its return on capital employed (ROCE) 10.6%; it owes 1.42× its equity. Over five years its sales grew 3.4% a year and its profit 5.8% a year on FinLit's trailing figures.</p><p><b>The unlisted owners.</b> The state transmission companies are of a different size. GETCO earned ₹6,504 Cr in FY25 and made ₹1,687 Cr of profit after tax; MSETCL earned ₹6,570.43 Cr in FY24 and made ₹1,776.46 Cr; KPTCL earned ₹5,590.72 Cr and made ₹794.70 Cr in FY24. Each runs one state's network under its state commission's tariff, so their figures are each on its own year and basis, and they are not added together or to Power Grid's. Resonia is a private developer whose income in FY25 (₹2,283 Cr) included building work for its group, and which made a loss of ₹199 Cr. Two project companies show the newest part of the business: Rajasthan IV 4B, a ₹5,991 Cr project owned by a private road builder, and Tumkur-II REZ, a ₹448.04 Cr project inside the listed G R Infraprojects group, which is named here and kept out of every sum.</p><p><b>Market-share moves.</b> FinLit's figures do not give each owner's share of new lines. Power Grid added 3,063 ckm of lines in calendar 2024, the Ministry of Power reports, out of 11,116 ckm added across India that year by every owner. Power Grid also won 21 inter-state projects through competitive bidding in calendar 2024, with a total annual tariff of ₹9,148 Cr, and six more in Jul–Sep 2026. Other listed groups that win bid projects, such as Adani Energy Solutions and Tata Power, are covered in their own sub-industry reports.</p><p>No company worth ₹10,000 Cr or more in this sub-industry is left without a snapshot, so the report has no table of the next largest companies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed company (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a></td><td class=\"kd-r\">2,48,047</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POWERGRID:pe_ttm:1\">15.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POWERGRID:pb:2\">2.32</span>×</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">1.42×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POWERGRID:dividend_yield:2\">2.81</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POWERGRID:return_1y:1s\">+3.3</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted transmission companies (reported figures; no market value or P/E)</caption><thead><tr><th>Company</th><th>Owner</th><th>Revenue (period)</th><th>Profit after tax (period)</th><th>Lines (date)</th><th>Substations</th><th>Source</th></tr></thead><tbody><tr><td>GETCO</td><td>Government of Gujarat, through GUVNL</td><td>₹6,504 Cr (FY25)</td><td>₹1,687 Cr (FY25)</td><td>79,086 ckm (31 Dec 2025)</td><td>2,474</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf\">CARE, 31 Mar 2026</a></td></tr><tr><td>MSETCL</td><td>Government of Maharashtra, through MSEB Holding</td><td>₹6,570.43 Cr (FY24)</td><td>₹1,776.46 Cr (FY24)</td><td>51,862 ckm (31 Mar 2024)</td><td>742</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf\">CARE, 3 Apr 2025</a></td></tr><tr><td>KPTCL</td><td>Government of Karnataka</td><td>₹5,590.72 Cr (FY24)</td><td>₹794.70 Cr (FY24)</td><td>42,990 ckm (31 Mar 2024)</td><td>1,384</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf\">CARE, 11 Feb 2025</a></td></tr><tr><td>Resonia</td><td>Sterlite group 51%, GIC 49%</td><td>₹2,283 Cr (FY25)</td><td>−₹199 Cr (FY25)</td><td>14 project companies (Feb 2026)</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202604140457_RESONIA_LIMITED.pdf\">CARE, 10 Apr 2026</a></td></tr><tr><td>Rajasthan IV 4B Power Transmission</td><td>Dineshchandra R. Agrawal Infracon</td><td>Under construction</td><td>–</td><td>Project cost ₹5,991 Cr</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202506120643_Rajasthan_IV_4B_Power_Transmission_Limited.pdf\">CARE, 16 Jun 2025</a></td></tr><tr><td>Tumkur-II REZ Power Transmission</td><td>G R Infraprojects (listed parent)</td><td>Under construction</td><td>–</td><td>Project cost ₹448.04 Cr</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202507130735_TUMKUR-II_REZ_POWER_TRANSMISSION_LIMITED.pdf\">CARE, 4 Jul 2025</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 345
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Power Grid's operating margin was 82.3% in Jul–Sep 2026 against 79.4% a year earlier; over five years it fell from 87.9% in FY22 to 81.3% in FY26 while revenue rose from ₹41,616 Cr to ₹46,733 Cr.",
+   "body_html": "<p><b>Five quarters.</b> Power Grid's operating margin, operating profit as a share of revenue, was 79.4% in Jul–Sep 2025, 85.9% in Oct–Dec 2025, 77.7% in Jan–Mar 2026, 82.9% in Apr–Jun 2026 and 82.3% in Jul–Sep 2026. Net profit ran from ₹3,566 Cr to ₹4,546 Cr over the five quarters. The margin widened by 2.9 points on a year earlier in the latest quarter; the fact file does not say why, so no cause is given here.</p><p><b>Five years.</b> Revenue rose every year but one, from ₹41,616 Cr in FY22 to ₹46,733 Cr in FY26, 2.9% a year over four years. Operating profit peaked at ₹39,903 Cr in FY24 and was ₹37,979 Cr in FY26, so the margin fell from 87.9% in FY22 to 81.3% in FY26. Net profit was ₹16,824 Cr in FY22 and between ₹15,417 Cr and ₹15,928 Cr in each of the four years since. The net margin in FY26 was 34.1%.</p><p><b>Pricing power, as history shows it.</b> A transmission company does not set its own prices. The CERC sets the tariff on cost-based assets, and on bid assets the charge is fixed at the auction for the life of the contract. Margins held when costs moved: wholesale prices rose 12.29% in the year to October 2026 and consumer prices 6.09% (FinLit's report of 11 Dec 2026), yet Power Grid's operating margin in Jul–Sep 2026 was higher than a year earlier. What the company controls is availability, which earns incentives, and the cost of building, which decides the return on a bid project.</p><p><b>Inputs.</b> The main inputs are the materials in towers, conductors and transformers and the land a line crosses. They matter when a line is built, not after: on a cost-based asset they enter the tariff; on a bid asset a rise after bidding falls on the builder. The Ministry of Power's revised guidelines of 14 Jun 2024 set compensation for the land under a tower at 200% of the land value and for the corridor under the line at 30% of it, a cost that falls on new projects.</p><p><b>Entry barriers.</b> What keeps the field small is capital and approvals more than technology. A new inter-state line is won only through an auction run by the government's bid process coordinators, and the winner must fund the whole cost before it earns: Rajasthan IV 4B's project costs ₹5,991 Cr, funded with debt and equity of 77:23, and a sponsor must stand behind time and cost overruns, CARE notes. The contract then runs 35 years. Intra-state lines are mostly built by each state's own transmission company under a licence from its state commission.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Power Grid, five years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">41,616</td><td class=\"kd-r\">36,567</td><td class=\"kd-r\">87.9%</td><td class=\"kd-r\">16,824</td></tr><tr><td>FY23</td><td class=\"kd-r\">45,581</td><td class=\"kd-r\">39,478</td><td class=\"kd-r\">86.6%</td><td class=\"kd-r\">15,417</td></tr><tr><td>FY24</td><td class=\"kd-r\">45,843</td><td class=\"kd-r\">39,903</td><td class=\"kd-r\">87.0%</td><td class=\"kd-r\">15,573</td></tr><tr><td>FY25</td><td class=\"kd-r\">45,792</td><td class=\"kd-r\">39,065</td><td class=\"kd-r\">85.3%</td><td class=\"kd-r\">15,521</td></tr><tr><td>FY26</td><td class=\"kd-r\">46,733</td><td class=\"kd-r\">37,979</td><td class=\"kd-r\">81.3%</td><td class=\"kd-r\">15,928</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Power Grid, operating margin by quarter</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit ₹ Cr</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">79.4%</td><td class=\"kd-r\">3,566</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">85.9%</td><td class=\"kd-r\">4,185</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">77.7%</td><td class=\"kd-r\">4,546</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">82.9%</td><td class=\"kd-r\">3,598</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">82.3%</td><td class=\"kd-r\">3,866</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 435
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Power Grid owes 1.42× its equity and earns a 10.6% return on capital employed; it spent ₹16,864 Cr on capital works in Apr–Sep 2026, and GETCO's gearing was 0.13× on 31 Mar 2025.",
+   "body_html": "<p><b>Debt.</b> Transmission lines are paid for mostly with borrowed money and repaid over decades from the charges they earn. Power Grid owes 1.42× its shareholders' funds on FinLit's trailing figures. The state companies' gearing, their debt over their net worth as CARE measures it, differs widely: 0.13× at GETCO on 31 Mar 2025, 0.26× at MSETCL and 1.79× at KPTCL on 31 Mar 2024. KPTCL finances its spending with debt and equity of 70:30, CARE says. The bid project companies borrow most of their cost: 77% at both Rajasthan IV 4B and Tumkur-II REZ.</p><p><b>Returns on the capital.</b> Power Grid's return on capital employed is 10.6% and its return on equity 15.2%. On a cost-based asset the regulator allows a return on the equity invested; on a bid asset the return is whatever the fixed charge leaves after the cost of building and the interest.</p><p><b>Capital spending.</b> Power Grid spent ₹16,864 Cr on capital works in Apr–Sep 2026 (FinLit's report of 11 Dec 2026), against ₹17,140 Cr in Apr–Dec 2024 as the Ministry of Power reported for FY25. KPTCL spent ₹3,657 Cr in FY24 (CARE). FinLit's results data does not yet hold the companies' cash-flow statements, so these figures are from the companies' statements and the official and rating sources named.</p><p><b>Working capital.</b> A transmission company is paid from a central pool: users of inter-state lines pay monthly charges that are collected centrally and passed on to each line's owner, CARE's rationales explain, which spreads the risk of one state's late payment across all owners. FinLit does not hold receivable days for Power Grid, so how quickly its profit turns into cash is not measured here.</p><p><b>The industry's KPIs.</b> The power family's measures in FinLit's aspect map are capacity, generation, plant load factor and receivables days; for transmission the measures that matter are line length in ckm, substation capacity, availability, lines commissioned, projects won and capital spending. FinLit's KPI registry does not read them from filings for this sub-industry yet. Where a company's own statement or a source this report may use gives a figure, the table gives it with its period, such as Power Grid's 99.81% availability in Apr–Sep 2026; each company defines availability on its own basis, so the figures are not ranked against one another.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns</caption><thead><tr><th>Company</th><th>Debt / equity or gearing</th><th>Date</th><th>Return on capital</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a></td><td>1.42× (debt / equity)</td><td>Trailing</td><td>10.6% ROCE</td><td>FinLit</td></tr><tr><td>GETCO (unlisted)</td><td>0.13× (gearing)</td><td>31 Mar 2025</td><td>–</td><td>CARE</td></tr><tr><td>MSETCL (unlisted)</td><td>0.26× (gearing)</td><td>31 Mar 2024</td><td>–</td><td>CARE</td></tr><tr><td>KPTCL (unlisted)</td><td>1.79× (gearing)</td><td>31 Mar 2024</td><td>–</td><td>CARE</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Line length (ckm)</td><td>The transmission lines a company owns</td><td>Power Grid: about 1,79,594 ckm on 31 Dec 2024 (Ministry of Power). Unlisted: GETCO 79,086 ckm (31 Dec 2025), MSETCL 51,862 ckm and KPTCL 42,990 ckm (31 Mar 2024) (CARE).</td></tr><tr><td>Substations and transformation capacity</td><td>The substations and their capacity in MVA</td><td>MSETCL: 742 substations, 1,38,598 MVA (31 Mar 2024); GETCO 2,474 substations (31 Dec 2025); KPTCL 1,384 (31 Mar 2024) (CARE). Power Grid: Not read yet: FinLit's KPI registry does not cover Power - Transmission yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Availability</td><td>The share of time lines are ready to carry power (each company's own basis)</td><td>Power Grid: 99.81% in Apr–Sep 2026 (its results). GETCO lines 99.55% in FY25; KPTCL 99.72% in FY24 (CARE).</td></tr><tr><td>Transmission losses</td><td>Power lost on a state network</td><td>GETCO 3.37% (FY25); MSETCL 3.21% and KPTCL 2.97% (FY24) (CARE). Power Grid: not reported in FinLit's sources.</td></tr><tr><td>Lines commissioned and projects won</td><td>New assets that start earning; new bid projects</td><td>Power Grid: 3,063 ckm added in calendar 2024 (Ministry of Power); six projects won in Jul–Sep 2026 (its results).</td></tr><tr><td>Capital spending</td><td>Money spent on new assets</td><td>Power Grid: ₹16,864 Cr in Apr–Sep 2026 (its results). KPTCL: ₹3,657 Cr in FY24 (CARE).</td></tr><tr><td>Capacity (MW)</td><td>Power plant capacity (the power family's measure)</td><td>Not applicable to a transmission company, which owns no plants; its capacity is in ckm and MVA.</td></tr><tr><td>Generation and plant load factor</td><td>Power produced and how hard plants run</td><td>Not applicable to a transmission company, which generates no power.</td></tr><tr><td>Receivables days</td><td>How long users take to pay</td><td>Not read yet: FinLit's KPI registry does not cover Power - Transmission yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 378
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive transmission: renewable plants that need lines (28.78 GW added in Apr–Oct 2026), the national plan (1.91 lakh ckm in FY23–FY32), bidding for new projects (six won by Power Grid in Jul–Sep 2026) and power use (+11% in November 2026).",
+   "body_html": "<p>Each driver below is shown with the evidence FinLit holds: official figures with their dates and the companies' own statements. None is a forecast; the dates when each will next show are in What to watch next.</p><h3>Renewable plants that need lines</h3><p>Solar and wind farms are built where the sun and wind are strongest, in western Rajasthan, Gujarat's Kutch and the south's renewable zones, and each needs new lines to the cities. India added 28.78 GW of renewable capacity in Apr–Oct 2026 (FinLit's report of 11 Dec 2026). The Ministry of Power's annual report for 2024-25 says lines to carry power from about 161.9 GW of renewable capacity were under construction or bidding, and that about 24 GW is to be joined to state networks under the Green Energy Corridor. Rajasthan IV 4B, a bid project of ₹5,991 Cr, exists to carry power out of Rajasthan's renewable zone phase IV. Lines take longer to build than solar farms, which is why the plan runs ahead of the plants.</p><h3>The national plan</h3><p>The National Electricity Plan for transmission, launched on 14 Oct 2024, plans over 1.91 lakh ckm of lines and 1,274 GVA of transformation capacity in FY23–FY32 at 220 kV and above, plus 33 GW of high-voltage direct current links, and an inter-regional capacity of 143 GW by 2027 and 168 GW by 2032. The Ministry of Power puts the investment it opens up at over ₹9,15,000 Cr. The yearly targets turn the plan into work: 16,554 ckm for FY27, of which 6,108 ckm were built in Apr–Sep 2026.</p><h3>Bidding for new projects</h3><p>Most new inter-state lines are auctioned through tariff-based competitive bidding. Power Grid won 21 such projects in calendar 2024 with a total annual tariff of ₹9,148 Cr, including India's first high-voltage direct current project tendered this way, and six more in Jul–Sep 2026. Private developers compete for the same auctions: Resonia holds 14 project companies, and builders from other industries such as G R Infraprojects and Dineshchandra R. Agrawal Infracon have won single projects. The competition decides the charge each project earns for 35 years, so more bidders tend to mean thinner returns, a point the pressures in FinLit's report of 11 Dec 2026 also list.</p><h3>Power use and the cycle</h3><p>Power use rose 11% in November 2026 to 136.54 BU (Ministry of Power), and peaks in demand call for stronger lines and more substations near cities. The cycle of building shows in the official history: India added 28,114 ckm of lines in FY16 but 11,664 ckm in FY20, and between 14,203 ckm and 16,750 ckm in each year from FY21 to FY24. Power Grid's earnings did not follow that cycle closely: its net profit stayed between ₹15,417 Cr and ₹16,824 Cr from FY22 to FY26, because charges on lines already built keep coming in when building slows.</p><h3>Technology and a change of ownership</h3><p>The plan lists new technology for lines: hybrid substations, monopole towers, insulated cross arms, dynamic line rating, high performance conductors and a move to 1,200 kV. Power Grid runs all 280 of its substations from remote control centres, the Ministry of Power reported for 31 Dec 2024. The deal that changes the group's shape is Power Grid's sale of its whole stake in Central Transmission Utility of India to Grid Controller of India, which its board approved on 1 Nov 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 559
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The CERC sets tariffs on cost-based inter-state lines and approves the charges won in bidding; the Ministry of Power's right-of-way guidelines of 14 Jun 2024 set tower-base compensation at 200% of the land value.",
+   "body_html": "<p>Transmission is one of the most regulated parts of the power business. Who may build a line, what it earns and who pays for it are all set by rule. The rules that matter most, each with its date and who it affects:</p><p><b>Tariffs.</b> The CERC sets the tariff on cost-based inter-state assets for each control period, covering costs and a return on equity, and adopts the charges won through bidding: the charges of Tumkur-II REZ, CARE notes, were already approved by the CERC. Each state commission does the same for its state transmission company; MERC assessed MSETCL's revenue requirement at ₹6,483 Cr for FY25 in its order of 31 Mar 2023.</p><p><b>Competitive bidding.</b> New inter-state projects are given through tariff-based competitive bidding run by bid process coordinators such as REC Power Development and Consulting, which set up Rajasthan IV 4B before selling it to the winning bidder. The winner signs a transmission service agreement for 35 years.</p><p><b>Right of way.</b> The Ministry of Power issued revised guidelines on compensation for right of way on 14 Jun 2024: 200% of the land value for the area under a tower and 30% for the corridor under the line, with states free to set higher rates. A committee reported on 24 Sep 2024 on narrower corridors through new conductor and tower designs.</p><p><b>Charges for renewable and storage plants.</b> Inter-state transmission charges have been waived for some renewable, hydro and pumped storage plants, a waiver FinLit's report of 11 Dec 2026 describes as being phased out; for new hydro plants the Ministry of Power set a part waiver in steps of 25% from 1 Jul 2025 to 1 Jul 2028.</p><p><b>Schemes.</b> The Green Energy Corridor scheme funds intra-state lines to carry renewable power; about 24 GW of renewable capacity is to be joined to state networks under its two phases, and Power Grid is the implementing agency for the inter-state part of phase II for 13 GW (Ministry of Power). FinLit's sources give no rate of goods and services tax or customs duty for transmission equipment, so taxes are not covered here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules that shape transmission</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Tariff regulations for cost-based inter-state assets (CERC)</td><td>Each control period</td><td>Power Grid's older assets</td></tr><tr><td>Tariff-based competitive bidding for new inter-state lines</td><td>Ongoing; 21 projects won by Power Grid in calendar 2024</td><td>Power Grid, Resonia, project companies</td></tr><tr><td>MERC order on MSETCL's revenue requirement</td><td>31 Mar 2023</td><td>MSETCL</td></tr><tr><td>National Electricity Plan (transmission), FY23–FY32</td><td>Launched 14 Oct 2024</td><td>Every builder of lines</td></tr><tr><td>Revised right-of-way compensation guidelines</td><td>14 Jun 2024</td><td>New lines; landowners</td></tr><tr><td>Part waiver of inter-state charges for new hydro plants</td><td>Steps from 1 Jul 2025 to 1 Jul 2028</td><td>Hydro plants and line users</td></tr><tr><td>Green Energy Corridor, phases I and II</td><td>Ongoing</td><td>State transmission companies; Power Grid</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 349
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Power Grid trades at <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.3</span>× its last four quarters' profit and 2.32× its book value, with a dividend yield of 2.81%; its share price moved +3.3% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<p><b>The one valuation.</b> The sub-industry's only listed company, <a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a>, is worth ₹<span class=\"lv\" data-lv=\"c:POWERGRID:market_cap:0g\">2,48,047</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Its P/E, the market value over the last four quarters' profit attributable to shareholders (₹16,195.87 Cr, Oct–Dec 2025 to Jul–Sep 2026), is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.3</span>×, and its price to book value 2.32×. The dividend yield, the last year's dividends over the share price, is 2.81%. With one company, the sub-industry's median P/E across the 1 company worth ₹100 Cr or more with four quarters of profit is the same figure, <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.3</span>×.</p><p><b>Against its own growth and returns.</b> The multiple sits beside slow, steady growth: revenue grew 2.9% a year from FY22 to FY26 and net profit was between ₹15,417 Cr and ₹16,824 Cr in each of those years, while the return on equity is 15.2%. FinLit's report of 11 Dec 2026 put the enterprise value at 9.8× a year's operating profit (EV/EBITDA, the value of the shares and the net debt together over operating profit). FinLit describes these multiples and makes no judgement on them.</p><p><b>Price moves.</b> Power Grid's share price moved +3.3% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, −7.7% over six months and −1.4% over three months, and is 17.9% below its 52-week high; these are price changes without dividends. Of the 1 listed company with a price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose over the year.</p><p><b>Ownership and flows.</b> The Government of India, the promoter, held 51.34% of Power Grid on 30 Sep 2026, unchanged in a year. Foreign institutions held 24.03%, 1.64 points less than a year earlier, and domestic institutions, mutual funds and insurers among them, held 20.91%, 1.52 points more (FinLit shareholding data, carried in FinLit's report of 11 Dec 2026). The unlisted state companies are owned by their state governments, and Resonia by the Sterlite group and GIC.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Power Grid's valuation and price moves (21 Dec 2026)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Figure</th></tr></thead><tbody><tr><td>Market value</td><td class=\"kd-r\">₹2,48,047 Cr</td></tr><tr><td>P/E (last four quarters)</td><td class=\"kd-r\">15.3×</td></tr><tr><td>Price to book</td><td class=\"kd-r\">2.32×</td></tr><tr><td>Dividend yield</td><td class=\"kd-r\">2.81%</td></tr><tr><td>1-year price move</td><td class=\"kd-r\">+3.3%</td></tr><tr><td>6-month price move</td><td class=\"kd-r\">−7.7%</td></tr><tr><td>3-month price move</td><td class=\"kd-r\">−1.4%</td></tr><tr><td>Below its 52-week high</td><td class=\"kd-r\">17.9%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns Power Grid (30 Sep 2026)</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Change in a year</th></tr></thead><tbody><tr><td>Promoter (Government of India)</td><td class=\"kd-r\">51.34%</td><td class=\"kd-r\">0.00 points</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">24.03%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.64 points</span></td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">20.91%</td><td class=\"kd-r\"><span class=\"kd-up\">+1.52 points</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 313
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Construction delays, thinner returns on bid projects, interest rates, the users' payments and the pace of renewable plants are the main risks; Power Grid's ₹16,864 Cr of Apr–Sep 2026 spending earns only once its lines are commissioned.",
+   "body_html": "<p>Each risk below names who is most exposed on the figures FinLit holds. None is a forecast.</p><h3>Construction delays</h3><p>A line earns nothing until it is commissioned, and land, forest and right-of-way approvals often hold it up. In calendar 2024 India added 11,116 ckm against a target of 14,360 ckm, 77.41% of it, and in Apr–Sep 2026 6,108 ckm against 16,554 ckm targeted for FY27. Power Grid, with ₹16,864 Cr spent in Apr–Sep 2026, and the project companies under construction, Rajasthan IV 4B (₹5,991 Cr) and Tumkur-II REZ (due 3 Sep 2026 under its agreement), are the most exposed.</p><h3>Thinner returns on bid projects</h3><p>The charge on a bid project is fixed for 35 years at the auction. More bidders can push charges down, and a cost overrun after bidding falls on the builder, not the users. CARE's rationales for both project companies note that their sponsors must fund any time and cost overruns. Power Grid, which won 21 bid projects in calendar 2024 and six in Jul–Sep 2026, and Resonia, a loss-maker in FY25 (−₹199 Cr), are exposed as their share of bid projects grows.</p><h3>Interest rates and debt</h3><p>Lines are built with debt. Power Grid owes 1.42× its equity, KPTCL's gearing was 1.79× on 31 Mar 2024, and the project companies borrow 77% of their cost. On a cost-based asset interest is largely passed through in the tariff; on a bid asset it is not, so a rise in rates after bidding narrows the owner's return. The project companies and developers such as Resonia are more exposed than the state companies with low gearing, GETCO at 0.13×.</p><h3>The users' payments</h3><p>Charges are paid by distribution companies, many of them loss-making, through the central pool. The pool spreads one state's late payment over all line owners, which limits the risk for each. State transmission companies are paid by their own state's distribution companies, so KPTCL, MSETCL and GETCO each depend on one state; their profits after tax, ₹794.70 Cr, ₹1,776.46 Cr and ₹1,687 Cr in their latest years, rest on those payments.</p><h3>The pace of renewable plants</h3><p>Many new lines are built for solar and wind plants that are not yet running. If the plants come late, lines can stand idle; FinLit's report of 11 Dec 2026 lists lines waiting for plants among the risks, though a line paid by availability still earns its charge once commissioned. Inter-state lines for about 161.9 GW of renewable capacity were under construction or bidding (Ministry of Power), so Power Grid and the bid developers carry this exposure. FinLit's sources give no figure for the rupee or for these companies' foreign borrowing.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 439
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "CEA's monthly line additions against the 16,554 ckm FY27 target, Power Grid's Oct–Dec 2026 results (by 14 Feb 2027) and the Union Budget (1 Feb 2027) will show how the building pace holds.",
+   "body_html": "<p>These are the numbers and dates that will show where the sub-industry is heading. They are indicators to read, not forecasts. The monthly lines added, published by CEA, show whether the FY27 target of 16,554 ckm is being met; 6,108 ckm were added in Apr–Sep 2026, so the second half needs more than the first. Power Grid's Oct–Dec 2026 results, due by 14 Feb 2027, will show its spending, assets commissioned and the effect of the CTUIL sale. The Union Budget on 1 Feb 2027 sets the central schemes, and new bidding results show who is winning the next lines.</p><p>For the unlisted owners, the next rating rationales and state commission tariff orders bring new figures; FinLit adds them as they publish. Two dates in the unlisted group are already set: Tumkur-II REZ's agreement named 3 Sep 2026 as its scheduled commissioning date, so its next rationale will show whether the line is running, and Rajasthan IV 4B's agreement took effect on 30 Dec 2024, which starts its building period.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Transmission lines added (CEA)</td><td>Pace against the 16,554 ckm FY27 target</td><td>Monthly</td></tr><tr><td>Power Grid's Oct–Dec 2026 results</td><td>Spending, commissioning, profit, the CTUIL sale</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Central schemes and spending</td><td>1 Feb 2027</td></tr><tr><td>Competitive bidding results</td><td>Who wins new lines and at what charge</td><td>As announced</td></tr><tr><td>Power use (Ministry of Power)</td><td>Demand on the grid</td><td>Monthly, early each month</td></tr><tr><td>State commission tariff orders</td><td>The state companies' revenue</td><td>As issued</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 170
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid Corporation of India</a> (₹2,48,047 Cr, prices of 21 Dec 2026) is the only listed company; six unlisted owners follow, from GETCO (79,086 ckm) to the ₹448.04 Cr Tumkur-II REZ project.",
+   "body_html": "<p>The sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company, so every listed company has a snapshot; after it come the largest unlisted owners for which a source this report may use gives figures. The listed snapshot ends with a link to its company report; each unlisted one with a link to its source. Market values are of 21 Dec 2026; results are FinLit's for Jul–Sep 2026 and FY26 unless a source and period are named.</p><p>Three kinds of owner appear below. Power Grid is a listed central-government company that owns most inter-state lines. The state transmission companies of Gujarat, Maharashtra and Karnataka are owned by their state governments and build the lines inside their states under their state commissions' tariffs. The private developers and project companies win single inter-state lines at auction and are paid a fixed charge for 35 years. Two other owners of operating lines, the listed infrastructure trusts IndiGrid and the Power Grid InvIT, are trusts rather than companies and are not in FinLit's company data, and the transmission businesses of Adani Energy Solutions and Tata Power are described in the <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-distribution\">Power Distribution</a> and <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/integrated-power-utilities\">Integrated Power Utilities</a> reports, where those companies are classed.</p><h3>Power Grid Corporation of India</h3><p>Power Grid, controlled by the Government of India, owns most of India's inter-state transmission network, about 1,79,594 ckm of lines and 280 substations on 31 Dec 2024. It is worth ₹<span class=\"lv\" data-lv=\"c:POWERGRID:market_cap:0g\">2,48,047</span> Cr (100.0% of the sub-industry). In Jul–Sep 2026 its revenue rose 3.0% to ₹11,816 Cr, operating profit 6.7% to ₹9,720 Cr (margin 82.3%) and net profit 8.4% to ₹3,866 Cr. It spent ₹16,864 Cr in Apr–Sep 2026, kept availability at 99.81% and won six bid projects. Its board approved selling its CTUIL stake to Grid Controller of India. P/E <span class=\"lv\" data-lv=\"c:POWERGRID:pe_ttm:1\">15.3</span>×, ROE 15.2%, debt/equity 1.42, 1 year +3.3%. <a class=\"kd-lk2\" href=\"/stocks/POWERGRID\">Power Grid company report</a></p><h3>Unlisted transmission companies</h3><p>These companies have no listing and no share price, so they carry no market value, P/E or return; their figures are those their rating rationales report, with the period each covers.</p><h3>Gujarat Energy Transmission Corporation (GETCO)</h3><p>GETCO is Gujarat's state transmission company, a wholly owned subsidiary of Gujarat Urja Vikas Nigam (GUVNL), itself wholly owned by the Government of Gujarat. On 31 Dec 2025 it ran 2,474 substations and 79,086 ckm of lines. In FY25 its substations were available 99.91% of the time and its lines 99.55%, and its transmission losses were 3.37% against 3.34% in FY24; in Apr–Dec 2025 they were 3.47% against a normative 3.85%. Its total operating income rose from ₹5,799 Cr in FY24 to ₹6,504 Cr in FY25 and its profit after tax from ₹1,556 Cr to ₹1,687 Cr; gearing was 0.13×. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf\">CARE rating rationale, 31 Mar 2026</a></p><h3>Maharashtra State Electricity Transmission Company (MSETCL)</h3><p>MSETCL owns and operates Maharashtra's state transmission system and is wholly owned by Maharashtra State Electricity Holding Company, itself owned by the state government; it has run as a separate company since June 2005. On 31 Mar 2024 it had 51,862 ckm of lines and 742 extra high voltage substations with 1,38,598 MVA of transformation capacity. Its transmission losses were 3.21% in FY24. Total operating income rose from ₹4,918.70 Cr in FY23 to ₹6,570.43 Cr in FY24 and profit after tax from ₹1,036.68 Cr to ₹1,776.46 Cr; gearing fell from 0.34× to 0.26×. MERC assessed its revenue requirement at ₹6,483 Cr for FY25. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf\">CARE rating rationale, 3 Apr 2025</a></p><h3>Karnataka Power Transmission Corporation (KPTCL)</h3><p>KPTCL, wholly owned by the Government of Karnataka, is the state's sole transmission company and works under a licence from the Karnataka commission. On 31 Mar 2024 it owned 42,990 ckm of lines and 1,384 substations. Its system availability was 99.72% in FY24 against 98.69% in FY23, and its losses were 2.97%; it received an incentive of ₹24.77 Cr in FY24 for better availability in FY22. Total operating income rose from ₹4,932.28 Cr in FY23 to ₹5,590.72 Cr in FY24 and profit after tax from ₹585.14 Cr to ₹794.70 Cr. It spent ₹3,657 Cr on capital works in FY24, and its gearing was 1.79×. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf\">CARE rating rationale, 11 Feb 2025</a></p><h3>Resonia</h3><p>Resonia is a platform created by the Sterlite group, which holds 51%, and Singapore's GIC, which holds 49%, to develop and operate transmission assets in India; it is also the Sterlite group's construction arm for transmission. In February 2026 it held 14 transmission project companies, nine of them transferred from Sterlite Power Transmission. Its total operating income was ₹2,283 Cr in FY25, against ₹292 Cr in FY24, with a loss after tax of ₹199 Cr; in Apr–Dec 2025, unaudited, it reported ₹2,641 Cr of income and a loss of ₹100 Cr. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202604140457_RESONIA_LIMITED.pdf\">CARE rating rationale, 10 Apr 2026</a></p><h3>Rajasthan IV 4B Power Transmission</h3><p>Rajasthan IV 4B Power Transmission was set up by REC Power Development and Consulting to build the lines that carry power out of Rajasthan's renewable zone phase IV, and was sold to Dineshchandra R. Agrawal Infracon, a private road builder, after it won the auction. It is to build a 765/400 kV substation at Merta-II and 765 kV and 400 kV lines on a build, own, operate and maintain basis for 35 years, for a charge of ₹555.625 Cr a year. The project costs ₹5,991 Cr, funded with debt and equity of 77:23, and the sponsor must fund any time and cost overrun. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202506120643_Rajasthan_IV_4B_Power_Transmission_Limited.pdf\">CARE rating rationale, 16 Jun 2025</a></p><h3>Tumkur-II REZ Power Transmission</h3><p>Tumkur-II REZ Power Transmission was acquired by G R Infraprojects, a listed road builder, after it won the bid to build a 400/220 kV pooling station of 4×500 MVA near Tumkur in Karnataka, a 400 kV line to Tumkur and two line bays. Its transmission service agreement was signed on 3 Sep 2024 with a scheduled commissioning date of 3 Sep 2026, and it will run the system for 35 years. The project costs ₹448.04 Cr, funded with debt and equity of 77:23. Its results sit inside its listed parent's, so it is named here and kept out of every sum. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202507130735_TUMKUR-II_REZ_POWER_TRANSMISSION_LIMITED.pdf\">CARE rating rationale, 4 Jul 2025</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1004
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "India added 6,108 ckm of lines in Apr–Sep 2026; eight common questions on transmission companies, their tariffs, Power Grid and the unlisted owners.",
+   "body_html": "<details><summary>How does a transmission company earn money?</summary><p>It earns charges for keeping its lines available, not for the power that flows. On older inter-state assets the CERC sets a tariff that covers costs and a return on equity; on newer ones the owner bid a fixed yearly charge, usually for 35 years. Power Grid turned ₹11,816 Cr of revenue into ₹3,866 Cr of net profit in Jul–Sep 2026.</p></details><details><summary>What is tariff-based competitive bidding (TBCB)?</summary><p>An auction for a new line in which the bidder asking the lowest yearly charge wins and keeps that charge for the contract's life, usually 35 years. Power Grid won 21 such projects in calendar 2024, with a total annual tariff of ₹9,148 Cr, and six in Jul–Sep 2026.</p></details><details><summary>How much transmission did India add?</summary><p>6,108 ckm of lines in Apr–Sep 2026, including 1,807 ckm in September, against a target of 16,554 ckm for FY27 (CEA). In calendar 2024 it added 11,116 ckm against a target of 14,360 ckm, and from April 2014 to December 2024 2,00,168 ckm (Ministry of Power).</p></details><details><summary>How big is India's transmission network, and how much does Power Grid own?</summary><p>CEA counted 5,12,621 ckm of lines of 220 kV and above on 30 Sep 2026. The Ministry of Power put Power Grid's own network at about 1,79,594 ckm on 31 Dec 2024; the two dates differ, so no share is worked out here.</p></details><details><summary>Which big transmission companies are not listed?</summary><p>Each state's transmission company: GETCO (79,086 ckm, ₹6,504 Cr of income in FY25), MSETCL (51,862 ckm, ₹6,570.43 Cr in FY24) and KPTCL (42,990 ckm, ₹5,590.72 Cr in FY24), among others, all owned by their state governments. Private developers such as Resonia, owned by the Sterlite group and GIC, also own lines.</p></details><details><summary>What is the Green Energy Corridor?</summary><p>A scheme to build lines that carry renewable power: about 24 GW of renewable capacity is to be joined to state networks under its two phases, and Power Grid is the implementing agency for the inter-state part of phase II for 13 GW (Ministry of Power annual report 2024-25).</p></details><details><summary>What is Power Grid selling?</summary><p>Its whole stake in Central Transmission Utility of India, to Grid Controller of India; its board approved this on 1 Nov 2026.</p></details><details><summary>What does Power Grid pay in dividends, and how is it valued?</summary><p>It paid an interim dividend of ₹3 a share for FY27 (1 Nov 2026), and its dividend yield is 2.81% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. It trades at <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.3</span>× its last four quarters' profit and 2.32× its book value.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 425
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from circuit kilometre and availability to tariff-based competitive bidding and return on capital employed, explained in plain English.",
+   "body_html": "<dl><dt>Circuit kilometre (ckm)</dt><dd>The length of a transmission line counted per circuit: a 100 km line carrying two circuits counts as 200 ckm.</dd><dt>Substation and MVA</dt><dd>A substation changes the voltage of power; its transformation capacity is measured in megavolt-amperes (MVA).</dd><dt>Inter-state transmission system (ISTS)</dt><dd>Lines that cross state borders, planned centrally and paid for through a central pool of charges.</dd><dt>State transmission utility (STU)</dt><dd>Each state's own transmission company, which builds and runs the lines inside the state.</dd><dt>Tariff-based competitive bidding (TBCB)</dt><dd>An auction for a new line in which the lowest yearly charge wins, fixed for the contract's life, usually 35 years.</dd><dt>Transmission service agreement (TSA)</dt><dd>The contract under which a line's owner is paid a fixed monthly charge by the line's users.</dd><dt>Availability</dt><dd>The share of time a line or substation is ready to carry power; above a set level it earns incentives.</dd><dt>Aggregate revenue requirement (ARR)</dt><dd>The yearly revenue a regulator allows a regulated company to recover through its tariff.</dd><dt>Gearing</dt><dd>Debt over net worth, as a rating agency measures it; debt to equity is FinLit's similar measure for listed companies.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit before interest and tax over all the capital a company uses, debt and equity together.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 228
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the one listed company, results to Jul–Sep 2026; unlisted owners' figures from CARE rating rationales and national figures from CEA and the Ministry of Power's annual report for 2024-25.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 1 listed company that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Power - Transmission, in FinLit's data of 21 Dec 2026: Power Grid Corporation of India. Its market value, P/E, P/B, dividend yield and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, here that one company, so each median equals its figure. ROE, ROCE, debt to equity and five-year sales and profit growth are FinLit's trailing figures; EV/EBITDA is FinLit's figure carried in FinLit's report of 11 Dec 2026. No company sits inside another's results and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. Power Grid's own release gives profit before tax (₹4,568 Cr), quoted here only as the company's own figure.</p><p><b>P/E.</b> The P/E is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results. It can differ from the P/E on the company's stock page, which may come from a data provider on its own date.</p><p><b>Results and statements.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026 and yearly figures FY22 to FY26; a quarter label names the quarter's last month. The company's statements, the shareholding at 30 Sep 2026, the national line additions to September 2026 and the dates ahead are from FinLit's analyst-written report of 11 Dec 2026, which cites Power Grid's results of 1 Nov 2026, CEA and the Ministry of Power.</p><p><b>Unlisted owners.</b> GETCO's, MSETCL's, KPTCL's, Resonia's, Rajasthan IV 4B's and Tumkur-II REZ's figures are from CARE rating rationales of the dates named, read on 21 Dec 2026 between 17:34 and 17:37 IST; each figure is the rationale's own, with its period. The national line additions by year, the plan figures and Power Grid's network, bids and spending for 2024 are from the Ministry of Power's annual report for 2024-25 (pages 7, 32, 33, 92 and 93), read on 21 Dec 2026 at 14:00 IST. Other state transmission companies (Uttar Pradesh, Rajasthan, Tamil Nadu and others) and private owners such as the infrastructure trusts' project companies are left out because no source this report may use gave their figures on 21 Dec 2026. Tumkur-II REZ sits inside its listed parent, G R Infraprojects, and Adani Energy Solutions' and Tata Power's transmission businesses sit inside companies classed in other sub-industries; none is in any sum. No unlisted company has a market value, P/E or return.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf\">Ministry of Power</a>: annual report 2024-25 (published June 2025), pages 7, 32, 33, 92 and 93</li><li><a class=\"kd-lk2\" href=\"https://cea.nic.in\">Central Electricity Authority</a>: transmission lines added and national network, September 2026 reports (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://powermin.gov.in\">Ministry of Power</a>: power use for November 2026 (released 1 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://cercind.gov.in\">Central Electricity Regulatory Commission</a>: tariff regulations (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: industrial production and consumer prices, October 2026; <a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: wholesale price index, October 2026</li><li>Power Grid results for Jul–Sep 2026 on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (1 Nov 2026)</li><li>Rating rationales: <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf\">CARE on GETCO, 31 Mar 2026</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf\">CARE on MSETCL, 3 Apr 2025</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf\">CARE on KPTCL, 11 Feb 2025</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202604140457_RESONIA_LIMITED.pdf\">CARE on Resonia, 10 Apr 2026</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202506120643_Rajasthan_IV_4B_Power_Transmission_Limited.pdf\">CARE on Rajasthan IV 4B Power Transmission, 16 Jun 2025</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202507130735_TUMKUR-II_REZ_POWER_TRANSMISSION_LIMITED.pdf\">CARE on Tumkur-II REZ Power Transmission, 4 Jul 2025</a></li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its one listed company in FinLit's data of 21 Dec 2026 is profiled in full</li><li><b>Named mid-size companies</b>: The sub-industry has one listed company in FinLit's data of 21 Dec 2026, with a full snapshot, so there are no companies beyond the top 15 to name; the unlisted owners have their own snapshots</li><li><b>Organised against unorganised</b>: Transmission at 220 kV and above is built only by licensed companies; FinLit holds no official split of the network by owner for one date, so the listed and unlisted shares are not worked out</li><li><b>Exports and imports</b>: The official sources used here give no figure for power or equipment traded across borders by these companies, and FinLit does not yet hold the trade data that would</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split staff, repairs and other costs out of the companies' operating costs</li><li><b>Working capital and cash conversion</b>: FinLit's results data does not yet hold the companies' cash-flow statements or receivable days, so how much of their profit turns into cash is not measured</li><li><b>Product split within the industry</b>: FinLit's sources give no split of the sub-industry's revenue between cost-based and bid assets, or between transmission and other services, for one period</li><li><b>Industry KPI table per company</b>: The Industry KPI registry does not cover Power - Transmission yet, so a per-company table of five quarters of line length, availability and spending cannot be shown; the figures FinLit holds are in the KPI table in Balance sheet and quality</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures (emissions, green power share, water, waste and safety), so none is given here</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no GST or customs rates for transmission services or equipment, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>The world</b>: FinLit's sources for this report give no global price series for conductors, steel or transformers, nor peers abroad</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency borrowings from filings</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1128
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A transmission company builds and runs the high-voltage lines and substations"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the plan to the tariff"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of the listed value"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is the Power industry's one listed transmission company"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Lines built."
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India added 28.78 GW of renewable capacity in Apr–Oct 2026"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The national network of lines at 220 kV and above was 5,12,621 ckm"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "70,728 MVA were added in FY24"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations, the charges from its lines and its other services, was"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "won a charge of ₹555.625 Cr a year"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Its revenue from operations was"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "GETCO's total operating income rose from ₹5,799 Cr in FY24"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the highest quarter was Oct–Dec 2025"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Power Grid's results of 1 Nov 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "It earned ₹46,733 Cr of revenue and ₹15,928 Cr of net profit in FY26"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Power Grid added 3,063 ckm of lines in calendar 2024"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "GETCO earned ₹6,504 Cr in FY25"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "was 79.4% in Jul–Sep 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "so the margin fell from 87.9% in FY22 to 81.3% in FY26"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "set compensation for the land under a tower at 200% of the land value"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Margins held when costs moved"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Rajasthan IV 4B's project"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Power Grid owes"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "KPTCL spent ₹3,657 Cr in FY24"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "such as Power Grid's 99.81% availability in Apr–Sep 2026"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "The project costs ₹448.04 Cr"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The cycle of building shows in the official history"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "which its board approved on 1 Nov 2026"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The plan lists new technology for lines"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The Ministry of Power issued revised guidelines on compensation for right of way on 14 Jun 2024"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "about 24 GW of renewable capacity is to be joined"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Its P/E, the market"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "listed company with a price"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "held 51.34% of Power Grid on 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "institutions held 24.03%, 1.64 points less than a year earlier"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "In calendar 2024 India added 11,116 ckm"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its one listed company in FinLit's data of 21 Dec 2026 is profiled in full"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has one listed company in FinLit's data of 21 Dec 2026, with a full snapshot, so there are no companies beyond the top 15 to name; the unlisted owners have their own snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "Transmission at 220 kV and above is built only by licensed companies; FinLit holds no official split of the network by owner for one date, so the listed and unlisted shares are not worked out"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "The official sources used here give no figure for power or equipment traded across borders by these companies, and FinLit does not yet hold the trade data that would"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split staff, repairs and other costs out of the companies' operating costs"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements or receivable days, so how much of their profit turns into cash is not measured"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no split of the sub-industry's revenue between cost-based and bid assets, or between transmission and other services, for one period"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Power - Transmission yet, so a per-company table of five quarters of line length, availability and spending cannot be shown; the figures FinLit holds are in the KPI table in Balance sheet and quality"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, green power share, water, waste and safety), so none is given here"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no GST or customs rates for transmission services or equipment, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no global price series for conductors, steel or transformers, nor peers abroad"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency borrowings from filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  }
+ },
+ "standard": 2
+}
