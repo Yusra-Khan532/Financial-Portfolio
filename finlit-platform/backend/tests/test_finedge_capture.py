@@ -129,9 +129,9 @@ def test_the_job_is_registered_in_the_audit_lane_resumable_with_a_probe():
     assert "--exclude-table-data=finedge_raw" in backup
 
 
-def _client(handler):
+def _client(handler, **kw):
     st = make_settings(finedge_api_key=KEY, finedge_mode="live")
-    return FinEdgeClient(st, transport=httpx.MockTransport(handler))
+    return FinEdgeClient(st, transport=httpx.MockTransport(handler), **kw)
 
 
 def _symbols_and_fixtures(extra=None):
@@ -483,9 +483,18 @@ async def test_five_throttles_in_five_minutes_still_pause_ten_minutes(store):  #
         seen["n"] += 1
         return httpx.Response(429, json={"message": "slow down"}) if seen["n"] <= fc.THROTTLE_BURST else None
     handler, _ = _symbols_and_fixtures(extra)
-    async with _client(handler) as client:
+    # The client's own pacing after the five throttles (up to the 2 s cap the capture sets) is recorded too, on its own clock, instead of waited out
+    # in real time: about 116 s of real sleeping before (CI speed, 21 Dec 2026). The capture's pause logic and everything asserted are unchanged.
+    client_clock, paced = {"t": 1000.0}, []
+
+    async def client_sleep(s):
+        paced.append(s)
+        client_clock["t"] += s
+        await asyncio.sleep(0)
+    async with _client(handler, sleep=client_sleep, clock=lambda: client_clock["t"]) as client:
         res = await fc.run(store, client, max_minutes=20.0, today=TODAY, interval=0, disk=lambda: 40.0, sleep=fake_sleep, inflight=1)   # room for the pause
     assert res["run"]["pauses"] == 1 and fc.THROTTLE_PAUSE_S in slept and res["run"]["throttled"] == fc.THROTTLE_BURST
+    assert paced and max(paced) <= 2.0 + 1e-9                                 # the client did slow down, never past the capture's 2 s cap
     async with store.pool.acquire() as conn:                                  # the throttled requests wait 15 minutes, uncounted
         later = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending' AND attempts = 0 AND next_try_at > now() + interval '10 minutes'")   # 15 minutes from when each was throttled
     assert later == fc.THROTTLE_BURST
