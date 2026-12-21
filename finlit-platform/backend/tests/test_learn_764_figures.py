@@ -164,8 +164,6 @@ async def _scores(conn, rows):
 async def test_the_sync_keeps_the_marks_and_fills_finlit_ais_text_and_a_price_move_makes_no_new_version(store):  # noqa: F811
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM doc_figures")
-        # the figures are dated by the group's own last trade (task #869): another test's quote of HDFC Bank (30 Oct) must not date this run
-        await conn.execute("DELETE FROM listing_quotes WHERE symbol IN ('HDFCBANK', 'ICICIBANK')")
         await conn.execute("DELETE FROM company_classification WHERE industry = 'Banks'")
         # the figures' date is the day these two companies' prices last traded (listing_quotes.traded_at, task #869): a quote another test left
         # for them (traded 2026-10-30 in a CI shard) dated the figures 30 Oct; this test sets its own, none, so the date is the scores' date
