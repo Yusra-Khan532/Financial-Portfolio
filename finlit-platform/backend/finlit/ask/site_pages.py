@@ -288,6 +288,7 @@ NOT_READ: Dict[str, str] = {
     "eps-calculator|sip-calculator|xirr-calculator|sharpe-ratio-calculator|sortino-ratio-calculator": "calculators: FinLit AI works the same sums from the member's figures",
     "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|blog|blog/:slug": "learning pages: lookup_glossary and get_insights_and_blogs read them",
     "forum/*": "members' forum posts: their own words, not FinLit's data",
+    "filing/:id/:page": "one page of a kept filing, opened from an answer's figure (task #840, D7): search_documents reads the same pages",
     "alerts|watchlist|holdings|mf-portfolio|etf-portfolio|portfolio": "the member's own lists: get_my_portfolio, get_my_funds and get_my_watchlists read them",
     "brief": "the member's own morning brief (task #831, D10): built from their holdings and watchlists, which get_my_portfolio and get_my_watchlists read; its filings, results and policy lines are read by get_news_and_filings and get_india_economy",
     "research-reports": "the member's own requested research reports (task #804): built by code from the company pages and FinLit Learn documents that get_company_card, get_company_section, get_financials and search_documents already read; a report itself is the member's own",
