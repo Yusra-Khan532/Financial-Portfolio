@@ -229,7 +229,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 223 | odd | `A-B-consumer-durables--consumer-durables--sanitary-ware` | Sanitary Ware | sub | 3 | 8,009 |  |
 | 224 | even | `A-B-consumer-durables--consumer-durables--granites-marbles` | Granites & Marbles | sub | 10 | 6,353 | deep |
 | 225 | odd | `A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry` | Meat Products including Poultry | sub | 6 | 5,462 |  |
-| 226 | even | `A-I-media-entertainment-publication--printing-publication` | Printing & Publication | industry | 11 | 4,759 |  |
+| 226 | even | `A-I-media-entertainment-publication--printing-publication` | Printing & Publication | industry | 11 | 4,759 | deep |
 | 227 | odd | `A-B-media-entertainment-publication--printing-publication--printing-publication` | Printing & Publication | sub | 9 | 1,185 |  |
 
 ## A3-extra: the NSE groups with no Full report yet (task #862, 20 Dec 2026)
