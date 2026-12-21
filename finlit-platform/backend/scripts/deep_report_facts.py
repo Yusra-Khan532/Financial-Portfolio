@@ -228,9 +228,15 @@ def _stored(got: Any) -> Optional[bool]:
     return False
 
 
-def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: Any = None) -> Tuple[Dict[str, Any], Dict[str, str], Dict[str, str]]:
+SINGLE_ROUTE = False     # single-company calls (/api/stocks/<symbol>/financials) are off: the sessions share one address, and the site's build
+                         # queue allows 30 an hour per address (the coordinator, 21 Dec 13:55Z); --single-route turns them on
+
+
+def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: Any = None,
+                     single_route: Optional[bool] = None) -> Tuple[Dict[str, Any], Dict[str, str], Dict[str, str]]:
     """The stored financials (consolidated, as /api/stocks/<symbol>/financials serves them) of many companies: one batch call per 150 (stored
-    copies only, nothing prepared), then the single route for every company the batch left out, the `prepare` companies (the largest) first.
+    copies only, nothing prepared); only with --single-route (off: the site's build queue allows 30 single-company calls an hour per address),
+    the single route for every company the batch left out, the `prepare` companies (the largest) first.
     For #789: returns (financials, failed, not_stored). A company whose call failed after its tries is in `failed` with the reason (the build
     then writes nothing); a company the single route says is not ready ("busy", not stored at build time) is in `not_stored`, named in the fact
     file, never treated as having no results; only an empty answer (a 404 or nothing) is a real "no results"."""
@@ -245,7 +251,11 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: A
             out.update({k: v for k, v in (got.get("items") or {}).items() if v})
         except FetchFailed as exc:
             failed.update({s: f"the batch call failed: {exc}" for s in part})
-    rest = [s for s in dict.fromkeys(list(prepare) + list(symbols)) if s not in out]
+    rest = [s for s in dict.fromkeys(list(prepare) + list(symbols)) if s not in out and s not in failed]
+    if not (SINGLE_ROUTE if single_route is None else single_route):
+        for sym in rest:            # no single-company call: a company the batch left out is named, never counted as having no results
+            not_stored[sym] = "not in FinLit's stored copies when the file was built (single-company calls are off)"
+        return out, failed, not_stored
     for sym in rest:
         try:
             got = fetch_json(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials", sleep=sleep)
@@ -598,7 +608,7 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
 
 
 def main() -> None:
-    global PACE_S
+    global PACE_S, SINGLE_ROUTE
     ap = argparse.ArgumentParser()
     ap.add_argument("doc_id")
     ap.add_argument("--base", default="https://finlitventures.com")
@@ -606,10 +616,13 @@ def main() -> None:
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts"))
     ap.add_argument("--prices-from", help="keep the companies and prices of this fact file (the date a report was written on); results are fetched now")
     ap.add_argument("--pace", type=float, default=PACE_S, help="seconds between calls to the live site (at least 15 unless told otherwise)")
+    ap.add_argument("--single-route", action="store_true", help="also ask each company the batch left out on its own route (off: the site's "
+                                                                    "build queue allows 30 single-company calls an hour per address)")
     ap.add_argument("--refresh", help="rewrite only these blocks of the existing fact file, comma-separated (" + ", ".join(REFRESHABLE) + "); "
                                       "every other figure, price and date stays as it was")
     a = ap.parse_args()
     PACE_S = max(0.0, a.pace)
+    SINGLE_ROUTE = bool(a.single_route)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if a.refresh:

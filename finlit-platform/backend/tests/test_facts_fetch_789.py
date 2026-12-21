@@ -99,7 +99,7 @@ def test_a_company_the_batch_left_out_is_asked_once_on_the_single_route(monkeypa
     # the batch holds AAA only; the single route: BBB answers 404 (a real "no results"), DDD answers busy (not stored at build time)
     plan = [{"items": {"AAA": {"quarterly": {"pl": {}}}}}, _http(404), {"status": "busy"}]
     calls = _serve(monkeypatch, facts, plan)
-    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB", "DDD"], [], sleep=waits.append)
+    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB", "DDD"], [], sleep=waits.append, single_route=True)
     assert set(fin) == {"AAA"} and failed == {} and set(not_stored) == {"DDD"} and "busy" in not_stored["DDD"]
     assert "BBB" not in not_stored                                                   # a 404 is an answer: no results
     assert [c.rsplit("/", 2)[-2] for c in calls[1:]] == ["BBB", "DDD"] and len(calls) == 3                                   # one call each
@@ -108,11 +108,11 @@ def test_a_company_the_batch_left_out_is_asked_once_on_the_single_route(monkeypa
 def test_a_failed_single_call_is_named_and_a_stored_answer_is_kept(monkeypatch):
     facts = _facts()
     _serve(monkeypatch, facts, [{"items": {}}, {"quarterly": {"pl": {"periods": ["Sep 2026"]}}}, _http(429), _http(429), _http(429)])
-    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "CCC"], ["AAA"], sleep=lambda s: None)
+    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "CCC"], ["AAA"], sleep=lambda s: None, single_route=True)
     assert set(fin) == {"AAA"} and set(failed) == {"CCC"} and "429" in failed["CCC"] and not_stored == {}
     # a whole batch that fails, and whose companies then fail one by one too, names every company
     _serve(monkeypatch, facts, [_http(502)])
-    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB"], [], sleep=lambda s: None)
+    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB"], [], sleep=lambda s: None, single_route=True)
     assert fin == {} and set(failed) == {"AAA", "BBB"} and "502" in failed["AAA"]
 
 
@@ -188,3 +188,17 @@ def test_every_live_call_keeps_the_builders_pace(monkeypatch):
     facts.pace(sleep, lambda: now[0])                        # 20 s later: no wait
     assert waits == [11.0]
     assert facts.RATE_WAIT_S == 900.0 and facts.PACE_S >= 15.0
+
+
+def test_by_default_no_single_company_call_is_made_and_the_left_out_are_named(monkeypatch):
+    # the sessions share one address and the site's build queue allows 30 single-company calls an hour (the coordinator, 21 Dec 13:55Z)
+    facts = _facts()
+    calls = _serve(monkeypatch, facts, [{"items": {"AAA": {"quarterly": {"pl": {}}}}}])
+    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BIKAJI", "DODLA"], ["BIKAJI"], sleep=lambda s: None)
+    assert len(calls) == 1 and "/api/batch/" in calls[0]                               # the batch only
+    assert set(fin) == {"AAA"} and failed == {} and set(not_stored) == {"BIKAJI", "DODLA"}
+    assert "not in FinLit's stored copies" in not_stored["BIKAJI"] and facts.SINGLE_ROUTE is False
+    # a failed batch is still a failure, named, never "not stored"
+    _serve(monkeypatch, facts, [_http(429)])
+    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA"], [], sleep=lambda s: None)
+    assert set(failed) == {"AAA"} and not_stored == {}
