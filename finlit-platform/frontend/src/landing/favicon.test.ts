@@ -1,7 +1,9 @@
 // Tab and app icons. Owner, 27 Nov 2026: "We want our company's logo at that fav icon". Task #553 (the team's developer pack of 6 Dec 2026, point 4:
 // "replace favicon and app icons"): every icon is now the pack's FinLit mark (01-logo/, copied byte for byte to public/brand/): its SVG icon,
 // favicon-32.png, apple-touch-icon-180.png and icon-512.png as given; 16, 48 and 96 px, favicon.ico, icon-192 and the maskable icon made from them
-// by scripts/make-favicons.py. The 28 Nov 2026 logo (black Fin and VENTURES with the walking figure) is in no icon.
+// by scripts/make-favicons.py. The 28 Nov 2026 logo (black Fin and VENTURES with the walking figure) is in no icon. Task #900 (21 Dec 2026): the
+// mark of the team's new logo PNGs replaces the pack's mark in every icon (make-favicons.py draws the pack's three given icons again with it, in the
+// same place), and the addresses carry ?v=900 so browsers fetch the new icons.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { inflateSync } from "node:zlib";
@@ -39,21 +41,21 @@ function pixels(b: Buffer): number[][][] {
 
 describe("tab icon: the FinLit mark (task #553)", () => {
   it("index.html links favicon.ico and the 16, 32, 48 and 96 px icons, and each file is there at its size", () => {
-    expect(html).toContain('href="%BASE_URL%favicon.ico?v=553"');
+    expect(html).toContain('href="%BASE_URL%favicon.ico?v=900"');
     for (const n of [16, 32, 48, 96]) {
-      expect(html).toContain(`sizes="${n}x${n}" href="%BASE_URL%favicon-${n}.png?v=553"`);
+      expect(html).toContain(`sizes="${n}x${n}" href="%BASE_URL%favicon-${n}.png?v=900"`);
       expect(pngSize(bytes(`public/favicon-${n}.png`))).toEqual([n, n]);
     }
   });
 
   // The team saw the old icon in the browser tab after the new one shipped (6 Dec 2026): browsers keep favicons in their own cache, keyed by the
-  // address, so every icon address carries ?v=553 and a browser fetches the new mark instead of showing the one it cached.
-  it("every tab, home-screen and app icon address (and the manifest's) carries the cache key ?v=553", () => {
+  // address, so every icon address carries a cache key (?v=553 for task #553, ?v=900 for task #900) and a browser fetches the new mark.
+  it("every tab, home-screen and app icon address (and the manifest's) carries the cache key ?v=900", () => {
     const links = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
     expect(links.length).toBe(8);
-    for (const h of links) expect(h).toMatch(/\?v=553$/);
+    for (const h of links) expect(h).toMatch(/\?v=900$/);
     const manifest = JSON.parse(read("public/manifest.webmanifest")) as { icons: { src: string }[] };
-    for (const i of manifest.icons) expect(i.src).toMatch(/\?v=553$/);
+    for (const i of manifest.icons) expect(i.src).toMatch(/\?v=900$/);
   });
 
   it("favicon.ico holds 16, 32 and 48 px images", () => {
@@ -64,7 +66,7 @@ describe("tab icon: the FinLit mark (task #553)", () => {
   });
 
   it("the SVG tab icon and the 32 px icon are the pack's files byte for byte; the other sizes are the same mark on a clear background", () => {
-    expect(html).toContain('type="image/svg+xml" sizes="any" href="%BASE_URL%favicon-theme.svg?v=553"');
+    expect(html).toContain('type="image/svg+xml" sizes="any" href="%BASE_URL%favicon-theme.svg?v=900"');
     expect(bytes("public/favicon-theme.svg").equals(bytes(PACK_SVG))).toBe(true);
     expect(bytes("public/favicon-32.png").equals(bytes("public/brand/favicon-32.png"))).toBe(true);
     expect(read("public/favicon-theme.svg")).not.toContain("data:image/png");   // the 28 Nov icon was the old logo as embedded pictures
