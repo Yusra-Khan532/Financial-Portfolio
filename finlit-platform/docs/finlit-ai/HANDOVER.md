@@ -22,6 +22,44 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 21 Dec 2026, 15:55 UTC (21:25 IST): changes since 14:10 (read this first, then the 14:10 section)
+
+- **#2014 merged** at 14:50 UTC as 0be3c19, after one re-run of an intermittent shard. It also fixes `test_a3auto_862_kpis`, which was red on main.
+- **#2016 is the next merge.** It fixes the stale `tests/ci_timings.json` entry and measures `test_webmem_ram` in a fresh process with the same bound. Its head is 9ba1a1a.
+  - The scratchpad `merge2016.sh` waits for it to go green, then squash-merges.
+  - Once it lands, tell every session.
+- **Then, in this order:**
+  1. #2024 and #2015, tagged `[jobs-urgent]`.
+  2. #2005 and #2032.
+  3. The rest of the approved list: #2018 #1988 #2021 #2020 #2022 #2023 #2025 #2027 #2028 #2029 #2030 #2033 #2034 #1885 #1888 #1980 #1992 #2001 #2008-#2013 and the older approved ones.
+- **Holds:**
+  - 1888 after 1885 (retarget #1888 to main once #1885 merges);
+  - 2032 after 2016;
+  - 2034 after 2010;
+  - 2005 after 2024 and 2015.
+- **`mergeknown.sh <pr> [tag]`** (scratchpad) merges a PR whose only failing tests are the two that already fail on main and are fixed there: `test_ci_shards`, fixed by #2016, and `test_a3auto_862_kpis::test_a_kpi_source_that_would_mislead...`, fixed by #2014. Use it only after #2016 is on main.
+- **Option A replaces the 23 Dec report deadline.** The owner told A12b, and the coordinator applied it to every held report: a held deep report publishes now with gap notes. The open report PRs are:
+  - A12b: #1885, #1888;
+  - A3-odd: #2010, #2034, #1980;
+  - A3-odd-2: #2029, #2030, #1992, #2001;
+  - A3-even-2: #2003 and batch 2;
+  - data-even: batch 8, which opens as Task #910.
+- **New PRs since 14:10:**
+  - #2025: storedCoverage and lenders progress in /api/jobs/status;
+  - #2027: #789 data guards. Rrp Semiconductor's negative revenue shows as reported, with a note, and its ratios are blank as not meaningful;
+  - #2028: PG and Redis settings from env, today's defaults, nothing restarts on merge;
+  - #2029 and #2030: 14 reports;
+  - #2031: autovacuum, still a draft. It recreates db on deploy, so it goes only in a later quiet gap;
+  - #2032: CI concurrency and the main-red alarm. pr_freshness.py opens after it;
+  - #2033: odd-rank holds and the batch runner;
+  - #2034: batch 10.
+- **Memory step moved to 22 Dec, 21:30-23:00 IST.** #2028 can't deploy before tonight's gap ends.
+  - First the owner runs MEM's readings A-M from the scratchpad file `owner_chrome_pending.txt` (copied in the 14:10 section).
+  - Then: add `PG_SHARED_BUFFERS=128MB` to `.env.aws`, recreate only db, check `SHOW shared_buffers`, and take the after readings.
+- **Intermittent `test_report_kpi_chart_890`** ("coroutine raised StopIteration") was sent to A14 to make deterministic. Never skip or weaken it.
+- **No questions to the owner.** Sessions send decisions to the coordinator and act on their own recommendation after 15 minutes. The coordinator decides itself (the owner, 21 Dec: "go with what will be right ... without any loss") and tells him afterwards.
+- **Owner tonight:** one browser prompt after the deploy. It covers D16's 9 checks and B3-1..B3-4, both from the scratchpad file `owner_chrome_pending.txt`.
+
 ## 21 Dec 2026, 14:10 UTC (19:40 IST): newest state; a new coordinator starts HERE
 
 **The owner's prompt for a new Claude:** "Pick up the FinLit AI handover: read finlit-platform/docs/finlit-ai/HANDOVER.md and continue."
