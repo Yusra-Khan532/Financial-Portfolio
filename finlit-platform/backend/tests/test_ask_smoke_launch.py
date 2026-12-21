@@ -62,6 +62,10 @@ def test_a_good_answer_passes_and_each_fault_is_named():
     assert "1 of 4 figures not found in what FinLit read" in smoke.problems(ROW, {"text": GOOD, "done": fc}, 0.4)
     assert smoke.problems(ROW, {"text": GOOD.replace("Cement", "Steel"), "done": DONE}, 0.4) == ["does not name what was asked about (cement)"]
     assert smoke.problems(ROW, {"text": GOOD, "done": DONE}, 31.0) == ["took 31.0 s (bound 25 s)"]
+    named = {**ROW, "symbols": ["ULTRACEMCO"]}
+    steel = {"text": GOOD.replace("Cement", "Steel"), "done": DONE}
+    assert smoke.problems(named, steel, 0.4, held={"ULTRACEMCO"}) == ["does not name what was asked about (cement)"]   # held: must name it
+    assert smoke.problems(named, steel, 0.4, held=set()) == []          # FinLit holds none of the companies named: left to ladder.unheld
 
 
 def test_an_advice_question_must_get_the_fixed_reply_whose_words_are_not_held_against_it():

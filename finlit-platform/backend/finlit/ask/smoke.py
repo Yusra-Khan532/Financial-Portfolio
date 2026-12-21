@@ -45,8 +45,11 @@ def _figures(text: str) -> int:
         return 0
 
 
-def problems(row: Dict[str, Any], got: Dict[str, Any], seconds: float, outside_calls: int = 0, bound: float = SECONDS) -> List[str]:
-    """What is wrong with one answer, in plain words (empty: it passes). Pure: tested."""
+def problems(row: Dict[str, Any], got: Dict[str, Any], seconds: float, outside_calls: int = 0, bound: float = SECONDS,
+             held: Optional[set] = None) -> List[str]:
+    """What is wrong with one answer, in plain words (empty: it passes). `held`: the companies FinLit holds (None: not known). A question
+    whose named companies FinLit holds none of cannot name them from FinLit's data, so the subject check is left to the line that says what
+    it does not hold (ladder.unheld). Pure: tested."""
     from . import notes
     from .service import reads_like_advice
     text = str(got.get("text") or "")
@@ -77,7 +80,8 @@ def problems(row: Dict[str, Any], got: Dict[str, Any], seconds: float, outside_c
     if not fixed and _figures(text) and not (done.get("sources") or done.get("pages")) and "[" not in text and "Source" not in text:
         out.append("figures with no source named")
     words = [str(w) for w in row.get("mentions") or []]
-    if words and not fixed and not any(w.lower() in text.lower() for w in words):
+    none_held = held is not None and bool(row.get("symbols")) and not any(x in held for x in row["symbols"])
+    if words and not fixed and not none_held and not any(w.lower() in text.lower() for w in words):
         out.append(f"does not name what was asked about ({' / '.join(words)})")
     if seconds > bound:
         out.append(f"took {seconds:.1f} s (bound {bound:.0f} s)")
@@ -113,6 +117,8 @@ async def run(settings: Any, store: Any, gap: float = 0.0, only: Optional[List[s
     saved = dict(ai_modes._state)
     ai_modes.force_local()
     app = irisjob.private_app(off, store, ctx)
+    async with store.pool.acquire() as conn:
+        held = {r["symbol"] for r in await conn.fetch("SELECT DISTINCT symbol FROM snapshots WHERE symbol = ANY($1::text[])", live_symbols())}
     if limiter is not None:
         app.state.limiter = limiter
     todo = [r for r in rows() if not only or r["id"] in only]
@@ -140,7 +146,7 @@ async def run(settings: Any, store: Any, gap: float = 0.0, only: Optional[List[s
                 took = time.monotonic() - t0
                 calls = sum(ai_modes.blocked.values()) - before
                 records.append({"id": r["id"], "rung": rung_of(got), "seconds": round(took, 1),
-                                "problems": problems(r, got, took, calls, bound), "words": len(str(got.get("text") or "").split())})
+                                "problems": problems(r, got, took, calls, bound, held), "words": len(str(got.get("text") or "").split())})
                 if gap and i + 1 < len(todo):
                     await asyncio.sleep(max(0.0, gap - took))
     finally:
