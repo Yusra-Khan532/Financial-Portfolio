@@ -1104,7 +1104,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                                        **({"charts": drawn} if drawn else {}),
                                                        **({"screen": scr} if scr else {}),
                                                        **({"label": world_label} if world_label else {}),
-                                                       **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
+                                                       **({"figureCheck": figcheck.public(fc)} if fc and fc.get("figures") else {}),
                                                        **({"memory": snap} if snap else {})}, default=str),
                                       ex=SUMMARY_CACHE_SECONDS if kind == "summary" else CACHE_SECONDS)
             except Exception:
@@ -1114,7 +1114,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                            "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {}),
                            **({"fallback": rung, "reason": why} if rung else {}), **({"facts": True} if facts_added else {}),
                            **({"label": world_label} if world_label else {}),
-                           **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
+                           **({"figureCheck": figcheck.public(fc)} if fc and fc.get("figures") else {}),
                            **({"trace": trace} if trace else {})})
 
     state = {"delivered": False, "returned": False}
@@ -1382,7 +1382,8 @@ def _page_of(name: str, args: Dict[str, Any]) -> Optional[Dict[str, str]]:
 async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], checking: bool) -> Optional[Dict[str, Any]]:
     """Task #762 (FinLit AI B4, ask/figcheck.py): the answer's figures against the tool results it read (the cards read first and every tool round).
     With the switch "ask_figure_check_hold" on, the points whose figure was not found are left out (result["text"] changes; "replaced" says so).
-    Counted for the scorecard unless it is a test question. Never breaks an answer: None when it cannot be done."""
+    Counted for the scorecard unless it is a test question. Never breaks an answer. When the check cannot be done: with the switch off, None (as
+    before); with it on (or unreadable), fail closed: the answer ends with figcheck.NOT_CHECKED, so unchecked figures never read as checked."""
     if not result.get("text") or result.get("stop") in ("withdrawn", "withheld", "refusal"):
         return None
     try:
@@ -1399,7 +1400,11 @@ async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], che
         return fc
     except Exception:
         log.warning("ask: the figure check could not be done", exc_info=True)
-        return None
+        if checking or not await figcheck.hold_on(store.pool):
+            return None
+        if figcheck.NOT_CHECKED not in result["text"]:
+            result["text"] = result["text"].rstrip() + "\n\n" + figcheck.NOT_CHECKED
+        return {"replaced": True, "unchecked": True}
 
 
 async def served(store, path: str, checking: bool = False, **counts: int) -> None:

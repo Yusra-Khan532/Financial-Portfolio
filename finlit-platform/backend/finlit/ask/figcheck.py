@@ -36,7 +36,10 @@ FLAG = "ask_figure_check_hold"
 COUNT_KEY = "ask:figcheck:{day}"
 MAX_ITEMS = 40                 # figures listed under an answer (all are counted)
 MAX_SOURCE_CHARS = 2_000_000   # the reads looked at, at most (an answer reads far less)
-_flag = {"on": False, "at": 0.0}
+_flag = {"on": False, "at": 0.0, "read": False}
+# Said at the end of an answer when the switch is on (or cannot be read) and the check itself could not run: the member is told the figures
+# were not checked, never shown them as if they had been (fail closed, before launch).
+NOT_CHECKED = "FinLit could not check this answer's figures against the data it read this time."
 
 MONTHS = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
 # a number as written: Indian or Western grouping, or plain; with its unit around it
@@ -47,6 +50,11 @@ FIGURE = re.compile(
     r"(?P<post>\s?(?:%|per\s?cent\b|percent\b|x\b|times\b|bps\b|basis points\b|lakh crore\b|lakh cr\b|l\s?cr\b|crore\b|cr\b|lakh\b|lac\b|"
     r"bn\b|billion\b|mn\b|million\b|tn\b|trillion\b|k\b))?", re.I)
 SOURCE_NUM = re.compile(r"(?<![\w.])-?(?:" + _NUM + r")(?:[eE][-+]?\d+)?")
+# a date or a clock time in a read ("2026-12-21", "2026-12-21T16:37:51.204+00:00", "15:59:02+05:30", "09:15"): never a figure's source. A read
+# stamps the time it was made, so without this an answer's "37.5%" was "found" in a stamp whose seconds read 37.5 (test_ask_figcheck_762 failed
+# about once in a few hundred runs, in whichever CI shard the clock fell that way). Each part is a fixed run of digits, so the text is read once.
+SOURCE_TIME = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?(?:Z|[+-]\d{2}:?\d{2})?(?!\d)"
+                         r"|(?<![\d.:])\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?(?![\d:])")
 YEAR = re.compile(r"(19|20)\d\d")
 DATE_AFTER = re.compile(r"^\s?(?:" + MONTHS + r")\b", re.I)
 DATE_BEFORE = re.compile(r"\b(?:" + MONTHS + r")\.?\s?$", re.I)   # a month, never "Margin" or "Market"
@@ -216,7 +224,7 @@ class Sources:
             txt = txt[: MAX_SOURCE_CHARS - seen]
             seen += len(txt)
             self.reads.append((name, args or {}))
-            for m in SOURCE_NUM.finditer(txt):
+            for m in SOURCE_NUM.finditer(SOURCE_TIME.sub(" ", txt)):
                 try:
                     v = abs(float(m.group(0).replace(",", "")))
                 except ValueError:
@@ -328,20 +336,26 @@ def summary_line(result: Dict[str, Any]) -> str:
 
 
 async def hold_on(pool) -> bool:
-    """The switch, read at most once a minute; off when it cannot be read."""
+    """The switch, read at most once a minute. Fails closed: when it cannot be read (a loaded server, a database error) the last value read is
+    kept, and if it was never read it counts as on, so a failed read never lets unchecked points through; it is tried again within 5 seconds."""
     if time.monotonic() - _flag["at"] < 60:
         return bool(_flag["on"])
     try:
         async with pool.acquire() as conn:
             _flag["on"] = bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FLAG))
+        _flag["read"] = True
+        _flag["at"] = time.monotonic()
     except Exception:
-        _flag["on"] = False
-    _flag["at"] = time.monotonic()
+        log.warning("ask: the figure check switch could not be read; %s", "the last value is kept" if _flag["read"] else "it counts as on")
+        if not _flag["read"]:
+            _flag["on"] = True
+        _flag["at"] = time.monotonic() - 55
     return bool(_flag["on"])
 
 
 def reset() -> None:
     _flag["at"] = 0.0
+    _flag["read"] = False
 
 
 async def count(redis, result: Dict[str, Any], cut_points: int, tz) -> None:
