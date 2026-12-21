@@ -34,6 +34,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
 from ..normalize.common import consecutive_quarters
+from ..normalize.duplicates import guard_quarterly_pl
 from . import groups, measures
 from ..screener import trading
 
@@ -138,13 +139,25 @@ WHERE {where}
 # operations when a quarter's discontinued profit is material, the site's rule for every ratio that judges the business, normalize/statements
 # with_continuing; Hindustan Unilever's Oct-Dec 2025 gain of Rs 4,485 Cr made its P/E 33.5 instead of 47.7) (the section
 # /api/stocks/<symbol>/financials serves, consolidated first: the one deep_report_facts.py reads)
+# task #907: the whole quarterly table is read, so a quarter copying an earlier one's figures is blanked first (normalize/duplicates.py) and no
+# four-quarter profit is added up across it
 TTM_SQL = """
 SELECT DISTINCT ON (symbol) symbol,
        COALESCE(body::jsonb #> '{quarterly,pl,rows,net_profit_continuing}', body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit,
-       (body::jsonb #> '{quarterly,pl,periodEnds}') AS ends
+       (body::jsonb #> '{quarterly,pl,periodEnds}') AS ends, (body::jsonb #> '{quarterly,pl}') AS q
 FROM snapshots WHERE section = 'financials' AND symbol = ANY($1::text[])
 ORDER BY symbol, (statement = 'consolidated') DESC
 """
+
+
+def ttm_stored(q: Any, net_profit: Any = None, ends: Any = None) -> Optional[float]:
+    """The last four quarters' profit of a stored quarterly table (TTM_SQL's q), with copied quarters blanked first (task #907); without the table,
+    from the profit row and the ends alone, as before."""
+    table = jsonx.loads(q) if isinstance(q, (str, bytes)) else q
+    if not isinstance(table, dict):
+        return ttm_of(net_profit, ends) if net_profit is not None else None
+    table = guard_quarterly_pl(table)
+    return ttm_rows(table.get("rows") or {}, table.get("periodEnds"))
 
 
 def ttm_rows(rows: Dict[str, Any], ends: Any = None) -> Optional[float]:
@@ -174,7 +187,7 @@ async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -
     try:
         async with conn.transaction():      # a savepoint: a failed read leaves the rest of the night's work untouched
             missing = [r["symbol"] for r in rows if r.get("ttm_scored") is None]       # only those the scores do not hold (task #770)
-            ttm = {r["symbol"]: ttm_of(r["net_profit"], r["ends"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
+            ttm = {r["symbol"]: ttm_stored(r["q"], r["net_profit"], r["ends"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
     except Exception:       # the P/E on its own basis is left out; every other figure stays
         log.exception("learn figures: %s last four quarters' profit not read", groups.key(g))
         ttm = {}
