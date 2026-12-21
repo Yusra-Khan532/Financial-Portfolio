@@ -1045,7 +1045,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "linked (world/media.py)"),
         # weight_mb 450 (was 250): about 308 MB measured on the server on 11 Dec 2026 plus the headline model (about 130 MB) loaded once a run;
         # three out-of-memory kills that day. The gate also learns from each run's peak (resources.effective_weight)
-        Job("world-cluster", ("refresh-world-cluster", "--max-minutes", "4"), priority=26, max_runtime_min=9, weight_mb=450, interval_min=10,
+        # weight_mb 330 (was 450), for #881 (21 Dec 2026): the gate's own measurement over its last 20 runs (memoryGate: 14 days, out-of-memory
+        # kills counted as lower bounds) is a p95 peak of 297 MB, the whole process with the headline model loaded, so p95 + 10% is 330. Declared at
+        # 450 it was heavier than the most the container had free with no job running (426 MB), so it ran alone every time it was due (every 10
+        # minutes, a 1-hour promise) and quotes, world-news and the rest waited behind it. A heavier run raises the weight again by itself.
+        Job("world-cluster", ("refresh-world-cluster", "--max-minutes", "4"), priority=26, max_runtime_min=9, weight_mb=330, interval_min=10,
             sla=Sla("hours", 1), catchup=False, owns=("world_stories",),
             what="Global Desk stories (Part 4): the wire's and the press's items of the last 72 hours grouped into one story per event "
                  "(near-duplicates, shared names, then a small headline-embedding model on the server), each story's outlets, first and last "
