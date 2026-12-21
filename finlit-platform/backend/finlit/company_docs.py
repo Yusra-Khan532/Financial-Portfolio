@@ -33,12 +33,14 @@ PUBLIC = {"Cache-Control": "public, max-age=3600"}
 
 
 async def due(pool: Any, limit: int) -> List[str]:
-    """The companies to build now: those with a company page (a built snapshot), never built first, then the oldest past STALE_HOURS."""
+    """The companies to build now: those with a company page (a built snapshot), never built first (the largest by market cap first, a
+    code made only of digits last, so the companies members open most are covered in the first runs), then the oldest past STALE_HOURS."""
     async with pool.acquire() as conn:
         rows = await conn.fetch(
             "SELECT c.symbol FROM (SELECT DISTINCT symbol FROM snapshots) c LEFT JOIN company_docs d ON d.symbol = c.symbol "
+            "LEFT JOIN (SELECT symbol, max(market_cap) AS mc FROM scores GROUP BY symbol) s ON s.symbol = c.symbol "
             "WHERE d.symbol IS NULL OR d.built_at < now() - make_interval(hours => $2) "
-            "ORDER BY d.built_at NULLS FIRST, c.symbol LIMIT $1", limit, STALE_HOURS)
+            "ORDER BY d.built_at NULLS FIRST, s.mc DESC NULLS LAST, (c.symbol ~ '^[0-9]+$'), c.symbol LIMIT $1", limit, STALE_HOURS)
     return [r["symbol"] for r in rows]
 
 

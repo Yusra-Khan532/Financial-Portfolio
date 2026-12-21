@@ -49,7 +49,8 @@ A small open model on a free machine's CPU writes fluent sentences but can drift
 
 ### 1. The queue
 Docs not yet deep, in `A3-RANKING.md` order, then rewrites flagged by C1 (a doc whose figures moved) and C2 (a filing-day line). Never a doc a
-session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`; even moved to 78 on 21 Dec, 06:00 UTC, when data-even took ranks 58 to 72 and the spares 74 to 78; then to 226, every even rank, at 07:30 UTC, split between data-even, A3-even-2 and A12b, so the pipeline writes no even rank unless the coordinator frees one), and any rank with an open pull request or a branch from
+session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`; even moved to 78 on 21 Dec, 06:00 UTC, when data-even took ranks 58 to 72 and the spares 74 to 78; then to 226, every even rank, at 07:30 UTC, split between data-even, A3-even-2 and A12b, so the pipeline writes no even rank unless the coordinator frees one; at 12:00 UTC odd 145 to 195 went to A3-odd and 197 to 225
+to A3-odd-2 but 219, named in `queue.SESSION_HOLDS`, so the queue is the 55 A3-extra docs: odd 219 and 227 are redirected sub-industries), and any rank with an open pull request or a branch from
 the last day. The queue reads `A3-RANKING.md`, the deep files on main and the open A3 branches named on #796 before it takes a doc.
 
 ### 2. Facts on the server
@@ -145,7 +146,8 @@ fairly free. So the job can be done there to update the documents, deep reports.
   which other jobs run (the weekly ones, the backups). The job's weight and batch size are set from those numbers, recorded here and on task
   #862. Measured below on Monday 21 Dec 2026; a Saturday night and a Sunday are still to be read.
 
-### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 12:33 IST, 19 reads)
+### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 20:47 IST, 33 reads; from 14:03 to
+16:46 about one read an hour, where a read failed or the reader was re-armed)
 Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 Dec 2026 is a Monday, a market day (the market opens at
 09:15 IST). The readings are unchanged; what they say about Sunday is withdrawn below.
 | IST | Free memory (MB) | Swap used (MB) | Load (1 min) | Gate's idle free (MB) | Job running |
@@ -169,12 +171,26 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 | 11:33 | 391 | 1461 | 0.77 | 426 | stress |
 | 12:03 | 417 | 1402 | 0.99 | 426 | world-alerts |
 | 12:33 | 188 | 1129 | 0.85 | 426 | ingest |
+| 13:03 | 310 | 1295 | 1.95 | 426 | ingest |
+| 13:33 | 298 | 1455 | 3.38 | 426 | results-light |
+| 14:03 | 242 | 1568 | 1.18 | 426 | ai-h2h-check |
+| 14:45 | 277 | 1368 | 0.56 | 168 | score |
+| 15:46 | 268 | 1338 | 1.79 | 168 | company-docs |
+| 16:46 | 232 | 2056 | 6.70 | 170 | filing-day |
+| 17:16 | 461 | 1505 | 1.25 | 226 | ipo-prices |
+| 17:46 | 225 | 1427 | 0.33 | 226 | presets |
+| 18:16 | 400 | 1488 | 0.65 | 226 | none |
+| 18:46 | 270 | 1214 | 0.74 | not shown | mf-screen |
+| 19:16 | 269 | 1342 | 0.86 | 226 | none |
+| 19:47 | 221 | 1108 | 0.59 | 226 | world-cluster |
+| 20:17 | 231 | 1379 | 1.76 | 380 | learn-docs |
+| 20:47 | 215 | 1453 | 0.55 | 380 | none |
 
-- Free memory 162 to 526 MB (median 274); the host's own recent samples went as low as 86 MB (04:01) and 156 MB (12:33). Swap in use 0.9 to
-  1.6 GB all morning. The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 168 MB by 10:33, then read 426
-  MB from 11:03.
+- Free memory 162 to 526 MB (median 270); the host's own recent samples went as low as 86 MB (04:01) and 93 MB
+  (18:16). Swap in use 0.9 to 1.6 GB all morning and up to 2.1 GB at 16:46 (filing-day, load 6.7). The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 168 MB by 10:33, read 426
+  MB from 11:03 to 14:03, and 168 to 226 MB after.
 - A weekday morning is busy: discovery, technicals, data-shadow, portfolios, filing-day, ai-h2h-check, doc-articles, news-sentiment,
-  stress, world-alerts and ingest, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
+  stress, world-alerts, ingest and, in the afternoon, results-light, score, company-docs, filing-day, ipo-prices and, in the evening, presets, mf-screen, world-cluster and learn-docs, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
   Sunday; the earlier line "Sunday is not idle" is withdrawn.
 - Not measured: a Saturday night 23:00 to 01:00 IST (the job's own window) and a Sunday. The next ones are Saturday 26 and Sunday 27 Dec
   2026; they are read the same way and added here and on task #862 before the job's weight is changed.
@@ -192,6 +208,11 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   companies, results and sums, not the pack text, other income, margins, five years or measures a report needs; building it on the runner reads
   the same public routes the sessions read and puts no compute on the 2 GB server. On the server, each fact file is cross-checked with
   `doc_facts` (the company count, the latest quarter's combined revenue within 1%); one that disagrees is kept held with the reason.
+- **How the runner reads the site** (the coordinator's rule of 21 Dec 2026, 13:55 UTC; `deep_writer.polite`): batch routes only, never a
+  single company's on-demand route (the site's build queue allows 30 an hour per address), so the companies the batch does not hold keep
+  their blank and its reason (never prepared on demand, never filled from elsewhere, e.g. those the nightly prune dropped); one call at least
+  15 s after the last, one try, each path once per run; at the first refusal (429 or 403) it reads nothing more and the docs left wait for
+  next week's run (`dropped.refused`). The A3 sessions' script itself is unchanged.
 - Job `deep-auto` (light, weight 150 MB, Saturday night 23:00 to 01:00 IST, `SATURDAY_NIGHT`; the offload dispatcher sends only in the NIGHT
   window): one GitHub call. Its rhythm (weekly) and SLA (8 days) put it under #1883's starved rule. The results are checked when they arrive
   (0.3 s and 75 MB a report).
