@@ -1359,6 +1359,24 @@ must pass, or no text is given (then "not switched on", as before). A card with 
 combination of the four parts and the two trends (12,960 cards: every text passes the rule; 46 of 1,296 rated cards with at most one scored part
 get none).
 
+## Launch fixes from the Iris head-to-head run (B3, 21 Dec 2026)
+
+From the owner's Console > FinLit AI reading of 21 Dec 2026, for the 25 Dec launch:
+
+- **Figures without a source, counted right** (`ask/scorecard.py` `check_marks`): the answer check's bank and Iris sets keep the bank checker's
+  measures (`ask/bankcheck.py` `measures()`: "cited" is one yes or no for the whole answer, no "citedFigures"), so the scorecard counted every
+  figure line of those runs as unmarked ("663 of 663", Iris run of 19 Dec). The scorecard now counts the lines with a figure and those with a
+  source mark from the answers' own text, by the rule that counts the live answers (`ask/shape.py` `measure()`), for every set; older runs read
+  right at once, with no re-run.
+- **What others bought or sold is a figure, not advice** (`ask/qbank.py` `_OTHERS_TRADED`, `_MINE`): "How much did foreign investors (FIIs) buy
+  or sell this month?" (Iris MKT-17, 7.1) took the advice intent from the cue "buy or sell". A question about what FIIs, DIIs, mutual funds,
+  promoters or insiders bought or sold is a flow figure (MKT, FACT) unless the member asks about their own money ("should I", "my").
+- **No analysts' estimates: the honest fixed reply** (`ask/nodata.py`, in `ask/api.py` after the advice reply): FinLit keeps no analysts'
+  estimates (no coverage count, no range or consensus, no revisions, no brokers' views). A question about them (Iris EST-03, EST-17, EST-10)
+  gets FinLit's fixed reply at once, without a model, not counted: what FinLit does not keep, and what it keeps instead (the company's own
+  guidance beside what it reported next, its results and its company report). The economy's consensus (CPI, GDP, the RBI) is not this, and a
+  price target stays the advice reply's.
+
 ## The FinLit AI scorecard (task #761, 18 Dec 2026)
 
 Console > FinLit AI opens with the scorecard: the eight measures of `docs/finlit-ai/PLAN.md` ("every claim of better is one of these numbers"),
