@@ -22,6 +22,24 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 21 Dec 2026, 21:50 UTC (03:20 IST 22 Dec): changes since 20:10 (read first)
+
+- **Deploys:** live went to 72e402b at 20:24 UTC, then to 4893c52 at 21:18 UTC.
+- **Merged 20:25-20:27 UTC:** #2024 #2015 #2048 #2032 #1988 #2027 #2028 #1885 #2037 #2040 #2039 #2044 #2047.
+- **Merged 21:19-21:20 UTC:** #2038 #2005 #2050 #2051 #1996 #2041 #2042 #2045 #2049 #2052 (main ab5a45e52; deploys once main is green).
+- **Main is red only on the npm audit:** a new advisory, GHSA-wp8c-jm64-5g84 (parse5, high), was published about 21:23 UTC. The CI session is making an `overrides` PR (parse5 8.1.1 under jsdom 26), with the audit level unchanged. Merge it first. PRs whose CI ran after 21:23 UTC need main merged in after that fix: a re-run reuses the old lockfile.
+- **The merge queue now pauses itself:** `postmerge3.sh` reads `knownqueue.txt`. After a round that merged anything, it writes live's version to `pause_from.txt` and sets `PAUSE`. `deploywatch.sh` lifts `PAUSE` when live moves, and exits with code 3 if main's HEAD finishes red while paused (that is how the parse5 red was caught). Restart `deploywatch.sh` after the parse5 fix merges.
+- **Owner's signed-in browser check** (22 Dec 03:03-03:15 IST, live 4893c52): 13 of 14 PASS.
+  - FAIL check 5: the HDFC Bank profit answer names no basis and shows a 10x clash (19.5 billion vs 195.1 billion). D16 has it as top priority.
+  - Also routed: "Since you last asked" appears for a different question and repeats; the watchlist answer repeats "date not given"; the portfolio-risk answer has no Sources line and gives "Stance: Mixed" without a measurement (all D16). A grader should catch "unchanged" with different numbers, and the UltraTech capacity figures need reconciling (both B3).
+  - The filing viewer marks the whole page on table pages (`FilingPage.tsx markSentences`); B7 is fixing it.
+  - B3 writes its #762 and #868 done notes from the readings: Console 124 of 460 unsourced; 0.34 s and 0.33 s instant cards; textile first words in 13.4 s.
+- **The FinLit MCP connector refuses non-admin clients by design** (#1976, owner's 21 Dec instruction). It went live at 20:24 UTC, so sessions get 403 from it. The listings in `deploy/mcp-registry` and `deploy/openai-plugin` still point outside users at it until the subscription decision.
+- **New PRs:** #2051 (LoopWatch fix, merged), #2052 (pr_freshness.py, merged), #2053 (A13 #889 part 1, migration 330), #2054 (A3-auto: the runner keeps single-company calls off).
+- **#2046:** the CI session refreshes it at 14:30 UTC on 22 Dec. Merge it by hand at 16:00 UTC (the quiet gap).
+- **The kpi-registry rerun is not sent to the owner:** the scheduler starts it within the hour now that #1988 is live. A13 reads /api/kpi-registry/readers at 06:00 IST.
+- **Done:** all 28 of A3-even-2's ranks and all 20 of data-even's are on main. Data-even's next run is 03:30 UTC on 22 Dec (refill check, storedCoverage).
+
 ## 21 Dec 2026, 20:10 UTC (01:40 IST 22 Dec): changes since 18:50 (read first)
 
 - **#2043 merged at 19:36 UTC** (main 72e402bc0). It fixes main's red queue test. Main's CI was 9 of 13 green at 20:03; the four backend shards were still running.
