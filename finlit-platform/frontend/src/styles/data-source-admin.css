@@ -20,4 +20,13 @@
 .ds .ds-pdfs { margin: 0.25rem 0 0.75rem; font-size: var(--fs-13); }
 .ds .ds-pdfs > button { margin-right: 0.5rem; }
 .ds .ds-lag { margin: 0.75rem 0; padding: 0.6rem 0.9rem; border-radius: var(--r-ctl); background: var(--warn-soft); border: 1px solid var(--warn); font-size: var(--fs-13); }
-@media (max-width: 640px) { .ds .ds-main { flex-direction: column; align-items: stretch; } }
+/* Task #899: the question before a not-ready dataset is switched (NotReadyAsk). */
+.ds .ds-back { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: var(--overlay); }
+.ds .ds-dlg { width: min(440px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 1.25rem 1.4rem; border-radius: var(--r-card); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--ink); box-shadow: var(--ui-pop-shadow); }
+.ds .ds-dlg h3 { margin: 0 0 0.5rem; font-size: var(--ui-fs-h3); }
+.ds .ds-dlg p { margin: 0; font-size: var(--fs-14); line-height: 1.5; }
+.ds .ds-dlg-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }
+.ds .ds-dlg-row button { min-height: var(--ui-ctl-h); padding: 0 1rem; border-radius: var(--r-ctl); border: 1px solid var(--border-control); background: var(--bg-surface); color: var(--ink); font-weight: var(--ui-fw-semibold); cursor: pointer; }
+.ds .ds-dlg-row .ds-dlg-go { background: var(--warn-soft); border-color: var(--warn); }
+.ds .ds-dlg-row button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 640px) { .ds .ds-main { flex-direction: column; align-items: stretch; } .ds .ds-dlg-row button { flex: 1 1 auto; } }

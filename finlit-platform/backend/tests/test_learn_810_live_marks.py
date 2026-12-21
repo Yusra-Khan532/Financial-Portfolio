@@ -41,3 +41,14 @@ def test_price_multiple_followed_by_growth_words_is_still_marked():
 def test_three_letter_company_names_are_found():
     assert L.Facts.names_of("NCC Ltd") == ["NCC"]
     assert L.Facts.names_of("Abc Ltd") == []
+
+
+def test_an_entity_semicolon_does_not_end_a_sentence():
+    assert not L.SENT.search("Larsen &amp; Toubro trades at 30.1×")
+    assert L.SENT.search("It rose; Toubro fell")
+
+
+def test_names_of_two_words_match_in_any_case():
+    f = json.loads(FACTS.read_text())
+    f = dict(f, companies=[dict(f["companies"][0], symbol="LSIND", name="Ls Industries Ltd")] + f["companies"][1:])
+    assert "LSIND" in L.Facts(f).companies_in("LS Industries trades at 3.0×", "")

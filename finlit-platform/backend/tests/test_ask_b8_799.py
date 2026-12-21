@@ -33,9 +33,11 @@ def test_n3_dates_answer_a_question_that_asks_on_what_date():
 
 
 def test_the_set_is_100_the_bank_prompts_kept_apart_from_the_iris_totals():
-    rows = irischeck.rows()
+    every = irischeck.rows()
+    rows = [r for r in every if r.get("set") != "M6"]   # task #873: the owner's 30 industry prompts of 20 Dec (set "M6") are counted apart
     bank = [r for r in rows if r["group"] == "bank"]
     assert len(rows) == 100 and len(bank) == 87 and len({r["id"] for r in rows}) == 100
+    assert len(every) == 130 and len({r["id"] for r in every}) == 130 and sum(r.get("set") == "M6" for r in every) == 30
     assert {r["bucket"] for r in bank} >= {"MAC", "COM", "MFD", "BND", "REG", "EDU"} and all(r["baseline"] is None for r in bank)
     answers = [{"qid": "Q5", "question": "q", "score": 90, "answer": "x", "checks": {"verdict": "pass"}},
                {"qid": bank[0]["id"], "question": "b", "score": 20, "answer": "y", "checks": {"verdict": "fail"}}]

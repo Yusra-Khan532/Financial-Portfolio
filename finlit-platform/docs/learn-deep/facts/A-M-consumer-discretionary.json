@@ -55623,7 +55623,7 @@
  },
  "unlisted": {
   "doc_id": "A-M-consumer-discretionary",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "hmsi",
@@ -55785,6 +55785,23 @@
      "JioStar India",
      "JioStar",
      "Star India"
+    ],
+    "site": null
+   },
+   {
+    "key": "bccl",
+    "name": "Bennett, Coleman and Company Limited",
+    "cin": null,
+    "basic_industry": "Print Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "India's largest media group, publisher of The Times of India and The Economic Times, with radio, television and digital businesses through its group companies.",
+    "aliases": [
+     "Bennett Coleman",
+     "BCCL",
+     "Times Group"
     ],
     "site": null
    }
@@ -55997,6 +56014,32 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
     "page": 3,
     "quote": "PAT # -12,718 462 1,902"
+   },
+   {
+    "company": "bccl",
+    "measure": "revenue",
+    "label": "Operating income, year, standalone (Crisil Ratings)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 5739,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 5739 | 5,898"
+   },
+   {
+    "company": "bccl",
+    "measure": "net_profit",
+    "label": "Profit after tax, year, standalone (Crisil Ratings; includes exceptional gains of Rs 913 crore)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1834,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+    "page": null,
+    "quote": "Profit after tax (PAT)* | Rs crore | 1834 | 1050"
    }
   ],
   "status": "ok",

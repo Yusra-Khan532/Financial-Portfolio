@@ -80,7 +80,7 @@ _SAME = {"pharmaceutical": "pharma", "pharmaceuticals": "pharma", "and": "&"}   
 # market means by that word; used only when its symbol is in the company list, after the full names (a longer name, e.g. "reliance power", wins).
 ALIASES = {"reliance": "RELIANCE", "ril": "RELIANCE", "tvs": "TVSMOTOR", "tvs motors": "TVSMOTOR", "hul": "HINDUNILVR", "l&t": "LT", "larsen": "LT",
            "sbi": "SBIN", "airtel": "BHARTIARTL", "m&m": "M&M", "mahindra": "M&M", "infy": "INFY", "kotak": "KOTAKBANK", "maruti": "MARUTI",
-           "nestle": "NESTLEIND", "bajaj finance": "BAJFINANCE", "bajaj auto": "BAJAJ-AUTO", "hdfc bank": "HDFCBANK", "icici bank": "ICICIBANK",
+           "nestle": "NESTLEIND", "bajaj finance": "BAJFINANCE", "bajaj auto": "BAJAJ-AUTO", "hdfc bank": "HDFCBANK", "hcl tech": "HCLTECH", "hcltech": "HCLTECH", "icici bank": "ICICIBANK",
            "axis bank": "AXISBANK", "itc": "ITC", "tcs": "TCS", "wipro": "WIPRO", "ongc": "ONGC", "ntpc": "NTPC", "bel": "BEL", "hal": "HAL",
            "bhel": "BHEL", "irctc": "IRCTC", "zomato": "ETERNAL", "eternal": "ETERNAL", "paytm": "PAYTM", "nykaa": "NYKAA", "titan": "TITAN",
            "asian paints": "ASIANPAINT", "ultratech": "ULTRACEMCO", "jsw steel": "JSWSTEEL", "tata steel": "TATASTEEL", "tata motors": "TMCV",
@@ -188,7 +188,8 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
     for alias, sym in sorted(ALIASES.items(), key=lambda x: -len(x[0])):
         if len(found) >= limit:
             break
-        english = f" {alias} on " in exact or f" {alias} upon " in exact        # "reliance on imports" is the English word, not the company
+        english = " " not in alias and (f" {alias} on " in exact or f" {alias} upon " in exact)   # "reliance on imports" is the English word, not
+        #                                                       the company; a two-word name ("HCL Tech on growth") is never the English word
         if sym in symbols and sym not in found and not english and (f" {alias} " in exact or f" {alias} " in plural) and not any(alias in t for t in taken):
             found.append(sym)
             taken.append(alias)

@@ -141,7 +141,7 @@ async def summary_deep_writer(conn: Any) -> Dict[str, Any]:
                     "deep_auto_publish is off."}
 
 
-T.TASKS[D.TASK] = T.OffloadTask(
+T.register(T.OffloadTask(
     name=D.TASK, title="FinLit Learn deep reports written by the pipeline (A3-auto)",
     what="the deep reports' prose written by our own open model (Qwen3 4B, Apache-2.0) on a free machine around figures code fills from each "
          "fact file; checked again here, audited, and kept as versions (held, written or, with the switch on, published)",
@@ -151,4 +151,4 @@ T.TASKS[D.TASK] = T.OffloadTask(
     fallback_text="nothing: no model runs on the server; the docs wait for the next week's run and the published reports stay as they are",
     part=24, job="deep-auto", min_coverage=0.0, sla_h=8 * 24.0,
     every_h=6 * 24.0,
-    when="Sent on Saturday night (23:00 IST to 01:00 on Sunday) by the deep-auto job, once a week; the reports come back for Sunday")
+    when="Sent on Saturday night (23:00 IST to 01:00 on Sunday) by the deep-auto job, once a week; the reports come back for Sunday"))

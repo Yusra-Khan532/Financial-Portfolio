@@ -145,6 +145,12 @@ def run(task: str, runner: str, run_id: Optional[str] = None, skip_if_fresh_h: O
         post(base, key, task, rid, {"task": task, "runId": rid, "runner": runner, "status": "skipped"}, sleep=sleep)
         say("skipped", fresh=1, age_hours=float(age))
         return 0
+    if export.get("nothing"):
+        # the export says there is nothing to compute (own-writer: no packs yet): recorded as skipped, so it neither fails the run nor reads as
+        # fresh results (an empty "ok" would make the night's real run skip itself under --skip-if-fresh-hours)
+        post(base, key, task, rid, {"task": task, "runId": rid, "runner": runner, "status": "skipped", "error": str(export["nothing"])[:200]}, sleep=sleep)
+        say("skipped", nothing=1)
+        return 0
     say("export", symbols=len(export.get("closes") or {}), days=len(export.get("days") or []), factors=len(export.get("factors") or {}),
         packs=len(export.get("packs") or []), seconds=fetch_s)
     t1 = time.time()

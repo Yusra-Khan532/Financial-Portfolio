@@ -9,7 +9,8 @@ a measure FinLit does not record yet says so and why, never a guess:
   3. pagehit    page hit at 6: the weekly retrieval test (task #623, mf_meta run:eval-doc-search), the best way and each way's share
   4. h2h        head-to-head: the newest Iris set run (task #566, ask/irisjob.py public()), FinLit's passes against the other AI's on 6 Dec
   5. fresh      freshness: minutes from a filing reaching FinLit (feed_items.created_at) to its pages being searchable (document_pages.passages_at)
-  6. coverage   coverage: deep documents (Learn deep reports today; company documents are step A4) and the Learn pieces' companies
+  6. coverage   coverage: deep documents (Learn deep reports today; company documents are step A4) and the Learn pieces' companies; first
+                line: documents live and fresh by kind, each within its own refresh rule (UPGRADE-PLAN 5c, target 600 by 31 Jan 2027)
   7. cost       cost: rupees per fresh answer (ask_cost_log, at the FBIL reference rate) and the share of answers served without a model
   8. speed      speed: seconds to the first words of a fresh answer (ask_cost_log.first_seconds, since this task) and to the whole answer
   9. unanswered task #771 (plan B7, never a dead end): questions that ended with no answer (target 0), and every failure and fallback by reason
@@ -174,17 +175,37 @@ def pagehit_row(run: Optional[Dict[str, Any]]) -> Dict[str, Any]:
                str(run.get("at") or "")[:10] or None, src, {"best": best, "within6Pct": w, "modes": modes})
 
 
-def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any]) -> Dict[str, Any]:
-    """Measure 4: pub is ask/irisjob.py public(); baseline the 6 Dec counts of iris_h2h.json. Pure: tested."""
+def member_run_lines(runs: Sequence[Dict[str, Any]]) -> List[str]:
+    """Task #873: the owner's member runs after 6 Dec (iris_h2h.json 'runs'), one line each, as graded on the day. Pure: tested."""
+    out = []
+    for r in runs or []:
+        if r.get("date") == "2026-12-06":
+            continue                                          # the 6 Dec run is the baseline's own lines
+        fin, oth = r.get("finlit") or {}, r.get("iris") or {}
+        if "pass" in fin:
+            out.append(f"Member run {r['date']} ({r.get('set')}): FinLit {fin.get('pass')} pass, {fin.get('partial')} partial, {fin.get('fail')} fail; "
+                       f"the other AI {oth.get('pass')}, {oth.get('partial')}, {oth.get('fail')}.")
+        else:
+            keys = [k for k in ("answered", "figures", "sourced", "current") if k in fin]
+            out.append(f"Member run {r['date']} ({r.get('set')}), YES of {r.get('prompts')} on " + ", ".join(keys) + ": FinLit "
+                       + " / ".join(str(fin[k]) for k in keys) + "; the other AI " + " / ".join(str(oth.get(k)) for k in keys) + ".")
+    return out
+
+
+def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any], runs: Sequence[Dict[str, Any]] = ()) -> Dict[str, Any]:
+    """Measure 4: pub is ask/irisjob.py public(); baseline the 6 Dec counts of iris_h2h.json; runs its member runs since (task #873). Pure: tested."""
     src = "The head-to-head set (task #566), FinLit's answers judged against each prompt's pass rule"
     other = baseline.get("iris") or {}
     total = int(baseline.get("prompts") or 26)
     if not pub or not pub.get("run"):
-        return row("h2h", "not_measured", "No head-to-head run yet", [f"The other AI on {baseline.get('date')}: {other.get('pass')} passes of {total}."], None, src)
+        return row("h2h", "not_measured", "No head-to-head run yet",
+                   [f"The other AI on {baseline.get('date')}: {other.get('pass')} passes of {total}."] + member_run_lines(runs), None, src)
     now = (pub.get("totals") or {}).get("now") or {}
     bank = (pub.get("totals") or {}).get("bank") or {}
-    # B8 (task #799): the run also asks the question bank's prompts; the head-to-head counts only the Iris prompts
-    asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0))
+    m6 = (pub.get("totals") or {}).get("m6") or {}
+    # B8 (task #799): the run also asks the question bank's prompts; the head-to-head counts only the 6 Dec Iris prompts (task #873: and not the
+    # 20 Dec industry prompts, counted on their own line)
+    asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0) - int(m6.get("n") or 0))
     in_set = int((pub.get("set") or {}).get("prompts") or 0)
     lines = [f"FinLit now: {now.get('pass', 0)} pass, {now.get('partial', 0)} partial, {now.get('fail', 0)} fail of the {asked} prompts asked "
              f"(run {pub['run']['id']}, {str(pub['run'].get('finishedAt') or '')[:10]}).",
@@ -197,6 +218,11 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any]) -> Dict[str
         bn = bank.get("now") or {}
         lines.append(f"With them, {bank['n']} question-bank prompts (no Iris answer; same pass rule): {bn.get('pass', 0)} pass, "
                      f"{bn.get('partial', 0)} partial, {bn.get('fail', 0)} fail.")
+    if m6.get("n"):
+        mn, mb = m6.get("now") or {}, m6.get("baseline") or {}
+        lines.append(f"The 20 Dec industry prompts (task #873), {m6['n']} asked: {mn.get('pass', 0)} pass, {mn.get('partial', 0)} partial, "
+                     f"{mn.get('fail', 0)} fail (FinLit on 20 Dec: {mb.get('pass', 0)}, {mb.get('partial', 0)}, {mb.get('fail', 0)}).")
+    lines += member_run_lines(runs)
     passes = int(now.get("pass") or 0)
     if in_set >= total and asked >= total:
         status = "met" if passes > int(other.get("pass") or 0) else "short"
@@ -260,9 +286,49 @@ def fmt_minutes(m: Optional[float]) -> str:
     return f"{round(m / 1440, 1)} days"
 
 
+# UPGRADE-PLAN section 4 / 5c (the owner, 20 Dec 2026): documents live AND fresh, each kind within its own refresh rule, counted here and not
+# claimed. 600 by 31 Jan 2027 (the 227 industry reports and the top 500 company documents would pass it); about 2,500 once A4 covers every
+# listed company with data.
+DOCS_TARGET = 600
+DOCS_TARGET_BY = "31 Jan 2027"
+LEARN_SYNC_H = 30          # learn-docs re-syncs every Learn document nightly (its SLA, jobs/registry.py)
+COMPANY_DOC_H = 30         # company-docs rebuilds each company's document nightly (its SLA; STALE_HOURS 20 only makes it due again)
+DOC_KINDS: Tuple[Tuple[str, str, str], ...] = (
+    ("industry", "Industry deep reports", f"live with a current Full report, re-synced within {LEARN_SYNC_H} h, and no written figure moved "
+                                          "without a published rewrite"),
+    ("company", "Company documents (A4)", f"built within {COMPANY_DOC_H} h"),
+    ("economy", "Economy documents", f"live, re-synced within {LEARN_SYNC_H} h, and the macro job within its data window"),
+    ("index", "Index documents", f"live, re-synced within {LEARN_SYNC_H} h, and the indices job within its data window"),
+    ("tool", "Tool documents", f"live and re-synced within {LEARN_SYNC_H} h (their text changes with the tool)"),
+    ("scheme", "Scheme documents (A6)", "not built yet: the schemes table and tool exist, no document family"),
+    ("world", "World documents (A7)", "not built yet"),
+)
+
+
+def docs_live(counts: Dict[str, Optional[Dict[str, int]]]) -> Tuple[str, Dict[str, Any]]:
+    """The 5c measure: documents live and fresh, by kind. `counts[kind]` is {"live": n, "fresh": m}, or None for a kind not built (or a table not
+    there yet). Returns the coverage row's line and its numbers. Pure: tested."""
+    by_kind: Dict[str, Any] = {}
+    parts = []
+    for key, name, rule in DOC_KINDS:
+        c = counts.get(key)
+        if c is None:
+            by_kind[key] = {"live": None, "fresh": None, "rule": rule}
+            parts.append(f"{name}: not built yet")
+            continue
+        by_kind[key] = {"live": int(c.get("live") or 0), "fresh": int(c.get("fresh") or 0), "rule": rule}
+        parts.append(f"{name}: {by_kind[key]['fresh']} fresh of {by_kind[key]['live']} live")
+    fresh = sum(v["fresh"] or 0 for v in by_kind.values())
+    live = sum(v["live"] or 0 for v in by_kind.values())
+    line = (f"Documents live and fresh, each within its own refresh rule (UPGRADE-PLAN 5c): {fresh} of the target {DOCS_TARGET} by "
+            f"{DOCS_TARGET_BY}" + (" (met)" if fresh >= DOCS_TARGET else f" ({DOCS_TARGET - fresh} short)") + ". " + "; ".join(parts) + ".")
+    return line, {"fresh": fresh, "live": live, "target": DOCS_TARGET, "targetBy": DOCS_TARGET_BY, "met": fresh >= DOCS_TARGET, "byKind": by_kind}
+
+
 def coverage_row(deep_industries: int, full_industries: int, deep_companies: int, companies: Optional[int], piece_companies: Optional[int],
-                 aspects: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
-    """Measure 6. Pure: tested. `aspects` (task #777, plan A11): each deep document's aspect coverage (learn/aspects.py)."""
+                 aspects: Optional[List[Dict[str, Any]]] = None, docs: Optional[Dict[str, Optional[Dict[str, int]]]] = None) -> Dict[str, Any]:
+    """Measure 6. Pure: tested. `aspects` (task #777, plan A11): each deep document's aspect coverage (learn/aspects.py). `docs`: the 5c count of
+    documents live and fresh by kind (docs_live), when it could be read."""
     asp = aspects or []
     full_cov = sum(1 for a in asp if a.get("coverage_pct") == 100.0)
     gaps = sorted(asp, key=lambda a: a.get("coverage_pct") or 0)[:3]
@@ -273,11 +339,14 @@ def coverage_row(deep_industries: int, full_industries: int, deep_companies: int
              f"Companies with a deep document: {deep_companies}" + (f" of {companies} listed companies with data." if companies else ".") +
              " Company documents are step A4 of the plan.",
              f"Companies named in the Learn pieces FinLit AI searches: {piece_companies}." if piece_companies is not None else ""]
+    docs_line, docs_nums = docs_live(docs) if docs is not None else ("", None)
+    if docs_line:
+        lines.insert(0, docs_line)
     status = "met" if companies and deep_companies >= companies else "short"
     return row("coverage", status, f"{deep_companies} companies, {deep_industries} industries with a deep document", lines, None,
                "The Learn library (deep reports, docs/learn-deep) and its AI pieces",
                {"deepIndustries": deep_industries, "fullIndustries": full_industries, "deepCompanies": deep_companies, "companies": companies,
-                "pieceCompanies": piece_companies, "aspects": asp})
+                "pieceCompanies": piece_companies, "aspects": asp, **({"docsLiveFresh": docs_nums} if docs_nums else {})})
 
 
 def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_day: Optional[str], served: Dict[str, int], served_days: int) -> Dict[str, Any]:
@@ -495,7 +564,51 @@ async def _coverage(conn) -> Tuple[int, int, int, Optional[int], Optional[int]]:
     pieces = None
     if await conn.fetchval("SELECT to_regclass('ai_piece') IS NOT NULL"):
         pieces = await conn.fetchval("SELECT count(DISTINCT s) FROM ai_piece, unnest(symbols) AS s")
-    return deep, int(full), 0, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
+    docs = 0
+    if await conn.fetchval("SELECT to_regclass('company_docs') IS NOT NULL"):     # task #807 (A4): one document per listed company
+        docs = int(await conn.fetchval("SELECT count(*) FROM company_docs") or 0)
+    return deep, int(full), docs, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
+
+
+async def _docs_live(conn) -> Dict[str, Optional[Dict[str, int]]]:
+    """The 5c counts (docs_live), read-only: each kind's live documents and those fresh within its own rule. A table not there yet reads as
+    None (not built)."""
+    from ..learn import pack
+    from . import coverage as cov
+    async def has(t: str) -> bool:
+        return bool(await conn.fetchval("SELECT to_regclass($1) IS NOT NULL", t))
+    out: Dict[str, Optional[Dict[str, int]]] = {"scheme": None, "world": None}       # no document family yet (A6, A7)
+    if await has("doc"):
+        # fresh: re-synced within LEARN_SYNC_H, and no written figure moved (doc_facts) without a published rewrite since (doc_rewrite)
+        r = await conn.fetchrow(
+            "SELECT count(*) AS live, count(*) FILTER (WHERE d.updated_at > now() - make_interval(hours => $2) AND NOT EXISTS ("
+            "SELECT 1 FROM doc_facts f WHERE f.doc_id = d.doc_id AND f.moved_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM doc_rewrite r "
+            "WHERE r.doc_id = f.doc_id AND r.status = 'published' AND r.published_at >= f.moved_at))) AS fresh FROM doc d "
+            "WHERE d.doc_id = ANY($1::text[]) AND d.status = 'live' AND d.has_full_report AND EXISTS (SELECT 1 FROM doc_section s "
+            "WHERE s.doc_id = d.doc_id AND s.view = 'full' AND s.is_current AND NOT s.held)", list(pack.deep_ids()), LEARN_SYNC_H)
+        out["industry"] = {"live": int(r["live"]), "fresh": int(r["fresh"])}
+        windows = {f.key: f.fresh_hours for f in cov.FAMILIES}
+        runs = await cov._runs(conn, ["macro", "indices"])
+        now = datetime.now(timezone.utc)
+        for kind, fam, job in (("economy", "B", "macro"), ("index", "C", "indices"), ("tool", "D", None)):
+            r = await conn.fetchrow("SELECT count(*) AS live, count(*) FILTER (WHERE d.updated_at > now() - make_interval(hours => $2)) AS fresh "
+                                    "FROM doc d WHERE d.family = $1 AND d.status = 'live'", fam, LEARN_SYNC_H)
+            fresh = int(r["fresh"])
+            if job:                      # the data behind the document must be inside its own window too (ask/coverage.py)
+                at = runs.get(job)
+                hours = windows.get("economy" if job == "macro" else "indices", 36.0)
+                if at is None or (now - at).total_seconds() > hours * 3600:
+                    fresh = 0
+            out[kind] = {"live": int(r["live"]), "fresh": fresh}
+    else:
+        out.update({"industry": None, "economy": None, "index": None, "tool": None})
+    if await has("company_docs"):
+        r = await conn.fetchrow("SELECT count(*) AS live, count(*) FILTER (WHERE built_at > now() - make_interval(hours => $1)) AS fresh "
+                                "FROM company_docs", COMPANY_DOC_H)
+        out["company"] = {"live": int(r["live"]), "fresh": int(r["fresh"])}
+    else:
+        out["company"] = None
+    return out
 
 
 async def _costs(conn, today: date) -> Tuple[int, float, List[float], List[float]]:
@@ -550,7 +663,7 @@ async def build(app) -> Dict[str, Any]:
 
     async def m_h2h() -> Dict[str, Any]:
         from . import irischeck, irisjob
-        return h2h_row(await irisjob.public(store.pool), irischeck.data()["baseline"])
+        return h2h_row(await irisjob.public(store.pool), irischeck.data()["baseline"], irischeck.data().get("runs") or [])
 
     async def m_fresh() -> Dict[str, Any]:
         async with store.pool.acquire() as conn:
@@ -559,7 +672,12 @@ async def build(app) -> Dict[str, Any]:
 
     async def m_coverage() -> Dict[str, Any]:
         async with store.pool.acquire() as conn:
-            return coverage_row(*await _coverage(conn), aspects=deep_aspects())
+            try:
+                docs = await _docs_live(conn)
+            except Exception:   # noqa: BLE001  the 5c count is one line of the row: a fault leaves it out, never the row
+                log.warning("scorecard: the documents live and fresh count could not be read", exc_info=True)
+                docs = None
+            return coverage_row(*await _coverage(conn), aspects=deep_aspects(), docs=docs)
 
     costs: Dict[str, Any] = {}
 

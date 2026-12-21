@@ -164,6 +164,8 @@ SECTIONS = {   # name -> (route, what it is)
     "forecast": ("/api/outlook/{s}", "FinLit's profit and revenue forecasting for the company (Platinum)"),
     "macro_outlook": ("/api/stocks/{s}/macro-outlook", "how the economy's signals bear on the company's sector"),
     "trading_facts": ("/api/stocks/{s}/trading", "F&O lot size, margin trading eligibility, circuit limits, surveillance"),
+    "promises": ("/api/stocks/{s}/promises", "what management said in its calls (guidance, margins), each quoted with its page and date, beside what the company "
+                 "reported next: in line, above, below, not reported yet or not measured (task #839)"),
 }
 
 
@@ -219,8 +221,13 @@ DOING = {"search_documents": "Searching the company documents", "search_stocks":
 
 # The web, for what FinLit's data does not hold (founder, 18 Nov 2026: answer every question, as Claude does, in a few simple lines). Run by the provider;
 # at most two searches an answer keeps it fast and its cost small, and the location makes results Indian first.
+# Task #867 (point 4, the owner's member run of 20 Dec 2026): an answer cited "UltraTech presentation, via Multibagg". FinLit never takes a text, a
+# table or a figure from a competitor, and never cites one: the web search never reads a competitor's site (one fixed list, so the tool list stays
+# byte for byte the same for every question), and shape.competitors() takes any competitor credit or link out of every answer, whichever engine
+# wrote it. Add a domain here (and its name to shape.COMPETITOR_NAMES) to keep another competitor out.
+COMPETITOR_DOMAINS = ["multibagg.ai", "multibagg.com", "multibagg.in"]
 WEB_SEARCH = {"type": "web_search_20250305", "name": "web_search", "max_uses": 2,
-              "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}}
+              "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}, "blocked_domains": COMPETITOR_DOMAINS}
 
 
 def definitions(world: Optional[bool] = None) -> List[Dict[str, Any]]:
