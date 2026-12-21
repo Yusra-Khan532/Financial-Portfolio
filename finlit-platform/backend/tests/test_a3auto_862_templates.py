@@ -276,3 +276,15 @@ def test_the_skeleton_script_writes_the_writers_brief_and_the_facts_only_report(
     assert "Never type a digit" in b["rules"]
     doc = json.loads((tmp_path / f"{doc_id}.facts-only.json").read_text(encoding="utf-8"))
     assert doc["writer"] == {"by": "a3-auto", "held": sorted(s["id"] for s in b["slots"])}
+
+
+def test_a_long_paragraph_is_split_at_its_sentence_breaks_and_a_handles_dots_never_split_it():
+    from finlit.learn.autowrite.handles import split_long
+    long = " ".join(f"Sentence {{{{g.pe}}}} number {i} with several more words in it to make it long." for i in range(12))
+    parts = split_long(long, 40)
+    assert len(parts) > 1 and all(len(p.split()) <= 40 for p in parts)
+    assert " ".join(parts) == long                                     # nothing lost, nothing changed
+    assert all(p.count("{{") == p.count("}}") for p in parts)          # a handle is never cut
+    assert split_long("Short one. Another.", 40) == ["Short one. Another."]
+    one = "word " * 90 + "end."
+    assert split_long(one, 40) == [one]                                 # a single longer sentence stays whole

@@ -1,0 +1,120 @@
+"""Task #890 (FinLit AI A14, UPGRADE-PLAN.md layer L4, step b): the Key highlights box at the top of a deep report, built by code from the figures
+FinLit keeps for the report. No model writes it and nothing is estimated.
+
+Five to seven figures, each with its period and source, from two stores the nightly learn-docs run already fills:
+  - `doc_figures` (learn/figures.py): how many listed companies, their market value together, the five largest's share, the median P/E on the
+    report's own basis (last four quarters' profit attributable to shareholders), how many rose over a year, and, for lenders, how many trade
+    below book value. Prices of the figures' date.
+  - `doc_facts` (learn/nightfacts.py): the latest quarter's summed revenue (a bank's: interest earned) and net profit of the largest companies with
+    five quarters, each against the same quarter a year earlier.
+A figure a store does not hold is left out; the box needs at least five, else it is not shown (the written Key highlights section stays the
+report's summary). Describes, never advises.
+"""
+from __future__ import annotations
+
+import logging
+from typing import Any, Dict, List, Optional
+
+from . import figures, measures, pack
+
+log = logging.getLogger(__name__)
+
+MIN_ITEMS, MAX_ITEMS = 5, 7
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+SRC_VALUE = figures.SOURCE
+SRC_RESULTS = "FinLit data: each company's quarterly results as filed with the exchanges (consolidated where filed)"
+
+
+def _n(v: Any) -> Optional[float]:
+    try:
+        return None if v is None or isinstance(v, bool) else float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def quarter_words(q: str) -> str:
+    """'Sep 2026' (the quarter's last month) as 'Jul–Sep 2026'; anything else as it is."""
+    parts = (q or "").split()
+    if len(parts) != 2 or parts[0] not in MONTHS:
+        return q or ""
+    i = MONTHS.index(parts[0])
+    first = MONTHS[(i - 2) % 12]
+    year = int(parts[1]) - (1 if i < 2 else 0) if parts[1].isdigit() else parts[1]
+    return f"{first}–{parts[0]} {parts[1]}" if i >= 2 else f"{first} {year}–{parts[0]} {parts[1]}"
+
+
+def day_words(iso: Optional[str]) -> str:
+    """'17 Dec 2026' from '2026-12-17'."""
+    if not iso or len(iso) < 10:
+        return iso or ""
+    y, m, d = iso[:10].split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+
+def _pct(a: Optional[float], b: Optional[float]) -> Optional[float]:
+    return round(100 * (a / b - 1), 1) if a is not None and b and b > 0 else None
+
+
+def _signed(p: float) -> str:
+    return f"+{p:.1f}%" if p >= 0 else f"−{abs(p):.1f}%"
+
+
+def build(figs: Optional[Dict[str, Any]], facts: Optional[Dict[str, Any]], lender: str = "") -> List[Dict[str, Any]]:
+    """The box's items in reading order: {key, label, value, period, source}. `lender`: "all" (every company reports as a lender), "some" (a
+    mixed group) or ""."""
+    g = (figs or {}).get("group") or {}
+    on = day_words((figs or {}).get("as_of"))
+    prices = f"Prices of {on}" if on else "Latest prices"
+    items: List[Dict[str, Any]] = []
+
+    def add(key: str, label: str, value: str, period: str, source: str) -> None:
+        items.append({"key": key, "label": label, "value": value, "period": period, "source": source})
+
+    n, total = g.get("companies"), _n(g.get("total_value_cr"))
+    if n and total:
+        add("size", "Listed companies and their market value", f"{n} companies, ₹{figures.inr(total)} Cr", prices, SRC_VALUE)
+    if _n(g.get("top5_share_pct")) is not None:
+        add("top5", "Share of that value with the five largest", f"{_n(g['top5_share_pct']):.1f}%", prices, SRC_VALUE)
+
+    qs = (facts or {}).get("quarter_sums") or {}
+    qp = qs.get("quarters") or []
+    if len(qp) == 5:
+        first = "Interest earned" if lender == "all" else "Revenue"
+        k = qs.get("companies")
+        for key, label, series in (("revenue", f"{first} in the latest quarter", qs.get("revenue")), ("profit", "Net profit in the latest quarter", qs.get("net_profit"))):
+            v = series or []
+            if len(v) == 5 and _n(v[-1]) is not None:
+                yoy = _pct(_n(v[-1]), _n(v[0]))
+                value = f"₹{figures.inr(_n(v[-1]))} Cr" + (f", {_signed(yoy)} on a year earlier" if yoy is not None else "")
+                add(key, label, value, f"{quarter_words(qp[-1])}, the {k} largest with five quarters of results", SRC_RESULTS)
+
+    pe, with_pe = _n(g.get("median_pe_ttm")), g.get("with_pe_ttm")
+    if pe is not None and with_pe:
+        add("pe", "Median P/E (last four quarters' profit attributable to shareholders)", f"{pe:.1f}×", f"{prices}, {with_pe} companies with four quarters and a profit", SRC_VALUE)
+    rose, of = g.get("rose_1y"), g.get("with_return_1y")
+    if rose is not None and of:
+        add("rose", "Companies whose share price rose over the past year", f"{rose} of {of}", f"Year to {on}, companies worth ₹100 Cr or more" if on else "Past year", SRC_VALUE)
+    below, with_pb = g.get("below_book"), g.get("with_pb")
+    if lender and below is not None and with_pb:
+        add("book", "Companies trading below their book value", f"{below} of {with_pb}", prices, SRC_VALUE)
+    return items[:MAX_ITEMS] if len(items) >= MIN_ITEMS else []
+
+
+async def for_doc(conn, d: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """{"items": [...], "as_of": date of the figures} for a deep report, else None. Never raises."""
+    doc_id = d.get("doc_id") or ""
+    if doc_id not in pack.deep_ids():
+        return None
+    from .. import jsonx
+    try:
+        figs = await figures.read(conn, doc_id)
+        raw = await conn.fetchval("SELECT facts FROM doc_facts WHERE doc_id = $1", doc_id)
+        facts = (jsonx.loads(raw) if isinstance(raw, (str, bytes)) else raw) if raw is not None else None
+    except Exception:
+        log.exception("key highlights: %s not read", doc_id)
+        return None
+    m = (facts or {}).get("measures") or {}
+    industry = d.get("industry") or d.get("name") or ""
+    lender = "all" if (measures.is_lender(industry) or str(m.get("revenue", "")).startswith("interest earned")) else "some" if "lender" in m else ""
+    items = build(figs, facts, lender)
+    return {"items": items, "as_of": (figs or {}).get("as_of")} if items else None

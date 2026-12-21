@@ -127,16 +127,37 @@ def audit_numbers(doc: Dict[str, Any], facts: Any) -> List[str]:
     return bad
 
 
-def site_checks(doc: Dict[str, Any]) -> List[str]:
+def site_checks(doc: Dict[str, Any], facts: Any = None) -> List[str]:
+    """The site's pre-publish checks. Task #810: a link to an unlisted company's own site (its annual report, `site` in the unlisted file)
+    is its source by the rules of task #792, not a warning."""
+    from finlit.learn import unlisted as _u
+    own = {_u._host(c.get("site") or "") for c in ((facts or {}).get("unlisted") or {}).get("companies") or [] if c.get("site")}
     out = []
     for s in doc["sections"]:
         sec = dict(s, body_html=sanitize.clean(s.get("body_html") or ""), lead=sanitize.clean(s.get("lead") or ""))
         for i in checks.run_section(doc["doc_id"], sec):
+            m = re.search(r"official source: ([A-Za-z0-9.-]+)", i.what) if i.rule == "official_source" else None
+            if m and _u._on(m.group(1).lower().removeprefix("www."), tuple(h for h in own if h)):     # its own site or a part of it
+                continue
             out.append(f"{i.level}: {i.where}: {i.what} [{i.rule}]")
     return out
 
 
-def depth(doc: Dict[str, Any]) -> List[str]:
+def names_another_site(text: str, facts: Any = None) -> bool:
+    """A banned name (another site or its labels) in the text. A listed company of the group whose name only begins like one (IRIS RegTech
+    Solutions, Iris Clothings: their first two words begin the name as the fact file holds it) is a company, not that site (task #869, for
+    A3-odd's Software Products and Garments reports). Pure: tested."""
+    listed = [re.findall(r"[a-z0-9&]+", re.sub(r"\s+(ltd|limited)\.?$", "", str(c.get("name") or ""), flags=re.IGNORECASE).lower())
+              for c in (facts or {}).get("companies") or []]
+    plain = re.sub(r"<[^>]+>", " ", text or "")        # the words as read (a link's address is a stock symbol, not a site)
+    for m in BANNED_NAMES.finditer(plain):
+        after = re.findall(r"[a-z0-9&]+", plain[m.start():m.start() + 160].lower())
+        if not any(len(n) >= 2 and after[:2] == n[:2] for n in listed):
+            return True
+    return False
+
+
+def depth(doc: Dict[str, Any], facts: Any = None) -> List[str]:
     out = []
     keys = [s["key"] for s in doc["sections"]]
     out += [f"missing section {k}" for k in REQUIRED if k not in keys]
@@ -152,7 +173,7 @@ def depth(doc: Dict[str, Any]) -> List[str]:
         if need and have < need:
             out.append(f"{s['key']}: {have} words of prose (at least {need})")
     for s in doc["sections"]:
-        if BANNED_NAMES.search((s.get("body_html") or "") + (s.get("lead") or "")):
+        if names_another_site((s.get("body_html") or "") + " " + (s.get("lead") or ""), facts):
             out.append(f"{s['key']}: names another site or its labels")
     return out
 
@@ -188,7 +209,13 @@ SENTENCE = re.compile(r"(?:[^.!?]|[.!?](?=\d))+(?:[.!?](?!\d)|$)")       # a dec
 
 GENERIC = {"india", "indian", "state", "bank", "union", "central", "national", "global", "first", "united", "the", "small", "punjab", "western",
            "eastern", "southern", "northern", "hindustan", "bharat", "national", "power", "infra", "cement", "motors", "auto", "tech", "software",
-           "worth"}      # task #776: "Worth ₹… it trades at …" is not Worth Peripherals
+           "worth",      # task #776: "Worth ₹… it trades at …" is not Worth Peripherals
+           # A3 batch 1 (18 Dec 2026): ordinary words of a Finance, Capital Markets, Retailing or Electrical heading ("Investment" read as The
+           # Investment Trust of India)
+           "investment", "investments", "finance", "financial", "capital", "housing", "credit", "securities", "asset", "money", "fund", "home",
+           "general", "insurance", "energy", "electric", "electricals", "retail", "consumer", "paints", "industries", "holdings", "ventures",
+           "enterprises", "trust", "cables", "wires", "systems", "services",
+           "share"}      # task #824: "share" of value is not Share India Securities
 
 
 def _short(name: str) -> str:
@@ -394,6 +421,70 @@ def frozen_dates(doc: Dict[str, Any]) -> List[str]:
             for s in doc["sections"] if re.search(r'prices of <span class="lv"', (s.get("lead") or "") + (s.get("body_html") or ""))]
 
 
+# Task #869 (the owner's run of 20 Dec 2026: the Pharma report showed two median P/Es for the same 43 companies, 42.1x and 34.3x): a group median
+# that is live somewhere in a report (filled every night) must not also be written as a fixed figure of the same day elsewhere, or the night's fill
+# and the fixed copy disagree on the page. A sentence that keeps a ranking as written and also quotes the median must be split: the ranking stays
+# dated, the median is marked. A median of another source and another day, named with its date, is allowed.
+TWIN_MEASURES = {"median_pe_ttm": r"P/E", "median_pb": r"P/B", "median_dividend_yield": r"dividend yield", "median_return_1y": r"(?:one-year|1-year|year's) (?:return|move)"}
+_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+                                         "eighteen nineteen twenty".split())}
+_DAY = re.compile(r"\b(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d)\b")
+
+
+def frozen_twins(doc: Dict[str, Any], facts: Any) -> List[str]:
+    every = "".join((s.get("lead") or "") + (s.get("body_html") or "") for s in doc["sections"])
+    live = {k for k in TWIN_MEASURES if f'data-lv="a:{k}:' in every}
+    if not live:
+        return []
+    asof = str(facts.get("as_of") or "")[:10]
+    fact_day = None
+    if asof:
+        from datetime import date
+        d = date.fromisoformat(asof)
+        fact_day = f"{d.day} {d.strftime('%b')} {d.year}"
+    agg = facts.get("aggregate") or {}
+    same = {k: {float(v.replace(",", "")) for v in re.findall(rf'data-lv="a:{k}:[^"]*">([\d,.]+)<', every)} |
+               ({float(agg[k])} if isinstance(agg.get(k), (int, float)) else set()) for k in live}     # the live median as written, and the fact file's
+    groups = {agg.get(k) for k in ("with_pe_ttm", "with_pe", "companies_100cr_plus", "with_return_1y", "companies")} - {None}
+    out = []
+    for s in doc["sections"]:
+        for fld in ("lead", "body_html"):
+            h = re.sub(r"<table[\s\S]*?</table>", " ", s.get(fld) or "")                       # tables: their cells are checked by the live marks
+            fixed = text_of(re.sub(r'<span class="lv"[^>]*>[^<]*</span>', " # ", h))           # the text with every live figure taken out
+            for sent in re.split(r"(?<=[.;])\s+", fixed):
+                days = _DAY.findall(sent)
+                if days and fact_day and fact_day not in days:
+                    continue                                    # another day's figure, named with its date
+                counts = {int(c) if c.isdigit() else _WORDS[c.lower()] for c in
+                          re.findall(rf"\b(\d{{1,4}}|{'|'.join(_WORDS)})\s+(?:[\w&,'-]+\s+){{0,5}}?(?:companies|with|exchanges|banks|lenders|makers|insurers)\b", sent, re.I)}
+                if counts and groups and not counts & groups:
+                    continue                                    # the median of another group (a part of the industry), named with its count
+                for k in [x for x in TWIN_MEASURES if x in live]:
+                    m, num = TWIN_MEASURES[k], r"(\d[\d,]*(?:\.\d+)?)\s*(?:×|%|x\b)"
+                    hit = re.search(rf"\bmedian\s+(?:{m})\b[^.;\d#]{{0,25}}{num}", sent, re.I) or \
+                        re.search(rf"(?:{m})[^;#]{{0,80}}?\bmedian\b(?:\s+of)?\s+{num}", sent, re.I)
+                    if hit and any(abs(float(hit.group(1).replace(",", "")) - v) < 0.051 for v in same[k]):   # the same median, written again
+                        out.append(f"{s['key']}{'/lead' if fld == 'lead' else ''}: a fixed copy of the live {k} («{sent[:90]}»): mark it, or split the "
+                                   "sentence so the ranking stays dated and the median is live (task #869)")
+                        break
+    return out
+
+
+# Task #869 (the owner's run of 20 Dec 2026 read "RBI raised the repo rate by 0.5 points to . reprice first"): a figure missing from a sentence
+# shows as a word that needs a number followed by punctuation. Every section's text (as a reader sees it, tables included) is checked.
+_MISSING = re.compile(r"\b(?:to|by|of|at|from|was|were|is|are|rose|fell)\s+[.,;:)]", re.I)
+
+
+def missing_figures(doc: Dict[str, Any]) -> List[str]:
+    out = []
+    for s in doc["sections"]:
+        for fld in ("lead", "body_html"):
+            t = text_of(s.get(fld) or "")
+            for m in _MISSING.finditer(t):
+                out.append(f"{s['key']}{'/lead' if fld == 'lead' else ''}: a figure is missing: «{t[max(0, m.start() - 60):m.end() + 20]}» (task #869)")
+    return out
+
+
 DEEP_KEYS = {"overview", "demand", "money", "quarter", "peer", "profit", "bs", "drivers", "policy", "val", "risk", "watch", "cos", "meth"}
 
 
@@ -439,20 +530,152 @@ def _rows_html(table_html: str) -> List[str]:
     return re.findall(r"<tr[\s\S]*?</tr>", table_html)
 
 
+# ---------------------------------------------------------------------------------------------- task #872: the faults of the 20 Dec member run
+MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
+_EMPTY_FIGURE = re.compile(r"\b(?:at|of|to|was|is|were|by|from|against|stood at|rose to|fell to|reached|worth|about|nearly)\s+(?:₹\s*(?:Cr|crore|lakh)\b(?!\s*[(=])|%|×|₹\s*(?=[,.;)]|\s(?:in|and|for|from)\b))"
+                           r"|\(\s*(?:%|×|₹\s*Cr)\s*\)|\b(?:P/E|P/B|EV/EBITDA) of\s*(?:×|x\b|,|\.|;)")
+_VAL_WORDS = re.compile(r"\b(over-?valued|under-?valued|fairly valued|attractively valued|(?:looks|appears|seems|trades?|trading)\s+(?:cheap|expensive|rich)\b"
+                         r"|cheap(?:er)?\s+(?:stocks?|shares?|valuations?)|(?:rich|stretched|attractive|undemanding|demanding|compelling)\s+valuations?"
+                         r"|fair value of (?:the|its) (?:stock|shares?)|(?:upside|downside) (?:of|potential))\b", re.I)
+_BANK_KPI_ZERO = re.compile(r"\b(GNPA|NNPA|gross NPA|net NPA|CASA|NIM|net interest margin|PCR|provision coverage|CRAR|capital adequacy)\b[^.<]{0,60}?(?<![\d.])0\.0+\s*%", re.I)
+_EBIT = re.compile(r"\bEBIT\b(?!DA)[^.<]{0,40}?₹\s?([\d,]+(?:\.\d+)?)")
+_EBITDA = re.compile(r"\bEBITDA\b[^.<]{0,40}?₹\s?([\d,]+(?:\.\d+)?)")
+COMPETITORS = ("multibagg.ai", "multibagg.com", "screener.in", "trendlyne.com", "tickertape.in", "moneycontrol.com", "valueresearchonline.com",
+               "marketsmojo.com", "stockedge.com", "simplywall.st", "tijorifinance.com", "finology.in", "stockanalysis.com", "morningstar.in")
+_DATED = re.compile(r"\b(?:19|20)\d\d\b|\bFY\s?\d\d|\b" + MONTH + r"\b|\bQ[1-4]\b", re.I)
+
+
+def _num(t: str) -> float:
+    return float(t.replace(",", ""))
+
+
+def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
+    """Task #872 (the owner's member run of 20 Dec 2026, parts M1-M8: every fault seen on either site becomes a check, so no FinLit report
+    repeats it). Errors and warnings:
+      - a figure whose number is missing in its sentence ("₹ Cr", " %", "at ×");
+      - one live figure written two ways (the same mark with two different texts);
+      - the report's date is not its fact file's date; a report older than 90 days (warning: refresh it);
+      - the quarter section does not name the fact file's latest quarter;
+      - a bank KPI of 0.0% (a bank that files the measure never reports zero);
+      - a table's Total row whose parts do not add up;
+      - EBIT above EBITDA in one sentence without the other-income note;
+      - a source in the method with no date;
+      - valuation labels ("overvalued", "looks cheap", "upside of"): describe, never advise;
+      - a competitor's site as a source (FinLit's figures come only from its own data, filings and official sources).
+    Bank revenue labels, profit and P/E bases and the split's sums are checked by bases() and bases_rest()."""
+    errs: List[str] = []
+    warns: List[str] = []
+    marks: Dict[str, Set[str]] = {}
+    for s in doc["sections"]:
+        key = s["key"]
+        for part in ("lead", "body_html"):
+            h = s.get(part) or ""
+            t = text_of(h)
+            prose = text_of(re.sub(r"<table[\s\S]*?</table>", " ", h))      # a table header "₹ Cr" names its unit, not a missing figure
+            for m in _EMPTY_FIGURE.finditer(prose):
+                ctx = prose[max(0, m.start() - 40): m.end() + 30]
+                errs.append(f"{key} {part}: a figure with its number missing: …{ctx}…")
+            for host in re.findall(r'href="https?://(?:www\.)?([^/"]+)', h):
+                if any(host == c or host.endswith("." + c) for c in COMPETITORS):
+                    errs.append(f"{key} {part}: a competitor as a source ({host}): FinLit's figures come only from its own data, filings and official sources")
+            for m in _VAL_WORDS.finditer(t):
+                errs.append(f"{key} {part}: a valuation label ({m.group(0)!r}): describe the multiple and its comparison, never a verdict")
+            for m in _BANK_KPI_ZERO.finditer(t):
+                errs.append(f"{key} {part}: a bank measure reads 0.0% ({m.group(0)[:80]!r}): a bank that files it never reports zero; give the filed figure or say it is not held")
+            for sent in re.split(r"(?<=[.;])\s", t):
+                a, b = _EBIT.search(sent), _EBITDA.search(sent)
+                if a and b and _num(a.group(1)) > _num(b.group(1)) and "other income" not in sent.lower():
+                    errs.append(f"{key} {part}: EBIT above EBITDA without the other-income note: {sent[:160]}")
+            for m in re.finditer(r'<span class="lv" data-lv="([^"]+)">([^<]*)</span>', h):
+                if m.group(1) != "d" and not m.group(1).startswith("w:"):
+                    marks.setdefault(m.group(1), set()).add(m.group(2).strip())
+    for k, texts in marks.items():
+        if len(texts) > 1:
+            errs.append(f"one figure written two ways: {k} reads {sorted(texts)}")
+    for s in doc["sections"]:
+        for tbl in _tables(s.get("body_html") or ""):
+            errs += [f"{s['key']}: {e}" for e in _total_rows(tbl)]
+    # dates
+    if facts and doc.get("as_of") and facts.get("as_of") and str(doc["as_of"])[:10] != str(facts["as_of"])[:10]:
+        errs.append(f"the report's date {doc['as_of']} is not its fact file's date {facts['as_of']}")
+    try:
+        from datetime import date
+        age = (date.today() - date.fromisoformat(str(doc.get("as_of"))[:10])).days
+        if age > 90:
+            warns.append(f"warn: the report is {age} days old (dated {doc['as_of']}): refresh it (STANDARD.md: one date, the figures' own)")
+    except ValueError:
+        pass
+    latest = None
+    for r in (facts or {}).get("results_top") or []:
+        if r.get("quarters"):
+            latest = r["quarters"][-1]
+            break
+    q = next((x for x in doc["sections"] if x["key"] == "quarter"), None)
+    if latest and q:
+        m = re.match(r"(Mar|Jun|Sep|Dec) (\d{4})", latest)
+        if m:
+            first = {"Mar": "Jan", "Jun": "Apr", "Sep": "Jul", "Dec": "Oct"}[m.group(1)]
+            label = re.compile(first + r"\s*[–-]\s*" + m.group(1) + r"\s+" + m.group(2))
+            qt = text_of((q.get("lead") or "") + " " + (q.get("body_html") or ""))
+            if not label.search(qt):
+                errs.append(f"quarter: does not name the fact file's latest quarter ({first}–{m.group(1)} {m.group(2)})")
+    # sources carry a date
+    meth = next((x for x in doc["sections"] if x["key"] == "meth"), None)
+    if meth:
+        for li in re.findall(r"<li>([\s\S]*?)</li>", meth.get("body_html") or ""):
+            if 'href="http' in li and not _DATED.search(text_of(li)):
+                errs.append(f"meth: a source with no date: {text_of(li)[:140]}")
+    return errs, warns
+
+
+def _total_rows(tbl: List[List[str]]) -> List[str]:
+    """A table whose last row is its Total: each plain additive column (counts, ₹ values, shares) adds up to it, within rounding."""
+    if len(tbl) < 3 or not tbl[-1] or not re.match(r"^total\s*(?:$|[,(:])", tbl[-1][0].strip(), re.I):    # "Total", "Total, 12 without X"; never "Total assets" (a balance-sheet line)
+        return []
+    head = [h.lower() for h in tbl[0]]
+    body = tbl[1:-1]
+    left_out = re.search(r"\b(?:without|excluding|less)\s+(.+)$", tbl[-1][0], re.I)    # "Total, 12 without Chennai Petroleum"
+    if left_out:
+        names = [n.strip().lower() for n in re.split(r",| and ", left_out.group(1)) if n.strip()]
+        body = [r for r in body if not any(n in r[0].lower() for n in names)]
+    out = []
+    for j in range(1, len(tbl[-1])):
+        h = head[j] if j < len(head) else ""
+        if re.search(r"median|p/e|p/b|margin|growth|yoy|cagr|return|change|roe|roce|yield|×|per |average|ratio|rate", h):
+            continue
+        cells = [row[j] if j < len(row) else "" for row in body]
+        tot = tbl[-1][j] if j < len(tbl[-1]) else ""
+        pat = re.compile(r"^[₹\s]*(-?[\d,]+(?:\.\d+)?)\s*(%|Cr)?$")
+        mt = pat.match(tot.replace("−", "-"))
+        ms = [pat.match(c.replace("−", "-")) for c in cells]
+        if not mt or not all(ms):
+            continue
+        total, parts = _num(mt.group(1)), sum(_num(x.group(1)) for x in ms)
+        if mt.group(2) == "%" or any(x.group(2) == "%" for x in ms):
+            continue                                    # a share or a margin: a Total row's share is its own ratio, not a sum
+        tol = max(1.0, 0.002 * abs(total)) + 0.5 * len(cells) * (0 if float(total).is_integer() else 0.1)
+        if abs(parts - total) > tol:
+            out.append(f"a Total row that its parts do not add up to: column '{tbl[0][j] if j < len(tbl[0]) else j}' sums to {parts:,.1f}, the Total says {tot}")
+    return out
+
+
 def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Dict[str, int]]:
     doc = json.loads(report.read_text(encoding="utf-8"))
     facts_path = facts_path or (Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts" / f"{doc['doc_id']}.json")
     facts = json.loads(facts_path.read_text(encoding="utf-8"))
     errors, warns = [], []
-    for line in site_checks(doc):
+    for line in site_checks(doc, facts):
         (errors if line.startswith("error") else warns).append(line)
-    errors += depth(doc)
+    errors += depth(doc, facts)
     errors += circular(doc, facts)
     errors += audit_numbers(doc, facts)
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
-    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + unlisted_rules(doc, facts)
+    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + unlisted_rules(doc, facts) + frozen_twins(doc, facts) + missing_figures(doc)
     warns += depth_warnings(doc, facts)
+    f_errors, f_warns = faults(doc, facts)        # task #872
+    errors += f_errors
+    warns += f_warns
     from finlit.learn import aspects        # task #777 (plan A11): every applicable aspect accounted for, with its evidence or its reason
     a_errors, cov = aspects.of_doc(doc)
     errors += a_errors
@@ -460,7 +683,8 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
         warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
     stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
              "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"]),
-             "aspects": f"{cov['covered']} of {cov['applicable']} covered ({cov['coverage_pct']}%), no data: {len(cov['no_data'])}"}
+             "aspects": f"{cov['covered']} of {cov['applicable']} covered ({cov['coverage_pct']}%), no data: {len(cov['no_data'])}"
+                        + (f"; standard {cov['standard']}, owes standard 2: {', '.join(cov['owes_standard_2'])}" if cov.get("owes_standard_2") else "")}
     return errors, warns, stats
 
 

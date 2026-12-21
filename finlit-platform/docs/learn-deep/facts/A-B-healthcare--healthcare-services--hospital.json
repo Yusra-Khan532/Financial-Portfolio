@@ -1,0 +1,4694 @@
+{
+ "doc_id": "A-B-healthcare--healthcare-services--hospital",
+ "industry": "Healthcare Services",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T10:16:04+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Hospital",
+  "column": "basic_industry",
+  "value": "Hospital",
+  "industry": "Healthcare Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-healthcare--healthcare-services--hospital",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "yashoda",
+    "name": "Yashoda Healthcare Services",
+    "cin": null,
+    "basic_industry": "Hospital",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A family-run hospital group that operates four large multispecialty hospitals in Hyderabad under the Yashoda brand, focused on tertiary and quaternary care.",
+    "aliases": [
+     "Yashoda Healthcare Services Private Limited",
+     "Yashoda Hospitals"
+    ],
+    "site": null
+   },
+   {
+    "key": "cloudnine",
+    "name": "Kids Clinic India",
+    "cin": null,
+    "basic_industry": "Hospital",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Runs mother-and-baby hospitals under the Cloudnine brand, with 46 centres across Indian cities as of July 2026 (ICRA).",
+    "aliases": [
+     "Kids Clinic India Limited",
+     "Kids Clinic India Ltd",
+     "Cloudnine"
+    ],
+    "site": null
+   },
+   {
+    "key": "khml",
+    "name": "KIMS Healthcare Management",
+    "cin": null,
+    "basic_industry": "Hospital",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Quality Care India (merging into Aster DM Healthcare)",
+    "what": "Runs the KIMSHEALTH hospitals in Kerala and Nagercoil, led by its Trivandrum flagship; ICRA names Quality Care India, which was merging into Aster DM Healthcare, as its parent. A different company from the listed Krishna Institute of Medical Sciences.",
+    "aliases": [
+     "KIMS Healthcare Management Limited",
+     "KIMSHEALTH",
+     "KHML"
+    ],
+    "site": null
+   },
+   {
+    "key": "rhea",
+    "name": "RHEA Healthcare",
+    "cin": null,
+    "basic_industry": "Hospital",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Runs women's and children's hospitals under the Motherhood brand and fertility clinics under Nova IVF; acquired in 2016 by AHH, which CareEdge says is backed by TPG Growth.",
+    "aliases": [
+     "RHEA Healthcare Private Limited",
+     "Rhea Healthcare",
+     "Motherhood"
+    ],
+    "site": null
+   },
+   {
+    "key": "asg",
+    "name": "ASG Hospital",
+    "cin": null,
+    "basic_industry": "Hospital",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An eye-care chain running 176 eye-care centres across 23 states (31 Dec 2025, CareEdge), with private equity investors General Atlantic and Kedaara Capital; its consolidated table shows a loss after tax in FY24 and FY25.",
+    "aliases": [
+     "ASG Hospital Private Limited",
+     "ASG Eye Hospitals"
+    ],
+    "site": null
+   },
+   {
+    "key": "sahyadri",
+    "name": "Sahyadri Hospitals",
+    "cin": null,
+    "basic_industry": "Hospital",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": "Ontario Teachers' Pension Plan",
+    "what": "A Pune-based multi-specialty hospital chain owned by Ontario Teachers' Pension Plan, which agreed in July 2025 to sell its majority stake to Manipal Hospitals (CareEdge, 18 Jul 2025).",
+    "aliases": [
+     "Sahyadri Hospitals Private Limited",
+     "Sahyadri"
+    ],
+    "site": null
+   },
+   {
+    "key": "sparsh",
+    "name": "Shiva & Shiva Orthopaedic Hospital",
+    "cin": null,
+    "basic_industry": "Hospital",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Runs the SPARSH hospitals in Bengaluru, founded by orthopaedic surgeon Dr Sharan S Patil and grown into a multi-specialty chain.",
+    "aliases": [
+     "Shiva & Shiva Orthopaedic Hospital Private limited",
+     "SPARSH"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "cloudnine",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA, audited)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1877.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+    "page": 4,
+    "quote": "Key financial indicators (audited) … KCIL (consolidated) … FY2026 … Operating income … 1,877.7"
+   },
+   {
+    "company": "cloudnine",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA, audited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1485.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+    "page": 4,
+    "quote": "Key financial indicators (audited) … KCIL (consolidated) FY2025 … Operating income 1,485.6"
+   },
+   {
+    "company": "cloudnine",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA, audited)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": -44.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+    "page": 4,
+    "quote": "Key financial indicators (audited) … KCIL (consolidated) … FY2026 … PAT … -44.4"
+   },
+   {
+    "company": "cloudnine",
+    "measure": "op_margin",
+    "label": "Operating margin, OPBDITA/OI (ICRA)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 13.6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+    "page": 1,
+    "quote": "KCIL’s operating profit margin (OPM) expanded to 13.6% in FY2026 from 13.0% in FY2025"
+   },
+   {
+    "company": "cloudnine",
+    "measure": "revenue_growth",
+    "label": "Revenue growth, year on year (ICRA)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 26,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+    "page": 1,
+    "quote": "KCIL's revenues grew by 26% in FY2026"
+   },
+   {
+    "company": "cloudnine",
+    "measure": "centres",
+    "label": "Centres (ICRA)",
+    "period": "July 2026",
+    "period_end": "2026-07-31",
+    "value": 46,
+    "unit": "centres",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+    "page": 1,
+    "quote": "with 46 centres (as of July 2026) across multiple cities in India"
+   },
+   {
+    "company": "khml",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA, audited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1264.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140314",
+    "page": 4,
+    "quote": "Key financial indicators (audited) … KHML Consolidated … FY2025 … Operating income … 1,264.8"
+   },
+   {
+    "company": "khml",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA, audited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 217.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140314",
+    "page": 4,
+    "quote": "Key financial indicators (audited) … KHML Consolidated … FY2025 … PAT … 217.3"
+   },
+   {
+    "company": "khml",
+    "measure": "op_margin",
+    "label": "Operating margin, OPBDIT/OI (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 26.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140314",
+    "page": 4,
+    "quote": "Key financial indicators (audited) … KHML Consolidated … FY2025 … OPBDIT/OI … 26.5%"
+   },
+   {
+    "company": "khml",
+    "measure": "beds",
+    "label": "Bed capacity, five operational hospitals (ICRA)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 1560,
+    "unit": "beds",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140314",
+    "page": 3,
+    "quote": "As on December 31, 2025, the company had five operational hospitals, spread across Trivandrum, Kottayam, Kollam, Perinthalmanna in Kerala and Nagercoil in Tamil Nadu, with a total capacity of 1,560"
+   },
+   {
+    "company": "rhea",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1205.91,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130102_RHEA_Healthcare_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Brief Financials – Consolidated (₹ crore) … March 31, 2024 (A) … Total operating income … 1205.91"
+   },
+   {
+    "company": "rhea",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 33.16,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130102_RHEA_Healthcare_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Brief Financials – Consolidated (₹ crore) … March 31, 2024 (A) … PAT … 33.16"
+   },
+   {
+    "company": "rhea",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, unaudited)",
+    "period": "Apr–Sep 2024 (H1 FY2025)",
+    "period_end": "2024-09-30",
+    "value": 692.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130102_RHEA_Healthcare_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Brief Financials – Consolidated (₹ crore) … September 30, 2024 (UA) … Total operating income … 692.9"
+   },
+   {
+    "company": "asg",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, audited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1114,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials (₹ crore) – Consolidated … FY25 (A) … Total operating income … 1,114"
+   },
+   {
+    "company": "asg",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, unaudited)",
+    "period": "Apr–Sep 2025 (H1 FY2026)",
+    "period_end": "2025-09-30",
+    "value": 641,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials (₹ crore) – Consolidated … H1FY26 (UA) … Total operating income … 641"
+   },
+   {
+    "company": "asg",
+    "measure": "operating_profit",
+    "label": "PBILDT, consolidated (CareEdge, audited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 252,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials (₹ crore) – Consolidated … FY25 (A) … PBILDT … 252"
+   },
+   {
+    "company": "asg",
+    "measure": "centres",
+    "label": "Eye-care centres (CareEdge)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 176,
+    "unit": "centres",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+    "page": 2,
+    "quote": "operates 176 eye-care centres across 23 states as of December 31, 2025"
+   },
+   {
+    "company": "sahyadri",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 813.64,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2024 (A) … Total operating income … 813.64"
+   },
+   {
+    "company": "sahyadri",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 86.81,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2024 (A) … PAT … 86.81"
+   },
+   {
+    "company": "sahyadri",
+    "measure": "beds",
+    "label": "Operational beds, nine hospitals (CareEdge)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 970,
+    "unit": "beds",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+    "page": 2,
+    "quote": "As on March 31, 2024, SHPL operated nine hospitals in Pune, Nashik, and Karad, with 970 operational beds"
+   },
+   {
+    "company": "sparsh",
+    "measure": "revenue",
+    "label": "Total operating income (CareEdge, unaudited)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 759.17,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120937_Shiva_&_Shiva_Orthopaedic_Hospital_Private_limited.pdf",
+    "page": 3,
+    "quote": "Brief Financials (₹ crore) … March 31, 2026 (UA) … Total operating income … 759.17"
+   },
+   {
+    "company": "sparsh",
+    "measure": "net_profit",
+    "label": "Profit after tax (CareEdge, unaudited)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": -49.86,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120937_Shiva_&_Shiva_Orthopaedic_Hospital_Private_limited.pdf",
+    "page": 3,
+    "quote": "Brief Financials (₹ crore) … March 31, 2026 (UA) … Profit after tax (PAT) … -49.86"
+   },
+   {
+    "company": "sparsh",
+    "measure": "revenue_growth",
+    "label": "Total operating income growth, year on year (CareEdge)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 36,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120937_Shiva_&_Shiva_Orthopaedic_Hospital_Private_limited.pdf",
+    "page": 1,
+    "quote": "Total operating income (TOI) increased by 36% in FY26"
+   },
+   {
+    "company": "sparsh",
+    "measure": "beds",
+    "label": "Beds in Bengaluru (CareEdge)",
+    "period": "25 Sep 2026",
+    "period_end": "2026-09-25",
+    "value": 1075,
+    "unit": "beds",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120937_Shiva_&_Shiva_Orthopaedic_Hospital_Private_limited.pdf",
+    "page": 1,
+    "quote": "SPARSH operates 1,075 beds across a geographically dispersed network in Bengaluru"
+   },
+   {
+    "company": "asg",
+    "measure": "cashless_share",
+    "label": "Share of revenue received cashless (insurers' administrators, government schemes, corporate clients), standalone (CareEdge)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 59,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, AHPL (on a standalone basis) earned ~59% revenue via cashless mode (from TPAs, Government schemes and corporate clients) and remaining ~41% from private patients"
+   },
+   {
+    "company": "sahyadri",
+    "measure": "operating_profit",
+    "label": "PBILDT, consolidated (CareEdge, audited)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 150.45,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2023 (A) … PBILDT … 150.45"
+   },
+   {
+    "company": "sahyadri",
+    "measure": "operating_profit",
+    "label": "PBILDT, consolidated (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 144.34,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2024 (A) … PBILDT … 144.34"
+   },
+   {
+    "company": "yashoda",
+    "measure": "revenue",
+    "label": "Revenue, consolidated (Crisil Ratings)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 2146,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+    "page": null,
+    "quote": "Revenue | Rs crore | 2146 | 1667"
+   },
+   {
+    "company": "yashoda",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Crisil Ratings)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 422,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) | Rs crore | 422 | 304"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 42,
+  "companies_100cr_plus": 31,
+  "total_value_cr": 718213,
+  "total_value_text": "7,18,213",
+  "top5_share_pct": 69.0,
+  "top10_share_pct": 89.5,
+  "total_value_cr_with_overlap": 721040,
+  "total_value_text_with_overlap": "7,21,040",
+  "overlap": [
+   {
+    "leave_out": "DRAGARWQ",
+    "inside": "AGARWALEYE",
+    "why": "Dr Agarwal's Eye Hospital is a subsidiary of Dr Agarwal's Health Care (72.67%): the parent's consolidated results and its market value include it.",
+    "source": "Dr Agarwal's Eye Hospital's shareholding pattern, 30 Jun 2026 (dragarwals.co.in: Dr. Agarwal's Health Care Limited 35,11,925 of 48,32,827 shares); found by A3 batch 4 (task #817)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 49.2,
+  "median_pb": 6.1,
+  "median_roe": 11.5,
+  "median_roce": 13.2,
+  "median_operating_margin": 17.2,
+  "median_sales_cagr": 20.3,
+  "median_profit_cagr": 29.6,
+  "median_return_1y": 9.3,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 56.6,
+  "with_pe_ttm": 17,
+  "rose_1y": 14,
+  "fell_1y": 9,
+  "with_return_1y": 23,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 31,
+  "pe_stored_differs": [
+   {
+    "symbol": "ASTERDM",
+    "pe_stored": 117.46,
+    "pe_ttm": 160.9,
+    "differs_pct": -27.0
+   },
+   {
+    "symbol": "RAINBOW",
+    "pe_stored": 46.4,
+    "pe_ttm": 45.42,
+    "differs_pct": 2.2
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 16,
+   "revenue": [
+    19057.3,
+    19693.0,
+    20668.4,
+    22231.7,
+    25518.1
+   ],
+   "net_profit": [
+    2253.3,
+    1651.2,
+    2050.0,
+    1970.7,
+    2640.5
+   ],
+   "revenue_text": [
+    "19,057",
+    "19,693",
+    "20,668",
+    "22,232",
+    "25,518"
+   ],
+   "net_profit_text": [
+    "2,253",
+    "1,651",
+    "2,050",
+    "1,971",
+    "2,640"
+   ],
+   "revenue_yoy_pct": 33.9,
+   "revenue_qoq_pct": 14.8,
+   "net_profit_yoy_pct": 17.2,
+   "net_profit_qoq_pct": 34.0,
+   "op_margin_pct": [
+    20.9,
+    19.3,
+    20.3,
+    19.6,
+    21.0
+   ]
+  },
+  "quarter_profit_grew": 12,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "APOLLOHOSP",
+   "isin": "INE437A01024",
+   "name": "Apollo Hospitals Enterprise Ltd",
+   "market_cap": 138435.86,
+   "pe": 61.62,
+   "pb": 13.03,
+   "roe": 21.14,
+   "roce": 20.35,
+   "dividend_yield": 0.21,
+   "debt_to_equity": 0.53,
+   "sales_cagr": 19.03,
+   "profit_cagr": 66.81,
+   "operating_margin": 12.68,
+   "return_1y": 38.34,
+   "ret_3m": 9.2,
+   "ret_6m": 13.62,
+   "pct_from_high": 0.39,
+   "sector": "Hospital",
+   "market_cap_text": "1,38,436",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 2242.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 61.74,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 19.3
+  },
+  {
+   "symbol": "MAXHEALTH",
+   "isin": "INE027H01010",
+   "name": "Max Healthcare Institute Ltd",
+   "market_cap": 110120.33,
+   "pe": 79.42,
+   "pb": 9.68,
+   "roe": 12.19,
+   "roce": 12.8,
+   "dividend_yield": 0.18,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 27.3,
+   "profit_cagr": null,
+   "operating_margin": 22.81,
+   "return_1y": 9.3,
+   "ret_3m": 8.68,
+   "ret_6m": 9.83,
+   "pct_from_high": 3.11,
+   "sector": "Hospital",
+   "market_cap_text": "1,10,120",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 1381.04,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 79.74,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.3
+  },
+  {
+   "symbol": "MANIPALHOS",
+   "isin": "INE459N01021",
+   "name": "Manipal Health Enterprises Ltd",
+   "market_cap": 103691.18,
+   "pe": 113.13,
+   "pb": 11.78,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 28.77,
+   "profit_cagr": 30.31,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 8.33,
+   "ret_6m": null,
+   "pct_from_high": 6.49,
+   "sector": "Healthcare",
+   "market_cap_text": "1,03,691",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.4
+  },
+  {
+   "symbol": "ASTERDM",
+   "isin": "INE914M01019",
+   "name": "Aster DM Quality Care Ltd",
+   "market_cap": 75735.26,
+   "pe": 117.46,
+   "pb": 5.49,
+   "roe": 6.04,
+   "roce": 6.56,
+   "dividend_yield": 0.35,
+   "debt_to_equity": 0.51,
+   "sales_cagr": -11.61,
+   "profit_cagr": 21.31,
+   "operating_margin": 17.57,
+   "return_1y": 38.9,
+   "ret_3m": 15.78,
+   "ret_6m": 9.09,
+   "pct_from_high": 2.48,
+   "sector": "Hospital",
+   "market_cap_text": "75,735",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 470.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 160.9,
+   "pe_stored_vs_ttm_pct": -27.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 10.5
+  },
+  {
+   "symbol": "FORTIS",
+   "isin": "INE061F01013",
+   "name": "Fortis Healthcare Ltd",
+   "market_cap": 67244.15,
+   "pe": 63.97,
+   "pb": 6.34,
+   "roe": 9.91,
+   "roce": 12.08,
+   "dividend_yield": 0.11,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 17.76,
+   "profit_cagr": null,
+   "operating_margin": 17.5,
+   "return_1y": 1.4,
+   "ret_3m": 0.22,
+   "ret_6m": -10.01,
+   "pct_from_high": 11.79,
+   "sector": "Hospital",
+   "market_cap_text": "67,244",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 1038.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 64.76,
+   "pe_stored_vs_ttm_pct": -1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.4
+  },
+  {
+   "symbol": "NH",
+   "isin": "INE410P01011",
+   "name": "Narayana Hrudayalaya Ltd",
+   "market_cap": 42530.55,
+   "pe": 49.21,
+   "pb": 8.45,
+   "roe": 17.17,
+   "roce": 12.39,
+   "dividend_yield": 0.22,
+   "debt_to_equity": 0.99,
+   "sales_cagr": 25.05,
+   "profit_cagr": null,
+   "operating_margin": 13.88,
+   "return_1y": 13.29,
+   "ret_3m": 7.92,
+   "ret_6m": 11.35,
+   "pct_from_high": 2.52,
+   "sector": "Hospital",
+   "market_cap_text": "42,531",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 858.79,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 49.52,
+   "pe_stored_vs_ttm_pct": -0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.9
+  },
+  {
+   "symbol": "MEDANTA",
+   "isin": "INE474Q01031",
+   "name": "Global Health Ltd",
+   "market_cap": 41697.1,
+   "pe": 66.8,
+   "pb": 9.53,
+   "roe": 14.27,
+   "roce": 15.73,
+   "dividend_yield": 0.03,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 17.85,
+   "profit_cagr": 19.5,
+   "operating_margin": 18.51,
+   "return_1y": 34.55,
+   "ret_3m": 3.43,
+   "ret_6m": 23.26,
+   "pct_from_high": 0.97,
+   "sector": "Hospital",
+   "market_cap_text": "41,697",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 616.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 67.59,
+   "pe_stored_vs_ttm_pct": -1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.8
+  },
+  {
+   "symbol": "KIMS",
+   "isin": "INE967H01025",
+   "name": "Krishna Institute Of Medical Sciences Ltd",
+   "market_cap": 31920.49,
+   "pe": 147.55,
+   "pb": 7.76,
+   "roe": 5.4,
+   "roce": 7.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.9,
+   "sales_cagr": 24.04,
+   "profit_cagr": 3.71,
+   "operating_margin": 11.92,
+   "return_1y": 12.34,
+   "ret_3m": -0.1,
+   "ret_6m": -2.66,
+   "pct_from_high": 11.44,
+   "sector": "Hospital",
+   "market_cap_text": "31,920",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 212.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 150.28,
+   "pe_stored_vs_ttm_pct": -1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.4
+  },
+  {
+   "symbol": "AGARWALEYE",
+   "isin": "INE943P01029",
+   "name": "Dr Agarwal's Health Care Ltd",
+   "market_cap": 18206.82,
+   "pe": 105.0,
+   "pb": 8.13,
+   "roe": 7.75,
+   "roce": 10.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 21.57,
+   "profit_cagr": 59.59,
+   "operating_margin": 16.01,
+   "return_1y": 14.95,
+   "ret_3m": 14.45,
+   "ret_6m": 29.15,
+   "pct_from_high": 7.21,
+   "sector": "Hospital",
+   "market_cap_text": "18,207",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 173.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 104.99,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "RAINBOW",
+   "isin": "INE961O01016",
+   "name": "Rainbow Childrens Medicare Ltd",
+   "market_cap": 13273.77,
+   "pe": 46.4,
+   "pb": 7.91,
+   "roe": 17.05,
+   "roce": 16.93,
+   "dividend_yield": 0.26,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 15.0,
+   "profit_cagr": 19.11,
+   "operating_margin": 23.75,
+   "return_1y": -0.67,
+   "ret_3m": -9.0,
+   "ret_6m": -6.79,
+   "pct_from_high": 18.78,
+   "sector": "Hospital",
+   "market_cap_text": "13,274",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 292.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 45.42,
+   "pe_stored_vs_ttm_pct": 2.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "YATHARTH",
+   "isin": "INE0JO301016",
+   "name": "Yatharth Hospital & Trauma Care Services Ltd",
+   "market_cap": 10621.14,
+   "pe": 55.52,
+   "pb": 5.56,
+   "roe": 10.01,
+   "roce": 11.06,
+   "dividend_yield": 0.05,
+   "debt_to_equity": 0.24,
+   "sales_cagr": 32.15,
+   "profit_cagr": 37.32,
+   "operating_margin": 17.0,
+   "return_1y": 62.26,
+   "ret_3m": 1.55,
+   "ret_6m": 32.58,
+   "pct_from_high": 6.83,
+   "sector": "Hospital",
+   "market_cap_text": "10,621",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 187.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 56.59,
+   "pe_stored_vs_ttm_pct": -1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "PARKHOSPS",
+   "isin": "INE119201023",
+   "name": "Park Medi World Ltd",
+   "market_cap": 10063.98,
+   "pe": 39.46,
+   "pb": 4.68,
+   "roe": 11.87,
+   "roce": 16.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.21,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 22.0,
+   "return_1y": null,
+   "ret_3m": -15.47,
+   "ret_6m": -13.6,
+   "pct_from_high": 23.67,
+   "sector": "Healthcare",
+   "market_cap_text": "10,064",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "PARASHLTH",
+   "isin": "INE661T01029",
+   "name": "Paras Healthcare Ltd",
+   "market_cap": 10015.62,
+   "pe": 228.51,
+   "pb": 25.36,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 20.28,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 4.77,
+   "sector": "Healthcare",
+   "market_cap_text": "10,016",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "JLHL",
+   "isin": "INE682M01020",
+   "name": "Jupiter Life Line Hospitals Ltd",
+   "market_cap": 9992.26,
+   "pe": 54.04,
+   "pb": 6.13,
+   "roe": 11.34,
+   "roce": 12.61,
+   "dividend_yield": 0.07,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 18.42,
+   "profit_cagr": 6.12,
+   "operating_margin": 17.97,
+   "return_1y": 10.08,
+   "ret_3m": 10.73,
+   "ret_6m": 14.9,
+   "pct_from_high": 14.92,
+   "sector": "Hospital",
+   "market_cap_text": "9,992",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 184.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 54.04,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "HCG",
+   "isin": "INE075I01017",
+   "name": "Healthcare Global Enterprises Ltd",
+   "market_cap": 8910.35,
+   "pe": 788.16,
+   "pb": 6.63,
+   "roe": 0.84,
+   "roce": 7.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.55,
+   "sales_cagr": 20.22,
+   "profit_cagr": null,
+   "operating_margin": 9.42,
+   "return_1y": -14.67,
+   "ret_3m": -12.68,
+   "ret_6m": -4.25,
+   "pct_from_high": 22.57,
+   "sector": "Hospital",
+   "market_cap_text": "8,910",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 11.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 788.53,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "KOVAI",
+   "isin": "INE177F01017",
+   "name": "Kovai Medical Center & Hospital Ltd",
+   "market_cap": 7845.05,
+   "pe": 28.31,
+   "pb": 5.35,
+   "roe": 18.9,
+   "roce": 21.57,
+   "dividend_yield": 0.21,
+   "debt_to_equity": 0.24,
+   "sales_cagr": 18.09,
+   "profit_cagr": 25.77,
+   "operating_margin": 22.6,
+   "return_1y": null,
+   "ret_3m": 17.14,
+   "ret_6m": 23.07,
+   "pct_from_high": 4.04,
+   "sector": "Healthcare",
+   "market_cap_text": "7,845",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 274.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.59,
+   "pe_stored_vs_ttm_pct": -1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "ARTEMISMED",
+   "isin": "INE025R01021",
+   "name": "Artemis Medicare Services Ltd",
+   "market_cap": 5121.23,
+   "pe": 45.38,
+   "pb": 5.26,
+   "roe": 11.59,
+   "roce": 13.53,
+   "dividend_yield": 0.14,
+   "debt_to_equity": 0.24,
+   "sales_cagr": 21.5,
+   "profit_cagr": 75.86,
+   "operating_margin": 15.59,
+   "return_1y": 17.07,
+   "ret_3m": -1.65,
+   "ret_6m": 23.12,
+   "pct_from_high": 14.51,
+   "sector": "Hospital",
+   "market_cap_text": "5,121",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 114.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 44.65,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "INDRAMEDCO",
+   "isin": "INE681B01017",
+   "name": "Indraprastha Medical Corporation Ltd",
+   "market_cap": 3061.45,
+   "pe": 16.17,
+   "pb": 3.82,
+   "roe": 23.59,
+   "roce": 29.55,
+   "dividend_yield": 1.2,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 19.3,
+   "profit_cagr": 139.52,
+   "operating_margin": 16.67,
+   "return_1y": -27.97,
+   "ret_3m": -7.56,
+   "ret_6m": -11.61,
+   "pct_from_high": 31.98,
+   "sector": "Hospital",
+   "market_cap_text": "3,061",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 192.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.93,
+   "pe_stored_vs_ttm_pct": 1.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "KMCSHIL",
+   "isin": "INE879K01018",
+   "name": "K M C Speciality Hospitals (India) Ltd",
+   "market_cap": 2918.41,
+   "pe": 47.72,
+   "pb": 12.0,
+   "roe": 25.15,
+   "roce": 27.73,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 24.4,
+   "profit_cagr": 29.61,
+   "operating_margin": 25.44,
+   "return_1y": null,
+   "ret_3m": 29.23,
+   "ret_6m": null,
+   "pct_from_high": 14.79,
+   "sector": "Healthcare",
+   "market_cap_text": "2,918",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 61.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 47.73,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "DRAGARWQ",
+   "isin": null,
+   "name": "Dr Agarwals Eye Hospital Ltd",
+   "market_cap": 2827.2,
+   "pe": 37.09,
+   "pb": 8.16,
+   "roe": 22.01,
+   "roce": 17.08,
+   "dividend_yield": 0.07,
+   "debt_to_equity": 0.24,
+   "sales_cagr": 27.49,
+   "profit_cagr": null,
+   "operating_margin": 22.2,
+   "return_1y": 11.94,
+   "ret_3m": 10.38,
+   "ret_6m": 16.76,
+   "pct_from_high": 8.48,
+   "sector": "Healthcare",
+   "market_cap_text": "2,827",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": 76.22,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 37.09,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "SHALBY",
+   "isin": "INE597J01018",
+   "name": "Shalby Ltd",
+   "market_cap": 1427.86,
+   "pe": 37.13,
+   "pb": 1.42,
+   "roe": 3.84,
+   "roce": 7.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.53,
+   "sales_cagr": 21.51,
+   "profit_cagr": -2.48,
+   "operating_margin": 7.84,
+   "return_1y": -30.78,
+   "ret_3m": -7.48,
+   "ret_6m": -20.71,
+   "pct_from_high": 35.51,
+   "sector": "Hospital",
+   "market_cap_text": "1,428",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "GPTHEALTH",
+   "isin": "INE486R01017",
+   "name": "GPT Healthcare Ltd",
+   "market_cap": 1087.28,
+   "pe": 21.31,
+   "pb": 3.89,
+   "roe": 18.26,
+   "roce": 18.9,
+   "dividend_yield": 1.89,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 8.82,
+   "profit_cagr": 2.67,
+   "operating_margin": 14.56,
+   "return_1y": -3.6,
+   "ret_3m": -15.7,
+   "ret_6m": -7.02,
+   "pct_from_high": 24.29,
+   "sector": "Hospital",
+   "market_cap_text": "1,087",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "GKSL",
+   "isin": "INE0V0W01025",
+   "name": "Gujarat Kidney & Super Speciality Ltd",
+   "market_cap": 1011.57,
+   "pe": 51.76,
+   "pb": 3.73,
+   "roe": 7.21,
+   "roce": 9.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 21.86,
+   "return_1y": null,
+   "ret_3m": -28.03,
+   "ret_6m": -4.28,
+   "pct_from_high": 38.96,
+   "sector": "Healthcare",
+   "market_cap_text": "1,012",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "UNIHEALTH",
+   "isin": "INE0PRF01011",
+   "name": "Unihealth Hospitals Ltd",
+   "market_cap": 960.31,
+   "pe": 35.38,
+   "pb": 6.7,
+   "roe": 19.9,
+   "roce": 19.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 137.43,
+   "profit_cagr": 70.61,
+   "operating_margin": 26.2,
+   "return_1y": 71.62,
+   "ret_3m": -16.11,
+   "ret_6m": 2.23,
+   "pct_from_high": 31.71,
+   "sector": "Healthcare",
+   "market_cap_text": "960",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "MOMSBELIEF",
+   "isin": "INE1FCO01014",
+   "name": "Rays Of Belief Ltd",
+   "market_cap": 628.07,
+   "pe": 125.62,
+   "pb": 20.39,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 34.43,
+   "ret_6m": null,
+   "pct_from_high": 10.16,
+   "sector": "Healthcare",
+   "market_cap_text": "628",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543943",
+   "isin": "INE0DN001027",
+   "name": "Asarfi Hospital Ltd",
+   "market_cap": 321.05,
+   "pe": 16.99,
+   "pb": 3.43,
+   "roe": 20.18,
+   "roce": 21.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.59,
+   "sales_cagr": 43.38,
+   "profit_cagr": 100.12,
+   "operating_margin": 15.72,
+   "return_1y": -14.78,
+   "ret_3m": -19.88,
+   "ret_6m": -10.8,
+   "pct_from_high": 36.51,
+   "sector": "Healthcare",
+   "market_cap_text": "321",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544687",
+   "isin": "INE0JVH01012",
+   "name": "Hannah Joseph Hospital Ltd",
+   "market_cap": 232.09,
+   "pe": 17.09,
+   "pb": 2.38,
+   "roe": 11.48,
+   "roce": 15.52,
+   "dividend_yield": 1.96,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 18.81,
+   "profit_cagr": 122.86,
+   "operating_margin": 22.33,
+   "return_1y": null,
+   "ret_3m": -6.08,
+   "ret_6m": 6.49,
+   "pct_from_high": 20.61,
+   "sector": "Healthcare",
+   "market_cap_text": "232",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543346",
+   "isin": "INE0EAX01014",
+   "name": "Aashka Hospitals Ltd",
+   "market_cap": 231.31,
+   "pe": 44.4,
+   "pb": 2.25,
+   "roe": 5.08,
+   "roce": 6.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.13,
+   "sales_cagr": -12.76,
+   "profit_cagr": 8.96,
+   "operating_margin": 21.86,
+   "return_1y": 8.98,
+   "ret_3m": 27.87,
+   "ret_6m": 27.87,
+   "pct_from_high": 8.47,
+   "sector": "Healthcare",
+   "market_cap_text": "231",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "LOTUSEYE",
+   "isin": "INE947I01017",
+   "name": "Lotus Eye Hospital & Institute Ltd",
+   "market_cap": 195.29,
+   "pe": 391.3,
+   "pb": 3.06,
+   "roe": 0.77,
+   "roce": 2.91,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.29,
+   "sales_cagr": 10.66,
+   "profit_cagr": -44.79,
+   "operating_margin": 3.78,
+   "return_1y": -31.03,
+   "ret_3m": -17.99,
+   "ret_6m": -35.21,
+   "pct_from_high": 38.63,
+   "sector": "Hospital",
+   "market_cap_text": "195",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "NEPHROCARE",
+   "isin": "INE0SUN01013",
+   "name": "Nephro Care India Ltd",
+   "market_cap": 141.79,
+   "pe": 26.21,
+   "pb": 2.67,
+   "roe": 10.18,
+   "roce": 14.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 7.24,
+   "return_1y": -25.88,
+   "ret_3m": -7.35,
+   "ret_6m": 25.14,
+   "pct_from_high": 30.36,
+   "sector": "Healthcare",
+   "market_cap_text": "142",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531658",
+   "isin": "INE454E01013",
+   "name": "Abate As Industries Ltd",
+   "market_cap": 104.66,
+   "pe": 9.65,
+   "pb": 0.6,
+   "roe": 6.19,
+   "roce": 6.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 1031.37,
+   "profit_cagr": 1018.18,
+   "operating_margin": 9.92,
+   "return_1y": -62.94,
+   "ret_3m": -28.23,
+   "ret_6m": -34.06,
+   "pct_from_high": 66.11,
+   "sector": "Healthcare",
+   "market_cap_text": "105",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "SANGANI",
+   "isin": "INE0OVI01010",
+   "name": "Sangani Hospitals Ltd",
+   "market_cap": 79.91,
+   "pe": 19.33,
+   "pb": 2.18,
+   "roe": 11.29,
+   "roce": 26.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 404.77,
+   "profit_cagr": 15.44,
+   "operating_margin": 9.04,
+   "return_1y": -8.06,
+   "ret_3m": 4.4,
+   "ret_6m": 22.19,
+   "pct_from_high": 10.77,
+   "sector": "Healthcare",
+   "market_cap_text": "80",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "523696",
+   "isin": "INE842B01015",
+   "name": "Fortis Malar Hospitals Ltd",
+   "market_cap": 76.0,
+   "pe": 188.05,
+   "pb": 2.23,
+   "roe": 1.16,
+   "roce": 2.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -76.46,
+   "profit_cagr": null,
+   "operating_margin": 33.4,
+   "return_1y": -35.01,
+   "ret_3m": -12.38,
+   "ret_6m": -25.14,
+   "pct_from_high": 37.6,
+   "sector": "Healthcare",
+   "market_cap_text": "76",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "MAITREYA",
+   "isin": "INE0PLQ01011",
+   "name": "Maitreya Medicare Ltd",
+   "market_cap": 72.54,
+   "pe": 14.68,
+   "pb": 2.55,
+   "roe": -10.95,
+   "roce": -1.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.14,
+   "sales_cagr": 3.93,
+   "profit_cagr": null,
+   "operating_margin": -1.22,
+   "return_1y": -51.95,
+   "ret_3m": -4.27,
+   "ret_6m": -25.75,
+   "pct_from_high": 56.31,
+   "sector": "Healthcare",
+   "market_cap_text": "73",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "AATMAJ",
+   "isin": "INE0OB201016",
+   "name": "Aatmaj Healthcare Ltd",
+   "market_cap": 61.02,
+   "pe": 105.6,
+   "pb": 1.18,
+   "roe": 1.12,
+   "roce": 4.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 24.53,
+   "profit_cagr": 10.94,
+   "operating_margin": 8.19,
+   "return_1y": 9.98,
+   "ret_3m": 40.26,
+   "ret_6m": 35.0,
+   "pct_from_high": 3.23,
+   "sector": "Healthcare",
+   "market_cap_text": "61",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544365",
+   "isin": "INE0TD301017",
+   "name": "Shanmuga Hospital Ltd",
+   "market_cap": 56.72,
+   "pe": 12.26,
+   "pb": 1.41,
+   "roe": 11.49,
+   "roce": 14.63,
+   "dividend_yield": 0.24,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 6.3,
+   "profit_cagr": -4.01,
+   "operating_margin": 14.2,
+   "return_1y": -8.08,
+   "ret_3m": 5.87,
+   "ret_6m": 19.0,
+   "pct_from_high": 26.59,
+   "sector": "Healthcare",
+   "market_cap_text": "57",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ABH",
+   "isin": "INE1R2M01019",
+   "name": "ABH Healthcare Ltd",
+   "market_cap": 37.14,
+   "pe": 6.59,
+   "pb": 2.15,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 146.76,
+   "profit_cagr": 297.2,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -62.9,
+   "ret_6m": null,
+   "pct_from_high": 67.17,
+   "sector": "Healthcare",
+   "market_cap_text": "37",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539378",
+   "isin": null,
+   "name": "Soni Medicare Ltd",
+   "market_cap": 31.56,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -3.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 9.37,
+   "profit_cagr": 36.59,
+   "operating_margin": -1.29,
+   "return_1y": -30.19,
+   "ret_3m": 6.71,
+   "ret_6m": null,
+   "pct_from_high": 22.68,
+   "sector": "Healthcare",
+   "market_cap_text": "32",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544013",
+   "isin": "INE0OH401016",
+   "name": "Kk Shah Hospitals Ltd",
+   "market_cap": 28.59,
+   "pe": null,
+   "pb": 2.28,
+   "roe": -0.57,
+   "roce": -2.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.07,
+   "profit_cagr": null,
+   "operating_margin": -3.52,
+   "return_1y": 7.14,
+   "ret_3m": 15.41,
+   "ret_6m": -0.99,
+   "pct_from_high": 19.09,
+   "sector": "Healthcare",
+   "market_cap_text": "29",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543520",
+   "isin": "INE0J2K01014",
+   "name": "Global Longlife Hospital & Research Ltd",
+   "market_cap": 15.36,
+   "pe": null,
+   "pb": 0.64,
+   "roe": -1.39,
+   "roce": -1.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -86.79,
+   "profit_cagr": null,
+   "operating_margin": -64.14,
+   "return_1y": -14.28,
+   "ret_3m": 48.6,
+   "ret_6m": 37.08,
+   "pct_from_high": 42.89,
+   "sector": "Healthcare",
+   "market_cap_text": "15",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544231",
+   "isin": "INE0SFZ01018",
+   "name": "Broach Lifecare Hospital Ltd",
+   "market_cap": 7.42,
+   "pe": 82.44,
+   "pb": 0.79,
+   "roe": 0.92,
+   "roce": 2.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 88.36,
+   "profit_cagr": -83.33,
+   "operating_margin": 0.16,
+   "return_1y": -21.16,
+   "ret_3m": null,
+   "ret_6m": -31.66,
+   "pct_from_high": 41.67,
+   "sector": "Healthcare",
+   "market_cap_text": "7",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "540812",
+   "isin": null,
+   "name": "Kids Medical Systems Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": null,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Hospital",
+   "market_cap_text": null,
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Hospital",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "APOLLOHOSP",
+   "name": "Apollo Hospitals Enterprise Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6303.5,
+    6477.4,
+    6605.5,
+    7043.5,
+    7614.9
+   ],
+   "operating_profit": [
+    941.1,
+    965.3,
+    1011.0,
+    1092.1,
+    1190.8
+   ],
+   "net_profit": [
+    477.2,
+    502.3,
+    529.3,
+    580.7,
+    629.9
+   ],
+   "other_income": [
+    54.7,
+    52.8,
+    43.9,
+    48.8,
+    44.8
+   ],
+   "total_income": [
+    6358.2,
+    6530.2,
+    6649.4,
+    7092.3,
+    7659.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.8,
+   "revenue_qoq_pct": 8.1,
+   "net_profit_yoy_pct": 32.0,
+   "op_margin_pct": [
+    14.9,
+    14.9,
+    15.3,
+    15.5,
+    15.6
+   ],
+   "revenue_text": [
+    "6,304",
+    "6,477",
+    "6,606",
+    "7,044",
+    "7,615"
+   ],
+   "net_profit_text": [
+    "477",
+    "502",
+    "529",
+    "581",
+    "630"
+   ],
+   "other_income_text": [
+    "55",
+    "53",
+    "44",
+    "49",
+    "45"
+   ],
+   "total_income_text": [
+    "6,358",
+    "6,530",
+    "6,649",
+    "7,092",
+    "7,660"
+   ],
+   "total_income_yoy_pct": 20.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14663,
+    16612,
+    19059,
+    21794,
+    25228
+   ],
+   "net_profit_yearly": [
+    1056,
+    819,
+    899,
+    1446,
+    1942
+   ],
+   "operating_profit_yearly": [
+    2185,
+    2050,
+    2391,
+    3022,
+    3769
+   ],
+   "op_margin_yearly_pct": [
+    14.9,
+    12.3,
+    12.5,
+    13.9,
+    14.9
+   ],
+   "revenue_cagr_4y_pct": 14.5,
+   "ttm_net_profit": 2242.2,
+   "pe_ttm": 61.74
+  },
+  {
+   "symbol": "MAXHEALTH",
+   "name": "Max Healthcare Institute Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2135.5,
+    2067.5,
+    2142.9,
+    2366.2,
+    2569.2
+   ],
+   "operating_profit": [
+    575.1,
+    538.3,
+    606.4,
+    598.5,
+    711.5
+   ],
+   "net_profit": [
+    491.3,
+    300.9,
+    342.2,
+    323.0,
+    414.9
+   ],
+   "other_income": [
+    32.9,
+    45.4,
+    47.8,
+    40.5,
+    40.9
+   ],
+   "total_income": [
+    2168.4,
+    2112.9,
+    2190.7,
+    2406.7,
+    2610.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.3,
+   "revenue_qoq_pct": 8.6,
+   "net_profit_yoy_pct": -15.5,
+   "op_margin_pct": [
+    26.9,
+    26.0,
+    28.3,
+    25.3,
+    27.7
+   ],
+   "revenue_text": [
+    "2,135",
+    "2,068",
+    "2,143",
+    "2,366",
+    "2,569"
+   ],
+   "net_profit_text": [
+    "491",
+    "301",
+    "342",
+    "323",
+    "415"
+   ],
+   "other_income_text": [
+    "33",
+    "45",
+    "48",
+    "41",
+    "41"
+   ],
+   "total_income_text": [
+    "2,168",
+    "2,113",
+    "2,191",
+    "2,407",
+    "2,610"
+   ],
+   "total_income_yoy_pct": 20.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3931,
+    4563,
+    5406,
+    7028,
+    8373
+   ],
+   "net_profit_yearly": [
+    605,
+    1104,
+    1058,
+    1076,
+    1442
+   ],
+   "operating_profit_yearly": [
+    943,
+    1241,
+    1492,
+    1849,
+    2243
+   ],
+   "op_margin_yearly_pct": [
+    24.0,
+    27.2,
+    27.6,
+    26.3,
+    26.8
+   ],
+   "revenue_cagr_4y_pct": 20.8,
+   "ttm_net_profit": 1381.04,
+   "pe_ttm": 79.74
+  },
+  {
+   "symbol": "MANIPALHOS",
+   "name": "Manipal Health Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3090.6,
+    3399.3
+   ],
+   "operating_profit": [
+    736.6,
+    872.0
+   ],
+   "net_profit": [
+    231.7,
+    269.8
+   ],
+   "other_income": [
+    74.6,
+    99.7
+   ],
+   "total_income": [
+    3165.2,
+    3499.1
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4928,
+    6265,
+    8363,
+    10521
+   ],
+   "net_profit_yearly": [
+    414,
+    533,
+    1082,
+    917
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ASTERDM",
+   "name": "Aster DM Quality Care Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1197.2,
+    1185.8,
+    1182.4,
+    1310.7,
+    2829.2
+   ],
+   "operating_profit": [
+    249.8,
+    211.2,
+    232.6,
+    264.3,
+    663.4
+   ],
+   "net_profit": [
+    110.0,
+    52.5,
+    140.2,
+    16.1,
+    262.0
+   ],
+   "other_income": [
+    28.2,
+    28.0,
+    36.2,
+    37.0,
+    51.5
+   ],
+   "total_income": [
+    1225.5,
+    1213.7,
+    1218.6,
+    1347.7,
+    2880.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 136.3,
+   "revenue_qoq_pct": 115.9,
+   "net_profit_yoy_pct": 138.2,
+   "op_margin_pct": [
+    20.9,
+    17.8,
+    19.7,
+    20.2,
+    23.4
+   ],
+   "revenue_text": [
+    "1,197",
+    "1,186",
+    "1,182",
+    "1,311",
+    "2,829"
+   ],
+   "net_profit_text": [
+    "110",
+    "52",
+    "140",
+    "16",
+    "262"
+   ],
+   "other_income_text": [
+    "28",
+    "28",
+    "36",
+    "37",
+    "52"
+   ],
+   "total_income_text": [
+    "1,225",
+    "1,214",
+    "1,219",
+    "1,348",
+    "2,881"
+   ],
+   "total_income_yoy_pct": 135.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10253,
+    11933,
+    3699,
+    4138,
+    4643
+   ],
+   "net_profit_yearly": [
+    526,
+    425,
+    129,
+    5378,
+    388
+   ],
+   "operating_profit_yearly": [
+    1483,
+    1565,
+    578,
+    765,
+    901
+   ],
+   "op_margin_yearly_pct": [
+    14.5,
+    13.1,
+    15.6,
+    18.5,
+    19.4
+   ],
+   "revenue_cagr_4y_pct": -18.0,
+   "ttm_net_profit": 470.7,
+   "pe_ttm": 160.9
+  },
+  {
+   "symbol": "FORTIS",
+   "name": "Fortis Healthcare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2331.4,
+    2265.0,
+    2364.7,
+    2545.0,
+    2734.8
+   ],
+   "operating_profit": [
+    556.3,
+    505.6,
+    532.3,
+    537.1,
+    623.2
+   ],
+   "net_profit": [
+    321.9,
+    193.7,
+    265.9,
+    266.4,
+    312.4
+   ],
+   "other_income": [
+    22.6,
+    8.3,
+    4.4,
+    14.5,
+    6.7
+   ],
+   "total_income": [
+    2354.0,
+    2273.3,
+    2369.1,
+    2559.5,
+    2741.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.3,
+   "revenue_qoq_pct": 7.5,
+   "net_profit_yoy_pct": -3.0,
+   "op_margin_pct": [
+    23.9,
+    22.3,
+    22.5,
+    21.1,
+    22.8
+   ],
+   "revenue_text": [
+    "2,331",
+    "2,265",
+    "2,365",
+    "2,545",
+    "2,735"
+   ],
+   "net_profit_text": [
+    "322",
+    "194",
+    "266",
+    "266",
+    "312"
+   ],
+   "other_income_text": [
+    "23",
+    "8",
+    "4",
+    "14",
+    "7"
+   ],
+   "total_income_text": [
+    "2,354",
+    "2,273",
+    "2,369",
+    "2,560",
+    "2,742"
+   ],
+   "total_income_yoy_pct": 16.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5718,
+    6298,
+    6893,
+    7783,
+    9128
+   ],
+   "net_profit_yearly": [
+    555,
+    589,
+    599,
+    774,
+    1042
+   ],
+   "operating_profit_yearly": [
+    1069,
+    1101,
+    1268,
+    1588,
+    2085
+   ],
+   "op_margin_yearly_pct": [
+    18.7,
+    17.5,
+    18.4,
+    20.4,
+    22.8
+   ],
+   "revenue_cagr_4y_pct": 12.4,
+   "ttm_net_profit": 1038.35,
+   "pe_ttm": 64.76
+  },
+  {
+   "symbol": "NH",
+   "name": "Narayana Hrudayalaya Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1643.8,
+    2151.2,
+    2593.8,
+    2683.6,
+    2844.0
+   ],
+   "operating_profit": [
+    402.5,
+    367.2,
+    510.0,
+    469.7,
+    553.9
+   ],
+   "net_profit": [
+    258.4,
+    126.7,
+    223.9,
+    207.2,
+    301.0
+   ],
+   "other_income": [
+    24.0,
+    23.2,
+    29.2,
+    35.5,
+    51.5
+   ],
+   "total_income": [
+    1667.8,
+    2174.4,
+    2623.0,
+    2719.1,
+    2895.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 73.0,
+   "revenue_qoq_pct": 6.0,
+   "net_profit_yoy_pct": 16.5,
+   "op_margin_pct": [
+    24.5,
+    17.1,
+    19.7,
+    17.5,
+    19.5
+   ],
+   "revenue_text": [
+    "1,644",
+    "2,151",
+    "2,594",
+    "2,684",
+    "2,844"
+   ],
+   "net_profit_text": [
+    "258",
+    "127",
+    "224",
+    "207",
+    "301"
+   ],
+   "other_income_text": [
+    "24",
+    "23",
+    "29",
+    "35",
+    "52"
+   ],
+   "total_income_text": [
+    "1,668",
+    "2,174",
+    "2,623",
+    "2,719",
+    "2,896"
+   ],
+   "total_income_yoy_pct": 73.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3701,
+    4525,
+    5018,
+    5483,
+    7896
+   ],
+   "net_profit_yearly": [
+    342,
+    606,
+    789,
+    790,
+    806
+   ],
+   "operating_profit_yearly": [
+    654,
+    966,
+    1152,
+    1276,
+    1617
+   ],
+   "op_margin_yearly_pct": [
+    17.7,
+    21.3,
+    23.0,
+    23.3,
+    20.5
+   ],
+   "revenue_cagr_4y_pct": 20.9,
+   "ttm_net_profit": 858.79,
+   "pe_ttm": 49.52
+  },
+  {
+   "symbol": "MEDANTA",
+   "name": "Global Health Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1099.2,
+    1121.0,
+    1159.0,
+    1304.0,
+    1469.0
+   ],
+   "operating_profit": [
+    230.9,
+    217.3,
+    243.8,
+    286.8,
+    370.1
+   ],
+   "net_profit": [
+    158.4,
+    95.0,
+    144.0,
+    158.7,
+    219.1
+   ],
+   "other_income": [
+    19.7,
+    21.8,
+    36.7,
+    22.2,
+    23.6
+   ],
+   "total_income": [
+    1119.0,
+    1142.8,
+    1195.8,
+    1326.2,
+    1492.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 33.6,
+   "revenue_qoq_pct": 12.7,
+   "net_profit_yoy_pct": 38.3,
+   "op_margin_pct": [
+    21.0,
+    19.4,
+    21.0,
+    22.0,
+    25.2
+   ],
+   "revenue_text": [
+    "1,099",
+    "1,121",
+    "1,159",
+    "1,304",
+    "1,469"
+   ],
+   "net_profit_text": [
+    "158",
+    "95",
+    "144",
+    "159",
+    "219"
+   ],
+   "other_income_text": [
+    "20",
+    "22",
+    "37",
+    "22",
+    "24"
+   ],
+   "total_income_text": [
+    "1,119",
+    "1,143",
+    "1,196",
+    "1,326",
+    "1,493"
+   ],
+   "total_income_yoy_pct": 33.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2694,
+    3275,
+    3692,
+    4410
+   ],
+   "net_profit_yearly": [
+    326,
+    478,
+    481,
+    556
+   ],
+   "operating_profit_yearly": [
+    612,
+    799,
+    877,
+    919
+   ],
+   "op_margin_yearly_pct": [
+    22.7,
+    24.4,
+    23.8,
+    20.8
+   ],
+   "ttm_net_profit": 616.88,
+   "pe_ttm": 67.59
+  },
+  {
+   "symbol": "KIMS",
+   "name": "Krishna Institute Of Medical Sciences Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    960.7,
+    997.7,
+    1074.6,
+    1179.5,
+    1344.4
+   ],
+   "operating_profit": [
+    204.0,
+    198.9,
+    206.5,
+    223.4,
+    260.3
+   ],
+   "net_profit": [
+    67.1,
+    53.4,
+    42.5,
+    41.5,
+    75.0
+   ],
+   "other_income": [
+    4.2,
+    5.2,
+    9.7,
+    16.4,
+    18.6
+   ],
+   "total_income": [
+    964.9,
+    1002.9,
+    1084.3,
+    1195.9,
+    1363.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 39.9,
+   "revenue_qoq_pct": 14.0,
+   "net_profit_yoy_pct": 11.8,
+   "op_margin_pct": [
+    21.2,
+    19.9,
+    19.2,
+    18.9,
+    19.4
+   ],
+   "revenue_text": [
+    "961",
+    "998",
+    "1,075",
+    "1,180",
+    "1,344"
+   ],
+   "net_profit_text": [
+    "67",
+    "53",
+    "42",
+    "42",
+    "75"
+   ],
+   "other_income_text": [
+    "4",
+    "5",
+    "10",
+    "16",
+    "19"
+   ],
+   "total_income_text": [
+    "965",
+    "1,003",
+    "1,084",
+    "1,196",
+    "1,363"
+   ],
+   "total_income_yoy_pct": 41.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1651,
+    2198,
+    2498,
+    3035,
+    3905
+   ],
+   "net_profit_yearly": [
+    333,
+    336,
+    310,
+    384,
+    241
+   ],
+   "operating_profit_yearly": [
+    516,
+    604,
+    640,
+    783,
+    802
+   ],
+   "op_margin_yearly_pct": [
+    31.2,
+    27.5,
+    25.6,
+    25.8,
+    20.5
+   ],
+   "revenue_cagr_4y_pct": 24.0,
+   "ttm_net_profit": 212.4,
+   "pe_ttm": 150.28
+  },
+  {
+   "symbol": "AGARWALEYE",
+   "name": "Dr Agarwal's Health Care Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    498.7,
+    529.9,
+    564.1,
+    614.0,
+    655.5
+   ],
+   "operating_profit": [
+    136.1,
+    144.1,
+    161.5,
+    170.4,
+    175.8
+   ],
+   "net_profit": [
+    29.7,
+    33.7,
+    39.7,
+    45.2,
+    54.7
+   ],
+   "other_income": [
+    7.9,
+    10.5,
+    12.6,
+    6.4,
+    9.8
+   ],
+   "total_income": [
+    506.6,
+    540.4,
+    576.7,
+    620.4,
+    665.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 31.4,
+   "revenue_qoq_pct": 6.7,
+   "net_profit_yoy_pct": 84.4,
+   "op_margin_pct": [
+    27.3,
+    27.2,
+    28.6,
+    27.8,
+    26.8
+   ],
+   "revenue_text": [
+    "499",
+    "530",
+    "564",
+    "614",
+    "655"
+   ],
+   "net_profit_text": [
+    "30",
+    "34",
+    "40",
+    "45",
+    "55"
+   ],
+   "other_income_text": [
+    "8",
+    "11",
+    "13",
+    "6",
+    "10"
+   ],
+   "total_income_text": [
+    "507",
+    "540",
+    "577",
+    "620",
+    "665"
+   ],
+   "total_income_yoy_pct": 31.3,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1711,
+    2080
+   ],
+   "net_profit_yearly": [
+    83,
+    133
+   ],
+   "operating_profit_yearly": [
+    456,
+    570
+   ],
+   "op_margin_yearly_pct": [
+    26.7,
+    27.4
+   ],
+   "ttm_net_profit": 173.42,
+   "pe_ttm": 104.99
+  },
+  {
+   "symbol": "RAINBOW",
+   "name": "Rainbow Childrens Medicare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    444.8,
+    445.4,
+    459.9,
+    470.0,
+    548.0
+   ],
+   "operating_profit": [
+    148.9,
+    147.0,
+    144.7,
+    134.7,
+    170.0
+   ],
+   "net_profit": [
+    75.2,
+    72.5,
+    77.0,
+    60.6,
+    82.1
+   ],
+   "other_income": [
+    8.2,
+    10.5,
+    5.1,
+    12.7,
+    8.1
+   ],
+   "total_income": [
+    453.0,
+    456.0,
+    465.0,
+    482.7,
+    556.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.2,
+   "revenue_qoq_pct": 16.6,
+   "net_profit_yoy_pct": 9.1,
+   "op_margin_pct": [
+    33.5,
+    33.0,
+    31.5,
+    28.6,
+    31.0
+   ],
+   "revenue_text": [
+    "445",
+    "445",
+    "460",
+    "470",
+    "548"
+   ],
+   "net_profit_text": [
+    "75",
+    "73",
+    "77",
+    "61",
+    "82"
+   ],
+   "other_income_text": [
+    "8",
+    "11",
+    "5",
+    "13",
+    "8"
+   ],
+   "total_income_text": [
+    "453",
+    "456",
+    "465",
+    "483",
+    "556"
+   ],
+   "total_income_yoy_pct": 22.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    974,
+    1174,
+    1297,
+    1516,
+    1703
+   ],
+   "net_profit_yearly": [
+    138,
+    211,
+    217,
+    243,
+    278
+   ],
+   "operating_profit_yearly": [
+    305,
+    396,
+    429,
+    490,
+    544
+   ],
+   "op_margin_yearly_pct": [
+    31.3,
+    33.8,
+    33.1,
+    32.3,
+    32.0
+   ],
+   "revenue_cagr_4y_pct": 15.0,
+   "ttm_net_profit": 292.23,
+   "pe_ttm": 45.42
+  },
+  {
+   "symbol": "YATHARTH",
+   "name": "Yatharth Hospital & Trauma Care Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    279.4,
+    320.5,
+    341.6,
+    392.6,
+    431.4
+   ],
+   "operating_profit": [
+    64.5,
+    74.2,
+    79.9,
+    91.7,
+    102.0
+   ],
+   "net_profit": [
+    41.2,
+    45.4,
+    44.7,
+    47.1,
+    50.6
+   ],
+   "other_income": [
+    9.5,
+    7.8,
+    7.1,
+    4.3,
+    5.0
+   ],
+   "total_income": [
+    288.9,
+    328.3,
+    348.7,
+    397.0,
+    436.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 54.4,
+   "revenue_qoq_pct": 9.9,
+   "net_profit_yoy_pct": 22.7,
+   "op_margin_pct": [
+    23.1,
+    23.2,
+    23.4,
+    23.3,
+    23.6
+   ],
+   "revenue_text": [
+    "279",
+    "320",
+    "342",
+    "393",
+    "431"
+   ],
+   "net_profit_text": [
+    "41",
+    "45",
+    "45",
+    "47",
+    "51"
+   ],
+   "other_income_text": [
+    "9",
+    "8",
+    "7",
+    "4",
+    "5"
+   ],
+   "total_income_text": [
+    "289",
+    "328",
+    "349",
+    "397",
+    "436"
+   ],
+   "total_income_yoy_pct": 51.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    523,
+    671,
+    880,
+    1207
+   ],
+   "net_profit_yearly": [
+    66,
+    114,
+    131,
+    170
+   ],
+   "operating_profit_yearly": [
+    null,
+    180,
+    220,
+    292
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    26.8,
+    25.0,
+    24.2
+   ],
+   "ttm_net_profit": 187.7,
+   "pe_ttm": 56.59
+  },
+  {
+   "symbol": "PARKHOSPS",
+   "name": "Park Medi World Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PARASHLTH",
+   "name": "Paras Healthcare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    510.9
+   ],
+   "operating_profit": [
+    120.2
+   ],
+   "net_profit": [
+    40.4
+   ],
+   "other_income": [
+    6.5
+   ],
+   "total_income": [
+    517.4
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    936,
+    1151,
+    1314,
+    1629
+   ],
+   "net_profit_yearly": [
+    -43,
+    -15,
+    -58,
+    44
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "JLHL",
+   "name": "Jupiter Life Line Hospitals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    393.6,
+    365.4,
+    387.8,
+    411.0,
+    456.5
+   ],
+   "operating_profit": [
+    92.2,
+    83.4,
+    89.2,
+    79.3,
+    106.8
+   ],
+   "net_profit": [
+    57.4,
+    42.5,
+    48.7,
+    37.5,
+    56.2
+   ],
+   "other_income": [
+    11.3,
+    9.1,
+    9.2,
+    10.6,
+    10.5
+   ],
+   "total_income": [
+    404.9,
+    374.5,
+    397.0,
+    421.6,
+    467.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.0,
+   "revenue_qoq_pct": 11.1,
+   "net_profit_yoy_pct": -2.1,
+   "op_margin_pct": [
+    23.4,
+    22.8,
+    23.0,
+    19.3,
+    23.4
+   ],
+   "revenue_text": [
+    "394",
+    "365",
+    "388",
+    "411",
+    "456"
+   ],
+   "net_profit_text": [
+    "57",
+    "43",
+    "49",
+    "37",
+    "56"
+   ],
+   "other_income_text": [
+    "11",
+    "9",
+    "9",
+    "11",
+    "11"
+   ],
+   "total_income_text": [
+    "405",
+    "374",
+    "397",
+    "422",
+    "467"
+   ],
+   "total_income_yoy_pct": 15.3,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1070,
+    1262,
+    1500
+   ],
+   "net_profit_yearly": [
+    177,
+    193,
+    199
+   ],
+   "operating_profit_yearly": [
+    238,
+    297,
+    343
+   ],
+   "op_margin_yearly_pct": [
+    22.3,
+    23.5,
+    22.9
+   ],
+   "ttm_net_profit": 184.91,
+   "pe_ttm": 54.04
+  },
+  {
+   "symbol": "HCG",
+   "name": "Healthcare Global Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    646.9,
+    633.1,
+    652.3,
+    695.1,
+    731.8
+   ],
+   "operating_profit": [
+    123.3,
+    109.6,
+    125.1,
+    122.3,
+    133.4
+   ],
+   "net_profit": [
+    16.3,
+    -9.4,
+    2.2,
+    13.8,
+    4.8
+   ],
+   "other_income": [
+    2.6,
+    2.5,
+    13.1,
+    12.1,
+    1.9
+   ],
+   "total_income": [
+    649.5,
+    635.5,
+    665.4,
+    707.2,
+    733.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.1,
+   "revenue_qoq_pct": 5.3,
+   "net_profit_yoy_pct": -70.6,
+   "op_margin_pct": [
+    19.1,
+    17.3,
+    19.2,
+    17.6,
+    18.2
+   ],
+   "revenue_text": [
+    "647",
+    "633",
+    "652",
+    "695",
+    "732"
+   ],
+   "net_profit_text": [
+    "16",
+    "−9",
+    "2",
+    "14",
+    "5"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "13",
+    "12",
+    "2"
+   ],
+   "total_income_text": [
+    "649",
+    "636",
+    "665",
+    "707",
+    "734"
+   ],
+   "total_income_yoy_pct": 13.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1398,
+    1694,
+    1912,
+    2223,
+    2545
+   ],
+   "net_profit_yearly": [
+    54,
+    29,
+    48,
+    44,
+    14
+   ],
+   "operating_profit_yearly": [
+    238,
+    299,
+    330,
+    387,
+    466
+   ],
+   "op_margin_yearly_pct": [
+    17.0,
+    17.6,
+    17.2,
+    17.4,
+    18.3
+   ],
+   "revenue_cagr_4y_pct": 16.2,
+   "ttm_net_profit": 11.3,
+   "pe_ttm": 788.53
+  },
+  {
+   "symbol": "KOVAI",
+   "name": "Kovai Medical Center & Hospital Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    392.0,
+    407.0,
+    413.6,
+    431.3,
+    472.6
+   ],
+   "operating_profit": [
+    107.0,
+    116.0,
+    111.0,
+    123.9,
+    136.9
+   ],
+   "net_profit": [
+    58.9,
+    65.0,
+    63.4,
+    69.1,
+    77.0
+   ],
+   "other_income": [
+    6.4,
+    7.2,
+    8.1,
+    7.3,
+    8.1
+   ],
+   "total_income": [
+    398.4,
+    414.2,
+    421.7,
+    438.6,
+    480.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.6,
+   "revenue_qoq_pct": 9.6,
+   "net_profit_yoy_pct": 30.8,
+   "op_margin_pct": [
+    27.3,
+    28.5,
+    26.8,
+    28.7,
+    29.0
+   ],
+   "revenue_text": [
+    "392",
+    "407",
+    "414",
+    "431",
+    "473"
+   ],
+   "net_profit_text": [
+    "59",
+    "65",
+    "63",
+    "69",
+    "77"
+   ],
+   "other_income_text": [
+    "6",
+    "7",
+    "8",
+    "7",
+    "8"
+   ],
+   "total_income_text": [
+    "398",
+    "414",
+    "422",
+    "439",
+    "481"
+   ],
+   "total_income_yoy_pct": 20.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    906,
+    1019,
+    1220,
+    1371,
+    1586
+   ],
+   "net_profit_yearly": [
+    104,
+    116,
+    180,
+    209,
+    244
+   ],
+   "operating_profit_yearly": [
+    258,
+    267,
+    342,
+    386,
+    439
+   ],
+   "op_margin_yearly_pct": [
+    28.4,
+    26.2,
+    28.0,
+    28.1,
+    27.7
+   ],
+   "revenue_cagr_4y_pct": 15.0,
+   "ttm_net_profit": 274.43,
+   "pe_ttm": 28.59
+  },
+  {
+   "symbol": "ARTEMISMED",
+   "name": "Artemis Medicare Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    274.7,
+    272.4,
+    279.2,
+    287.3,
+    311.0
+   ],
+   "operating_profit": [
+    50.6,
+    44.6,
+    51.6,
+    56.4,
+    54.8
+   ],
+   "net_profit": [
+    30.0,
+    22.3,
+    30.0,
+    31.3,
+    31.0
+   ],
+   "other_income": [
+    7.7,
+    7.5,
+    7.8,
+    5.4,
+    8.1
+   ],
+   "total_income": [
+    282.4,
+    279.8,
+    287.0,
+    292.7,
+    319.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.2,
+   "revenue_qoq_pct": 8.3,
+   "net_profit_yoy_pct": 3.5,
+   "op_margin_pct": [
+    18.4,
+    16.4,
+    18.5,
+    19.6,
+    17.6
+   ],
+   "revenue_text": [
+    "275",
+    "272",
+    "279",
+    "287",
+    "311"
+   ],
+   "net_profit_text": [
+    "30",
+    "22",
+    "30",
+    "31",
+    "31"
+   ],
+   "other_income_text": [
+    "8",
+    "7",
+    "8",
+    "5",
+    "8"
+   ],
+   "total_income_text": [
+    "282",
+    "280",
+    "287",
+    "293",
+    "319"
+   ],
+   "total_income_yoy_pct": 13.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    555,
+    737,
+    879,
+    937,
+    1081
+   ],
+   "net_profit_yearly": [
+    32,
+    39,
+    49,
+    83,
+    104
+   ],
+   "operating_profit_yearly": [
+    67,
+    94,
+    133,
+    152,
+    188
+   ],
+   "op_margin_yearly_pct": [
+    12.2,
+    12.7,
+    15.1,
+    16.2,
+    17.4
+   ],
+   "revenue_cagr_4y_pct": 18.2,
+   "ttm_net_profit": 114.71,
+   "pe_ttm": 44.65
+  },
+  {
+   "symbol": "INDRAMEDCO",
+   "name": "Indraprastha Medical Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    381.0,
+    371.6,
+    364.8,
+    406.1,
+    412.9
+   ],
+   "operating_profit": [
+    71.3,
+    62.0,
+    60.5,
+    79.8,
+    77.4
+   ],
+   "net_profit": [
+    49.5,
+    41.0,
+    41.7,
+    55.9,
+    53.6
+   ],
+   "other_income": [
+    7.4,
+    7.2,
+    7.3,
+    8.4,
+    8.6
+   ],
+   "total_income": [
+    388.4,
+    378.8,
+    372.1,
+    414.6,
+    421.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.4,
+   "revenue_qoq_pct": 1.6,
+   "net_profit_yoy_pct": 8.3,
+   "op_margin_pct": [
+    18.7,
+    16.7,
+    16.6,
+    19.7,
+    18.8
+   ],
+   "revenue_text": [
+    "381",
+    "372",
+    "365",
+    "406",
+    "413"
+   ],
+   "net_profit_text": [
+    "49",
+    "41",
+    "42",
+    "56",
+    "54"
+   ],
+   "other_income_text": [
+    "7",
+    "7",
+    "7",
+    "8",
+    "9"
+   ],
+   "total_income_text": [
+    "388",
+    "379",
+    "372",
+    "415",
+    "421"
+   ],
+   "total_income_yoy_pct": 8.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    888,
+    1099,
+    1245,
+    1356,
+    1483
+   ],
+   "net_profit_yearly": [
+    59,
+    86,
+    124,
+    161,
+    184
+   ],
+   "operating_profit_yearly": [
+    114,
+    151,
+    193,
+    244,
+    267
+   ],
+   "op_margin_yearly_pct": [
+    12.9,
+    13.7,
+    15.5,
+    18.0,
+    18.0
+   ],
+   "revenue_cagr_4y_pct": 13.7,
+   "ttm_net_profit": 192.13,
+   "pe_ttm": 15.93
+  },
+  {
+   "symbol": "KMCSHIL",
+   "name": "K M C Speciality Hospitals (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    74.9,
+    82.1,
+    82.2,
+    91.8,
+    92.9
+   ],
+   "operating_profit": [
+    20.8,
+    24.8,
+    25.9,
+    28.5,
+    28.3
+   ],
+   "net_profit": [
+    10.8,
+    13.7,
+    14.6,
+    16.6,
+    16.2
+   ],
+   "other_income": [
+    1.2,
+    1.1,
+    1.9,
+    1.8,
+    1.5
+   ],
+   "total_income": [
+    76.2,
+    83.2,
+    84.2,
+    93.6,
+    94.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.1,
+   "revenue_qoq_pct": 1.3,
+   "net_profit_yoy_pct": 49.6,
+   "op_margin_pct": [
+    27.8,
+    30.2,
+    31.5,
+    31.0,
+    30.4
+   ],
+   "revenue_text": [
+    "75",
+    "82",
+    "82",
+    "92",
+    "93"
+   ],
+   "net_profit_text": [
+    "11",
+    "14",
+    "15",
+    "17",
+    "16"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "76",
+    "83",
+    "84",
+    "94",
+    "94"
+   ],
+   "total_income_yoy_pct": 24.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    136,
+    156,
+    177,
+    232,
+    306
+   ],
+   "net_profit_yearly": [
+    24,
+    27,
+    30,
+    21,
+    47
+   ],
+   "operating_profit_yearly": [
+    37,
+    41,
+    47,
+    57,
+    88
+   ],
+   "op_margin_yearly_pct": [
+    27.3,
+    26.5,
+    26.7,
+    24.6,
+    28.8
+   ],
+   "revenue_cagr_4y_pct": 22.4,
+   "ttm_net_profit": 61.15,
+   "pe_ttm": 47.73
+  },
+  {
+   "symbol": "DRAGARWQ",
+   "name": "Dr Agarwals Eye Hospital Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    116.9,
+    117.7,
+    116.2,
+    120.0,
+    143.0
+   ],
+   "operating_profit": [
+    37.1,
+    40.1,
+    34.4,
+    33.7,
+    43.3
+   ],
+   "net_profit": [
+    17.3,
+    19.3,
+    17.3,
+    16.2,
+    23.4
+   ],
+   "other_income": [
+    0.8,
+    0.7,
+    2.8,
+    1.6,
+    2.0
+   ],
+   "total_income": [
+    117.7,
+    118.4,
+    119.0,
+    121.6,
+    144.9
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 22.3,
+   "revenue_qoq_pct": 19.1,
+   "net_profit_yoy_pct": 35.5,
+   "op_margin_pct": [
+    31.8,
+    34.0,
+    29.6,
+    28.1,
+    30.3
+   ],
+   "revenue_text": [
+    "117",
+    "118",
+    "116",
+    "120",
+    "143"
+   ],
+   "net_profit_text": [
+    "17",
+    "19",
+    "17",
+    "16",
+    "23"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "3",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "118",
+    "118",
+    "119",
+    "122",
+    "145"
+   ],
+   "total_income_yoy_pct": 23.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    201,
+    268,
+    319,
+    397,
+    471
+   ],
+   "net_profit_yearly": [
+    24,
+    37,
+    46,
+    55,
+    70
+   ],
+   "operating_profit_yearly": [
+    58,
+    75,
+    91,
+    118,
+    145
+   ],
+   "op_margin_yearly_pct": [
+    28.7,
+    27.9,
+    28.5,
+    29.8,
+    30.9
+   ],
+   "revenue_cagr_4y_pct": 23.7,
+   "ttm_net_profit": 76.22,
+   "pe_ttm": 37.09
+  },
+  {
+   "symbol": "SHALBY",
+   "name": "Shalby Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GPTHEALTH",
+   "name": "GPT Healthcare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GKSL",
+   "name": "Gujarat Kidney & Super Speciality Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "UNIHEALTH",
+   "name": "Unihealth Hospitals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    56,
+    132
+   ],
+   "net_profit_yearly": [
+    15,
+    26
+   ],
+   "operating_profit_yearly": [
+    18,
+    54
+   ],
+   "op_margin_yearly_pct": [
+    33.3,
+    40.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MOMSBELIEF",
+   "name": "Rays Of Belief Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    25.3,
+    27.1
+   ],
+   "operating_profit": [
+    5.0,
+    6.0
+   ],
+   "net_profit": [
+    2.8,
+    3.5
+   ],
+   "other_income": [
+    0.1,
+    0.3
+   ],
+   "total_income": [
+    25.4,
+    27.4
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    82
+   ],
+   "net_profit_yearly": [
+    5
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "42 listed companies, worth ₹6.23 lakh Cr. Revenue rose 36% in Jul–Sep 2026 and profit +18.2%; the median stock trades at 70.7× earnings and is up 9% in a year.",
+     "text": "Companies 42 10 with full data Total market value ₹6.23 lakh Cr Largest 5 hold 77% · 11 Dec 2026 Net profit, Jul–Sep 2026 +18.2% 9 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 70.7× Companies with a profit Median 1-year move +9.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 17–41% at the large chains, but new beds and acquisitions held back profit growth at several.",
+     "text": "4 Nov Apollo : revenue +23% to ₹7,615 Cr; hospitals +23%; profit +32%. Nov Fortis : revenue +17.3%; hospitals +18.6% with occupancy i at 72% and revenue per patient up 6.8%. 30 Oct Narayana Health : revenue +73% to ₹2,844 Cr with its UK hospitals; profit +16.6%. 30 Oct Max : revenue +20%; network profit ₹448 Cr (+10% like-for-like); total bed capacity 6,184 (+20%). Nov KIMS : revenue +41.3% to ₹1,363 Cr; ARPOB +14.9%. 9 Nov Trade margins on 137 cancer medicines capped at 30%, cutting some prices by up to 70%; hospitals earn part of their revenue on drugs. NPPA, via AIR"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run multi-specialty and specialty hospitals, mostly for patients paying through insurance or their own pockets.",
+     "text": "National chains (Apollo, Manipal, Max, Fortis, Medanta) treat complex cases in large cities; regional chains (Aster, Narayana, KIMS) grow in the south and west; specialty chains run eye (Dr Agarwal's) and children's (Rainbow) hospitals. Revenue is beds × occupancy i × ARPOB i ; new hospitals lose money for a year or two while they fill. Who does what Company What it does Apollo Hospitals Enterprise Hospitals, pharmacies, health insurance distribution Manipal Health Enterprises Pan-India hospital chain Max Healthcare Institute Hospitals in north India Aster DM Quality Care Hospitals in south India (with Quality Care) Fortis Healthcare Hospitals and diagnostics Narayana Hrudayalaya Hospitals in India, Cayman and the UK Global Health Hospitals (Medanta) Krishna Institute Of Medical Sciences Hospitals in south and west India Dr Agarwal's Health Care Eye hospitals Rainbow Childrens Medicare Children's hospitals"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 77% of the value.",
+     "text": "By reach Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth National chains Apollo Hospitals Enterprise , Manipal Health Enterprises , Max Healthcare Institute , Fortis Healthcare , Global Health ₹4.50 lakh Cr +21.2% ₹1,576 Cr +8.8% Regional chains Aster DM Quality Care , Narayana Hrudayalaya , Krishna Institute Of Medical Sciences ₹1.43 lakh Cr +84.6% ₹638 Cr +46.5% Specialty hospitals Dr Agarwal's Health Care , Rainbow Childrens Medicare ₹0.31 lakh Cr +27.6% ₹137 Cr +30.4% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Chain by chain Hospital Revenue, Jul–Sep 2026 Beds and use Profit Reported Apollo ₹7,615 Cr, +23% Hospitals revenue ₹3,900 Cr, +23% ₹630 Cr, +32% 4 Nov Manipal +37.3% – ₹285 Cr, −10% on one-time items Nov Max ₹3,219 Cr, +20% Bed capacity 6,184 (+20%) Network ₹448 Cr, +10% like-for-like 30 Oct Fortis ₹2,735 Cr, +17.3% Occupancy 72%; revenue per patient +6.8% −3.0% (FinLit) Nov Narayana Health ₹2,844 Cr, +73% (with UK) More than 5,900 beds ₹301 Cr, +16.6% 30 Oct Medanta (Global Health) ₹1,469 Cr, +33.6% Occupancy 67% (64%); Noida hospital EBITDA-positive ₹219 Cr, +38% 3 Nov KIMS ₹1,363 Cr, +41.3% ARPOB +14.9% +11.8% (FinLit) Nov Aster DM ₹2,829 Cr, +19% combined Merged with Quality Care from 1 Jul Normalised +34% 6 Nov Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. Manipal listed in 2026 and has no comparable quarter in FinLit's data."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Hospital revenue rose 36% across the group in Jul–Sep 2026, but only part of it came from existing beds.",
+     "text": "Measure Latest Period What it tells you Fortis occupancy 72% Jul–Sep 2026 71% a year earlier KIMS revenue per bed +14.9% Jul–Sep 2026 More complex cases Max bed capacity 6,184 (+20%) 30 Sep 2026 Expansion Group revenue growth +36.1% Jul–Sep 2026 Includes acquisitions (FinLit) Sources: company results; FinLit."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Hospitals earn beds × occupancy × revenue per bed; doctors and new hospitals are the big costs. Operating margin was 20.9% against 20.7%.",
+     "text": "Occupancy i . Mature hospitals run above 70%; new ones start much lower. ARPOB i . Rises with cancer, cardiac, transplant and robotic surgery. Payer mix. Insurance and cash patients pay more than government schemes. Expansion. New beds and acquisitions add revenue first and profit later."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a hospital chain",
+     "lead": "Read occupancy, revenue per bed and new-bed losses separately.",
+     "text": "Check What it tells you Occupancy i How full beds are ARPOB i Pricing and case mix Mature against new hospitals Where losses come from Payer mix Insurance, cash, government Like-for-like growth Without acquisitions Median P/E here is 70.7×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "10 of 10 stocks are above their 50-day average and 5 trade within 10% of their 52-week high; the median stock is 9.7% below its high and moved +3.2% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 10 of 10 11 Dec 2026 Within 10% of 52-week high 5 of 10 11 Dec 2026 Median from 52-week high −9.7% Latest price Median 3-month move +3.2% Weekly closes Value-weighted 3 months +4.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will new beds fill fast enough? Revenue rose 36% but profit only 18% as chains added beds and bought hospitals.",
+     "text": "Supporting Pressuring Occupancy 72% at Fortis New hospitals lose money while they fill Revenue per bed rising Acquisition costs and interest Insurance cover growing Price-control pressure What would answer it: occupancy and margins at new hospitals in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 9 companies that reported, revenue rose 36.1% and net profit rose 18.2%. Profit grew at 7 of 9; the median company's sales grew 31.4%.",
+     "text": "Companies reported 9 of 10 Jul–Sep 2026 Revenue +36.1% ₹22,609 Cr combined Operating profit +37.0% Margin 20.9% (was 20.7%) Net profit +18.2% ₹2,351 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Apollo Hospitals Enterprise ₹7,615 Cr +20.8% +26.5% 15.6% ₹630 Cr +32.0% Max Healthcare Institute ₹2,569 Cr +20.3% +23.7% 27.7% ₹415 Cr −15.5% Aster DM Quality Care ₹2,829 Cr +136.3% +165.5% 23.4% ₹262 Cr +138.2% Fortis Healthcare ₹2,735 Cr +17.3% +12.0% 22.8% ₹312 Cr −3.0% Narayana Hrudayalaya ₹2,844 Cr +73.0% +37.6% 19.5% ₹301 Cr +16.5% Global Health ₹1,469 Cr +33.6% +60.3% 25.2% ₹219 Cr +38.3% Krishna Institute Of Medical Sciences ₹1,344 Cr +39.9% +27.6% 19.4% ₹75 Cr +11.8% Dr Agarwal's Health Care ₹655 Cr +31.4% +29.1% 26.8% ₹55 Cr +84.4% Rainbow Childrens Medicare ₹548 Cr +23.2% +14.2% 31.0% ₹82 Cr +9.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 10 companies of the 42 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. Narayana's revenue includes its UK hospitals (Practice Plus Group) and Aster's the Quality Care merger, so their growth is not like-for-like; Manipal has no year-ago quarter in FinLit's data."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Apollo Hospitals Enterprise is the largest at ₹1.34 lakh Cr, 21% of the group's value; the top five hold 77%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Apollo Hospitals Enterprise Hospitals, pharmacies, health insurance distribution 1,33,899 60.1× 21.1% +20.8% +32.0% Manipal Health Enterprises Pan-India hospital chain 1,05,204 114.8× – – – Max Healthcare Institute Hospitals in north India 1,04,241 75.7× 12.2% +20.3% −0.7% Aster DM Quality Care Hospitals in south India (with Quality Care) 69,063 110.1× 6.0% +136.3% +25.1% Fortis Healthcare Hospitals and diagnostics 66,059 63.7× 9.9% +17.3% +3.1% Narayana Hrudayalaya Hospitals in India, Cayman and the UK 42,389 49.0× 17.2% +73.0% +9.2% Global Health Hospitals (Medanta) 40,140 65.7× 14.3% +33.6% +29.0% Krishna Institute Of Medical Sciences Hospitals in south and west India 31,507 147.6× 5.4% +39.9% +12.3% Dr Agarwal's Health Care Eye hospitals 17,395 101.0× 7.8% +31.4% +8.2% Rainbow Childrens Medicare Children's hospitals 13,374 46.0× 17.1% +23.2% −4.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 10 companies of the 42 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 28.4% (−4.71 pts in a year) and domestic institutions 24.6% (+3.55 pts); promoters hold 35.2%.",
+     "text": "Foreign institutions 28.4% −4.71 pts in a year Domestic institutions 24.6% +3.55 pts in a year Promoters 35.2% +1.64 pts in a year Over the year, cut most at Max Healthcare Institute (−11.28 pts); domestic institutions added most at Max Healthcare Institute (+10.97 pts). Company Promoter Change Foreign Change Domestic Change Apollo Hospitals Enterprise 28.02% 0.00 pts 43.18% −1.02 pts 22.07% +0.95 pts Manipal Health Enterprises 72.08% – 3.50% – 7.18% – Max Healthcare Institute 23.71% −0.03 pts 40.52% −11.28 pts 31.00% +10.97 pts Aster DM Quality Care 53.79% +13.40 pts 12.26% −6.46 pts 21.67% −4.65 pts Fortis Healthcare 31.17% 0.00 pts 23.19% −4.71 pts 34.46% +5.32 pts Narayana Hrudayalaya 63.27% −0.58 pts 9.01% −1.48 pts 10.68% +2.92 pts Global Health 33.00% −0.01 pts 9.91% −1.49 pts 17.01% +4.03 pts Krishna Institute Of Medical Sciences 32.66% −1.45 pts 15.01% −0.02 pts 33.22% +1.10 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 9 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Government schemes set prices for some patients; price caps cover stents and implants.",
+     "text": "Rule What it does Source PM-JAY Fixed package rates for covered families. National Health Authority CGHS rates Package rates for central government patients. CGHS Price caps Caps on stents and some implants. NPPA Cancer-drug margins Trade margin capped at 30% on 137 cancer medicines from 9 Nov 2026. NPPA, via AIR"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slow-filling new hospitals, price controls and doctor costs would show first.",
+     "text": "Risk The number that would show it early New-bed losses Occupancy at new hospitals Price controls Scheme rates; cancer-drug margins Doctor costs Operating margin Acquisition debt Interest costs"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 42 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did revenue grow faster than profit? New hospitals and acquisitions add revenue before profit; several chains also face higher interest and depreciation. What is ARPOB? Revenue per filled bed; it rose 14.9% at KIMS in Jul–Sep 2026. Why did Narayana grow 73%? It now includes its UK hospitals."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "National Health Authority CGHS NPPA All India Radio : NPPA cancer-drug margin cap (19 Oct 2026) Company results for Jul–Sep 2026: Apollo, Manipal, Max, Fortis, Medanta, Narayana, KIMS, Aster FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +36.1%, profit +18.2%. Source: FinLit. Apollo. Profit +32%. Source: Apollo. Fortis. Occupancy 72%. Source: Fortis. KIMS. ARPOB +14.9%. Source: KIMS. Valuation. Median P/E 70.7×; median one-year return +9.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +36.1%, operating profit +37.0%, net profit +18.2% on a year earlier, across 9 companies; operating margin 20.9% against 20.7%.",
+     "text": "Revenue ₹22,609 Cr +36.1% YoY Operating profit ₹4,719 Cr +37.0% YoY Operating margin 20.9% was 20.7% Net profit ₹2,351 Cr +18.2% YoY Profit grew at 7 of 9 Year on year In a loss 0 of 9 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +15.8% and operating profit +24.9%. FinLit quarterly results data. Figures cover 10 companies of the 42 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 10 companies side by side. ROE runs from 5.4% to 21.1%, median 12.2%; median P/E 70.7×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Apollo Hospitals Enterprise 1,33,899 60.1× 12.72× 31.3× 21.1% 20.4% 0.53 14.9% 19.0% +32.0% Manipal Health Enterprises 1,05,204 114.8× 11.95× – – – – – – – Max Healthcare Institute 1,04,241 75.7× 9.22× 41.5× 12.2% 12.8% 0.33 26.8% 27.3% −0.7% Aster DM Quality Care 69,063 110.1× 5.15× 51.0× 6.0% 6.6% 0.51 19.4% -11.6% +25.1% Fortis Healthcare 66,059 63.7× 6.31× 31.4× 9.9% 12.1% 0.30 22.8% 17.8% +3.1% Narayana Hrudayalaya 42,389 49.0× 8.41× 23.4× 17.2% 12.4% 0.99 20.5% 25.1% +9.2% Global Health 40,140 65.7× 9.38× 34.8× 14.3% 15.7% 0.16 20.8% – +29.0% Krishna Institute Of Medical Sciences 31,507 147.6× 7.76× 36.9× 5.4% 7.4% 0.90 20.5% 24.0% +12.3% Dr Agarwal's Health Care 17,395 101.0× 7.82× 25.2× 7.8% 10.4% 0.09 27.4% – +8.2% Rainbow Childrens Medicare 13,374 46.0× 7.85× 21.1× 17.1% 16.9% 0.00 31.9% – −4.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 10 companies of the 42 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 79% of the group's ₹77,888 Cr of annual revenue, against 77% of its market value. Apollo Hospitals Enterprise sells the most (32%).",
+     "text": "Apollo is the largest by value; Manipal by beds; Max, Fortis and Medanta lead in the north; Aster, Narayana and KIMS in the south. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Apollo Hospitals Enterprise 25,228 32.4% 1,942 7.7% 20.4% 19.0% Manipal Health Enterprises 10,521 13.5% 917 8.7% – – Fortis Healthcare 9,128 11.7% 1,042 11.4% 12.1% 17.8% Max Healthcare Institute 8,373 10.8% 1,442 17.2% 12.8% 27.3% Narayana Hrudayalaya 7,896 10.1% 806 10.2% 12.4% 25.1% Aster DM Quality Care 4,643 6.0% 388 8.4% 6.6% -11.6% Global Health 4,410 5.7% 556 12.6% 15.7% – Krishna Institute Of Medical Sciences 3,905 5.0% 241 6.2% 7.4% 24.0% Dr Agarwal's Health Care 2,080 2.7% 133 6.4% 10.4% – Rainbow Childrens Medicare 1,703 2.2% 278 16.3% 16.9% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 10 companies of the 42 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 9 companies with a figure hold more cash than debt; median debt is 0.33× equity. Most stretched: Krishna Institute Of Medical Sciences, with net debt 4.0× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Apollo Hospitals Enterprise 0.53× 1.3× 20.4% 21.1% Max Healthcare Institute 0.33× 1.2× 12.8% 12.2% Aster DM Quality Care 0.51× 0.5× 6.6% 6.0% Fortis Healthcare 0.30× 1.2× 12.1% 9.9% Narayana Hrudayalaya 0.99× 2.5× 12.4% 17.2% Global Health 0.16× 1.2× 15.7% 14.3% Krishna Institute Of Medical Sciences 0.90× 4.0× 7.4% 5.4% Dr Agarwal's Health Care 0.09× 0.1× 10.4% 7.8% Rainbow Childrens Medicare 0.00× Net cash 16.9% 17.1% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 10 companies of the 42 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 36%: new beds, complex care and insurance drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far New beds Capacity Max +20% Complex care Higher ARPOB KIMS +14.9% Insurance Paying patients Growing cover Acquisitions Bought growth Narayana UK, Aster"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Max said new beds are filling faster; Narayana's EBITDA rose 42%.",
+     "text": "Company What management said When Max Faster ramp-up in occupancy of newly added beds; network profit ₹448 Cr. Results, 30 Oct 2026 Narayana Health Consolidated EBITDA +42%; margins improved on the quarter in India and Cayman. Results, 30 Oct 2026 Apollo Revenue +23%; EBITDA +29%; profit +32%. Results, 4 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 70.7×, median P/B 8.13×, median EV/EBITDA 31.4×. Lowest P/B: Aster DM Quality Care (5.15×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Apollo Hospitals Enterprise 60.1× 12.72× 31.3× 0.21% Manipal Health Enterprises 114.8× 11.95× – 0.00% Max Healthcare Institute 75.7× 9.22× 41.5× 0.19% Aster DM Quality Care 110.1× 5.15× 51.0× 0.38% Fortis Healthcare 63.7× 6.31× 31.4× 0.11% Narayana Hrudayalaya 49.0× 8.41× 23.4× 0.22% Global Health 65.7× 9.38× 34.8× 0.03% Krishna Institute Of Medical Sciences 147.6× 7.76× 36.9× 0.00% Dr Agarwal's Health Care 101.0× 7.82× 25.2× 0.00% Rainbow Childrens Medicare 46.0× 7.85× 21.1× 0.27% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 28.4% (−4.71 pts in a year) and domestic institutions 24.6% (+3.55 pts); promoters hold 35.2%.",
+     "text": "Over the year, cut most at Max Healthcare Institute (−11.28 pts); domestic institutions added most at Max Healthcare Institute (+10.97 pts). Company Promoter Change Foreign Change Domestic Change Apollo Hospitals Enterprise 28.02% 0.00 pts 43.18% −1.02 pts 22.07% +0.95 pts Manipal Health Enterprises 72.08% – 3.50% – 7.18% – Max Healthcare Institute 23.71% −0.03 pts 40.52% −11.28 pts 31.00% +10.97 pts Aster DM Quality Care 53.79% +13.40 pts 12.26% −6.46 pts 21.67% −4.65 pts Fortis Healthcare 31.17% 0.00 pts 23.19% −4.71 pts 34.46% +5.32 pts Narayana Hrudayalaya 63.27% −0.58 pts 9.01% −1.48 pts 10.68% +2.92 pts Global Health 33.00% −0.01 pts 9.91% −1.49 pts 17.01% +4.03 pts Krishna Institute Of Medical Sciences 32.66% −1.45 pts 15.01% −0.02 pts 33.22% +1.10 pts Dr Agarwal's Health Care 32.33% −0.09 pts 49.56% −8.57 pts 15.87% +7.95 pts Rainbow Childrens Medicare 49.83% −0.02 pts 14.66% −7.19 pts 23.28% +5.82 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 77% of the group's ₹6.23 lakh Cr; Apollo Hospitals Enterprise alone holds 21%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Apollo Hospitals Enterprise 1,33,899 21.5% ₹25,228 Cr Manipal Health Enterprises 1,05,204 16.9% ₹10,521 Cr Max Healthcare Institute 1,04,241 16.7% ₹8,373 Cr Aster DM Quality Care 69,063 11.1% ₹4,643 Cr Fortis Healthcare 66,059 10.6% ₹9,128 Cr Narayana Hrudayalaya 42,389 6.8% ₹7,896 Cr Global Health 40,140 6.4% ₹4,410 Cr Krishna Institute Of Medical Sciences 31,507 5.1% ₹3,905 Cr Dr Agarwal's Health Care 17,395 2.8% ₹2,080 Cr Rainbow Childrens Medicare 13,374 2.1% ₹1,703 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 10 companies of the 42 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +3.2%; over a year +9.2%, against +15.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Apollo Hospitals Enterprise +9.5% +4.4% +32.0% −1.3% Manipal Health Enterprises +21.3% +10.0% – −4.9% Max Healthcare Institute +15.8% +8.0% −0.7% −8.3% Aster DM Quality Care +3.3% −2.1% +25.1% −11.1% Fortis Healthcare +14.7% −2.3% +3.1% −13.3% Narayana Hrudayalaya +9.1% +9.2% +9.2% −2.8% Global Health +5.8% +2.0% +29.0% −3.4% Krishna Institute Of Medical Sciences +5.4% −0.1% +12.3% −12.6% Dr Agarwal's Health Care −1.1% +7.8% +8.2% −11.3% Rainbow Childrens Medicare +2.9% −8.8% −4.5% −18.2% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 10 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Apollo Hospitals Enterprise ₹1,33,899 Cr Hospitals, pharmacies, health insurance distribution Jul–Sep 2026: revenue ₹7,615 Cr ( +20.8% ), operating profit ₹1,191 Cr ( +26.5% ), net profit ₹630 Cr ( +32.0% ). P/E 60.1×, ROE 21.1%, debt/equity 0.53, 1 year +32.0% . Open the company report Manipal Health Enterprises ₹1,05,204 Cr Pan-India hospital chain P/E 114.8×, ROE –, debt/equity –, 1 year –. Open the company report Max Healthcare Institute ₹1,04,241 Cr Hospitals in north India Jul–Sep 2026: revenue ₹2,569 Cr ( +20.3% ), operating profit ₹711 Cr ( +23.7% ), net profit ₹415 Cr ( −15.5% ). P/E 75.7×, ROE 12.2%, debt/equity 0.33, 1 year −0.7% . Open the company report Aster DM Quality Care ₹69,063 Cr Hospitals in south India (with Quality Care) Jul–Sep 2026: revenue ₹2,829 Cr ( +136.3% ), operating profit ₹663 Cr ( +165.5% ), net profit ₹262 Cr ( +138.2% ). P/E 110.1×, ROE 6.0%, debt/equity 0.51, 1 year +25.1% . Open the company report Fortis Healthcare ₹66,059 Cr Hospitals and diagnostics Jul–Sep 2026: revenue ₹2,735 Cr ( +17.3% ), operating profit ₹623 Cr ( +12.0% ), net profit ₹312 Cr ( −3.0% ). P/E 63.7×, ROE 9.9%, debt/equity 0.30, 1 year +3.1% . Open the company report Narayana Hrudayalaya ₹42,389 Cr Hospitals in India, Cayman and the UK Jul–Sep 2026: revenue ₹2,844 Cr ( +73.0% ), operating profit ₹554 Cr ( +37.6% ), net profit ₹301 Cr ( +16.5% ). P/E 49.0×, ROE 17.2%, debt/equity 0.99, 1 year +9.2% . Open the company report Global Health ₹40,140 Cr Hospitals (Medanta) Jul–Sep 2026: revenue ₹1,469 Cr ( +33.6% ), operating profit ₹370 Cr ( +60.3% ), net profit ₹219 Cr ( +38.3% ). P/E 65.7×, ROE 14.3%, debt/equity 0.16, 1 year +29.0% . Open the company report Krishna Institute Of Medical Sciences ₹31,507 Cr Hospitals in south and west India Jul–Sep 2026: revenue ₹1,344 Cr ( +39.9% ), operating profit ₹260 Cr ( +27.6% ), net profit ₹75 Cr ( +11.8% ). P/E 147.6×, ROE 5.4%, debt/equity 0.90, 1 year +12.3% . Open the company report Dr Agarwal's Health Care ₹17,395 Cr Eye hospitals Jul–Sep 2026: revenue ₹655 Cr ( +31.4% ), operating profit ₹176 Cr ( +29.1% ), net profit ₹55 Cr ( +84.4% ). P/E 101.0×, ROE 7.8%, debt/equity 0.09, 1 year +8.2% . Open the company report Rainbow Childrens Medicare ₹13,374 Cr Children's hospitals Jul–Sep 2026: revenue ₹548 Cr ( +23.2% ), operating profit ₹170 Cr ( +14.2% ), net profit ₹82 Cr ( +9.1% ). P/E 46.0×, ROE 17.1%, debt/equity 0.00, 1 year −4.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Slow-filling new hospitals, price controls and doctor costs would show first.",
+     "text": "Risk Most exposed Why New-bed losses Companies here Occupancy at new hospitals Price controls Companies here Scheme rates; cancer-drug margins Doctor costs Companies here Operating margin Acquisition debt Companies here Interest costs"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Mature chains look strongest; new hospitals weigh on margins for a year or two.",
+     "text": "Segment Supporting it Weighing on it The number that settles it National chains Complex care New-bed losses Occupancy Regional chains Expansion Acquisition costs Like-for-like growth Specialty Eye and children's care Competition Revenue per patient Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did revenue grow faster than profit? New hospitals and acquisitions add revenue before profit; several chains also face higher interest and depreciation. What is ARPOB? Revenue per filled bed; it rose 14.9% at KIMS in Jul–Sep 2026. Why did Narayana grow 73%? It now includes its UK hospitals."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Occupancy Share of a hospital's operational beds that are filled. New hospitals start low and take one to three years to fill. ARPOB Average revenue per occupied bed: what a hospital earns per filled bed per day (or per year). Rises with complex treatments such as cancer and cardiac surgery."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 10 companies of the 42 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources National Health Authority CGHS NPPA All India Radio : NPPA cancer-drug margin cap (19 Oct 2026) Company results for Jul–Sep 2026: Apollo, Manipal, Max, Fortis, Medanta, Narayana, KIMS, Aster FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

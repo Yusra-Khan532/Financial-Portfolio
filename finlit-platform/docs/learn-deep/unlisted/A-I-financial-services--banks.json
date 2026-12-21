@@ -1,6 +1,6 @@
 {
  "doc_id": "A-I-financial-services--banks",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "hsbc_india",
@@ -18,6 +18,22 @@
     "HSBC India Branches"
    ],
    "site": "hsbc.co.in"
+  },
+  {
+   "key": "dbs_india",
+   "name": "DBS Bank India Limited",
+   "cin": "U65999DL2018FLC329236",
+   "basic_industry": "Other Bank",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "DBS Bank Ltd., Singapore",
+   "what": "A wholly owned Indian subsidiary of Singapore's DBS Bank that lends to companies and households and took over the erstwhile Lakshmi Vilas Bank.",
+   "aliases": [
+    "DBS Bank India",
+    "DBIL"
+   ],
+   "site": null
   },
   {
    "key": "saraswat",
@@ -50,6 +66,23 @@
     "IPPB"
    ],
    "site": "ippbonline.bank.in"
+  },
+  {
+   "key": "unity_sfb",
+   "name": "Unity Small Finance Bank Limited",
+   "cin": null,
+   "basic_industry": "Other Bank",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Centrum Financial Services Limited (51%, Centrum Group), with Resilient Innovations Private Limited (BharatPe) holding 49%",
+   "what": "A small finance bank, set up in 2021 to take over the erstwhile PMC Bank, that lends mainly to micro and small businesses and microfinance borrowers and takes deposits from the public.",
+   "aliases": [
+    "Unity SFB",
+    "Unity Bank",
+    "Unity Small Finance Bank"
+   ],
+   "site": null
   }
  ],
  "figures": [
@@ -104,6 +137,58 @@
    "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
    "page": 5,
    "quote": "Net profit for the year 66,081,691 61,768,605"
+  },
+  {
+   "company": "dbs_india",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2025 (₹83,314 crore)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 83314,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DBSBankIndiaLimited_January%2028_%202026_RR_387116.html",
+   "page": null,
+   "quote": "With gross advances of Rs 55,360 crore and total deposits of Rs 83,314 crore as of March 31, 2025 the bank maintains a relatively small presence in the Indian banking sector."
+  },
+  {
+   "company": "dbs_india",
+   "measure": "advances",
+   "label": "Net advances, as at 31 Mar 2025 (₹53,972 crore)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 53972,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DBSBankIndiaLimited_January%2028_%202026_RR_387116.html",
+   "page": null,
+   "quote": "It had total net advances of Rs 53,972 crore as on March 31, 2025."
+  },
+  {
+   "company": "dbs_india",
+   "measure": "total_income",
+   "label": "Total income, FY25 (₹11,332 crore)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 11332,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DBSBankIndiaLimited_January%2028_%202026_RR_387116.html",
+   "page": null,
+   "quote": "Total income Rs crore 11,332 9,409 6,705"
+  },
+  {
+   "company": "dbs_india",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹684 crore)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 684,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DBSBankIndiaLimited_January%2028_%202026_RR_387116.html",
+   "page": null,
+   "quote": "It reported a profit after tax (PAT) of Rs 684 crore in fiscal 2025 as against a net profit of Rs 377 crore in fiscal 2024."
   },
   {
    "company": "saraswat",
@@ -195,6 +280,45 @@
    "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-2024-25-english",
    "page": 38,
    "quote": "Net Profit/Net Loss for the year 133.85 34.23"
+  },
+  {
+   "company": "unity_sfb",
+   "measure": "advances",
+   "label": "Net advances, as at 31 Mar 2026 (₹11,570 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 11570,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144052",
+   "page": 2,
+   "quote": "Unity SFB’s net advances grew by 5% to Rs. 11,570 crore in FY2026"
+  },
+  {
+   "company": "unity_sfb",
+   "measure": "total_operating_income",
+   "label": "Total operating income (net interest income and non-interest income, excluding trading gains), FY26 (₹2,056 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2056,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144052",
+   "page": 4,
+   "quote": "Total operating income^ 1,912# 2,056#"
+  },
+  {
+   "company": "unity_sfb",
+   "measure": "net_profit",
+   "label": "Profit after tax, before fair value charges, FY26 (₹159 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 159,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144052",
+   "page": 4,
+   "quote": "Profit after tax 482* 159*"
   }
  ],
  "totals": [
