@@ -576,6 +576,18 @@ class Supervisor:
             return f" (this job needs about {self.weight_mb(job)} MB, {max(0, int(free_mb - reserved['mb']))} MB free)"
         return ""
 
+    def alone_names(self) -> List[str]:
+        """The jobs that run alone now (for the deploy gate, #881): a running job heavier than the most this container has had free with no job running,
+        and the job whose run-alone wait has begun (it starts within ALONE_SETTLE_S). Empty before the first idle reading."""
+        most = self.idle_max_mb()
+        if most is None:
+            return []
+        names = [r.job.name for r in self.running.values() if self.weight_mb(r.job) > most]
+        claim = self._alone_claim
+        if claim and claim not in self.running and claim in self._alone_since and claim not in names:
+            names.append(claim)
+        return sorted(names)
+
     def outstanding_mb(self) -> int:
         """Memory the running jobs are still expected to take: for each, its effective weight minus the peak it has reached so far (never below 0)."""
         return sum(max(0, self.weight_mb(r.job) - (r.peak_mb or 0)) for r in self.running.values())
@@ -982,7 +994,8 @@ class Supervisor:
             await self.signals.heartbeat(now, {"pid": __import__("os").getpid(), "ticks": self.ticks, "running": sorted(self.running), "startedAt": self.started_at.timestamp(),
                                                "dbOk": self.db_ok, "lastError": self.last_error, "version": _version(),
                                                "runningSince": {n: r.started.timestamp() for n, r in self.running.items()},
-                                               "capacityMb": _capacity_mb()})   # this container's memory limit: the status page judges "can never start here" by it
+                                               "capacityMb": _capacity_mb(),   # this container's memory limit: the status page judges "can never start here" by it
+                                               "alone": self.alone_names()})   # for #881: the deploy gate waits for these as for a long job
         except Exception:   # nosec B110 - the heartbeat is best effort; the loop goes on
             pass
         if self.every_cycle is not None and (self._cycle_task is None or self._cycle_task.done()):

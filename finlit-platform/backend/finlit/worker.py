@@ -1494,6 +1494,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_dg.add_argument("action", choices=["check", "release"])
     p_dg.add_argument("sha", nargs="?", default="")
     p_dg.add_argument("--since", type=float, default=None, help="when this move was first pending (seconds since 1970; deploy.sh's jobs_pending_since): the batching clock")
+    p_dg.add_argument("--urgent", action="store_true", help="a commit in this move is marked [jobs-urgent]: the move does not wait for JOBS_MOVE_SPACING_MIN (it still waits for the running long jobs)")
     p_ad = sub.add_parser("audit-data", help="read-only data audit of the whole site: what is missing, stale or the wrong kind of data, per feature; prints a table and writes JSON (docs/DATA-AUDIT.md); not scheduled; exit code 0 always")
     p_ad.add_argument("--only", nargs="+", metavar="FEATURE", help="check only these feature groups: stocks screeners funds etfs indices commodities macro flows news logos dhan jobs keys")
     p_ad.add_argument("--quick", action="store_true", help="smaller samples and no heavy checks (about half the time)")
@@ -1527,7 +1528,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await deploy_gate.release(store)
                 print("released")
                 return 0
-            d = await deploy_gate.check(store, args.sha, pending_since=args.since)
+            d = await deploy_gate.check(store, args.sha, pending_since=args.since, urgent=args.urgent)
             print(("go: " if d.go else "wait: ") + d.reason)
             return 0 if d.go else 3
         finally:
