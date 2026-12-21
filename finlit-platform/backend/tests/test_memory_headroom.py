@@ -20,9 +20,10 @@ COMPOSE = (ROOT / "deploy/aws/docker-compose.aws.yml").read_text()
 START = (ROOT / "deploy/start.sh").read_text()
 JOBS = (ROOT / "deploy/jobs.sh").read_text()
 
-# The db command the server ran before this change, word for word.
+# The db command, word for word: what the server ran before PR #2028, plus the two autovacuum caps (applied in a quiet gap).
 DB_COMMAND_BEFORE = [
     "postgres", "-c", "shared_buffers=256MB", "-c", "effective_cache_size=768MB", "-c", "work_mem=8MB", "-c", "maintenance_work_mem=64MB",
+    "-c", "autovacuum_work_mem=32MB", "-c", "autovacuum_max_workers=2",   # PR 2 (21 Dec 2026): the autovacuum peak, 3 x 64 MB before, now 2 x 32 MB
     "-c", "max_connections=60", "-c", "random_page_cost=1.1", "-c", "effective_io_concurrency=200", "-c", "checkpoint_completion_target=0.9",
     "-c", "wal_buffers=8MB", "-c", "max_wal_size=1GB", "-c", "min_wal_size=128MB",
 ]
@@ -30,7 +31,8 @@ REDIS_COMMAND_BEFORE = ('exec redis-server --requirepass "$$REDIS_PASSWORD" --sa
                         '--maxmemory-policy allkeys-lru')
 
 SETTINGS = {"PG_SHARED_BUFFERS": "256MB", "PG_EFFECTIVE_CACHE_SIZE": "768MB", "PG_WORK_MEM": "8MB", "PG_MAINTENANCE_WORK_MEM": "64MB",
-            "PG_MAX_CONNECTIONS": "60", "REDIS_MAXMEMORY": "256mb"}
+            "PG_MAX_CONNECTIONS": "60", "REDIS_MAXMEMORY": "256mb",
+            "PG_AUTOVACUUM_WORK_MEM": "32MB", "PG_AUTOVACUUM_MAX_WORKERS": "2"}
 
 
 def service(name: str) -> str:
