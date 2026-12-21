@@ -97,7 +97,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 91 | odd | `A-I-oil-gas-consumable-fuels--oil` | Oil | industry | 23 | 4,05,378 | deep |
 | 92 | even | `A-I-fast-moving-consumer-goods--beverages` | Beverages | industry | 35 | 3,94,761 |  |
 | 93 | odd | `A-B-financial-services--finance--financial-institution` | Financial Institution | sub | 9 | 3,63,116 | deep |
-| 94 | even | `A-B-oil-gas-consumable-fuels--oil--oil-exploration-production` | Oil Exploration & Production | sub | 6 | 3,59,676 |  |
+| 94 | even | `A-B-oil-gas-consumable-fuels--oil--oil-exploration-production` | Oil Exploration & Production | sub | 6 | 3,59,676 | deep |
 | 95 | odd | `A-B-consumer-services--retailing--speciality-retail` | Speciality Retail | sub | 27 | 3,57,271 | deep |
 | 96 | even | `A-B-fast-moving-consumer-goods--personal-products--personal-care` | Personal Care | sub | 23 | 3,54,978 |  |
 | 97 | odd | `A-I-fast-moving-consumer-goods--personal-products` | Personal Products | industry | 23 | 3,54,978 | deep |
