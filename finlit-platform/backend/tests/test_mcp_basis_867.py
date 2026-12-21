@@ -7,7 +7,7 @@ import json
 from finlit.ask import service
 from test_auth import app, new_client  # noqa: F401  (fixtures + helpers)
 from test_integration import ingested, make_settings, store  # noqa: F401
-from test_mcp import ok, site
+from test_mcp import _mcp_admin_gate_open, ok, site  # noqa: F401  (task #905: the admin gate is opened for these tests)
 
 
 async def _queued(store) -> int:

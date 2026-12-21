@@ -108,9 +108,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     # a provisional bar so the header price, chart, returns and technicals all agree with each other.
     provisional = _append_live_bar(history, live, as_of)
     last_day = parse_date(history["t"][-1]) if history["t"] else None
-    technical = indicators.technical_snapshot(history["c"])
-
     actions = events.corporate_actions(bundle.get("dividends"), bundle.get("corporate_actions"))
+    # task #812 follow-up: no average, RSI or 52-week figure across a one-day break nothing explains (blank with its reason, as returns)
+    technical = indicators.technical_snapshot(history["c"], history["t"], actions)
     dividend_yield = returns.dividend_yield_ttm(actions, price, as_of)
     trailing = returns.trailing_returns(history, actions)
     holding = ownership.shareholding(bundle.get("shareholding"))
@@ -185,7 +185,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
                 "ratios_pr", "shareholding")
     quality = {
         "missing": [k for k in expected if not _present(bundle.get(k))],
-        "notes": ([bundle["_history_note"]] if bundle.get("_history_note") else []) + ratio_view.get("notes", []),
+        "notes": ([bundle["_history_note"]] if bundle.get("_history_note") else []) + ratio_view.get("notes", [])
+                 + ([technical["notShown"]["why"]] if technical.get("notShown") else []),     # task #812 follow-up: why an average is blank
         "provisionalLastBar": provisional,
         "removedBadTicks": history["removedBadTicks"],
         "statement": statement,
@@ -219,9 +220,11 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
     one_year = market.slice_since(history, f"{(last_day or date.today()).year - 1}-{(last_day or date.today()):%m-%d}")
     spark = market.weekly(one_year)
+    # the quote's own 52-week range when it sends one; else the year's closes, never across a one-day break nothing explains (task #812 follow-up)
+    year_cut = indicators.segment(one_year["t"], one_year["c"], actions)[2] if one_year["c"] else None
     range52 = {
-        "high": live.get("high52") or (max(one_year["c"]) if one_year["c"] else None),
-        "low": live.get("low52") or (min(one_year["c"]) if one_year["c"] else None),
+        "high": live.get("high52") or (max(one_year["c"]) if one_year["c"] and not year_cut else None),
+        "low": live.get("low52") or (min(one_year["c"]) if one_year["c"] and not year_cut else None),
     }
 
     key_metrics = []
@@ -276,7 +279,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     source = bundle.get("price_source")
     # The chart's own technical block reads the same official closes as its candles (the nightly price_sections job writes it the same way);
     # the report's technical view (summary, score, price section) keeps the live quote as before.
-    chart_technical = indicators.technical_snapshot(official["c"]) if provisional else technical
+    chart_technical = indicators.technical_snapshot(official["c"], official["t"], actions) if provisional else technical
     held = [d for d in (source.get("from"), source.get("to")) if d] if isinstance(source, dict) else []   # the exchange candles held (candles.apply)
     ranges = chart_sections(official, meta, chart_technical, source.get("exchange") if isinstance(source, dict) else None, held if len(held) == 2 else None)
 
@@ -290,7 +293,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "events": events_section,
         "segments": {"meta": meta, **events.segments(bundle.get("segments"))},
         "peers": {"meta": meta, "symbols": peers},
-        "stats": {"meta": meta, **pricestats.build(history)},
+        "stats": {"meta": meta, **_stats(history, actions)},
     }
     summary["dataQuality"]["checks"] = quality_checks.run(sections, today=(now or datetime.now(timezone.utc)).date())
     quality_checks.withhold_unbelievable(summary, summary["dataQuality"]["checks"])      # a figure the checks cannot stand behind is blanked with its reason
@@ -493,10 +496,23 @@ def range_start(label: str, last_day: Optional[date], first_day: Optional[date])
     return last_day - timedelta(days=days) if days and last_day else first_day
 
 
+def _stats(history: dict, actions: List[dict]) -> dict:
+    """The price statistics (CAGR, monthly returns, drawdown, volatility, the day histogram, the yearly box) on the closes after the last one-day
+    break nothing explains, explained splits and bonuses taken out of the earlier prices (task #812 follow-up: a 10-to-1 fall read as a 90% drawdown
+    and a -90% day); `since` and `why` say so when a break cut the history."""
+    start, adj, cut = indicators.segment(history.get("t") or [], history.get("c") or [], actions)
+    out = pricestats.build({**history, "t": (history.get("t") or [])[start:], "c": adj[start:]})
+    if cut:
+        out["since"] = cut["date"].isoformat()
+        out["why"] = (f"From {cut['date'].strftime('%d %b %Y').lstrip('0')} only: the price history jumps from Rs {cut['before']:,.2f} to "
+                      f"Rs {cut['after']:,.2f} that day, and no split or bonus on record matches it.")
+    return out
+
+
 def ema_lines(history: dict) -> Dict[str, Dict[str, Optional[float]]]:
     """{"ema50": {day: value}, ...}: each average worked out once on the whole daily history, read on any range's dates."""
     closes = history.get("c") or []
-    return {f"ema{n}": (dict(zip(history["t"], indicators.ema(closes, n))) if closes else {}) for n in EMA_WINDOWS}
+    return {f"ema{n}": (dict(zip(history["t"], indicators.ema_segments(closes, n, history["t"]))) if closes else {}) for n in EMA_WINDOWS}
 
 
 def chart_body(series: dict, emas: Dict[str, Dict[str, Optional[float]]]) -> dict:

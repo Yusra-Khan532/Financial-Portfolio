@@ -94,3 +94,23 @@ def mark(figure_html: str, src: Any) -> str:
     if h:
         return f'<a class="{CLASS}" href="{html.escape(h, quote=True)}" title="{t}">{figure_html}</a>'
     return f'<span class="{CLASS}" title="{t}">{figure_html}</span>'
+
+
+def _file(url: Optional[str]) -> str:
+    return str(url or "").split("#")[0]
+
+
+def matched(cell_src: Any, doc_link: Optional[str], doc_src: Any = None) -> Optional[Dict[str, Any]]:
+    """The source a figure may carry when its record holds both its own src and the document it is printed in (A13's KPI cells, #1975; the
+    acceptance rule of A3-auto and the coordinator, 21 Dec 2026). Without a document link: the src checked. Without a src: the document's
+    (`doc_src`, else nothing). With both: the src only when its file is the document's file and both pass check(); otherwise None, and the
+    figure is written unmarked, never linked to a page that is not its document."""
+    c = check(cell_src) if cell_src else None
+    if not doc_link:
+        return c
+    if not cell_src:
+        return check(doc_src) if doc_src else None
+    d = check(doc_src) if doc_src else check(dict(cell_src, url=doc_link) if isinstance(cell_src, dict) else None)
+    if c and d and _file(c["url"]) == _file(d["url"]):
+        return c
+    return None
