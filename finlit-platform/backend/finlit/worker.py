@@ -96,6 +96,9 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
         sections["peers"]["items"] = await store.peer_rows(sections["peers"]["symbols"])
     if sections["summary"].get("quote", {}).get("price"):
         sections["summary"]["quote"]["refPrice"] = sections["summary"]["quote"]["price"]
+    if not slim:   # task #896: the EPS the company reported in its own filings, beside the provider's (never raises)
+        from .repeps import service as repeps
+        await repeps.attach(store, symbol, sections, bundle)
     return sections
 
 
@@ -1277,6 +1280,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_re = sub.add_parser("reported-eps", help="the EPS each company reported in its own results filing or annual report (task #896; finlit/repeps): kept filings read by rules, no model, newest first, small batches")
+    p_re.add_argument("--limit", type=int, default=120, help="documents read in this run")
+    p_re.add_argument("--batch", type=int, default=20, help="documents fetched from the store at a time")
+    p_re.add_argument("--max-minutes", type=float, default=8.0, help="start no new document after this many minutes; the next run continues")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -2668,6 +2675,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "reported-eps":
+            from .mf import record_run
+            from .repeps import service as repeps
+            try:
+                res = await repeps.run(store, max_minutes=args.max_minutes, limit=args.limit, batch=args.batch)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
