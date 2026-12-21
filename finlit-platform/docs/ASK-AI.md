@@ -1266,7 +1266,11 @@ pages, so a figure found in a filing carries its document, filing date and page 
 `/filing/<id>/<page>?f=<the figure>` (`id`: the first 16 hex of the filing link's md5, `figcheck.filing_id`; indexed by migration 315). That page
 (`pages/FilingPage.tsx`) shows the page as FinLit read it from the company's file (`GET /api/filings/{id}/{page}`, `ask/filingpage.py`, public, kept
 an hour), the sentences holding the figure marked and the first scrolled into view, the next and previous pages, and the exchange's own file opened
-at that page. A figure from any other read links where it did before. Part 2, replaying an answer on the same data, is the next step.
+at that page. A figure from any other read links where it did before. Part 2 (same task): with the Console switch "ask_trace" on (migration 316, **off** by default), each written answer keeps what it read
+(`ask/replay.py`): filing pages as references (the kept filing's link and page), every other read as one compressed copy shared by sha256, the
+member's own lists never (no member id is kept either); `done` carries the answer's `trace` id, and `GET /api/ask/trace/<id>` (administrators)
+shows the answer, the data it read and its figures checked again on that data (`same`: the check gives what it gave then). Kept 30 days, pruned
+as answers are written (at most hourly). Measured read sizes and the growth estimate: docs/STORAGE.md, 18 Dec 2026, task #840.
 
 ## Answer cards for visitors and the Free plan (task #827, FinLit AI plan E1, 18 Dec 2026)
 
@@ -1346,7 +1350,7 @@ is said on its own row only.
 | Right page in the first 6 | the weekly retrieval test (`run:eval-doc-search`), the best way and every way |
 | Head-to-head | the newest run of the head-to-head set (`/api/jobs/ai-h2h-check`) against the other AI's 6 Dec counts; part measured while the set holds 13 of the 26 prompts |
 | Freshness | minutes from a filing reaching FinLit (`feed_items.created_at`) to its pages being searchable (`document_pages.passages_at`), filings read in 30 days |
-| Coverage | the deep reports (5 industries), companies with a deep document (0: step A4), companies named in the Learn pieces |
+| Coverage | first, documents live and fresh by kind (UPGRADE-PLAN 5c: 600 by 31 Jan 2027, about 2,500 once A4 covers every listed company): industry deep reports (live, a current Full report, re-synced by `learn-docs` within 30 h, no written figure moved without a published rewrite), company documents (A4, built within 30 h), economy and index documents (live, re-synced within 30 h, and the `macro` or `indices` job inside its data window from `ask/coverage.py`), tool documents (live, re-synced within 30 h); scheme (A6) and world (A7) documents show as not built yet. Then the deep reports (5 industries), companies with a deep document (0: step A4), companies named in the Learn pieces |
 | Cost | rupees per fresh answer (`ask_cost_log`, at FBIL's reference rate from the world data) and the share of answers served without a model (`ask:served:<day>`, new) |
 | Speed | seconds to the first words (`ask_cost_log.first_seconds`, new) and to the whole answer; the answer cards' seconds (task #767, `card_ms`) |
 
