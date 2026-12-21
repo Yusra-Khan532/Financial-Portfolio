@@ -55,9 +55,10 @@ async def settle():
 async def test_an_answer_past_the_hour_is_sent_at_once_and_rebuilt_once_in_the_background(builds):
     redis = Redis(built(2 * 3600, "old"))
     app = App(redis)
-    t0 = time.monotonic()
     first = await asyncio.gather(*(si.data(app) for _ in range(5)))     # five visitors at once
-    assert time.monotonic() - t0 < 0.04                                 # nobody waited for the build (before: every one waited for it)
+    # nobody waited for the build (before: every one waited for it): all five answered while the one rebuild (0.05 s) was still running. Checked on
+    # the rebuild itself, not on a wall-clock limit (was < 0.04 s), so a loaded CI runner cannot fail it.
+    assert si._refresh is not None and not si._refresh.done()
     assert {d["tag"] for d in first} == {"old"}
     await settle()
     assert len(builds) == 1                                             # one rebuild, not five

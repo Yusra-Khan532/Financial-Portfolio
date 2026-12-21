@@ -287,7 +287,8 @@ async def test_a_publisher_that_hangs_is_given_up_and_the_run_still_ends_well_in
     t0 = time.monotonic()
     out = await _run(st, calls, frb=_hang, treasury=_hang, fred=_hang, request_s=0.3, max_minutes=0.2)
     took = time.monotonic() - t0
-    assert took < 2.0, took                                                    # 0.3 s a round (Board, Treasury, FRED); never 0.3 s a request
+    assert took < 6.0, took                                                    # well inside the run's 12 s deadline, the hangs are 60 s each
+    # "0.3 s a round, never 0.3 s a request" is proven by the call counts below (was took < 2.0 on the wall clock) (CI, 21 Dec 2026: the limit sits far between the time the cut-off takes and the hang, so a busy runner cannot fail it while a run that waits still does)
     assert len([c for c in calls if c[0] == "frb"]) == 2                       # H.15 once, H.10 once: its second package is not asked
     assert len([c for c in calls if c[0] == "treasury"]) == 1                  # its other year file is not asked once it did not answer
     assert len([c for c in calls if c[0] == "fred"]) == 1                      # FRED: asked for us10y, not again for the others
@@ -311,8 +312,9 @@ async def test_the_run_stops_asking_at_its_own_deadline_and_saves_what_came():
         return httpx.Response(200, text=_fix("eia_rbrted.htm"))
     st, calls = _Store(), []
     t0 = time.monotonic()
-    out = await _run(st, calls, eia=slow, fred=_hang, request_s=5, max_minutes=1.6 / 60)   # a 1.6-second deadline for the whole run
-    assert time.monotonic() - t0 < 2.5
+    out = await _run(st, calls, eia=slow, fred=_hang, request_s=30, max_minutes=1.6 / 60)   # a 1.6-second deadline for the whole run
+    assert time.monotonic() - t0 < 15                                       # the 1.6 s deadline ended it, not the 30 s request limit
+    # (was request_s=5 and < 2.5 s) (CI, 21 Dec 2026: the limit sits far between the time the cut-off takes and the hang, so a busy runner cannot fail it while a run that waits still does)
     assert out["status"] == "ok" and "us10y" in out["series"] and "brent" in out["series"]     # Brent came (0.8 s) and is saved
     assert out["failed"]["wti"] == "WTI crude: U.S. EIA: not asked: the run's deadline was reached; FRED: not asked: the run's deadline was reached"
     assert not [c for c in calls if c[0] == "fred"]
