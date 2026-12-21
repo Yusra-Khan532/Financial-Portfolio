@@ -111,7 +111,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 105 | odd | `A-S-textiles` | Textiles | sector | 369 | 3,23,181 || deep |
 | 106 | even | `A-I-chemicals--fertilizers-agrochemicals` | Fertilizers & Agrochemicals | industry | 64 | 3,15,081 |  |
 | 107 | odd | `A-B-capital-goods--electrical-equipment--other-electrical-equipment` | Other Electrical Equipment | sub | 81 | 3,04,438 || deep |
-| 108 | even | `A-B-consumer-services--leisure-services--hotels-resorts` | Hotels & Resorts | sub | 76 | 3,02,170 |  |
+| 108 | even | `A-B-consumer-services--leisure-services--hotels-resorts` | Hotels & Resorts | sub | 76 | 3,02,170 | deep |
 | 109 | odd | `A-B-consumer-durables--consumer-durables--household-appliances` | Household Appliances | sub | 26 | 3,01,166 || deep |
 | 110 | even | `A-I-information-technology--it-services` | IT - Services | industry | 118 | 2,98,763 |  |
 | 111 | odd | `A-B-information-technology--it-services--it-enabled-services` | IT Enabled Services | sub | 111 | 2,94,262 || deep |
