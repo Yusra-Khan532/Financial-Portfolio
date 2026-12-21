@@ -125,6 +125,16 @@ Weekly, in the quiet hours:
 - A per-doc "questions answered" score on the panel and on the scorecard's coverage row; the weekly change posted on task #862. When the
   standard changes, the A3 sessions are told through the coordinator, so their reports gain the new aspects too.
 
+### Statements in the fact file (the coordinator, 21 Dec 2026: the owner's depth rule)
+`scripts/deep_report_facts.py` now carries, for each company in `results_top`, its stored yearly balance sheet and cash flow (`statements`:
+the last five fiscal years with their year ends, every row FinLit's statements hold, ₹ crore, from the same batch call that already gives the
+results, so no new request), and a few figures worked out from those rows only (capex as a share of revenue; not for a lender: cash
+conversion, net debt, receivable and inventory days). The KPI registry's per-company rows (each figure with its document, page and date) were
+already in `kpis`. The audit accepts any number in the fact file, so a figure from these fields passes as a results figure does and a figure
+in no field still fails (`tests/test_a3auto_862_statements.py`). Existing files take the block with `--refresh statements`, which keeps
+every other figure, price and date. About 2 KB per company (measured on three); the builder runs on the writers' machines and the runner,
+never on the server.
+
 ## When it runs: the Sunday pass (the owner, 20 Dec 2026, 12:40 UTC)
 "Server jobs can build for Sunday. On Sunday our market is closed, so other things are closed too. Not much use of the services, the server is
 fairly free. So the job can be done there to update the documents, deep reports."

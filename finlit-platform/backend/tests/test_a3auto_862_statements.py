@@ -1,0 +1,86 @@
+"""Task #862 (A3-auto), for the coordinator, 21 Dec 2026 (the owner's depth rule): the fact builder carries each company's stored balance sheet and
+cash flow (five years, dated, FinLit's own batch route) and the KPI registry's rows, and the deep report audit accepts a figure from them exactly
+as it accepts a results figure, while a figure in no field still fails (scripts/deep_report_facts.py statements_of, scripts/deep_report_audit.py)."""
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+BATCH = json.loads((Path(__file__).parent / "fixtures" / "facts_statements" / "batch3.json").read_text(encoding="utf-8"))["items"]
+BANKS = "A-I-financial-services--banks"
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "backend" / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+DRF, AUDIT = _load("deep_report_facts"), _load("deep_report_audit")
+
+
+def _doc(text):
+    return {"doc_id": BANKS, "sections": [{"key": "bs", "title": "t", "lead": "", "body_html": f"<p>{text}</p>"}]}
+
+
+def test_a_company_s_balance_sheet_and_cash_flow_come_five_years_dated_with_the_figures_worked_out_from_them():
+    st = DRF.statements_of(BATCH["ULTRACEMCO"], lender=False)
+    assert st["cash_flow"]["years"] == ["FY22", "FY23", "FY24", "FY25", "FY26"] and len(st["cash_flow"]["year_ends"]) == 5
+    assert st["cash_flow"]["rows"]["operating"][-1] == 15315.9 and st["cash_flow"]["rows"]["capex"][-1] == -9677.8
+    assert set(st["balance_sheet"]["rows"]) >= {"borrowings", "cash", "receivables", "inventories", "total_equity", "fixed_assets"}
+    w = st["worked_out"]
+    assert w["cash_conversion_pct"][-1] == 187.6 and w["capex_to_revenue_pct"][-1] == 10.9 and w["net_debt"][-1] == 22426.2
+    assert w["receivable_days"][-1] == 25 and w["inventory_days"][-1] == 40 and "never estimated" in w["rule"]
+    assert "batch" in st["source"] and "crore" in st["source"]
+
+
+def test_a_lender_gets_its_statements_but_no_cash_conversion_net_debt_or_working_capital_days():
+    st = DRF.statements_of(BATCH["HDFCBANK"], lender=True)
+    assert st["cash_flow"]["rows"]["operating"] and st["balance_sheet"]["rows"]["total_assets"]
+    assert set(st["worked_out"]) == {"years", "rule", "capex_to_revenue_pct"}
+    assert DRF.statements_of({}, lender=False) is None                                  # nothing stored: no block, never zeros
+
+
+@pytest.mark.parametrize("text", ["Cash from operations was ₹15,315.9 Cr in FY26.", "Cash conversion was 187.6% in FY26.",
+                                  "Net debt was ₹22,426.2 Cr.", "Receivables were 25 days of revenue."])
+def test_the_audit_accepts_a_figure_from_the_statements_as_it_accepts_a_results_figure(text):
+    facts = {"results_top": [{"symbol": "ULTRACEMCO", "statements": DRF.statements_of(BATCH["ULTRACEMCO"], lender=False)}]}
+    assert AUDIT.audit_numbers(_doc(text), facts) == []
+
+
+def test_a_figure_in_no_field_of_the_fact_file_still_fails():
+    facts = {"results_top": [{"symbol": "ULTRACEMCO", "statements": DRF.statements_of(BATCH["ULTRACEMCO"], lender=False)}]}
+    bad = AUDIT.audit_numbers(_doc("Cash from operations was ₹15,999.4 Cr in FY26."), facts)
+    assert len(bad) == 1 and "15,999.4" in bad[0]
+
+
+def test_the_audit_accepts_a_kpi_registry_figure_with_its_document_and_rejects_one_not_filed():
+    facts = json.loads((ROOT / "docs" / "learn-deep" / "facts" / f"{BANKS}.json").read_text(encoding="utf-8"))
+    cell = next(x for c in facts["kpis"]["table"] for v in c["kpis"].values() for x in v if x.get("value") is not None)
+    assert cell["document"] and cell["quarter"]                                         # every registry figure names its filing
+    assert AUDIT.audit_numbers(_doc(f"Its CASA ratio was {cell['asPrinted']} in the quarter."), facts) == []
+    assert AUDIT.audit_numbers(_doc("Its CASA ratio was 97.31% in the quarter."), facts)
+
+
+def test_refresh_statements_adds_the_block_and_keeps_every_other_figure_of_the_file(tmp_path, monkeypatch):
+    src = json.loads((ROOT / "docs" / "learn-deep" / "facts" / "A-I-construction-materials--cement-cement-products.json").read_text("utf-8"))
+    p = tmp_path / "f.json"
+    p.write_text(json.dumps(src), encoding="utf-8")
+    monkeypatch.setattr(DRF, "fetch_financials_all", lambda base, syms, prepare, **k: ({s: BATCH[s] for s in syms if s in BATCH}, {}, {}))
+    out = DRF.refresh(p, "https://finlitventures.com", ["statements"])
+    got = {r["symbol"]: r for r in out["results_top"]}
+    assert got["ULTRACEMCO"]["statements"]["cash_flow"]["rows"]["operating"][-1] == 15315.9
+    assert all("statements" not in r for s, r in got.items() if s not in BATCH)           # nothing stored for them in this stand-in: no block
+    for k in set(src) - {"results_top", "refreshed"}:
+        assert out[k] == src[k]                                                            # every other figure, price and date as it was
+    for r, r0 in zip(out["results_top"], src["results_top"]):
+        assert {k: v for k, v in r.items() if k != "statements"} == {k: v for k, v in r0.items() if k != "statements"}
+    assert "statements" in out["refreshed"]
+    monkeypatch.setattr(DRF, "fetch_financials_all", lambda base, syms, prepare, **k: ({}, {"ULTRACEMCO": "HTTP 503"}, {}))
+    with pytest.raises(DRF.FactBuildFailed):
+        DRF.refresh(p, "https://finlitventures.com", ["statements"])                       # never a half-refreshed file

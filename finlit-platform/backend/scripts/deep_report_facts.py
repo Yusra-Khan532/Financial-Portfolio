@@ -291,6 +291,57 @@ def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [{k: b.get(k) for k in ("table", "period", "sameAs", "reason")} for b in blanked_of(f)]
 
 
+STATEMENT_YEARS = 5
+
+
+def statements_of(f: Dict[str, Any], lender: bool) -> Optional[Dict[str, Any]]:
+    """The coordinator, 21 Dec 2026 (the owner's depth rule): one company's stored yearly balance sheet and cash flow, the last five years, as
+    FinLit's own financials serve them (/api/batch/stocks/financials, consolidated; the same tables the company page shows, ₹ crore, a period
+    blank with its reason when task #907 found it copied), so a report can quote working capital, cash conversion, capex and debt from the fact
+    file. Plus a few figures worked out here from those rows only, each named for what it is: capex as a share of revenue, and (not for a
+    lender, whose cash flow and balance sheet are its deposits and loans) cash conversion (cash from operations / net profit), net debt
+    (borrowings less cash) and receivable and inventory days. None when nothing is stored."""
+    yr = f.get("yearly") or {}
+    out: Dict[str, Any] = {}
+    for key, name in (("bs", "balance_sheet"), ("cf", "cash_flow")):
+        t = yr.get(key) or {}
+        per, rows = (t.get("periods") or [])[-STATEMENT_YEARS:], t.get("rows") or {}
+        if not per:
+            continue
+        n = len(per)
+        out[name] = {"years": per, "year_ends": (t.get("periodEnds") or [])[-n:] or None,
+                     "rows": {k: [round(x, 1) if isinstance(x, (int, float)) else None for x in (v or [])[-n:]] for k, v in rows.items() if v}}
+    if not out:
+        return None
+    pl = yr.get("pl") or {}
+    pyears, prow = pl.get("periods") or [], pl.get("rows") or {}
+
+    def series(table: str, key: str, years: List[str]) -> List[Optional[float]]:
+        if table == "pl":
+            at = {y: v for y, v in zip(pyears, prow.get(key) or [])}
+        else:
+            t = out.get(table) or {}
+            at = dict(zip(t.get("years") or [], (t.get("rows") or {}).get(key) or []))
+        return [at.get(y) for y in years]
+
+    years = (out.get("cash_flow") or out.get("balance_sheet"))["years"]
+    worked: Dict[str, Any] = {"years": years, "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated"}
+    cfo, npf, rev = series("cash_flow", "operating", years), series("pl", "net_profit", years), series("pl", "revenue", years)
+    capex = series("cash_flow", "capex", years)
+    if not lender:                  # a lender's cash from operations moves with its deposits and loans: no "cash conversion" for it
+        worked["cash_conversion_pct"] = [round(100 * c / p_, 1) if (c is not None and p_ and p_ > 0) else None for c, p_ in zip(cfo, npf)]
+    worked["capex_to_revenue_pct"] = [round(100 * abs(x) / r, 1) if (x is not None and r and r > 0) else None for x, r in zip(capex, rev)]
+    if not lender and "balance_sheet" in out:
+        bor, cash = series("balance_sheet", "borrowings", years), series("balance_sheet", "cash", years)
+        rec, inv = series("balance_sheet", "receivables", years), series("balance_sheet", "inventories", years)
+        worked["net_debt"] = [round(b - c, 1) if (b is not None and c is not None) else None for b, c in zip(bor, cash)]
+        worked["receivable_days"] = [round(365 * x / r) if (x is not None and r and r > 0) else None for x, r in zip(rec, rev)]
+        worked["inventory_days"] = [round(365 * x / r) if (x is not None and r and r > 0) else None for x, r in zip(inv, rev)]
+    out["worked_out"] = worked
+    out["source"] = "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+    return out
+
+
 def q_rows(f: Dict[str, Any]) -> Any:
     q = ((f.get("quarterly") or {}).get("pl") or {})
     return q.get("periods") or [], q.get("rows") or {}
@@ -615,6 +666,9 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         if len(yrev) == 5 and yrev[0] and yrev[-1] and yrev[0] > 0:
             item["revenue_cagr_4y_pct"] = round(((yrev[-1] / yrev[0]) ** (1 / 4) - 1) * 100, 1)
         item["ttm_net_profit"], item["pe_ttm"] = c["ttm_net_profit"], c["pe_ttm"]
+        st = statements_of(f, bool(lender_of.get(c["symbol"])))
+        if st:
+            item["statements"] = st             # the coordinator, 21 Dec 2026: balance sheet and cash flow, five years, dated, with their source
         if blanked_periods(f):
             item["blanked"] = blanked_periods(f)
         results.append(item)
@@ -673,7 +727,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
-REFRESHABLE = ("kpis", "ownership")
+REFRESHABLE = ("kpis", "ownership", "statements")
 
 
 def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
@@ -688,6 +742,18 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
         elif key == "ownership":           # task #888: the group's ownership and pledges, weighted with this file's own prices
             facts["ownership"] = ownership_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"),
                                               facts.get("companies") or [], facts.get("as_of"))
+        elif key == "statements":          # the coordinator, 21 Dec 2026: the stored balance sheet and cash flow of the companies with results
+            tops = facts.get("results_top") or []
+            fin, failed, _ns = fetch_financials_all(base, [r["symbol"] for r in tops if not r.get("error")], [])
+            if failed:                     # #789: never a half-refreshed file
+                raise FactBuildFailed("not refreshed: the statements of " + str(len(failed)) + " companies could not be fetched: "
+                                      + "; ".join(f"{s_} ({w})" for s_, w in sorted(failed.items())))
+            for r in tops:
+                st = statements_of(fin.get(r["symbol"]) or {}, bool(r.get("lender"))) if not r.get("error") else None
+                if st:
+                    r["statements"] = st
+                else:
+                    r.pop("statements", None)
         else:
             raise SystemExit(f"--refresh takes {', '.join(REFRESHABLE)}, not {key!r}")
     facts.setdefault("refreshed", {}).update({k: datetime.now(timezone.utc).isoformat(timespec="seconds") for k in keys})
