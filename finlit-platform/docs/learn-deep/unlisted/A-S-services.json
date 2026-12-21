@@ -1,6 +1,6 @@
 {
  "doc_id": "A-S-services",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "aai",
@@ -369,7 +369,7 @@
    "value": 43050.4,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
    "page": 4,
    "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
   },
@@ -382,7 +382,7 @@
    "value": 484.6,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
    "page": 4,
    "quote": "PAT 515.1 484.6"
   },
@@ -395,7 +395,7 @@
    "value": 1.8,
    "unit": "per cent",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
    "page": 2,
    "quote": "operating margins declined to 1.8% in FY2025 from 2.0% in FY2024 (3.1% in FY2023)"
   },
