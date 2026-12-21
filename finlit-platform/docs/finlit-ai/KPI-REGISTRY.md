@@ -65,3 +65,26 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 
 Every industry of UPGRADE-PLAN.md L1a is in the registry (`registry.PLANNED` is empty). Coverage is measured per industry from the live table
 (`/api/kpi-registry/industry/<slug>` -> `coverage`) once the readers have run.
+
+## Autos and the ten group-5 industries: rule readers (A13, `kpireg/deck_more.py`)
+
+These are built on A14's presentation reader (`kpireg/deck_results.py`: `read_deck`, `Spec`). Each industry gets its own label set, and the
+reader rules stay A14's:
+- a row under a head of periods, one figure per head; or a single figure for the quarter the document reports on;
+- the unit converted explicitly, with a value whose unit is not clear dropped;
+- a plausible range for each KPI;
+- consolidated figures preferred to standalone;
+- every drop counted.
+
+Readers: `autos-deck-1`, `power-deck-1`, `telecom-deck-1`, `steel-deck-1`, `nonferrous-deck-1`, `fmcg-deck-1`, `chemicals-deck-1`,
+`realty-deck-1`, `capgoods-deck-1`, `airlines-deck-1`, `hotels-deck-1`, `retail-deck-1`. They read the results filing, the investor
+presentation, the investor day and the call transcript (`DECK_KINDS`).
+
+- **Matching by level:** a reader's companies are matched at the registry's first level. The entry is an NSE industry name, or
+  `sector:<name>` (FMCG, Capital goods) or `basic_industry:<name>` (Airline, Hotels & Resorts) (`service._symbols`).
+- **Unit words added to `deck_results._UNIT_WORDS`:** MW, GW, MU, BU, mt, kt, msf, million and lakh units, sq ft, units, nos, times, "(x)",
+  and a lone rupee sign. The lone rupee sign comes last, so "Rs crore" stays one unit.
+- **Change to `ask/kpis.UNITS`:** a per-tonne KPI printed with a bare rupee sign ("EBITDA/t (Rs)") reads as Rs per tonne, because the label
+  says per tonne.
+- **Skipped lines:** lines about growth, shares, guidance, plans or targets are skipped where they would pass for the KPI. A count is never
+  read from a line naming money, and a rupee rate never from a dollar line.
