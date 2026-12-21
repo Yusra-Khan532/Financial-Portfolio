@@ -22,6 +22,32 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 21 Dec 2026, 18:50 UTC (00:20 IST): changes since 15:55 (read first)
+
+- **Main's red test is fixed.** The owner merged #2036, the stale timings entry, at about 17:58 UTC.
+- **Merges, 18:02-18:13 UTC: 24 PRs**, #2012 #2023 #2007 #2008 #2009 #2010 #2011 #2013 #2021 #2022 #2025 #2029 #2030 #2033 #1980 #1992 #2001 #2000 #1810 #2017 #2019 #2003 #2035, then #2016. #2016 merged on its prior all-green head: it's tests and CI only, and it carries the chart-test ordering fix.
+- **Deploy candidate 6c8f966** (#2014 #1982 #2036). Its shards are green; its "backend" summary job waits for a free runner.
+  - The scratchpad `prune_main_runs.sh [keep-sha]` cancels unfinished main runs except the kept sha and the newest two.
+- **Main is red after the burst** on test_a3auto_862_server: rank 197's report landed. #2043 [urgent] fixes it and is first in the queue.
+- **Merge tools (scratchpad):**
+  - `postmerge.sh` works a fixed list.
+  - `postmerge2.sh` re-reads `knownqueue.txt` each round, so add PRs there.
+  - Both use `mergeknown.sh`, which accepts only main-fixed reds:
+    - `test_ci_shards` and `a3auto_862_kpis`, always;
+    - `a3auto_862_server`, once #2043 merges;
+    - the `kpi_chart_890` bank test, once main's own shards pass, and only for PRs that touch no chart, KPI or report code.
+  - Re-running failed jobs reuses the old merge commit. A PR built before a main fix needs main merged in instead.
+- **Waiting:**
+  - [jobs-urgent]: #2024 (failed the 890 test; re-run started), then #2015, #2038 (starved jobs take the run-alone turn after an hour) and #2005.
+  - #2032: the CI guard, with a 90-minute shard timeout and faulthandler.
+  - Refreshed by their owners: #2018 #1988 #2020 #2027 #1996 #2028 #2034 #2037 #2039.
+  - New: #2040 #2041 #2042 #2044 #2045.
+  - #1885: Quick view length, being fixed.
+- **Migrations:** 324 A13 (#887), 330 A13 (#889, company mix). 325, 326, 328 and 329 are free.
+- **Second reader A3-odd-2:** figures match. A3-odd fixes three judgement lines and the not-stored names in 35 reports, after #2034. A3-even-2 fixes its own in #2037, #2039 and a gap-names branch.
+- **Tonight:** the shadow night runs the old way; the first slice night is 22/23 Dec, and all four FinEdge slices finish by 26 Dec (no spare night). The offload dispatch waits for memory (#2038). own-writer's refusal was fixed by #1943; B7 confirms at 21:30 UTC.
+- **Owner, after the deploy:** one browser prompt: D16's 9 checks, B3-1..B3-5 (scratchpad `owner_chrome_pending.txt`) and the member-only part of B7's smoke set.
+
 ## 21 Dec 2026, 15:55 UTC (21:25 IST): changes since 14:10 (read this first, then the 14:10 section)
 
 - **#2014 merged** at 14:50 UTC as 0be3c19, after one re-run of an intermittent shard. It also fixes `test_a3auto_862_kpis`, which was red on main.
