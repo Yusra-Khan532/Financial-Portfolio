@@ -1,0 +1,2987 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--entertainment--media-entertainment",
+ "industry": "Entertainment",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:49:09+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Media & Entertainment",
+  "column": "basic_industry",
+  "value": "Media & Entertainment",
+  "industry": "Entertainment",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-media-entertainment-publication--entertainment--media-entertainment",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "rbnl",
+    "name": "Reliance Broadcast Network Limited",
+    "cin": null,
+    "basic_industry": "Media & Entertainment",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Sapphire Media (100% since 7 Apr 2025, by Crisil Ratings)",
+    "what": "Operates the Big FM 92.7 radio network (Crisil Ratings).",
+    "aliases": [
+     "Big FM",
+     "RBNL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "rbnl",
+    "measure": "revenue",
+    "label": "Operating revenue (provisional, Crisil Ratings-adjusted), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 266,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+    "page": null,
+    "quote": "Operating revenue Rs crore 266 221"
+   },
+   {
+    "company": "rbnl",
+    "measure": "revenue",
+    "label": "Operating revenue (Crisil Ratings-adjusted), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 221,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+    "page": null,
+    "quote": "Operating revenue Rs crore 266 221"
+   },
+   {
+    "company": "rbnl",
+    "measure": "net_profit",
+    "label": "Profit after tax (provisional, Crisil Ratings-adjusted), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 51,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 51 888*"
+   },
+   {
+    "company": "rbnl",
+    "measure": "stations",
+    "label": "Big FM radio stations, Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+    "period": "latest (rationale of 26 May 2026)",
+    "period_end": "2026-05-26",
+    "value": 67,
+    "unit": "stations",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+    "page": null,
+    "quote": "RBNL which operates Big FM has 67 stations"
+   },
+   {
+    "company": "rbnl",
+    "measure": "acquisition_cost",
+    "label": "Amount Sapphire Media paid to acquire it under the insolvency process, Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+    "period": "7 Apr 2025",
+    "period_end": "2025-04-07",
+    "value": 261,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+    "page": null,
+    "quote": "SML acquired RBNL on April 07, 2025 for Rs. 261 crore under Corporate Insolvency Resolution Process (CIRP)"
+   },
+   {
+    "company": "rbnl",
+    "measure": "debt",
+    "label": "Total debt, Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 139,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+    "page": null,
+    "quote": "the total debt stood at Rs. 139 crore as on March 31, 2026 compared to Rs. 255 crore in fiscal 2025"
+   },
+   {
+    "company": "rbnl",
+    "measure": "listeners",
+    "label": "Listeners across India (Big FM), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+    "period": "latest (rationale of 26 May 2026)",
+    "period_end": "2026-05-26",
+    "value": 340,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+    "page": null,
+    "quote": "340 million listeners across India"
+   },
+   {
+    "company": "rbnl",
+    "measure": "fct_revenue_share",
+    "label": "Share of income from FCT (free commercial time, radio advertising airtime), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 70,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+    "page": null,
+    "quote": "Around ~70% of income in FY26 was earned from FCT"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 25,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 47308,
+  "total_value_text": "47,308",
+  "top5_share_pct": 95.1,
+  "top10_share_pct": 98.6,
+  "median_pe": 44.0,
+  "median_pb": 1.3,
+  "median_roe": 4.3,
+  "median_roce": 6.0,
+  "median_operating_margin": 4.8,
+  "median_sales_cagr": 13.4,
+  "median_profit_cagr": 15.1,
+  "median_return_1y": -11.6,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 42.2,
+  "with_pe_ttm": 5,
+  "rose_1y": 4,
+  "fell_1y": 7,
+  "with_return_1y": 11,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 8,
+  "pe_stored_differs": [
+   {
+    "symbol": "BASILIC",
+    "pe_stored": 9.9,
+    "pe_ttm": 9.14,
+    "differs_pct": 8.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    2153.7,
+    2413.7,
+    2685.7,
+    2433.2,
+    2698.7
+   ],
+   "net_profit": [
+    102.3,
+    130.5,
+    79.8,
+    23.1,
+    235.7
+   ],
+   "revenue_text": [
+    "2,154",
+    "2,414",
+    "2,686",
+    "2,433",
+    "2,699"
+   ],
+   "net_profit_text": [
+    "102",
+    "130",
+    "80",
+    "23",
+    "236"
+   ],
+   "revenue_yoy_pct": 25.3,
+   "revenue_qoq_pct": 10.9,
+   "net_profit_yoy_pct": 130.4,
+   "net_profit_qoq_pct": 920.3,
+   "op_margin_pct": [
+    16.2,
+    21.9,
+    22.6,
+    19.6,
+    22.7
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "PFOCUS",
+   "isin": "INE367G01038",
+   "name": "Prime Focus Ltd",
+   "market_cap": 19597.07,
+   "pe": 121.79,
+   "pb": 9.25,
+   "roe": 7.59,
+   "roce": 10.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.45,
+   "sales_cagr": 13.01,
+   "profit_cagr": null,
+   "operating_margin": 15.79,
+   "return_1y": 15.21,
+   "ret_3m": -26.92,
+   "ret_6m": 4.51,
+   "pct_from_high": 31.48,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "19,597",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": 160.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 122.12,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 41.4
+  },
+  {
+   "symbol": "SAREGAMA",
+   "isin": "INE979A01025",
+   "name": "Saregama India Ltd",
+   "market_cap": 11093.3,
+   "pe": 45.83,
+   "pb": 6.11,
+   "roe": 13.34,
+   "roce": 17.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.38,
+   "profit_cagr": 12.97,
+   "operating_margin": 29.63,
+   "return_1y": 65.14,
+   "ret_3m": 15.42,
+   "ret_6m": 26.49,
+   "pct_from_high": 16.99,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "11,093",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": 242.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 45.69,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 23.4
+  },
+  {
+   "symbol": "TIPSMUSIC",
+   "isin": "INE716B01029",
+   "name": "Tips Music Ltd",
+   "market_cap": 9582.14,
+   "pe": 42.26,
+   "pb": 29.63,
+   "roe": 70.06,
+   "roce": 92.99,
+   "dividend_yield": 1.53,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 32.91,
+   "profit_cagr": 37.9,
+   "operating_margin": 68.81,
+   "return_1y": 40.89,
+   "ret_3m": 14.23,
+   "ret_6m": 16.93,
+   "pct_from_high": 11.54,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "9,582",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": 227.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 42.18,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 20.3
+  },
+  {
+   "symbol": "NETWORK18",
+   "isin": "INE870H01013",
+   "name": "Network18 Media & Investments Ltd",
+   "market_cap": 3614.45,
+   "pe": null,
+   "pb": 0.73,
+   "roe": -0.47,
+   "roce": -1.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.62,
+   "sales_cagr": -14.73,
+   "profit_cagr": 36.36,
+   "operating_margin": -1.21,
+   "return_1y": -44.0,
+   "ret_3m": -12.5,
+   "ret_6m": -31.02,
+   "pct_from_high": 47.48,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "3,614",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": -23.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.6
+  },
+  {
+   "symbol": "BALAJITELE",
+   "isin": "INE794B01026",
+   "name": "Balaji Telefilms Ltd",
+   "market_cap": 1102.61,
+   "pe": 69.05,
+   "pb": 1.62,
+   "roe": 2.41,
+   "roce": 3.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -6.42,
+   "profit_cagr": -16.2,
+   "operating_margin": 4.85,
+   "return_1y": -11.58,
+   "ret_3m": -4.9,
+   "ret_6m": 2.68,
+   "pct_from_high": 30.9,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "1,103",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  },
+  {
+   "symbol": "GRETEX",
+   "isin": "INE985P01012",
+   "name": "Gretex Industries Ltd",
+   "market_cap": 380.83,
+   "pe": 168.77,
+   "pb": 6.95,
+   "roe": 4.32,
+   "roce": 6.03,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 55.79,
+   "profit_cagr": -1.41,
+   "operating_margin": 1.71,
+   "return_1y": 21.86,
+   "ret_3m": 3.44,
+   "ret_6m": -12.17,
+   "pct_from_high": 23.44,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "381",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "OPTIMYSTIX",
+   "isin": "INE1JZB01022",
+   "name": "Optimystix Entertainment India Ltd",
+   "market_cap": 376.84,
+   "pe": 15.68,
+   "pb": 2.86,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 15.31,
+   "ret_6m": null,
+   "pct_from_high": 16.95,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "377",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "ENIL",
+   "isin": "INE265F01028",
+   "name": "Entertainment Network (India) Ltd",
+   "market_cap": 339.65,
+   "pe": null,
+   "pb": 0.47,
+   "roe": -1.22,
+   "roce": -1.87,
+   "dividend_yield": 2.81,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 15.74,
+   "profit_cagr": -41.36,
+   "operating_margin": -1.16,
+   "return_1y": -36.51,
+   "ret_3m": -27.8,
+   "ret_6m": -34.1,
+   "pct_from_high": 43.0,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "340",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "BASILIC",
+   "isin": "INE0OCC01013",
+   "name": "Basilic Fly Studio Ltd",
+   "market_cap": 333.5,
+   "pe": 9.9,
+   "pb": 1.04,
+   "roe": 10.53,
+   "roce": 14.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 72.75,
+   "profit_cagr": 20.49,
+   "operating_margin": 14.88,
+   "return_1y": -59.24,
+   "ret_3m": -25.74,
+   "ret_6m": -34.74,
+   "pct_from_high": 61.63,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "334",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": 36.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.14,
+   "pe_stored_vs_ttm_pct": 8.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "SHEMAROO",
+   "isin": "INE363M01019",
+   "name": "Shemaroo Entertainment Ltd",
+   "market_cap": 220.9,
+   "pe": null,
+   "pb": 0.86,
+   "roe": -55.55,
+   "roce": -61.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.18,
+   "sales_cagr": 13.39,
+   "profit_cagr": 58.39,
+   "operating_margin": -27.9,
+   "return_1y": -27.08,
+   "ret_3m": -34.58,
+   "ret_6m": -44.39,
+   "pct_from_high": 45.85,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "221",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": -142.11,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "RADIOCITY",
+   "isin": "INE919I01024",
+   "name": "Music Broadcast Ltd",
+   "market_cap": 198.77,
+   "pe": null,
+   "pb": 0.45,
+   "roe": -6.15,
+   "roce": -3.73,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.45,
+   "profit_cagr": 17.13,
+   "operating_margin": -8.85,
+   "return_1y": -10.85,
+   "ret_3m": -4.33,
+   "ret_6m": -7.85,
+   "pct_from_high": 27.85,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "199",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": -28.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "PHANTOMFX",
+   "isin": "INE0MLZ01019",
+   "name": "Phantom Digital Effects Ltd",
+   "market_cap": 159.07,
+   "pe": 6.53,
+   "pb": 0.26,
+   "roe": 9.08,
+   "roce": 12.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.1,
+   "sales_cagr": 12.97,
+   "profit_cagr": -16.22,
+   "operating_margin": 28.74,
+   "return_1y": -57.32,
+   "ret_3m": 8.12,
+   "ret_6m": -43.13,
+   "pct_from_high": 60.02,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "159",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": 24.35,
+   "ttm_quarters": [
+    "Sep 2023",
+    "Dec 2023",
+    "Mar 2024",
+    "Jun 2024"
+   ],
+   "pe_ttm": 6.53,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "MAXPOSURE",
+   "isin": "INE0ECC01022",
+   "name": "Maxposure Ltd",
+   "market_cap": 47.98,
+   "pe": 9.21,
+   "pb": 0.93,
+   "roe": 10.07,
+   "roce": 13.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 36.44,
+   "profit_cagr": 8.12,
+   "operating_margin": 11.7,
+   "return_1y": -54.41,
+   "ret_3m": -31.69,
+   "ret_6m": -35.29,
+   "pct_from_high": 56.85,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "48",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "DIGIKORE",
+   "isin": "INE0QJ901011",
+   "name": "Digikore Studios Ltd",
+   "market_cap": 45.28,
+   "pe": 4.53,
+   "pb": 0.72,
+   "roe": 15.81,
+   "roce": 34.41,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.16,
+   "sales_cagr": 83.13,
+   "profit_cagr": null,
+   "operating_margin": 30.55,
+   "return_1y": -50.75,
+   "ret_3m": 1.28,
+   "ret_6m": -31.22,
+   "pct_from_high": 61.14,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "45",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "STUDIOLSD",
+   "isin": "INE17VO01028",
+   "name": "Studio LSD Ltd",
+   "market_cap": 43.07,
+   "pe": 11.74,
+   "pb": 0.55,
+   "roe": 4.69,
+   "roce": 6.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 15.57,
+   "profit_cagr": null,
+   "operating_margin": 5.69,
+   "return_1y": -34.07,
+   "ret_3m": -0.55,
+   "ret_6m": -13.88,
+   "pct_from_high": 46.1,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "43",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "CRESTO",
+   "isin": "INE203Y01012",
+   "name": "CRESTO Techno Ltd",
+   "market_cap": 28.75,
+   "pe": null,
+   "pb": 1.9,
+   "roe": -19.52,
+   "roce": -18.83,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -15.51,
+   "profit_cagr": -13.93,
+   "operating_margin": -49.4,
+   "return_1y": -16.57,
+   "ret_3m": 19.4,
+   "ret_6m": 10.09,
+   "pct_from_high": 15.03,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "29",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "IDENTICAL",
+   "isin": "INE0TD101011",
+   "name": "Identical Brains Studios Ltd",
+   "market_cap": 22.02,
+   "pe": 34.0,
+   "pb": 0.67,
+   "roe": 1.97,
+   "roce": 1.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 33.26,
+   "profit_cagr": -0.63,
+   "operating_margin": 2.48,
+   "return_1y": -40.2,
+   "ret_3m": -21.49,
+   "ret_6m": -12.17,
+   "pct_from_high": 39.38,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "22",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "512499",
+   "isin": "INE435E01020",
+   "name": "Shalimar Productions Ltd",
+   "market_cap": 20.67,
+   "pe": null,
+   "pb": 0.2,
+   "roe": -1.24,
+   "roce": -0.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": -48.6,
+   "profit_cagr": null,
+   "operating_margin": -89.55,
+   "return_1y": -59.18,
+   "ret_3m": -25.93,
+   "ret_6m": -45.95,
+   "pct_from_high": 57.14,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "21",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539175",
+   "isin": "INE924N01024",
+   "name": "Starbeam Ventures Ltd",
+   "market_cap": 18.96,
+   "pe": null,
+   "pb": 0.27,
+   "roe": -0.4,
+   "roce": 0.44,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.14,
+   "sales_cagr": 30.1,
+   "profit_cagr": null,
+   "operating_margin": 3.04,
+   "return_1y": -92.81,
+   "ret_3m": -70.0,
+   "ret_6m": -83.87,
+   "pct_from_high": 80.14,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "19",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": -0.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "NEXTMEDIA",
+   "isin": "INE747B01016",
+   "name": "Next Mediaworks Ltd",
+   "market_cap": 18.24,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 1.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -4.36,
+   "profit_cagr": 16.22,
+   "operating_margin": 19.35,
+   "return_1y": -54.3,
+   "ret_3m": -29.23,
+   "ret_6m": -26.98,
+   "pct_from_high": 63.11,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "18",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "INSPIRE",
+   "isin": "INE0NDX01019",
+   "name": "Inspire Films Ltd",
+   "market_cap": 17.28,
+   "pe": 7.43,
+   "pb": 0.63,
+   "roe": 8.45,
+   "roce": 8.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.59,
+   "sales_cagr": -40.77,
+   "profit_cagr": -54.96,
+   "operating_margin": 42.99,
+   "return_1y": 9.96,
+   "ret_3m": 41.11,
+   "ret_6m": 37.3,
+   "pct_from_high": 11.5,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "17",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "RADIOWALLA",
+   "isin": "INE430U01019",
+   "name": "Radiowalla Network Ltd",
+   "market_cap": 13.85,
+   "pe": 106.57,
+   "pb": 0.79,
+   "roe": -0.63,
+   "roce": 0.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 13.28,
+   "profit_cagr": -49.68,
+   "operating_margin": 0.32,
+   "return_1y": -66.21,
+   "ret_3m": -15.18,
+   "ret_6m": -22.69,
+   "pct_from_high": 69.77,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "14",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "RADAAN",
+   "isin": "INE874F01027",
+   "name": "Radaan Mediaworks India Ltd",
+   "market_cap": 12.73,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 7.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -10.42,
+   "profit_cagr": -8.29,
+   "operating_margin": -9.46,
+   "return_1y": -35.44,
+   "ret_3m": -16.07,
+   "ret_6m": -24.44,
+   "pct_from_high": 47.78,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "13",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "CREATIVEYE",
+   "isin": "INE230B01021",
+   "name": "Creative Eye Ltd",
+   "market_cap": 11.81,
+   "pe": null,
+   "pb": 0.75,
+   "roe": -27.68,
+   "roce": -23.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.51,
+   "sales_cagr": -41.5,
+   "profit_cagr": 79.97,
+   "operating_margin": -3.79,
+   "return_1y": -17.39,
+   "ret_3m": 0.88,
+   "ret_6m": -13.14,
+   "pct_from_high": 29.88,
+   "sector": "Media & Entertainment",
+   "market_cap_text": "12",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": -4.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532035",
+   "isin": null,
+   "name": "Unistar Multimedia Ltd",
+   "market_cap": 8.3,
+   "pe": null,
+   "pb": 0.75,
+   "roe": -46.36,
+   "roce": -0.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 574.03,
+   "profit_cagr": null,
+   "operating_margin": -19.25,
+   "return_1y": null,
+   "ret_3m": -16.75,
+   "ret_6m": null,
+   "pct_from_high": 44.96,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "8",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Media & Entertainment",
+   "ttm_net_profit": -5.13,
+   "ttm_quarters": [
+    "Mar 2024",
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "PFOCUS",
+   "name": "Prime Focus Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1060.9,
+    1207.2,
+    1384.5,
+    1266.8,
+    1429.5
+   ],
+   "operating_profit": [
+    254.0,
+    394.5,
+    488.5,
+    301.5,
+    381.1
+   ],
+   "net_profit": [
+    3.6,
+    71.0,
+    82.3,
+    -41.3,
+    48.5
+   ],
+   "other_income": [
+    10.9,
+    6.7,
+    -34.9,
+    37.0,
+    17.1
+   ],
+   "total_income": [
+    1071.8,
+    1214.0,
+    1349.5,
+    1303.8,
+    1446.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.7,
+   "revenue_qoq_pct": 12.8,
+   "net_profit_yoy_pct": 1247.2,
+   "op_margin_pct": [
+    23.9,
+    32.7,
+    35.3,
+    23.8,
+    26.7
+   ],
+   "revenue_text": [
+    "1,061",
+    "1,207",
+    "1,384",
+    "1,267",
+    "1,429"
+   ],
+   "net_profit_text": [
+    "4",
+    "71",
+    "82",
+    "−41",
+    "48"
+   ],
+   "other_income_text": [
+    "11",
+    "7",
+    "−35",
+    "37",
+    "17"
+   ],
+   "total_income_text": [
+    "1,072",
+    "1,214",
+    "1,350",
+    "1,304",
+    "1,447"
+   ],
+   "total_income_yoy_pct": 35.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3386,
+    4644,
+    3930,
+    3599,
+    4676
+   ],
+   "net_profit_yearly": [
+    -172,
+    147,
+    -405,
+    -377,
+    219
+   ],
+   "operating_profit_yearly": [
+    797,
+    974,
+    232,
+    786,
+    1423
+   ],
+   "op_margin_yearly_pct": [
+    23.5,
+    21.0,
+    5.9,
+    21.8,
+    30.4
+   ],
+   "revenue_cagr_4y_pct": 8.4,
+   "ttm_net_profit": 160.47,
+   "pe_ttm": 122.12
+  },
+  {
+   "symbol": "SAREGAMA",
+   "name": "Saregama India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    230.0,
+    260.4,
+    287.4,
+    263.6,
+    314.3
+   ],
+   "operating_profit": [
+    68.8,
+    91.7,
+    121.0,
+    93.3,
+    102.0
+   ],
+   "net_profit": [
+    43.8,
+    51.3,
+    75.4,
+    51.6,
+    64.6
+   ],
+   "other_income": [
+    11.5,
+    7.4,
+    9.2,
+    4.2,
+    5.2
+   ],
+   "total_income": [
+    241.5,
+    267.8,
+    296.6,
+    267.8,
+    319.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 36.6,
+   "revenue_qoq_pct": 19.2,
+   "net_profit_yoy_pct": 47.6,
+   "op_margin_pct": [
+    29.9,
+    35.2,
+    42.1,
+    35.4,
+    32.4
+   ],
+   "revenue_text": [
+    "230",
+    "260",
+    "287",
+    "264",
+    "314"
+   ],
+   "net_profit_text": [
+    "44",
+    "51",
+    "75",
+    "52",
+    "65"
+   ],
+   "other_income_text": [
+    "11",
+    "7",
+    "9",
+    "4",
+    "5"
+   ],
+   "total_income_text": [
+    "242",
+    "268",
+    "297",
+    "268",
+    "319"
+   ],
+   "total_income_yoy_pct": 32.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    581,
+    751,
+    803,
+    1171,
+    985
+   ],
+   "net_profit_yearly": [
+    153,
+    189,
+    198,
+    204,
+    207
+   ],
+   "operating_profit_yearly": [
+    187,
+    220,
+    247,
+    277,
+    337
+   ],
+   "op_margin_yearly_pct": [
+    32.2,
+    29.2,
+    30.7,
+    23.6,
+    34.2
+   ],
+   "revenue_cagr_4y_pct": 14.1,
+   "ttm_net_profit": 242.81,
+   "pe_ttm": 45.69
+  },
+  {
+   "symbol": "TIPSMUSIC",
+   "name": "Tips Music Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    89.2,
+    94.3,
+    103.9,
+    106.5,
+    120.1
+   ],
+   "operating_profit": [
+    67.8,
+    74.5,
+    76.9,
+    53.5,
+    84.7
+   ],
+   "net_profit": [
+    53.2,
+    58.7,
+    59.1,
+    43.7,
+    65.7
+   ],
+   "other_income": [
+    4.5,
+    4.8,
+    3.8,
+    5.8,
+    4.5
+   ],
+   "total_income": [
+    93.7,
+    99.1,
+    107.7,
+    112.3,
+    124.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.6,
+   "revenue_qoq_pct": 12.7,
+   "net_profit_yoy_pct": 23.6,
+   "op_margin_pct": [
+    76.0,
+    79.0,
+    74.0,
+    50.3,
+    70.5
+   ],
+   "revenue_text": [
+    "89",
+    "94",
+    "104",
+    "107",
+    "120"
+   ],
+   "net_profit_text": [
+    "53",
+    "59",
+    "59",
+    "44",
+    "66"
+   ],
+   "other_income_text": [
+    "5",
+    "5",
+    "4",
+    "6",
+    "4"
+   ],
+   "total_income_text": [
+    "94",
+    "99",
+    "108",
+    "112",
+    "125"
+   ],
+   "total_income_yoy_pct": 32.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    136,
+    187,
+    242,
+    311,
+    376
+   ],
+   "net_profit_yearly": [
+    65,
+    77,
+    127,
+    167,
+    217
+   ],
+   "operating_profit_yearly": [
+    86,
+    102,
+    158,
+    207,
+    276
+   ],
+   "op_margin_yearly_pct": [
+    63.6,
+    54.6,
+    65.6,
+    66.5,
+    73.4
+   ],
+   "revenue_cagr_4y_pct": 29.0,
+   "ttm_net_profit": 227.16,
+   "pe_ttm": 42.18
+  },
+  {
+   "symbol": "NETWORK18",
+   "name": "Network18 Media & Investments Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    497.8,
+    539.4,
+    615.8,
+    516.3,
+    544.7
+   ],
+   "operating_profit": [
+    -0.5,
+    9.6,
+    30.4,
+    7.5,
+    18.7
+   ],
+   "net_profit": [
+    40.7,
+    -6.0,
+    -30.5,
+    -38.7,
+    51.8
+   ],
+   "other_income": [
+    3.0,
+    14.0,
+    0.4,
+    4.1,
+    14.8
+   ],
+   "total_income": [
+    500.8,
+    553.4,
+    616.2,
+    520.4,
+    559.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.4,
+   "revenue_qoq_pct": 5.5,
+   "net_profit_yoy_pct": 27.3,
+   "op_margin_pct": [
+    -0.1,
+    1.8,
+    4.9,
+    1.5,
+    3.4
+   ],
+   "revenue_text": [
+    "498",
+    "539",
+    "616",
+    "516",
+    "545"
+   ],
+   "net_profit_text": [
+    "41",
+    "−6",
+    "−31",
+    "−39",
+    "52"
+   ],
+   "other_income_text": [
+    "3",
+    "14",
+    "0",
+    "4",
+    "15"
+   ],
+   "total_income_text": [
+    "501",
+    "553",
+    "616",
+    "520",
+    "559"
+   ],
+   "total_income_yoy_pct": 11.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5880,
+    6223,
+    9297,
+    6888,
+    2121
+   ],
+   "net_profit_yearly": [
+    208,
+    -84,
+    -254,
+    -1687,
+    152
+   ],
+   "operating_profit_yearly": [
+    1079,
+    137,
+    -664,
+    -330,
+    44
+   ],
+   "op_margin_yearly_pct": [
+    18.4,
+    2.2,
+    -7.1,
+    -4.8,
+    2.1
+   ],
+   "revenue_cagr_4y_pct": -22.5,
+   "ttm_net_profit": -23.41,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BALAJITELE",
+   "name": "Balaji Telefilms Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GRETEX",
+   "name": "Gretex Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Dec 2025"
+   ],
+   "revenue": [
+    13.5,
+    16.2
+   ],
+   "operating_profit": [
+    0.4,
+    0.8
+   ],
+   "net_profit": [
+    0.3,
+    1.2
+   ],
+   "other_income": [
+    0.4,
+    0.9
+   ],
+   "total_income": [
+    13.9,
+    17.1
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    36,
+    56
+   ],
+   "net_profit_yearly": [
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    1.8,
+    1.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "OPTIMYSTIX",
+   "name": "Optimystix Entertainment India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    136
+   ],
+   "net_profit_yearly": [
+    24
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ENIL",
+   "name": "Entertainment Network (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BASILIC",
+   "name": "Basilic Fly Studio Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    94.5,
+    105.0,
+    113.4,
+    103.5,
+    107.4
+   ],
+   "operating_profit": [
+    20.4,
+    17.6,
+    23.9,
+    14.4,
+    22.5
+   ],
+   "net_profit": [
+    14.1,
+    10.4,
+    13.6,
+    6.7,
+    5.8
+   ],
+   "other_income": [
+    0.7,
+    2.6,
+    6.2,
+    2.8,
+    -1.3
+   ],
+   "total_income": [
+    95.1,
+    107.6,
+    119.6,
+    106.3,
+    106.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.7,
+   "revenue_qoq_pct": 3.8,
+   "net_profit_yoy_pct": -59.0,
+   "op_margin_pct": [
+    21.5,
+    16.8,
+    21.1,
+    13.9,
+    20.9
+   ],
+   "revenue_text": [
+    "94",
+    "105",
+    "113",
+    "104",
+    "107"
+   ],
+   "net_profit_text": [
+    "14",
+    "10",
+    "14",
+    "7",
+    "6"
+   ],
+   "other_income_text": [
+    "1",
+    "3",
+    "6",
+    "3",
+    "−1"
+   ],
+   "total_income_text": [
+    "95",
+    "108",
+    "120",
+    "106",
+    "106"
+   ],
+   "total_income_yoy_pct": 11.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    79,
+    106,
+    304,
+    408
+   ],
+   "net_profit_yearly": [
+    28,
+    37,
+    46,
+    49
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    65,
+    85
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    21.3,
+    20.9
+   ],
+   "ttm_net_profit": 36.5,
+   "pe_ttm": 9.14
+  },
+  {
+   "symbol": "SHEMAROO",
+   "name": "Shemaroo Entertainment Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    143.4,
+    160.7,
+    139.5,
+    131.7,
+    141.2
+   ],
+   "operating_profit": [
+    -54.8,
+    -67.4,
+    -87.2,
+    -1.8,
+    -2.3
+   ],
+   "net_profit": [
+    -45.5,
+    -54.9,
+    -72.0,
+    -8.0,
+    -7.3
+   ],
+   "other_income": [
+    0.4,
+    0.8,
+    1.2,
+    0.6,
+    0.8
+   ],
+   "total_income": [
+    143.8,
+    161.5,
+    140.7,
+    132.3,
+    142.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -1.5,
+   "revenue_qoq_pct": 7.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -38.2,
+    -41.9,
+    -62.5,
+    -1.4,
+    -1.6
+   ],
+   "revenue_text": [
+    "143",
+    "161",
+    "139",
+    "132",
+    "141"
+   ],
+   "net_profit_text": [
+    "−46",
+    "−55",
+    "−72",
+    "−8",
+    "−7"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "144",
+    "162",
+    "141",
+    "132",
+    "142"
+   ],
+   "total_income_yoy_pct": -1.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    381,
+    557,
+    707,
+    685,
+    583
+   ],
+   "net_profit_yearly": [
+    5,
+    10,
+    -40,
+    -84,
+    -218
+   ],
+   "operating_profit_yearly": [
+    36,
+    47,
+    0,
+    -80,
+    -265
+   ],
+   "op_margin_yearly_pct": [
+    9.4,
+    8.5,
+    -0.0,
+    -11.6,
+    -45.4
+   ],
+   "revenue_cagr_4y_pct": 11.2,
+   "ttm_net_profit": -142.11,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RADIOCITY",
+   "name": "Music Broadcast Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    37.8,
+    46.5,
+    40.8,
+    44.5,
+    41.0
+   ],
+   "operating_profit": [
+    -5.5,
+    7.6,
+    -47.5,
+    8.9,
+    6.2
+   ],
+   "net_profit": [
+    -6.9,
+    3.7,
+    -48.0,
+    9.2,
+    6.7
+   ],
+   "other_income": [
+    6.8,
+    8.3,
+    4.6,
+    8.2,
+    7.5
+   ],
+   "total_income": [
+    44.7,
+    54.8,
+    45.4,
+    52.7,
+    48.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.2,
+   "revenue_qoq_pct": -8.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -14.5,
+    16.4,
+    -116.4,
+    20.0,
+    15.0
+   ],
+   "revenue_text": [
+    "38",
+    "46",
+    "41",
+    "45",
+    "41"
+   ],
+   "net_profit_text": [
+    "−7",
+    "4",
+    "−48",
+    "9",
+    "7"
+   ],
+   "other_income_text": [
+    "7",
+    "8",
+    "5",
+    "8",
+    "7"
+   ],
+   "total_income_text": [
+    "45",
+    "55",
+    "45",
+    "53",
+    "48"
+   ],
+   "total_income_yoy_pct": 8.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    168,
+    199,
+    229,
+    234,
+    174
+   ],
+   "net_profit_yearly": [
+    -6,
+    3,
+    7,
+    -34,
+    -53
+   ],
+   "operating_profit_yearly": [
+    11,
+    23,
+    33,
+    -22,
+    -44
+   ],
+   "op_margin_yearly_pct": [
+    6.5,
+    11.6,
+    14.5,
+    -9.5,
+    -25.5
+   ],
+   "revenue_cagr_4y_pct": 0.9,
+   "ttm_net_profit": -28.38,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PHANTOMFX",
+   "name": "Phantom Digital Effects Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2023",
+    "Dec 2023",
+    "Mar 2024",
+    "Jun 2024"
+   ],
+   "revenue": [
+    17.5,
+    26.2,
+    23.0,
+    26.8
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    4.3,
+    7.8,
+    6.0,
+    6.2
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    90,
+    102
+   ],
+   "net_profit_yearly": [
+    24,
+    20
+   ],
+   "operating_profit_yearly": [
+    null,
+    37
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    36.7
+   ],
+   "ttm_net_profit": 24.35,
+   "pe_ttm": 6.53
+  },
+  {
+   "symbol": "MAXPOSURE",
+   "name": "Maxposure Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DIGIKORE",
+   "name": "Digikore Studios Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "STUDIOLSD",
+   "name": "Studio LSD Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CRESTO",
+   "name": "CRESTO Techno Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "IDENTICAL",
+   "name": "Identical Brains Studios Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "512499",
+   "name": "Shalimar Productions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539175",
+   "name": "Starbeam Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    null,
+    12.0,
+    0.0,
+    9.2,
+    3.7
+   ],
+   "operating_profit": [
+    -0.7,
+    10.1,
+    -0.7,
+    0.8,
+    -1.8
+   ],
+   "net_profit": [
+    -1.0,
+    5.1,
+    -1.7,
+    -0.5,
+    -3.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    12.0,
+    0.0,
+    9.2,
+    3.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": -59.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    null,
+    84.2,
+    null,
+    8.2,
+    -48.5
+   ],
+   "revenue_text": [
+    null,
+    "12",
+    "0",
+    "9",
+    "4"
+   ],
+   "net_profit_text": [
+    "−1",
+    "5",
+    "−2",
+    "−1",
+    "−3"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "12",
+    "0",
+    "9",
+    "4"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5,
+    2,
+    0,
+    2,
+    12
+   ],
+   "net_profit_yearly": [
+    0,
+    -1,
+    0,
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    -1,
+    2,
+    8
+   ],
+   "op_margin_yearly_pct": [
+    8.4,
+    6.2,
+    -240.0,
+    76.5,
+    68.8
+   ],
+   "revenue_cagr_4y_pct": 25.1,
+   "ttm_net_profit": -0.28,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NEXTMEDIA",
+   "name": "Next Mediaworks Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "INSPIRE",
+   "name": "Inspire Films Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    49,
+    30,
+    8,
+    10
+   ],
+   "net_profit_yearly": [
+    4,
+    3,
+    -5,
+    0
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    -3,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    -39.9,
+    12.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RADIOWALLA",
+   "name": "Radiowalla Network Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RADAAN",
+   "name": "Radaan Mediaworks India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CREATIVEYE",
+   "name": "Creative Eye Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.2,
+    0.4,
+    0.3,
+    0.5
+   ],
+   "operating_profit": [
+    -0.6,
+    -0.4,
+    -0.2,
+    -0.1,
+    -0.1
+   ],
+   "net_profit": [
+    -0.7,
+    -3.7,
+    -0.1,
+    -0.1,
+    -0.1
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    0.1,
+    0.2,
+    0.7,
+    0.4,
+    0.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 261.5,
+   "revenue_qoq_pct": 56.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -430.8,
+    -181.8,
+    -45.2,
+    -30.0,
+    -14.9
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−1",
+    "−4",
+    "−0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "1"
+   ],
+   "total_income_yoy_pct": 369.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3,
+    2,
+    0,
+    3,
+    0
+   ],
+   "net_profit_yearly": [
+    -1,
+    0,
+    -3,
+    -1,
+    -5
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -2,
+    -3,
+    -1,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -47.7,
+    -79.6,
+    -544.7,
+    -24.1,
+    -419.0
+   ],
+   "revenue_cagr_4y_pct": -39.2,
+   "ttm_net_profit": -4.02,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532035",
+   "name": "Unistar Multimedia Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2023",
+    "Mar 2024",
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024"
+   ],
+   "revenue": [
+    4.4,
+    20.6,
+    0.4,
+    0.9,
+    4.0
+   ],
+   "operating_profit": [
+    0.7,
+    -5.7,
+    0.3,
+    -0.0,
+    0.1
+   ],
+   "net_profit": [
+    0.5,
+    -5.3,
+    0.2,
+    -0.0,
+    0.0
+   ],
+   "other_income": [
+    0.0,
+    0.4,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    4.4,
+    21.1,
+    0.4,
+    0.9,
+    4.0
+   ],
+   "latest_quarter": "Dec 2024",
+   "revenue_yoy_pct": -10.1,
+   "revenue_qoq_pct": 358.6,
+   "net_profit_yoy_pct": -94.1,
+   "op_margin_pct": [
+    15.5,
+    -27.5,
+    70.3,
+    -2.3,
+    1.3
+   ],
+   "revenue_text": [
+    "4",
+    "21",
+    "0",
+    "1",
+    "4"
+   ],
+   "net_profit_text": [
+    "1",
+    "−5",
+    "0",
+    "−0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "21",
+    "0",
+    "1",
+    "4"
+   ],
+   "total_income_yoy_pct": -10.1,
+   "years": [
+    "FY19",
+    "FY20",
+    "FY21",
+    "FY23",
+    "FY24"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    24,
+    41
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    -34,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -250.0,
+    -130.8,
+    -107.7,
+    -5.5,
+    0.6
+   ],
+   "revenue_cagr_4y_pct": 574.0,
+   "ttm_net_profit": -5.13,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "25 listed companies; FinLit covers 1, worth ₹0.18 lakh Cr. Prime Focus's revenue rose 35% in Jul–Sep 2026 and it returned to profit after a loss in Apr–Jun. The median stock trades at 111.6× earnings and is up 17% in a year.",
+     "text": "Companies 25 1 with full data Total market value ₹18,364 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +1247.2% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 111.6× Companies with a profit Median 1-year move +17.1% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 34.7%: DNEG's visual effects work for studios grew, and Prime Focus earned ₹58 Cr after a loss in Apr–Jun.",
+     "text": "13 Nov Prime Focus : revenue ₹1,429 Cr (+34.7%); profit ₹58 Cr, of which ₹48.5 Cr to shareholders, against ₹4 Cr a year earlier. 13 Nov It lost ₹46 Cr in Apr–Jun, and a one-off charge to settle an old loan dispute left Apr–Sep profit below a year earlier. 30 Nov India's services exports rose 9.7% to $256.8 billion in Apr–Oct 2026. RBI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make films, shows, music and the visual effects and technology behind them.",
+     "text": "Prime Focus owns DNEG, one of the world's largest visual effects i studios, which works on Hollywood films and series, and Prime Focus Technologies, which sells media software. Most revenue comes from overseas studios. FinLit lists 25 companies here; only Prime Focus has full data. Saregama and Tips Music, which own music rights, have no sub-industry in FinLit. Who does what Company What it does Prime Focus DNEG visual effects, media technology"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Prime Focus is the only company here with FinLit data, so the table below sets out its quarter, with two music companies FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Visual effects and media technology Prime Focus ₹0.18 lakh Cr +34.7% ₹48 Cr +1247.2% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Prime Focus, Jul–Sep 2026, and music companies Measure or company Jul–Sep 2026 Change Notes Reported Revenue from operations ₹1,429 Cr +34.7% ₹1,061 Cr a year earlier 13 Nov EBITDA ₹381 Cr +28.7% Margin 26.7% against 27.9% 13 Nov Profit to shareholders ₹48.5 Cr From ₹4 Cr Total profit ₹58 Cr 13 Nov Revenue, Apr–Sep ₹2,696 Cr +29.4% Apr–Jun had a loss 13 Nov Saregama India Revenue +36.6% (FinLit) ₹65 Cr, +47.6% (FinLit) Music rights and films; no sub-industry in FinLit FinLit Tips Music Revenue +34.6% (FinLit) ₹66 Cr, +23.6% (FinLit) Music rights; no sub-industry in FinLit FinLit Sources: Prime Focus results, 13 Nov 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India's services exports rose 9.7% in Apr–Oct 2026; Prime Focus's revenue, mostly from foreign studios, rose 34.7% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Services exports $256.8 billion (+9.7%) Apr–Oct 2026 Creative and tech services abroad Services exports $37.5 billion (+6.7%) Oct 2026 Latest month Prime Focus revenue ₹1,429 Cr (+34.7%) Jul–Sep 2026 Studio demand Prime Focus EBITDA margin 26.7% Jul–Sep 2026 27.9% a year earlier Prime Focus revenue, Apr–Sep ₹2,696 Cr (+29.4%) Apr–Sep 2026 Half-year Sources: RBI , 30 Nov 2026; Prime Focus."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Visual effects i studios bill film and streaming studios per project; staff costs are most of the expense, and work flows from big releases. Operating margin was 26.7% against 23.9%.",
+     "text": "Projects. Paid per film or series as work is delivered. Staff. Artists in India and abroad are the main cost. Currency. Revenue in dollars and pounds; costs partly in rupees. Debt. Interest weighs on profit."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a media services company",
+     "lead": "Read revenue, staff costs, profit to shareholders and debt first; one-off charges move profit a lot.",
+     "text": "Check What it tells you Revenue Studio demand Staff costs Margins Profit to shareholders What is left after minorities One-off items Quality of profit Debt Interest burden Median P/E here is 111.6×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 35.8% below its high and moved −24.8% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −35.8% Latest price Median 3-month move −24.8% Weekly closes Value-weighted 3 months −24.8% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can Prime Focus stay profitable? It earned ₹58 Cr in Jul–Sep 2026 after a loss in Apr–Jun.",
+     "text": "Supporting Pressuring Revenue +34.7% Staff costs rising fast Studio pipeline Debt Services exports +9.7% One-off charges What would answer it: margins and profit in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 34.7% and net profit rose 1247.2%. Profit grew at 1 of 1; the median company's sales grew 34.7%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +34.7% ₹1,429 Cr combined Operating profit +50.1% Margin 26.7% (was 23.9%) Net profit +1247.2% ₹48 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Prime Focus ₹1,429 Cr +34.7% +50.1% 26.7% ₹48 Cr +1247.2% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Prime Focus is the largest at ₹18,364 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Prime Focus DNEG visual effects, media technology 18,364 111.6× 7.6% +34.7% +17.1% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 3.0% (−1.04 pts in a year) and domestic institutions 1.1% (−0.01 pts); promoters hold 60.5%.",
+     "text": "Foreign institutions 3.0% −1.04 pts in a year Domestic institutions 1.1% −0.01 pts in a year Promoters 60.5% −0.26 pts in a year Company Promoter Change Foreign Change Domestic Change Prime Focus 60.55% −0.26 pts 2.97% −1.04 pts 1.07% −0.01 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Broadcasting and film policy, and services export rules, shape this group.",
+     "text": "Rule What it does Source Media policy Film and broadcasting rules. Ministry of Information and Broadcasting Services trade Monthly services exports. RBI Trade Export promotion. Ministry of Commerce Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Studio spending cuts, staff costs and debt would show first.",
+     "text": "Risk The number that would show it early Studio spending Revenue Staff costs Margins Currency Profit Debt Interest"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 25 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Prime Focus do in Jul–Sep 2026? Revenue +34.7% to ₹1,429 Cr; profit ₹58 Cr, ₹48.5 Cr to shareholders. What is DNEG? Prime Focus's visual effects studio, which works on Hollywood films and series. Are Saregama and Tips Music here? No: FinLit lists both without a sub-industry."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "RBI : services trade Ministry of Information and Broadcasting Prime Focus, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +34.7%, profit +1247.2%. Source: FinLit. Prime Focus. Revenue +34.7%. Source: Prime Focus. Profit. ₹58 Cr after an Apr–Jun loss. Source: Prime Focus. Services. Exports +9.7% in Apr–Oct. Source: RBI. Valuation. Median P/E 111.6×; median one-year return +17.1%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +34.7%, operating profit +50.1%, net profit +1247.2% on a year earlier, across 1 companies; operating margin 26.7% against 23.9%.",
+     "text": "Revenue ₹1,429 Cr +34.7% YoY Operating profit ₹381 Cr +50.1% YoY Operating margin 26.7% was 23.9% Net profit ₹48 Cr +1247.2% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +12.8% and operating profit +26.4%. FinLit quarterly results data. Figures cover 1 company of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 111.6×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Prime Focus 18,364 111.6× 8.48× 15.1× 7.6% 10.8% 2.45 30.4% 13.0% +17.1% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹4,676 Cr of annual revenue. Prime Focus sells the most (100%).",
+     "text": "DNEG competes with Framestore, Wētā FX, ILM and other global visual effects studios. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Prime Focus 4,676 100.0% 219 4.7% 10.8% 13.0% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 35%: studio spending, big releases, staff costs and currency drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Studios Film and streaming Spending Releases Big projects Work flow Staff Artists Main cost Currency Dollar, pound Helps"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Prime Focus gave no numeric guidance with its results.",
+     "text": "Company What management said When Prime Focus Revenue +34.7%; EBITDA margin 26.7%; no numeric guidance. Results, 13 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 111.6×, median P/B 8.48×, median EV/EBITDA 15.1×. Lowest P/B: Prime Focus (8.48×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Prime Focus 111.6× 8.48× 15.1× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 3.0% (−1.04 pts in a year) and domestic institutions 1.1% (−0.01 pts); promoters hold 60.5%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Prime Focus 60.55% −0.26 pts 2.97% −1.04 pts 1.07% −0.01 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Prime Focus holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Prime Focus 18,364 100.0% ₹4,676 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −24.8%; over a year +17.1%, against +17.1% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Prime Focus −11.6% −24.8% +17.1% −35.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Prime Focus ₹18,364 Cr DNEG visual effects, media technology Jul–Sep 2026: revenue ₹1,429 Cr ( +34.7% ), operating profit ₹381 Cr ( +50.1% ), net profit ₹48 Cr ( +1247.2% ). P/E 111.6×, ROE 7.6%, debt/equity 2.45, 1 year +17.1% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Studio spending cuts, staff costs and debt would show first.",
+     "text": "Risk Most exposed Why Studio spending Companies here Revenue Staff costs Companies here Margins Currency Companies here Profit Debt Companies here Interest"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Studio demand is strong; profit depends on costs and debt.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Visual effects i Hollywood, streaming Budget cuts Projects Media technology Software Competition Revenue Music Rights Streaming payouts Saregama, Tips Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; services trade for November around 31 Dec.",
+     "text": "Around 31 Dec 2026 Services trade for November · RBI Services exports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Prime Focus do in Jul–Sep 2026? Revenue +34.7% to ₹1,429 Cr; profit ₹58 Cr, ₹48.5 Cr to shareholders. What is DNEG? Prime Focus's visual effects studio, which works on Hollywood films and series. Are Saregama and Tips Music here? No: FinLit lists both without a sub-industry."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Visual effects Computer-made images added to films and series, from creatures to whole cities; studios pay specialist firms to make them."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources RBI : services trade Ministry of Information and Broadcasting Prime Focus, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

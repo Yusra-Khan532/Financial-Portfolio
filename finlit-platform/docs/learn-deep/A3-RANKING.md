@@ -187,7 +187,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 181 | odd | `A-B-oil-gas-consumable-fuels--gas--trading-gas` | Trading - Gas | sub | 1 | 49,447 |  |
 | 182 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar` | Sugar | sub | 39 | 49,362 |  |
 | 183 | odd | `A-B-services--commercial-services-supplies--business-process-outsourcing-knowledge-process-outsourcing` | Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO) | sub | 18 | 47,177 |  |
-| 184 | even | `A-B-media-entertainment-publication--entertainment--media-entertainment` | Media & Entertainment | sub | 25 | 46,575 |  |
+| 184 | even | `A-B-media-entertainment-publication--entertainment--media-entertainment` | Media & Entertainment | sub | 25 | 46,575 | deep |
 | 185 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles` | Construction Vehicles | sub | 5 | 45,691 |  |
 | 186 | even | `A-B-healthcare--healthcare-services--healthcare-research-analytics-technology` | Healthcare Research, Analytics & Technology | sub | 11 | 45,402 |  |
 | 187 | odd | `A-B-consumer-services--other-consumer-services--e-learning` | E-Learning | sub | 11 | 42,743 |  |
