@@ -17,12 +17,30 @@ export function figureDigits(f: string): string | null {
   return m && m[0].replace(/[,.]/g, "").length >= 2 ? m[0] : null;
 }
 
-/** The page's sentences, each marked when it holds the figure (with or without its thousands commas). Pure: tested. */
+const LONG = 300;     // a piece longer than this (a table page read as one run of text) is marked only around the figure
+const AROUND = 60;   // characters kept on each side of the figure in such a piece
+
+/** The page's sentences, each marked when it holds the figure (with or without its thousands commas). Pure: tested.
+ *  The owner's signed-in check (22 Dec 2026): a results page is mostly table rows with no full stops, so it read as one "sentence" and the whole
+ *  page was marked. Lines are kept apart first (a table row is its own piece), then sentences; a piece still longer than LONG marks only the
+ *  words around the figure. */
 export function markSentences(text: string, figure: string | null): { s: string; hit: boolean }[] {
-  const parts = (text || "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9₹(])/);
+  const parts = (text || "").split(/\n+/).flatMap((line) => line.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+(?=[A-Z0-9₹(])/));
   const d = figure ? figureDigits(figure) : null;
   const plain = d ? d.replace(/,/g, "") : null;
-  return parts.filter(Boolean).map((s) => ({ s, hit: !!d && (s.includes(d) || (!!plain && s.replace(/,/g, "").includes(plain))) }));
+  const out: { s: string; hit: boolean }[] = [];
+  for (const s of parts.filter(Boolean)) {
+    const hit = !!d && (s.includes(d) || (!!plain && s.replace(/,/g, "").includes(plain)));
+    const at = hit && d ? s.indexOf(d) : -1;
+    if (!hit || s.length <= LONG || at < 0) { out.push({ s, hit }); continue; }
+    let from = Math.max(0, at - AROUND), to = Math.min(s.length, at + d!.length + AROUND);
+    while (from > 0 && s[from - 1] !== " ") from--;          // whole words only
+    while (to < s.length && s[to] !== " ") to++;
+    if (from > 0) out.push({ s: s.slice(0, from).trim(), hit: false });
+    out.push({ s: s.slice(from, to).trim(), hit: true });
+    if (to < s.length) out.push({ s: s.slice(to).trim(), hit: false });
+  }
+  return out;
 }
 
 export function FilingPage() {
