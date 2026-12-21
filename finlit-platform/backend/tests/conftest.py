@@ -80,6 +80,34 @@ def _no_instant_fill(monkeypatch):
     monkeypatch.setattr(mf_fill, "BACKGROUND", False)
 
 
+@pytest.fixture(autouse=True, scope="session")
+def _learn_clean_once():
+    """CI speed (21 Dec 2026): every Learn loader run (learn/loader.py sync) cleans the same ~19,600 pack HTML strings through content.clean (HTML
+    sanitizing and the preview-sentence regexes); about 27 s of CPU each time, repeated in dozens of tests. content.clean's answer depends only on the
+    text and on the published addresses, which content._published_slugs keeps for the whole process (lru_cache), so the suite keeps each answer for
+    the session, keyed by the text, and forgets them all whenever that address map is made again: changed text or a new map is cleaned afresh.
+    The live site is unchanged (this is the test suite only), and the tests of sanitize.clean itself call it directly."""
+    try:
+        from finlit.learn import content
+    except Exception:
+        yield
+        return
+    original, kept, made_with = content.clean, {}, [None]
+
+    def clean(h: str) -> str:
+        addresses = content.published_slugs()
+        if addresses is not made_with[0]:          # the address map was made again: nothing kept from the old one is used
+            kept.clear()
+            made_with[0] = addresses
+        if h not in kept:
+            kept[h] = original(h)
+        return kept[h]
+
+    content.clean = clean
+    yield
+    content.clean = original
+
+
 @pytest.fixture(autouse=True)
 def _fresh_hot_cache():
     """The website's short-lived answer cache (finlit/hotcache.py) lives in the process: each test starts with it empty, so a list one test read is never
