@@ -1,0 +1,38 @@
+name: main-red-alarm
+
+# The owner, 21 Dec 2026 ("work on a permanent solution"): a broken test on main blocks every deploy (deploy/aws/auto-deploy.sh deploys only a green
+# commit), and on 21 Dec nobody saw it for hours. When Platform CI finishes on main this keeps one GitHub issue labelled "main-red" open while main is
+# red, listing the failing tests, and closes it when main passes again (.github/scripts/main_red_alarm.py). Not a push run, so the deploy gate never
+# waits for it. Uses only the repository's own token.
+
+on:
+  workflow_run:
+    workflows: ["Platform CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main-red-alarm      # one at a time, in order: two runs never open two issues
+  cancel-in-progress: false
+
+jobs:
+  alarm:
+    if: ${{ github.event.workflow_run.event == 'push' && contains(fromJSON('["success","failure","timed_out"]'), github.event.workflow_run.conclusion) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Open, update or close the main-red issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/main_red_alarm.py

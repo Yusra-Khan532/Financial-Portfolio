@@ -367,9 +367,11 @@ async def test_index_members_load_first_and_prune_keeps_the_top_and_recent(store
     assert set(first[:2]) == {"INFY", "TCS"}   # NIFTY members first, whatever their alphabetical place
     # RELIANCE is outside a top-1 set (TCS/INFY rank above it) and nobody opened it: pruned. Opening it keeps it.
     await store.note_view("RELIANCE")
-    assert (await store.prune(keep_top=1))["companies"] == 0
+    assert (await store.prune(keep_top=1, guard=False))["companies"] == 0
     await store.redis.delete("viewed")
-    out = await store.prune(keep_top=1)
+    # (for #899 prune's guard keeps large companies, recent results and deep reports' companies: off here, this test is about rank and views;
+    # the guard has its own tests in test_prune_guard_899.py)
+    out = await store.prune(keep_top=1, guard=False)
     assert out["companies"] == 1 and await store.get_section("RELIANCE", "consolidated", "summary") is None
 
 

@@ -1,0 +1,815 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "jiostar",
+   "name": "JioStar India Private Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Reliance Industries (16.55% directly, 46.61% through Studio 18, which Network18 Media & Investments owns 13.54% of); The Walt Disney Company 36.84% (Crisil Ratings, 24 Apr 2026)",
+   "what": "Television broadcasting, digital streaming (JioHotstar), movie production and distribution, and sports and events, with over 120 TV channels including Star Plus, Star GOLD, Star Sports, Colors and Sports 18 (Crisil Ratings).",
+   "aliases": [
+    "JioStar",
+    "Star India"
+   ],
+   "site": null
+  },
+  {
+   "key": "tataplay",
+   "name": "Tata Play Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons (70% directly and indirectly, by Crisil Ratings)",
+   "what": "A subscription-based direct-to-home (DTH) and streaming (Tata Play Binge) service, with broadband through Tata Play Broadband (Crisil Ratings).",
+   "aliases": [
+    "Tata Play",
+    "Tata Sky"
+   ],
+   "site": null
+  },
+  {
+   "key": "telemedia",
+   "name": "Bharti Telemedia Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bharti Airtel (100%, by Crisil Ratings)",
+   "what": "The Airtel Digital TV (Airtel d2h) direct-to-home platform, offering standard and high-definition digital TV services (Crisil Ratings).",
+   "aliases": [
+    "Airtel Digital TV",
+    "Airtel d2h",
+    "Telemedia"
+   ],
+   "site": null
+  },
+  {
+   "key": "sundirect",
+   "name": "Sun Direct TV Pvt. Ltd.",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "One of India's four licensed pay direct-to-home (DTH) operators, by TRAI's performance indicator report; FinLit's sources do not describe its owners.",
+   "aliases": [
+    "Sun Direct"
+   ],
+   "site": null
+  },
+  {
+   "key": "sonypni",
+   "name": "Sony Pictures Networks India Private Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A pay television broadcaster that reported 28 pay channels to TRAI at 30 Sep 2026; FinLit's sources do not describe its owners.",
+   "aliases": [
+    "Sony Pictures Networks India",
+    "SPNI"
+   ],
+   "site": null
+  },
+  {
+   "key": "eenadutv",
+   "name": "Eenadu Television Private Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A pay television broadcaster that reported 14 pay channels to TRAI at 30 Sep 2026; FinLit's sources do not describe its owners.",
+   "aliases": [
+    "Eenadu Television"
+   ],
+   "site": null
+  },
+  {
+   "key": "timeshorizon",
+   "name": "Times Horizon Private Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A pay television broadcaster that reported 12 pay channels to TRAI at 30 Sep 2026; FinLit's sources do not describe its owners.",
+   "aliases": [
+    "Times Horizon"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "jiostar",
+   "measure": "revenue",
+   "label": "Operating revenue (consolidated), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "9M FY26 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 22676,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "JioStar reported operating revenue of Rs 22,676 crore in the first nine months of fiscal 2026"
+  },
+  {
+   "company": "jiostar",
+   "measure": "operating_profit",
+   "label": "Ebitda (consolidated), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "9M FY26 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 4058,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "earnings before interest, depreciation, amortisation and taxes (Ebitda) of Rs 4,058 crore"
+  },
+  {
+   "company": "jiostar",
+   "measure": "revenue",
+   "label": "Revenue (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 21256,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "Revenue Rs crore 21,256 20,142"
+  },
+  {
+   "company": "jiostar",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 462,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 462 -12,718*"
+  },
+  {
+   "company": "jiostar",
+   "measure": "tv_viewership_share",
+   "label": "Share of television viewership, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "latest (rationale of 24 Apr 2026)",
+   "period_end": "2026-04-24",
+   "value": 34.6,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "This has enabled JioStar to capture approximately 34.6% of the television viewership share."
+  },
+  {
+   "company": "jiostar",
+   "measure": "sports_viewership_share",
+   "label": "Viewership share in sports, television and digital, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "latest (rationale of 24 Apr 2026)",
+   "period_end": "2026-04-24",
+   "value": 85,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "The company commands an impressive 85% viewership share in the sports segment across both television and digital platforms."
+  },
+  {
+   "company": "jiostar",
+   "measure": "monthly_active_users",
+   "label": "JioHotstar average monthly active users, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "latest (rationale of 24 Apr 2026)",
+   "period_end": "2026-04-24",
+   "value": 450,
+   "unit": "million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "JioHotstar, boasts of impressive user base of over 450 million average monthly active users with more than 300 million paid subscribers."
+  },
+  {
+   "company": "jiostar",
+   "measure": "paid_subscribers",
+   "label": "JioHotstar paid subscribers, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "latest (rationale of 24 Apr 2026)",
+   "period_end": "2026-04-24",
+   "value": 300,
+   "unit": "million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "JioHotstar, boasts of impressive user base of over 450 million average monthly active users with more than 300 million paid subscribers."
+  },
+  {
+   "company": "jiostar",
+   "measure": "tv_channels",
+   "label": "Television channels, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "latest (rationale of 24 Apr 2026)",
+   "period_end": "2026-04-24",
+   "value": 120,
+   "unit": "channels",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "With a robust portfolio of over 120 television channels"
+  },
+  {
+   "company": "jiostar",
+   "measure": "ad_share",
+   "label": "Advertisement revenue as a share of total operating income, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "latest (rationale of 24 Apr 2026)",
+   "period_end": "2026-04-24",
+   "value": 50,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "advertisement revenue, which contributes around 50% to its total operating income"
+  },
+  {
+   "company": "jiostar",
+   "measure": "debt",
+   "label": "External debt, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 2308,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "substantial networth base that outweighs its external debt of Rs 2,308 crore as of December 31, 2025"
+  },
+  {
+   "company": "jiostar",
+   "measure": "rights_fee",
+   "label": "BCCI media rights fee, Sep 2023 to Mar 2028, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "Sep 2023 to Mar 2028",
+   "period_end": "2028-03-31",
+   "value": 5963,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "from September 2023 to March 2028 for a rights fee of Rs 5,963 crore"
+  },
+  {
+   "company": "jiostar",
+   "measure": "studio18_stake_network18",
+   "label": "Network18 Media & Investments' holding in Studio 18, which owns 46.61% of JioStar, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "latest (rationale of 24 Apr 2026)",
+   "period_end": "2026-04-24",
+   "value": 13.54,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "Studio18 owned 70.49% by RIL, 13.54% by Network18 Media and Investments Ltd [RIL group]"
+  },
+  {
+   "company": "tataplay",
+   "measure": "revenue",
+   "label": "Revenue (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3530,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "Revenue Rs crore 3530 4082"
+  },
+  {
+   "company": "tataplay",
+   "measure": "revenue",
+   "label": "Revenue (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4082,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "Revenue Rs crore 3530 4082"
+  },
+  {
+   "company": "tataplay",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -551,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "PAT Rs crore (551) 529"
+  },
+  {
+   "company": "tataplay",
+   "measure": "operating_margin",
+   "label": "Adjusted Ebitda margin (consolidated), Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 38,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "Adjusted consolidated earnings before interest, tax, depreciation and amortization (Adjusted Ebitda) margin remained flat at ~38% in fiscal 2026 against 38.5% in fiscal 2025."
+  },
+  {
+   "company": "tataplay",
+   "measure": "subscriber_share",
+   "label": "DTH subscriber market share on TRAI's data, Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 31.1,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "As per TRAI's data, Tata Play had a subscriber market share of 31.1%, the largest in the industry, as on December 31, 2025."
+  },
+  {
+   "company": "tataplay",
+   "measure": "debt",
+   "label": "Adjusted debt, Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3357,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "The adjusted debt has reduced over past years from Rs.4129 crore in fiscal 2024 to Rs. 3357 crores in fiscal 2026"
+  },
+  {
+   "company": "tataplay",
+   "measure": "licence_fee_demand",
+   "label": "Consolidated disputed DTH licence fee demand, Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 4548,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "the company has received a consolidated demand for Rs 4548 crore against which Tata Play has made provision of around ~Rs 2331 crore"
+  },
+  {
+   "company": "telemedia",
+   "measure": "revenue",
+   "label": "Revenue (Crisil Ratings-adjusted), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3063,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "Revenue Rs.Crore 3,063 3,048"
+  },
+  {
+   "company": "telemedia",
+   "measure": "revenue",
+   "label": "Revenue (Crisil Ratings-adjusted), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3048,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "Revenue Rs.Crore 3,063 3,048"
+  },
+  {
+   "company": "telemedia",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil Ratings-adjusted), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -25,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "Profit After Tax (PAT) Rs.Crore -25 -76"
+  },
+  {
+   "company": "telemedia",
+   "measure": "operating_margin",
+   "label": "Operating margin, Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 54,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "The operating margin remained healthy at ~54% in fiscal 2025"
+  },
+  {
+   "company": "telemedia",
+   "measure": "subscriber_share",
+   "label": "DTH market share on TRAI's data, Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 30.2,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "market share of around 30.20% as on March 31, 2025, as per Telecom Regulatory Authority of India"
+  },
+  {
+   "company": "telemedia",
+   "measure": "subscribers",
+   "label": "Subscriber base, Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 15.9,
+   "unit": "million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "The company had subscriber base of around 15.9 million as on March 31, 2025."
+  },
+  {
+   "company": "telemedia",
+   "measure": "industry_subscribers",
+   "label": "Net active DTH subscribers, whole industry (Crisil Ratings), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 56.92,
+   "unit": "million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "reduced the net active subscriber base for the DTH industry to 56.92 million in fiscal 2025, from 61.97 million in fiscal 2024 and 70.26 million in fiscal 2020"
+  },
+  {
+   "company": "telemedia",
+   "measure": "industry_subscribers",
+   "label": "Net active DTH subscribers, whole industry (Crisil Ratings), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY20",
+   "period_end": "2020-03-31",
+   "value": 70.26,
+   "unit": "million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "reduced the net active subscriber base for the DTH industry to 56.92 million in fiscal 2025, from 61.97 million in fiscal 2024 and 70.26 million in fiscal 2020"
+  },
+  {
+   "company": "telemedia",
+   "measure": "licence_fee_provision",
+   "label": "Provision for disputed licence fees, Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 3937,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "Telemedia has made provision of around Rs 3,937 crore"
+  },
+  {
+   "company": "jiostar",
+   "measure": "rights_fee",
+   "label": "IPL TV and digital rights fee, seasons 2023 to 2027, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "2023 to 2027",
+   "period_end": "2027-12-31",
+   "value": 47551,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+   "page": null,
+   "quote": "acquired for a rights fee of Rs 47,551 crore"
+  },
+  {
+   "company": "tataplay",
+   "measure": "licence_term",
+   "label": "Term of the provisional DTH licences issued to all DTH players from 1 Apr 2021, Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+   "period": "from 1 Apr 2021",
+   "period_end": "2041-03-31",
+   "value": 20,
+   "unit": "years",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "issued a provisional license to all DTH players for 20 years with effect from April 1, 2021"
+  },
+  {
+   "company": "telemedia",
+   "measure": "arpu_growth",
+   "label": "Growth in average revenue per user (ARPU), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1.3,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+   "page": null,
+   "quote": "average subscriber base while average revenue per user (ARPU) increased by 1.3%"
+  },
+  {
+   "company": "tataplay",
+   "measure": "active_subscribers",
+   "label": "Total active pay DTH subscribers (TRAI Table 5.7), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 13791588,
+   "unit": "subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 123,
+   "quote": "1. Tata Play Ltd. 1,37,91,588"
+  },
+  {
+   "company": "telemedia",
+   "measure": "active_subscribers",
+   "label": "Total active pay DTH subscribers (TRAI Table 5.7), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 12667051,
+   "unit": "subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 123,
+   "quote": "2. Bharti Telemedia Ltd. 1,26,67,051"
+  },
+  {
+   "company": "sundirect",
+   "measure": "active_subscribers",
+   "label": "Total active pay DTH subscribers (TRAI Table 5.7), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 10558699,
+   "unit": "subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 123,
+   "quote": "3. Sun Direct TV Pvt. Ltd. 1,05,58,699"
+  },
+  {
+   "company": "jiostar",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported by the broadcaster (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 103,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "1. JioStar India Private Limited 103"
+  },
+  {
+   "company": "sonypni",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported by the broadcaster (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 28,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "4. Sony Pictures Networks India Private Limited 28"
+  },
+  {
+   "company": "eenadutv",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported by the broadcaster (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 14,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "6. Eenadu Television Private Limited 14"
+  },
+  {
+   "company": "timeshorizon",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported by the broadcaster (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 12,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "9. Times Horizon Private Limited 12"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "pay_broadcasters",
+   "label": "Number of pay broadcasters (TRAI Table 5.1), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 37,
+   "unit": "broadcasters",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 116,
+   "quote": "1. Number of pay Broadcasters 37 2. Number of permitted private satellite TV channels 918 3. Number of pay TV channels 342 Television Distribution 4. Number of licensed pay DTH Operators 04 5. Number of registered MSOs 735 6. Number of HITS Operators 02"
+  },
+  {
+   "measure": "permitted_satellite_tv_channels",
+   "label": "Private satellite TV channels permitted by the Ministry of Information and Broadcasting (TRAI Table 5.1), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 918,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 116,
+   "quote": "1. Number of pay Broadcasters 37 2. Number of permitted private satellite TV channels 918 3. Number of pay TV channels 342 Television Distribution 4. Number of licensed pay DTH Operators 04 5. Number of registered MSOs 735 6. Number of HITS Operators 02"
+  },
+  {
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels (TRAI Table 5.1), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 342,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 116,
+   "quote": "1. Number of pay Broadcasters 37 2. Number of permitted private satellite TV channels 918 3. Number of pay TV channels 342 Television Distribution 4. Number of licensed pay DTH Operators 04 5. Number of registered MSOs 735 6. Number of HITS Operators 02"
+  },
+  {
+   "measure": "registered_msos",
+   "label": "Multi-system operators (MSOs) registered with the Ministry of Information and Broadcasting (TRAI Table 5.1), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "31 Aug 2026",
+   "value": 735,
+   "unit": "operators",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 116,
+   "quote": "1. Number of pay Broadcasters 37 2. Number of permitted private satellite TV channels 918 3. Number of pay TV channels 342 Television Distribution 4. Number of licensed pay DTH Operators 04 5. Number of registered MSOs 735 6. Number of HITS Operators 02"
+  },
+  {
+   "measure": "pay_sd_hd_channels",
+   "label": "Pay TV channels in standard definition (SD) and high definition (HD), with about 567 free-to-air channels, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 238,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 15,
+   "quote": "Out of 342 pay channels, 238 are SD TV channels and 104 are HD TV channels. Apart from these pay channels reported to TRAI, remaining approximately 567 channels, permitted by MIB, are considered as Free-to-Air (FTA) channels."
+  },
+  {
+   "measure": "pay_channels_by_price_range",
+   "label": "Pay TV channels by monthly price range in rupees, SD and HD columns (TRAI Table 5.3); the value is the SD total, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 238,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 119,
+   "quote": "Less than 1 36 -- 1 to 5 74 10 5 to 12 54 17 12 to15 08 03 15 to 19 11 08 19 49 52 Greater than 19 06 14 Total 238 104"
+  },
+  {
+   "measure": "pay_channels_by_genre",
+   "label": "Pay TV channels by genre (TRAI Table 5.4), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 342,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "1 General Entertainment 107 2 Movies 63 3 News and Current Affairs 61 4 Sports 41 5 Kids 24 6 Infotainment 23 7 Music 17 8 Devotional 05 9 Miscellaneous 01 Total 342"
+  },
+  {
+   "measure": "pay_channels_by_broadcaster_rows_1_25",
+   "label": "Pay TV channels by broadcaster, rows 1 to 25 of 37 (TRAI Table 5.5); the value is row 1, JioStar India, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 103,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "1. JioStar India Private Limited 103 2. Zee Entertainment Enterprises Limited 43 3. SUN TV Network Limited 31 4. Sony Pictures Networks India Private Limited 28 5. Network 18 Media & Investment Limited 18 6. Eenadu Television Private Limited 14 7. Zee Media Corporation Limited 14 8. Discovery Communications India 14 9. Times Horizon Private Limited 12 10. Kalaignar TV Pvt Limited 06 11. Raj Television Network Limited 06 12. Tarang Broadcasting Company Limited 06 13. Mavis Satcom Limited 04 14. Warner Media India Private Limited 04 15. Celebrities Management Pvt Limited 04 16. Sarthak Music Private Limited 04 17. Silverstar Communications Limited 03 18. IN 10 Media Private Limited 03 19. TV Today Network Limited 02 20. Direct New Private Limited 02 21. New Delhi Television Limited 02 22. AETN 18 Media Pvt Limited 02 23. BBC Global News India Private Limited 02 24. MSM Worldwide Factual Media Private Limited 02 25. Information TV Private Limited 01"
+  },
+  {
+   "measure": "pay_channels_by_broadcaster_rows_26_37",
+   "label": "Pay TV channels by broadcaster, rows 26 to 37 and the total (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 342,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 121,
+   "quote": "26. Polimer Media Private Limited 01 27. CSL Info Media Private Limited 01 28. Catvision Limited 01 29. Fame Media Private Limited 01 30. Independent News Service Pvt Limited 01 31. IBN Lokmat News Private Ltd 01 32. Bloomberg Television Production Services India 01 Private Limited 33. Lifestyle and Media Broadcasting Limited 01 34. Sidharth Broadcasting Private Limited 01 35. Suryansh Broadcasting Private Limited 01 36. Zee Akaash News Private Limited 01 37 Zoom Entertainment Network Limited 01 Total 342"
+  },
+  {
+   "measure": "tv_distribution_active_subscribers",
+   "label": "Total active subscribers reported by TV distribution platforms: DTH, MSOs, HITS and IPTV (TRAI Table 5.6), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 97.33,
+   "unit": "million",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 122,
+   "quote": "1. DTH Operators (4/4) 46.06 2. MSOs (202/735) 38.29††† 3. HITS Operators (2/2) 5.83 4. IPTV Operators (11/97) 7.15 Total 97.33"
+  },
+  {
+   "measure": "pay_dth_active_subscribers",
+   "label": "Total active pay DTH subscribers, all four operators, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 46.06,
+   "unit": "million",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 122,
+   "quote": "The total active subscriber base of pay DTH services has declined from 48.56 million in the quarter ending June 2026 to 46.06 million in the quarter ending September 2026."
+  },
+  {
+   "measure": "pay_dth_active_subscribers",
+   "label": "Total active pay DTH subscribers, all four operators, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Jun 2026",
+   "value": 48.56,
+   "unit": "million",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 122,
+   "quote": "The total active subscriber base of pay DTH services has declined from 48.56 million in the quarter ending June 2026 to 46.06 million in the quarter ending September 2026."
+  },
+  {
+   "measure": "pay_dth_active_subscribers_by_operator",
+   "label": "Total active pay DTH subscribers by operator (TRAI Table 5.7), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 46055041,
+   "unit": "subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 123,
+   "quote": "1. Tata Play Ltd. 1,37,91,588 2. Bharti Telemedia Ltd. 1,26,67,051 3. Sun Direct TV Pvt. Ltd. 1,05,58,699 4. Dish TV India Ltd. 90,37,703 Total 4,60,55,041"
+  },
+  {
+   "measure": "mso_active_subscribers",
+   "label": "Total active cable subscribers reported by 202 of the 735 registered MSOs, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 38.29,
+   "unit": "million",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 124,
+   "quote": "202 MSOs (covering major portion of subscriber base) have reported a total active subscriber base of 38.29 million (including total active subscriber base of 28 MSOs that submitted report for QE June 2026 but not for QE September 2026. For such MSOs, total active subscriber base of June 2026 has been considered, while calculating the total active subscriber base for QE September 2026, for completeness) on 30th September 2026 to TRAI (this includes subscriber base of their JVs also), as against 37.24 million total active subscriber base reported by 127 MSOs on 30th June 2026."
+  },
+  {
+   "measure": "mso_active_subscribers_over_1mn",
+   "label": "Total active subscribers of MSOs with more than 1 million subscribers, by MSO (TRAI Table 5.8), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 28201367,
+   "unit": "subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 125,
+   "quote": "1. GTPL Hathway Ltd. (including 8 JVs) 66,38,752 2. Hathway Digital Ltd. 43,30,204 3. Siti Networks Ltd. (including 6 JVs) 43,26,723 4. Kerala Communicators Cable Ltd. (KCCL) 41,35,569 5. Thamizhaga Cable TV Communication Ltd. (TCCL) 27,09,580 6. DEN Networks Ltd. 17,81,596 7. Tamil Nadu Arasu Cable TV Corporation Ltd. (TACTV) 16,71,144 8. Kal Cables Pvt. Ltd. 13,80,506 13,32,217 9. Indian Cable Net Company Ltd. (JV of Siti Networks) (included in Siti) 10. VK Digital Network Pvt. Ltd. 12,27,293 Total 2,82,01,367"
+  },
+  {
+   "measure": "hits_active_subscribers",
+   "label": "Total active subscribers of the two HITS operators (TRAI Table 5.10), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 5826437,
+   "unit": "subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 126,
+   "quote": "1. GTPL Hathway Ltd. 43,13,226 2. Hinduja Global Solutions Ltd. (NXT Digital) 15,13,211 Total 58,26,437"
+  },
+  {
+   "measure": "iptv_active_subscribers",
+   "label": "Total active IPTV subscribers reported by 11 operators, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+   "period": "30 Sep 2026",
+   "value": 7.15,
+   "unit": "million",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 16,
+   "quote": "A total active subscriber base of 7.15 million has been reported to TRAI by 11 IPTV operators as on 30th September 2026, as against 6.21 million total active subscriber base reported by 12 IPTV operators on 30th June 2026."
+  }
+ ]
+}

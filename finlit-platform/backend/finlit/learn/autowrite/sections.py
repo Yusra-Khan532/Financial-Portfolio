@@ -71,6 +71,7 @@ LENSES = {
 EB = {"macro": "Macro map · Deep report", "sector": "Sector · Deep report", "industry": "Industry · Deep report", "sub": "Sub-industry · Deep report"}
 WORD = {"macro": "macro sector", "sector": "sector", "industry": "industry", "sub": "sub-industry"}
 PEERS, SNAPSHOTS, TABLE_ROWS = 18, 14, 15
+STANDARD = 2        # the report standard the pipeline writes to (docs/learn-deep/STANDARD.md; standard 2: task #871, the 20 Dec member run)
 DISCLAIMER = "Describes the companies' financial health from their filings and prices; not a recommendation. Information only, not investment advice."
 
 
@@ -220,6 +221,8 @@ def _key(f, reg, c, w) -> Tuple[str, Dict[str, str]]:
     ev = {}
     if reg.has("q.revenue"):
         ev["quarter"] = "companies with five quarters of results"
+    if len(items) >= 5 and reg.has("g.total_value"):
+        ev["highlights"] = "listed companies worth"   # standard 2 (task #871): the box of the report's main facts, each with its figure
     return body, ev
 
 
@@ -496,7 +499,8 @@ def _kpi_blocks(f: Dict[str, Any], w: str) -> Tuple[List[Block], Dict[str, str]]
                                   "company for each figure. Say how many cells are filed and why the blanks are blank (not due, not printed, not "
                                   "read yet), never a blank as zero. A KPI each company prints on its own basis is read against that company's own past only, never "
                                   "ranked or set against another company's.", (80, 200), ("k.", "c."), aspects=("kpis",), fallback="")))
-    return blocks, {"kpis": wide[0]}                 # the audit finds the evidence in the section's text: the table's own caption
+    # the audit finds the evidence in the section's text: the table's own caption; it is also standard 2's per-company KPI table (task #871)
+    return blocks, {"kpis": wide[0], "kpi_table": wide[0]}
 
 
 def _drivers(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
@@ -608,13 +612,13 @@ def _cos(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
                  c(f"c.{x['symbol']}.ret_1y", "signed")] for x in rest]
         cap = f"The next largest companies by market value, {reg.day}"
         blocks.append(Block(html=table(cap, ["Company", "Value ₹ Cr", "P/E", "Revenue YoY", "1 year"], rows, wide=True)))
-        ev["mid_new"] = cap
+        ev["mid_new"] = ev["named_midsize"] = cap      # standard 2 (task #871): the next companies by value beyond the snapshots, named
     elif len(L) > SNAPSHOTS:
         rows = [[link(x["symbol"], short_name(x["name"])), c.num(f"c.{x['symbol']}.value"), c(f"c.{x['symbol']}.pe"), c(f"c.{x['symbol']}.ret_1y", "signed")]
                 for x in L[SNAPSHOTS:SNAPSHOTS + 15]]
         cap = f"The next largest companies, {reg.day}"
         blocks.append(Block(html=table(cap, ["Company", "Value ₹ Cr", "P/E", "1 year"], rows, wide=True)))
-        ev["mid_new"] = cap
+        ev["mid_new"] = ev["named_midsize"] = cap
     return blocks, ev
 
 
@@ -751,13 +755,13 @@ BUILD = {"key": None, "overview": None, "demand": None, "money": _money, "quarte
 def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted: Sequence[str], facts: Dict[str, Any]) -> Dict[str, Tuple[str, str]]:
     """Every applicable aspect that neither a code-filled block covers nor a slot is the place for: no data, with the reason; plus the family's
     not-applicable aspects, with theirs. {aspect: (title, reason)}."""
-    want = aspects_mod.applicable(level, industry)
+    want = aspects_mod.applicable(level, industry, STANDARD)
     out: Dict[str, Tuple[str, str]] = {}
     k = facts.get("kpis") or {}
     for aid, spec in want.items():
         if aid in covered or aid in slotted:
             continue
-        if aid == "kpis":
+        if aid in ("kpis", "kpi_table"):
             why = f"the companies' own operating figures from their filings: {re.sub(r'[(][^)]*[)]', '', k.get('status') or 'not in the fact file yet').strip()}."
             if k.get("table"):
                 why += " The table of each company's KPIs in the balance sheets section gives each blank's reason."
@@ -891,7 +895,7 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
                          "words": len(re.sub(r"<[^>]+>", " ", re.sub(r"<table[\s\S]*?</table>", " ", body)).split())})
     doc = {"doc_id": rep.doc_id, "path": rep.path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
            "sub": rep.sub, "as_of": rep.as_of, "reviewed": None, "facts": rep.facts_path, "type": "full", "questions": [], "sections": sections,
-           "aspects": dict(rep.aspects), "writer": {"by": "a3-auto", "held": sorted(held)},
+           "standard": STANDARD, "aspects": dict(rep.aspects), "writer": {"by": "a3-auto", "held": sorted(held)},
            # task #862 (the 90-day guard): the period the figures are of and the day the report was written, both shown, never one for the other
            "data_period": {"prices": rep.as_of, "quarter": quarter_label((rep.quarters or [None])[-1]) if rep.quarters else None},
            "written": date.today().isoformat()}

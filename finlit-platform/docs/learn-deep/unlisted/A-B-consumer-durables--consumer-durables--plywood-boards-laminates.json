@@ -1,0 +1,337 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--plywood-boards-laminates",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "merino",
+   "name": "Merino Industries",
+   "cin": null,
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The Merino group's flagship, run by the Lohia family, among the largest decorative laminate makers in India under the Merino Laminates brand; it also makes pre-laminated and particle boards (FABWood), furniture and panel products (My Space) and potato flakes, and exports laminates to many countries.",
+   "aliases": [
+    "Merino Industries Limited",
+    "MIL",
+    "Merino Laminates",
+    "Merino"
+   ],
+   "site": null
+  },
+  {
+   "key": "action_tesa",
+   "name": "Balaji Action Buildwell (Action TESA)",
+   "cin": "U20211DL2021PTC387480",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The private company behind the Action TESA brand of the Action Group, making MDF, HDHMR, particle and pre-laminated boards, decorative panels, laminated wooden flooring and doors at Sitarganj in Uttarakhand and, since October 2026, at Ramabilli near Visakhapatnam; its annual return puts almost all its turnover in the manufacture of wood products.",
+   "aliases": [
+    "Action TESA",
+    "Balaji Action Buildwell Private Limited",
+    "BALAJI ACTION BUILDWELL PRIVATE LIMITED"
+   ],
+   "site": "actiontesa.com"
+  },
+  {
+   "key": "amulyamica",
+   "name": "Amulyamica Industries (Purbanchal Group)",
+   "cin": null,
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private laminate maker, formerly Purbanchal Laminates, incorporated in 2004 and registered in Shillong, at the head of the Purbanchal Group, which processes timber into veneers, plywood, bagasse board, laminates and WPC board at Gandhidham in Gujarat and exports laminates.",
+   "aliases": [
+    "Amulyamica Industries Private Limited",
+    "Purbanchal Laminates",
+    "Purbanchal Group",
+    "AMIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "lahari",
+   "name": "Lahari Laminates",
+   "cin": null,
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private maker of decorative laminated sheets, incorporated in 1994, with a plant at Raipur in Chhattisgarh selling interior and exterior laminates under brands such as Big Boss, Marina and Lahari Lam to the real estate and furniture trades.",
+   "aliases": [
+    "Lahari Laminates Private Limited",
+    "LLPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "action_tesa",
+   "measure": "revenue",
+   "label": "Turnover as defined in the Companies Act, filed in Form MGT-7 for FY25, in rupees (₹1,961.6 Cr) (read 21 Dec 2026 18:58 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 19616085255,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.actiontesa.com/wp-content/uploads/2026/02/ANNUAL-RETURN-2025-2026.pdf",
+   "page": 9,
+   "quote": "i *Turnover 19616085255"
+  },
+  {
+   "company": "action_tesa",
+   "measure": "net_worth",
+   "label": "Net worth as defined in the Companies Act, filed in Form MGT-7 for FY25, in rupees (₹817.7 Cr) (read 21 Dec 2026 18:58 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 8177354572,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.actiontesa.com/wp-content/uploads/2026/02/ANNUAL-RETURN-2025-2026.pdf",
+   "page": 9,
+   "quote": "ii * Net worth of the Company 8177354572"
+  },
+  {
+   "company": "action_tesa",
+   "measure": "revenue_share_wood_products",
+   "label": "Share of turnover from the manufacture of wood and products of wood, FY25, per its Form MGT-7 (read 21 Dec 2026 18:58 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 99.63,
+   "unit": "%",
+   "source_kind": "mca_master",
+   "link": "https://www.actiontesa.com/wp-content/uploads/2026/02/ANNUAL-RETURN-2025-2026.pdf",
+   "page": 3,
+   "quote": "1 C Manufacturing 16 99.63"
+  },
+  {
+   "company": "action_tesa",
+   "measure": "revenue",
+   "label": "Turnover as defined in the Companies Act, filed in Form MGT-7 for FY24, in rupees (₹1,762.8 Cr) (read 21 Dec 2026 18:58 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 17628451287,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.actiontesa.com/wp-content/uploads/2024/12/Annual-Return-FY-2023-24.pdf",
+   "page": 7,
+   "quote": "(i) Turnover 17,628,451,287"
+  },
+  {
+   "company": "action_tesa",
+   "measure": "net_worth",
+   "label": "Net worth as defined in the Companies Act, filed in Form MGT-7 for FY24, in rupees (₹723.0 Cr) (read 21 Dec 2026 18:58 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 7229915947,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.actiontesa.com/wp-content/uploads/2024/12/Annual-Return-FY-2023-24.pdf",
+   "page": 7,
+   "quote": "(ii) Net worth of the Company 7,229,915,947"
+  },
+  {
+   "company": "amulyamica",
+   "measure": "revenue",
+   "label": "Total operating income of the Purbanchal Group, consolidated, FY26, per Infomerics' rating rationale of 17 Dec 2026 (read 21 Dec 2026 19:25 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 350.72,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/amulyamica-industries-private-limited-erstwhile-purbanchal-laminates-private-limited-",
+   "page": 2,
+   "quote": "increased by ~18.60% i.e. Rs.295.72crore in FY25 to Rs. 350.72 crore in FY26,"
+  },
+  {
+   "company": "amulyamica",
+   "measure": "revenue",
+   "label": "Total operating income of the Purbanchal Group, consolidated, FY25, per Infomerics' rating rationale of 17 Dec 2026 (read 21 Dec 2026 19:25 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 295.72,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/amulyamica-industries-private-limited-erstwhile-purbanchal-laminates-private-limited-",
+   "page": 2,
+   "quote": "increased by ~18.60% i.e. Rs.295.72crore in FY25 to Rs. 350.72 crore in FY26,"
+  },
+  {
+   "company": "amulyamica",
+   "measure": "net_profit",
+   "label": "Profit after tax of the Purbanchal Group, consolidated, FY26, per Infomerics' rating rationale of 17 Dec 2026 (read 21 Dec 2026 19:25 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8.76,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/amulyamica-industries-private-limited-erstwhile-purbanchal-laminates-private-limited-",
+   "page": 2,
+   "quote": "improved, with PAT increasing by ~13% to Rs. 8.76 crore in FY26 from Rs. 7.75 crore in FY25."
+  },
+  {
+   "company": "amulyamica",
+   "measure": "operating_margin",
+   "label": "Operating margin of the Purbanchal Group, consolidated, FY26, per Infomerics' rating rationale of 17 Dec 2026 (read 21 Dec 2026 19:25 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 6.21,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/amulyamica-industries-private-limited-erstwhile-purbanchal-laminates-private-limited-",
+   "page": 2,
+   "quote": "operating margin moderated from 7.87% in FY25 to 6.21% in FY26"
+  },
+  {
+   "company": "lahari",
+   "measure": "capacity",
+   "label": "Installed capacity of decorative laminated sheets a year at Raipur, per Infomerics' rating rationale of 9 Feb 2026 (issuer not cooperating) (read 21 Dec 2026 19:25 IST)",
+   "period": "2026",
+   "period_end": "2026-02-09",
+   "value": 2.16,
+   "unit": "million sheets a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/lahari-laminates-private-limited",
+   "page": 3,
+   "quote": "with an installed capacity of 2.16 million sheets per annum"
+  },
+  {
+   "company": "merino",
+   "measure": "revenue",
+   "label": "Total operating income, standalone, FY24 (audited), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 2267.67,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2188.65 2267.67 1128.70"
+  },
+  {
+   "company": "merino",
+   "measure": "revenue",
+   "label": "Total operating income, standalone, FY23 (audited), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 2188.65,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2188.65 2267.67 1128.70"
+  },
+  {
+   "company": "merino",
+   "measure": "revenue",
+   "label": "Total operating income, standalone, Apr–Sep 2024 (H1FY25, provisional), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "H1FY25",
+   "period_end": "2024-09-30",
+   "value": 1128.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2188.65 2267.67 1128.70"
+  },
+  {
+   "company": "merino",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, FY24 (audited), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 121.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 117.65 121.54 -18.80"
+  },
+  {
+   "company": "merino",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, Apr–Sep 2024 (H1FY25, provisional; a loss), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "H1FY25",
+   "period_end": "2024-09-30",
+   "value": -18.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 117.65 121.54 -18.80"
+  },
+  {
+   "company": "merino",
+   "measure": "revenue_share_laminates",
+   "label": "Decorative laminates' share of revenue, FY24, per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 71,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "The decorative laminates segment contributed ~71% of its revenue in FY24 (73% in FY23)"
+  },
+  {
+   "company": "merino",
+   "measure": "export_revenue",
+   "label": "Export revenue, FY24, per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 660.86,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 3,
+   "quote": "exports (₹660.86 crore in FY24 against ₹640.71 crore in FY23)"
+  },
+  {
+   "company": "merino",
+   "measure": "export_share",
+   "label": "Exports' share of total operating income, FY24, per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 30,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "Exports contributed ~30% of its total operating income (TOI) in FY24"
+  },
+  {
+   "company": "merino",
+   "measure": "raw_material_imports",
+   "label": "Raw materials imported, FY24, per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 401.01,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 3,
+   "quote": "MIL imported raw materials worth ₹401.01 crore in FY24 against ₹502.69 crore in FY23"
+  },
+  {
+   "company": "merino",
+   "measure": "raw_material_share",
+   "label": "Raw material cost as a share of total cost of sales, FY20 to FY24 (lower end of a 60% to 65% range), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+   "period": "FY20-FY24",
+   "period_end": "2024-03-31",
+   "value": 60,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+   "page": 3,
+   "quote": "Raw material cost formed ~60%-65% of MIL’s total cost of sales in FY20-FY24"
+  }
+ ]
+}

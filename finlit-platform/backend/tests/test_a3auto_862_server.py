@@ -36,11 +36,27 @@ def test_the_packaged_ranking_is_a3_rankings_order():
     assert len([r for r in rows if r[1] != "auto"]) == 227 and len(rows) > 227 and [(r["rank"], r["queue"], r["doc_id"]) for r in queue.ranking()] == rows
 
 
-def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
+def _not_yet_deep(monkeypatch, *doc_ids):
+    """The queue as it was before these docs' reports reached main: the sessions keep landing reports, so a rank's reason must be checked in
+    a fixed state, never in whatever main holds today (a held rank whose report merges reads \"on main\" instead; both keep it out)."""
+    deep = set(pack.deep_ids()) - set(doc_ids)
+    rows = [dict(r, status="") if r["doc_id"] in doc_ids else r for r in queue.ranking()]
+    monkeypatch.setattr(queue.pack, "deep_ids", lambda: sorted(deep))
+    monkeypatch.setattr(queue, "ranking", lambda: rows)
+
+
+def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch):
     q = queue.queue()
     assert q and all(not queue.session_holds(r) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
     assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
     assert all((r["queue"] == "odd" and r["rank"] > 143) or r["queue"] == "auto" for r in q)
+    # 21 Dec 2026, 12:00 UTC: odd 145-195 are A3-odd's and 197-225 A3-odd-2's, except 219 (a redirected sub: never queued either)
+    rows = {r["rank"]: r for r in queue.ranking() if r["queue"] == "odd"}
+    assert all(queue.holder(rows[k]) == "A3-odd" for k in range(145, 196, 2))
+    assert all(queue.holder(rows[k]) == "A3-odd-2" for k in range(197, 226, 2) if k != 219)
+    assert queue.holder(rows[219]) is None and queue.holder(rows[227]) is None and queue.holder(rows[143]) == "an A3 session"
+    assert not [r for r in q if r["queue"] == "odd" and 145 <= r["rank"] <= 225 and r["rank"] != 219]
+    assert queue.why_not(rows[197]["doc_id"]) in ("rank 197 (odd) is held by A3-odd-2", "a session's deep report is on main")
     # 21 Dec 2026: every even rank is a hand writer's (data-even, A3-even-2 on FMCG, consumer services, media and durables, A12b's)
     assert not [r for r in q if r["queue"] == "even"]
     for rank in (86, 92, 96, 138, 142, 164, 182, 196, 214, 82, 108, 112, 154, 162, 172, 222, 146, 184, 194, 216, 218, 226, 132, 180, 198, 202, 212, 224):
@@ -50,9 +66,12 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
     first = q[0]["doc_id"]
     assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
     assert queue.why_not("A-I-financial-services--banks") == "a session's deep report is on main"
-    held = next(r for r in queue.ranking() if queue.session_holds(r) and r["status"] != "deep")
-    assert queue.why_not(held["doc_id"]).startswith(f"rank {held['rank']} ({held['queue']}) is held")
     assert queue.why_not(first) is None
+    # each kind of hold names its holder, in a fixed state (before those reports reached main), so a report merging never changes the test
+    _not_yet_deep(monkeypatch, rows[197]["doc_id"], rows[145]["doc_id"], rows[143]["doc_id"])
+    assert queue.why_not(rows[197]["doc_id"]) == "rank 197 (odd) is held by A3-odd-2"
+    assert queue.why_not(rows[145]["doc_id"]) == "rank 145 (odd) is held by A3-odd"
+    assert queue.why_not(rows[143]["doc_id"]) == "rank 143 (odd) is held by an A3 session"
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ build
@@ -131,6 +150,7 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
     assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 226}
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219])]
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 
