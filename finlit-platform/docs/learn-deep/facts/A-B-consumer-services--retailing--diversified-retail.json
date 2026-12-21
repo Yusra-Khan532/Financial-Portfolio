@@ -3,7 +3,7 @@
  "industry": "Retailing",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:35:35+00:00",
+ "fetched_at": "2026-12-21T13:58:31+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Diversified%20Retail answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-consumer-services--retailing--diversified-retail",
@@ -622,39 +625,39 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 7,
+   "companies": 8,
    "revenue": [
-    23979.8,
-    27065.4,
-    25662.2,
-    28099.6,
-    28022.1
+    23983.8,
+    27070.0,
+    25666.5,
+    28103.6,
+    28026.2
    ],
    "net_profit": [
-    770.7,
-    1256.1,
-    803.5,
-    1222.0,
-    872.3
+    770.8,
+    1255.9,
+    803.4,
+    1222.2,
+    871.5
    ],
    "revenue_text": [
-    "23,980",
-    "27,065",
-    "25,662",
-    "28,100",
-    "28,022"
+    "23,984",
+    "27,070",
+    "25,666",
+    "28,104",
+    "28,026"
    ],
    "net_profit_text": [
     "771",
     "1,256",
-    "804",
+    "803",
     "1,222",
     "872"
    ],
    "revenue_yoy_pct": 16.9,
    "revenue_qoq_pct": -0.3,
-   "net_profit_yoy_pct": 13.2,
-   "net_profit_qoq_pct": -28.6,
+   "net_profit_yoy_pct": 13.1,
+   "net_profit_qoq_pct": -28.7,
    "op_margin_pct": [
     8.1,
     9.8,
@@ -664,8 +667,8 @@
    ]
   },
   "quarter_profit_grew": 3,
-  "quarter_profit_fell": 1,
-  "quarter_in_loss": 2
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 3
  },
  "companies": [
   {
@@ -1168,10 +1171,15 @@
    "cls_industry": "Retailing",
    "nse_industry": "Retailing",
    "basic_industry": "Diversified Retail",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 17.99,
+   "ttm_quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "pe_ttm": 1.26,
+   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -1201,8 +1209,13 @@
    "cls_industry": "Retailing",
    "nse_industry": "Retailing",
    "basic_industry": "Diversified Retail",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2877.44,
+   "ttm_quarters": [
+    "Jun 2021",
+    "Sep 2021",
+    "Dec 2021",
+    "Mar 2022"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1234,8 +1247,13 @@
    "cls_industry": "Retailing",
    "nse_industry": "Retailing",
    "basic_industry": "Diversified Retail",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1987,41 +2005,25 @@
    ],
    "total_income_yoy_pct": null,
    "years": [
-    "FY20",
-    "FY21",
-    "FY22",
     "FY25",
     "FY26"
    ],
    "revenue_yearly": [
-    1,
-    0,
-    null,
     null,
     2
    ],
    "net_profit_yearly": [
-    -1,
-    0,
-    0,
     0,
     0
    ],
    "operating_profit_yearly": [
     0,
-    0,
-    0,
-    0,
     1
    ],
    "op_margin_yearly_pct": [
-    -46.2,
-    -1133.3,
-    null,
     null,
     23.9
    ],
-   "revenue_cagr_4y_pct": 19.6,
    "ttm_net_profit": 0.56,
    "pe_ttm": 2251.39
   },
@@ -2195,11 +2197,36 @@
    "net_profit": [],
    "other_income": [],
    "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    64,
+    68,
+    67,
+    109
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    0,
+    1
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    0,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    0.6,
+    2.4
+   ],
    "ttm_net_profit": null,
    "pe_ttm": null
   },
@@ -2340,11 +2367,26 @@
    "net_profit": [],
    "other_income": [],
    "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    273,
+    320
+   ],
+   "net_profit_yearly": [
+    8,
+    11
+   ],
+   "operating_profit_yearly": [
+    12,
+    15
+   ],
+   "op_margin_yearly_pct": [
+    4.4,
+    4.8
+   ],
    "ttm_net_profit": null,
    "pe_ttm": null
   },
@@ -2502,37 +2544,239 @@
    "name": "Osia Hyper Retail Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "revenue": [
+    407.0,
+    340.3,
+    326.5,
+    373.0,
+    383.0
+   ],
+   "operating_profit": [
+    23.1,
+    12.3,
+    18.6,
+    13.5,
+    12.3
+   ],
+   "net_profit": [
+    9.0,
+    0.5,
+    8.0,
+    5.1,
+    4.3
+   ],
+   "other_income": [
+    1.5,
+    1.8,
+    1.1,
+    1.4,
+    0.6
+   ],
+   "total_income": [
+    408.4,
+    342.1,
+    327.6,
+    374.4,
+    383.6
+   ],
+   "latest_quarter": "Dec 2025",
+   "revenue_yoy_pct": -5.9,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": -52.1,
+   "op_margin_pct": [
+    5.7,
+    3.6,
+    5.7,
+    3.6,
+    3.2
+   ],
+   "revenue_text": [
+    "407",
+    "340",
+    "326",
+    "373",
+    "383"
+   ],
+   "net_profit_text": [
+    "9",
+    "1",
+    "8",
+    "5",
+    "4"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "408",
+    "342",
+    "328",
+    "374",
+    "384"
+   ],
+   "total_income_yoy_pct": -6.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    592,
+    739,
+    1144,
+    1427
+   ],
+   "net_profit_yearly": [
+    9,
+    10,
+    18,
+    20
+   ],
+   "operating_profit_yearly": [
+    null,
+    39,
+    67,
+    72
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    5.3,
+    5.9,
+    5.0
+   ],
+   "ttm_net_profit": 17.99,
+   "pe_ttm": 1.26
   },
   {
    "symbol": "FEL",
    "name": "Future Enterprises Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Mar 2021",
+    "Jun 2021",
+    "Sep 2021",
+    "Dec 2021",
+    "Mar 2022"
+   ],
+   "revenue": [
+    545.6,
+    436.0,
+    693.1,
+    590.4,
+    473.8
+   ],
+   "operating_profit": [
+    93.9,
+    46.4,
+    46.2,
+    61.3,
+    -317.3
+   ],
+   "net_profit": [
+    -271.8,
+    -295.1,
+    -271.4,
+    -270.9,
+    -2040.0
+   ],
+   "other_income": [
+    6.4,
+    12.2,
+    12.0,
+    15.6,
+    56.0
+   ],
+   "total_income": [
+    552.0,
+    448.1,
+    705.2,
+    606.0,
+    529.9
+   ],
+   "latest_quarter": "Mar 2022",
+   "revenue_yoy_pct": -13.2,
+   "revenue_qoq_pct": -19.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    17.2,
+    10.6,
+    6.7,
+    10.4,
+    -67.0
+   ],
+   "revenue_text": [
+    "546",
+    "436",
+    "693",
+    "590",
+    "474"
+   ],
+   "net_profit_text": [
+    "−272",
+    "−295",
+    "−271",
+    "−271",
+    "−2,040"
+   ],
+   "other_income_text": [
+    "6",
+    "12",
+    "12",
+    "16",
+    "56"
+   ],
+   "total_income_text": [
+    "552",
+    "448",
+    "705",
+    "606",
+    "530"
+   ],
+   "total_income_yoy_pct": -4.0,
+   "years": [
+    "FY19",
+    "FY20",
+    "FY21",
+    "FY22"
+   ],
+   "revenue_yearly": [
+    5983,
+    5366,
+    1422,
+    2193
+   ],
+   "net_profit_yearly": [
+    145,
+    -370,
+    -1122,
+    -2877
+   ],
+   "operating_profit_yearly": [
+    1464,
+    1337,
+    168,
+    -163
+   ],
+   "op_margin_yearly_pct": [
+    24.5,
+    24.9,
+    11.8,
+    -7.4
+   ],
+   "ttm_net_profit": -2877.44,
    "pe_ttm": null
   },
   {
@@ -2540,18 +2784,104 @@
    "name": "JHS Svendgaard Retail Ventures Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4.0,
+    4.6,
+    4.3,
+    4.0,
+    4.1
+   ],
+   "operating_profit": [
+    -0.0,
+    -0.8,
+    -1.0,
+    -0.8,
+    -1.0
+   ],
+   "net_profit": [
+    0.1,
+    -0.2,
+    -0.1,
+    0.2,
+    -0.8
+   ],
+   "other_income": [
+    1.3,
+    1.7,
+    1.6,
+    1.6,
+    1.3
+   ],
+   "total_income": [
+    5.2,
+    6.3,
+    5.8,
+    5.6,
+    5.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.5,
+   "revenue_qoq_pct": 2.5,
+   "net_profit_yoy_pct": -1416.7,
+   "op_margin_pct": [
+    -1.0,
+    -18.4,
+    -24.1,
+    -20.1,
+    -24.5
+   ],
+   "revenue_text": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "4"
+   ],
+   "net_profit_text": [
+    "0",
+    "−0",
+    "−0",
+    "0",
+    "−1"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "5",
+    "6",
+    "6",
+    "6",
+    "5"
+   ],
+   "total_income_yoy_pct": 2.9,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16
+   ],
+   "net_profit_yearly": [
+    0
+   ],
+   "operating_profit_yearly": [
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -14.3
+   ],
+   "ttm_net_profit": -0.91,
    "pe_ttm": null
   },
   {

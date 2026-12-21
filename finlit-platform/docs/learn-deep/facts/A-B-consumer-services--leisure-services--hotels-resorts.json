@@ -3,7 +3,7 @@
  "industry": "Leisure Services",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:34:38+00:00",
+ "fetched_at": "2026-12-21T13:57:31+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Hotels%20%26%20Resorts answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-consumer-services--leisure-services--hotels-resorts",
@@ -743,8 +746,8 @@
   "median_return_1y": -12.7,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 32.0,
-  "with_pe_ttm": 26,
+  "median_pe_ttm": 30.4,
+  "with_pe_ttm": 27,
   "rose_1y": 15,
   "fell_1y": 25,
   "with_return_1y": 40,
@@ -778,50 +781,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 19,
+   "companies": 21,
    "revenue": [
-    7428.6,
-    9639.1,
-    9558.2,
-    7835.4,
-    8348.0
+    7531.6,
+    9784.8,
+    9703.4,
+    7974.8,
+    8491.1
    ],
    "net_profit": [
-    1055.8,
-    2155.4,
-    2451.3,
-    1046.4,
-    1260.0
+    1043.5,
+    2100.9,
+    2443.9,
+    1033.4,
+    1255.0
    ],
    "revenue_text": [
-    "7,429",
-    "9,639",
-    "9,558",
-    "7,835",
-    "8,348"
+    "7,532",
+    "9,785",
+    "9,703",
+    "7,975",
+    "8,491"
    ],
    "net_profit_text": [
-    "1,056",
-    "2,155",
-    "2,451",
-    "1,046",
-    "1,260"
+    "1,044",
+    "2,101",
+    "2,444",
+    "1,033",
+    "1,255"
    ],
-   "revenue_yoy_pct": 12.4,
+   "revenue_yoy_pct": 12.7,
    "revenue_qoq_pct": 6.5,
-   "net_profit_yoy_pct": 19.3,
-   "net_profit_qoq_pct": 20.4,
+   "net_profit_yoy_pct": 20.3,
+   "net_profit_qoq_pct": 21.4,
    "op_margin_pct": [
     30.8,
     38.8,
-    38.3,
-    30.4,
+    38.0,
+    30.5,
     31.4
    ]
   },
-  "quarter_profit_grew": 14,
+  "quarter_profit_grew": 15,
   "quarter_profit_fell": 4,
-  "quarter_in_loss": 0
+  "quarter_in_loss": 1
  },
  "companies": [
   {
@@ -1378,9 +1381,9 @@
    "market_cap_text": "1,871",
    "cls_macro": "Consumer Discretionary",
    "cls_sector": "Consumer Services",
-   "nse_sector": "Consumer Discretionary",
+   "nse_sector": null,
    "cls_industry": "Leisure Services",
-   "nse_industry": "Leisure Services",
+   "nse_industry": null,
    "basic_industry": "Hotels & Resorts",
    "ttm_net_profit": null,
    "ttm_quarters": null,
@@ -1595,10 +1598,15 @@
    "cls_industry": "Leisure Services",
    "nse_industry": "Leisure Services",
    "basic_industry": "Hotels & Resorts",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 37.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.15,
+   "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -1628,8 +1636,13 @@
    "cls_industry": "Leisure Services",
    "nse_industry": "Leisure Services",
    "basic_industry": "Hotels & Resorts",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -117.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5619,41 +5632,20 @@
    ],
    "total_income_yoy_pct": null,
    "years": [
-    "FY19",
-    "FY20",
-    "FY21",
-    "FY22",
     "FY26"
    ],
    "revenue_yearly": [
-    274,
-    252,
-    73,
-    131,
     341
    ],
    "net_profit_yearly": [
-    -36,
-    -59,
-    -694,
-    -425,
     -102
    ],
    "operating_profit_yearly": [
-    81,
-    54,
-    -23,
-    6,
     45
    ],
    "op_margin_yearly_pct": [
-    29.7,
-    21.6,
-    -31.2,
-    4.5,
     13.3
    ],
-   "revenue_cagr_4y_pct": 5.7,
    "ttm_net_profit": null,
    "pe_ttm": null
   },
@@ -5786,59 +5778,258 @@
   },
   {
    "symbol": "UPHOT",
-   "name": "U P Hotels Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "ROHLTD",
    "name": "Royal Orchid Hotels Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    79.2,
+    113.0,
+    113.2,
+    107.2,
+    110.1
+   ],
+   "operating_profit": [
+    13.2,
+    29.9,
+    1.1,
+    25.4,
+    25.8
+   ],
+   "net_profit": [
+    4.3,
+    9.0,
+    7.9,
+    6.4,
+    14.4
+   ],
+   "other_income": [
+    7.6,
+    4.9,
+    5.8,
+    7.5,
+    5.9
+   ],
+   "total_income": [
+    86.8,
+    117.9,
+    118.9,
+    114.7,
+    116.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 39.1,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": 235.7,
+   "op_margin_pct": [
+    16.7,
+    26.5,
+    0.9,
+    23.7,
+    23.4
+   ],
+   "revenue_text": [
+    "79",
+    "113",
+    "113",
+    "107",
+    "110"
+   ],
+   "net_profit_text": [
+    "4",
+    "9",
+    "8",
+    "6",
+    "14"
+   ],
+   "other_income_text": [
+    "8",
+    "5",
+    "6",
+    "7",
+    "6"
+   ],
+   "total_income_text": [
+    "87",
+    "118",
+    "119",
+    "115",
+    "116"
+   ],
+   "total_income_yoy_pct": 33.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    139,
+    264,
+    294,
+    319,
+    384
+   ],
+   "net_profit_yearly": [
+    29,
+    47,
+    48,
+    47,
+    32
+   ],
+   "operating_profit_yearly": [
+    23,
+    82,
+    76,
+    73,
+    14
+   ],
+   "op_margin_yearly_pct": [
+    16.6,
+    31.1,
+    25.9,
+    22.9,
+    3.6
+   ],
+   "revenue_cagr_4y_pct": 29.0,
+   "ttm_net_profit": 37.78,
+   "pe_ttm": 21.15
   },
   {
    "symbol": "MCCHRLS-B",
    "name": "Mac Charles India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    23.8,
+    32.7,
+    32.0,
+    32.2,
+    33.0
+   ],
+   "operating_profit": [
+    17.4,
+    24.3,
+    24.2,
+    25.1,
+    25.4
+   ],
+   "net_profit": [
+    -16.6,
+    -63.5,
+    -15.3,
+    -19.4,
+    -19.4
+   ],
+   "other_income": [
+    2.7,
+    5.8,
+    2.5,
+    3.1,
+    3.1
+   ],
+   "total_income": [
+    26.5,
+    38.6,
+    34.5,
+    35.4,
+    36.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 39.0,
+   "revenue_qoq_pct": 2.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    73.3,
+    74.2,
+    75.7,
+    78.0,
+    77.0
+   ],
+   "revenue_text": [
+    "24",
+    "33",
+    "32",
+    "32",
+    "33"
+   ],
+   "net_profit_text": [
+    "−17",
+    "−63",
+    "−15",
+    "−19",
+    "−19"
+   ],
+   "other_income_text": [
+    "3",
+    "6",
+    "2",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "26",
+    "39",
+    "34",
+    "35",
+    "36"
+   ],
+   "total_income_yoy_pct": 36.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2,
+    11,
+    11,
+    10,
+    110
+   ],
+   "net_profit_yearly": [
+    11,
+    43,
+    -66,
+    -106,
+    -116
+   ],
+   "operating_profit_yearly": [
+    1,
+    -2,
+    -13,
+    -28,
+    79
+   ],
+   "op_margin_yearly_pct": [
+    37.7,
+    -20.5,
+    -111.4,
+    -289.5,
+    71.8
+   ],
+   "revenue_cagr_4y_pct": 166.1,
+   "ttm_net_profit": -117.64,
    "pe_ttm": null
   },
   {

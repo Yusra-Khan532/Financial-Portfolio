@@ -3,7 +3,7 @@
  "industry": "Agricultural Food & other Products",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:39:29+00:00",
+ "fetched_at": "2026-12-21T14:01:47+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Tea%20%26%20Coffee answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee",
@@ -532,8 +535,8 @@
   "median_return_1y": -8.8,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 27.3,
-  "with_pe_ttm": 9,
+  "median_pe_ttm": 23.0,
+  "with_pe_ttm": 11,
   "rose_1y": 2,
   "fell_1y": 11,
   "with_return_1y": 13,
@@ -563,6 +566,12 @@
     "pe_stored": 607.69,
     "pe_ttm": 534.48,
     "differs_pct": 13.7
+   },
+   {
+    "symbol": "GROBTEA",
+    "pe_stored": 18.4,
+    "pe_ttm": 17.86,
+    "differs_pct": 3.0
    }
   ],
   "quarter_sums": {
@@ -573,50 +582,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 12,
+   "companies": 21,
    "revenue": [
-    7175.4,
-    7428.2,
-    7236.8,
-    7401.5,
-    8130.0
+    7437.2,
+    7701.6,
+    7402.2,
+    7561.4,
+    8438.1
    ],
    "net_profit": [
-    640.1,
-    462.1,
-    341.8,
-    595.0,
-    746.6
+    699.4,
+    480.4,
+    256.3,
+    628.1,
+    807.2
    ],
    "revenue_text": [
-    "7,175",
-    "7,428",
-    "7,237",
+    "7,437",
+    "7,702",
     "7,402",
-    "8,130"
+    "7,561",
+    "8,438"
    ],
    "net_profit_text": [
-    "640",
-    "462",
-    "342",
-    "595",
-    "747"
+    "699",
+    "480",
+    "256",
+    "628",
+    "807"
    ],
-   "revenue_yoy_pct": 13.3,
-   "revenue_qoq_pct": 9.8,
-   "net_profit_yoy_pct": 16.6,
-   "net_profit_qoq_pct": 25.5,
+   "revenue_yoy_pct": 13.5,
+   "revenue_qoq_pct": 11.6,
+   "net_profit_yoy_pct": 15.4,
+   "net_profit_qoq_pct": 28.5,
    "op_margin_pct": [
-    15.0,
-    12.6,
-    10.1,
-    13.5,
-    14.9
+    15.5,
+    12.4,
+    8.9,
+    13.7,
+    15.3
    ]
   },
-  "quarter_profit_grew": 6,
-  "quarter_profit_fell": 4,
-  "quarter_in_loss": 1
+  "quarter_profit_grew": 9,
+  "quarter_profit_fell": 7,
+  "quarter_in_loss": 2
  },
  "companies": [
   {
@@ -873,8 +882,13 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.68,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1020,10 +1034,15 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 11.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.51,
+   "pe_stored_vs_ttm_pct": 0.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -1167,11 +1186,16 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 5.89,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.86,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -1200,11 +1224,16 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 10.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.07,
+   "pe_stored_vs_ttm_pct": 5.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -1233,8 +1262,13 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.34,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1266,10 +1300,15 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 0.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 220.17,
+   "pe_stored_vs_ttm_pct": -1.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -1288,7 +1327,7 @@
    "profit_cagr": -5.73,
    "operating_margin": 4.68,
    "return_1y": null,
-   "ret_3m": null,
+   "ret_3m": -8.22,
    "ret_6m": null,
    "pct_from_high": 19.34,
    "sector": "Fast Moving Consumer Goods",
@@ -1299,11 +1338,16 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 0.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 80.45,
+   "pe_stored_vs_ttm_pct": -3.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -1408,11 +1452,16 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 1.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.02,
+   "pe_stored_vs_ttm_pct": 2.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -1441,10 +1490,15 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Tea & Coffee",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 1.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.7,
+   "pe_stored_vs_ttm_pct": 0.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -2348,18 +2402,125 @@
    "name": "The Peria Karamalai Tea & Produce Company Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    10.6,
+    17.6,
+    12.1,
+    20.6,
+    9.9
+   ],
+   "operating_profit": [
+    -3.6,
+    3.7,
+    -8.8,
+    11.9,
+    -2.2
+   ],
+   "net_profit": [
+    -5.1,
+    0.4,
+    -9.8,
+    9.9,
+    -3.2
+   ],
+   "other_income": [
+    0.1,
+    1.5,
+    0.9,
+    0.1,
+    0.2
+   ],
+   "total_income": [
+    10.7,
+    19.1,
+    13.0,
+    20.7,
+    10.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -6.4,
+   "revenue_qoq_pct": -51.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -34.5,
+    20.8,
+    -72.4,
+    57.9,
+    -22.6
+   ],
+   "revenue_text": [
+    "11",
+    "18",
+    "12",
+    "21",
+    "10"
+   ],
+   "net_profit_text": [
+    "−5",
+    "0",
+    "−10",
+    "10",
+    "−3"
+   ],
+   "other_income_text": [
+    "0",
+    "2",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "11",
+    "19",
+    "13",
+    "21",
+    "10"
+   ],
+   "total_income_yoy_pct": -5.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    47,
+    52,
+    54,
+    51,
+    68
+   ],
+   "net_profit_yearly": [
+    0,
+    -3,
+    5,
+    0,
+    -7
+   ],
+   "operating_profit_yearly": [
+    7,
+    1,
+    6,
+    5,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    15.2,
+    2.4,
+    11.2,
+    10.0,
+    1.1
+   ],
+   "revenue_cagr_4y_pct": 9.7,
+   "ttm_net_profit": -2.68,
    "pe_ttm": null
   },
   {
@@ -2745,19 +2906,126 @@
    "name": "Rossell India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    80.8,
+    85.2,
+    16.6,
+    36.8,
+    91.6
+   ],
+   "operating_profit": [
+    32.8,
+    6.1,
+    -24.7,
+    6.6,
+    37.0
+   ],
+   "net_profit": [
+    27.4,
+    4.3,
+    -23.8,
+    3.8,
+    27.3
+   ],
+   "other_income": [
+    1.1,
+    1.4,
+    0.3,
+    1.4,
+    0.9
+   ],
+   "total_income": [
+    81.9,
+    86.6,
+    16.9,
+    38.2,
+    92.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.3,
+   "revenue_qoq_pct": 149.0,
+   "net_profit_yoy_pct": -0.3,
+   "op_margin_pct": [
+    40.6,
+    7.2,
+    -149.2,
+    17.9,
+    40.5
+   ],
+   "revenue_text": [
+    "81",
+    "85",
+    "17",
+    "37",
+    "92"
+   ],
+   "net_profit_text": [
+    "27",
+    "4",
+    "−24",
+    "4",
+    "27"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "82",
+    "87",
+    "17",
+    "38",
+    "92"
+   ],
+   "total_income_yoy_pct": 12.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    299,
+    354,
+    367,
+    182,
+    226
+   ],
+   "net_profit_yearly": [
+    30,
+    27,
+    13,
+    20,
+    16
+   ],
+   "operating_profit_yearly": [
+    45,
+    53,
+    38,
+    26,
+    25
+   ],
+   "op_margin_yearly_pct": [
+    15.0,
+    14.9,
+    10.5,
+    14.4,
+    11.0
+   ],
+   "revenue_cagr_4y_pct": -6.7,
+   "ttm_net_profit": 11.58,
+   "pe_ttm": 14.51
   },
   {
    "symbol": "BNALTD",
@@ -3142,56 +3410,377 @@
    "name": "The Grob Tea Company Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    39.0,
+    47.8,
+    9.8,
+    22.9,
+    42.3
+   ],
+   "operating_profit": [
+    16.3,
+    7.1,
+    -16.6,
+    4.1,
+    15.9
+   ],
+   "net_profit": [
+    16.3,
+    7.1,
+    -19.0,
+    3.3,
+    14.5
+   ],
+   "other_income": [
+    1.4,
+    1.4,
+    1.7,
+    1.6,
+    1.6
+   ],
+   "total_income": [
+    40.3,
+    49.2,
+    11.4,
+    24.5,
+    43.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.6,
+   "revenue_qoq_pct": 85.1,
+   "net_profit_yoy_pct": -10.9,
+   "op_margin_pct": [
+    41.7,
+    14.8,
+    -170.1,
+    18.0,
+    37.6
+   ],
+   "revenue_text": [
+    "39",
+    "48",
+    "10",
+    "23",
+    "42"
+   ],
+   "net_profit_text": [
+    "16",
+    "7",
+    "−19",
+    "3",
+    "15"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "40",
+    "49",
+    "11",
+    "25",
+    "44"
+   ],
+   "total_income_yoy_pct": 8.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    93,
+    102,
+    100,
+    119,
+    114
+   ],
+   "net_profit_yearly": [
+    4,
+    1,
+    0,
+    10,
+    6
+   ],
+   "operating_profit_yearly": [
+    6,
+    4,
+    1,
+    10,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    6.7,
+    3.8,
+    1.1,
+    8.1,
+    6.3
+   ],
+   "revenue_cagr_4y_pct": 5.3,
+   "ttm_net_profit": 5.89,
+   "pe_ttm": 17.86
   },
   {
    "symbol": "TERAI",
    "name": "Terai Tea Company Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15.3,
+    11.2,
+    33.1,
+    6.2,
+    26.9
+   ],
+   "operating_profit": [
+    -2.4,
+    1.1,
+    -4.8,
+    2.3,
+    1.1
+   ],
+   "net_profit": [
+    -2.9,
+    2.3,
+    0.8,
+    6.8,
+    0.5
+   ],
+   "other_income": [
+    0.2,
+    1.9,
+    8.3,
+    4.8,
+    0.0
+   ],
+   "total_income": [
+    15.5,
+    13.1,
+    41.4,
+    11.0,
+    26.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 75.3,
+   "revenue_qoq_pct": 331.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -15.5,
+    9.7,
+    -14.3,
+    36.6,
+    3.9
+   ],
+   "revenue_text": [
+    "15",
+    "11",
+    "33",
+    "6",
+    "27"
+   ],
+   "net_profit_text": [
+    "−3",
+    "2",
+    "1",
+    "7",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "2",
+    "8",
+    "5",
+    "0"
+   ],
+   "total_income_text": [
+    "16",
+    "13",
+    "41",
+    "11",
+    "27"
+   ],
+   "total_income_yoy_pct": 73.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    73,
+    93,
+    108,
+    103,
+    89
+   ],
+   "net_profit_yearly": [
+    11,
+    2,
+    5,
+    10,
+    5
+   ],
+   "operating_profit_yearly": [
+    -3,
+    1,
+    -1,
+    -2,
+    -4
+   ],
+   "op_margin_yearly_pct": [
+    -3.9,
+    0.5,
+    -0.7,
+    -1.8,
+    -5.0
+   ],
+   "revenue_cagr_4y_pct": 4.9,
+   "ttm_net_profit": 10.31,
+   "pe_ttm": 8.07
   },
   {
    "symbol": "538564",
    "name": "James Warren Tea Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    47.3,
+    34.8,
+    3.2,
+    17.4,
+    46.9
+   ],
+   "operating_profit": [
+    22.2,
+    -3.5,
+    -17.0,
+    4.4,
+    15.5
+   ],
+   "net_profit": [
+    20.9,
+    -1.4,
+    -21.3,
+    9.4,
+    10.9
+   ],
+   "other_income": [
+    0.3,
+    3.5,
+    -7.6,
+    9.1,
+    -0.8
+   ],
+   "total_income": [
+    47.6,
+    38.4,
+    -4.3,
+    26.6,
+    46.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.8,
+   "revenue_qoq_pct": 169.2,
+   "net_profit_yoy_pct": -47.7,
+   "op_margin_pct": [
+    47.0,
+    -10.1,
+    -523.5,
+    25.1,
+    32.9
+   ],
+   "revenue_text": [
+    "47",
+    "35",
+    "3",
+    "17",
+    "47"
+   ],
+   "net_profit_text": [
+    "21",
+    "−1",
+    "−21",
+    "9",
+    "11"
+   ],
+   "other_income_text": [
+    "0",
+    "4",
+    "−8",
+    "9",
+    "−1"
+   ],
+   "total_income_text": [
+    "48",
+    "38",
+    "−4",
+    "27",
+    "46"
+   ],
+   "total_income_yoy_pct": -3.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    111,
+    130,
+    117,
+    166,
+    111
+   ],
+   "net_profit_yearly": [
+    8,
+    9,
+    2,
+    101,
+    12
+   ],
+   "operating_profit_yearly": [
+    7,
+    2,
+    -21,
+    31,
+    11
+   ],
+   "op_margin_yearly_pct": [
+    6.2,
+    1.2,
+    -18.2,
+    18.8,
+    10.2
+   ],
+   "revenue_cagr_4y_pct": 0.0,
+   "ttm_net_profit": -2.34,
    "pe_ttm": null
   },
   {
@@ -3199,38 +3788,252 @@
    "name": "Norben Tea & Exports Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.4,
+    3.0,
+    1.4,
+    1.3,
+    2.7
+   ],
+   "operating_profit": [
+    0.5,
+    0.5,
+    -0.3,
+    0.7,
+    1.2
+   ],
+   "net_profit": [
+    0.1,
+    0.1,
+    -0.8,
+    0.3,
+    0.7
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    2.4,
+    3.0,
+    1.5,
+    1.3,
+    2.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.2,
+   "revenue_qoq_pct": 111.6,
+   "net_profit_yoy_pct": 572.7,
+   "op_margin_pct": [
+    21.3,
+    15.9,
+    -21.7,
+    51.2,
+    42.9
+   ],
+   "revenue_text": [
+    "2",
+    "3",
+    "1",
+    "1",
+    "3"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−1",
+    "0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "3",
+    "1",
+    "1",
+    "3"
+   ],
+   "total_income_yoy_pct": 16.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6,
+    8,
+    7,
+    8,
+    8
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    -2,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    1,
+    2,
+    0,
+    2,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    15.2,
+    21.6,
+    -0.9,
+    20.1,
+    16.5
+   ],
+   "revenue_cagr_4y_pct": 7.8,
+   "ttm_net_profit": 0.36,
+   "pe_ttm": 220.17
   },
   {
    "symbol": "VASUPRADA",
    "name": "Shri Vasuprada Plantations Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    46.9,
+    45.6,
+    22.9,
+    32.8,
+    57.4
+   ],
+   "operating_profit": [
+    2.1,
+    2.9,
+    1.1,
+    1.1,
+    7.4
+   ],
+   "net_profit": [
+    -0.8,
+    5.1,
+    -6.6,
+    -1.7,
+    4.1
+   ],
+   "other_income": [
+    0.2,
+    5.4,
+    -4.7,
+    0.3,
+    0.5
+   ],
+   "total_income": [
+    47.1,
+    51.0,
+    18.2,
+    33.1,
+    58.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.4,
+   "revenue_qoq_pct": 74.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    4.6,
+    6.4,
+    5.0,
+    3.3,
+    12.9
+   ],
+   "revenue_text": [
+    "47",
+    "46",
+    "23",
+    "33",
+    "57"
+   ],
+   "net_profit_text": [
+    "−1",
+    "5",
+    "−7",
+    "−2",
+    "4"
+   ],
+   "other_income_text": [
+    "0",
+    "5",
+    "−5",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "47",
+    "51",
+    "18",
+    "33",
+    "58"
+   ],
+   "total_income_yoy_pct": 23.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    122,
+    114,
+    108,
+    132,
+    144
+   ],
+   "net_profit_yearly": [
+    -15,
+    -11,
+    -7,
+    6,
+    -7
+   ],
+   "operating_profit_yearly": [
+    2,
+    -7,
+    -9,
+    6,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    1.3,
+    -6.6,
+    -8.4,
+    4.4,
+    2.4
+   ],
+   "revenue_cagr_4y_pct": 4.1,
+   "ttm_net_profit": 0.98,
+   "pe_ttm": 80.45
   },
   {
    "symbol": "508494",
@@ -3489,38 +4292,252 @@
    "name": "Tyroon Tea Co Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    13.5,
+    13.7,
+    2.1,
+    9.0,
+    17.4
+   ],
+   "operating_profit": [
+    3.1,
+    0.2,
+    -6.1,
+    0.7,
+    5.6
+   ],
+   "net_profit": [
+    3.3,
+    0.1,
+    -5.8,
+    1.2,
+    5.7
+   ],
+   "other_income": [
+    0.5,
+    0.2,
+    0.4,
+    0.8,
+    0.4
+   ],
+   "total_income": [
+    14.0,
+    13.8,
+    2.5,
+    9.8,
+    17.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.6,
+   "revenue_qoq_pct": 93.4,
+   "net_profit_yoy_pct": 72.9,
+   "op_margin_pct": [
+    23.1,
+    1.6,
+    -285.5,
+    8.1,
+    32.2
+   ],
+   "revenue_text": [
+    "14",
+    "14",
+    "2",
+    "9",
+    "17"
+   ],
+   "net_profit_text": [
+    "3",
+    "0",
+    "−6",
+    "1",
+    "6"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "14",
+    "14",
+    "2",
+    "10",
+    "18"
+   ],
+   "total_income_yoy_pct": 27.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    39,
+    42,
+    42,
+    41,
+    35
+   ],
+   "net_profit_yearly": [
+    7,
+    5,
+    3,
+    3,
+    -2
+   ],
+   "operating_profit_yearly": [
+    6,
+    4,
+    2,
+    3,
+    -4
+   ],
+   "op_margin_yearly_pct": [
+    16.4,
+    9.4,
+    4.6,
+    6.8,
+    -10.3
+   ],
+   "revenue_cagr_4y_pct": -2.9,
+   "ttm_net_profit": 1.12,
+   "pe_ttm": 24.02
   },
   {
    "symbol": "542938",
    "name": "Octavius Plantations Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6.0,
+    14.5,
+    64.2,
+    12.9,
+    13.0
+   ],
+   "operating_profit": [
+    0.4,
+    0.8,
+    2.3,
+    0.4,
+    0.5
+   ],
+   "net_profit": [
+    0.1,
+    0.3,
+    0.8,
+    0.1,
+    0.1
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    0.5,
+    0.2,
+    0.2
+   ],
+   "total_income": [
+    6.0,
+    14.5,
+    64.6,
+    13.1,
+    13.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 116.3,
+   "revenue_qoq_pct": 0.6,
+   "net_profit_yoy_pct": 30.0,
+   "op_margin_pct": [
+    6.7,
+    5.7,
+    3.6,
+    2.9,
+    3.9
+   ],
+   "revenue_text": [
+    "6",
+    "14",
+    "64",
+    "13",
+    "13"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "6",
+    "15",
+    "65",
+    "13",
+    "13"
+   ],
+   "total_income_yoy_pct": 118.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    18,
+    22,
+    24,
+    28,
+    28
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    12.2,
+    11.1,
+    8.1,
+    2.9,
+    2.9
+   ],
+   "revenue_cagr_4y_pct": 12.4,
+   "ttm_net_profit": 1.38,
+   "pe_ttm": 8.7
   },
   {
    "symbol": "543769",
