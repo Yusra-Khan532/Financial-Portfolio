@@ -9,9 +9,8 @@ is not the industry's.
 """
 from finlit.learn import pack, tree
 
-# One named, dated exception: data-even writes Diversified FMCG at industry level (A3 rank 64, batch 6); that PR removes this entry, and the
-# test then holds with none.
-KNOWN = {"A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg": "21 Dec 2026: industry report (rank 64) in data-even's batch 6"}
+# No exceptions: data-even's batch 6 wrote Diversified FMCG at industry level (A3 rank 64), so its sub report no longer hides.
+KNOWN: dict[str, str] = {}
 
 
 def hidden_reports():
