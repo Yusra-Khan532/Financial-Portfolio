@@ -70,3 +70,13 @@ def test_a_holding_company_sees_not_applicable():
     assert len(cells) == 30 and all(c["reason"] == "not_applicable" for c in cells)
     assert "holding company" in cells[0]["why"].lower()
     assert S.value_text(4.12, "x") == "4.12x"
+
+
+def test_a_kpi_on_each_companys_own_base_is_never_compared_across_companies():
+    # NIM, PCR and credit cost: each lender prints them on its own base (with or without write-offs, average assets or earning assets), so
+    # they are read against the company's own past (the coordinator, 21 Dec; data-even's #1954 put lender margins on one basis)
+    off = {(i.key, k.id) for i in R.INDUSTRIES for k in i.kpis if not k.comparable}
+    assert off == {("banks", "nim"), ("banks", "pcr"), ("banks", "credit_cost"), ("nbfc", "pcr")}
+    pub = {k["id"]: k["comparableAcrossCompanies"] for k in R.public(R.BANKS)["kpis"]}
+    assert pub["nim"] is False and pub["gnpa"] is True
+    assert not any("margin" in k.id for k in R.FINANCE.kpis)            # no lender margin KPI here: #1954's basis does not mix in

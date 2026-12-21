@@ -33,6 +33,8 @@ class Kpi:
     sources: Tuple[str, ...] = ()  # the measure keys it is kept under: company_kpis.measure (task #763) and kpi_rule_values.kpi
     required: bool = False         # every company of the industry must print it (a regulator's format), so a blank is FinLit's, never the company's
     applies: Tuple[str, ...] = ()  # the NSE basic industries it applies to (empty: every company of the industry); others show "not applicable"
+    comparable: bool = True        # False: each company prints it on its own base (NIM, PCR, credit cost), so it is read against the company's own
+                                   # past and never ranked or compared across companies (the coordinator, 21 Dec; with data-even's #1954 bases)
 
 
 @dataclass(frozen=True)
@@ -67,7 +69,7 @@ BANKS = Industry(
             "bank states), annualised.", "%", (DECK, CALL),
             "What the bank earns on its loans and investments above what it pays on deposits and borrowings; each bank states its own base, so a "
             "bank is first read against its own past.",
-            "NIM is not in " + BANK_FORMAT + "; banks print it in the investor presentation, each on its own base.", sources=("nim",)),
+            "NIM is not in " + BANK_FORMAT + "; banks print it in the investor presentation, each on its own base.", sources=("nim",), comparable=False),
         Kpi("gnpa", "Gross NPA", "Gross non-performing assets as a % of gross advances, at the end of the quarter.", "%", (RESULTS, DECK),
             "The share of the loan book on which interest or principal is overdue for more than 90 days, before provisions.",
             "Every listed bank must print it in its results filing (" + BANK_FORMAT + "); a blank here is FinLit's (the filing not kept or not "
@@ -80,11 +82,11 @@ BANKS = Industry(
             "technical write-offs, as the bank states).", "%", (DECK, CALL),
             "How much of the bad loans is already covered by provisions; banks differ on whether written-off loans are counted.",
             "PCR is not in " + BANK_FORMAT + "; banks print it in the investor presentation, stating whether it includes technical write-offs.",
-            sources=("pcr",)),
+            sources=("pcr",), comparable=False),
         Kpi("credit_cost", "Credit cost", "Provisions for loan losses in the period as a % of average advances, annualised.", "%", (DECK, CALL),
             "What bad loans cost the bank in the period, against the size of its loan book.",
             "Credit cost is not in " + BANK_FORMAT + "; banks that print it do so in the presentation or the call, each on its own base, and "
-            "FinLit does not work it out for a bank that does not.", sources=("credit_cost",)),
+            "FinLit does not work it out for a bank that does not.", sources=("credit_cost",), comparable=False),
         Kpi("car", "Capital adequacy ratio (CRAR)", "Total capital as a % of risk-weighted assets under Basel III, at the end of the quarter.", "%",
             (RESULTS, DECK), "The bank's capital cushion against its risk-weighted loans and investments; RBI sets the minimum.",
             "Every listed bank must print it in its results filing (" + BANK_FORMAT + "); a blank here is FinLit's, never the bank's.",
@@ -269,7 +271,8 @@ FINANCE = Industry(
             "lender.", "%", (RESULTS, DECK), "The lender's capital cushion; RBI sets the minimum for each kind of lender.", _R52,
             sources=("car",), applies=LENDERS),
         Kpi("pcr", "Provision coverage ratio", "Provisions on Stage 3 loans as a % of gross Stage 3 loans, at the end of the quarter.", "%",
-            (RESULTS, DECK), "How much of the bad loans is already covered by provisions.", _R52, sources=("pcr",), applies=LENDERS),
+            (RESULTS, DECK), "How much of the bad loans is already covered by provisions.", _R52, sources=("pcr",), applies=LENDERS,
+            comparable=False),
         Kpi("lcr", "Liquidity coverage ratio", "High-quality liquid assets as a % of the net cash outflow of the next 30 days of stress.", "%",
             (RESULTS, DECK), "Whether the lender holds enough cash and liquid securities for a month of stress; RBI sets the minimum.", _R52,
             sources=("lcr",), applies=LENDERS),
@@ -317,7 +320,8 @@ def public(ind: Industry) -> Dict[str, object]:
     """The registry entry as the API and the fact file give it."""
     return {"key": ind.key, "name": ind.name, "levels": [{"level": lv, "name": n, "slug": slug(n)} for lv, n in ind.levels], "note": ind.note,
             "kpis": [{"id": k.id, "name": k.name, "definition": k.definition, "unit": k.unit, "filedIn": list(k.filed), "howRead": k.read,
-                      "whenNotFiled": k.not_filed, "requiredByFormat": k.required, "appliesTo": list(k.applies)} for k in ind.kpis]}
+                      "whenNotFiled": k.not_filed, "requiredByFormat": k.required, "appliesTo": list(k.applies),
+                      "comparableAcrossCompanies": k.comparable} for k in ind.kpis]}
 
 
 def every() -> List[Dict[str, object]]:
