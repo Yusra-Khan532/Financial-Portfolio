@@ -3,7 +3,7 @@
  "industry": "Chemicals & Petrochemicals",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T08:34:47+00:00",
+ "fetched_at": "2026-12-21T12:59:41+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Specialty%20Chemicals answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-chemicals--chemicals-petrochemicals--specialty-chemicals",
@@ -689,8 +692,8 @@
   "median_return_1y": 3.9,
   "median_dividend_yield": 0.2,
   "median_debt_to_equity": 0.1,
-  "median_pe_ttm": 27.4,
-  "with_pe_ttm": 49,
+  "median_pe_ttm": 27.7,
+  "with_pe_ttm": 52,
   "rose_1y": 46,
   "fell_1y": 41,
   "with_return_1y": 87,
@@ -714,6 +717,12 @@
     "pe_stored": 46.7,
     "pe_ttm": 45.62,
     "differs_pct": 2.4
+   },
+   {
+    "symbol": "NEOGEN",
+    "pe_stored": 182.86,
+    "pe_ttm": 199.79,
+    "differs_pct": -8.5
    },
    {
     "symbol": "ACI",
@@ -764,6 +773,12 @@
     "differs_pct": -3.1
    },
    {
+    "symbol": "INDOKEM",
+    "pe_stored": 592.59,
+    "pe_ttm": 572.3,
+    "differs_pct": 3.5
+   },
+   {
     "symbol": "SUNSHIEL",
     "pe_stored": 27.81,
     "pe_ttm": 24.67,
@@ -808,48 +823,48 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 20,
+   "companies": 22,
    "revenue": [
-    21213.3,
-    21273.6,
-    21879.6,
-    26297.5,
-    28539.8
+    21762.6,
+    21824.9,
+    22521.0,
+    27003.7,
+    29303.4
    ],
    "net_profit": [
-    2147.0,
-    2063.6,
-    2304.4,
-    3464.4,
-    2814.7
+    2185.0,
+    2098.1,
+    2380.6,
+    3556.4,
+    2890.2
    ],
    "revenue_text": [
-    "21,213",
-    "21,274",
-    "21,880",
-    "26,298",
-    "28,540"
+    "21,763",
+    "21,825",
+    "22,521",
+    "27,004",
+    "29,303"
    ],
    "net_profit_text": [
-    "2,147",
-    "2,064",
-    "2,304",
-    "3,464",
-    "2,815"
+    "2,185",
+    "2,098",
+    "2,381",
+    "3,556",
+    "2,890"
    ],
-   "revenue_yoy_pct": 34.5,
+   "revenue_yoy_pct": 34.7,
    "revenue_qoq_pct": 8.5,
-   "net_profit_yoy_pct": 31.1,
-   "net_profit_qoq_pct": -18.8,
+   "net_profit_yoy_pct": 32.3,
+   "net_profit_qoq_pct": -18.7,
    "op_margin_pct": [
-    17.3,
-    16.9,
-    17.8,
+    17.2,
+    16.8,
+    17.9,
     20.8,
-    16.4
+    16.5
    ]
   },
-  "quarter_profit_grew": 17,
+  "quarter_profit_grew": 19,
   "quarter_profit_fell": 3,
   "quarter_in_loss": 0
  },
@@ -1407,11 +1422,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 40.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 199.79,
+   "pe_stored_vs_ttm_pct": -8.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 1.4
   },
   {
@@ -1592,10 +1612,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 237.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.12,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 1.0
   },
@@ -2464,11 +2489,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 2.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 572.3,
+   "pe_stored_vs_ttm_pct": 3.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -6903,22 +6933,7 @@
   },
   {
    "symbol": "JUBLINGREA",
-   "name": "Jubilant Ingrevia Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "ELANTAS",
@@ -7051,19 +7066,126 @@
    "name": "Neogen Chemicals Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    208.7,
+    220.0,
+    246.6,
+    250.3,
+    296.0
+   ],
+   "operating_profit": [
+    30.0,
+    31.9,
+    43.9,
+    48.2,
+    45.3
+   ],
+   "net_profit": [
+    3.4,
+    3.7,
+    11.4,
+    17.1,
+    8.2
+   ],
+   "other_income": [
+    1.9,
+    2.1,
+    1.0,
+    3.9,
+    4.0
+   ],
+   "total_income": [
+    210.6,
+    222.1,
+    247.5,
+    254.2,
+    299.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 41.8,
+   "revenue_qoq_pct": 18.2,
+   "net_profit_yoy_pct": 144.2,
+   "op_margin_pct": [
+    14.4,
+    14.5,
+    17.8,
+    19.3,
+    15.3
+   ],
+   "revenue_text": [
+    "209",
+    "220",
+    "247",
+    "250",
+    "296"
+   ],
+   "net_profit_text": [
+    "3",
+    "4",
+    "11",
+    "17",
+    "8"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "1",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "211",
+    "222",
+    "248",
+    "254",
+    "300"
+   ],
+   "total_income_yoy_pct": 42.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    487,
+    686,
+    691,
+    778,
+    862
+   ],
+   "net_profit_yearly": [
+    45,
+    50,
+    36,
+    35,
+    29
+   ],
+   "operating_profit_yearly": [
+    87,
+    112,
+    110,
+    136,
+    138
+   ],
+   "op_margin_yearly_pct": [
+    17.8,
+    16.3,
+    15.9,
+    17.5,
+    16.0
+   ],
+   "revenue_cagr_4y_pct": 15.3,
+   "ttm_net_profit": 40.42,
+   "pe_ttm": 199.79
   },
   {
    "symbol": "GALAXYSURF",
@@ -7568,19 +7690,126 @@
    "name": "Balaji Amines Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    340.6,
+    331.3,
+    394.8,
+    455.9,
+    467.6
+   ],
+   "operating_profit": [
+    59.8,
+    56.7,
+    94.2,
+    115.9,
+    101.6
+   ],
+   "net_profit": [
+    34.6,
+    30.8,
+    64.8,
+    74.9,
+    67.3
+   ],
+   "other_income": [
+    7.0,
+    5.0,
+    7.7,
+    5.5,
+    4.4
+   ],
+   "total_income": [
+    347.6,
+    336.3,
+    402.5,
+    461.4,
+    472.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 37.3,
+   "revenue_qoq_pct": 2.6,
+   "net_profit_yoy_pct": 94.6,
+   "op_margin_pct": [
+    17.6,
+    17.1,
+    23.9,
+    25.4,
+    21.7
+   ],
+   "revenue_text": [
+    "341",
+    "331",
+    "395",
+    "456",
+    "468"
+   ],
+   "net_profit_text": [
+    "35",
+    "31",
+    "65",
+    "75",
+    "67"
+   ],
+   "other_income_text": [
+    "7",
+    "5",
+    "8",
+    "6",
+    "4"
+   ],
+   "total_income_text": [
+    "348",
+    "336",
+    "403",
+    "461",
+    "472"
+   ],
+   "total_income_yoy_pct": 35.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2320,
+    2355,
+    1642,
+    1397,
+    1425
+   ],
+   "net_profit_yearly": [
+    368,
+    326,
+    205,
+    158,
+    169
+   ],
+   "operating_profit_yearly": [
+    630,
+    609,
+    324,
+    232,
+    265
+   ],
+   "op_margin_yearly_pct": [
+    27.2,
+    25.9,
+    19.7,
+    16.6,
+    18.6
+   ],
+   "revenue_cagr_4y_pct": -11.5,
+   "ttm_net_profit": 237.74,
+   "pe_ttm": 24.12
   },
   {
    "symbol": "FCL",

@@ -3,7 +3,7 @@
  "industry": "Finance",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T08:33:44+00:00",
+ "fetched_at": "2026-12-21T13:01:19+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Holding%20Company answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-financial-services--finance--holding-company",
@@ -503,8 +506,8 @@
   "median_return_1y": 0.0,
   "median_dividend_yield": 0.2,
   "median_debt_to_equity": 0.4,
-  "median_pe_ttm": 10.2,
-  "with_pe_ttm": 10,
+  "median_pe_ttm": 10.5,
+  "with_pe_ttm": 13,
   "rose_1y": 6,
   "fell_1y": 7,
   "with_return_1y": 13,
@@ -528,6 +531,12 @@
     "pe_stored": 8.3,
     "pe_ttm": 7.99,
     "differs_pct": 3.9
+   },
+   {
+    "symbol": "TAMBOLIIN",
+    "pe_stored": 26.24,
+    "pe_ttm": 26.93,
+    "differs_pct": -2.6
    }
   ],
   "quarter_sums": {
@@ -538,50 +547,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 11,
+   "companies": 15,
    "revenue": [
-    48743.7,
-    53162.5,
-    51422.5,
-    50899.2,
-    51518.1
+    50336.8,
+    54821.6,
+    53163.7,
+    52578.6,
+    53707.9
    ],
    "net_profit": [
-    4410.7,
-    5089.7,
-    5617.4,
-    6586.5,
-    5408.0
+    4446.7,
+    4984.3,
+    5681.2,
+    6542.5,
+    5984.7
    ],
    "revenue_text": [
-    "48,744",
-    "53,162",
-    "51,422",
-    "50,899",
-    "51,518"
+    "50,337",
+    "54,822",
+    "53,164",
+    "52,579",
+    "53,708"
    ],
    "net_profit_text": [
-    "4,411",
-    "5,090",
-    "5,617",
-    "6,586",
-    "5,408"
+    "4,447",
+    "4,984",
+    "5,681",
+    "6,542",
+    "5,985"
    ],
-   "revenue_yoy_pct": 5.7,
-   "revenue_qoq_pct": 1.2,
-   "net_profit_yoy_pct": 22.6,
-   "net_profit_qoq_pct": -17.9,
+   "revenue_yoy_pct": 6.7,
+   "revenue_qoq_pct": 2.1,
+   "net_profit_yoy_pct": 34.6,
+   "net_profit_qoq_pct": -8.5,
    "op_margin_pct": [
-    32.6,
-    30.4,
-    30.7,
-    37.5,
-    36.8
+    31.9,
+    29.7,
+    29.9,
+    36.4,
+    35.8
    ]
   },
-  "quarter_profit_grew": 7,
+  "quarter_profit_grew": 10,
   "quarter_profit_fell": 3,
-  "quarter_in_loss": 1
+  "quarter_in_loss": 2
  },
  "companies": [
   {
@@ -800,10 +809,15 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Holding Company",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 337.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.05,
+   "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.9
   },
@@ -833,10 +847,15 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Holding Company",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 262.25,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.1,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.5
   },
@@ -980,8 +999,13 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Holding Company",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -120.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1122,11 +1146,16 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Holding Company",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 12.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.93,
+   "pe_stored_vs_ttm_pct": -2.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -1837,38 +1866,252 @@
    "name": "Pilani Investment & Industries Corporation Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    129.5,
+    59.6,
+    44.1,
+    14.4,
+    187.0
+   ],
+   "operating_profit": [
+    108.2,
+    13.1,
+    -2.9,
+    -34.6,
+    178.3
+   ],
+   "net_profit": [
+    44.7,
+    -14.4,
+    4.8,
+    -47.2,
+    394.2
+   ],
+   "other_income": [
+    0.0,
+    0.3,
+    5.1,
+    0.2,
+    0.0
+   ],
+   "total_income": [
+    129.5,
+    59.9,
+    49.2,
+    14.7,
+    187.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 44.4,
+   "revenue_qoq_pct": 1194.9,
+   "net_profit_yoy_pct": 781.6,
+   "op_margin_pct": [
+    83.6,
+    22.0,
+    -6.6,
+    -239.5,
+    95.4
+   ],
+   "revenue_text": [
+    "129",
+    "60",
+    "44",
+    "14",
+    "187"
+   ],
+   "net_profit_text": [
+    "45",
+    "−14",
+    "5",
+    "−47",
+    "394"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "5",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "129",
+    "60",
+    "49",
+    "15",
+    "187"
+   ],
+   "total_income_yoy_pct": 44.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    258,
+    279,
+    286,
+    302,
+    283
+   ],
+   "net_profit_yearly": [
+    201,
+    246,
+    166,
+    98,
+    31
+   ],
+   "operating_profit_yearly": [
+    250,
+    272,
+    276,
+    200,
+    86
+   ],
+   "op_margin_yearly_pct": [
+    97.2,
+    97.6,
+    96.4,
+    66.1,
+    30.3
+   ],
+   "revenue_cagr_4y_pct": 2.4,
+   "ttm_net_profit": 337.27,
+   "pe_ttm": 13.05
   },
   {
    "symbol": "RANEHOLDIN",
    "name": "Rane Holdings Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1399.2,
+    1534.6,
+    1608.7,
+    1586.9,
+    1892.5
+   ],
+   "operating_profit": [
+    97.1,
+    111.8,
+    126.1,
+    107.1,
+    140.5
+   ],
+   "net_profit": [
+    23.5,
+    -50.6,
+    74.2,
+    37.4,
+    201.3
+   ],
+   "other_income": [
+    10.6,
+    4.6,
+    3.9,
+    10.0,
+    5.0
+   ],
+   "total_income": [
+    1409.8,
+    1539.3,
+    1612.5,
+    1596.9,
+    1897.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.3,
+   "revenue_qoq_pct": 19.3,
+   "net_profit_yoy_pct": 756.9,
+   "op_margin_pct": [
+    6.9,
+    7.3,
+    7.8,
+    6.8,
+    7.4
+   ],
+   "revenue_text": [
+    "1,399",
+    "1,535",
+    "1,609",
+    "1,587",
+    "1,893"
+   ],
+   "net_profit_text": [
+    "23",
+    "−51",
+    "74",
+    "37",
+    "201"
+   ],
+   "other_income_text": [
+    "11",
+    "5",
+    "4",
+    "10",
+    "5"
+   ],
+   "total_income_text": [
+    "1,410",
+    "1,539",
+    "1,613",
+    "1,597",
+    "1,898"
+   ],
+   "total_income_yoy_pct": 34.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2677,
+    3508,
+    3530,
+    4362,
+    5883
+   ],
+   "net_profit_yearly": [
+    24,
+    62,
+    124,
+    207,
+    98
+   ],
+   "operating_profit_yearly": [
+    166,
+    319,
+    321,
+    328,
+    437
+   ],
+   "op_margin_yearly_pct": [
+    6.2,
+    9.1,
+    9.1,
+    7.5,
+    7.4
+   ],
+   "revenue_cagr_4y_pct": 21.8,
+   "ttm_net_profit": 262.25,
+   "pe_ttm": 8.1
   },
   {
    "symbol": "BFINVEST",
@@ -2247,18 +2490,125 @@
    "name": "Max India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    45.2,
+    43.1,
+    65.6,
+    59.7,
+    86.8
+   ],
+   "operating_profit": [
+    -30.3,
+    -34.5,
+    -13.2,
+    -33.8,
+    -20.1
+   ],
+   "net_profit": [
+    -34.1,
+    -42.9,
+    -19.3,
+    -36.3,
+    -22.2
+   ],
+   "other_income": [
+    5.0,
+    6.7,
+    6.4,
+    8.9,
+    8.7
+   ],
+   "total_income": [
+    50.2,
+    49.8,
+    72.0,
+    68.6,
+    95.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 92.2,
+   "revenue_qoq_pct": 45.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -67.0,
+    -80.1,
+    -20.1,
+    -56.6,
+    -23.2
+   ],
+   "revenue_text": [
+    "45",
+    "43",
+    "66",
+    "60",
+    "87"
+   ],
+   "net_profit_text": [
+    "−34",
+    "−43",
+    "−19",
+    "−36",
+    "−22"
+   ],
+   "other_income_text": [
+    "5",
+    "7",
+    "6",
+    "9",
+    "9"
+   ],
+   "total_income_text": [
+    "50",
+    "50",
+    "72",
+    "69",
+    "96"
+   ],
+   "total_income_yoy_pct": 90.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    230,
+    201,
+    176,
+    145,
+    191
+   ],
+   "net_profit_yearly": [
+    -18,
+    -10,
+    -56,
+    -140,
+    -122
+   ],
+   "operating_profit_yearly": [
+    -1,
+    0,
+    -54,
+    -119,
+    -106
+   ],
+   "op_margin_yearly_pct": [
+    -0.5,
+    0.2,
+    -31.0,
+    -81.5,
+    -55.6
+   ],
+   "revenue_cagr_4y_pct": -4.6,
+   "ttm_net_profit": -120.67,
    "pe_ttm": null
   },
   {
@@ -2389,22 +2739,7 @@
   },
   {
    "symbol": "544296",
-   "name": "Nisus Finance Services Co Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "531889",
@@ -2526,19 +2861,126 @@
    "name": "Tamboli Industries Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    19.2,
+    21.8,
+    22.8,
+    18.4,
+    23.5
+   ],
+   "operating_profit": [
+    3.3,
+    4.7,
+    5.9,
+    3.8,
+    5.7
+   ],
+   "net_profit": [
+    1.9,
+    2.5,
+    4.1,
+    2.1,
+    3.4
+   ],
+   "other_income": [
+    0.7,
+    0.4,
+    0.9,
+    0.2,
+    0.3
+   ],
+   "total_income": [
+    19.9,
+    22.1,
+    23.7,
+    18.7,
+    23.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.7,
+   "revenue_qoq_pct": 27.7,
+   "net_profit_yoy_pct": 75.8,
+   "op_margin_pct": [
+    17.3,
+    21.5,
+    25.9,
+    20.3,
+    24.1
+   ],
+   "revenue_text": [
+    "19",
+    "22",
+    "23",
+    "18",
+    "24"
+   ],
+   "net_profit_text": [
+    "2",
+    "2",
+    "4",
+    "2",
+    "3"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "20",
+    "22",
+    "24",
+    "19",
+    "24"
+   ],
+   "total_income_yoy_pct": 20.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    80,
+    83,
+    75,
+    69,
+    80
+   ],
+   "net_profit_yearly": [
+    13,
+    11,
+    8,
+    8,
+    10
+   ],
+   "operating_profit_yearly": [
+    22,
+    18,
+    14,
+    14,
+    16
+   ],
+   "op_margin_yearly_pct": [
+    27.2,
+    21.6,
+    18.7,
+    21.0,
+    20.0
+   ],
+   "revenue_cagr_4y_pct": -0.0,
+   "ttm_net_profit": 12.1,
+   "pe_ttm": 26.93
   },
   {
    "symbol": "BILVYAPAR",
