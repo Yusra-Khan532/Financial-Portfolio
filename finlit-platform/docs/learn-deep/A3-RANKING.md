@@ -201,7 +201,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 195 | odd | `A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation` | Oil Storage & Transportation | sub | 3 | 35,200 |  |
 | 196 | even | `A-I-fast-moving-consumer-goods--household-products` | Household Products | industry | 20 | 32,248 | deep |
 | 197 | odd | `A-B-chemicals--chemicals-petrochemicals--petrochemicals` | Petrochemicals | sub | 15 | 31,887 |  |
-| 198 | even | `A-B-consumer-durables--consumer-durables--plywood-boards-laminates` | Plywood Boards/ Laminates | sub | 16 | 31,620 |  |
+| 198 | even | `A-B-consumer-durables--consumer-durables--plywood-boards-laminates` | Plywood Boards/ Laminates | sub | 16 | 31,620 | deep |
 | 199 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors` | Tractors | sub | 4 | 30,431 |  |
 | 200 | even | `A-B-fast-moving-consumer-goods--cigarettes-tobacco-products--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | sub | 7 | 29,717 |  |
 | 201 | odd | `A-I-fast-moving-consumer-goods--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | industry | 7 | 29,717 |  |

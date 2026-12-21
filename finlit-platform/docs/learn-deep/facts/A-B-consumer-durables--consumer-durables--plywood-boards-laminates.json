@@ -1,0 +1,2399 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--plywood-boards-laminates",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:53:28+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Plywood Boards/ Laminates",
+  "column": "basic_industry",
+  "value": "Plywood Boards/ Laminates",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-durables--consumer-durables--plywood-boards-laminates",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "merino",
+    "name": "Merino Industries",
+    "cin": null,
+    "basic_industry": "Plywood Boards/ Laminates",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The Merino group's flagship, run by the Lohia family, among the largest decorative laminate makers in India under the Merino Laminates brand; it also makes pre-laminated and particle boards (FABWood), furniture and panel products (My Space) and potato flakes, and exports laminates to many countries.",
+    "aliases": [
+     "Merino Industries Limited",
+     "MIL",
+     "Merino Laminates",
+     "Merino"
+    ],
+    "site": null
+   },
+   {
+    "key": "action_tesa",
+    "name": "Balaji Action Buildwell (Action TESA)",
+    "cin": "U20211DL2021PTC387480",
+    "basic_industry": "Plywood Boards/ Laminates",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The private company behind the Action TESA brand of the Action Group, making MDF, HDHMR, particle and pre-laminated boards, decorative panels, laminated wooden flooring and doors at Sitarganj in Uttarakhand and, since October 2026, at Ramabilli near Visakhapatnam; its annual return puts almost all its turnover in the manufacture of wood products.",
+    "aliases": [
+     "Action TESA",
+     "Balaji Action Buildwell Private Limited",
+     "BALAJI ACTION BUILDWELL PRIVATE LIMITED"
+    ],
+    "site": "actiontesa.com"
+   },
+   {
+    "key": "amulyamica",
+    "name": "Amulyamica Industries (Purbanchal Group)",
+    "cin": null,
+    "basic_industry": "Plywood Boards/ Laminates",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private laminate maker, formerly Purbanchal Laminates, incorporated in 2004 and registered in Shillong, at the head of the Purbanchal Group, which processes timber into veneers, plywood, bagasse board, laminates and WPC board at Gandhidham in Gujarat and exports laminates.",
+    "aliases": [
+     "Amulyamica Industries Private Limited",
+     "Purbanchal Laminates",
+     "Purbanchal Group",
+     "AMIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "lahari",
+    "name": "Lahari Laminates",
+    "cin": null,
+    "basic_industry": "Plywood Boards/ Laminates",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private maker of decorative laminated sheets, incorporated in 1994, with a plant at Raipur in Chhattisgarh selling interior and exterior laminates under brands such as Big Boss, Marina and Lahari Lam to the real estate and furniture trades.",
+    "aliases": [
+     "Lahari Laminates Private Limited",
+     "LLPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "action_tesa",
+    "measure": "revenue",
+    "label": "Turnover as defined in the Companies Act, filed in Form MGT-7 for FY25, in rupees (₹1,961.6 Cr) (read 21 Dec 2026 18:58 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 19616085255,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.actiontesa.com/wp-content/uploads/2026/02/ANNUAL-RETURN-2025-2026.pdf",
+    "page": 9,
+    "quote": "i *Turnover 19616085255"
+   },
+   {
+    "company": "action_tesa",
+    "measure": "net_worth",
+    "label": "Net worth as defined in the Companies Act, filed in Form MGT-7 for FY25, in rupees (₹817.7 Cr) (read 21 Dec 2026 18:58 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 8177354572,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.actiontesa.com/wp-content/uploads/2026/02/ANNUAL-RETURN-2025-2026.pdf",
+    "page": 9,
+    "quote": "ii * Net worth of the Company 8177354572"
+   },
+   {
+    "company": "action_tesa",
+    "measure": "revenue_share_wood_products",
+    "label": "Share of turnover from the manufacture of wood and products of wood, FY25, per its Form MGT-7 (read 21 Dec 2026 18:58 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 99.63,
+    "unit": "%",
+    "source_kind": "mca_master",
+    "link": "https://www.actiontesa.com/wp-content/uploads/2026/02/ANNUAL-RETURN-2025-2026.pdf",
+    "page": 3,
+    "quote": "1 C Manufacturing 16 99.63"
+   },
+   {
+    "company": "action_tesa",
+    "measure": "revenue",
+    "label": "Turnover as defined in the Companies Act, filed in Form MGT-7 for FY24, in rupees (₹1,762.8 Cr) (read 21 Dec 2026 18:58 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 17628451287,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.actiontesa.com/wp-content/uploads/2024/12/Annual-Return-FY-2023-24.pdf",
+    "page": 7,
+    "quote": "(i) Turnover 17,628,451,287"
+   },
+   {
+    "company": "action_tesa",
+    "measure": "net_worth",
+    "label": "Net worth as defined in the Companies Act, filed in Form MGT-7 for FY24, in rupees (₹723.0 Cr) (read 21 Dec 2026 18:58 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 7229915947,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.actiontesa.com/wp-content/uploads/2024/12/Annual-Return-FY-2023-24.pdf",
+    "page": 7,
+    "quote": "(ii) Net worth of the Company 7,229,915,947"
+   },
+   {
+    "company": "amulyamica",
+    "measure": "revenue",
+    "label": "Total operating income of the Purbanchal Group, consolidated, FY26, per Infomerics' rating rationale of 17 Dec 2026 (read 21 Dec 2026 19:25 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 350.72,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/amulyamica-industries-private-limited-erstwhile-purbanchal-laminates-private-limited-",
+    "page": 2,
+    "quote": "increased by ~18.60% i.e. Rs.295.72crore in FY25 to Rs. 350.72 crore in FY26,"
+   },
+   {
+    "company": "amulyamica",
+    "measure": "revenue",
+    "label": "Total operating income of the Purbanchal Group, consolidated, FY25, per Infomerics' rating rationale of 17 Dec 2026 (read 21 Dec 2026 19:25 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 295.72,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/amulyamica-industries-private-limited-erstwhile-purbanchal-laminates-private-limited-",
+    "page": 2,
+    "quote": "increased by ~18.60% i.e. Rs.295.72crore in FY25 to Rs. 350.72 crore in FY26,"
+   },
+   {
+    "company": "amulyamica",
+    "measure": "net_profit",
+    "label": "Profit after tax of the Purbanchal Group, consolidated, FY26, per Infomerics' rating rationale of 17 Dec 2026 (read 21 Dec 2026 19:25 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8.76,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/amulyamica-industries-private-limited-erstwhile-purbanchal-laminates-private-limited-",
+    "page": 2,
+    "quote": "improved, with PAT increasing by ~13% to Rs. 8.76 crore in FY26 from Rs. 7.75 crore in FY25."
+   },
+   {
+    "company": "amulyamica",
+    "measure": "operating_margin",
+    "label": "Operating margin of the Purbanchal Group, consolidated, FY26, per Infomerics' rating rationale of 17 Dec 2026 (read 21 Dec 2026 19:25 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 6.21,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/amulyamica-industries-private-limited-erstwhile-purbanchal-laminates-private-limited-",
+    "page": 2,
+    "quote": "operating margin moderated from 7.87% in FY25 to 6.21% in FY26"
+   },
+   {
+    "company": "lahari",
+    "measure": "capacity",
+    "label": "Installed capacity of decorative laminated sheets a year at Raipur, per Infomerics' rating rationale of 9 Feb 2026 (issuer not cooperating) (read 21 Dec 2026 19:25 IST)",
+    "period": "2026",
+    "period_end": "2026-02-09",
+    "value": 2.16,
+    "unit": "million sheets a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/lahari-laminates-private-limited",
+    "page": 3,
+    "quote": "with an installed capacity of 2.16 million sheets per annum"
+   },
+   {
+    "company": "merino",
+    "measure": "revenue",
+    "label": "Total operating income, standalone, FY24 (audited), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 2267.67,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2188.65 2267.67 1128.70"
+   },
+   {
+    "company": "merino",
+    "measure": "revenue",
+    "label": "Total operating income, standalone, FY23 (audited), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 2188.65,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2188.65 2267.67 1128.70"
+   },
+   {
+    "company": "merino",
+    "measure": "revenue",
+    "label": "Total operating income, standalone, Apr–Sep 2024 (H1FY25, provisional), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "H1FY25",
+    "period_end": "2024-09-30",
+    "value": 1128.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2188.65 2267.67 1128.70"
+   },
+   {
+    "company": "merino",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, FY24 (audited), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 121.54,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 117.65 121.54 -18.80"
+   },
+   {
+    "company": "merino",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, Apr–Sep 2024 (H1FY25, provisional; a loss), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "H1FY25",
+    "period_end": "2024-09-30",
+    "value": -18.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 117.65 121.54 -18.80"
+   },
+   {
+    "company": "merino",
+    "measure": "revenue_share_laminates",
+    "label": "Decorative laminates' share of revenue, FY24, per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 71,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "The decorative laminates segment contributed ~71% of its revenue in FY24 (73% in FY23)"
+   },
+   {
+    "company": "merino",
+    "measure": "export_revenue",
+    "label": "Export revenue, FY24, per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 660.86,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "exports (₹660.86 crore in FY24 against ₹640.71 crore in FY23)"
+   },
+   {
+    "company": "merino",
+    "measure": "export_share",
+    "label": "Exports' share of total operating income, FY24, per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 30,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "Exports contributed ~30% of its total operating income (TOI) in FY24"
+   },
+   {
+    "company": "merino",
+    "measure": "raw_material_imports",
+    "label": "Raw materials imported, FY24, per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 401.01,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "MIL imported raw materials worth ₹401.01 crore in FY24 against ₹502.69 crore in FY23"
+   },
+   {
+    "company": "merino",
+    "measure": "raw_material_share",
+    "label": "Raw material cost as a share of total cost of sales, FY20 to FY24 (lower end of a 60% to 65% range), per CareEdge Ratings' press release of 24 Mar 2025 (read 21 Dec 2026 19:27 IST)",
+    "period": "FY20-FY24",
+    "period_end": "2024-03-31",
+    "value": 60,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202503130348_Merino_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "Raw material cost formed ~60%-65% of MIL’s total cost of sales in FY20-FY24"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 16,
+  "companies_100cr_plus": 11,
+  "total_value_cr": 31511,
+  "total_value_text": "31,511",
+  "top5_share_pct": 95.3,
+  "top10_share_pct": 98.9,
+  "median_pe": 30.8,
+  "median_pb": 2.1,
+  "median_roe": 7.0,
+  "median_roce": 11.0,
+  "median_operating_margin": 6.7,
+  "median_sales_cagr": 17.3,
+  "median_profit_cagr": -3.6,
+  "median_return_1y": -5.1,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 36.5,
+  "with_pe_ttm": 6,
+  "rose_1y": 4,
+  "fell_1y": 7,
+  "with_return_1y": 11,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [
+   {
+    "symbol": "ARCHIDPLY",
+    "pe_stored": 9.14,
+    "pe_ttm": 8.87,
+    "differs_pct": 3.0
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 7,
+   "revenue": [
+    2981.3,
+    2920.7,
+    3169.4,
+    3189.2,
+    3580.1
+   ],
+   "net_profit": [
+    119.0,
+    136.9,
+    150.8,
+    172.3,
+    192.1
+   ],
+   "revenue_text": [
+    "2,981",
+    "2,921",
+    "3,169",
+    "3,189",
+    "3,580"
+   ],
+   "net_profit_text": [
+    "119",
+    "137",
+    "151",
+    "172",
+    "192"
+   ],
+   "revenue_yoy_pct": 20.1,
+   "revenue_qoq_pct": 12.3,
+   "net_profit_yoy_pct": 61.4,
+   "net_profit_qoq_pct": 11.5,
+   "op_margin_pct": [
+    10.9,
+    11.6,
+    11.6,
+    12.2,
+    11.7
+   ]
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "CENTURYPLY",
+   "isin": "INE348B01021",
+   "name": "Century Plyboards (India) Ltd",
+   "market_cap": 13625.87,
+   "pe": 42.39,
+   "pb": 4.95,
+   "roe": 11.67,
+   "roce": 15.41,
+   "dividend_yield": 0.16,
+   "debt_to_equity": 0.7,
+   "sales_cagr": 20.43,
+   "profit_cagr": 6.53,
+   "operating_margin": 9.32,
+   "return_1y": -24.65,
+   "ret_3m": -14.71,
+   "ret_6m": -18.84,
+   "pct_from_high": 28.27,
+   "sector": "Plywood Boards/ Laminates",
+   "market_cap_text": "13,626",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": 323.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 42.19,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 43.2
+  },
+  {
+   "symbol": "GREENLAM",
+   "isin": "INE544R01021",
+   "name": "Greenlam Industries Ltd",
+   "market_cap": 5868.32,
+   "pe": 71.77,
+   "pb": 5.01,
+   "roe": 7.0,
+   "roce": 11.03,
+   "dividend_yield": 0.18,
+   "debt_to_equity": 0.82,
+   "sales_cagr": 20.49,
+   "profit_cagr": -5.27,
+   "operating_margin": 6.65,
+   "return_1y": -5.14,
+   "ret_3m": 1.86,
+   "ret_6m": -5.31,
+   "pct_from_high": 18.03,
+   "sector": "Plywood Boards/ Laminates",
+   "market_cap_text": "5,868",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 18.6
+  },
+  {
+   "symbol": "STYLAMIND",
+   "isin": "INE239C01020",
+   "name": "Stylam Industries Ltd",
+   "market_cap": 5376.26,
+   "pe": 30.81,
+   "pb": 6.0,
+   "roe": 19.48,
+   "roce": 24.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 18.87,
+   "profit_cagr": 22.15,
+   "operating_margin": 18.46,
+   "return_1y": 46.64,
+   "ret_3m": -3.6,
+   "ret_6m": -4.11,
+   "pct_from_high": 23.75,
+   "sector": "Plywood Boards/ Laminates",
+   "market_cap_text": "5,376",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": 174.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.76,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 17.1
+  },
+  {
+   "symbol": "GREENPLY",
+   "isin": "INE461C01038",
+   "name": "Greenply Industries Ltd",
+   "market_cap": 3296.16,
+   "pe": 26.31,
+   "pb": 3.4,
+   "roe": 12.93,
+   "roce": 17.23,
+   "dividend_yield": 0.19,
+   "debt_to_equity": 0.6,
+   "sales_cagr": 18.64,
+   "profit_cagr": 8.01,
+   "operating_margin": 8.7,
+   "return_1y": 1.96,
+   "ret_3m": -11.11,
+   "ret_6m": -10.92,
+   "pct_from_high": 20.69,
+   "sector": "Plywood Boards/ Laminates",
+   "market_cap_text": "3,296",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": 125.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.32,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.5
+  },
+  {
+   "symbol": "GREENPANEL",
+   "isin": "INE08ZM01014",
+   "name": "Greenpanel Industries Ltd",
+   "market_cap": 1869.21,
+   "pe": 151.6,
+   "pb": 1.38,
+   "roe": 0.9,
+   "roce": 2.42,
+   "dividend_yield": 0.33,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 8.58,
+   "profit_cagr": null,
+   "operating_margin": 2.62,
+   "return_1y": -32.77,
+   "ret_3m": -3.95,
+   "ret_6m": -20.14,
+   "pct_from_high": 38.94,
+   "sector": "Plywood Boards/ Laminates",
+   "market_cap_text": "1,869",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": 12.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 153.21,
+   "pe_stored_vs_ttm_pct": -1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.9
+  },
+  {
+   "symbol": "RUSHIL",
+   "isin": "INE573K01025",
+   "name": "Rushil Decor Ltd",
+   "market_cap": 569.55,
+   "pe": 20.37,
+   "pb": 0.85,
+   "roe": 4.15,
+   "roce": 7.98,
+   "dividend_yield": 0.26,
+   "debt_to_equity": 0.42,
+   "sales_cagr": -3.98,
+   "profit_cagr": -86.0,
+   "operating_margin": 6.79,
+   "return_1y": -17.69,
+   "ret_3m": 20.18,
+   "ret_6m": 31.05,
+   "pct_from_high": 22.05,
+   "sector": "Plywood Boards/ Laminates",
+   "market_cap_text": "570",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "AIROLAM",
+   "isin": "INE801L01010",
+   "name": "Airo Lam Ltd",
+   "market_cap": 147.05,
+   "pe": 22.03,
+   "pb": 1.7,
+   "roe": 7.73,
+   "roce": 15.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.99,
+   "sales_cagr": 6.84,
+   "profit_cagr": -9.36,
+   "operating_margin": 5.95,
+   "return_1y": -3.29,
+   "ret_3m": 18.73,
+   "ret_6m": 17.72,
+   "pct_from_high": 20.81,
+   "sector": "Consumer Durables",
+   "market_cap_text": "147",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "ARCHIDPLY",
+   "isin": "INE877I01016",
+   "name": "Archidply Industries Ltd",
+   "market_cap": 147.0,
+   "pe": 9.14,
+   "pb": 1.22,
+   "roe": 13.4,
+   "roce": 19.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.49,
+   "sales_cagr": 21.65,
+   "profit_cagr": -1.88,
+   "operating_margin": 5.42,
+   "return_1y": -17.9,
+   "ret_3m": -26.03,
+   "ret_6m": -10.76,
+   "pct_from_high": 40.7,
+   "sector": "Plywood Boards/ Laminates",
+   "market_cap_text": "147",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": 16.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.87,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "WIPL",
+   "isin": "INE215F01023",
+   "name": "The Western India Plywoods Ltd",
+   "market_cap": 139.19,
+   "pe": 277.97,
+   "pb": 3.15,
+   "roe": 1.13,
+   "roce": 4.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 6.93,
+   "profit_cagr": null,
+   "operating_margin": 1.86,
+   "return_1y": 8.41,
+   "ret_3m": -0.73,
+   "ret_6m": 4.19,
+   "pct_from_high": 8.83,
+   "sector": "Consumer Durables",
+   "market_cap_text": "139",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": 0.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 278.38,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "516003",
+   "isin": "INE932D01010",
+   "name": "Duroply Industries Ltd",
+   "market_cap": 113.94,
+   "pe": 29.32,
+   "pb": 0.74,
+   "roe": 2.53,
+   "roce": 8.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.42,
+   "sales_cagr": 17.3,
+   "profit_cagr": null,
+   "operating_margin": 3.97,
+   "return_1y": -36.71,
+   "ret_3m": 7.82,
+   "ret_6m": -16.17,
+   "pct_from_high": 44.27,
+   "sector": "Consumer Durables",
+   "market_cap_text": "114",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "MILTON",
+   "isin": "INE376Y01016",
+   "name": "Milton Industries Ltd",
+   "market_cap": 101.63,
+   "pe": 56.46,
+   "pb": 2.06,
+   "roe": 3.56,
+   "roce": 7.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": -8.82,
+   "profit_cagr": -14.4,
+   "operating_margin": 8.21,
+   "return_1y": 82.79,
+   "ret_3m": 54.01,
+   "ret_6m": 42.95,
+   "pct_from_high": 11.37,
+   "sector": "Consumer Durables",
+   "market_cap_text": "102",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "SYLVANPLY",
+   "isin": "INE01IH01015",
+   "name": "Sylvan Plyboard (India) Ltd",
+   "market_cap": 94.94,
+   "pe": 14.11,
+   "pb": 0.86,
+   "roe": 6.07,
+   "roce": 14.97,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.54,
+   "sales_cagr": 8.29,
+   "profit_cagr": 26.76,
+   "operating_margin": 7.33,
+   "return_1y": -19.67,
+   "ret_3m": -5.77,
+   "ret_6m": -6.22,
+   "pct_from_high": 29.75,
+   "sector": "Consumer Durables",
+   "market_cap_text": "95",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "MANILAM",
+   "isin": "INE1ERK01013",
+   "name": "Manilam Industries India Ltd",
+   "market_cap": 67.95,
+   "pe": 32.99,
+   "pb": 0.96,
+   "roe": 2.92,
+   "roce": 12.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": -11.18,
+   "profit_cagr": 9.02,
+   "operating_margin": 5.79,
+   "return_1y": null,
+   "ret_3m": -22.31,
+   "ret_6m": -46.83,
+   "pct_from_high": 53.58,
+   "sector": "Consumer Durables",
+   "market_cap_text": "68",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "LAMOSAIC",
+   "isin": "INE0R0201012",
+   "name": "Lamosaic India Ltd",
+   "market_cap": 48.02,
+   "pe": 23.53,
+   "pb": 0.65,
+   "roe": 2.76,
+   "roce": 4.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 41.97,
+   "profit_cagr": -53.25,
+   "operating_margin": 2.99,
+   "return_1y": 32.34,
+   "ret_3m": -7.47,
+   "ret_6m": 31.4,
+   "pct_from_high": 24.53,
+   "sector": "Consumer Durables",
+   "market_cap_text": "48",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "ADL",
+   "isin": "INE0CHO01012",
+   "name": "Archidply Decor Ltd",
+   "market_cap": 37.35,
+   "pe": null,
+   "pb": 0.75,
+   "roe": -0.4,
+   "roce": 2.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.47,
+   "sales_cagr": 7.51,
+   "profit_cagr": null,
+   "operating_margin": 2.9,
+   "return_1y": -13.96,
+   "ret_3m": -2.46,
+   "ret_6m": -1.44,
+   "pct_from_high": 26.26,
+   "sector": "Plywood Boards/ Laminates",
+   "market_cap_text": "37",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": -0.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "531286",
+   "isin": "INE586D01014",
+   "name": "Adhata Global Ltd",
+   "market_cap": 8.54,
+   "pe": null,
+   "pb": 4.79,
+   "roe": -87.65,
+   "roce": -66.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": -28.62,
+   "profit_cagr": null,
+   "operating_margin": -55.08,
+   "return_1y": -51.41,
+   "ret_3m": null,
+   "ret_6m": -46.95,
+   "pct_from_high": 50.34,
+   "sector": "Consumer Durables",
+   "market_cap_text": "9",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "CENTURYPLY",
+   "name": "Century Plyboards (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1385.5,
+    1350.1,
+    1492.2,
+    1561.4,
+    1780.0
+   ],
+   "operating_profit": [
+    174.6,
+    170.2,
+    177.4,
+    197.8,
+    229.7
+   ],
+   "net_profit": [
+    68.9,
+    63.9,
+    78.1,
+    80.3,
+    100.8
+   ],
+   "other_income": [
+    1.9,
+    1.7,
+    4.7,
+    2.2,
+    2.1
+   ],
+   "total_income": [
+    1387.5,
+    1351.8,
+    1497.0,
+    1563.5,
+    1782.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.5,
+   "revenue_qoq_pct": 14.0,
+   "net_profit_yoy_pct": 46.2,
+   "op_margin_pct": [
+    12.6,
+    12.6,
+    11.9,
+    12.7,
+    12.9
+   ],
+   "revenue_text": [
+    "1,386",
+    "1,350",
+    "1,492",
+    "1,561",
+    "1,780"
+   ],
+   "net_profit_text": [
+    "69",
+    "64",
+    "78",
+    "80",
+    "101"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "5",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "1,387",
+    "1,352",
+    "1,497",
+    "1,564",
+    "1,782"
+   ],
+   "total_income_yoy_pct": 28.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3027,
+    3647,
+    3886,
+    4528,
+    5397
+   ],
+   "net_profit_yearly": [
+    313,
+    383,
+    326,
+    185,
+    263
+   ],
+   "operating_profit_yearly": [
+    531,
+    559,
+    521,
+    487,
+    650
+   ],
+   "op_margin_yearly_pct": [
+    17.5,
+    15.3,
+    13.4,
+    10.7,
+    12.1
+   ],
+   "revenue_cagr_4y_pct": 15.6,
+   "ttm_net_profit": 323.0,
+   "pe_ttm": 42.19
+  },
+  {
+   "symbol": "GREENLAM",
+   "name": "Greenlam Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "STYLAMIND",
+   "name": "Stylam Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    292.4,
+    271.0,
+    282.9,
+    326.5,
+    340.5
+   ],
+   "operating_profit": [
+    56.6,
+    55.6,
+    55.5,
+    68.8,
+    57.2
+   ],
+   "net_profit": [
+    37.3,
+    46.0,
+    38.2,
+    48.2,
+    42.4
+   ],
+   "other_income": [
+    0.9,
+    1.1,
+    4.0,
+    1.2,
+    4.3
+   ],
+   "total_income": [
+    293.3,
+    272.1,
+    286.9,
+    327.7,
+    344.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.5,
+   "revenue_qoq_pct": 4.3,
+   "net_profit_yoy_pct": 13.4,
+   "op_margin_pct": [
+    19.4,
+    20.5,
+    19.6,
+    21.1,
+    16.8
+   ],
+   "revenue_text": [
+    "292",
+    "271",
+    "283",
+    "326",
+    "341"
+   ],
+   "net_profit_text": [
+    "37",
+    "46",
+    "38",
+    "48",
+    "42"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "4",
+    "1",
+    "4"
+   ],
+   "total_income_text": [
+    "293",
+    "272",
+    "287",
+    "328",
+    "345"
+   ],
+   "total_income_yoy_pct": 17.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    659,
+    952,
+    914,
+    1025,
+    1129
+   ],
+   "net_profit_yearly": [
+    61,
+    96,
+    128,
+    122,
+    150
+   ],
+   "operating_profit_yearly": [
+    104,
+    155,
+    184,
+    185,
+    221
+   ],
+   "op_margin_yearly_pct": [
+    15.7,
+    16.3,
+    20.2,
+    18.1,
+    19.5
+   ],
+   "revenue_cagr_4y_pct": 14.4,
+   "ttm_net_profit": 174.78,
+   "pe_ttm": 30.76
+  },
+  {
+   "symbol": "GREENPLY",
+   "name": "Greenply Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    688.6,
+    673.4,
+    776.2,
+    724.9,
+    799.7
+   ],
+   "operating_profit": [
+    56.8,
+    58.9,
+    93.2,
+    78.3,
+    89.2
+   ],
+   "net_profit": [
+    16.0,
+    14.4,
+    30.7,
+    37.5,
+    42.6
+   ],
+   "other_income": [
+    1.8,
+    1.1,
+    2.6,
+    1.8,
+    3.5
+   ],
+   "total_income": [
+    690.3,
+    674.5,
+    778.9,
+    726.7,
+    803.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.1,
+   "revenue_qoq_pct": 10.3,
+   "net_profit_yoy_pct": 166.4,
+   "op_margin_pct": [
+    8.2,
+    8.7,
+    12.0,
+    10.8,
+    11.2
+   ],
+   "revenue_text": [
+    "689",
+    "673",
+    "776",
+    "725",
+    "800"
+   ],
+   "net_profit_text": [
+    "16",
+    "14",
+    "31",
+    "38",
+    "43"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "3",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "690",
+    "674",
+    "779",
+    "727",
+    "803"
+   ],
+   "total_income_yoy_pct": 16.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1563,
+    1846,
+    2180,
+    2488,
+    2739
+   ],
+   "net_profit_yearly": [
+    95,
+    91,
+    70,
+    92,
+    90
+   ],
+   "operating_profit_yearly": [
+    150,
+    169,
+    187,
+    238,
+    271
+   ],
+   "op_margin_yearly_pct": [
+    9.6,
+    9.2,
+    8.6,
+    9.6,
+    9.9
+   ],
+   "revenue_cagr_4y_pct": 15.1,
+   "ttm_net_profit": 125.24,
+   "pe_ttm": 26.32
+  },
+  {
+   "symbol": "GREENPANEL",
+   "name": "Greenpanel Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    396.0,
+    416.3,
+    398.9,
+    349.8,
+    411.7
+   ],
+   "operating_profit": [
+    24.8,
+    40.8,
+    30.0,
+    29.9,
+    27.8
+   ],
+   "net_profit": [
+    -6.1,
+    10.2,
+    1.4,
+    1.2,
+    -0.6
+   ],
+   "other_income": [
+    3.1,
+    3.4,
+    4.6,
+    2.6,
+    2.5
+   ],
+   "total_income": [
+    399.1,
+    419.7,
+    403.5,
+    352.4,
+    414.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.0,
+   "revenue_qoq_pct": 17.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    6.3,
+    9.8,
+    7.5,
+    8.5,
+    6.7
+   ],
+   "revenue_text": [
+    "396",
+    "416",
+    "399",
+    "350",
+    "412"
+   ],
+   "net_profit_text": [
+    "−6",
+    "10",
+    "1",
+    "1",
+    "−1"
+   ],
+   "other_income_text": [
+    "3",
+    "3",
+    "5",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "399",
+    "420",
+    "404",
+    "352",
+    "414"
+   ],
+   "total_income_yoy_pct": 3.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1624,
+    1783,
+    1567,
+    1436,
+    1539
+   ],
+   "net_profit_yearly": [
+    233,
+    230,
+    135,
+    72,
+    -29
+   ],
+   "operating_profit_yearly": [
+    418,
+    411,
+    247,
+    131,
+    80
+   ],
+   "op_margin_yearly_pct": [
+    25.7,
+    23.0,
+    15.7,
+    9.1,
+    5.2
+   ],
+   "revenue_cagr_4y_pct": -1.3,
+   "ttm_net_profit": 12.2,
+   "pe_ttm": 153.21
+  },
+  {
+   "symbol": "RUSHIL",
+   "name": "Rushil Decor Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AIROLAM",
+   "name": "Airo Lam Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ARCHIDPLY",
+   "name": "Archidply Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    175.7,
+    168.0,
+    179.1,
+    189.0,
+    197.7
+   ],
+   "operating_profit": [
+    10.7,
+    11.2,
+    11.9,
+    13.9,
+    11.2
+   ],
+   "net_profit": [
+    2.6,
+    1.6,
+    3.1,
+    5.6,
+    6.2
+   ],
+   "other_income": [
+    0.3,
+    0.3,
+    0.4,
+    0.3,
+    4.6
+   ],
+   "total_income": [
+    176.0,
+    168.3,
+    179.5,
+    189.3,
+    202.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.5,
+   "revenue_qoq_pct": 4.6,
+   "net_profit_yoy_pct": 134.0,
+   "op_margin_pct": [
+    6.1,
+    6.7,
+    6.6,
+    7.4,
+    5.7
+   ],
+   "revenue_text": [
+    "176",
+    "168",
+    "179",
+    "189",
+    "198"
+   ],
+   "net_profit_text": [
+    "3",
+    "2",
+    "3",
+    "6",
+    "6"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "5"
+   ],
+   "total_income_text": [
+    "176",
+    "168",
+    "180",
+    "189",
+    "202"
+   ],
+   "total_income_yoy_pct": 14.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    306,
+    422,
+    436,
+    556,
+    671
+   ],
+   "net_profit_yearly": [
+    9,
+    12,
+    7,
+    -7,
+    8
+   ],
+   "operating_profit_yearly": [
+    19,
+    24,
+    22,
+    22,
+    42
+   ],
+   "op_margin_yearly_pct": [
+    6.3,
+    5.7,
+    5.0,
+    3.9,
+    6.3
+   ],
+   "revenue_cagr_4y_pct": 21.6,
+   "ttm_net_profit": 16.58,
+   "pe_ttm": 8.87
+  },
+  {
+   "symbol": "WIPL",
+   "name": "The Western India Plywoods Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    29.9,
+    31.4,
+    28.5,
+    26.5,
+    30.9
+   ],
+   "operating_profit": [
+    0.8,
+    2.0,
+    -0.4,
+    -0.1,
+    1.5
+   ],
+   "net_profit": [
+    0.2,
+    0.8,
+    -0.7,
+    -0.3,
+    0.7
+   ],
+   "other_income": [
+    0.3,
+    0.1,
+    0.4,
+    0.5,
+    0.3
+   ],
+   "total_income": [
+    30.2,
+    31.5,
+    28.9,
+    27.0,
+    31.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.2,
+   "revenue_qoq_pct": 16.6,
+   "net_profit_yoy_pct": 263.2,
+   "op_margin_pct": [
+    2.7,
+    6.3,
+    -1.4,
+    -0.2,
+    4.9
+   ],
+   "revenue_text": [
+    "30",
+    "31",
+    "28",
+    "26",
+    "31"
+   ],
+   "net_profit_text": [
+    "0",
+    "1",
+    "−1",
+    "−0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "30",
+    "32",
+    "29",
+    "27",
+    "31"
+   ],
+   "total_income_yoy_pct": 3.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    100,
+    108,
+    109,
+    116,
+    119
+   ],
+   "net_profit_yearly": [
+    0,
+    4,
+    3,
+    3,
+    1
+   ],
+   "operating_profit_yearly": [
+    4,
+    7,
+    7,
+    7,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    4.2,
+    6.9,
+    6.4,
+    5.6,
+    3.0
+   ],
+   "revenue_cagr_4y_pct": 4.5,
+   "ttm_net_profit": 0.5,
+   "pe_ttm": 278.38
+  },
+  {
+   "symbol": "516003",
+   "name": "Duroply Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MILTON",
+   "name": "Milton Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    61,
+    89,
+    44,
+    46
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    1,
+    2
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    3,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    6.0,
+    9.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SYLVANPLY",
+   "name": "Sylvan Plyboard (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    199,
+    223,
+    242,
+    253
+   ],
+   "net_profit_yearly": [
+    4,
+    6,
+    7,
+    7
+   ],
+   "operating_profit_yearly": [
+    null,
+    18,
+    21,
+    22
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    8.1,
+    8.7,
+    8.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MANILAM",
+   "name": "Manilam Industries India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    149,
+    138,
+    142,
+    104
+   ],
+   "net_profit_yearly": [
+    2,
+    3,
+    6,
+    2
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    12
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    11.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "LAMOSAIC",
+   "name": "Lamosaic India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    51,
+    143,
+    102
+   ],
+   "net_profit_yearly": [
+    8,
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    null,
+    7,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    4.7,
+    3.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ADL",
+   "name": "Archidply Decor Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    13.2,
+    10.5,
+    11.6,
+    11.1,
+    19.6
+   ],
+   "operating_profit": [
+    0.6,
+    0.5,
+    0.5,
+    -0.0,
+    0.5
+   ],
+   "net_profit": [
+    0.1,
+    0.0,
+    -0.0,
+    -0.2,
+    0.0
+   ],
+   "other_income": [
+    0.5,
+    0.3,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "total_income": [
+    13.6,
+    10.8,
+    12.0,
+    11.5,
+    19.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 48.7,
+   "revenue_qoq_pct": 76.9,
+   "net_profit_yoy_pct": -71.4,
+   "op_margin_pct": [
+    4.3,
+    5.0,
+    4.2,
+    -0.2,
+    2.6
+   ],
+   "revenue_text": [
+    "13",
+    "11",
+    "12",
+    "11",
+    "20"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−0",
+    "−0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "14",
+    "11",
+    "12",
+    "11",
+    "20"
+   ],
+   "total_income_yoy_pct": 46.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    42,
+    50,
+    47,
+    52,
+    46
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    2,
+    3,
+    3,
+    3,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    5.5,
+    5.8,
+    7.3,
+    5.6,
+    4.3
+   ],
+   "revenue_cagr_4y_pct": 2.5,
+   "ttm_net_profit": -0.21,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531286",
+   "name": "Adhata Global Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "16 listed companies; FinLit covers 3, worth ₹0.25 lakh Cr. Revenue rose 20% and profit 21% in Jul–Sep 2026: Century Plyboards grew 28%, while Greenlam's profit fell 23%. The median stock trades at 42.8× earnings and is down 3% in a year.",
+     "text": "Companies 16 3 with full data Total market value ₹24,907 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +20.9% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 42.8× Companies with a profit Median 1-year move −3.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 21% and profit 21%: Century Plyboards had a record quarter, while Greenlam's margins narrowed.",
+     "text": "4 Nov Century Plyboards : revenue ₹1,780 Cr (+28.5%), a record; profit ₹104 Cr. 5 Nov Greenlam Industries : revenue ₹875 Cr (+8.3%); profit ₹24 Cr (−23%). Oct Stylam Industries : revenue ₹341 Cr (+16.5%); profit ₹42 Cr, +13.4% (FinLit)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of plywood, decorative laminates, MDF and particle board used in homes, offices and furniture.",
+     "text": "Century Plyboards (CenturyPly) makes plywood, laminates, MDF i and particle board. Greenlam is a leading laminate maker; Stylam makes laminates mostly for export to Europe and South-East Asia. FinLit lists 16 companies here; three are large enough for full data. Greenply and Greenpanel have no sub-industry in FinLit. Home building and furniture demand drive sales. Who does what Company What it does Century Plyboards (India) Plywood, laminates, MDF Greenlam Industries Laminates and panels Stylam Industries Laminates, mostly exported"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Plywood, MDF and laminates Century Plyboards (India) ₹0.14 lakh Cr +28.5% ₹101 Cr +46.2% Laminates Greenlam Industries , Stylam Industries ₹0.11 lakh Cr +10.5% ₹67 Cr −4.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported Century Plyboards ₹1,780 Cr, +28.5% ₹104 Cr, about +46% Growth across plywood, laminates, MDF and particle board 4 Nov Greenlam Industries ₹875 Cr, +8.3% ₹24 Cr, −23% Margins narrowed 5 Nov Stylam Industries ₹341 Cr, +16.5% ₹42 Cr, +13.4% (FinLit) Exports; new laminate capacity Oct Greenply Industries +16.1% (FinLit) ₹43 Cr, +166.4% (FinLit) Plywood and MDF; no sub-industry in FinLit FinLit Greenpanel Industries +4.0% (FinLit) Loss ₹1 Cr (FinLit) MDF and plywood; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists panel makers FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Cement output rose 15.4% and steel 7.3% in October 2026, a sign of strong building activity.",
+     "text": "Measure Latest Period What it tells you Cement output +15.4% Oct 2026 Construction activity Steel output +7.3% Oct 2026 Building Century Plyboards revenue ₹1,780 Cr (+28.5%) Jul–Sep 2026 A record quarter Greenlam revenue ₹875 Cr (+8.3%) Jul–Sep 2026 Laminate demand Group revenue (FinLit) +20.5% Jul–Sep 2026 Three companies Sources: Office of the Economic Adviser (AIR) ; company results; FinLit."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Panel makers earn a margin over timber, resin and paper costs; brands and dealer networks let them charge more, while MDF i plants need high use to pay off. Operating margin was 12.9% against 12.6%.",
+     "text": "Brands and dealers. Carpenters and dealers choose the brand. Raw materials. Timber, resin and paper prices swing margins. MDF i plants. Capital-heavy; utilisation decides profit. Exports. Laminates sell abroad; freight costs matter."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a plywood or laminate company",
+     "lead": "Read volumes, realisation and margins by product first; Greenlam's profit fell 23% even as its revenue rose 8.3%.",
+     "text": "Check What it tells you Volumes by product Demand Realisation Pricing EBITDA margin by product Costs Plant utilisation New capacity Export share Freight exposure Median P/E here is 42.8×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 3 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 21.4% below its high and moved −3.5% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 2 of 3 11 Dec 2026 Within 10% of 52-week high 0 of 3 11 Dec 2026 Median from 52-week high −21.4% Latest price Median 3-month move −3.5% Weekly closes Value-weighted 3 months −9.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can margins catch up with sales? Century Plyboards' revenue rose 28.5% while Greenlam's profit fell 23%.",
+     "text": "Supporting Pressuring Building activity strong Timber and resin costs New plants Low early utilisation Exports Freight costs What would answer it: margins and plant utilisation in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue rose 20.5% and net profit rose 20.9%. Profit grew at 2 of 3; the median company's sales grew 16.5%.",
+     "text": "Companies reported 3 of 3 Jul–Sep 2026 Revenue +20.5% ₹2,996 Cr combined Operating profit +31.6% Margin 12.9% (was 12.6%) Net profit +20.9% ₹168 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Century Plyboards (India) ₹1,780 Cr +28.5% +31.6% 12.9% ₹101 Cr +46.2% Greenlam Industries ₹875 Cr +8.3% – 9.7% ₹24 Cr −24.3% Stylam Industries ₹341 Cr +16.5% – 16.8% ₹42 Cr +13.4% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Century Plyboards (India) is the largest at ₹13,540 Cr, 54% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Century Plyboards (India) Plywood, laminates, MDF 13,540 42.8× 11.7% +28.5% −27.4% Greenlam Industries Laminates and panels 5,828 68.1× 7.0% +8.3% −3.2% Stylam Industries Laminates, mostly exported 5,539 31.8× 19.5% +16.5% +51.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 2.9% (−0.48 pts in a year) and domestic institutions 15.5% (−0.78 pts); promoters hold 63.6%.",
+     "text": "Foreign institutions 2.9% −0.48 pts in a year Domestic institutions 15.5% −0.78 pts in a year Promoters 63.6% +0.60 pts in a year Over the year, cut most at Century Plyboards (India) (−0.66 pts); domestic institutions added most at Century Plyboards (India) (+1.35 pts). Company Promoter Change Foreign Change Domestic Change Century Plyboards (India) 71.83% −0.81 pts 3.61% −0.66 pts 19.49% +1.35 pts Greenlam Industries 50.98% 0.00 pts 1.35% −0.39 pts 10.81% −3.78 pts Stylam Industries 56.86% +4.67 pts 2.62% −0.15 pts 10.79% −2.84 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Housing schemes, standards and timber rules shape this sub-industry.",
+     "text": "Rule What it does Source Standards Standards for plywood and boards. BIS Construction Core industries. Office of the Economic Adviser (AIR) Trade Import duties and anti-dumping. Ministry of Commerce Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower housing, timber costs and new capacity would show first.",
+     "text": "Risk The number that would show it early Housing demand Volumes Timber and resin Margins New capacity Pricing Freight Export margins"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 16 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did plywood and laminate companies do in Jul–Sep 2026? Revenue +20%, profit +21% (FinLit); Century +28.5%, Greenlam profit −23%. What is Century Plyboards' guidance? FY27 revenue growth of 25%+ in plywood and 20%+ in laminates, and double-digit operating margins by year-end (company). What is MDF? Panels pressed from wood fibre and resin, used for furniture."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser (AIR) : core industries, October 2026 BIS Company results for Jul–Sep 2026: Century Plyboards, Greenlam Industries, Stylam Industries FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +20.5%, profit +20.9%. Source: FinLit. Century. Revenue +28.5%, a record. Source: Century Plyboards. Greenlam. Profit −23%. Source: Greenlam. Cement. Output +15.4% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 42.8×; median one-year return −3.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +20.5%, operating profit +31.6%, net profit +20.9% on a year earlier, across 3 companies; operating margin 12.9% against 12.6%.",
+     "text": "Revenue ₹2,996 Cr +20.5% YoY Operating profit ₹230 Cr +31.6% YoY Operating margin 12.9% was 12.6% Net profit ₹168 Cr +20.9% YoY Profit grew at 2 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +14.0% and operating profit +16.2%. FinLit quarterly results data. Figures cover 3 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 7.0% to 19.5%, median 11.7%; median P/E 42.8×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Century Plyboards (India) 13,540 42.8× 5.00× 19.5× 11.7% 15.4% 0.70 12.1% 20.4% −27.4% Greenlam Industries 5,828 68.1× 4.76× 19.3× 7.0% 11.0% 0.82 10.7% 20.5% −3.2% Stylam Industries 5,539 31.8× 6.20× 22.2× 19.5% 24.6% 0.05 19.5% 18.9% +51.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 3 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹9,573 Cr of annual revenue. Century Plyboards (India) sells the most (56%).",
+     "text": "Century Plyboards competes with Greenply and Greenpanel; Greenlam and Stylam compete with Merino, Royale Touche and imports. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Century Plyboards (India) 5,397 56.4% 263 4.9% 15.4% 20.4% Greenlam Industries 3,046 31.8% 56 1.8% 11.0% 20.5% Stylam Industries 1,129 11.8% 150 13.3% 24.6% 18.9% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 3 companies with a figure hold more cash than debt; median debt is 0.70× equity. Most stretched: Greenlam Industries, with net debt 3.0× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Century Plyboards (India) 0.70× 2.5× 15.4% 11.7% Greenlam Industries 0.82× 3.0× 11.0% 7.0% Stylam Industries 0.05× Net cash 24.6% 19.5% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 3 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 20%: housing, furniture, raw-material costs and new capacity drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Housing New homes Cement +15.4% Furniture Interiors Steady Costs Timber, resin Margins Capacity MDF i plants Utilisation"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Century Plyboards expects 25%+ plywood and 20%+ laminate revenue growth in FY27.",
+     "text": "Company What management said When Century Plyboards FY27 revenue growth of 25%+ for plywood and 20%+ for laminates; double-digit EBITDA margins targeted by year-end. Results, Nov 2026 Stylam Industries New laminate plant could add ₹900–1,000 Cr of revenue at full use. Results call, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 42.8×, median P/B 5.00×, median EV/EBITDA 19.5×. Lowest P/B: Greenlam Industries (4.76×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Century Plyboards (India) 42.8× 5.00× 19.5× 0.16% Greenlam Industries 68.1× 4.76× 19.3× 0.18% Stylam Industries 31.8× 6.20× 22.2× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 2.9% (−0.48 pts in a year) and domestic institutions 15.5% (−0.78 pts); promoters hold 63.6%.",
+     "text": "Over the year, cut most at Century Plyboards (India) (−0.66 pts); domestic institutions added most at Century Plyboards (India) (+1.35 pts). Company Promoter Change Foreign Change Domestic Change Century Plyboards (India) 71.83% −0.81 pts 3.61% −0.66 pts 19.49% +1.35 pts Greenlam Industries 50.98% 0.00 pts 1.35% −0.39 pts 10.81% −3.78 pts Stylam Industries 56.86% +4.67 pts 2.62% −0.15 pts 10.79% −2.84 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; Century Plyboards (India) holds 54% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Century Plyboards (India) 13,540 54.4% ₹5,397 Cr Greenlam Industries 5,828 23.4% ₹3,046 Cr Stylam Industries 5,539 22.2% ₹1,129 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −3.5%; over a year −3.2%, against −4.1% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Century Plyboards (India) −7.9% −14.9% −27.4% −28.7% Greenlam Industries +11.4% −3.5% −3.2% −18.6% Stylam Industries +3.1% −1.2% +51.9% −21.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Century Plyboards (India) ₹13,540 Cr Plywood, laminates, MDF Jul–Sep 2026: revenue ₹1,780 Cr ( +28.5% ), operating profit ₹230 Cr ( +31.6% ), net profit ₹101 Cr ( +46.2% ). P/E 42.8×, ROE 11.7%, debt/equity 0.70, 1 year −27.4% . Open the company report Greenlam Industries ₹5,828 Cr Laminates and panels Jul–Sep 2026: revenue ₹875 Cr ( +8.3% ), operating profit ₹85 Cr (–), net profit ₹24 Cr ( −24.3% ). P/E 68.1×, ROE 7.0%, debt/equity 0.82, 1 year −3.2% . Open the company report Stylam Industries ₹5,539 Cr Laminates, mostly exported Jul–Sep 2026: revenue ₹341 Cr ( +16.5% ), operating profit ₹57 Cr (–), net profit ₹42 Cr ( +13.4% ). P/E 31.8×, ROE 19.5%, debt/equity 0.05, 1 year +51.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Slower housing, timber costs and new capacity would show first.",
+     "text": "Risk Most exposed Why Housing demand Companies here Volumes Timber and resin Companies here Margins New capacity Companies here Pricing Freight Companies here Export margins"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand is strong; profit depends on costs and filling new plants.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Plywood Housing Timber costs Volumes Laminates Interiors, exports Freight Margins MDF i Furniture New capacity Utilisation Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries for November around 21 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 21 Dec 2026 Core industries for November · Office of the Economic Adviser Steel, cement, coal. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did plywood and laminate companies do in Jul–Sep 2026? Revenue +20%, profit +21% (FinLit); Century +28.5%, Greenlam profit −23%. What is Century Plyboards' guidance? FY27 revenue growth of 25%+ in plywood and 20%+ in laminates, and double-digit operating margins by year-end (company). What is MDF? Panels pressed from wood fibre and resin, used for furniture."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "MDF Medium-density fibreboard: panels pressed from wood fibre and resin, used for furniture as a cheaper alternative to plywood."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser (AIR) : core industries, October 2026 BIS Company results for Jul–Sep 2026: Century Plyboards, Greenlam Industries, Stylam Industries FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
