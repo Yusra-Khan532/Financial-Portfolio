@@ -13,7 +13,7 @@ import pytest
 from fastapi import FastAPI
 
 from finlit import p2a_flags, seo
-from finlit.learn import access, checks, chunker, content, loader, templates, tree
+from finlit.learn import access, checks, chunker, content, loader, pack, templates, tree
 from finlit.learn import api as learn_api
 from finlit.web import mount_frontend
 from test_auth import ORIGIN, app, new_client, signed_in  # noqa: F401  (fixtures + helpers)
@@ -421,14 +421,27 @@ def test_e1_shows_the_first_sentence_of_the_latest_change_as_plain_text():
     assert f("A &amp; B rose.") == "A & B rose." and f("") == ""
 
 
+def _team_written_with_money():
+    """The first doc (sector, then industry, then sub-industry) whose Quick view the team wrote (no deep report in data/deep) and has a
+    "How it makes money" section: (doc_id, path)."""
+    deep = set(pack.deep_ids())
+    for level in ("sector", "industry", "sub"):
+        for d in tree.phase1():
+            if d.get("level") == level and d["doc_id"] not in deep and not d.get("canonical"):
+                if any(s.get("key") == "money" for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []):
+                    return d["doc_id"], d["slug"]
+    raise AssertionError("no doc with a team-written Quick view and a 'How it makes money' section is left; this test needs a new subject")
+
+
 @pg
 async def test_the_ai_read_names_doc_section_and_date_and_reads_only_what_the_plan_opens(app):  # noqa: F811
     await _seed(app.state.store)
     q = "Explain 'How it makes money' in plain words"
-    # a team-written Quick view: a deep report's Quick view is composed from its Full report (#1923), and Aerospace & Defense became one in A3
-    # batch 5, so the doc was Metals & Mining, which became one in A3 even batch 4 (task #857); now Forest Materials (rank 204, no deep report
-    # in any open batch), whose "How it makes money" is a paid section too
-    mm, path = "A-S-forest-materials", "/learn/sectors/forest-materials"
+    # a team-written Quick view: a deep report's Quick view is composed from its Full report (#1923). A doc named here kept becoming a deep report
+    # (Aerospace & Defense in A3 batch 5, Metals & Mining in A3 even batch 4, then Forest Materials in A3 even batch 9 (#2049) while #1888 moved this
+    # test onto it, which turned main red on 21 Dec 2026), so the doc is the first one that still has a team-written Quick view with "How it makes
+    # money" (a paid section), widest level first
+    mm, path = _team_written_with_money()
     c = await signed_in(app, "ai640@example.com", plan="free")
     try:
         r = (await c.get("/api/learn/ai", params={"id": path, "q": q})).json()
