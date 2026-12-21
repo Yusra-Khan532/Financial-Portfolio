@@ -28,7 +28,8 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
   the industry key is the one `kpis.INDUSTRY` uses (banks).
 - `/api/kpi-registry/company/{symbol}` gives `company.kpis[<kpi id>]`, five quarters, newest first. A filed cell:
   `{id, kpi, label, quarter, periodEnd, period, periodKind: quarter, value, valueText ("1.24%"), unit (% | cr), basis (standalone | consolidated;
-  annualised | not annualised), source (rules | filing), status: filed, checked: true, updatedAt, document: {kind, filed, page, link, title}, quote}`.
+  annualised | not annualised), source (rules | filing), status: filed, checked: true, updatedAt, document: {kind, filed, page, link, title}, quote,
+  src}` where `src` is A14's figure-source shape (docs/finlit-ai/SOURCES.md): {doc, url, page, date, kind}, checked by `learn/sources.check`.
   A blank cell: `{kpi, label, quarter, periodEnd, value: null, status: not_filed, reason, why, document?}`.
 - `id` is `rules:<kpi_rule_values.id>` or `filing:<company_kpis.id>`, stable while the row stands.
 - Every value kept is checked: a rule value is the line copied from its page; a model value passed task #763's check (quote and figure on the
