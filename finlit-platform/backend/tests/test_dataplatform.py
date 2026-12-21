@@ -454,3 +454,64 @@ async def test_the_console_page_is_for_administrators_only_and_switches_compares
     assert (await admin.post("/api/admin/data-source/compare", json={"symbol": "<script>"})).status_code == 422
     dp.PLATFORM_INNER.clear()
     dp.reset()
+
+
+@pytest.mark.integration
+async def test_a_dataset_that_is_not_ready_goes_to_finlit_data_or_frozen_only_when_confirmed(app, monkeypatch):  # noqa: F811
+    """Task #899: a per-dataset switch to FinLit Data or Frozen for a dataset that is not ready answers 409 (nothing changes) unless the request
+    carries confirmNotReady; Shadow, FinEdge and ready datasets switch as before, and the main switch keeps its includeNotReady tick."""
+    store = app.state.store
+    async with store.pool.acquire() as conn:
+        await conn.execute("TRUNCATE data_source_mode, data_source_log, data_source_state, data_source_night, data_source_diff")
+        for i in range(4):                                                          # four clean nights for profile only
+            await conn.execute("INSERT INTO data_source_night (night, dataset, compared, matched, done) VALUES ($1, 'profile', 100, 100, true)",
+                               dsrc.night_of() - timedelta(days=i))
+    await store.redis.delete(dp.REDIS_KEY)
+    dp.reset()
+    monkeypatch.setattr(app.state, "settings", dataclasses.replace(app.state.settings, data_platform_api_key=PKEY, data_platform_base_url=BASE))
+    admin = await _admin(app)
+    mode = lambda st, d: next(x for x in st["datasets"] if x["dataset"] == d)["mode"]      # noqa: E731
+    for m in ("platform", "frozen"):
+        r = await admin.post("/api/admin/data-source/mode", json={"dataset": "announcements", "mode": m})
+        assert r.status_code == 409 and "Announcements is not ready: 0 of 4 clean nights" in r.json()["detail"]
+    st = (await admin.get("/api/admin/data-source")).json()
+    assert mode(st, "announcements") == "finedge" and st["log"] == []                       # nothing changed, nothing logged
+    r = await admin.post("/api/admin/data-source/mode", json={"dataset": "announcements", "mode": "platform", "confirmNotReady": True})
+    assert r.status_code == 200 and r.json()["changed"] == ["announcements"] and mode(r.json(), "announcements") == "platform"
+    r = await admin.post("/api/admin/data-source/mode", json={"dataset": "announcements", "mode": "platform"})
+    assert r.status_code == 200 and r.json()["changed"] == []                               # already there: no question, no change
+    r = await admin.post("/api/admin/data-source/mode", json={"dataset": "announcements", "mode": "finedge"})
+    assert r.status_code == 200 and r.json()["changed"] == ["announcements"]                # back to FinEdge: never asked
+    r = await admin.post("/api/admin/data-source/mode", json={"dataset": "dividends", "mode": "shadow"})
+    assert r.status_code == 200 and r.json()["changed"] == ["dividends"]                    # Shadow still serves FinEdge: never asked
+    r = await admin.post("/api/admin/data-source/mode", json={"dataset": "profile", "mode": "frozen"})
+    assert r.status_code == 200 and r.json()["changed"] == ["profile"]                      # ready: switches as before
+    r = await admin.post("/api/admin/data-source/mode", json={"dataset": "profile", "mode": "platform"})
+    assert r.status_code == 200 and r.json()["changed"] == ["profile"]
+    r = await admin.post("/api/admin/data-source/main", json={"target": "platform"})
+    assert r.status_code == 200 and "dividends" in r.json()["skippedNotReady"]               # the main switch: unchanged
+    r = await admin.post("/api/admin/data-source/main", json={"target": "platform", "includeNotReady": True})
+    assert r.status_code == 200 and r.json()["live"] == "FinLit Data platform"
+    dp.reset()
+
+
+@pytest.mark.integration
+async def test_a_failed_shadow_compare_records_why(clean, monkeypatch):
+    # task #899 (21 Dec 2026): data-shadow failed three times on 18 Dec and left no public reason; the failure is now recorded, secrets taken out
+    from finlit import worker
+    from test_integration import make_settings
+    s = make_settings()
+
+    async def boom(store, settings, max_minutes=45.0):
+        raise RuntimeError(f"platform answered oddly for token={s.finedge_api_key}")
+    monkeypatch.setattr(dsrc, "run_night", boom)
+    async with clean.pool.acquire() as conn:
+        await conn.execute("DELETE FROM mf_meta WHERE key = 'run:shadow-compare'")     # no earlier run's record answers for this one
+    with pytest.raises(RuntimeError):
+        await worker.main(["shadow-compare", "--max-minutes", "1"], settings=s)
+    async with clean.pool.acquire() as conn:
+        raw = await conn.fetchval("SELECT value FROM mf_meta WHERE key = 'run:shadow-compare'")
+    got = json.loads(raw) if isinstance(raw, str) else raw
+    assert got["status"] == "failed" and got["error"].startswith("RuntimeError: platform answered oddly")
+    if s.finedge_api_key:
+        assert s.finedge_api_key not in got["error"]
