@@ -20,6 +20,7 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | `no_document` | FinLit keeps no results filing, presentation or call transcript of the company for the quarter |
 | `not_kept` | the KPI is printed in a document FinLit does not keep for that quarter (CASA is in the presentation; only the results filing is kept) |
 | `not_read` | the document is kept but not read for its KPIs yet |
+| `not_applicable` | the KPI is for another kind of company of the industry (persistency for a general insurer; anything for an insurance distributor) |
 | `not_printed` | read, and not printed (with the registry's reason); for a KPI the regulator's format requires, the blank is FinLit's (the line could not be read) |
 
 ## Row format (for the report table, the company page, B3's answer cards, A14's charts and D10's alerts; agreed with B3 on 20 Dec)
@@ -44,7 +45,8 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india | task #763 reader (presentations, calls) |
 | Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | task #763 reader |
 | Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | task #763 reader |
+| Insurance | Insurance; Life Insurance, General Insurance | life: solvency, expense_ratio, persistency_13m, persistency_61m, conservation; general: solvency, expense_ratio, combined_ratio, net_retention, net_commission, ronw (each KPI says which insurer it is for; others show `not_applicable`) | rules (IRDAI's results format, `kpireg/insurance_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
 
-Next, one pull request each with its coverage measured: Insurance, NBFC/HFC, Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
+Next, one pull request each with its coverage measured: NBFC/HFC, Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
 Airlines, Hotels, Retail.

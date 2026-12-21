@@ -1,0 +1,1053 @@
+{
+ "doc_id": "A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "kia",
+   "name": "Kia India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Sells cars or utility vehicles in India that FADA's maker-wise table counts under its name among the passenger vehicles registered each month.",
+   "aliases": [
+    "Kia India"
+   ],
+   "site": null
+  },
+  {
+   "key": "tkm",
+   "name": "Toyota Kirloskar Motor Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Sells cars or utility vehicles in India that FADA's maker-wise table counts under its name among the passenger vehicles registered each month.",
+   "aliases": [
+    "Toyota Kirloskar Motor",
+    "Toyota Kirloskar"
+   ],
+   "site": null
+  },
+  {
+   "key": "savwipl",
+   "name": "Skoda Auto Volkswagen India Private Limited",
+   "cin": "U70102PN2007FTC133117",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Manufactures passenger cars, trades imported cars bought from related parties and sells spares and accessories; it began operations in India in February 2007 and its plant and registered office are at Chakan, Pune.",
+   "aliases": [
+    "Skoda Auto Volkswagen India",
+    "Skoda Auto Volkswagen",
+    "SAVWIPL"
+   ],
+   "site": "https://skoda-vw.co.in"
+  },
+  {
+   "key": "jswmg",
+   "name": "JSW MG Motor India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Sells cars or utility vehicles in India that FADA's maker-wise table counts under its name among the passenger vehicles registered each month.",
+   "aliases": [
+    "JSW MG Motor India",
+    "JSW MG Motor"
+   ],
+   "site": null
+  },
+  {
+   "key": "hcil",
+   "name": "Honda Cars India Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Sells cars or utility vehicles in India that FADA's maker-wise table counts under its name among the passenger vehicles registered each month.",
+   "aliases": [
+    "Honda Cars India"
+   ],
+   "site": null
+  },
+  {
+   "key": "renault",
+   "name": "Renault India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Sells cars or utility vehicles in India that FADA's maker-wise table counts under its name among the passenger vehicles registered each month.",
+   "aliases": [
+    "Renault India"
+   ],
+   "site": null
+  },
+  {
+   "key": "nissan",
+   "name": "Nissan Motor India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Sells cars or utility vehicles in India that FADA's maker-wise table counts under its name among the passenger vehicles registered each month.",
+   "aliases": [
+    "Nissan Motor India"
+   ],
+   "site": null
+  },
+  {
+   "key": "mbil",
+   "name": "Mercedes-Benz India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Mercedes-Benz Group AG (Germany), its sole owner",
+   "what": "Established in 1994, it assembles Mercedes-Benz sedans and SUVs, largely from imported kits, at its plant in Chakan, Pune, with a capacity of 40,000 units a year, and sells them through over 100 outlets.",
+   "aliases": [
+    "Mercedes-Benz India",
+    "MBIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "bmw",
+   "name": "BMW India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Sells cars or utility vehicles in India that FADA's maker-wise table counts under its name among the passenger vehicles registered each month.",
+   "aliases": [
+    "BMW India"
+   ],
+   "site": null
+  },
+  {
+   "key": "vinfast",
+   "name": "VinFast Auto India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Sells cars or utility vehicles in India that FADA's maker-wise table counts under its name among the passenger vehicles registered each month.",
+   "aliases": [
+    "VinFast Auto India",
+    "VinFast India"
+   ],
+   "site": null
+  },
+  {
+   "key": "fiapl",
+   "name": "Fiat India Automobiles Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "A 50:50 joint venture of Fiat Group Automobiles S.p.A (Stellantis) and Tata Motors",
+   "what": "A contract maker at one plant that assembles Tata Nexon, Curvv and Altroz cars and Fiat-branded Jeep cars and makes powertrains, with yearly capacity for 200,000 cars and 400,000 powertrains, under cost-plus and take-or-pay agreements with its two owners.",
+   "aliases": [
+    "Fiat India Automobiles",
+    "FIAPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "tpeml",
+   "name": "Tata Passenger Electric Mobility Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tata Motors Passenger Vehicles Limited (100% at 31 Mar 2026; TPG Rise holds convertible preference shares)",
+   "what": "Incorporated in 2022 to design, make and sell Tata electric passenger vehicles, made at its Sanand (Gujarat) plant and its parent's plants; its results are inside Tata Motors Passenger Vehicles' consolidated results.",
+   "aliases": [
+    "Tata Passenger Electric Mobility",
+    "TPEML"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "kia",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 31600,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "KIA INDIA PRIVATE LIMITED 31,600 6.67%"
+  },
+  {
+   "company": "kia",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6.67,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "KIA INDIA PRIVATE LIMITED 31,600 6.67%"
+  },
+  {
+   "company": "kia",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 25844,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "KIA INDIA PRIVATE LIMITED 31,600 6.67% 25,844 6.04%"
+  },
+  {
+   "company": "tkm",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 25099,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "TOYOTA KIRLOSKAR MOTOR PVT LTD 25,099 5.30%"
+  },
+  {
+   "company": "tkm",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 5.3,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "TOYOTA KIRLOSKAR MOTOR PVT LTD 25,099 5.30%"
+  },
+  {
+   "company": "tkm",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 30586,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "TOYOTA KIRLOSKAR MOTOR PVT LTD 25,099 5.30% 30,586 7.15%"
+  },
+  {
+   "company": "savwipl",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 9027,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "SKODA AUTO VOLKSWAGEN INDIA PVT LTD 9,027 1.91%"
+  },
+  {
+   "company": "savwipl",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1.91,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "SKODA AUTO VOLKSWAGEN INDIA PVT LTD 9,027 1.91%"
+  },
+  {
+   "company": "savwipl",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 10322,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "SKODA AUTO VOLKSWAGEN INDIA PVT LTD 9,027 1.91% 10,322 2.41%"
+  },
+  {
+   "company": "jswmg",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6747,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "JSW MG MOTOR INDIA PVT LTD 6,747 1.42%"
+  },
+  {
+   "company": "jswmg",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1.42,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "JSW MG MOTOR INDIA PVT LTD 6,747 1.42%"
+  },
+  {
+   "company": "jswmg",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 5174,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "JSW MG MOTOR INDIA PVT LTD 6,747 1.42% 5,174 1.21%"
+  },
+  {
+   "company": "hcil",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 5433,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "HONDA CARS INDIA LTD 5,433 1.15%"
+  },
+  {
+   "company": "hcil",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1.15,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "HONDA CARS INDIA LTD 5,433 1.15%"
+  },
+  {
+   "company": "hcil",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 5744,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "HONDA CARS INDIA LTD 5,433 1.15% 5,744 1.34%"
+  },
+  {
+   "company": "renault",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 4289,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "RENAULT INDIA PVT LTD 4,289 0.91%"
+  },
+  {
+   "company": "renault",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 0.91,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "RENAULT INDIA PVT LTD 4,289 0.91%"
+  },
+  {
+   "company": "renault",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 3578,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "RENAULT INDIA PVT LTD 4,289 0.91% 3,578 0.84%"
+  },
+  {
+   "company": "nissan",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 3511,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "NISSAN MOTOR INDIA PVT LTD 3,511 0.74%"
+  },
+  {
+   "company": "nissan",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 0.74,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "NISSAN MOTOR INDIA PVT LTD 3,511 0.74%"
+  },
+  {
+   "company": "nissan",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 2012,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "NISSAN MOTOR INDIA PVT LTD 3,511 0.74% 2,012 0.47%"
+  },
+  {
+   "company": "vinfast",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1704,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "VINFAST AUTO INDIA PVT LTD 1,704 0.36%"
+  },
+  {
+   "company": "vinfast",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 0.36,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "VINFAST AUTO INDIA PVT LTD 1,704 0.36%"
+  },
+  {
+   "company": "vinfast",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 329,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "VINFAST AUTO INDIA PVT LTD 1,704 0.36% 329 0.08%"
+  },
+  {
+   "company": "bmw",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1672,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "BMW INDIA PVT LTD 1,672 0.35%"
+  },
+  {
+   "company": "bmw",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 0.35,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "BMW INDIA PVT LTD 1,672 0.35%"
+  },
+  {
+   "company": "bmw",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 1516,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "BMW INDIA PVT LTD 1,672 0.35% 1,516 0.35%"
+  },
+  {
+   "company": "mbil",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1341,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "MERCEDES-BENZ INDIA PVT LTD 1,341 0.28%"
+  },
+  {
+   "company": "mbil",
+   "measure": "market_share",
+   "label": "Share of all cars and utility vehicles registered in the month (FADA's total of 4,73,673) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 0.28,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "MERCEDES-BENZ INDIA PVT LTD 1,341 0.28%"
+  },
+  {
+   "company": "mbil",
+   "measure": "retail_registrations_prev",
+   "label": "Cars and utility vehicles registered (retail), month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 1638,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "MERCEDES-BENZ INDIA PVT LTD 1,341 0.28% 1,638 0.38%"
+  },
+  {
+   "company": "savwipl",
+   "measure": "revenue",
+   "label": "Revenue from operations, quarter (unaudited, standalone) (read 20 Dec 2026 19:16 IST)",
+   "period": "Jul-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 49275.9,
+   "unit": "rupees million",
+   "source_kind": "listed_debt_results",
+   "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+   "page": 3,
+   "quote": "Revenue from operations 49,275.90 50,078.32 53,437.12 99,354.22 106,400.64 206,499.90"
+  },
+  {
+   "company": "savwipl",
+   "measure": "revenue_prev",
+   "label": "Revenue from operations, quarter a year earlier (unaudited, standalone) (read 20 Dec 2026 19:16 IST)",
+   "period": "Jul-Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 53437.12,
+   "unit": "rupees million",
+   "source_kind": "listed_debt_results",
+   "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+   "page": 3,
+   "quote": "Revenue from operations 49,275.90 50,078.32 53,437.12 99,354.22 106,400.64 206,499.90"
+  },
+  {
+   "company": "savwipl",
+   "measure": "revenue_year",
+   "label": "Revenue from operations, year (audited, standalone) (read 20 Dec 2026 19:16 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 206499.9,
+   "unit": "rupees million",
+   "source_kind": "listed_debt_results",
+   "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+   "page": 3,
+   "quote": "Revenue from operations 49,275.90 50,078.32 53,437.12 99,354.22 106,400.64 206,499.90"
+  },
+  {
+   "company": "savwipl",
+   "measure": "net_profit",
+   "label": "Net profit for the quarter (Profit/(Loss) for the period; brackets are a loss) (read 20 Dec 2026 19:16 IST)",
+   "period": "Jul-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": -217.34,
+   "unit": "rupees million",
+   "source_kind": "listed_debt_results",
+   "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+   "page": 3,
+   "quote": "Profit/(Loss) for the period (5-6) (217.34) 1,371.67 (41.96) 1,154.33 390.62 1,394.02"
+  },
+  {
+   "company": "savwipl",
+   "measure": "net_profit_year",
+   "label": "Profit for the year (audited, standalone) (read 20 Dec 2026 19:16 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1394.02,
+   "unit": "rupees million",
+   "source_kind": "listed_debt_results",
+   "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+   "page": 3,
+   "quote": "Profit/(Loss) for the period (5-6) (217.34) 1,371.67 (41.96) 1,154.33 390.62 1,394.02"
+  },
+  {
+   "company": "mbil",
+   "measure": "revenue",
+   "label": "Revenue (Key Financial Indicators) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 13275,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Mercedes_BenzIndiaPrivateLimited_October%2028_%202025_RR_381265.html",
+   "page": null,
+   "quote": "Revenue Rs crore 13275 12162"
+  },
+  {
+   "company": "mbil",
+   "measure": "net_profit",
+   "label": "Profit after tax (Key Financial Indicators) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 438,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Mercedes_BenzIndiaPrivateLimited_October%2028_%202025_RR_381265.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 438 510"
+  },
+  {
+   "company": "mbil",
+   "measure": "op_margin",
+   "label": "Operating profitability margin (read 20 Dec 2026 19:18 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Mercedes_BenzIndiaPrivateLimited_October%2028_%202025_RR_381265.html",
+   "page": null,
+   "quote": "Operating profitability margin declined to 5.2% in fiscal 2025 from 7.1% in fiscal 2024."
+  },
+  {
+   "company": "mbil",
+   "measure": "luxury_share",
+   "label": "Share of India's luxury car market (read 20 Dec 2026 19:18 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 40,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Mercedes_BenzIndiaPrivateLimited_October%2028_%202025_RR_381265.html",
+   "page": null,
+   "quote": "MBIL dominates the luxury car industry in India, reflected in its market share of around ~40% in fiscal 2025."
+  },
+  {
+   "company": "mbil",
+   "measure": "capacity",
+   "label": "Production capacity at Chakan (read 20 Dec 2026 19:18 IST)",
+   "period": "As on 28 Oct 2025",
+   "period_end": "2025-10-28",
+   "value": 40000,
+   "unit": "units a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Mercedes_BenzIndiaPrivateLimited_October%2028_%202025_RR_381265.html",
+   "page": null,
+   "quote": "MBIL’s production facility in Chakan, with total capacity of 40,000 units per annum,"
+  },
+  {
+   "company": "fiapl",
+   "measure": "revenue",
+   "label": "Revenue (Key Financial Indicators, Crisil Ratings adjusted) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 20608,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FiatIndiaAutomobilesPrivateLimited_April%2030_%202025_RR_367043.html",
+   "page": null,
+   "quote": "Revenue Rs crore 20,608 21,434"
+  },
+  {
+   "company": "fiapl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Key Financial Indicators, Crisil Ratings adjusted) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 500,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FiatIndiaAutomobilesPrivateLimited_April%2030_%202025_RR_367043.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 500 759"
+  },
+  {
+   "company": "fiapl",
+   "measure": "nexon_volume",
+   "label": "Tata Nexon cars assembled and sold (read 20 Dec 2026 19:18 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 63585,
+   "unit": "units",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FiatIndiaAutomobilesPrivateLimited_April%2030_%202025_RR_367043.html",
+   "page": null,
+   "quote": "In the fiscal 2025, the company’s Tata Nexon sales volumes declined by around 62% to 63,585 units (166,992 units during the same period last fiscal)"
+  },
+  {
+   "company": "fiapl",
+   "measure": "capacity",
+   "label": "Yearly production capacity, cars (read 20 Dec 2026 19:18 IST)",
+   "period": "As on 30 Apr 2025",
+   "period_end": "2025-04-30",
+   "value": 200000,
+   "unit": "cars a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FiatIndiaAutomobilesPrivateLimited_April%2030_%202025_RR_367043.html",
+   "page": null,
+   "quote": "with annual production capacities of 200,000 cars and 400,000 powertrains"
+  },
+  {
+   "company": "tpeml",
+   "measure": "revenue",
+   "label": "Operating income, standalone (Key financial indicators, audited) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 24329.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 4,
+   "quote": "Operating income 14,942.0 24,329.0"
+  },
+  {
+   "company": "tpeml",
+   "measure": "revenue_prev",
+   "label": "Operating income, standalone, FY25 (Key financial indicators, audited) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 14942.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 4,
+   "quote": "Operating income 14,942.0 24,329.0"
+  },
+  {
+   "company": "tpeml",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (Key financial indicators, audited) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 773.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 4,
+   "quote": "PAT 95.0 773.0"
+  },
+  {
+   "company": "tpeml",
+   "measure": "op_margin",
+   "label": "Operating profit margin (OPBDIT/OI) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.8,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 4,
+   "quote": "OPBDIT/OI 0.3% 3.8%"
+  },
+  {
+   "company": "tpeml",
+   "measure": "ev_share",
+   "label": "Share of India's electric car and utility vehicle market (read 20 Dec 2026 19:18 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 40.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 1,
+   "quote": "TPEML is the market leader of the domestic electric vehicle (EV) industry with a market share of 40.2%"
+  },
+  {
+   "company": "tpeml",
+   "measure": "ev_volume",
+   "label": "Electric vehicles sold (over) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 92000,
+   "unit": "units",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 1,
+   "quote": "It sold over 92,000 EVs in FY2026, registering a"
+  },
+  {
+   "company": "tpeml",
+   "measure": "ev_volume_growth",
+   "label": "Growth in electric vehicles sold (read 20 Dec 2026 19:18 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 43.4,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 1,
+   "quote": "growth of 43.4% over FY2025."
+  },
+  {
+   "company": "tpeml",
+   "measure": "planned_investment",
+   "label": "Investments envisaged for the electric vehicle business, FY2025 to FY2030 (lower end of the range) (read 20 Dec 2026 19:18 IST)",
+   "period": "FY25-FY30",
+   "period_end": "2030-03-31",
+   "value": 16000,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 1,
+   "quote": "envisaged investments of Rs. 16,000 -18,000 crore for the EV business between FY2025 to FY2030."
+  },
+  {
+   "company": "tpeml",
+   "measure": "pli_incentive",
+   "label": "Production linked incentives recognised (read 20 Dec 2026 19:18 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1044,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144023",
+   "page": 1,
+   "quote": "recognised incentives of Rs. 1,044 crore in FY2026 against Rs. 352 crore in FY2025."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "pv_retail",
+   "label": "All cars and utility vehicles registered (retail), India, month (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 473673,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "Total 4,73,673 100.0% 4,27,751 100.0%"
+  },
+  {
+   "measure": "pv_retail_prev",
+   "label": "All cars and utility vehicles registered (retail), India, month a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "value": 427751,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "Total 4,73,673 100.0% 4,27,751 100.0%"
+  },
+  {
+   "measure": "pv_retail_growth",
+   "label": "Growth in cars and utility vehicles registered, on a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 10.74,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 1,
+   "quote": "PV: 4,73,673 (+10.74%)"
+  },
+  {
+   "measure": "pv_retail_ytd",
+   "label": "Cars and utility vehicles registered, FY27 to date (Apr to Nov 2026) (read 20 Dec 2026 19:16 IST)",
+   "period": "Apr-Nov 2026",
+   "value": 3557939,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "PV 35,57,939 30,63,521 16.14%"
+  },
+  {
+   "measure": "pv_retail_ytd_growth",
+   "label": "Growth in cars and utility vehicles registered, Apr to Nov 2026 on a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Apr-Nov 2026",
+   "value": 16.14,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "PV 35,57,939 30,63,521 16.14%"
+  },
+  {
+   "measure": "pv_ev_share",
+   "label": "Electric share of cars and utility vehicles registered (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 7.34,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "EV 7.34% 7.30% 4.12%"
+  },
+  {
+   "measure": "pv_ev_share_prev",
+   "label": "Electric share of cars and utility vehicles registered, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "value": 4.12,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "EV 7.34% 7.30% 4.12%"
+  },
+  {
+   "measure": "pv_hybrid_share",
+   "label": "Hybrid share of cars and utility vehicles registered (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 9.7,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "HYBRID 9.70% 9.94% 7.82%"
+  },
+  {
+   "measure": "pv_cng_share",
+   "label": "CNG/LPG share of cars and utility vehicles registered (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 22.44,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "CNG/LPG 22.44% 24.59% 20.84%"
+  },
+  {
+   "measure": "pv_petrol_share",
+   "label": "Petrol/ethanol share of cars and utility vehicles registered (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 43.81,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "PETROL/ETHANOL 43.81% 41.60% 48.87%"
+  },
+  {
+   "measure": "pv_diesel_share",
+   "label": "Diesel share of cars and utility vehicles registered (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 16.73,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "Diesel 16.73% 16.57% 18.34%"
+  },
+  {
+   "measure": "pv_rural_growth",
+   "label": "Growth in rural registrations of cars and utility vehicles (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 17.49,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 2,
+   "quote": "Passenger Vehicles retailed 4,73,673 units, up 10.74% and a best-ever November, with rural (+17.49%) once again"
+  },
+  {
+   "measure": "pv_urban_growth",
+   "label": "Growth in urban registrations of cars and utility vehicles (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 6.77,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 2,
+   "quote": "ahead of urban (+6.77%), and with utility vehicles and a strong launch pipeline anchoring demand."
+  },
+  {
+   "measure": "pv_inventory_days",
+   "label": "Dealers' stock of cars and utility vehicles, days of sales (upper end of FADA's range) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 43,
+   "unit": "days",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 2,
+   "quote": "record month, Passenger Vehicle channel stock eased by only about two days, to roughly 41–43 days, which is still"
+  },
+  {
+   "measure": "pv_inventory_benchmark",
+   "label": "FADA's recommended dealer stock, days (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 21,
+   "unit": "days",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 2,
+   "quote": "well above FADA’s recommended 21-day benchmark."
+  }
+ ]
+}

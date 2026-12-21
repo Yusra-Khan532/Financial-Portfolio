@@ -5,6 +5,7 @@ GitHub Actions, a Kaggle notebook and an Oracle helper all run this same file, a
     python -m finlit.world.offload.client factor-betas --runner github [--run-id RUN] [--skip-if-fresh-hours 20]   (Part 14a)
     python -m finlit.world.offload.client analog-stats --runner github [--run-id RUN] [--skip-if-fresh-hours 20]   (Part 14b)
     python -m finlit.world.offload.client own-writer --runner github [--run-id RUN] [--skip-if-fresh-hours 20]     (FinLit AI F6, task #814)
+    python -m finlit.world.offload.client deep-writer --runner kaggle|github [--run-id RUN]                        (FinLit AI A3-auto, task #862)
 
 Environment: OFFLOAD_SECRET (required), OFFLOAD_BASE_URL (default https://finlitventures.com), OFFLOAD_RUN_ID (when --run-id is not given;
 on Actions the server's dispatch passes it in), GITHUB_RUN_ID / GITHUB_RUN_ATTEMPT (a run started by the backup schedule names itself from them).
@@ -26,10 +27,11 @@ import urllib.error
 import urllib.request
 from typing import Any, Callable, Dict, Optional
 
-from . import analogs, betas, contract, factors, writer
+from . import analogs, betas, contract, deep_writer, factors, writer
 
 COMPUTE: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {betas.TASK: betas.compute, factors.TASK: factors.compute, analogs.TASK: analogs.compute,
-                                                                  writer.TASK: writer.compute}   # task #814 (F6): our own writer
+                                                                  writer.TASK: writer.compute,   # task #814 (F6): our own writer
+                                                                  deep_writer.TASK: deep_writer.run}   # task #862 (A3-auto): the deep reports' prose
 RUNNERS = ("github", "kaggle", "oracle", "manual")
 WORDS = frozenset({"export", "compute", "results", "stored", "duplicate", "skipped", "failed", "not-set-up", "retry", "http", "network",
                    "rejected", "fresh", "start"} | set(RUNNERS) | set(COMPUTE))
@@ -142,6 +144,12 @@ def run(task: str, runner: str, run_id: Optional[str] = None, skip_if_fresh_h: O
     if skip_if_fresh_h is not None and isinstance(age, (int, float)) and age < skip_if_fresh_h and export.get("lastOkScope") == "full":
         post(base, key, task, rid, {"task": task, "runId": rid, "runner": runner, "status": "skipped"}, sleep=sleep)
         say("skipped", fresh=1, age_hours=float(age))
+        return 0
+    if export.get("nothing"):
+        # the export says there is nothing to compute (own-writer: no packs yet): recorded as skipped, so it neither fails the run nor reads as
+        # fresh results (an empty "ok" would make the night's real run skip itself under --skip-if-fresh-hours)
+        post(base, key, task, rid, {"task": task, "runId": rid, "runner": runner, "status": "skipped", "error": str(export["nothing"])[:200]}, sleep=sleep)
+        say("skipped", nothing=1)
         return 0
     say("export", symbols=len(export.get("closes") or {}), days=len(export.get("days") or []), factors=len(export.get("factors") or {}),
         packs=len(export.get("packs") or []), seconds=fetch_s)

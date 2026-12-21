@@ -96,6 +96,9 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
         sections["peers"]["items"] = await store.peer_rows(sections["peers"]["symbols"])
     if sections["summary"].get("quote", {}).get("price"):
         sections["summary"]["quote"]["refPrice"] = sections["summary"]["quote"]["price"]
+    if not slim:   # task #896: the EPS the company reported in its own filings, beside the provider's (never raises)
+        from .repeps import service as repeps
+        await repeps.attach(store, symbol, sections, bundle)
     return sections
 
 
@@ -1249,6 +1252,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn piece (task #760) and every filing passage embedded on our own server by the image's bge-small model")
     p_ov.add_argument("--max-minutes", type=float, default=40.0, help="stop after this many minutes; the next run continues")
     p_ov.add_argument("--limit", type=int, default=4000, help="texts embedded in this run")
+    p_pr = sub.add_parser("build-promises", help="FinLit AI's promise tracker (task #839; finlit/ask/promises.py): call guidance against what was reported next")
+    p_pr.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes")
     p_ac = sub.add_parser("build-ask-cards", help="FinLit AI's answer cards (task #767; finlit/ask/cards.py): the most-asked questions' cards from the Glossary and the Learn docs, kept for both Learn tiers")
     p_ac.add_argument("--limit", type=int, default=500, help="questions given their cards in this run")
     p_ac.add_argument("--max-minutes", type=float, default=20.0, help="build no new card after this many minutes")
@@ -1259,6 +1264,9 @@ def build_parser() -> argparse.ArgumentParser:
     gs = sub.add_parser("gov-schemes", help="FinLit AI plan A6 (task #825; finlit/schemes.py): PIB releases linked to the central schemes they name")
     gs.add_argument("--limit", type=int, default=20000)
     sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
+    rom = sub.add_parser("register-own-model", help="FinLit AI plan F7 (task #848; finlit/ai/own_model.py): keep a trained model's manifest and held-out eval; it may serve only the features its eval says go for")
+    rom.add_argument("manifest")
+    rom.add_argument("eval")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
@@ -1272,6 +1280,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_re = sub.add_parser("reported-eps", help="the EPS each company reported in its own results filing or annual report (task #896; finlit/repeps): kept filings read by rules, no model, newest first, small batches")
+    p_re.add_argument("--limit", type=int, default=120, help="documents read in this run")
+    p_re.add_argument("--batch", type=int, default=20, help="documents fetched from the store at a time")
+    p_re.add_argument("--max-minutes", type=float, default=8.0, help="start no new document after this many minutes; the next run continues")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -1402,6 +1414,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_od.add_argument("--task", default=None, help="only this offloaded task")
     p_od.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the NIGHT window too), or run the reduced version on the server now")
+    p_da = sub.add_parser("deep-auto", help="weekly, Saturday night: the deep reports' writer (task #862, A3-auto) sent to the free machine; the reports are checked here when they come back")
+    p_da.add_argument("--max-minutes", type=float, default=3.0)
+    p_da.add_argument("--force", choices=("dispatch",), default=None, help="send now")
     p_ow = sub.add_parser("own-writer", help="every 30 minutes: FinLit AI's own writer (task #814, plan F6; ask/ownwriter.py): in the NIGHT window the night's data packs of the most-asked questions (FinLit's data as the Free plan sees it, no outside AI), then the own-writer task sent to GitHub Actions (a small open model writes; every answer checked here before it is kept); the facts-only version when the runner did not deliver")
     p_ow.add_argument("--max-minutes", type=float, default=15.0, help="stop reading packs after this many minutes")
     p_ow.add_argument("--force", choices=("packs", "dispatch", "fallback"), default=None, help="read the packs now, send now, or store the facts-only version now")
@@ -1492,6 +1507,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_dg.add_argument("action", choices=["check", "release"])
     p_dg.add_argument("sha", nargs="?", default="")
     p_dg.add_argument("--since", type=float, default=None, help="when this move was first pending (seconds since 1970; deploy.sh's jobs_pending_since): the batching clock")
+    p_dg.add_argument("--urgent", action="store_true", help="a commit in this move is marked [jobs-urgent]: the move does not wait for JOBS_MOVE_SPACING_MIN (it still waits for the running long jobs)")
     p_ad = sub.add_parser("audit-data", help="read-only data audit of the whole site: what is missing, stale or the wrong kind of data, per feature; prints a table and writes JSON (docs/DATA-AUDIT.md); not scheduled; exit code 0 always")
     p_ad.add_argument("--only", nargs="+", metavar="FEATURE", help="check only these feature groups: stocks screeners funds etfs indices commodities macro flows news logos dhan jobs keys")
     p_ad.add_argument("--quick", action="store_true", help="smaller samples and no heavy checks (about half the time)")
@@ -1525,7 +1541,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await deploy_gate.release(store)
                 print("released")
                 return 0
-            d = await deploy_gate.check(store, args.sha, pending_since=args.since)
+            d = await deploy_gate.check(store, args.sha, pending_since=args.since, urgent=args.urgent)
             print(("go: " if d.go else "wait: ") + d.reason)
             return 0 if d.go else 3
         finally:
@@ -1997,6 +2013,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .jobs.reasons import PARTIAL_EXIT
             try:
                 result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=args.task, force=args.force, job="offload-dispatch")
+            except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
+            return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "deep-auto":
+            from .world.offload import dispatch as offload_dispatch
+            from .mf import record_run
+            from .jobs.reasons import PARTIAL_EXIT
+            try:
+                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only="deep-writer", force=args.force, job="deep-auto")
             except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
@@ -2541,6 +2568,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             print(json.dumps(res, default=str)[:3000])
             from .jobs.reasons import PARTIAL_EXIT
             return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "build-promises":
+            from .ask import promises
+            from .mf import record_run
+            try:
+                res = await promises.run(store, max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "build-ask-cards":
             from .ask import cards
             from .mf import record_run
@@ -2594,6 +2632,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str))
             return 0
+        if args.cmd == "register-own-model":
+            from .ai import own_model
+            with open(args.manifest, encoding="utf-8") as f:
+                manifest = json.load(f)
+            with open(args.eval, encoding="utf-8") as f:
+                ev = json.load(f)
+            async with store.pool.acquire() as conn:
+                print(json.dumps(await own_model.register(conn, manifest, ev)))
+            return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
             from .mf import record_run
@@ -2643,6 +2690,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "reported-eps":
+            from .mf import record_run
+            from .repeps import service as repeps
+            try:
+                res = await repeps.run(store, max_minutes=args.max_minutes, limit=args.limit, batch=args.batch)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
@@ -3021,6 +3079,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if not looping:
             await wake.mark_end(store.redis, args.cmd)
         await _ledger.flush()                 # the calls this job made, written before the process ends
+        from .ai import pairs as _pairs
+        await _pairs.flush()                  # task #782 (plan F1): and the training pairs it kept
         await store.close()
     return 0
 

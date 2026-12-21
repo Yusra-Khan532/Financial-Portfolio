@@ -32,6 +32,7 @@ class Kpi:
     not_filed: str                 # the reason shown when a company does not print it
     sources: Tuple[str, ...] = ()  # the measure keys it is kept under: company_kpis.measure (task #763) and kpi_rule_values.kpi
     required: bool = False         # every company of the industry must print it (a regulator's format), so a blank is FinLit's, never the company's
+    applies: Tuple[str, ...] = ()  # the NSE basic industries it applies to (empty: every company of the industry); others show "not applicable"
 
 
 @dataclass(frozen=True)
@@ -204,10 +205,52 @@ AUTOS = Industry(
     ),
 )
 
-INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS)
+# ---------------------------------------------------------------------------------------------------- Insurance (task #887, group 3)
+IRDAI_FORMAT = "IRDAI's format for a listed insurer's quarterly results (its analytical ratios)"
+LIFE, GENERAL = ("Life Insurance",), ("General Insurance",)
+_IRDAI = "Every listed insurer must print it in its results filing (" + IRDAI_FORMAT + "); a blank here is FinLit's, never the insurer's."
+
+INSURANCE = Industry(
+    key="insurance", name="Insurance",
+    levels=(("industry", "Insurance"), ("basic_industry", "Life Insurance"), ("basic_industry", "General Insurance")),
+    note=("Life and general insurers print different ratios in " + IRDAI_FORMAT + "; each KPI says which kind of insurer it is for, and an "
+          "insurance distributor (a broker or an aggregator) files none of them."),
+    kpis=(
+        Kpi("solvency", "Solvency ratio", "Available solvency margin as a multiple of the required margin, at the end of the quarter.", "x",
+            (RESULTS, DECK), "The insurer's capital cushion against its obligations; IRDAI's minimum is 1.5 times.", _IRDAI,
+            sources=("solvency",), required=True, applies=LIFE + GENERAL),
+        Kpi("expense_ratio", "Expense of management ratio", "Operating expenses and commission as a % of premium, as IRDAI defines it for the "
+            "insurer's kind.", "%", (RESULTS,), "What it costs the insurer to run its business, against the premium it writes.", _IRDAI,
+            sources=("expense_ratio",), required=True, applies=LIFE + GENERAL),
+        Kpi("persistency_13m", "13th month persistency", "Share of premium (regular and limited pay, individual) still being paid in the 13th "
+            "month after the policy was sold, premium basis.", "%", (RESULTS, DECK),
+            "How many policies customers keep paying for after the first year.", _IRDAI, sources=("persistency_13m",), required=True,
+            applies=LIFE),
+        Kpi("persistency_61m", "61st month persistency", "Share of premium still being paid in the 61st month after the policy was sold, premium "
+            "basis.", "%", (RESULTS, DECK), "How many policies customers keep paying for after five years.", _IRDAI,
+            sources=("persistency_61m",), required=True, applies=LIFE),
+        Kpi("conservation", "Conservation ratio", "Renewal premium of the period as a % of the first-year and renewal premium of the year "
+            "before.", "%", (RESULTS,), "How much of last year's premium keeps coming back.", _IRDAI, sources=("conservation",),
+            required=True, applies=LIFE),
+        Kpi("combined_ratio", "Combined ratio", "Claims plus expenses and commission as a % of premium earned.", "%", (RESULTS, DECK),
+            "Above 100% the insurance business itself paid out more than it earned in premium, before investment income.", _IRDAI,
+            sources=("combined_ratio",), required=True, applies=GENERAL),
+        Kpi("net_retention", "Net retention ratio", "Net written premium as a % of gross direct premium.", "%", (RESULTS,),
+            "How much of the risk the insurer keeps rather than passing to reinsurers.", _IRDAI, sources=("net_retention",), required=True,
+            applies=GENERAL),
+        Kpi("net_commission", "Net commission ratio", "Commission paid, net of commission received from reinsurers, as a % of net written "
+            "premium.", "%", (RESULTS,), "What the insurer pays its distributors, against the premium it keeps.", _IRDAI,
+            sources=("net_commission",), required=True, applies=GENERAL),
+        Kpi("ronw", "Return on net worth", "Profit as a % of average net worth; the filing says whether the quarter's figure is annualised.",
+            "%", (RESULTS, DECK), "Profit earned on the shareholders' money in the insurer.", _IRDAI, sources=("ronw",), required=True,
+            applies=GENERAL),
+    ),
+)
+
+INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
-PLANNED = ("Insurance", "Finance (NBFC and housing "
+PLANNED = ("Finance (NBFC and housing "
            "finance)", "Power", "Telecommunication", "Metals & Mining", "Fast Moving Consumer Goods", "Chemicals", "Realty", "Capital Goods",
            "Airlines", "Hotels", "Retail")
 
@@ -243,7 +286,7 @@ def public(ind: Industry) -> Dict[str, object]:
     """The registry entry as the API and the fact file give it."""
     return {"key": ind.key, "name": ind.name, "levels": [{"level": lv, "name": n, "slug": slug(n)} for lv, n in ind.levels], "note": ind.note,
             "kpis": [{"id": k.id, "name": k.name, "definition": k.definition, "unit": k.unit, "filedIn": list(k.filed), "howRead": k.read,
-                      "whenNotFiled": k.not_filed, "requiredByFormat": k.required} for k in ind.kpis]}
+                      "whenNotFiled": k.not_filed, "requiredByFormat": k.required, "appliesTo": list(k.applies)} for k in ind.kpis]}
 
 
 def every() -> List[Dict[str, object]]:

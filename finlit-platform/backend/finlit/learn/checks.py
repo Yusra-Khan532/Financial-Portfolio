@@ -63,6 +63,7 @@ CALLS = [
     (r"\btarget of\s*₹", "target"),
     (r"\b(set-?up|entry (point|level|price)|break-?out|stop-?loss)\b", "trading word"),
     (r"\b(hold|buy|sell) rating\b", "rating"),
+    (r"\b(over-?valued|under-?valued|fairly valued|attractively valued)\b", "valuation label (task #872: describe the multiple, never a verdict)"),
     (r"\b(dhan|upstox)\b", "names a broker FinLit never names"),
 ]
 # Procurement words allowed by phrase (spec: "Buy (Indian-IDDM)" is a defence procurement category, not a call).

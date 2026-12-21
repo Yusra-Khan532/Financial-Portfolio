@@ -60,7 +60,8 @@ Now:
   parts and technical views, key ratios, returns, strengths and watch-outs, rank against NSE peers, F&O and margin trading), read from the
   page's own routes as the member, so each part follows the plan (Prism: Gold, and the showcase company for every member).
 - `get_finlit_prism`, and `get_company_section` for every other section (peers, rank vs peers, dividends and corporate actions, segments, ownership
-  insights, company brief, Prism history, forecast, macro outlook, trading facts).
+  insights, Prism history, forecast, macro outlook, trading facts); the company brief, the About section, has its own tool, `get_company_brief`
+  (task #883: the published brief only, each line with its sources; docs/COMPANY-BRIEF.md).
 - **Cards first:** the company of the page the member is on, and up to two companies the question names (`ask/companies.py`: whole names, short
   names and plurals such as "jsw steels", symbols written in capitals; loose matches need a distinctive word, so "indian banks" or "life insurance
   companies" name no company), are read before the model starts. Any wording about a company is answered from what its page shows, in one round.
@@ -1323,6 +1324,15 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   section and date, say which companies a sum covers, and search the web only for what it does not hold. A question naming companies but no
   industry ("TCS and HCLTech's revenue by geography") counts when it asks a KPI and every company it names is in the same report (the companies
   each packaged report links to); companies of two industries read no report.
+- **A company's KPI row, from FinLit's KPI registry** (part 3, 21 Dec 2026; kind `kpi`, `finlit/ask/kpicards.py`, from `cards.card_for` after
+  the live figures and before the Learn docs): a question naming one company and one or two KPIs of its industry in the registry (task #887:
+  banks, IT software, pharma, cement, automobiles, insurance; "HDFC Bank CASA ratio", "Infosys attrition", "UltraTech EBITDA per tonne") and
+  asking nothing else (no why, comparison, forecast, opinion or definition) gets the registry's company block (`kpireg.service.company_table`,
+  read in the process, as agreed with the A13 session) as a card: only filed cells, the last three filed quarters newest first, each value as the
+  registry writes it with its document kind, filing date and PDF page, the newest with the line it was copied from, and the registry's
+  definition. The KPI words are matched only against the company's own industry ("volumes" is tonnes for a cement company, vehicles for an
+  automaker) and never inside the company's name. A KPI with no filed value gives no card (never 0, never filled by FinLit); the ladder goes
+  on. Not kept in the shared card cache (the figures move each quarter). Tested in `tests/test_kpi_cards_868.py`.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
@@ -1358,6 +1368,15 @@ New records written for it (docs/STORAGE.md, 18 Dec 2026): every answer counted 
 data, the guard's reply, advice declined; test questions not counted) and the figure lines of fresh answers, one Redis hash a day kept 120 days;
 and the seconds to the first words of each fresh answer, a new column of the cost table. The listed questions answer in the browser and are not
 counted.
+
+## FinLit AI searches the member's own past chats (task #867 point 7, 20 Dec 2026)
+
+In the owner's member run of 20 Dec 2026 FinLit AI said it cannot search past chats, though Chat History can (task #781, D18). FinLit AI now has
+`get_my_past_chats` (after `get_my_watchlists`, "Searching your past chats"): the same search as Chat History (`GET /api/ask/history?q=`), so only
+the member's own kept questions, each with when it was asked, its subject and, for a search, the answer's key line that matched. With no words it
+gives the latest questions. The search matches the words as written, so a phrase that matches nothing is tried word by word (the three longest
+words of 3 letters or more). Memory switched off and nothing found are said in the notes. The instructions name the tool and say never to claim
+that past chats cannot be searched. Private: listed with the member's own data in the coverage map. Tests: `backend/tests/test_ask_past_chats_867.py`.
 
 ## Actions from chat and asking back (task #775, FinLit AI plan D16, 18 Dec 2026)
 
