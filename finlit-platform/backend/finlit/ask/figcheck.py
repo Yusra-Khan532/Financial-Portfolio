@@ -36,7 +36,10 @@ FLAG = "ask_figure_check_hold"
 COUNT_KEY = "ask:figcheck:{day}"
 MAX_ITEMS = 40                 # figures listed under an answer (all are counted)
 MAX_SOURCE_CHARS = 2_000_000   # the reads looked at, at most (an answer reads far less)
-_flag = {"on": False, "at": 0.0}
+_flag = {"on": False, "at": 0.0, "read": False}
+# Said at the end of an answer when the switch is on (or cannot be read) and the check itself could not run: the member is told the figures
+# were not checked, never shown them as if they had been (fail closed, before launch).
+NOT_CHECKED = "FinLit could not check this answer's figures against the data it read this time."
 
 MONTHS = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
 # a number as written: Indian or Western grouping, or plain; with its unit around it
@@ -328,20 +331,26 @@ def summary_line(result: Dict[str, Any]) -> str:
 
 
 async def hold_on(pool) -> bool:
-    """The switch, read at most once a minute; off when it cannot be read."""
+    """The switch, read at most once a minute. Fails closed: when it cannot be read (a loaded server, a database error) the last value read is
+    kept, and if it was never read it counts as on, so a failed read never lets unchecked points through; it is tried again within 5 seconds."""
     if time.monotonic() - _flag["at"] < 60:
         return bool(_flag["on"])
     try:
         async with pool.acquire() as conn:
             _flag["on"] = bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FLAG))
+        _flag["read"] = True
+        _flag["at"] = time.monotonic()
     except Exception:
-        _flag["on"] = False
-    _flag["at"] = time.monotonic()
+        log.warning("ask: the figure check switch could not be read; %s", "the last value is kept" if _flag["read"] else "it counts as on")
+        if not _flag["read"]:
+            _flag["on"] = True
+        _flag["at"] = time.monotonic() - 55
     return bool(_flag["on"])
 
 
 def reset() -> None:
     _flag["at"] = 0.0
+    _flag["read"] = False
 
 
 async def count(redis, result: Dict[str, Any], cut_points: int, tz) -> None:

@@ -81,29 +81,29 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 | deep |
 | 76 | even | `A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches` | Gems, Jewellery And Watches | sub | 111 | 6,38,681 | deep |
 | 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 | deep |
-| 78 | even | `A-B-chemicals--chemicals-petrochemicals--specialty-chemicals` | Specialty Chemicals | sub | 130 | 5,91,198 |  |
+| 78 | even | `A-B-chemicals--chemicals-petrochemicals--specialty-chemicals` | Specialty Chemicals | sub | 130 | 5,91,198 | deep |
 | 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 | deep |
-| 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 |  |
+| 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 | deep |
 | 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 | deep |
 | 82 | even | `A-I-consumer-services--leisure-services` | Leisure Services | industry | 131 | 4,91,275 |  |
 | 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 | deep |
-| 84 | even | `A-B-financial-services--finance--holding-company` | Holding Company | sub | 16 | 4,71,306 |  |
+| 84 | even | `A-B-financial-services--finance--holding-company` | Holding Company | sub | 16 | 4,71,306 | deep |
 | 85 | odd | `A-I-services--transport-services` | Transport Services | industry | 122 | 4,34,465 | deep |
 | 86 | even | `A-I-fast-moving-consumer-goods--agricultural-food-other-products` | Agricultural Food & other Products | industry | 196 | 4,28,684 |  |
 | 87 | odd | `A-B-fast-moving-consumer-goods--food-products--packaged-foods` | Packaged Foods | sub | 55 | 4,27,401 | deep |
-| 88 | even | `A-B-financial-services--finance--investment-company` | Investment Company | sub | 69 | 4,18,782 |  |
+| 88 | even | `A-B-financial-services--finance--investment-company` | Investment Company | sub | 69 | 4,18,782 | deep |
 | 89 | odd | `A-B-financial-services--capital-markets--stockbroking-allied` | Stockbroking & Allied | sub | 44 | 4,17,200 | deep |
-| 90 | even | `A-B-metals-mining--non-ferrous-metals--aluminium` | Aluminium | sub | 20 | 4,10,407 |  |
+| 90 | even | `A-B-metals-mining--non-ferrous-metals--aluminium` | Aluminium | sub | 20 | 4,10,407 | deep |
 | 91 | odd | `A-I-oil-gas-consumable-fuels--oil` | Oil | industry | 23 | 4,05,378 | deep |
 | 92 | even | `A-I-fast-moving-consumer-goods--beverages` | Beverages | industry | 35 | 3,94,761 |  |
 | 93 | odd | `A-B-financial-services--finance--financial-institution` | Financial Institution | sub | 9 | 3,63,116 | deep |
-| 94 | even | `A-B-oil-gas-consumable-fuels--oil--oil-exploration-production` | Oil Exploration & Production | sub | 6 | 3,59,676 |  |
+| 94 | even | `A-B-oil-gas-consumable-fuels--oil--oil-exploration-production` | Oil Exploration & Production | sub | 6 | 3,59,676 | deep |
 | 95 | odd | `A-B-consumer-services--retailing--speciality-retail` | Speciality Retail | sub | 27 | 3,57,271 | deep |
 | 96 | even | `A-B-fast-moving-consumer-goods--personal-products--personal-care` | Personal Care | sub | 23 | 3,54,978 |  |
 | 97 | odd | `A-I-fast-moving-consumer-goods--personal-products` | Personal Products | industry | 23 | 3,54,978 | deep |
-| 98 | even | `A-I-oil-gas-consumable-fuels--gas` | Gas | industry | 13 | 3,53,311 |  |
+| 98 | even | `A-I-oil-gas-consumable-fuels--gas` | Gas | industry | 13 | 3,53,311 | deep |
 | 99 | odd | `A-I-metals-mining--metals-minerals-trading` | Metals & Minerals Trading | industry | 14 | 3,50,634 | deep |
-| 100 | even | `A-B-capital-goods--industrial-products--iron-steel-products` | Iron & Steel Products | sub | 155 | 3,48,930 |  |
+| 100 | even | `A-B-capital-goods--industrial-products--iron-steel-products` | Iron & Steel Products | sub | 155 | 3,48,930 | deep |
 | 101 | odd | `A-B-consumer-durables--consumer-durables--paints` | Paints | sub | 10 | 3,30,360 | deep |
 | 102 | even | `A-B-metals-mining--metals-minerals-trading--trading-minerals` | Trading - Minerals | sub | 4 | 3,29,019 |  |
 | 103 | odd | `A-I-capital-goods--agricultural-commercial-construction-vehicles` | Agricultural, Commercial & Construction Vehicles | industry | 16 | 3,27,059 | deep |
