@@ -14,25 +14,27 @@
 @keyframes fli-out { to { opacity: 0; visibility: hidden; } }
 .fli-fly { position: absolute; left: 50%; top: min(50vh, 450px); z-index: 102; transform: translate(-50%, -50%) scale(var(--fli-s0, 1));
   animation: fli-fly 1s cubic-bezier(.7, 0, .2, 1) 3.6s forwards, fli-out .08s linear 4.62s forwards; }
-@keyframes fli-fly { to { left: var(--fli-x, 86.75px); top: var(--fli-y, 32px); transform: translate(-50%, -50%) scale(var(--fli-s, .3457)); } }
-.fli-shift { position: relative; width: 363px; height: 110px; perspective: 800px; perspective-origin: 65px 55px; transform: translateX(116.8px); animation: fli-shift .9s cubic-bezier(.16, 1, .3, 1) 2s forwards; }
+@keyframes fli-fly { to { left: var(--fli-x, 88.75px); top: var(--fli-y, 32px); transform: translate(-50%, -50%) scale(var(--fli-s, .341)); } }
+/* Task #900: the boxes are the new lockup frame (0 -10 1268 372 units) at the same 0.2995 px a unit: 379.8 x 111.4 px, unit (0, 0) at 0, 3 px, so every
+   point inside sits where it sat on the pack's 363 x 110 frame plus 3 px down (the frame now starts 10 units higher, for the dots of the "i"s). */
+.fli-shift { position: relative; width: 379.8px; height: 111.4px; perspective: 800px; perspective-origin: 65px 58px; transform: translateX(125.1px); animation: fli-shift .9s cubic-bezier(.16, 1, .3, 1) 2s forwards; }
 @keyframes fli-shift { to { transform: none; } }
-.fli-glow { position: absolute; left: 64.8px; top: 55px; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(closest-side, var(--fli-glow), transparent 72%); opacity: 0; animation: fli-glow 2.2s ease .5s forwards; }
+.fli-glow { position: absolute; left: 64.8px; top: 58px; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(closest-side, var(--fli-glow), transparent 72%); opacity: 0; animation: fli-glow 2.2s ease .5s forwards; }
 @keyframes fli-glow { 40% { opacity: 1; } to { opacity: .3; } }
-.fli-l { position: absolute; inset: 0; width: 363px; height: 110px; overflow: visible; }
+.fli-l { position: absolute; inset: 0; width: 379.8px; height: 111.4px; overflow: visible; }
 .fli-line { fill: none; stroke: var(--fli-a); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: fli-draw .85s cubic-bezier(.65, 0, .25, 1) .1s forwards, fli-fade .45s ease 1.6s forwards; }
 .fli-line2 { animation-delay: .3s, 1.6s; }
 @keyframes fli-draw { to { stroke-dashoffset: 0; } }
 @keyframes fli-fade { to { opacity: 0; } }
 .fli-f { opacity: 0; filter: brightness(1.9); animation: fli-face 1.2s cubic-bezier(.16, 1, .3, 1) forwards; }
-.fli-f1 { transform-origin: 57.9px 59.3px; transform: translate3d(-70px, 0, -160px) rotateY(58deg); animation-delay: .45s; }
-.fli-f3 { transform-origin: 95.5px 59.3px; transform: translate3d(70px, 0, -160px) rotateY(-58deg); animation-delay: .6s; }
-.fli-f2 { transform-origin: 76.4px 91.9px; transform: translate3d(0, 50px, -120px) rotateX(-65deg); animation-delay: .75s; }
+.fli-f1 { transform-origin: 57.9px 62.3px; transform: translate3d(-70px, 0, -160px) rotateY(58deg); animation-delay: .45s; }
+.fli-f3 { transform-origin: 95.5px 62.3px; transform: translate3d(70px, 0, -160px) rotateY(-58deg); animation-delay: .6s; }
+.fli-f2 { transform-origin: 76.4px 94.9px; transform: translate3d(0, 50px, -120px) rotateX(-65deg); animation-delay: .75s; }
 @keyframes fli-face { 55% { opacity: 1; filter: brightness(1.45); } to { opacity: 1; filter: none; transform: none; } }
 .fli-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fli-draw 1s cubic-bezier(.5, 0, .15, 1) 1.2s forwards; }
 .fli-comet { stroke-dasharray: .07 1.2; stroke-dashoffset: .07; opacity: 0; animation: fli-comet 1s cubic-bezier(.5, 0, .15, 1) 1.2s forwards, fli-fade .45s ease 2.2s forwards; }
 @keyframes fli-comet { 0% { opacity: 1; } to { opacity: 1; stroke-dashoffset: -.95; } }
-.fli-tclip { clip-path: inset(0 0 0 39%); }
+.fli-tclip { clip-path: inset(-10px -10px -10px 141.6px); }   /* the words show from the gap after the mark (unit 473); task #900: nothing cut above, below or at the "s" */
 .fli-t { transform: translateX(-260px); opacity: 0; animation: fli-text .9s cubic-bezier(.16, 1, .3, 1) 2.05s forwards; }
 @keyframes fli-text { to { transform: none; opacity: 1; } }
 .fli-sheen { transform: translateX(-500px); animation: fli-sheen .9s ease 2.85s forwards; }

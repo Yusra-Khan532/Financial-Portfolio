@@ -46,11 +46,12 @@ log = logging.getLogger("finlit.mailer")
 FROM_NAME = "FinLit Ventures"
 FROM_ADDRESS = "contact@finlitventures.com"
 DISCLAIMER = "FinLit Ventures describes companies and funds from their filings and prices; this is not a recommendation. Information only, not investment advice."
-# Task #553 (the team's developer pack of 6 Dec 2026: "replace the logo in e-mails"): the designed ("html") mail opens with the FinLit lockup, the
-# pack's PNG for mail clients (01-logo/finlit-lockup-light@1x.png, 1212 x 367, served from the site's /brand/), drawn 160 x 48 on the white mail.
+# Task #553 (the team's developer pack of 6 Dec 2026: "replace the logo in e-mails"): the designed ("html") mail opens with the FinLit lockup, a PNG
+# for mail clients served from the site's /brand/. Task #900 (21 Dec 2026): the PNG is the team's new light logo (finlit-lockup-light@1x.png, 1250 x 367,
+# made by frontend/scripts/make-logo-900.py), drawn 163 x 48 on the white mail; ?v=900 so mail clients' image caches fetch the new picture.
 # It is the only mail with a picture: personal notes, plain mails and the sign-in mails (auth/mailer.py) are text only and stay so.
-LOGO_URL = "https://finlitventures.com/brand/finlit-lockup-light@1x.png"
-LOGO_W, LOGO_H = 160, 48
+LOGO_URL = "https://finlitventures.com/brand/finlit-lockup-light@1x.png?v=900"
+LOGO_W, LOGO_H = 163, 48
 LOGO_HTML = (f'<p style="margin:0 0 22px"><a href="https://finlitventures.com" style="text-decoration:none"><img src="{LOGO_URL}" width="{LOGO_W}" '
              f'height="{LOGO_H}" alt="FinLit Ventures" style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px"></a></p>')
 RATE_PER_SECOND = 8            # below the account's 14 a second, so other mail from the account still has room
