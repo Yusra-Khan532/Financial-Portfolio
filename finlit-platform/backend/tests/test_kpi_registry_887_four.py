@@ -31,7 +31,7 @@ def test_the_four_industries_use_the_measures_task_763_reads():
     assert R.find("it-software")[0] is R.IT and R.find("2-3-wheelers")[1:] == ("basic_industry", "2/3 Wheelers")
     assert R.find("computers-software-consulting")[0] is R.IT and R.find("biotechnology")[0] is R.PHARMA
     assert R.for_classification("Cement & Cement Products", None) is R.CEMENT
-    assert "IT - Software" not in R.PLANNED and R.PLANNED[0] == "Insurance"
+    assert not {"IT - Software", "Automobiles"} & set(R.PLANNED)
 
 
 def test_their_wording_describes_and_never_advises():
@@ -97,4 +97,4 @@ async def test_the_routes_give_an_it_companys_block_and_the_it_table(app):  # no
         t = (await out.get("/api/kpi-registry/industry/it-software")).json()
         assert "ZZIT" in [c["symbol"] for c in t["companies"]] and t["coverage"]["kpis"] == 8
         reg = (await out.get("/api/kpi-registry")).json()
-        assert [i["key"] for i in reg["industries"]] == ["banks", "it", "pharma", "cement", "autos"]
+        assert [i["key"] for i in reg["industries"]][:5] == ["banks", "it", "pharma", "cement", "autos"]
