@@ -261,9 +261,9 @@ async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa:
         assert not await conn.fetchval("""SELECT count(*) FROM ai_chunk c JOIN doc_section s ON s.doc_id = c.doc_id AND s.view = c.view
                                           AND s.section_key = c.section_key AND s.is_current WHERE s.held OR s.writing""")
         assert await conn.fetchval("SELECT count(*) FROM check_result WHERE level = 'error'") == 0          # the v44 text passes every check
-        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 590
+        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 589   # 590 before D45 (Connect AI assistants) was unpublished on 21 Dec 2026
         fam = dict(await conn.fetch("SELECT family, count(*) FROM doc WHERE status = 'live' GROUP BY family"))
-        assert fam == {"A": 290, "B": 41, "C": 7, "D": 45}
+        assert fam == {"A": 290, "B": 41, "C": 7, "D": 44}   # 21 Dec 2026: D45 written but unpublished (tree.UNPUBLISHED)
         n = await conn.fetchval("SELECT count(*) FROM doc_change")
         ver = await conn.fetch("SELECT doc_id, view, section_key, version FROM doc_section WHERE is_current ORDER BY 1, 2, 3")
     again = await loader.sync(store.pool)
@@ -369,10 +369,10 @@ async def test_moving_now_is_platinum_only(app):  # noqa: F811
     assert hub["moving_now"] == {"locked": True, "opens_on": "Platinum", "line": "Every industry grouped by its Sector Pulse state."}
     assert len(hub["macros"]) == 12 and sum(len(s["industries"]) for m in hub["macros"] for s in m["sectors"]) == 59
     assert hub["families"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 45}
-    assert hub["published"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 45, "coming": 0}
+    assert hub["published"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
     assert sum(len(g["docs"]) for g in hub["economy"]) == 41 and all(x["to"] for g in hub["economy"] for x in g["docs"])
     assert [x["to"] for x in hub["indices"]][:2] == ["/learn/indices/nifty-50", "/learn/indices/sensex"] and len(hub["indices"]) == 7
-    assert len(hub["tools"]) == 45 and all(t["to"] == "/learn/tools/" + tree.by_id()[t["doc_id"]]["code"] and t["group"] for t in hub["tools"])
+    assert len(hub["tools"]) == 44 and all(t["doc_id"] != "D45" for t in hub["tools"]) and all(t["to"] == "/learn/tools/" + tree.by_id()[t["doc_id"]]["code"] and t["group"] for t in hub["tools"])
     assert hub["for_you"]["signed_in"] is False
     for plan, locked in (("free", True), ("gold", True), ("platinum", False)):
         c = await signed_in(app, f"mn{plan}640@example.com", plan=plan)
