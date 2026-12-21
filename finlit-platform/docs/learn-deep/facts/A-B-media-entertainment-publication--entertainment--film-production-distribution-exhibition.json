@@ -1,0 +1,3687 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition",
+ "industry": "Entertainment",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:35:36+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Film Production, Distribution & Exhibition",
+  "column": "basic_industry",
+  "value": "Film Production, Distribution & Exhibition",
+  "industry": "Entertainment",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 38,
+  "companies_100cr_plus": 13,
+  "total_value_cr": 24330,
+  "total_value_text": "24,330",
+  "top5_share_pct": 90.9,
+  "top10_share_pct": 96.4,
+  "median_pe": 42.0,
+  "median_pb": 5.8,
+  "median_roe": 2.4,
+  "median_roce": 7.8,
+  "median_operating_margin": 6.8,
+  "median_sales_cagr": 37.1,
+  "median_profit_cagr": 18.0,
+  "median_return_1y": -11.5,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 57.5,
+  "with_pe_ttm": 7,
+  "rose_1y": 4,
+  "fell_1y": 6,
+  "with_return_1y": 10,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 9,
+  "pe_stored_differs": [
+   {
+    "symbol": "MMWL",
+    "pe_stored": 184.88,
+    "pe_ttm": 189.35,
+    "differs_pct": -2.4
+   },
+   {
+    "symbol": "CINELINE",
+    "pe_stored": 20.09,
+    "pe_ttm": 21.52,
+    "differs_pct": -6.6
+   },
+   {
+    "symbol": "532380",
+    "pe_stored": 252.0,
+    "pe_ttm": 277.78,
+    "differs_pct": -9.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 11,
+   "revenue": [
+    2478.2,
+    2473.8,
+    2125.4,
+    2416.2,
+    3379.9
+   ],
+   "net_profit": [
+    102.2,
+    104.7,
+    124.3,
+    67.7,
+    273.0
+   ],
+   "revenue_text": [
+    "2,478",
+    "2,474",
+    "2,125",
+    "2,416",
+    "3,380"
+   ],
+   "net_profit_text": [
+    "102",
+    "105",
+    "124",
+    "68",
+    "273"
+   ],
+   "revenue_yoy_pct": 36.4,
+   "revenue_qoq_pct": 39.9,
+   "net_profit_yoy_pct": 167.1,
+   "net_profit_qoq_pct": 303.2,
+   "op_margin_pct": [
+    25.7,
+    26.3,
+    18.9,
+    23.6,
+    24.2
+   ]
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 5,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "PVRINOX",
+   "isin": "INE191H01014",
+   "name": "PVR INOX Ltd",
+   "market_cap": 16464.35,
+   "pe": 38.23,
+   "pb": 2.31,
+   "roe": 2.4,
+   "roce": 9.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 88.4,
+   "profit_cagr": null,
+   "operating_margin": 17.6,
+   "return_1y": 63.27,
+   "ret_3m": 36.73,
+   "ret_6m": 81.13,
+   "pct_from_high": 2.41,
+   "sector": "Film Production, Distribution & Exhibition",
+   "market_cap_text": "16,464",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 430.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.24,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 67.7
+  },
+  {
+   "symbol": "SUNSHINE",
+   "isin": "INE1B3O01011",
+   "name": "Sunshine Pictures Ltd",
+   "market_cap": 1800.24,
+   "pe": 42.04,
+   "pb": 12.4,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 6.64,
+   "profit_cagr": 45.45,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 45.61,
+   "ret_6m": null,
+   "pct_from_high": 8.77,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "1,800",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.4
+  },
+  {
+   "symbol": "PANORAMA",
+   "isin": "INE258R01028",
+   "name": "Panorama Studios International Ltd",
+   "market_cap": 1769.82,
+   "pe": 58.08,
+   "pb": 7.35,
+   "roe": 12.66,
+   "roce": 17.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.84,
+   "sales_cagr": 32.23,
+   "profit_cagr": 12.72,
+   "operating_margin": 7.54,
+   "return_1y": 67.52,
+   "ret_3m": 27.54,
+   "ret_6m": 44.41,
+   "pct_from_high": 2.33,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "1,770",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 30.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 57.54,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.3
+  },
+  {
+   "symbol": "MMWL",
+   "isin": "INE200D01020",
+   "name": "Media Matrix Worldwide Ltd",
+   "market_cap": 1654.94,
+   "pe": 184.88,
+   "pb": 23.11,
+   "roe": 12.12,
+   "roce": 9.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.07,
+   "sales_cagr": 2.5,
+   "profit_cagr": 23.22,
+   "operating_margin": 1.86,
+   "return_1y": null,
+   "ret_3m": 13.34,
+   "ret_6m": 9.68,
+   "pct_from_high": 39.12,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "1,655",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 8.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 189.35,
+   "pe_stored_vs_ttm_pct": -2.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 6.8
+  },
+  {
+   "symbol": "CONNPLEX",
+   "isin": "INE0EAS01014",
+   "name": "Connplex Cinemas Ltd",
+   "market_cap": 427.84,
+   "pe": 14.24,
+   "pb": 3.18,
+   "roe": 22.37,
+   "roce": 27.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 79.26,
+   "profit_cagr": 150.96,
+   "operating_margin": 21.98,
+   "return_1y": -11.04,
+   "ret_3m": -10.62,
+   "ret_6m": 5.45,
+   "pct_from_high": 28.18,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "428",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "532011",
+   "isin": "INE147C01017",
+   "name": "Vashu Bhagnani Industries Ltd",
+   "market_cap": 364.54,
+   "pe": 114.29,
+   "pb": 2.39,
+   "roe": 2.1,
+   "roce": 2.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 37.07,
+   "profit_cagr": 38.45,
+   "operating_margin": 19.94,
+   "return_1y": -24.84,
+   "ret_3m": -13.35,
+   "ret_6m": -20.41,
+   "pct_from_high": 52.18,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "365",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 3.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 116.1,
+   "pe_stored_vs_ttm_pct": -1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "CINELINE",
+   "isin": "INE704H01022",
+   "name": "Cineline India Ltd",
+   "market_cap": 335.35,
+   "pe": 20.09,
+   "pb": 1.57,
+   "roe": 8.2,
+   "roce": 11.78,
+   "dividend_yield": 1.42,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 68.45,
+   "profit_cagr": 7.76,
+   "operating_margin": 13.26,
+   "return_1y": 1.51,
+   "ret_3m": -3.03,
+   "ret_6m": 7.59,
+   "pct_from_high": 15.96,
+   "sector": "Film Production, Distribution & Exhibition",
+   "market_cap_text": "335",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 15.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.52,
+   "pe_stored_vs_ttm_pct": -6.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "UFO",
+   "isin": "INE527H01019",
+   "name": "UFO Moviez India Ltd",
+   "market_cap": 238.74,
+   "pe": 10.32,
+   "pb": 0.7,
+   "roe": 6.78,
+   "roce": 9.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 40.97,
+   "profit_cagr": null,
+   "operating_margin": 8.7,
+   "return_1y": -26.63,
+   "ret_3m": -0.11,
+   "ret_6m": -17.71,
+   "pct_from_high": 30.87,
+   "sector": "Film Production, Distribution & Exhibition",
+   "market_cap_text": "239",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 22.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.42,
+   "pe_stored_vs_ttm_pct": -1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "540151",
+   "isin": "INE942P01013",
+   "name": "Diksat Transworld Ltd",
+   "market_cap": 218.32,
+   "pe": null,
+   "pb": 8.72,
+   "roe": -7.43,
+   "roce": -5.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -51.65,
+   "profit_cagr": null,
+   "operating_margin": -66.1,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 5.03,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "218",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "539115",
+   "isin": "INE273F01022",
+   "name": "Alan Scott Enterprises Ltd",
+   "market_cap": 171.44,
+   "pe": null,
+   "pb": 15.35,
+   "roe": -46.76,
+   "roce": -14.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.45,
+   "sales_cagr": 129.42,
+   "profit_cagr": null,
+   "operating_margin": -11.14,
+   "return_1y": -20.5,
+   "ret_3m": -2.52,
+   "ret_6m": 1.75,
+   "pct_from_high": 30.15,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "171",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "TIPSFILMS",
+   "isin": "INE0LQS01015",
+   "name": "Tips Films Ltd",
+   "market_cap": 161.6,
+   "pe": null,
+   "pb": 18792.5,
+   "roe": -477493.42,
+   "roce": -1390.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 28345.12,
+   "sales_cagr": 37.08,
+   "profit_cagr": null,
+   "operating_margin": -30.87,
+   "return_1y": -12.05,
+   "ret_3m": 16.5,
+   "ret_6m": 4.08,
+   "pct_from_high": 23.93,
+   "sector": "Film Production, Distribution & Exhibition",
+   "market_cap_text": "162",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "532380",
+   "isin": "INE893A01036",
+   "name": "Baba Arts Ltd",
+   "market_cap": 125.0,
+   "pe": 252.0,
+   "pb": 4.3,
+   "roe": 1.64,
+   "roce": 1.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 2.34,
+   "profit_cagr": -25.28,
+   "operating_margin": 5.88,
+   "return_1y": 240.54,
+   "ret_3m": 63.52,
+   "ret_6m": 59.72,
+   "pct_from_high": 15.84,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "125",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 0.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 277.78,
+   "pe_stored_vs_ttm_pct": -9.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "MUKTAARTS",
+   "isin": "INE374B01019",
+   "name": "Mukta Arts Ltd",
+   "market_cap": 114.06,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 6.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 19.0,
+   "profit_cagr": -0.83,
+   "operating_margin": 6.03,
+   "return_1y": -13.16,
+   "ret_3m": -9.82,
+   "ret_6m": -20.26,
+   "pct_from_high": 32.46,
+   "sector": "Film Production, Distribution & Exhibition",
+   "market_cap_text": "114",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "VELS",
+   "isin": "INE0I3H01019",
+   "name": "Vels Film International Ltd",
+   "market_cap": 83.39,
+   "pe": null,
+   "pb": 2.16,
+   "roe": -57.2,
+   "roce": -13.41,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.61,
+   "sales_cagr": -83.76,
+   "profit_cagr": null,
+   "operating_margin": -4.74,
+   "return_1y": 9.77,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 13.87,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "83",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "EROSMEDIA",
+   "isin": null,
+   "name": "Eros International Media Ltd",
+   "market_cap": 75.68,
+   "pe": null,
+   "pb": 0.1,
+   "roe": -15.51,
+   "roce": -10.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": -35.43,
+   "profit_cagr": -5.36,
+   "operating_margin": -167.01,
+   "return_1y": -59.99,
+   "ret_3m": 1.68,
+   "ret_6m": -45.28,
+   "pct_from_high": 65.38,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "76",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": -115.33,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "523277",
+   "isin": "INE395B01048",
+   "name": "Gv Films Ltd",
+   "market_cap": 46.62,
+   "pe": null,
+   "pb": 0.43,
+   "roe": -0.29,
+   "roce": 3.28,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 56.6,
+   "profit_cagr": -31.2,
+   "operating_margin": 73.66,
+   "return_1y": -46.94,
+   "ret_3m": -33.33,
+   "ret_6m": -13.33,
+   "pct_from_high": 52.83,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "47",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": -0.33,
+   "ttm_quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "BAWEJA",
+   "isin": "INE0JFJ01011",
+   "name": "Baweja Studios Ltd",
+   "market_cap": 41.93,
+   "pe": 5.88,
+   "pb": 0.38,
+   "roe": 5.52,
+   "roce": 9.91,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": -9.61,
+   "profit_cagr": -26.69,
+   "operating_margin": 13.42,
+   "return_1y": -41.21,
+   "ret_3m": -0.9,
+   "ret_6m": -23.83,
+   "pct_from_high": 48.3,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "42",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "532355",
+   "isin": "INE448B01029",
+   "name": "Picturehouse Media Ltd",
+   "market_cap": 33.34,
+   "pe": 58.09,
+   "pb": null,
+   "roe": null,
+   "roce": 8.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 24.57,
+   "profit_cagr": null,
+   "operating_margin": 91.11,
+   "return_1y": -17.44,
+   "ret_3m": -20.13,
+   "ret_6m": -14.11,
+   "pct_from_high": 41.79,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "33",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 0.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 58.49,
+   "pe_stored_vs_ttm_pct": -0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "PNC",
+   "isin": "INE392B01011",
+   "name": "PNC Media & Entertainment Ltd",
+   "market_cap": 23.07,
+   "pe": null,
+   "pb": 0.4,
+   "roe": -20.27,
+   "roce": -25.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 37.19,
+   "profit_cagr": 20.95,
+   "operating_margin": 0.38,
+   "return_1y": -42.11,
+   "ret_3m": -2.63,
+   "ret_6m": -26.4,
+   "pct_from_high": 48.68,
+   "sector": "Film Production, Distribution & Exhibition",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "503685",
+   "isin": "INE828I01019",
+   "name": "Mediaone Global Entertainment Ltd",
+   "market_cap": 21.17,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -6.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 65.72,
+   "profit_cagr": -36.81,
+   "operating_margin": -185.04,
+   "return_1y": -15.87,
+   "ret_3m": -2.76,
+   "ret_6m": -7.24,
+   "pct_from_high": 34.77,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "21",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "511246",
+   "isin": "INE910D01024",
+   "name": "Bombay Talkies Ltd",
+   "market_cap": 19.76,
+   "pe": null,
+   "pb": 4.36,
+   "roe": -3.72,
+   "roce": -3.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 24.57,
+   "profit_cagr": 15.35,
+   "operating_margin": -115.02,
+   "return_1y": -38.28,
+   "ret_3m": 17.31,
+   "ret_6m": 3.98,
+   "pct_from_high": 41.16,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "20",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": -0.16,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "511092",
+   "isin": "INE047E01031",
+   "name": "Jmd Ventures Ltd",
+   "market_cap": 19.16,
+   "pe": 44.29,
+   "pb": 0.46,
+   "roe": 1.04,
+   "roce": 1.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -34.16,
+   "profit_cagr": null,
+   "operating_margin": 41.34,
+   "return_1y": 25.0,
+   "ret_3m": -11.55,
+   "ret_6m": 3.16,
+   "pct_from_high": 31.19,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "19",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 0.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 47.9,
+   "pe_stored_vs_ttm_pct": -7.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "531512",
+   "isin": "INE681D01039",
+   "name": "Orient Tradelink Ltd",
+   "market_cap": 14.9,
+   "pe": 50.63,
+   "pb": 0.25,
+   "roe": 0.45,
+   "roce": 0.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 8.21,
+   "profit_cagr": 13.55,
+   "operating_margin": 3.44,
+   "return_1y": -79.93,
+   "ret_3m": 1.25,
+   "ret_6m": -17.35,
+   "pct_from_high": 83.88,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "15",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": 0.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.21,
+   "pe_stored_vs_ttm_pct": -4.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "542654",
+   "isin": "INE06LG01010",
+   "name": "V R Films & Studios Ltd",
+   "market_cap": 12.89,
+   "pe": null,
+   "pb": 1.96,
+   "roe": -36.03,
+   "roce": -22.64,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.14,
+   "sales_cagr": 0.0,
+   "profit_cagr": 0.0,
+   "operating_margin": -32.45,
+   "return_1y": -24.98,
+   "ret_3m": -2.13,
+   "ret_6m": -20.14,
+   "pct_from_high": 31.57,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "13",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "535647",
+   "isin": "INE807O01011",
+   "name": "Sdc Techmedia Ltd",
+   "market_cap": 11.72,
+   "pe": null,
+   "pb": 6.38,
+   "roe": -98.13,
+   "roce": -3.73,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 6.16,
+   "sales_cagr": 40.41,
+   "profit_cagr": -7.47,
+   "operating_margin": -8.46,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": -2.43,
+   "pct_from_high": 5.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "12",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543247",
+   "isin": "INE0D5F01013",
+   "name": "Net Pix Shorts Digital Media Ltd",
+   "market_cap": 10.75,
+   "pe": null,
+   "pb": 1.82,
+   "roe": -0.15,
+   "roce": -0.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 17.0,
+   "profit_cagr": null,
+   "operating_margin": -0.11,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "11",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "538684",
+   "isin": "INE552Q01018",
+   "name": "Encash Entertainment Ltd",
+   "market_cap": 10.2,
+   "pe": null,
+   "pb": 1.2,
+   "roe": -4.0,
+   "roce": -3.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -31.01,
+   "profit_cagr": 36.1,
+   "operating_margin": -750.78,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 4.97,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531486",
+   "isin": "INE600B01033",
+   "name": "Filmcity Media Ltd",
+   "market_cap": 9.7,
+   "pe": null,
+   "pb": 2.09,
+   "roe": -10.25,
+   "roce": -10.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": 121.47,
+   "operating_margin": -10246.15,
+   "return_1y": -16.82,
+   "ret_3m": 50.85,
+   "ret_6m": -11.44,
+   "pct_from_high": 48.15,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532350",
+   "isin": "INE243B01016",
+   "name": "Padmalaya Telefilms Ltd",
+   "market_cap": 9.53,
+   "pe": null,
+   "pb": 0.61,
+   "roe": -2.55,
+   "roce": -2.49,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": -2.47,
+   "profit_cagr": 52.37,
+   "operating_margin": -322.89,
+   "return_1y": 14.4,
+   "ret_3m": 49.46,
+   "ret_6m": 33.33,
+   "pct_from_high": 8.78,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532072",
+   "isin": "INE177D01020",
+   "name": "Interworld Digital Ltd",
+   "market_cap": 9.09,
+   "pe": null,
+   "pb": 0.11,
+   "roe": -0.49,
+   "roce": -0.48,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": -100.0,
+   "profit_cagr": -19.09,
+   "operating_margin": -772.22,
+   "return_1y": -38.71,
+   "ret_3m": -5.0,
+   "ret_6m": -9.52,
+   "pct_from_high": 38.71,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "9",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "511664",
+   "isin": "INE443D01018",
+   "name": "Bgil Films & Technologies Ltd",
+   "market_cap": 7.65,
+   "pe": 35.56,
+   "pb": 0.38,
+   "roe": 1.07,
+   "roce": 1.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": -18.86,
+   "profit_cagr": null,
+   "operating_margin": 23.46,
+   "return_1y": -50.84,
+   "ret_3m": -2.57,
+   "ret_6m": -9.8,
+   "pct_from_high": 51.37,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "8",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531668",
+   "isin": "INE661D01015",
+   "name": "Vision Corporation Ltd",
+   "market_cap": 6.47,
+   "pe": null,
+   "pb": 0.84,
+   "roe": -11.56,
+   "roce": -11.55,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.26,
+   "sales_cagr": -46.92,
+   "profit_cagr": null,
+   "operating_margin": -2334.87,
+   "return_1y": -9.79,
+   "ret_3m": 25.53,
+   "ret_6m": 18.0,
+   "pct_from_high": 15.62,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "6",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "540159",
+   "isin": "INE905R01016",
+   "name": "Purple Agrotech Industries Ltd",
+   "market_cap": 6.18,
+   "pe": 72.1,
+   "pb": 0.6,
+   "roe": 0.81,
+   "roce": 4.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 88.97,
+   "profit_cagr": -7.78,
+   "operating_margin": 2.09,
+   "return_1y": 22.81,
+   "ret_3m": 18.64,
+   "ret_6m": 12.72,
+   "pct_from_high": 12.58,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "6",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531420",
+   "isin": "INE644K01016",
+   "name": "Bmb Music & Magnetics Ltd",
+   "market_cap": 5.11,
+   "pe": null,
+   "pb": 2.33,
+   "roe": -83.73,
+   "roce": -24.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 135.99,
+   "profit_cagr": null,
+   "operating_margin": -96.86,
+   "return_1y": null,
+   "ret_3m": 37.6,
+   "ret_6m": 21.99,
+   "pct_from_high": 65.02,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "5",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532378",
+   "isin": "INE464B01018",
+   "name": "Universal Arts Ltd",
+   "market_cap": 3.99,
+   "pe": 100.0,
+   "pb": 0.54,
+   "roe": 0.6,
+   "roce": 1.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -23.7,
+   "profit_cagr": null,
+   "operating_margin": 29.61,
+   "return_1y": -21.41,
+   "ret_3m": -20.0,
+   "ret_6m": -25.23,
+   "pct_from_high": 37.5,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "4",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539352",
+   "isin": "INE212Q01019",
+   "name": "P B Films Ltd",
+   "market_cap": 1.82,
+   "pe": 21.0,
+   "pb": 0.19,
+   "roe": 0.92,
+   "roce": 0.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.59,
+   "sales_cagr": -69.83,
+   "profit_cagr": null,
+   "operating_margin": 33.89,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "2",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "535142",
+   "isin": null,
+   "name": "Channel Nine Entertainment Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": 0.13,
+   "roce": -0.22,
+   "dividend_yield": null,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 43.75,
+   "profit_cagr": null,
+   "operating_margin": -18.32,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Film Production, Distribution & Exhibition",
+   "market_cap_text": null,
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "540084",
+   "isin": null,
+   "name": "Spicy Entertainment & Media Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": null,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Film Production, Distribution & Exhibition",
+   "market_cap_text": null,
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "PVRINOX",
+   "name": "PVR INOX Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1823.0,
+    1879.8,
+    1547.3,
+    1622.2,
+    2105.1
+   ],
+   "operating_profit": [
+    611.7,
+    622.3,
+    451.8,
+    528.5,
+    769.3
+   ],
+   "net_profit": [
+    105.7,
+    95.7,
+    186.7,
+    56.5,
+    263.1
+   ],
+   "other_income": [
+    35.9,
+    39.8,
+    76.6,
+    26.1,
+    34.2
+   ],
+   "total_income": [
+    1858.9,
+    1919.6,
+    1623.9,
+    1648.3,
+    2139.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.5,
+   "revenue_qoq_pct": 29.8,
+   "net_profit_yoy_pct": 148.9,
+   "op_margin_pct": [
+    33.6,
+    33.1,
+    29.2,
+    32.6,
+    36.5
+   ],
+   "revenue_text": [
+    "1,823",
+    "1,880",
+    "1,547",
+    "1,622",
+    "2,105"
+   ],
+   "net_profit_text": [
+    "106",
+    "96",
+    "187",
+    "56",
+    "263"
+   ],
+   "other_income_text": [
+    "36",
+    "40",
+    "77",
+    "26",
+    "34"
+   ],
+   "total_income_text": [
+    "1,859",
+    "1,920",
+    "1,624",
+    "1,648",
+    "2,139"
+   ],
+   "total_income_yoy_pct": 15.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1331,
+    3751,
+    6107,
+    5780,
+    6646
+   ],
+   "net_profit_yearly": [
+    -488,
+    -335,
+    -32,
+    -280,
+    334
+   ],
+   "operating_profit_yearly": [
+    106,
+    1048,
+    1810,
+    1542,
+    2095
+   ],
+   "op_margin_yearly_pct": [
+    7.9,
+    27.9,
+    29.6,
+    26.7,
+    31.5
+   ],
+   "revenue_cagr_4y_pct": 49.5,
+   "ttm_net_profit": 430.6,
+   "pe_ttm": 38.24
+  },
+  {
+   "symbol": "SUNSHINE",
+   "name": "Sunshine Pictures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PANORAMA",
+   "name": "Panorama Studios International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    77.9,
+    29.5,
+    64.8,
+    183.1,
+    397.7
+   ],
+   "operating_profit": [
+    2.5,
+    1.5,
+    12.9,
+    20.0,
+    15.1
+   ],
+   "net_profit": [
+    2.0,
+    -0.4,
+    8.9,
+    13.6,
+    8.7
+   ],
+   "other_income": [
+    3.4,
+    0.8,
+    3.1,
+    2.1,
+    1.9
+   ],
+   "total_income": [
+    81.2,
+    30.3,
+    67.9,
+    185.2,
+    399.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 410.8,
+   "revenue_qoq_pct": 117.2,
+   "net_profit_yoy_pct": 324.5,
+   "op_margin_pct": [
+    3.2,
+    5.0,
+    19.9,
+    10.9,
+    3.8
+   ],
+   "revenue_text": [
+    "78",
+    "29",
+    "65",
+    "183",
+    "398"
+   ],
+   "net_profit_text": [
+    "2",
+    "−0",
+    "9",
+    "14",
+    "9"
+   ],
+   "other_income_text": [
+    "3",
+    "1",
+    "3",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "81",
+    "30",
+    "68",
+    "185",
+    "400"
+   ],
+   "total_income_yoy_pct": 391.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    83,
+    371,
+    440,
+    364,
+    308
+   ],
+   "net_profit_yearly": [
+    1,
+    37,
+    38,
+    42,
+    16
+   ],
+   "operating_profit_yearly": [
+    -4,
+    53,
+    61,
+    60,
+    24
+   ],
+   "op_margin_yearly_pct": [
+    -5.3,
+    14.3,
+    13.8,
+    16.5,
+    7.9
+   ],
+   "revenue_cagr_4y_pct": 38.9,
+   "ttm_net_profit": 30.76,
+   "pe_ttm": 57.54
+  },
+  {
+   "symbol": "MMWL",
+   "name": "Media Matrix Worldwide Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    386.2,
+    336.4,
+    300.7,
+    428.4,
+    667.4
+   ],
+   "operating_profit": [
+    6.3,
+    4.1,
+    5.4,
+    6.4,
+    11.2
+   ],
+   "net_profit": [
+    1.4,
+    1.5,
+    1.4,
+    2.7,
+    3.1
+   ],
+   "other_income": [
+    0.8,
+    1.4,
+    1.1,
+    2.2,
+    1.2
+   ],
+   "total_income": [
+    387.1,
+    337.8,
+    301.7,
+    430.6,
+    668.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 72.8,
+   "revenue_qoq_pct": 55.8,
+   "net_profit_yoy_pct": 114.7,
+   "op_margin_pct": [
+    1.6,
+    1.2,
+    1.8,
+    1.5,
+    1.7
+   ],
+   "revenue_text": [
+    "386",
+    "336",
+    "301",
+    "428",
+    "667"
+   ],
+   "net_profit_text": [
+    "1",
+    "2",
+    "1",
+    "3",
+    "3"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "387",
+    "338",
+    "302",
+    "431",
+    "669"
+   ],
+   "total_income_yoy_pct": 72.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    582,
+    947,
+    1415,
+    1887,
+    1257
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    5,
+    4,
+    6
+   ],
+   "operating_profit_yearly": [
+    3,
+    11,
+    14,
+    19,
+    21
+   ],
+   "op_margin_yearly_pct": [
+    0.5,
+    1.2,
+    1.0,
+    1.0,
+    1.6
+   ],
+   "revenue_cagr_4y_pct": 21.3,
+   "ttm_net_profit": 8.74,
+   "pe_ttm": 189.35
+  },
+  {
+   "symbol": "CONNPLEX",
+   "name": "Connplex Cinemas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2024"
+   ],
+   "revenue": [
+    41.5
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    9.6
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    26,
+    61,
+    97,
+    148
+   ],
+   "net_profit_yearly": [
+    2,
+    4,
+    19,
+    26
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    35
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    23.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532011",
+   "name": "Vashu Bhagnani Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.8,
+    8.9,
+    2.3,
+    2.5,
+    2.6
+   ],
+   "operating_profit": [
+    1.5,
+    3.7,
+    -5.1,
+    0.1,
+    1.7
+   ],
+   "net_profit": [
+    1.4,
+    3.1,
+    -2.3,
+    0.4,
+    2.0
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    2.7,
+    0.3,
+    0.5
+   ],
+   "total_income": [
+    1.8,
+    8.9,
+    5.0,
+    2.8,
+    3.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 46.9,
+   "revenue_qoq_pct": 3.2,
+   "net_profit_yoy_pct": 39.6,
+   "op_margin_pct": [
+    84.7,
+    41.7,
+    -219.5,
+    4.8,
+    64.6
+   ],
+   "revenue_text": [
+    "2",
+    "9",
+    "2",
+    "3",
+    "3"
+   ],
+   "net_profit_text": [
+    "1",
+    "3",
+    "−2",
+    "0",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "3",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "2",
+    "9",
+    "5",
+    "3",
+    "3"
+   ],
+   "total_income_yoy_pct": 74.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    25,
+    47,
+    58,
+    16,
+    14
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    8,
+    6,
+    3
+   ],
+   "operating_profit_yearly": [
+    3,
+    4,
+    12,
+    6,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    12.9,
+    7.7,
+    20.0,
+    36.0,
+    7.4
+   ],
+   "revenue_cagr_4y_pct": -12.4,
+   "ttm_net_profit": 3.14,
+   "pe_ttm": 116.1
+  },
+  {
+   "symbol": "CINELINE",
+   "name": "Cineline India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    62.0,
+    67.2,
+    62.2,
+    59.3,
+    70.7
+   ],
+   "operating_profit": [
+    12.8,
+    17.2,
+    13.8,
+    11.6,
+    15.7
+   ],
+   "net_profit": [
+    4.0,
+    6.2,
+    3.3,
+    -1.2,
+    7.3
+   ],
+   "other_income": [
+    2.3,
+    3.0,
+    1.3,
+    1.0,
+    5.0
+   ],
+   "total_income": [
+    64.3,
+    70.2,
+    63.5,
+    60.3,
+    75.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.1,
+   "revenue_qoq_pct": 19.3,
+   "net_profit_yoy_pct": 79.3,
+   "op_margin_pct": [
+    20.7,
+    25.6,
+    22.1,
+    19.5,
+    22.1
+   ],
+   "revenue_text": [
+    "62",
+    "67",
+    "62",
+    "59",
+    "71"
+   ],
+   "net_profit_text": [
+    "4",
+    "6",
+    "3",
+    "−1",
+    "7"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "1",
+    "1",
+    "5"
+   ],
+   "total_income_text": [
+    "64",
+    "70",
+    "64",
+    "60",
+    "76"
+   ],
+   "total_income_yoy_pct": 17.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    86,
+    190,
+    211,
+    237
+   ],
+   "net_profit_yearly": [
+    -7,
+    11,
+    -2,
+    -61,
+    12
+   ],
+   "operating_profit_yearly": [
+    3,
+    5,
+    41,
+    40,
+    49
+   ],
+   "op_margin_yearly_pct": [
+    26.3,
+    6.3,
+    21.7,
+    19.0,
+    20.9
+   ],
+   "revenue_cagr_4y_pct": 109.3,
+   "ttm_net_profit": 15.58,
+   "pe_ttm": 21.52
+  },
+  {
+   "symbol": "UFO",
+   "name": "UFO Moviez India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    110.8,
+    131.4,
+    133.2,
+    110.7,
+    129.4
+   ],
+   "operating_profit": [
+    21.3,
+    20.5,
+    17.2,
+    17.7,
+    20.8
+   ],
+   "net_profit": [
+    7.5,
+    6.4,
+    4.5,
+    5.6,
+    6.4
+   ],
+   "other_income": [
+    2.5,
+    2.5,
+    2.4,
+    3.6,
+    2.8
+   ],
+   "total_income": [
+    113.3,
+    133.9,
+    135.6,
+    114.3,
+    132.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.8,
+   "revenue_qoq_pct": 16.9,
+   "net_profit_yoy_pct": -14.8,
+   "op_margin_pct": [
+    19.2,
+    15.6,
+    12.9,
+    16.0,
+    16.1
+   ],
+   "revenue_text": [
+    "111",
+    "131",
+    "133",
+    "111",
+    "129"
+   ],
+   "net_profit_text": [
+    "8",
+    "6",
+    "4",
+    "6",
+    "6"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "2",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "113",
+    "134",
+    "136",
+    "114",
+    "132"
+   ],
+   "total_income_yoy_pct": 16.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    160,
+    396,
+    408,
+    422,
+    482
+   ],
+   "net_profit_yearly": [
+    -87,
+    -13,
+    16,
+    10,
+    25
+   ],
+   "operating_profit_yearly": [
+    -51,
+    32,
+    66,
+    57,
+    76
+   ],
+   "op_margin_yearly_pct": [
+    -31.8,
+    8.1,
+    16.1,
+    13.6,
+    15.7
+   ],
+   "revenue_cagr_4y_pct": 31.7,
+   "ttm_net_profit": 22.92,
+   "pe_ttm": 10.42
+  },
+  {
+   "symbol": "540151",
+   "name": "Diksat Transworld Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    33,
+    42,
+    19,
+    23,
+    2
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    1,
+    1,
+    -1
+   ],
+   "operating_profit_yearly": [
+    2,
+    3,
+    -2,
+    2,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    6.2,
+    7.1,
+    -12.1,
+    8.1,
+    -32.6
+   ],
+   "revenue_cagr_4y_pct": -51.6,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539115",
+   "name": "Alan Scott Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "TIPSFILMS",
+   "name": "Tips Films Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532380",
+   "name": "Baba Arts Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.5,
+    2.7,
+    5.2,
+    0.4,
+    0.0
+   ],
+   "operating_profit": [
+    0.3,
+    -0.1,
+    -0.4,
+    -0.2,
+    -0.2
+   ],
+   "net_profit": [
+    0.3,
+    0.1,
+    0.1,
+    0.1,
+    0.2
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    0.6,
+    0.4,
+    0.5
+   ],
+   "total_income": [
+    3.7,
+    2.9,
+    5.7,
+    0.4,
+    0.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -100.0,
+   "revenue_qoq_pct": -100.0,
+   "net_profit_yoy_pct": -48.6,
+   "op_margin_pct": [
+    9.3,
+    -4.9,
+    -8.3,
+    -59.0,
+    null
+   ],
+   "revenue_text": [
+    "4",
+    "3",
+    "5",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "3",
+    "6",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -87.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    18,
+    3,
+    11,
+    6,
+    15
+   ],
+   "net_profit_yearly": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    3,
+    0,
+    2,
+    1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    18.1,
+    12.9,
+    15.4,
+    12.5,
+    -0.6
+   ],
+   "revenue_cagr_4y_pct": -4.6,
+   "ttm_net_profit": 0.45,
+   "pe_ttm": 277.78
+  },
+  {
+   "symbol": "MUKTAARTS",
+   "name": "Mukta Arts Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VELS",
+   "name": "Vels Film International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    60,
+    69,
+    2
+   ],
+   "net_profit_yearly": [
+    1,
+    43,
+    -22
+   ],
+   "operating_profit_yearly": [
+    8,
+    0,
+    -15
+   ],
+   "op_margin_yearly_pct": [
+    13.6,
+    -0.5,
+    -971.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "EROSMEDIA",
+   "name": "Eros International Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9.9,
+    9.4,
+    5.9,
+    6.2,
+    4.8
+   ],
+   "operating_profit": [
+    -19.2,
+    -17.2,
+    -93.6,
+    -12.9,
+    -15.6
+   ],
+   "net_profit": [
+    -20.6,
+    -8.8,
+    -78.5,
+    -10.4,
+    -17.6
+   ],
+   "other_income": [
+    0.7,
+    13.5,
+    17.1,
+    4.8,
+    0.3
+   ],
+   "total_income": [
+    10.6,
+    22.9,
+    22.9,
+    11.1,
+    5.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -51.5,
+   "revenue_qoq_pct": -22.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -193.4,
+    -183.4,
+    -1593.9,
+    -207.2,
+    -323.3
+   ],
+   "revenue_text": [
+    "10",
+    "9",
+    "6",
+    "6",
+    "5"
+   ],
+   "net_profit_text": [
+    "−21",
+    "−9",
+    "−79",
+    "−10",
+    "−18"
+   ],
+   "other_income_text": [
+    "1",
+    "13",
+    "17",
+    "5",
+    "0"
+   ],
+   "total_income_text": [
+    "11",
+    "23",
+    "23",
+    "11",
+    "5"
+   ],
+   "total_income_yoy_pct": -51.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    373,
+    681,
+    140,
+    63,
+    29
+   ],
+   "net_profit_yearly": [
+    -8,
+    -117,
+    -415,
+    115,
+    -137
+   ],
+   "operating_profit_yearly": [
+    -32,
+    -120,
+    -421,
+    -123,
+    -158
+   ],
+   "op_margin_yearly_pct": [
+    -8.5,
+    -17.6,
+    -301.1,
+    -195.2,
+    -535.8
+   ],
+   "revenue_cagr_4y_pct": -47.0,
+   "ttm_net_profit": -115.33,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "523277",
+   "name": "Gv Films Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "revenue": [
+    2.2,
+    0.8,
+    0.3,
+    0.7,
+    0.5
+   ],
+   "operating_profit": [
+    -0.2,
+    0.3,
+    0.1,
+    0.3,
+    0.2
+   ],
+   "net_profit": [
+    -0.7,
+    -0.2,
+    -0.1,
+    -0.0,
+    -0.0
+   ],
+   "other_income": [
+    2.2,
+    0.8,
+    0.7,
+    0.7,
+    0.7
+   ],
+   "total_income": [
+    2.2,
+    1.6,
+    1.0,
+    1.4,
+    1.2
+   ],
+   "latest_quarter": "Mar 2026",
+   "revenue_yoy_pct": -76.7,
+   "revenue_qoq_pct": -21.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -7.8,
+    42.5,
+    40.0,
+    52.3,
+    47.1
+   ],
+   "revenue_text": [
+    "2",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "−1",
+    "−0",
+    "−0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "2",
+    "2",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": -42.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "net_profit_yearly": [
+    -1,
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    -1,
+    0,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    -27.2,
+    31.2,
+    -136.2,
+    1.5,
+    45.6
+   ],
+   "revenue_cagr_4y_pct": 29.2,
+   "ttm_net_profit": -0.33,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BAWEJA",
+   "name": "Baweja Studios Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    76,
+    69
+   ],
+   "net_profit_yearly": [
+    8,
+    6
+   ],
+   "operating_profit_yearly": [
+    null,
+    12
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    16.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532355",
+   "name": "Picturehouse Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    5.2,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "operating_profit": [
+    -0.6,
+    -0.4,
+    -0.5,
+    -0.5,
+    -0.3
+   ],
+   "net_profit": [
+    0.0,
+    0.4,
+    0.1,
+    0.1,
+    -0.0
+   ],
+   "other_income": [
+    4.9,
+    5.2,
+    4.9,
+    5.2,
+    4.9
+   ],
+   "total_income": [
+    4.9,
+    5.2,
+    4.9,
+    5.3,
+    4.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 300.0,
+   "revenue_qoq_pct": -60.0,
+   "net_profit_yoy_pct": -100.0,
+   "op_margin_pct": [
+    -5500.0,
+    -8.0,
+    -2350.0,
+    -500.0,
+    -650.0
+   ],
+   "revenue_text": [
+    "0",
+    "5",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "5",
+    "5",
+    "5",
+    "5",
+    "5"
+   ],
+   "total_income_text": [
+    "5",
+    "5",
+    "5",
+    "5",
+    "5"
+   ],
+   "total_income_yoy_pct": 0.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16,
+    16,
+    0,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    -71,
+    205,
+    -1,
+    2,
+    1
+   ],
+   "operating_profit_yearly": [
+    3,
+    -10,
+    -1,
+    -2,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    21.4,
+    -60.9,
+    -304.1,
+    -6333.3,
+    -6800.0
+   ],
+   "revenue_cagr_4y_pct": -79.2,
+   "ttm_net_profit": 0.57,
+   "pe_ttm": 58.49
+  },
+  {
+   "symbol": "PNC",
+   "name": "PNC Media & Entertainment Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "503685",
+   "name": "Mediaone Global Entertainment Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "511246",
+   "name": "Bombay Talkies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.0,
+    -0.1,
+    -0.0,
+    -0.1
+   ],
+   "net_profit": [
+    -0.1,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": -28.6,
+   "revenue_qoq_pct": 150.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -114.3,
+    -200.0,
+    -250.0,
+    -200.0,
+    -180.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -12.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -162.5,
+    -18.0,
+    -181.8,
+    -126.7,
+    -244.4
+   ],
+   "revenue_cagr_4y_pct": 3.0,
+   "ttm_net_profit": -0.16,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "511092",
+   "name": "Jmd Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "operating_profit": [
+    -0.0,
+    -0.0,
+    -0.1,
+    -0.1,
+    -0.0
+   ],
+   "net_profit": [
+    0.1,
+    0.1,
+    0.0,
+    0.2,
+    0.1
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "total_income": [
+    0.3,
+    0.3,
+    0.4,
+    0.3,
+    0.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -38.5,
+   "revenue_qoq_pct": 0.0,
+   "net_profit_yoy_pct": -46.7,
+   "op_margin_pct": [
+    -7.7,
+    -57.1,
+    -73.3,
+    -125.0,
+    -50.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -23.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2,
+    4,
+    6,
+    2,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    2,
+    2,
+    1,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -9.8,
+    36.3,
+    37.3,
+    18.5,
+    -38.3
+   ],
+   "revenue_cagr_4y_pct": -27.9,
+   "ttm_net_profit": 0.4,
+   "pe_ttm": 47.9
+  },
+  {
+   "symbol": "531512",
+   "name": "Orient Tradelink Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.0,
+    3.2,
+    3.7,
+    3.2,
+    2.1
+   ],
+   "operating_profit": [
+    -0.7,
+    -0.2,
+    -0.2,
+    0.3,
+    -0.1
+   ],
+   "net_profit": [
+    0.4,
+    0.4,
+    0.1,
+    0.1,
+    -0.3
+   ],
+   "other_income": [
+    1.4,
+    0.9,
+    0.5,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    4.3,
+    4.1,
+    4.2,
+    3.3,
+    2.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -29.2,
+   "revenue_qoq_pct": -35.7,
+   "net_profit_yoy_pct": -171.8,
+   "op_margin_pct": [
+    -23.1,
+    -7.6,
+    -5.6,
+    8.9,
+    -5.3
+   ],
+   "revenue_text": [
+    "3",
+    "3",
+    "4",
+    "3",
+    "2"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "4",
+    "4",
+    "3",
+    "2"
+   ],
+   "total_income_yoy_pct": -51.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11,
+    11,
+    9,
+    14,
+    15
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    1,
+    2,
+    2,
+    1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    9.0,
+    19.7,
+    18.2,
+    9.6,
+    -2.4
+   ],
+   "revenue_cagr_4y_pct": 6.2,
+   "ttm_net_profit": 0.28,
+   "pe_ttm": 53.21
+  },
+  {
+   "symbol": "542654",
+   "name": "V R Films & Studios Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.1,
+    3.1,
+    1.3,
+    0.7
+   ],
+   "operating_profit": [
+    0.5,
+    0.5,
+    -0.8,
+    -0.9
+   ],
+   "net_profit": [
+    0.1,
+    0.1,
+    -1.1,
+    -1.3
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    3.2,
+    3.2,
+    1.4,
+    0.8
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    12
+   ],
+   "net_profit_yearly": [
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    3,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    23.4,
+    23.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "535647",
+   "name": "Sdc Techmedia Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "38 listed companies; FinLit covers 1, worth ₹0.16 lakh Cr. PVR INOX's profit more than doubled to ₹263 Cr in Jul–Sep 2026, its biggest quarter ever, on dearer tickets. The median stock trades at 36.8× earnings and is up 56% in a year.",
+     "text": "Companies 38 1 with full data Total market value ₹15,865 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +148.9% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 36.8× Companies with a profit Median 1-year move +56.1% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 149%: average ticket prices rose 14% while footfalls rose 4%, in PVR INOX's biggest quarter ever.",
+     "text": "28 Oct PVR INOX : revenue ₹2,105 Cr (+16.9%); profit ₹263 Cr against ₹106 Cr. 28 Oct Average ticket price i rose about 14% to ₹298; footfalls rose 4%; advertising income ₹131 Cr (+4.3%)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make, distribute and show films, from studios to multiplex chains.",
+     "text": "PVR INOX is India's largest multiplex chain, with 1,797 screens in 114 cities at end-September 2026. It earns from tickets, food and drinks, and on-screen advertising; the average ticket price i and footfalls decide revenue. FinLit lists 38 companies here; only PVR INOX has full data. Cineline India has no sub-industry in FinLit. Who does what Company What it does PVR INOX Multiplex cinemas"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "PVR INOX is the only company here with FinLit data, so the table below sets out its quarter, with Cineline India, which FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Multiplex cinemas PVR INOX ₹0.16 lakh Cr +15.5% ₹263 Cr +148.9% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. PVR INOX, Jul–Sep 2026, and Cineline Measure or company Jul–Sep 2026 Change Notes Reported Revenue from operations ₹2,105 Cr +16.9% ₹1,800 Cr a year earlier 28 Oct Profit ₹263 Cr +149% ₹106 Cr a year earlier 28 Oct Average ticket price i ₹298 About +14% Footfalls +4% 28 Oct Advertising income ₹131 Cr +4.3% 28 Oct Screens 1,797 — 114 cities, India and Sri Lanka 30 Sep Cineline India Revenue +14.1% (FinLit) ₹7 Cr, +79.3% (FinLit) Cinemas; no sub-industry in FinLit FinLit Sources: PVR INOX results, 28 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "PVR INOX sold 4% more tickets in Jul–Sep 2026 at about 14% higher prices.",
+     "text": "Measure Latest Period What it tells you PVR INOX footfalls +4% Jul–Sep 2026 Audience demand Average ticket price i ₹298 (about +14%) Jul–Sep 2026 Pricing power PVR INOX revenue ₹2,105 Cr (+16.9%) Jul–Sep 2026 A record quarter PVR INOX advertising ₹131 Cr (+4.3%) Jul–Sep 2026 Brand spending PVR INOX screens 1,797 Sep 2026 Capacity Source: PVR INOX results, 28 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Cinemas earn from tickets, food and drinks and ads; the average ticket price i , spend per head on food and occupancy decide profit, and rent is largely fixed. Operating margin was 36.5% against 33.6%.",
+     "text": "Tickets. Revenue is shared with film distributors. Food and drinks. High-margin, grows with footfalls. Advertising. On-screen ads before films. Rent. Fixed, so full halls drive profit."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a cinema company",
+     "lead": "Read footfalls, ticket price, food spend per head and occupancy first; the film slate drives quarters.",
+     "text": "Check What it tells you Footfalls Demand Average ticket price i Pricing Food spend per head Margins Occupancy Fixed-cost cover Screen additions Growth Median P/E here is 36.8×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 5.6% below its high and moved +33.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −5.6% Latest price Median 3-month move +33.1% Weekly closes Value-weighted 3 months +33.1% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can price keep rising faster than footfalls? PVR INOX's ticket prices rose about 14% in Jul–Sep 2026 while footfalls rose 4%.",
+     "text": "Supporting Pressuring Record quarter Footfalls only +4% Strong film slate Streaming competition New screens Rent costs What would answer it: footfalls and occupancy in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 15.5% and net profit rose 148.9%. Profit grew at 1 of 1; the median company's sales grew 15.5%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +15.5% ₹2,105 Cr combined Operating profit +25.8% Margin 36.5% (was 33.6%) Net profit +148.9% ₹263 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY PVR INOX ₹2,105 Cr +15.5% +25.8% 36.5% ₹263 Cr +148.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "PVR INOX is the largest at ₹15,865 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year PVR INOX Multiplex cinemas 15,865 36.8× 2.4% +15.5% +56.1% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 19.6% (−1.51 pts in a year) and domestic institutions 34.2% (−0.36 pts); promoters hold 27.6%.",
+     "text": "Foreign institutions 19.6% −1.51 pts in a year Domestic institutions 34.2% −0.36 pts in a year Promoters 27.6% +0.07 pts in a year Company Promoter Change Foreign Change Domestic Change PVR INOX 27.60% +0.07 pts 19.65% −1.51 pts 34.16% −0.36 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Film certification, GST on tickets and local rules shape cinemas.",
+     "text": "Rule What it does Source Film policy Certification and film promotion. Ministry of Information and Broadcasting Prices Monthly CPI. MoSPI Trade Film exports and imports. Ministry of Commerce Standards Safety standards for venues. BIS"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A weak film slate, streaming and rent costs would show first.",
+     "text": "Risk The number that would show it early Film slate Footfalls Streaming Audience habits Rent Margins Ticket price resistance Volumes"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 38 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did PVR INOX do in Jul–Sep 2026? Revenue +16.9% to ₹2,105 Cr; profit ₹263 Cr against ₹106 Cr; its biggest quarter ever. Why did profit jump? Average ticket prices rose about 14% to ₹298 while costs grew more slowly. How many screens does PVR INOX have? 1,797 in 114 cities at end-September 2026."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Information and Broadcasting MoSPI PVR INOX, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +15.5%, profit +148.9%. Source: FinLit. PVR INOX. Profit ₹263 Cr, +149%. Source: PVR INOX. Tickets. Average price ₹298, about +14%. Source: PVR INOX. Screens. 1,797. Source: PVR INOX. Valuation. Median P/E 36.8×; median one-year return +56.1%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +15.5%, operating profit +25.8%, net profit +148.9% on a year earlier, across 1 companies; operating margin 36.5% against 33.6%.",
+     "text": "Revenue ₹2,105 Cr +15.5% YoY Operating profit ₹769 Cr +25.8% YoY Operating margin 36.5% was 33.6% Net profit ₹263 Cr +148.9% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +29.8% and operating profit +45.6%. FinLit quarterly results data. Figures cover 1 company of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 36.8×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year PVR INOX 15,865 36.8× 2.23× 6.4× 2.4% 9.7% 0.07 31.5% 88.4% +56.1% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹6,646 Cr of annual revenue. PVR INOX sells the most (100%).",
+     "text": "PVR INOX competes with Cinépolis, Miraj, single screens and streaming apps for viewers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr PVR INOX 6,646 100.0% 177 2.7% 9.7% 88.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 149%: the film slate, ticket prices, food spend and occupancy drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Film slate Hindi, regional, Hollywood Strong Ticket price i Pricing About +14% Food and drinks Spend per head Higher Occupancy Footfalls +4%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "PVR INOX plans about 90–100 new screens in FY27.",
+     "text": "Company What management said When PVR INOX About 90–100 gross screen openings in FY27. Results call, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 36.8×, median P/B 2.23×, median EV/EBITDA 6.4×. Lowest P/B: PVR INOX (2.23×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield PVR INOX 36.8× 2.23× 6.4× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 19.6% (−1.51 pts in a year) and domestic institutions 34.2% (−0.36 pts); promoters hold 27.6%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change PVR INOX 27.60% +0.07 pts 19.65% −1.51 pts 34.16% −0.36 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; PVR INOX holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year PVR INOX 15,865 100.0% ₹6,646 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +33.1%; over a year +56.1%, against +56.1% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high PVR INOX +4.0% +33.1% +56.1% −5.6% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "PVR INOX ₹15,865 Cr Multiplex cinemas Jul–Sep 2026: revenue ₹2,105 Cr ( +15.5% ), operating profit ₹769 Cr ( +25.8% ), net profit ₹263 Cr ( +148.9% ). P/E 36.8×, ROE 2.4%, debt/equity 0.07, 1 year +56.1% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A weak film slate, streaming and rent costs would show first.",
+     "text": "Risk Most exposed Why Film slate Companies here Footfalls Streaming Companies here Audience habits Rent Companies here Margins Ticket price resistance Companies here Volumes"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Growth depends on the film slate and new screens.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Exhibition Film slate Flops Footfalls Food and drinks Spend per head Pricing Margins Advertising Brands Ad cycle Revenue Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did PVR INOX do in Jul–Sep 2026? Revenue +16.9% to ₹2,105 Cr; profit ₹263 Cr against ₹106 Cr; its biggest quarter ever. Why did profit jump? Average ticket prices rose about 14% to ₹298 while costs grew more slowly. How many screens does PVR INOX have? 1,797 in 114 cities at end-September 2026."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Average ticket price Total ticket revenue divided by the number of tickets sold; it rises with premium seats and blockbuster pricing."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Information and Broadcasting MoSPI PVR INOX, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
