@@ -1,0 +1,736 @@
+{
+ "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "vecv",
+   "name": "VE Commercial Vehicles Ltd",
+   "cin": null,
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Eicher Motors Ltd (54.4%) and AB Volvo, Sweden (45.6%)",
+   "what": "A joint venture of Eicher Motors and AB Volvo that makes Eicher trucks and buses from 3 to 55 tonnes and sells Volvo trucks and buses in India.",
+   "aliases": [
+    "VECV",
+    "Eicher Trucks and Buses"
+   ],
+   "site": null
+  },
+  {
+   "key": "dicv",
+   "name": "Daimler India Commercial Vehicles Private Limited",
+   "cin": null,
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Daimler Truck AG (Germany)",
+   "what": "Makes and sells BharatBenz trucks and buses in India from its plant at Oragadam near Chennai, and exports under Daimler's Fuso brand.",
+   "aliases": [
+    "Daimler India Commercial Vehicles",
+    "DICV",
+    "BharatBenz"
+   ],
+   "site": null
+  },
+  {
+   "key": "piaggio",
+   "name": "Piaggio Vehicles Private Limited",
+   "cin": null,
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Piaggio & C. (Italy)",
+   "what": "Makes three-wheeler goods and passenger carriers, Vespa and Aprilia scooters and small four-wheel cargo vehicles at Baramati, Maharashtra.",
+   "aliases": [
+    "Piaggio Vehicles",
+    "Piaggio India"
+   ],
+   "site": null
+  },
+  {
+   "key": "mlmm",
+   "name": "Mahindra Last Mile Mobility Ltd",
+   "cin": null,
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Mahindra & Mahindra Ltd",
+   "what": "Mahindra's subsidiary for three-wheelers and small electric cargo vehicles used for last-mile delivery and passenger trips.",
+   "aliases": [
+    "Mahindra Last Mile Mobility"
+   ],
+   "site": null
+  },
+  {
+   "key": "switch",
+   "name": "Switch Mobility Automotive Ltd",
+   "cin": null,
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Ashok Leyland Ltd",
+   "what": "Ashok Leyland's electric bus and electric light commercial vehicle subsidiary; its results are inside Ashok Leyland's consolidated results.",
+   "aliases": [
+    "Switch Mobility"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "vecv",
+   "measure": "revenue",
+   "label": "Operating income (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 27076.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 4,
+   "quote": "Operating income 23,548.2 27,076.6"
+  },
+  {
+   "company": "vecv",
+   "measure": "revenue",
+   "label": "Operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 23548.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 4,
+   "quote": "Operating income 23,548.2 27,076.6"
+  },
+  {
+   "company": "vecv",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1466.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 4,
+   "quote": "PAT 1,286.4 1,466.6"
+  },
+  {
+   "company": "vecv",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1286.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 4,
+   "quote": "PAT 1,286.4 1,466.6"
+  },
+  {
+   "company": "vecv",
+   "measure": "op_margin",
+   "label": "Operating profit (OPBDIT) as a share of operating income",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 9.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 4,
+   "quote": "OPBDIT/OI 8.6% 9.2%"
+  },
+  {
+   "company": "vecv",
+   "measure": "market_share_domestic",
+   "label": "Share of the overall domestic commercial vehicle market",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8.7,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 1,
+   "quote": "with a market share of around 8.7%*1 in FY2026 in the overall domestic CV market"
+  },
+  {
+   "company": "vecv",
+   "measure": "market_share_hd",
+   "label": "Share of heavy-duty trucks (above 16 tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 13.8,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 2,
+   "quote": "In the heavy-duty (HD) truck segment (>16T), however, its market share remains relatively low (approx. 13.8% in FY2025)"
+  },
+  {
+   "company": "vecv",
+   "measure": "capacity",
+   "label": "Commercial vehicle production capacity a year (Pithampur and Bhopal)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 130000,
+   "unit": "units a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 4,
+   "quote": "have a combined production capacity of around 1,30,000 units p.a."
+  },
+  {
+   "company": "vecv",
+   "measure": "cash",
+   "label": "Unencumbered cash and liquid investments",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 4239.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 3,
+   "quote": "unencumbered cash balances of Rs. 4,239.8 crore as on March 31, 2026"
+  },
+  {
+   "company": "vecv",
+   "measure": "retail_registrations",
+   "label": "Commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 7880,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "VE COMMERCIAL VEHICLES LTD 7,880 7.90% 7,400 7.67%"
+  },
+  {
+   "company": "dicv",
+   "measure": "revenue",
+   "label": "Revenue (CRISIL adjusted)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 11931,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DaimlerIndiaCommercialVehiclesPrivateLimited_September%2018_%202025_RR_376008.html",
+   "page": null,
+   "quote": "Revenue Rs crore 11931 10673"
+  },
+  {
+   "company": "dicv",
+   "measure": "net_profit",
+   "label": "Profit after tax (CRISIL adjusted)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1787,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DaimlerIndiaCommercialVehiclesPrivateLimited_September%2018_%202025_RR_376008.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 1787 221"
+  },
+  {
+   "company": "dicv",
+   "measure": "capacity",
+   "label": "Initial annual capacity of the Oragadam plant (expandable to about 1,00,000 on three shifts)",
+   "period": "Jul 2012",
+   "period_end": "2012-07-31",
+   "value": 36000,
+   "unit": "units a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DaimlerIndiaCommercialVehiclesPrivateLimited_September%2018_%202025_RR_376008.html",
+   "page": null,
+   "quote": "commenced commercial production from July 2012 with initial annual capacity of 36,000 units (expandable to around 100,000 units on a three-shift basis)"
+  },
+  {
+   "company": "dicv",
+   "measure": "retail_registrations",
+   "label": "Commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1957,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "DAIMLER INDIA COMMERCIAL VEHICLES PVT. LTD 1,957 1.96% 1,670 1.73%"
+  },
+  {
+   "company": "piaggio",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3701,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PiaggioVehiclesPrivateLimited_August%2019_%202025_RR_376108.html",
+   "page": null,
+   "quote": "Operating income Rs crore 3701 3560"
+  },
+  {
+   "company": "piaggio",
+   "measure": "net_profit",
+   "label": "Adjusted profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 256,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PiaggioVehiclesPrivateLimited_August%2019_%202025_RR_376108.html",
+   "page": null,
+   "quote": "Adjusted profit after tax (PAT) Rs crore 256 108"
+  },
+  {
+   "company": "piaggio",
+   "measure": "capacity",
+   "label": "Three-wheeler capacity a year at Baramati",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 339600,
+   "unit": "units a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PiaggioVehiclesPrivateLimited_August%2019_%202025_RR_376108.html",
+   "page": null,
+   "quote": "PVPL's plant in Baramati has capacity to manufacture 339600 units of three wheelers and 180,000 two wheelers per annum as on March 31,2025"
+  },
+  {
+   "company": "piaggio",
+   "measure": "retail_registrations",
+   "label": "Three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 8811,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "PIAGGIO VEHICLES PVT LTD 8,811 6.86% 9,536 6.93%"
+  },
+  {
+   "company": "mlmm",
+   "measure": "retail_registrations",
+   "label": "Three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 14714,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "MAHINDRA LAST MILE MOBILITY LTD 14,714 11.46% 11,454 8.32%"
+  },
+  {
+   "company": "mlmm",
+   "measure": "retail_registrations_cv",
+   "label": "Commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 2211,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "MAHINDRA LAST MILE MOBILITY LTD 2,211 2.22% 2,203 2.28%"
+  },
+  {
+   "company": "switch",
+   "measure": "retail_registrations",
+   "label": "Commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 218,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "SWITCH MOBILITY AUTOMOTIVE LTD 218 0.22% 125 0.13%"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "retail_cv",
+   "label": "Commercial vehicles registered (retail), all India, month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 99769,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "CV 99,769 1,15,140 96,424 -13.35% 3.47%"
+  },
+  {
+   "measure": "retail_cv_prev_year",
+   "label": "Commercial vehicles registered (retail), all India, Nov 2025",
+   "period": "Nov 2025",
+   "value": 96424,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "CV 99,769 1,15,140 96,424 -13.35% 3.47%"
+  },
+  {
+   "measure": "retail_cv_prev_month",
+   "label": "Commercial vehicles registered (retail), all India, Oct 2026",
+   "period": "Oct 2026",
+   "value": 115140,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "CV 99,769 1,15,140 96,424 -13.35% 3.47%"
+  },
+  {
+   "measure": "retail_lcv",
+   "label": "Light commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 61071,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "LCV 61,071 69,148 59,264 -11.68% 3.05%"
+  },
+  {
+   "measure": "retail_mcv",
+   "label": "Medium commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 7627,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "MCV 7,627 9,042 7,440 -15.65% 2.51%"
+  },
+  {
+   "measure": "retail_hcv",
+   "label": "Heavy commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 31020,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "HCV 31,020 36,879 29,640 -15.89% 4.66%"
+  },
+  {
+   "measure": "retail_cv_ytd",
+   "label": "Commercial vehicles registered (retail), Apr-Nov, FY27 against FY26",
+   "period": "Apr-Nov 2026",
+   "value": 804222,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "CV 8,04,222 6,90,748 16.43%"
+  },
+  {
+   "measure": "retail_3w_ytd",
+   "label": "Three-wheelers registered (retail), Apr-Nov, FY27 against FY26",
+   "period": "Apr-Nov 2026",
+   "value": 1022989,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "3W 10,22,989 9,24,262 10.68%"
+  },
+  {
+   "measure": "retail_3w",
+   "label": "Three-wheelers registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 128376,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "3W 1,28,376 1,41,420 1,37,669 -9.22% -6.75%"
+  },
+  {
+   "measure": "retail_3w_goods",
+   "label": "Goods three-wheelers registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 18686,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "THREE-WHEELER (GOODS) 18,686 20,215 14,077 -7.56% 32.74%"
+  },
+  {
+   "measure": "retail_3w_passenger",
+   "label": "Passenger three-wheelers registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 80380,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "(PASSENGER) 80,380 86,582 66,473 -7.16% 20.92%"
+  },
+  {
+   "measure": "retail_erickshaw",
+   "label": "Passenger e-rickshaws registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 23152,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "E-RICKSHAW(P) 23,152 27,532 48,826 -15.91% -52.58%"
+  },
+  {
+   "measure": "cv_ev_share",
+   "label": "Electric share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 4.08,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "EV 4.08% 4.29% 1.83%"
+  },
+  {
+   "measure": "cv_cng_share",
+   "label": "CNG/LPG share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 10.87,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "CNG/LPG 10.87% 11.31% 11.53%"
+  },
+  {
+   "measure": "cv_diesel_share",
+   "label": "Diesel share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 82.1,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "Diesel 82.10% 81.40% 82.59%"
+  },
+  {
+   "measure": "3w_ev_share",
+   "label": "Electric share of three-wheeler registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 63.91,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "EV 63.91% 62.63% 61.14%"
+  },
+  {
+   "measure": "cv_rural_yoy",
+   "label": "Rural commercial vehicle registrations, change (MoM, YoY), %",
+   "period": "Nov 2026",
+   "value": 5.41,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 6,
+   "quote": "Rural -10.38% 5.41%"
+  },
+  {
+   "measure": "cv_urban_yoy",
+   "label": "Urban commercial vehicle registrations, change (MoM, YoY), %",
+   "period": "Nov 2026",
+   "value": 1.78,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 6,
+   "quote": "Urban -15.86% 1.78%"
+  },
+  {
+   "measure": "dealer_survey_growth",
+   "label": "Share of FADA dealers expecting growth in December 2026, %",
+   "period": "Nov 2026",
+   "value": 40.09,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 3,
+   "quote": "40.09% of dealers expect growth in December, 41.85% expect flat sales and"
+  },
+  {
+   "measure": "repo_rate_cited",
+   "label": "Repo rate, as cited by FADA in its November 2026 release, %",
+   "period": "early Dec 2026",
+   "value": 6.0,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 3,
+   "quote": "The Reserve Bank has raised the repo rate by a further 50 basis points to 6.00% in early December"
+  },
+  {
+   "measure": "rto_coverage",
+   "label": "RTOs covered by the retail data",
+   "period": "Nov 2026",
+   "value": 1469,
+   "unit": "RTOs",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 7,
+   "quote": "has been gathered from 1,469 out of 1,470 RTOs"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Tata Motors commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "value": 33367,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "TATA MOTORS LTD 33,367 33.44% 33,392 34.63%",
+   "symbol": "TMCV"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Ashok Leyland group commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "value": 17768,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "ASHOK LEYLAND LTD 17,768 17.81% 16,440 17.05%",
+   "symbol": "ASHOKLEY"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Ashok Leyland's own brand commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "value": 17550,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "ASHOK LEYLAND LTD 17,550 17.59% 16,315 16.92%",
+   "symbol": "ASHOKLEY"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "SML Mahindra commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "value": 934,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "SML MAHINDRA LTD 934 0.94% 949 0.98%",
+   "symbol": "SMLMAH"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Mahindra & Mahindra group commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 29901,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "MAHINDRA & MAHINDRA LIMITED 29,901 29.97% 29,086 30.16%",
+   "symbol": "M&M"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Maruti Suzuki commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 4013,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "MARUTI SUZUKI INDIA LTD 4,013 4.02% 4,640 4.81%",
+   "symbol": "MARUTI"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Force Motors commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 1800,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "FORCE MOTORS LIMITED 1,800 1.80% 1,564 1.62%",
+   "symbol": "FORCEMOT"
+  },
+  {
+   "measure": "retail_cv_others",
+   "label": "Other commercial vehicle makers (each below 1% share) registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "value": 2149,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "Others 2,149 2.15% 1,283 1.33%"
+  },
+  {
+   "measure": "retail_3w_company",
+   "label": "Atul Auto three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "value": 3320,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "ATUL AUTO LTD 3,320 2.59% 3,522 2.56%",
+   "symbol": "ATULAUTO"
+  },
+  {
+   "measure": "retail_3w_company",
+   "label": "Bajaj Auto three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 45839,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "BAJAJ AUTO LTD 45,839 35.71% 47,198 34.28%",
+   "symbol": "BAJAJ-AUTO"
+  },
+  {
+   "measure": "retail_3w_company",
+   "label": "TVS Motor three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 8048,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "TVS MOTOR COMPANY LTD 8,048 6.27% 5,599 4.07%",
+   "symbol": "TVSMOTOR"
+  },
+  {
+   "measure": "retail_3w_others",
+   "label": "Other three-wheeler makers including EV (each below 1% share) registered (retail), Nov 2026 with share, Nov 2025 with share",
+   "period": "Nov 2026",
+   "value": 39140,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "Others including EV 39,140 30.49% 49,581 36.01%"
+  }
+ ]
+}

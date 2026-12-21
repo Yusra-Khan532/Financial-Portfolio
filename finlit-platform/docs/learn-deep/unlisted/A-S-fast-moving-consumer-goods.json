@@ -1,6 +1,6 @@
 {
  "doc_id": "A-S-fast-moving-consumer-goods",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "mother_dairy",
@@ -34,27 +34,59 @@
     "Hindustan Coca-Cola Beverages Pvt Ltd",
     "HCCB"
    ],
-   "site": "hindustancoca-cola.com"
+   "site": null
+  },
+  {
+   "key": "haldiram",
+   "name": "Haldiram Snacks Food",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The maker of Haldiram's namkeen, sweets and packaged foods, which started operations in FY2025; its promoters are third-generation entrepreneurs.",
+   "aliases": [
+    "Haldiram Snacks Food Private Limited",
+    "HSFPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ds_group",
+   "name": "Dharampal Satyapal",
+   "cin": null,
+   "basic_industry": "Other Food Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The largest company of the Dharampal Satyapal (DS) group, selling pan masala (Rajnigandha), perfumery, dairy products and hospitality.",
+   "aliases": [
+    "Dharampal Satyapal Limited",
+    "DS Group"
+   ],
+   "site": null
   },
   {
    "key": "parle_agro",
    "name": "Parle Agro",
-   "cin": "U15130MH1985PTC038459",
+   "cin": null,
    "basic_industry": "Other Beverages",
    "ownership": [
     "private"
    ],
    "parent": null,
-   "what": "A family-owned maker of ready-to-serve drinks such as Frooti, Appy and Appy Fizz, and of packaged drinking water.",
+   "what": "A family-owned maker of ready-to-serve drinks such as Frooti, Appy and Appy Fizz, and of packaged drinking water, with 10 plants across India.",
    "aliases": [
     "Parle Agro Private Limited"
    ],
-   "site": "parleagro.com"
+   "site": null
   },
   {
    "key": "rspl",
    "name": "RSPL",
-   "cin": "U15111UP1988PLC009771",
+   "cin": null,
    "basic_industry": "Household Products",
    "ownership": [
     "private"
@@ -65,7 +97,7 @@
     "RSPL Limited",
     "Ghadi"
    ],
-   "site": "rsplgroup.com"
+   "site": null
   },
   {
    "key": "gtppl",
@@ -140,54 +172,158 @@
   {
    "company": "hccb",
    "measure": "revenue",
-   "label": "Revenue from operations, restated consolidated, of its parent Hindustan Coca-Cola Holdings, whose business is HCCB (draft red herring prospectus, ₹ million: ₹12,751.29 Cr)",
+   "label": "Revenue (Crisil)",
    "period": "FY2025",
    "period_end": "2025-03-31",
-   "value": 127512.93,
-   "unit": "rupees million",
-   "source_kind": "offer_document",
-   "link": "https://media.hindustancoca-cola.com/Hindustan_Coca_Cola_Holdings_Limited_DRHP_763c4d7243.pdf",
-   "page": 75,
-   "quote": "Revenue from operations 43,101.70 36,882.62 115,485.79 127,512.93 140,215.45"
+   "value": 12751,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JubilantBeveragesLimited_May%2007_%202026_RR_369534.html",
+   "page": null,
+   "quote": "For fiscal 2025, HCCB registered revenue of Rs 12,751 crore (Rs 14,022 crore in fiscal 2024)"
   },
   {
    "company": "hccb",
    "measure": "revenue",
-   "label": "Revenue from operations, restated consolidated, of its parent Hindustan Coca-Cola Holdings, whose business is HCCB (draft red herring prospectus, ₹ million: ₹14,021.55 Cr)",
+   "label": "Revenue (Crisil)",
    "period": "FY2024",
    "period_end": "2024-03-31",
-   "value": 140215.45,
-   "unit": "rupees million",
-   "source_kind": "offer_document",
-   "link": "https://media.hindustancoca-cola.com/Hindustan_Coca_Cola_Holdings_Limited_DRHP_763c4d7243.pdf",
-   "page": 75,
-   "quote": "Revenue from operations 43,101.70 36,882.62 115,485.79 127,512.93 140,215.45"
+   "value": 14022,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JubilantBeveragesLimited_May%2007_%202026_RR_369534.html",
+   "page": null,
+   "quote": "For fiscal 2025, HCCB registered revenue of Rs 12,751 crore (Rs 14,022 crore in fiscal 2024)"
+  },
+  {
+   "company": "haldiram",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 12977,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "The scale of operations has increased to ~ Rs 12977 crores in fiscal 2025"
+  },
+  {
+   "company": "haldiram",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1195,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs. Crore 1195 NA"
+  },
+  {
+   "company": "haldiram",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "Apr–Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 7762,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "7,762 crores in H1-FY26 with operating margins of ~19%"
+  },
+  {
+   "company": "ds_group",
+   "measure": "revenue",
+   "label": "Revenue, Crisil-adjusted",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 5607,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DharampalSatyapalLimited_December%2023_%202025_RR_385330.html",
+   "page": null,
+   "quote": "Revenue Rs crore 5607 5308"
+  },
+  {
+   "company": "ds_group",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 316,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DharampalSatyapalLimited_December%2023_%202025_RR_385330.html",
+   "page": null,
+   "quote": "Reported PAT Rs crore 316 927"
   },
   {
    "company": "parle_agro",
    "measure": "revenue",
-   "label": "Turnover, year (as defined in the Companies Act, 2013; form MGT-7 for FY24, filed with the MCA and posted on its own site; the form's TOT_TURNOVER field, in rupees: ₹3,087.93 Cr)",
-   "period": "FY2024",
-   "period_end": "2024-03-31",
-   "value": 30879254000,
-   "unit": "rupees",
-   "source_kind": "mca_master",
-   "link": "https://www.parleagro.com/Annual%20Return%202023-24-2.pdf",
+   "label": "Revenue (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 3497,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
    "page": null,
-   "quote": "TOT_TURNOVER 30879254000.00000000"
+   "quote": "Revenue Rs crore 3497 3329"
+  },
+  {
+   "company": "parle_agro",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 115,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 115 22"
   },
   {
    "company": "rspl",
    "measure": "revenue",
-   "label": "Turnover, year (as defined in the Companies Act, 2013; form MGT-7 for FY25, filed with the MCA and posted on its own site, in rupees: ₹4,218.51 Cr)",
+   "label": "Operating income (Crisil)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 4168,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSPLLIMITED_September%2023_%202026_RR_405835.html",
+   "page": null,
+   "quote": "with revenue and Ebitda declining to Rs 4,168 crore and Rs 540 crore, respectively, in fiscal 2026"
+  },
+  {
+   "company": "rspl",
+   "measure": "revenue",
+   "label": "Operating income (Crisil)",
    "period": "FY2025",
    "period_end": "2025-03-31",
-   "value": 42185108000,
-   "unit": "rupees",
-   "source_kind": "mca_master",
-   "link": "https://www.rsplgroup.com/pdf/Annual_Return_2025.pdf",
-   "page": 9,
-   "quote": "Turnover 42185108000"
+   "value": 4543,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSPLLIMITED_September%2023_%202026_RR_405835.html",
+   "page": null,
+   "quote": "from Rs 4,543 crore and Rs 594 crore, respectively, in fiscal 2025"
+  },
+  {
+   "company": "rspl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 247,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSPLLIMITED_September%2023_%202026_RR_405835.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 247 240"
   },
   {
    "company": "gtppl",
