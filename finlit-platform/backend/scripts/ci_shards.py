@@ -12,7 +12,7 @@ Rerun one shard's files locally (from finlit-platform/backend):
 Other commands:
 
     python scripts/ci_shards.py plan                     # every shard's planned seconds and file count
-    python scripts/ci_shards.py merge timings-*.json     # refresh tests/ci_timings.json from the per-shard files CI uploads
+    python scripts/ci_shards.py merge timings-*.json     # fold one CI run's per-shard files into tests/ci_timings.json (an average with the kept times)
 
 Each CI shard writes its per-file seconds (PYTEST_FILE_TIMINGS, see tests/conftest.py) and uploads them as the artifact "backend-timings-<shard>";
 download the four from a green run on main, run `merge`, and commit the timings file when the shards drift apart.
@@ -62,12 +62,16 @@ def planned_seconds(files: list[str], timings: dict[str, float]) -> float:
     return sum(timings.get(f, fallback) for f in files)
 
 
-def merge(paths: list[str], files: list[str], old: dict[str, float]) -> dict[str, float]:
-    """New measurements replace old ones; a file not measured this time keeps its old time; a file that no longer exists is dropped."""
+def merge(paths: list[str], files: list[str], old: dict[str, float], weight: float = 0.5) -> dict[str, float]:
+    """A file's new time is the average of its kept time and this run's (`weight` is this run's share), because one CI run is noisy: the same heavy
+    file took up to 140 s more or less from one run to the next on 21 Dec 2026, by the runner and by which files shared its process. A file measured
+    for the first time takes this run's time; a file not measured this time keeps its old time; a file that no longer exists is dropped."""
     fresh: dict[str, float] = {}
     for p in paths:
         fresh.update(json.loads(Path(p).read_text()))
-    merged = {**old, **fresh}
+    merged = dict(old)
+    for f, sec in fresh.items():
+        merged[f] = (1 - weight) * old[f] + weight * sec if f in old else sec
     return {f: round(merged[f], 1) for f in files if f in merged}
 
 

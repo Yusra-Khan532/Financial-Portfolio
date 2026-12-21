@@ -1,0 +1,1452 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--entertainment--digital-entertainment",
+ "industry": "Entertainment",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T16:13:28+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Digital Entertainment",
+  "column": "basic_industry",
+  "value": "Digital Entertainment",
+  "industry": "Entertainment",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Digital%20Entertainment answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-media-entertainment-publication--entertainment--digital-entertainment",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "playsimple",
+    "name": "Playsimple Games Limited",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "foreign_owned",
+     "ipo_candidate"
+    ],
+    "parent": "MTGx Gaming Holding AB 97.53% and Modern Times Group MTG AB (publ), a company listed in Sweden, 2.47% (draft red herring prospectus filed with SEBI, Apr 2026)",
+    "what": "A mobile games company based in India that owns and operates 30 live casual mobile games, across five categories (search, crossword, anagram, other word games and non-word puzzles) such as Word Search Explorer, free to play and paid for mainly by in-app advertising (its draft red herring prospectus).",
+    "aliases": [
+     "Playsimple",
+     "PlaySimple Games"
+    ],
+    "site": null
+   },
+   {
+    "key": "jiostar",
+    "name": "JioStar India Private Limited",
+    "cin": null,
+    "basic_industry": "TV Broadcasting & Software Production",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "Reliance Industries (16.55% directly, 46.61% through Studio 18, which Network18 Media & Investments owns 13.54% of); The Walt Disney Company 36.84% (Crisil Ratings, 24 Apr 2026)",
+    "what": "Television broadcasting, digital streaming (JioHotstar), movie production and distribution, and sports and events, with over 120 TV channels including Star Plus, Star GOLD, Star Sports, Colors and Sports 18 (Crisil Ratings).",
+    "aliases": [
+     "JioStar",
+     "Star India"
+    ],
+    "site": null
+   },
+   {
+    "key": "fusebox",
+    "name": "Fusebox Games Ltd",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Nazara Technologies (listed, in this sub-industry); its figures are from the parent's Annual Report 2025-26 and sit inside Nazara's consolidated results (100% held)",
+    "what": "A studio of narrative games based on reality TV shows, led by Love Island, Big Brother and Bigg Boss (Nazara Technologies annual report 2025-26).",
+    "aliases": [
+     "Fusebox",
+     "Fusebox Games"
+    ],
+    "site": "nazara.com"
+   },
+   {
+    "key": "curve",
+    "name": "Curve Games",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Nazara Technologies (listed, in this sub-industry); its figures are from the parent's Annual Report 2025-26 and sit inside Nazara's consolidated results",
+    "what": "Nazara's PC and console publishing arm, with titles such as Human: Fall Flat and Wobbly Life (Nazara Technologies annual report 2025-26).",
+    "aliases": [
+     "Curve Digital Entertainment"
+    ],
+    "site": "nazara.com"
+   },
+   {
+    "key": "kiddopia",
+    "name": "Kiddopia Inc.",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Nazara Technologies (listed, in this sub-industry); its figures are from the parent's Annual Report 2025-26 and sit inside Nazara's consolidated results (100% held)",
+    "what": "A subscription app of gamified early learning content for children (Nazara Technologies annual report 2025-26).",
+    "aliases": [
+     "Kiddopia"
+    ],
+    "site": "nazara.com"
+   },
+   {
+    "key": "wildworks",
+    "name": "WildWorks Inc.",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Nazara Technologies (listed, in this sub-industry); its figures are from the parent's Annual Report 2025-26 and sit inside Nazara's consolidated results (100% held)",
+    "what": "The maker of the Animal Jam game for children, part of Nazara's kids gaming portfolio (Nazara Technologies annual report 2025-26).",
+    "aliases": [
+     "Animal Jam",
+     "WildWorks"
+    ],
+    "site": "nazara.com"
+   },
+   {
+    "key": "absolute",
+    "name": "Absolute Sports Private Limited",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Nazara Technologies (listed, in this sub-industry); its figures are from the parent's Annual Report 2025-26 and sit inside Nazara's consolidated results (100% held)",
+    "what": "Runs Sportskeeda, a sports content platform with a strong presence across the US and India, and Pro Football Network and PrimeTimer (Nazara Technologies annual report 2025-26).",
+    "aliases": [
+     "Sportskeeda"
+    ],
+    "site": "nazara.com"
+   },
+   {
+    "key": "nodwin",
+    "name": "NODWIN Gaming Private Limited",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Nazara Technologies holds 47.66%; an associate since 14 Aug 2025, no longer consolidated line by line (Nazara Technologies annual report 2025-26)",
+    "what": "An esports and youth entertainment platform with properties such as DreamHack, Comic Con India and NH7 Weekender (Nazara Technologies annual report 2025-26).",
+    "aliases": [
+     "NODWIN",
+     "Nodwin Gaming"
+    ],
+    "site": "nazara.com"
+   },
+   {
+    "key": "bluetile",
+    "name": "Bluetile Games S.L. and BestPlay Systems S.L.",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Being bought by Nazara Technologies through Nazara UK: an initial 50% controlling stake, the acquisition pending a Spanish regulatory approval (Nazara Technologies annual report 2025-26)",
+    "what": "Bluetile runs a casual gaming portfolio across puzzle and word-based titles, and BestPlay a rewarded-engagement platform for its games (Nazara Technologies annual report 2025-26).",
+    "aliases": [
+     "Bluetile Games",
+     "Bluetile",
+     "BestPlay"
+    ],
+    "site": "nazara.com"
+   },
+   {
+    "key": "moonshine",
+    "name": "Moonshine Technology Private Limited",
+    "cin": null,
+    "basic_industry": "Digital Entertainment",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Nazara Technologies holds 46.07% as an associate (Nazara Technologies annual report 2025-26)",
+    "what": "The company behind PokerBaazi; Nazara's annual report links the ban on real-money gaming (RMG) to an impairment of its investment in it.",
+    "aliases": [
+     "PokerBaazi"
+    ],
+    "site": "nazara.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "playsimple",
+    "measure": "revenue",
+    "label": "Revenue from operations, consolidated, calendar year 2025 (₹22,598.19 million), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 22598.19,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "Revenue from operations (1) ₹ millions 22,598.19 18,768.63 18,374.20"
+   },
+   {
+    "company": "playsimple",
+    "measure": "revenue",
+    "label": "Revenue from operations, consolidated, calendar year 2024 (₹18,768.63 million), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2024 (Jan-Dec)",
+    "period_end": "2024-12-31",
+    "value": 18768.63,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "Revenue from operations (1) ₹ millions 22,598.19 18,768.63 18,374.20"
+   },
+   {
+    "company": "playsimple",
+    "measure": "net_profit",
+    "label": "Restated profit for the year, consolidated, calendar year 2025 (₹3,590.33 million), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 3590.33,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "Restated Profit for the year (7) ₹ millions 3,590.33 5,211.92 149.22"
+   },
+   {
+    "company": "playsimple",
+    "measure": "net_profit",
+    "label": "Restated profit for the year, consolidated, calendar year 2024 (₹5,211.92 million), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2024 (Jan-Dec)",
+    "period_end": "2024-12-31",
+    "value": 5211.92,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "Restated Profit for the year (7) ₹ millions 3,590.33 5,211.92 149.22"
+   },
+   {
+    "company": "playsimple",
+    "measure": "daily_active_users",
+    "label": "Average daily active users, calendar year 2025 (4.62 million), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 4.62,
+    "unit": "million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "“Average Daily Active Users” or “Average DAUs” (17) million 4.62 3.17 2.87"
+   },
+   {
+    "company": "playsimple",
+    "measure": "arpdau",
+    "label": "Average revenue per daily active user (ARPDAU), calendar year 2025 (₹13.35), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 13.35,
+    "unit": "₹",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "“Average revenue per daily active user” or “ARPDAU” (18) INR 13.35 15.88 17.51"
+   },
+   {
+    "company": "playsimple",
+    "measure": "app_downloads",
+    "label": "App downloads in the year, calendar year 2025 (150.18 million), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 150.18,
+    "unit": "million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "Total number of app downloads for the year (13) million 150.18 71.49 52.78"
+   },
+   {
+    "company": "playsimple",
+    "measure": "user_acquisition_spend",
+    "label": "User acquisition (UA) spend, calendar year 2025 (₹14,399.40 million), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 14399.4,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "User Acquisition (UA) spend (19) ₹ millions 14,399.40 8,992.49 10,551.83"
+   },
+   {
+    "company": "playsimple",
+    "measure": "user_acquisition_share",
+    "label": "UA spend as a percentage of revenue from operations, calendar year 2025 (63.72%), Draft red herring prospectus of Apr 2026, KPI table, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 63.72,
+    "unit": "percent",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 101,
+    "quote": "UA spend as percentage of Revenue from operations (21) % 63.72 47.91 57.43"
+   },
+   {
+    "company": "playsimple",
+    "measure": "ad_share",
+    "label": "Share of revenue from operations from in-app ads, calendar year 2025 (84.83%), draft red herring prospectus of Apr 2026, risk factors, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 84.83,
+    "unit": "percent",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 27,
+    "quote": "We derived 84.83%, 78.83% and 77.75% of our Revenue from operations, from in-app ads in 2025, 2024 and"
+   },
+   {
+    "company": "playsimple",
+    "measure": "north_america_share",
+    "label": "Share of revenue from operations ultimately derived from players in North America, calendar year 2025 (more than 75%), draft red herring prospectus of Apr 2026, (read 21 Dec 2026 20:08 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 75,
+    "unit": "percent",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 30,
+    "quote": "players in North America accounted for more than 75%, 80% and 85% of our Revenue from operations for 2025,"
+   },
+   {
+    "company": "playsimple",
+    "measure": "offer_size",
+    "label": "Size of the proposed offer for sale by MTGx Gaming Holding AB (up to ₹31,500.00 million), draft red herring prospectus of Apr 2026, cover page, (read 21 Dec 2026 20:08 IST)",
+    "period": "offer proposed Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 31500.0,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 3,
+    "quote": "FACE VALUE OF ₹ 1 EACH AGGREGATING UP TO ₹31,500.00 MILLION BY MTGx GAMING HOLDING AB (THE “PROMOTER SELLING SHAREHOLDER”)(SUCH SALE, THE “OFFER FOR SALE”)."
+   },
+   {
+    "company": "playsimple",
+    "measure": "promoter_holding",
+    "label": "Share capital held by MTGx Gaming Holding AB (97.53%), draft red herring prospectus of Apr 2026, risk factors, (read 21 Dec 2026 20:08 IST)",
+    "period": "as of the draft prospectus (Apr 2026)",
+    "period_end": "2026-04-29",
+    "value": 97.53,
+    "unit": "percent",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf",
+    "page": 49,
+    "quote": "MTGx Gaming Holding AB (including through its nominees) hold 2.47% and 97.53% of our issued, subscribed"
+   },
+   {
+    "company": "jiostar",
+    "measure": "revenue",
+    "label": "Operating revenue (consolidated), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "9M FY26 (Apr-Dec 2025)",
+    "period_end": "2025-12-31",
+    "value": 22676,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "JioStar reported operating revenue of Rs 22,676 crore in the first nine months of fiscal 2026"
+   },
+   {
+    "company": "jiostar",
+    "measure": "monthly_active_users",
+    "label": "JioHotstar average monthly active users, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 450,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "JioHotstar, boasts of impressive user base of over 450 million average monthly active users with more than 300 million paid subscribers."
+   },
+   {
+    "company": "jiostar",
+    "measure": "paid_subscribers",
+    "label": "JioHotstar paid subscribers, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 300,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "JioHotstar, boasts of impressive user base of over 450 million average monthly active users with more than 300 million paid subscribers."
+   },
+   {
+    "company": "jiostar",
+    "measure": "ad_share",
+    "label": "Advertisement revenue as a share of total operating income, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 50,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "advertisement revenue, which contributes around 50% to its total operating income"
+   },
+   {
+    "company": "fusebox",
+    "measure": "revenue",
+    "label": "Revenue of Fusebox Games, FY26 (₹317.7 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 317.7,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 54,
+    "quote": "generating ` 317.7 Crores in revenue and ` 68.4 Crores in EBITDA"
+   },
+   {
+    "company": "fusebox",
+    "measure": "operating_profit",
+    "label": "EBITDA of Fusebox Games, FY26 (₹68.4 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 68.4,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 54,
+    "quote": "generating ` 317.7 Crores in revenue and ` 68.4 Crores in EBITDA"
+   },
+   {
+    "company": "fusebox",
+    "measure": "net_profit",
+    "label": "Profit after taxation of Fusebox Games Ltd, FY26 (₹6,288 lakh), Nazara Technologies Annual Report 2025-26, Form AOC-1 (amounts in lakhs), (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 6288,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 81,
+    "quote": "Profit after taxation -2 56 -218 1,408 -323 -3,992 -1,265 6,288 -11 3,021 -556 -"
+   },
+   {
+    "company": "curve",
+    "measure": "revenue",
+    "label": "Revenue of Curve Games, FY26 (₹260.7 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 260.7,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 53,
+    "quote": "In FY 2025-26, Curve Games delivered revenues of ` 260.7 Crores and EBITDA of ` 101.3"
+   },
+   {
+    "company": "curve",
+    "measure": "operating_profit",
+    "label": "EBITDA of Curve Games, FY26 (₹101.3 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 101.3,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 53,
+    "quote": "In FY 2025-26, Curve Games delivered revenues of ` 260.7 Crores and EBITDA of ` 101.3"
+   },
+   {
+    "company": "kiddopia",
+    "measure": "revenue",
+    "label": "Revenue of Kiddopia, FY26 (₹189.6 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 189.6,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 55,
+    "quote": "For FY 2025-26, Kiddopia delivered revenue of ` 189.6 Crores and EBITDA of ` 22.5 Crores,"
+   },
+   {
+    "company": "kiddopia",
+    "measure": "operating_profit",
+    "label": "EBITDA of Kiddopia, FY26 (₹22.5 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 22.5,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 55,
+    "quote": "For FY 2025-26, Kiddopia delivered revenue of ` 189.6 Crores and EBITDA of ` 22.5 Crores,"
+   },
+   {
+    "company": "kiddopia",
+    "measure": "net_profit",
+    "label": "Profit after taxation of Kiddopia Inc., FY26 (₹1,348 lakh), Nazara Technologies Annual Report 2025-26, Form AOC-1 (amounts in lakhs), (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1348,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 80,
+    "quote": "Profit after taxation 5,285 -939 242 1,348 - 383 379 -1,361 -31 368 2,202 -19 -798"
+   },
+   {
+    "company": "kiddopia",
+    "measure": "arpu",
+    "label": "Kiddopia average revenue per user by the end of FY26 (US$ 7.49), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.49,
+    "unit": "US$",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 55,
+    "quote": "enhanced Kiddopia’s unit economics, lifting ARPU to US$ 7.49, bringing Cost Per Trial (CPT)"
+   },
+   {
+    "company": "wildworks",
+    "measure": "revenue",
+    "label": "Revenue of Animal Jam, FY26 (₹107.9 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 107.9,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 54,
+    "quote": "For FY 2025-26, Animal Jam reported revenue of ` 107.9 Crores and EBITDA of ` 27 Crores,"
+   },
+   {
+    "company": "wildworks",
+    "measure": "operating_profit",
+    "label": "EBITDA of Animal Jam, FY26 (₹27 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 27,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 54,
+    "quote": "For FY 2025-26, Animal Jam reported revenue of ` 107.9 Crores and EBITDA of ` 27 Crores,"
+   },
+   {
+    "company": "wildworks",
+    "measure": "net_profit",
+    "label": "Profit after taxation of WildWorks Inc., FY26 (₹1,961 lakh), Nazara Technologies Annual Report 2025-26, Form AOC-1 (amounts in lakhs), (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1961,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 81,
+    "quote": "Profit after taxation -40 156 -19 292 -170 56 -37 -140 1,638 - 1,961 -246 674"
+   },
+   {
+    "company": "absolute",
+    "measure": "revenue",
+    "label": "Revenue of Absolute Sports (Sportskeeda, Pro Football Network, PrimeTimer), FY26 (₹147.2 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 147.2,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 57,
+    "quote": "For FY 2025-26, Absolute Sports reported revenue of ` 147.2 Crores and EBITDA of ` 17.8 Crores"
+   },
+   {
+    "company": "absolute",
+    "measure": "operating_profit",
+    "label": "EBITDA of Absolute Sports, FY26 (₹17.8 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 17.8,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 57,
+    "quote": "For FY 2025-26, Absolute Sports reported revenue of ` 147.2 Crores and EBITDA of ` 17.8 Crores"
+   },
+   {
+    "company": "nodwin",
+    "measure": "revenue",
+    "label": "Revenue of NODWIN Gaming, FY26 (₹658 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 658,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 59,
+    "quote": "with revenue rising to ` 658 Crores from ` 524 Crores in FY 2024-25"
+   },
+   {
+    "company": "nodwin",
+    "measure": "revenue",
+    "label": "Revenue of NODWIN Gaming, FY25 (₹524 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 524,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 59,
+    "quote": "with revenue rising to ` 658 Crores from ` 524 Crores in FY 2024-25"
+   },
+   {
+    "company": "nodwin",
+    "measure": "operating_profit",
+    "label": "EBITDA of NODWIN Gaming, FY26 (a profit of ₹21 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 21,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 59,
+    "quote": "EBITDA improved sharply to a profit of ` 21 Crores from a loss of ` 14 Crores in FY 2024-25"
+   },
+   {
+    "company": "nodwin",
+    "measure": "nazara_stake",
+    "label": "Nazara Technologies' holding in NODWIN Gaming at 31 Mar 2026 (47.66%), Nazara Technologies Annual Report 2025-26, Form AOC-1 (amounts in lakhs), Part B, (read 21 Dec 2026 20:04 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 47.66,
+    "unit": "percent",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 83,
+    "quote": "(iii) Extend of Holding% of Holding Company 46.07% **29.38% 47.66% 0.00% 0.00% 17.94%"
+   },
+   {
+    "company": "bluetile",
+    "measure": "revenue",
+    "label": "Revenue of the combined Bluetile and BestPlay entities, calendar year 2025 (₹1,405 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 1405,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 54,
+    "quote": "For 2025, the combined entities generated ` 1,405 Crores in revenue and ` 254 Crores in"
+   },
+   {
+    "company": "bluetile",
+    "measure": "operating_profit",
+    "label": "EBITDA of the combined Bluetile and BestPlay entities, calendar year 2025 (₹254 crore), Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "2025 (Jan-Dec)",
+    "period_end": "2025-12-31",
+    "value": 254,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 54,
+    "quote": "For 2025, the combined entities generated ` 1,405 Crores in revenue and ` 254 Crores in"
+   },
+   {
+    "company": "bluetile",
+    "measure": "deal_consideration",
+    "label": "Consideration for the initial 50% controlling stake agreed by Nazara (about ₹918 crore; US$ 100.3 million), announced 18 Mar 2026, Nazara Technologies Annual Report 2025-26, Management Discussion and Analysis, (read 21 Dec 2026 20:04 IST)",
+    "period": "announced 18 Mar 2026",
+    "period_end": "2026-03-18",
+    "value": 918,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 54,
+    "quote": "The transaction covers an initial 50% controlling stake for US$ 100.3 million (~` 918 Crores)"
+   },
+   {
+    "company": "moonshine",
+    "measure": "nazara_stake",
+    "label": "Nazara Technologies' holding in Moonshine Technology at 31 Mar 2026 (46.07%), Nazara Technologies Annual Report 2025-26, Form AOC-1 (amounts in lakhs), Part B, (read 21 Dec 2026 20:04 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 46.07,
+    "unit": "percent",
+    "source_kind": "annual_report",
+    "link": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+    "page": 83,
+    "quote": "(iii) Extend of Holding% of Holding Company 46.07% **29.38% 47.66% 0.00% 0.00% 17.94%"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 15749,
+  "total_value_text": "15,749",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 69.7,
+  "median_pb": 4.4,
+  "median_roe": 7.9,
+  "median_roce": 13.7,
+  "median_operating_margin": 11.5,
+  "median_sales_cagr": 35.8,
+  "median_profit_cagr": 27.2,
+  "median_return_1y": 17.9,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 582.1,
+  "with_pe_ttm": 2,
+  "rose_1y": 2,
+  "fell_1y": 2,
+  "with_return_1y": 4,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    549.9,
+    445.0,
+    432.8,
+    458.9,
+    842.0
+   ],
+   "net_profit": [
+    -26.8,
+    11.2,
+    48.9,
+    -79.3,
+    39.1
+   ],
+   "revenue_text": [
+    "550",
+    "445",
+    "433",
+    "459",
+    "842"
+   ],
+   "net_profit_text": [
+    "−27",
+    "11",
+    "49",
+    "−79",
+    "39"
+   ],
+   "revenue_yoy_pct": 53.1,
+   "revenue_qoq_pct": 83.5,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    11.6,
+    16.1,
+    18.2,
+    5.9,
+    14.2
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "NAZARA",
+   "isin": "INE418L01047",
+   "name": "Nazara Technologies Ltd",
+   "market_cap": 15107.16,
+   "pe": 1150.16,
+   "pb": 3.56,
+   "roe": 1.9,
+   "roce": 3.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 32.13,
+   "profit_cagr": 54.35,
+   "operating_margin": 6.48,
+   "return_1y": 58.73,
+   "ret_3m": 0.11,
+   "ret_6m": 22.84,
+   "pct_from_high": 15.12,
+   "sector": "Digital Entertainment",
+   "market_cap_text": "15,107",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Digital Entertainment",
+   "ttm_net_profit": 13.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1147.96,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 95.9
+  },
+  {
+   "symbol": "540874",
+   "isin": "INE454F01010",
+   "name": "7seas Entertainment Ltd",
+   "market_cap": 295.82,
+   "pe": 118.87,
+   "pb": 9.51,
+   "roe": 7.93,
+   "roce": 8.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 298.58,
+   "profit_cagr": 4.62,
+   "operating_margin": 11.3,
+   "return_1y": 45.08,
+   "ret_3m": 30.88,
+   "ret_6m": 56.39,
+   "pct_from_high": 3.03,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "296",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Digital Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "BAGDIGITAL",
+   "isin": "INE17CQ01015",
+   "name": "BAG Convergence Ltd",
+   "market_cap": 235.53,
+   "pe": 20.6,
+   "pb": 5.31,
+   "roe": 25.76,
+   "roce": 31.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 20.07,
+   "profit_cagr": 29.23,
+   "operating_margin": 33.65,
+   "return_1y": -9.19,
+   "ret_3m": 4.63,
+   "ret_6m": 3.94,
+   "pct_from_high": 20.14,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "236",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Digital Entertainment",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "BTML",
+   "isin": "INE0EEJ01023",
+   "name": "Bodhi Tree Multimedia Ltd",
+   "market_cap": 110.47,
+   "pe": 16.43,
+   "pb": 1.29,
+   "roe": 7.9,
+   "roce": 19.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.52,
+   "sales_cagr": 39.43,
+   "profit_cagr": 25.08,
+   "operating_margin": 11.78,
+   "return_1y": -25.4,
+   "ret_3m": -16.14,
+   "ret_6m": -5.59,
+   "pct_from_high": 34.9,
+   "sector": "Digital Entertainment",
+   "market_cap_text": "110",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "Digital Entertainment",
+   "ttm_net_profit": 6.79,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.27,
+   "pe_stored_vs_ttm_pct": 1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "NAZARA",
+   "name": "Nazara Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    526.5,
+    406.0,
+    397.8,
+    428.8,
+    803.1
+   ],
+   "operating_profit": [
+    59.8,
+    67.7,
+    74.0,
+    24.7,
+    112.9
+   ],
+   "net_profit": [
+    -29.4,
+    9.8,
+    47.0,
+    -79.9,
+    36.3
+   ],
+   "other_income": [
+    1104.5,
+    11.3,
+    50.7,
+    8.8,
+    13.7
+   ],
+   "total_income": [
+    1630.9,
+    417.3,
+    448.5,
+    437.6,
+    816.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 52.6,
+   "revenue_qoq_pct": 87.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    11.4,
+    16.7,
+    18.6,
+    5.8,
+    14.1
+   ],
+   "revenue_text": [
+    "526",
+    "406",
+    "398",
+    "429",
+    "803"
+   ],
+   "net_profit_text": [
+    "−29",
+    "10",
+    "47",
+    "−80",
+    "36"
+   ],
+   "other_income_text": [
+    "1,104",
+    "11",
+    "51",
+    "9",
+    "14"
+   ],
+   "total_income_text": [
+    "1,631",
+    "417",
+    "448",
+    "438",
+    "817"
+   ],
+   "total_income_yoy_pct": -49.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    622,
+    1091,
+    1138,
+    1624,
+    1829
+   ],
+   "net_profit_yearly": [
+    28,
+    39,
+    57,
+    75,
+    81
+   ],
+   "operating_profit_yearly": [
+    86,
+    101,
+    100,
+    122,
+    249
+   ],
+   "op_margin_yearly_pct": [
+    13.8,
+    9.3,
+    8.8,
+    7.5,
+    13.6
+   ],
+   "revenue_cagr_4y_pct": 31.0,
+   "ttm_net_profit": 13.16,
+   "pe_ttm": 1147.96
+  },
+  {
+   "symbol": "540874",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "BAGDIGITAL",
+   "name": "BAG Convergence Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    25,
+    30,
+    36,
+    43
+   ],
+   "net_profit_yearly": [
+    5,
+    8,
+    9,
+    11
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    18
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    42.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BTML",
+   "name": "Bodhi Tree Multimedia Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    23.4,
+    39.0,
+    35.0,
+    30.1,
+    38.9
+   ],
+   "operating_profit": [
+    3.9,
+    4.1,
+    4.8,
+    2.6,
+    6.6
+   ],
+   "net_profit": [
+    2.6,
+    1.4,
+    1.9,
+    0.6,
+    2.8
+   ],
+   "other_income": [
+    1.0,
+    0.6,
+    1.1,
+    1.5,
+    0.3
+   ],
+   "total_income": [
+    24.4,
+    39.6,
+    36.1,
+    31.6,
+    39.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 66.2,
+   "revenue_qoq_pct": 29.2,
+   "net_profit_yoy_pct": 8.0,
+   "op_margin_pct": [
+    16.7,
+    10.5,
+    13.9,
+    8.6,
+    16.9
+   ],
+   "revenue_text": [
+    "23",
+    "39",
+    "35",
+    "30",
+    "39"
+   ],
+   "net_profit_text": [
+    "3",
+    "1",
+    "2",
+    "1",
+    "3"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "24",
+    "40",
+    "36",
+    "32",
+    "39"
+   ],
+   "total_income_yoy_pct": 60.6,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    43,
+    64,
+    89,
+    116
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    5,
+    6
+   ],
+   "operating_profit_yearly": [
+    5,
+    6,
+    9,
+    14
+   ],
+   "op_margin_yearly_pct": [
+    12.0,
+    9.0,
+    10.1,
+    12.2
+   ],
+   "ttm_net_profit": 6.79,
+   "pe_ttm": 16.27
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "4 listed companies; FinLit covers 1, worth ₹0.15 lakh Cr. Nazara Technologies' revenue rose 53% to a record ₹803 Cr in Jul–Sep 2026, and it returned to profit. The median stock trades at 1176.1× earnings and is up 65% in a year.",
+     "text": "Companies 4 1 with full data Total market value ₹15,363 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 – 0 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 1176.1× Companies with a profit Median 1-year move +65.1% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 53% to a record ₹803 Cr as games revenue more than doubled; Nazara earned ₹36 Cr after losses a year earlier and in Apr–Jun.",
+     "text": "26 Oct Nazara Technologies : revenue ₹803 Cr (+52.6%); profit ₹36 Cr against a loss of ₹29 Cr a year earlier. 26 Oct Gaming revenue was ₹656 Cr, about 82% of the total; EBITDA i rose 93% to ₹120 Cr, a margin of 14.9%. 26 Oct Part of the growth came from game studios Nazara bought and began consolidating this year."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make and publish video games and digital entertainment for phones, PCs and consoles.",
+     "text": "Nazara Technologies owns a portfolio of mobile and PC game studios in India and abroad, plus esports and sports media businesses. Most of its games revenue comes from players outside India, through in-game purchases and advertising. FinLit lists Nazara alone here. Since 2025, Indian law bans online games played for money, so Nazara's focus is games played for fun. Who does what Company What it does Nazara Technologies Mobile and PC games, esports"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Nazara Technologies is the only company here, so the table below sets out its quarter as reported, with two related firms FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Games and esports Nazara Technologies ₹0.15 lakh Cr +52.6% ₹36 Cr – Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Nazara Technologies, Jul–Sep 2026, as reported Measure or company Jul–Sep 2026 Change Notes Reported Revenue from operations ₹803 Cr +52.6% A record quarter 26 Oct Gaming revenue ₹656 Cr More than doubled About 82% of revenue 26 Oct EBITDA i ₹120 Cr +93% Margin 14.9% 26 Oct Profit ₹36 Cr Loss of ₹29 Cr a year earlier Loss of ₹82.5 Cr in Apr–Jun 26 Oct Saregama India +36.6% (FinLit) ₹65 Cr, +47.6% (FinLit) Music rights, films; no sub-industry in FinLit FinLit OnMobile Global −0.8% (FinLit) Loss ₹10 Cr (FinLit) Mobile games and ringtones; no sub-industry in FinLit FinLit Sources: Nazara Technologies results, 26 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Nazara's revenue rose 53% in Jul–Sep 2026 and its revenue for Apr–Sep rose 20% to ₹1,232 Cr.",
+     "text": "Measure Latest Period What it tells you Nazara revenue ₹803 Cr (+52.6%) Jul–Sep 2026 Games and acquisitions Gaming revenue ₹656 Cr Jul–Sep 2026 About 82% of revenue EBITDA i margin 14.9% Jul–Sep 2026 Up from about 11.8% Revenue, Apr–Sep ₹1,232 Cr (+20%) Apr–Sep 2026 Half-year EBITDA, Apr–Sep ₹166 Cr (+52%) Apr–Sep 2026 Half-year Source: Nazara Technologies results, 26 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Game publishers earn from in-game purchases and ads; marketing to win players is the biggest cost, so EBITDA i margins swing with spending on new players. Operating margin was 14.1% against 11.4%.",
+     "text": "In-game purchases. Players buy items, lives or levels. Advertising. Free games earn from ads shown to players. Player acquisition. Marketing spend to win new players. Acquisitions. Buying studios adds games and revenue."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a games company",
+     "lead": "Read revenue, margin, marketing spend and how much growth came from acquisitions first.",
+     "text": "Check What it tells you Revenue growth Bought or organic EBITDA i margin Profitability Marketing spend Cost of growth Hit games Concentration Write-offs One-off losses Median P/E here is 1176.1×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 13.7% below its high and moved +1.6% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −13.7% Latest price Median 3-month move +1.6% Weekly closes Value-weighted 3 months +1.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is the turnaround lasting? Nazara earned ₹36 Cr in Jul–Sep 2026 after a ₹82.5 Cr loss in Apr–Jun.",
+     "text": "Supporting Pressuring Record revenue Losses in earlier quarters Games more than doubled Growth partly bought Margin 14.9% Marketing costs What would answer it: profit and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 52.6%. Profit grew at 0 of 1; the median company's sales grew 52.6%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +52.6% ₹803 Cr combined Operating profit +88.8% Margin 14.1% (was 11.4%) Net profit – ₹0 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Nazara Technologies ₹803 Cr +52.6% +88.8% 14.1% ₹36 Cr From a loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. Nazara Technologies lost about ₹29 Cr in Jul–Sep 2025, and FinLit does not store year-ago losses, so it shows no profit growth. Revenue growth (+52.6%) matches the company's report."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Nazara Technologies is the largest at ₹15,363 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Nazara Technologies Mobile and PC games, esports 15,363 1176.1× 1.9% +52.6% +65.1% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 15.4% (+3.45 pts in a year) and domestic institutions 2.8% (−0.87 pts); promoters hold 32.0%.",
+     "text": "Foreign institutions 15.4% +3.45 pts in a year Domestic institutions 2.8% −0.87 pts in a year Promoters 32.0% −3.46 pts in a year Company Promoter Change Foreign Change Domestic Change Nazara Technologies 32.00% −3.46 pts 15.42% +3.45 pts 2.75% −0.87 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "India's 2025 online gaming law bans games played for money and promotes other games and esports.",
+     "text": "Rule What it does Source Online gaming Rules for online games and esports. Ministry of Electronics and IT Tax GST on online gaming. GST rates (PIB) Trade Services exports. Ministry of Commerce Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A weak game slate, higher marketing costs and write-downs on acquired studios would show first.",
+     "text": "Risk The number that would show it early Game slate Revenue Marketing costs Margins Write-downs Profit Rules Business mix"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 4 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Nazara do in Jul–Sep 2026? Revenue ₹803 Cr (+52.6%); profit ₹36 Cr after a loss a year earlier. Why does FinLit show no profit growth? Nazara lost money a year earlier, so there is no growth rate to show. Does Nazara run real-money games? Indian law has banned online games played for money since 2025; Nazara focuses on games played for fun."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Electronics and IT Ministry of Commerce Nazara Technologies, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +52.6%. Source: FinLit. Nazara. Revenue ₹803 Cr, +52.6%. Source: Nazara Technologies. Gaming. ₹656 Cr, about 82%. Source: Nazara Technologies. Profit. ₹36 Cr after a loss. Source: Nazara Technologies. Valuation. Median P/E 1176.1×; median one-year return +65.1%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +52.6%, operating profit +88.8% on a year earlier, across 1 companies; operating margin 14.1% against 11.4%.",
+     "text": "Revenue ₹803 Cr +52.6% YoY Operating profit ₹113 Cr +88.8% YoY Operating margin 14.1% was 11.4% Net profit ₹0 Cr Profit grew at 0 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +87.3% and operating profit +357.6%. FinLit quarterly results data. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 1176.1×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Nazara Technologies 15,363 1176.1× 3.64× 42.2× 1.9% 3.2% 0.02 13.6% 32.1% +65.1% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹1,829 Cr of annual revenue. Nazara Technologies sells the most (100%).",
+     "text": "Nazara competes with global mobile publishers, Indian game studios and every other app for players' time. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Nazara Technologies 1,829 100.0% 66 3.6% 3.2% 32.1% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 53%: hit games, acquisitions, marketing spend and global ad markets drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Hit games Player numbers Growing Acquisitions New studios Bigger base Marketing Player acquisition Main cost Ads Global ad market Revenue"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Nazara gave no numeric guidance; it said new game launches begin in FY27.",
+     "text": "Company What management said When Nazara Technologies No numeric guidance; new game launches planned during FY27. Results, 26 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 1176.1×, median P/B 3.64×, median EV/EBITDA 42.2×. Lowest P/B: Nazara Technologies (3.64×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Nazara Technologies 1176.1× 3.64× 42.2× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 15.4% (+3.45 pts in a year) and domestic institutions 2.8% (−0.87 pts); promoters hold 32.0%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Nazara Technologies 32.00% −3.46 pts 15.42% +3.45 pts 2.75% −0.87 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Nazara Technologies holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Nazara Technologies 15,363 100.0% ₹1,829 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +1.6%; over a year +65.1%, against +65.1% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Nazara Technologies −9.1% +1.6% +65.1% −13.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Nazara Technologies ₹15,363 Cr Mobile and PC games, esports Jul–Sep 2026: revenue ₹803 Cr ( +52.6% ), operating profit ₹113 Cr ( +88.8% ), net profit ₹36 Cr. P/E 1176.1×, ROE 1.9%, debt/equity 0.02, 1 year +65.1% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A weak game slate, higher marketing costs and write-downs on acquired studios would show first.",
+     "text": "Risk Most exposed Why Game slate Companies here Revenue Marketing costs Companies here Margins Write-downs Companies here Profit Rules Companies here Business mix"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Growth depends on hit games and integrating bought studios.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Mobile games Global players Marketing costs Revenue PC and console Publishing Hit-driven Lumpy Esports and media India Small Steady Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Nazara do in Jul–Sep 2026? Revenue ₹803 Cr (+52.6%); profit ₹36 Cr after a loss a year earlier. Why does FinLit show no profit growth? Nazara lost money a year earlier, so there is no growth rate to show. Does Nazara run real-money games? Indian law has banned online games played for money since 2025; Nazara focuses on games played for fun."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "EBITDA Earnings before interest, tax, depreciation and amortisation: operating profit before financing and accounting charges."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Electronics and IT Ministry of Commerce Nazara Technologies, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

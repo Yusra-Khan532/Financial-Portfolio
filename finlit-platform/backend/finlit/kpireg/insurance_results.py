@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .bank_results import Label, read_table
 
-READER = "insurance-results-1"
+READER = "insurance-results-2"   # 2 (21 Dec): the shared reader's new layouts (bank_results.read_table)
 
 LABELS: Tuple[Label, ...] = (
     ("solvency", re.compile(r"solvency\s+(?:margin\s+)?ratio(?:\s*\((?:times|x|%)\))?|available\s+solvency\s+margin\s+to\s+required[^0-9]{0,40}?",
