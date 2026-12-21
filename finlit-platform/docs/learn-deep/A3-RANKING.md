@@ -119,7 +119,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 113 | odd | `A-I-oil-gas-consumable-fuels--consumable-fuels` | Consumable Fuels | industry | 8 | 2,59,440 || deep |
 | 114 | even | `A-I-services--commercial-services-supplies` | Commercial Services & Supplies | industry | 459 | 2,55,751 |  |
 | 115 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles` | Commercial Vehicles | sub | 4 | 2,50,488 || deep |
-| 116 | even | `A-B-power--power--power-transmission` | Power - Transmission | sub | 1 | 2,48,419 |  |
+| 116 | even | `A-B-power--power--power-transmission` | Power - Transmission | sub | 1 | 2,48,419 | deep |
 | 117 | odd | `A-B-fast-moving-consumer-goods--beverages--breweries-distilleries` | Breweries & Distilleries | sub | 29 | 2,48,044 || deep |
 | 118 | even | `A-B-financial-services--insurance--general-insurance` | General Insurance | sub | 6 | 2,34,556 |  |
 | 119 | odd | `A-B-capital-goods--industrial-products--compressors-pumps-diesel-engines` | Compressors, Pumps & Diesel Engines | sub | 15 | 2,30,086 || deep |

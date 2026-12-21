@@ -1,0 +1,1523 @@
+{
+ "doc_id": "A-B-power--power--power-transmission",
+ "industry": "Power",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T12:21:38+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Power - Transmission",
+  "column": "basic_industry",
+  "value": "Power - Transmission",
+  "industry": "Power",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-power--power--power-transmission",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "getco",
+    "name": "Gujarat Energy Transmission Corporation Limited",
+    "cin": null,
+    "basic_industry": "Power - Transmission",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Gujarat Urja Vikas Nigam Limited (wholly owned by the Government of Gujarat)",
+    "what": "Gujarat's state transmission company, a wholly owned subsidiary of Gujarat Urja Vikas Nigam, which sets up substations and lays transmission lines in the state.",
+    "aliases": [
+     "GETCO",
+     "Gujarat Energy Transmission"
+    ],
+    "site": null
+   },
+   {
+    "key": "msetcl",
+    "name": "Maharashtra State Electricity Transmission Company Limited",
+    "cin": null,
+    "basic_industry": "Power - Transmission",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Maharashtra State Electricity Holding Company (owned by the Government of Maharashtra)",
+    "what": "The state transmission utility of Maharashtra, which owns and operates the state's power transmission system.",
+    "aliases": [
+     "MSETCL",
+     "Maharashtra State Electricity Transmission",
+     "Mahatransco"
+    ],
+    "site": null
+   },
+   {
+    "key": "kptcl",
+    "name": "Karnataka Power Transmission Corporation Limited",
+    "cin": null,
+    "basic_industry": "Power - Transmission",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Karnataka",
+    "what": "The sole state power transmission company of Karnataka, wholly owned by the state government, which transmits power across the state under a licence from the state commission.",
+    "aliases": [
+     "KPTCL",
+     "Karnataka Power Transmission"
+    ],
+    "site": null
+   },
+   {
+    "key": "resonia",
+    "name": "Resonia Limited",
+    "cin": null,
+    "basic_industry": "Power - Transmission",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": "Sterlite group (51%) and GIC (49%)",
+    "what": "A platform created by the Sterlite group and GIC to develop and operate transmission assets in India, which is also the Sterlite group's construction arm for transmission.",
+    "aliases": [
+     "Resonia",
+     "RL"
+    ],
+    "site": null
+   },
+   {
+    "key": "tumkur",
+    "name": "Tumkur-II REZ Power Transmission Limited",
+    "cin": null,
+    "basic_industry": "Power - Transmission",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "G R Infraprojects (listed)",
+    "what": "A project company acquired by G R Infraprojects to build a 400/220 kV pooling station near Tumkur and its line under a 35-year transmission service agreement.",
+    "aliases": [
+     "Tumkur-II REZ",
+     "TPTL"
+    ],
+    "site": null
+   },
+   {
+    "key": "raj4b",
+    "name": "Rajasthan IV 4B Power Transmission Limited",
+    "cin": null,
+    "basic_industry": "Power - Transmission",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Dineshchandra R. Agrawal Infracon",
+    "what": "A project company won through tariff-based competitive bidding to build lines and a substation that carry power from Rajasthan's renewable zones, on a build, own, operate and maintain basis for 35 years.",
+    "aliases": [
+     "Rajasthan IV 4B",
+     "RPTL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "getco",
+    "measure": "operating_income",
+    "label": "GETCO: total operating income, FY25 (₹6,504 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6504,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 5,799 6,504"
+   },
+   {
+    "company": "getco",
+    "measure": "operating_income_prev",
+    "label": "GETCO: total operating income, FY24 (₹5,799 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 5799,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 5,799 6,504"
+   },
+   {
+    "company": "getco",
+    "measure": "operating_profit",
+    "label": "GETCO: profit before interest, lease rentals, depreciation and tax, FY25 (₹4,342 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4342,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 4,064 4,342"
+   },
+   {
+    "company": "getco",
+    "measure": "net_profit",
+    "label": "GETCO: profit after tax, FY25 (₹1,687 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1687,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 1,556 1,687"
+   },
+   {
+    "company": "getco",
+    "measure": "net_profit_prev",
+    "label": "GETCO: profit after tax, FY24 (₹1,556 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1556,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 1,556 1,687"
+   },
+   {
+    "company": "getco",
+    "measure": "gearing",
+    "label": "GETCO: overall gearing, 31 Mar 2025 (0.13×) (read 21 Dec 2026 17:34 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 0.13,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 5,
+    "quote": "Overall gearing (x) 0.19 0.13"
+   },
+   {
+    "company": "getco",
+    "measure": "line_length_ckm",
+    "label": "GETCO: transmission lines, 31 Dec 2025 (79,086 ckm) (read 21 Dec 2026 17:34 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 79086,
+    "unit": "circuit km",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 4,
+    "quote": "2,474 substations with transmission lines of 79,086 circuit kilometre (ckm) length."
+   },
+   {
+    "company": "getco",
+    "measure": "substations",
+    "label": "GETCO: substations, 31 Dec 2025 (2,474) (read 21 Dec 2026 17:34 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 2474,
+    "unit": "number",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 4,
+    "quote": "2,474 substations with transmission lines of 79,086 circuit kilometre (ckm) length."
+   },
+   {
+    "company": "getco",
+    "measure": "line_availability",
+    "label": "GETCO: transmission line availability, FY25 (99.55%) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 99.55,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 4,
+    "quote": "achieved system availability of 99.91% and 99.55%, respectively, in FY25"
+   },
+   {
+    "company": "getco",
+    "measure": "substation_availability",
+    "label": "GETCO: substation availability, FY25 (99.91%) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 99.91,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 4,
+    "quote": "achieved system availability of 99.91% and 99.55%, respectively, in FY25"
+   },
+   {
+    "company": "getco",
+    "measure": "transmission_loss",
+    "label": "GETCO: transmission losses, FY25 (3.37%) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3.37,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 4,
+    "quote": "also had transmission losses of 3.37% in FY25 compared to 3.34% in FY24."
+   },
+   {
+    "company": "getco",
+    "measure": "transmission_loss_9m",
+    "label": "GETCO: transmission losses, Apr–Dec 2025 (3.47%) against a normative 3.85% (read 21 Dec 2026 17:34 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 3.47,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 1,
+    "quote": "3.47% in 9M FY26 against normative transmission loss of 3.85%"
+   },
+   {
+    "company": "getco",
+    "measure": "transmission_loss_norm",
+    "label": "GETCO: normative transmission loss (3.85%) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3.85,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140305_Gujarat_Energy_Transmission_Corporation_Limited.pdf",
+    "page": 1,
+    "quote": "3.47% in 9M FY26 against normative transmission loss of 3.85%"
+   },
+   {
+    "company": "msetcl",
+    "measure": "operating_income",
+    "label": "MSETCL: total operating income, FY24 (₹6,570 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 6570.43,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 4,918.70 6,570.43"
+   },
+   {
+    "company": "msetcl",
+    "measure": "operating_income_prev",
+    "label": "MSETCL: total operating income, FY23 (₹4,919 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 4918.7,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 4,918.70 6,570.43"
+   },
+   {
+    "company": "msetcl",
+    "measure": "net_profit",
+    "label": "MSETCL: profit after tax, FY24 (₹1,776 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1776.46,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 1,036.68 1,776.46"
+   },
+   {
+    "company": "msetcl",
+    "measure": "net_profit_prev",
+    "label": "MSETCL: profit after tax, FY23 (₹1,037 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 1036.68,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 1,036.68 1,776.46"
+   },
+   {
+    "company": "msetcl",
+    "measure": "gearing",
+    "label": "MSETCL: overall gearing, 31 Mar 2024 (0.26×) (read 21 Dec 2026 17:35 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 0.26,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 3,
+    "quote": "Overall gearing (times) 0.34 0.26"
+   },
+   {
+    "company": "msetcl",
+    "measure": "line_length_ckm",
+    "label": "MSETCL: transmission lines, 31 Mar 2024 (51,862 ckm) (read 21 Dec 2026 17:35 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 51862,
+    "unit": "circuit km",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 2,
+    "quote": "operated a transmission network of 51,862 circuit km of electrical transmission lines and 742 extra high voltage (EHV) substations"
+   },
+   {
+    "company": "msetcl",
+    "measure": "substations",
+    "label": "MSETCL: extra high voltage substations, 31 Mar 2024 (742) (read 21 Dec 2026 17:35 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 742,
+    "unit": "number",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 2,
+    "quote": "operated a transmission network of 51,862 circuit km of electrical transmission lines and 742 extra high voltage (EHV) substations"
+   },
+   {
+    "company": "msetcl",
+    "measure": "transformation_mva",
+    "label": "MSETCL: transformation capacity, 31 Mar 2024 (1,38,598 MVA) (read 21 Dec 2026 17:35 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 138598,
+    "unit": "MVA",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 2,
+    "quote": "with 138,598 megavolt amperes (MVA) transformation capacities."
+   },
+   {
+    "company": "msetcl",
+    "measure": "transmission_loss",
+    "label": "MSETCL: transmission losses, FY24 (3.21%) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3.21,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 2,
+    "quote": "Transmission losses stood at 3.21% in FY24"
+   },
+   {
+    "company": "msetcl",
+    "measure": "arr_fy25",
+    "label": "MSETCL: aggregate revenue requirement assessed by MERC for FY25 (₹6,483 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6483,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+    "page": 1,
+    "quote": "MERC, vide its order dated March 31, 2023, had assessed ARR of ₹6,480 crore in FY24 and ₹6,483 crore in FY25."
+   },
+   {
+    "company": "kptcl",
+    "measure": "operating_income",
+    "label": "KPTCL: total operating income, FY24 (₹5,591 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 5590.72,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 4,932.28 5,590.72"
+   },
+   {
+    "company": "kptcl",
+    "measure": "operating_income_prev",
+    "label": "KPTCL: total operating income, FY23 (₹4,932 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 4932.28,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 4,932.28 5,590.72"
+   },
+   {
+    "company": "kptcl",
+    "measure": "net_profit",
+    "label": "KPTCL: profit after tax, FY24 (₹795 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 794.7,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 585.14 794.70"
+   },
+   {
+    "company": "kptcl",
+    "measure": "net_profit_prev",
+    "label": "KPTCL: profit after tax, FY23 (₹585 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 585.14,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 585.14 794.70"
+   },
+   {
+    "company": "kptcl",
+    "measure": "gearing",
+    "label": "KPTCL: overall gearing, 31 Mar 2024 (1.79×) (read 21 Dec 2026 17:36 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 1.79,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 3,
+    "quote": "Overall gearing (times) 1.62 1.79"
+   },
+   {
+    "company": "kptcl",
+    "measure": "line_length_ckm",
+    "label": "KPTCL: transmission lines, 31 Mar 2024 (42,990 ckm) (read 21 Dec 2026 17:36 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 42990,
+    "unit": "circuit km",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 2,
+    "quote": "2024, KPTCL owns and operates 42,990 circuit kilometres (ckm) of transmission lines and 1,384 substations (March 31, 2023:"
+   },
+   {
+    "company": "kptcl",
+    "measure": "substations",
+    "label": "KPTCL: substations, 31 Mar 2024 (1,384) (read 21 Dec 2026 17:36 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 1384,
+    "unit": "number",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 2,
+    "quote": "2024, KPTCL owns and operates 42,990 circuit kilometres (ckm) of transmission lines and 1,384 substations (March 31, 2023:"
+   },
+   {
+    "company": "kptcl",
+    "measure": "availability",
+    "label": "KPTCL: system availability, FY24 (99.72%) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 99.72,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 2,
+    "quote": "FY24, system availability improved to 99.72% from 98.69% in FY23. Transmission losses remained stable at 2.97% in FY24"
+   },
+   {
+    "company": "kptcl",
+    "measure": "transmission_loss",
+    "label": "KPTCL: transmission losses, FY24 (2.97%) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 2.97,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 2,
+    "quote": "FY24, system availability improved to 99.72% from 98.69% in FY23. Transmission losses remained stable at 2.97% in FY24"
+   },
+   {
+    "company": "kptcl",
+    "measure": "availability_incentive",
+    "label": "KPTCL: availability incentive received in FY24 (₹24.77 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 24.77,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 2,
+    "quote": "incentive of ₹24.77 crore in FY24 for achieving better system availability of 99.19% in FY22."
+   },
+   {
+    "company": "kptcl",
+    "measure": "capex",
+    "label": "KPTCL: capital spending, FY24 (₹3,657 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3657,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 3,
+    "quote": "In FY24, KPTCL incurred a capex of ₹ 3,657 crore."
+   },
+   {
+    "company": "resonia",
+    "measure": "operating_income",
+    "label": "Resonia: total operating income, FY25 (₹2,283 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2283,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140457_RESONIA_LIMITED.pdf",
+    "page": 4,
+    "quote": "Total operating income 292 2,283 2,641"
+   },
+   {
+    "company": "resonia",
+    "measure": "operating_income_9m",
+    "label": "Resonia: total operating income, Apr–Dec 2025, unaudited (₹2,641 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 2641,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140457_RESONIA_LIMITED.pdf",
+    "page": 4,
+    "quote": "Total operating income 292 2,283 2,641"
+   },
+   {
+    "company": "resonia",
+    "measure": "net_profit",
+    "label": "Resonia: profit after tax, FY25 (a loss of ₹199 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -199,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140457_RESONIA_LIMITED.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) -45 -199 -100"
+   },
+   {
+    "company": "resonia",
+    "measure": "net_profit_9m",
+    "label": "Resonia: profit after tax, Apr–Dec 2025, unaudited (a loss of ₹100 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": -100,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140457_RESONIA_LIMITED.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) -45 -199 -100"
+   },
+   {
+    "company": "resonia",
+    "measure": "spv_count",
+    "label": "Resonia: transmission project companies in its portfolio, February 2026 (14) (read 21 Dec 2026 17:37 IST)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-28",
+    "value": 14,
+    "unit": "number",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140457_RESONIA_LIMITED.pdf",
+    "page": 4,
+    "quote": "As on February 2026, RL currently has portfolio of 14 transmission SPVs (nine of which have been transferred from SPTL"
+   },
+   {
+    "company": "tumkur",
+    "measure": "project_cost",
+    "label": "Tumkur-II REZ: project cost (₹448.04 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "Jul 2025",
+    "period_end": "2025-07-04",
+    "value": 448.04,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507130735_TUMKUR-II_REZ_POWER_TRANSMISSION_LIMITED.pdf",
+    "page": 2,
+    "quote": "The project cost is ₹448.04 crore which is to be funded in debt to equity of 77:23."
+   },
+   {
+    "company": "raj4b",
+    "measure": "project_cost",
+    "label": "Rajasthan IV 4B: project cost (₹5,991 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "Jun 2025",
+    "period_end": "2025-06-16",
+    "value": 5991,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202506120643_Rajasthan_IV_4B_Power_Transmission_Limited.pdf",
+    "page": 2,
+    "quote": "The project cost is ₹5,991 crore which is to be funded into debt to equity of 77:23."
+   },
+   {
+    "company": "raj4b",
+    "measure": "annual_transmission_charge",
+    "label": "Rajasthan IV 4B: transmission charge won in bidding (₹555.625 Cr a year) (read 21 Dec 2026 17:37 IST)",
+    "period": "Jun 2025",
+    "period_end": "2025-06-16",
+    "value": 555.625,
+    "unit": "₹ crore a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202506120643_Rajasthan_IV_4B_Power_Transmission_Limited.pdf",
+    "page": 3,
+    "quote": "at the rate of ₹555.625 crore annually for development of 765/400 kV substation at Merta-II, a 765 kV D/C line from Merta-II to"
+   },
+   {
+    "company": "kptcl",
+    "measure": "capex_debt_share",
+    "label": "KPTCL: capital spending financed with debt and equity of 70:30 (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 70,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120221_Karnataka_Power_Transmission_Corporation_Limited.pdf",
+    "page": 2,
+    "quote": "investments are financed with a debt-to-equity ratio of 70:30."
+   },
+   {
+    "company": "tumkur",
+    "measure": "pooling_station_transformer_mva",
+    "label": "Tumkur-II REZ: pooling station of 4×500 MVA (read 21 Dec 2026 17:36 IST)",
+    "period": "Jul 2025",
+    "period_end": "2025-07-04",
+    "value": 500,
+    "unit": "MVA",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507130735_TUMKUR-II_REZ_POWER_TRANSMISSION_LIMITED.pdf",
+    "page": 3,
+    "quote": "4x500 MVA pooling station near Tumkur."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "lines_added_fy15",
+    "label": "Transmission lines added in FY15 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY15",
+    "value": 22101,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2014-15 22101 65554"
+   },
+   {
+    "measure": "lines_added_fy16",
+    "label": "Transmission lines added in FY16 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY16",
+    "value": 28114,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2015-16 28114 62849"
+   },
+   {
+    "measure": "lines_added_fy19",
+    "label": "Transmission lines added in FY19 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY19",
+    "value": 22437,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2018-19 22437 72705"
+   },
+   {
+    "measure": "lines_added_fy20",
+    "label": "Transmission lines added in FY20 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY20",
+    "value": 11664,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2019-20 11664 68230"
+   },
+   {
+    "measure": "lines_added_fy21",
+    "label": "Transmission lines added in FY21 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY21",
+    "value": 16750,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2020-21 16750 57575"
+   },
+   {
+    "measure": "lines_added_fy22",
+    "label": "Transmission lines added in FY22 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY22",
+    "value": 14895,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2021-22 14895 78982"
+   },
+   {
+    "measure": "lines_added_fy23",
+    "label": "Transmission lines added in FY23 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY23",
+    "value": 14625,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2022-23 14625 75902"
+   },
+   {
+    "measure": "lines_added_fy24",
+    "label": "Transmission lines added in FY24 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 14203,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2023-24 14203 70728"
+   },
+   {
+    "measure": "mva_added_fy24",
+    "label": "Transformation capacity added in FY24 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 70728,
+    "unit": "MVA",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "2023-24 14203 70728"
+   },
+   {
+    "measure": "lines_target_cy2024",
+    "label": "Transmission line target for calendar 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "CY2024",
+    "value": 14360,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "Transmission 14,360 11,116 77.41"
+   },
+   {
+    "measure": "lines_added_cy2024",
+    "label": "Transmission lines added in calendar 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "CY2024",
+    "value": 11116,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "Transmission 14,360 11,116 77.41"
+   },
+   {
+    "measure": "lines_added_since_2014",
+    "label": "Transmission lines added from April 2014 to December 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "Apr 2014–Dec 2024",
+    "value": 200168,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 7,
+    "quote": "2,00,168 circuit kilometres of transmission lines (of 220 kV &"
+   },
+   {
+    "measure": "nep_lines_planned",
+    "label": "Transmission lines planned for FY23–FY32 under the National Electricity Plan (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY23–FY32",
+    "value": 1.91,
+    "unit": "lakh circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "over 1.91 lakh ckm"
+   },
+   {
+    "measure": "nep_investment",
+    "label": "Investment opportunity in transmission under the National Electricity Plan (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY23–FY32",
+    "value": 915000,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "opportunity of over INR 9,15,000 Crores in Transmission"
+   },
+   {
+    "measure": "ir_capacity_plan_2027",
+    "label": "Planned inter-regional transmission capacity by 2027 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2027",
+    "value": 143,
+    "unit": "GW",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "is planned to increase to 143 GW by the year 2027 and"
+   },
+   {
+    "measure": "ir_capacity_plan_2032",
+    "label": "Planned inter-regional transmission capacity by 2032 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2032",
+    "value": 168,
+    "unit": "GW",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "further to 168 GW by the year 2032, from the present level"
+   },
+   {
+    "measure": "re_ists_under_construction",
+    "label": "Renewable capacity whose inter-state evacuation lines were under construction or bidding (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "Dec 2024",
+    "value": 161.9,
+    "unit": "GW",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "161.9 GW RE capacity"
+   },
+   {
+    "measure": "gec_intra_state_re",
+    "label": "Renewable capacity to be connected to state networks under the Green Energy Corridor scheme (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "Dec 2024",
+    "value": 24,
+    "unit": "GW",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "is about 24 GW"
+   },
+   {
+    "measure": "powergrid_network_ckm",
+    "label": "POWERGRID's transmission network, 31 Dec 2024 (Ministry of Power annual report) (read 21 Dec 2026 14:00 IST)",
+    "period": "31 Dec 2024",
+    "value": 179594,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 93,
+    "quote": "transmission network of around 1,79,594 circuit kilometers"
+   },
+   {
+    "measure": "powergrid_tbcb_projects_cy2024",
+    "label": "Inter-state projects POWERGRID won through tariff-based competitive bidding in calendar 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "CY2024",
+    "value": 21,
+    "unit": "number",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 92,
+    "quote": "Competitive Bidding (TBCB) in 21 ISTS projects with a total"
+   },
+   {
+    "measure": "powergrid_tbcb_tariff_cy2024",
+    "label": "Total annual tariff of the 21 projects POWERGRID won in calendar 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "CY2024",
+    "value": 9148,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 92,
+    "quote": "annual tariff of `9,148 crore, during the Calendar Year 24."
+   },
+   {
+    "measure": "powergrid_capex_fy25_dec",
+    "label": "POWERGRID's capital spending, Apr–Dec 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "Apr–Dec 2024",
+    "value": 17140,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 92,
+    "quote": "`17,140 crore has been incurred till 31st December 2024 for"
+   },
+   {
+    "measure": "powergrid_lines_cy2024",
+    "label": "Transmission lines POWERGRID added in calendar 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "CY2024",
+    "value": 3063,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 92,
+    "quote": "During Calendar Year 2024, POWERGRID added 3,063 circuit"
+   },
+   {
+    "measure": "nep_gva_planned",
+    "label": "Transformation capacity planned for FY23–FY32 under the National Electricity Plan (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY23–FY32",
+    "value": 1274,
+    "unit": "GVA",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "1274 GVA of transformation"
+   },
+   {
+    "measure": "nep_hvdc_planned",
+    "label": "High-voltage direct current links planned under the National Electricity Plan (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY23–FY32",
+    "value": 33,
+    "unit": "GW",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "33 GW of HVDC bi-pole links are"
+   },
+   {
+    "measure": "row_tower_base_comp",
+    "label": "Right-of-way compensation for a tower's base area, guidelines of 14 Jun 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "14 Jun 2024",
+    "value": 200,
+    "unit": "per cent of land value",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "shall be 200%"
+   },
+   {
+    "measure": "row_corridor_comp",
+    "label": "Right-of-way corridor compensation, guidelines of 14 Jun 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "14 Jun 2024",
+    "value": 30,
+    "unit": "per cent of land value",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 32,
+    "quote": "shall be 30% of the"
+   },
+   {
+    "measure": "nep_max_voltage",
+    "label": "Highest AC operating voltage named among new technology options (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY23–FY32",
+    "value": 1200,
+    "unit": "kV",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 33,
+    "quote": "operating voltage to 1200 kV AC"
+   },
+   {
+    "measure": "hydro_ists_waiver_step",
+    "label": "Steps of the part waiver of inter-state charges for new hydro plants (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "1 Jul 2025–1 Jul 2028",
+    "value": 25,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 31,
+    "quote": "in steps of 25%"
+   },
+   {
+    "measure": "gec2_ists_re",
+    "label": "Renewable capacity under the inter-state part of Green Energy Corridor phase II, implemented by POWERGRID (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "Dec 2024",
+    "value": 13,
+    "unit": "GW",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 92,
+    "quote": "Transmission System (ISTS) for 13 GW Renewable Energy"
+   },
+   {
+    "measure": "powergrid_substations",
+    "label": "POWERGRID's substations, 31 Dec 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "31 Dec 2024",
+    "value": 280,
+    "unit": "number",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 93,
+    "quote": "280 substations spread across the country"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 1,
+  "companies_100cr_plus": 1,
+  "total_value_cr": 248047,
+  "total_value_text": "2,48,047",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 15.3,
+  "median_pb": 2.3,
+  "median_roe": 15.2,
+  "median_roce": 10.6,
+  "median_operating_margin": 55.7,
+  "median_sales_cagr": 3.4,
+  "median_profit_cagr": 5.8,
+  "median_return_1y": 3.3,
+  "median_dividend_yield": 2.8,
+  "median_debt_to_equity": 1.4,
+  "median_pe_ttm": 15.3,
+  "with_pe_ttm": 1,
+  "rose_1y": 1,
+  "fell_1y": 0,
+  "with_return_1y": 1,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    11476.0,
+    12395.1,
+    11665.6,
+    11496.7,
+    11816.2
+   ],
+   "net_profit": [
+    3566.1,
+    4185.0,
+    4546.3,
+    3598.4,
+    3866.2
+   ],
+   "revenue_text": [
+    "11,476",
+    "12,395",
+    "11,666",
+    "11,497",
+    "11,816"
+   ],
+   "net_profit_text": [
+    "3,566",
+    "4,185",
+    "4,546",
+    "3,598",
+    "3,866"
+   ],
+   "revenue_yoy_pct": 3.0,
+   "revenue_qoq_pct": 2.8,
+   "net_profit_yoy_pct": 8.4,
+   "net_profit_qoq_pct": 7.4,
+   "op_margin_pct": [
+    79.4,
+    85.9,
+    77.7,
+    82.9,
+    82.3
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "POWERGRID",
+   "isin": "INE752E01010",
+   "name": "Power Grid Corporation Of India Ltd",
+   "market_cap": 248047.1,
+   "pe": 15.31,
+   "pb": 2.32,
+   "roe": 15.17,
+   "roce": 10.55,
+   "dividend_yield": 2.81,
+   "debt_to_equity": 1.42,
+   "sales_cagr": 3.35,
+   "profit_cagr": 5.76,
+   "operating_margin": 55.72,
+   "return_1y": 3.28,
+   "ret_3m": -1.44,
+   "ret_6m": -7.72,
+   "pct_from_high": 17.89,
+   "sector": "Power - Transmission",
+   "market_cap_text": "2,48,047",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power - Transmission",
+   "ttm_net_profit": 16195.87,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.32,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 100.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "POWERGRID",
+   "name": "Power Grid Corporation Of India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    11476.0,
+    12395.1,
+    11665.6,
+    11496.7,
+    11816.2
+   ],
+   "operating_profit": [
+    9113.7,
+    10653.0,
+    9065.6,
+    9536.5,
+    9720.0
+   ],
+   "net_profit": [
+    3566.1,
+    4185.0,
+    4546.3,
+    3598.4,
+    3866.2
+   ],
+   "other_income": [
+    194.3,
+    204.0,
+    305.1,
+    200.0,
+    238.9
+   ],
+   "total_income": [
+    11670.2,
+    12599.1,
+    11970.7,
+    11696.7,
+    12055.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.0,
+   "revenue_qoq_pct": 2.8,
+   "net_profit_yoy_pct": 8.4,
+   "op_margin_pct": [
+    79.4,
+    85.9,
+    77.7,
+    82.9,
+    82.3
+   ],
+   "revenue_text": [
+    "11,476",
+    "12,395",
+    "11,666",
+    "11,497",
+    "11,816"
+   ],
+   "net_profit_text": [
+    "3,566",
+    "4,185",
+    "4,546",
+    "3,598",
+    "3,866"
+   ],
+   "other_income_text": [
+    "194",
+    "204",
+    "305",
+    "200",
+    "239"
+   ],
+   "total_income_text": [
+    "11,670",
+    "12,599",
+    "11,971",
+    "11,697",
+    "12,055"
+   ],
+   "total_income_yoy_pct": 3.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    41616,
+    45581,
+    45843,
+    45792,
+    46733
+   ],
+   "net_profit_yearly": [
+    16824,
+    15417,
+    15573,
+    15521,
+    15928
+   ],
+   "operating_profit_yearly": [
+    36567,
+    39478,
+    39903,
+    39065,
+    37979
+   ],
+   "op_margin_yearly_pct": [
+    87.9,
+    86.6,
+    87.0,
+    85.3,
+    81.3
+   ],
+   "revenue_cagr_4y_pct": 2.9,
+   "ttm_net_profit": 16195.87,
+   "pe_ttm": 15.32
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "1 listed companies, worth ₹2.48 lakh Cr. Power Grid's revenue rose 3% and profit +8.4% in Jul–Sep 2026; India added 6,108 ckm of lines in Apr–Sep. The median stock trades at 15.2× earnings and is down 1% in a year.",
+     "text": "Companies 1 1 with full data Total market value ₹2.48 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +8.4% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 15.2× Companies with a profit Median 1-year move −0.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Power Grid's profit rose 8.4% to ₹3,866 Cr, and September's 1,807 ckm of new lines was the most in any month this year.",
+     "text": "1 Nov Power Grid : consolidated profit ₹3,866 Cr (+8.4%); total income ₹12,055 Cr; capital spending ₹16,864 Cr in Apr–Sep; six projects won through TBCB i in the quarter. 1 Nov Its board approved selling its whole stake in Central Transmission Utility of India (CTUIL) to Grid Controller of India; interim dividend ₹3 a share. Oct India added 1,807 ckm i of lines in September and 6,108 ckm in Apr–Sep, against a target of 16,554 ckm for FY27. CEA Dec Power use rose 11% in November to 136.54 BU. Ministry of Power"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that build and run the high-voltage lines and substations that carry power across states.",
+     "text": "Power Grid, state-owned, owns most of India's inter-state transmission network. It earns tariffs set by the Central Electricity Regulatory Commission on older assets, and fixed charges it bid for on newer projects won through TBCB i . Private companies and infrastructure trusts also own lines; FinLit has data only for Power Grid, the one listed company in this sub-industry. Who does what Company What it does Power Grid Corporation Of India Inter-state power transmission; state-owned"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Power Grid is the only listed company here, so the table below sets out its main figures for Jul–Sep 2026.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Transmission Power Grid Corporation Of India ₹2.48 lakh Cr +3.0% ₹3,866 Cr +8.4% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Power Grid in numbers Measure Jul–Sep 2026 Change What it shows Reported Consolidated profit ₹3,866 Cr +8.4% Earnings 1 Nov Profit before tax ₹4,568 Cr +17.8% Before tax 1 Nov Total income ₹12,055 Cr – Tariffs and other income 1 Nov Capital spending ₹16,864 Cr Apr–Sep Future earnings 1 Nov System availability 99.81% Apr–Sep Earns incentives above target 1 Nov Projects won through TBCB i 6 Jul–Sep New pipeline 1 Nov Source: Power Grid results, Jul–Sep 2026, on NSE ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India added 6,108 ckm of transmission lines in Apr–Sep 2026, and power use rose 11% in November.",
+     "text": "Measure Latest Period What it tells you Lines added i 6,108 ckm Apr–Sep 2026 Target 16,554 ckm for FY27 Lines added in September 1,807 ckm Sep 2026 Most in any month this year Power Grid's FY27 line target 4,799 ckm FY27 Its share of the plan National network 5,12,621 ckm 30 Sep 2026 220 kV and above Inter-regional capacity 1,20,340 MW 30 Sep 2026 Power that can move between regions Power use 136.54 BU (+11%) Nov 2026 Demand Sources: CEA , September 2026 reports; Ministry of Power ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Transmission companies earn a regulated or bid charge on lines once they are built; spending today sets earnings later. Operating margin was 82.3% against 79.4%.",
+     "text": "Regulated tariffs. A return on equity set by the regulator on older, cost-based assets. TBCB i . A fixed yearly charge, bid at auction, usually for 35 years. Availability. Incentives when lines are available above the target. Commissioning. Assets earn only once they start operating, so delays postpone revenue."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a transmission company",
+     "lead": "Capital spending and commissioning drive future earnings; tariffs are largely fixed.",
+     "text": "Check What it tells you Capital spending Future earnings Assets commissioned When revenue starts Availability Incentives Projects won i Pipeline Debt Funding Median P/E here is 15.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 17.8% below its high and moved −2.9% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −17.8% Latest price Median 3-month move −2.9% Weekly closes Value-weighted 3 months −2.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can line-building keep pace with new renewable plants? India added 6,108 ckm in Apr–Sep against a full-year target of 16,554 ckm.",
+     "text": "Supporting Pressuring September additions of 1,807 ckm Over half the year's target still to build Six new projects won by Power Grid Competitive bids lower returns Power use +11% in November Right-of-way and approval delays What would answer it: line additions in Oct–Dec and Power Grid's capital spending."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 3.0% and net profit rose 8.4%. Profit grew at 1 of 1; the median company's sales grew 3.0%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +3.0% ₹11,816 Cr combined Operating profit +6.7% Margin 82.3% (was 79.4%) Net profit +8.4% ₹3,866 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Power Grid Corporation Of India ₹11,816 Cr +3.0% +6.7% 82.3% ₹3,866 Cr +8.4% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Power Grid Corporation Of India is the largest at ₹2.48 lakh Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Power Grid Corporation Of India Inter-state power transmission 2,48,419 15.2× 15.2% +3.0% −0.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 24.0% (−1.64 pts in a year) and domestic institutions 20.9% (+1.52 pts); promoters hold 51.3%.",
+     "text": "Foreign institutions 24.0% −1.64 pts in a year Domestic institutions 20.9% +1.52 pts in a year Promoters 51.3% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Power Grid Corporation Of India 51.34% 0.00 pts 24.03% −1.64 pts 20.91% +1.52 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The Central Electricity Regulatory Commission sets tariffs; the Ministry of Power and CEA plan the network.",
+     "text": "Rule What it does Source Tariff regulations Returns on regulated assets. CERC Competitive bidding i Bidding rules for new inter-state lines. Ministry of Power Network plan Transmission plans and monthly progress. CEA Renewable connections Waiver of inter-state charges for renewable plants, being phased out. Ministry of Power"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Construction delays, thinner returns on bid projects and interest rates would show first.",
+     "text": "Risk The number that would show it early Construction delays Lines commissioned against target Competitive bids Returns on new projects Interest rates Borrowing costs Renewable delays Lines waiting for plants"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 1 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "What is TBCB? Tariff-based competitive bidding: firms bid the yearly charge for building and running a line, usually for 35 years. How much transmission did India add? 6,108 ckm in Apr–Sep 2026, including 1,807 ckm in September, against a target of 16,554 ckm for FY27 (CEA). What is Power Grid selling? Its whole stake in Central Transmission Utility of India, to Grid Controller of India; its board approved this on 1 Nov 2026."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "CEA : transmission reports, September 2026 Ministry of Power : November 2026 demand CERC Power Grid, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +3.0%, profit +8.4%. Source: FinLit. Power Grid. Profit +8.4%; ₹16,864 Cr spent in Apr–Sep. Source: Power Grid. Lines. 6,108 ckm added in Apr–Sep. Source: CEA. Demand. Power use +11% in November. Source: Ministry of Power. Valuation. Median P/E 15.2×; median one-year return −0.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +3.0%, operating profit +6.7%, net profit +8.4% on a year earlier, across 1 companies; operating margin 82.3% against 79.4%.",
+     "text": "Revenue ₹11,816 Cr +3.0% YoY Operating profit ₹9,720 Cr +6.7% YoY Operating margin 82.3% was 79.4% Net profit ₹3,866 Cr +8.4% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +2.8% and operating profit +1.9%. FinLit quarterly results data. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 15.2×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Power Grid Corporation Of India 2,48,419 15.2× 2.30× 9.8× 15.2% 10.6% 1.42 81.3% 3.4% −0.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹46,733 Cr of annual revenue. Power Grid Corporation Of India sells the most (100%).",
+     "text": "Power Grid is by far the largest owner of inter-state lines; Adani Energy Solutions, Resonia (formerly Sterlite Power), Tata Power and infrastructure trusts such as IndiGrid and the Power Grid InvIT compete for bid projects. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Power Grid Corporation Of India 46,733 100.0% 15,928 34.1% 10.6% 3.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Power use rose 11% in November: renewable connections and demand drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Renewables Lines to solar and wind zones 28.78 GW added in Apr–Oct Demand Peak load Power use +11% Bid projects i New lines Six won by Power Grid Inter-regional links Moving power across regions 1,20,340 MW"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Power Grid spent ₹16,864 Cr in Apr–Sep and won six new projects.",
+     "text": "Company What management said When Power Grid Profit ₹3,866 Cr (+8.4%); capital spending ₹16,864 Cr in Apr–Sep; availability 99.81%; selling its CTUIL stake. Results, 1 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 15.2×, median P/B 2.30×, median EV/EBITDA 9.8×. Lowest P/B: Power Grid Corporation Of India (2.30×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Power Grid Corporation Of India 15.2× 2.30× 9.8× 2.81% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 24.0% (−1.64 pts in a year) and domestic institutions 20.9% (+1.52 pts); promoters hold 51.3%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Power Grid Corporation Of India 51.34% 0.00 pts 24.03% −1.64 pts 20.91% +1.52 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Power Grid Corporation Of India holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Power Grid Corporation Of India 2,48,419 100.0% ₹46,733 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −2.9%; over a year −0.6%, against −0.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Power Grid Corporation Of India +2.3% −2.9% −0.6% −17.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Power Grid Corporation Of India ₹2,48,419 Cr Inter-state power transmission; state-owned Jul–Sep 2026: revenue ₹11,816 Cr ( +3.0% ), operating profit ₹9,720 Cr ( +6.7% ), net profit ₹3,866 Cr ( +8.4% ). P/E 15.2×, ROE 15.2%, debt/equity 1.42, 1 year −0.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Construction delays, thinner returns on bid projects and interest rates would show first.",
+     "text": "Risk Most exposed Why Construction delays Companies here Lines commissioned against target Competitive bids Companies here Returns on new projects Interest rates Companies here Borrowing costs Renewable delays Companies here Lines waiting for plants"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Line-building is speeding up; commissioning on time decides when earnings follow.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Inter-state lines Renewable zones Delays Commissioning Bid projects Pipeline Thin returns Projects won Regulated assets Stable returns Tariff resets Tariff orders Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: CEA progress reports monthly; results by 14 Feb 2027.",
+     "text": "Monthly Transmission progress · CEA Lines added. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "What is TBCB? Tariff-based competitive bidding: firms bid the yearly charge for building and running a line, usually for 35 years. How much transmission did India add? 6,108 ckm in Apr–Sep 2026, including 1,807 ckm in September, against a target of 16,554 ckm for FY27 (CEA). What is Power Grid selling? Its whole stake in Central Transmission Utility of India, to Grid Controller of India; its board approved this on 1 Nov 2026."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "TBCB Tariff-based competitive bidding: companies bid the yearly charge they will accept for building and running a line, usually for 35 years; the lowest bid wins. Circuit km Length of transmission line counted per circuit, so a double-circuit line of 100 km is 200 ckm."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources CEA : transmission reports, September 2026 Ministry of Power : November 2026 demand CERC Power Grid, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
