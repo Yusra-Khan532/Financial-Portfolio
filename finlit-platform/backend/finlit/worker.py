@@ -800,6 +800,15 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     ~5,800 stale companies, reached the job's hard limit, was killed mid-chunk and never recorded a success, so the job showed overdue for days."""
     pending = await store.pending_symbols(statement, hours, limit)
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
+    gap_rows = await _learn_gap(store, statement, limit, pending)
+    gap = [s for s, _ in gap_rows]
+    if gap:
+        pending = gap[:LEARN_GAP_PER_RUN] + pending + gap[LEARN_GAP_PER_RUN:]
+        log.info("ingest-all: Learn gap set: %d companies with no stored report (%d of Full-report groups, %d of A3-extra groups); the first %d go "
+                 "first this run", len(gap), sum(1 for _, k in gap_rows if k == "report"), sum(1 for _, k in gap_rows if k == "extra"),
+                 min(len(gap), LEARN_GAP_PER_RUN))
+    gap_set = set(gap)
+    gap_out: Dict[str, List[str]] = {"ok": [], "notHeld": [], "failed": []}
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
@@ -819,12 +828,21 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
                 continue
             done[r["status"]] = done.get(r["status"], 0) + 1
             refused.add(r)
+            if r.get("symbol") in gap_set:
+                gap_out[learn_gap_outcome(r)].append(r["symbol"])
         tried += len(batch) - skipped
         log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
     lenders_after = await _lenders_pending(store, statement, limit)
     fin_after = await _count(store, "financials_missing", statement, limit)
     out = {**done, "tried": tried, "waiting": len(pending) - tried, **refused.summary()}
+    if gap:
+        out["learnGap"] = {"queued": len(gap), **{k: len(v) for k, v in gap_out.items()}, "notHeldSymbols": gap_out["notHeld"]}
+        if gap_out["notHeld"]:
+            # for the gap notes (the coordinator, 22 Dec 2026): "not held: the provider has no figures for this BSE-only company"
+            log.warning("ingest-all: Learn gap set, not held (the provider has no figures for these BSE-only companies): %s", ", ".join(gap_out["notHeld"]))
+        if gap_out["failed"]:
+            log.warning("ingest-all: Learn gap set, not loaded this run (asked again after %d h): %s", Store.LEARN_GAP_RETRY_H, ", ".join(gap_out["failed"]))
     if fin_before is not None:
         out["financialsMissing"] = {"before": fin_before, "after": fin_after}
         log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
@@ -832,6 +850,38 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         out["lendersPending"] = {"before": lenders_before, "after": lenders_after}
         log.info("ingest-all: lenders still before #1845 (no lenderOp): before %s, after %s", lenders_before, lenders_after)
     return out
+
+
+# 22 Dec 2026 (the coordinator): the Learn gap set (Store.learn_gap_symbols, at most LEARN_GAP_LIMIT) gets the first LEARN_GAP_PER_RUN places of each
+# night's run, ahead of the top set. Strictly after the top set it would never start: the top set alone is more than a night's budget (ranks 1-500
+# were a median 46 h old on 21 Dec), so the run never reaches its end. The rest of the gap set follows the top set; the run's length and budget are
+# unchanged, the share only decides which companies the same budget loads first. 300 companies at 100 a night: three nights.
+LEARN_GAP_PER_RUN = int(os.environ.get("LEARN_GAP_PER_RUN") or 100)
+
+
+def learn_gap_outcome(r: dict) -> str:
+    """Which list a gap company's result goes to: "ok" (loaded, warnings included), "notHeld" (a numeric BSE-only code the provider refused or
+    has no figures for: the gap notes say "not held: the provider has no figures for this BSE-only company") or "failed" (anything else: asked
+    again after Store.LEARN_GAP_RETRY_H). Pure."""
+    if r.get("status") in ("ok", "warnings"):
+        return "ok"
+    if str(r.get("symbol") or "").isdigit() and r.get("status") in ("rejected", "failed"):
+        return "notHeld"
+    return "failed"
+
+
+async def _learn_gap(store, statement: str, limit: Optional[int], pending: List[str]) -> List[Tuple[str, str]]:
+    """The Learn gap set not already pending, as [(symbol, kind)] in load order; [] when the store cannot give it or there is no top-set limit.
+    Never raises."""
+    get = getattr(store, "learn_gap_symbols", None)
+    if get is None or limit is None:
+        return []
+    try:
+        have = set(pending)
+        return [(s, k) for s, k in await get(statement, limit) if s not in have]
+    except Exception:   # noqa: BLE001 - the gap set never stops the night's load
+        log.warning("ingest-all: Learn gap set not read", exc_info=True)
+        return []
 
 
 async def _count(store, name: str, statement: str, limit: Optional[int]) -> Optional[int]:
