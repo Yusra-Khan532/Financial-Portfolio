@@ -176,7 +176,16 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[
             out[sym] = get(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials")
         except Exception as exc:   # noqa: BLE001
             out[sym] = {"error": type(exc).__name__}
-    return out
+    # task #907: a period whose figures equal an earlier period's is blank with its reason, also when the site read is older than the check (the
+    # route serves it guarded since #907); no quarter, growth rate or four-quarter profit below is worked out from it
+    from finlit.normalize.duplicates import guard_financials
+    return {k: (guard_financials(v)[0] if isinstance(v, dict) and not v.get("error") else v) for k, v in out.items()}
+
+
+def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The periods shown blank in one company's financials (task #907), as the facts file names them."""
+    from finlit.normalize.duplicates import blanked_of
+    return [{k: b.get(k) for k in ("table", "period", "sameAs", "reason")} for b in blanked_of(f)]
 
 
 def q_rows(f: Dict[str, Any]) -> Any:
@@ -498,6 +507,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         if len(yrev) == 5 and yrev[0] and yrev[-1] and yrev[0] > 0:
             item["revenue_cagr_4y_pct"] = round(((yrev[-1] / yrev[0]) ** (1 / 4) - 1) * 100, 1)
         item["ttm_net_profit"], item["pe_ttm"] = c["ttm_net_profit"], c["pe_ttm"]
+        if blanked_periods(f):
+            item["blanked"] = blanked_periods(f)
         results.append(item)
 
     left = {e["leave_out"] for e in overlap}

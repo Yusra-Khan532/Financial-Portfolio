@@ -213,6 +213,11 @@ export function yearGaps(periods: string[]): string[] {
   return out;
 }
 
+/** Task #907: one line per period shown blank because its figures were exactly an earlier period's ("Mar 2026: same figures as Mar 2025; being checked"). */
+export function blankedNotes(t?: Pick<Table, "blanked"> | null): string[] {
+  return (t?.blanked || []).map((b) => `No figures shown for ${b.period}: ${b.reason.charAt(0).toLowerCase()}${b.reason.slice(1)} against the company's own filing, so nothing on this page is worked out from it.`);
+}
+
 export function FinancialsSection({ f: page }: { f?: Financials }) {
   // task #502 (R9): Quarterly | Yearly and Consolidated | Standalone are the report's one setting, shared with 06 Trends (lib/reportView); the statement
   // tab stays this section's own. Quarterly figures exist for profit and loss only, so the balance sheet and cash flow are yearly.
@@ -299,6 +304,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
       {!chosen && wasAutomatic(sym) && basis === "standalone" && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Showing standalone accounts ({f.yearly.pl.periods.length} years) because this company's consolidated accounts cover far fewer. Press Consolidated to see the group's accounts.</p>}
       {shownBasis && shownBasis !== basis && chosen && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>This section now shows {shownBasis} accounts; the rest of this page uses {basis} accounts.</p>}
       {f.yearly.pl.periods.length > 0 && f.yearly.pl.periods.length < 5 && (chosen || !wasAutomatic(sym)) && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Only {f.yearly.pl.periods.length} year{f.yearly.pl.periods.length === 1 ? "" : "s"} of {shownBasis} statements are available for this company (it may be newly listed, or have started publishing these accounts recently).</p>}
+      {blankedNotes(tbl).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{t}</p>)}
       {kind !== "q" && yearGaps(tbl.periods).map((g) => <p key={g} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>No {shownBasis} figures for {g} in our data sources: the columns on either side are not consecutive years.</p>)}
       {(kind === "bs" || kind === "cf") && tbl.periods.length > 0 && tbl.periods.length < f.yearly.pl.periods.length && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Our data sources hold {tbl.periods.length} year{tbl.periods.length === 1 ? "" : "s"} of this statement for this company, against {f.yearly.pl.periods.length} years of profit and loss.</p>}
       {kind !== "bs" && kind !== "cf" && [...(kind === "q" ? [staleNote(tbl)] : []), ...withheldNotes(tbl), ...flaggedNotes(tbl)].filter(Boolean).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{t}</p>)}

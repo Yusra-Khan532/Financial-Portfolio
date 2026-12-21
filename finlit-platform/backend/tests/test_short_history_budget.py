@@ -65,7 +65,7 @@ def test_only_reports_not_reloaded_lately_are_taken_oldest_first(monkeypatch):
     rows = [row("AAA", 1), row("BBB", 20), row("CCC", 8), row("EEE", 3)]
     out = asyncio.run(worker.refresh_short_history(object(), Store(rows), days=7, max_minutes=45))
     assert [s for s, _ in seen] == ["BBB", "CCC"]                  # the oldest first; AAA and EEE were reloaded this week
-    assert out == {"due": 2, "ok": 2, "warnings": 0, "rejected": 0, "failed": 0, "waiting": 0}
+    assert out == {"due": 2, "ok": 2, "warnings": 0, "rejected": 0, "failed": 0, "waiting": 0, "refusedPeriods": 0, "refusedCompanies": 0}   # task #907: periods refused as copies of another (none here)
 
 
 def test_the_budget_and_the_per_company_cap_are_passed_on_and_skipped_ones_wait(monkeypatch):
