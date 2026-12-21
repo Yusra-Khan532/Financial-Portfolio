@@ -371,6 +371,8 @@ Where that server is (measured 13 Dec 2026, task #700): the FinData server, like
 |---|---|---|---|
 | `init: true` on the `redis` service | Redis is PID 1 in its container and its health check runs a shell every 5 s; under swap pressure the check hits its 5 s timeout, Docker kills the shell and its `redis-cli`/`grep` children are handed to Redis, which never reaps them. A tiny init (as `app`, `jobs` and `app-b` have) reaps them | `deploy/aws/docker-compose.aws.yml`; the next deploy recreates Redis with it (`up -d ... redis`), emptying the cache once (it rebuilds itself) | remove the line; the next deploy recreates Redis without it |
 
+Proven live 21 Dec 2026, 06:23 UTC (owner's read-only check, version 6e52bb5): `docker top finlit-redis-1` shows `/sbin/docker-init` as PID 1 with `redis-server` its child; 0 zombie processes on the host (83 before); Redis 19 MiB of 320 MiB. The host was not rebooted (up 26 days); the drop in swap at 18:05 UTC on 20 Dec was this deploy recreating Redis and restarting `app`.
+
 **20 Dec 2026, WhatsApp alerts** (a new Docker volume, only once the owner sets `COMPOSE_PROFILES=...whatsapp`; nothing removed or moved):
 
 | What | Done | Where it is now | Undo |
