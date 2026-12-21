@@ -77,7 +77,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 71 | odd | `A-B-metals-mining--ferrous-metals--iron-steel` | Iron & Steel | sub | 14 | 8,02,603 | deep |
 | 72 | even | `A-B-consumer-services--retailing--e-retail-e-commerce` | E-Retail/ E- Commerce | sub | 20 | 7,44,636 | deep |
 | 73 | odd | `A-B-healthcare--healthcare-services--hospital` | Hospital | sub | 42 | 7,21,040 | deep |
-| 74 | even | `A-I-metals-mining--non-ferrous-metals` | Non - Ferrous Metals | industry | 33 | 6,88,068 |  |
+| 74 | even | `A-I-metals-mining--non-ferrous-metals` | Non - Ferrous Metals | industry | 33 | 6,88,068 | deep |
 | 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 | deep |
 | 76 | even | `A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches` | Gems, Jewellery And Watches | sub | 111 | 6,38,681 | deep |
 | 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 | deep |
