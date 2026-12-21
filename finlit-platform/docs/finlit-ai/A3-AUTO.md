@@ -50,7 +50,7 @@ A small open model on a free machine's CPU writes fluent sentences but can drift
 ### 1. The queue
 Docs not yet deep, in `A3-RANKING.md` order, then rewrites flagged by C1 (a doc whose figures moved) and C2 (a filing-day line). Never a doc a
 session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`; even moved to 78 on 21 Dec, 06:00 UTC, when data-even took ranks 58 to 72 and the spares 74 to 78; then to 226, every even rank, at 07:30 UTC, split between data-even, A3-even-2 and A12b, so the pipeline writes no even rank unless the coordinator frees one; at 12:00 UTC odd 145 to 195 went to A3-odd and 197 to 225
-to A3-odd-2 but 219, named in `queue.SESSION_HOLDS`, and, from 21 Dec 2026 22:05 UTC, A3-extra ranks 228-245 held by A3-even-2 to hand-write (also in `queue.SESSION_HOLDS`), so the queue is the A3-extra docs from rank 246 (before: the 55 A3-extra docs: odd 219 and 227 are redirected sub-industries)), and any rank with an open pull request or a branch from
+to A3-odd-2 but 219, named in `queue.SESSION_HOLDS`, so the queue is the 55 A3-extra docs: odd 219 and 227 are redirected sub-industries), and any rank with an open pull request or a branch from
 the last day. The queue reads `A3-RANKING.md`, the deep files on main and the open A3 branches named on #796 before it takes a doc.
 
 ### 2. Facts on the server

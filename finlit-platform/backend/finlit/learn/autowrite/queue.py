@@ -7,8 +7,7 @@
 Never a doc a session is writing: the A3 sessions hold the odd ranks up to SESSION_RANKS["odd"] and the even ranks up to SESSION_RANKS["even"]
 (20 Dec 2026, 13:10 UTC: odd to 143, even to 56; HANDOVER and task #796; 21 Dec 2026, 06:00 UTC: even to 78, data-even taking ranks 58-72 and the spares 74-78; 21 Dec 2026, 07:30 UTC: every even rank to 226, the last, split between
 data-even and A3-even-2, with A12b's, so the pipeline writes no even rank unless the coordinator frees one; 21 Dec 2026, 12:00 UTC: odd 145-195 A3-odd and 197-225 A3-odd-2 but 219,
-named in SESSION_HOLDS; 21 Dec 2026, 22:05 UTC: A3-extra ranks 228-245 A3-even-2's, also in SESSION_HOLDS, so the pipeline starts at 246), and any doc with a deep
-report on main. When a session takes more ranks, the
+named in SESSION_HOLDS), and any doc with a deep report on main. When a session takes more ranks, the
 coordinator moves these numbers in a pull request. Rewrites (a C1 flag, a C2 line) come after the new docs, and only of docs the pipeline itself
 published: a session's report is rewritten by its session.
 """
@@ -25,8 +24,7 @@ from .. import pack, tree
 RANKING = Path(__file__).resolve().parents[1] / "data" / "a3_ranking.json"
 SESSION_RANKS = {"odd": 143, "even": 226}
 # ranks a named session holds above SESSION_RANKS (the coordinator, 21 Dec 2026, 12:00 UTC): (session, queue, first, last, ranks left to the pipeline)
-SESSION_HOLDS = (("A3-odd", "odd", 145, 195, ()), ("A3-odd-2", "odd", 197, 225, (219,)),
-                 ("A3-even-2", "auto", 228, 245, ()))   # 21 Dec 2026, 22:05 UTC: the coordinator gave ranks 228-245 (A3-extra) to A3-even-2 to hand-write
+SESSION_HOLDS = (("A3-odd", "odd", 145, 195, ()), ("A3-odd-2", "odd", 197, 225, (219,)))
 
 
 def holder(row: Dict[str, Any], ranks: Dict[str, int] = SESSION_RANKS, holds=SESSION_HOLDS) -> Optional[str]:
