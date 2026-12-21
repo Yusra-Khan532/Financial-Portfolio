@@ -22,6 +22,30 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 21 Dec 2026, 23:00 UTC (04:30 IST 22 Dec): changes since 21:50 (read first)
+
+**The owner's new standing rules (22:30-22:45Z).** (1) Full speed, no waiting for fixed timings (the CLAUDE.md quiet-gap timing gives way; measure, one reversible step, no long job running, undo ready all stay). (2) **No compromise in quality.** No audit minimum, test or standard is lowered to get work out. (3) **5,000 words is a floor, never a target or cap**; reports go as deep as sourced facts allow and nothing is missed (target 40+ of 42 aspects). So #2075 (lower MIN_WORDS for thin A3-extras) is pulled from the queue and stays open, unmerged; a report that can't reach the full standard from real sources stays unlisted, no padding (274 Leisure Products, 281 Cycles, 282 Food Storage held, sourced material kept). All 14 sessions told.
+
+**Owner DB step done (MEM's plan).** PG_SHARED_BUFFERS=128MB appended to /opt/finlit/.env.aws (backup .env.aws.bak-shared-buffers, sha256 identical), CHECKPOINT, db recreated alone at 22:41:18Z (before calendars started 22:41:26Z; no overlap). SHOW shared_buffers 128MB, health 200. First after-reading (MEM: PASSED): Shmem 258,480 to 146,388 kB, db 343.6 to 206.4 MiB; MemAvailable 298 to 472 MB and swap 1400 to 1090 MB are mixed with a website restart at 22:36:08Z. MALLOC_ARENA_MAX=2 and MALLOC_MMAP_THRESHOLD_=131072 live in both uvicorn processes (#2028). Second reading due about 23:20Z with app memory and app cgroup swap (scratchpad step8b.txt), to see whether the website regrows to about 800 MB. Lesson: re-read /api/jobs/status in the minute before any restart the owner runs. The next deploy would also recreate db by itself while the PG line is present.
+
+**Merges.** #2057 (parse5 override to 8.1.1, jsdom stays 26.1.0) went green 22:31Z and merged; then #2054 #2018 #2020 #1888 #2053 (22:32-22:33Z). Queue paused until live moves off 4893c52. mergeknown.sh accepts the parse5 audit red only after #2057 and only on PRs touching no package files.
+
+**Deploy is stuck on runners, not on code.** At 23:00Z, 67 runs queued and 11 in progress; main d7dbecbed's Platform CI and Security pending since 22:33Z. The CI session (session_01BUFeL6V5ps4N53FTCpNVi9) is cancelling superseded runs and designing main-first priority (no test skipped). #2061 (8 shards) measured slowest shard 22.2 min vs 35-42.
+
+**Jobs.** The supervisor moved at 22:35:11Z to 4893c52 (has #2015, #2048, #2024; not #2038, #2005). results ran 22:36 (16 h late), world-screen, calendars 22:41:26-22:41:57 OK. The others follow one at a time.
+
+**Depth route (the owner's rule).** #2084 (A3-auto): fact files carry 5 years of balance sheet and cash flow plus capex/revenue, cash conversion, net debt and receivable/inventory days, with `--refresh statements`; KPI registry rows (document/page/date) already pass the audit. #2082 (A13): industry insider/SAST trades, `--refresh insider`. Writers refresh after both merge. A13 then takes ESG/BRSR; A3-auto builds code-filled working-capital and capex tables. A3-auto's coverage measure (#2076): 74.8% of the standard's questions answered over 205 reports, every gap a missing fact.
+
+**Report writing.** A3-even-2 228-245 (228/230/238 pass, about 10k words, 38-41 aspects), data-even 246-263, A3-odd-2 264-273 (264-269 at 7,985-10,340 words), A12b 274-282 then even-ranked standard-2 upgrades (42 reports, batch 1 ranks 100-70, claimed in PR body). A3-odd: #2034, then #2078 (gap notes), #2086 (standard 2, ranks 3-25), batches B-E, depth pass after #2084. The weekly-limit stop at 22:25Z cleared with the reset.
+
+**Data.** C2 builds a nightly-ingest gap set (Learn full-report groups, then A3-extra groups; LEARN_GAP_LIMIT=300) to use the nights before FinEdge ends 26 Dec, then a data-correctness PR (IMPAL Apr-Jun 2026, Kaya FY25 discontinued operations, Lloyds Luxuries ROE, Jeena Sikho unclassified). A14 #2080 doc-history keeps registry companies outside the top 500.
+
+**FinLit AI fixes for the owner's 22 Dec check.** D16 #2062 (HDFC scale and basis), #2064, #2065, #2074; next (c) TCS "unchanged", (d2) UltraTech parts vs total, (f2) watchlist page bare code. B3 #2069/#2070 graders, #2071 docs, #2081 Iris page subject, then an own-data-not-used grader. B7 #2083 (memory drain hang), then the basis-check PR. The owner's recheck prompt is ready (scratchpad owner_recheck_final.txt), to send after the deploy that holds #2062.
+
+**Closed hosts (sessions only; one refusal closes for all):** acuite.in, India Ratings, pib.gov.in, crisil.com/crisilratings.com, meity.gov.in, bseindia.com, powermin.gov.in, www.hul.co.in, www.frontlinecorp.com, ppac.gov.in, cbic-gst.gov.in, acma.in, education.gov.in, mohua.gov.in, msde.gov.in; cbic.gov.in unused (TLS).
+
+**Queue order (scratchpad knownqueue.txt):** 2059 2062 2084 2034 2055 2046 2061 2060 2063 2064 2065 2066 2067 2068 2069 2070 2071 2072 2073 2074 2076 2077 2078 2079 2080 2081 2082 2083 2086. Holds: 2063 after 2059, 2072 after 2068, 2078 after 2034, 2086 after 2078.
+
 ## 21 Dec 2026, 21:50 UTC (03:20 IST 22 Dec): changes since 20:10 (read first)
 
 - **Deploys:** live went to 72e402b at 20:24 UTC, then to 4893c52 at 21:18 UTC.
