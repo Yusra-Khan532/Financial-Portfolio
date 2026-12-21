@@ -22,6 +22,61 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 21 Dec 2026, 14:10 UTC (19:40 IST): newest state; a new coordinator starts HERE
+
+**The owner's prompt for a new Claude:** "Pick up the FinLit AI handover: read finlit-platform/docs/finlit-ai/HANDOVER.md and continue."
+The old coordinator was session `session_01BUFeL6xBz8c1EHHE7fuFQb`; every session below reports to it, so tell each one your id (Start here,
+step 5). The owner approved EVERY PR and merge ("all permission given to you, all approval is given to you"): never ask him to approve a
+merge. He also said (21 Dec 14:10 UTC) "go with what is right, without any loss": decide yourself and tell him after.
+
+**Main and the deploy (the first thing to finish):**
+- Main has been red since #1959 (3d34a71, 11:07 UTC); nothing after 54c611f is live. Two failures, each fixed by an open PR:
+  1. `test_a3auto_862_kpis` is fixed by **#2014** (A14; head 7e50cdc, tree equal to c5330ca, reviewed OK by A3-auto). Its shard 0 failed on
+     an intermittent figcheck test (D16 and A14 both passed it 3/3); the failed jobs were re-run at 14:04 UTC. Merge it when green, guarded on
+     head 7e50cdc. If its only red is `test_ci_shards::test_the_committed_timings_balance_the_shards`, merge anyway: that is fix 2.
+  2. `test_ci_shards` (stale tests/ci_timings.json after #1976 deleted a file) is fixed by **#2016** (CI speed, head 98fb417). When #2014 is
+     on main, ping CI speed; it merges main into #2016 within minutes (tested locally), then merge #2016. That is the first green main and it
+     deploys (auto-deploy.sh needs Platform CI and Security green on the commit).
+- Then merge **#2015** (C2, [jobs-urgent]: overdue results/calendars/market-mood take the run-alone turn) with the `[jobs-urgent]` title tag.
+- At 14:08 UTC the coordinator cancelled 10 superseded main CI runs that were bound to fail (the owner: "go with what is right"); the newest
+  main run (4752091) was kept.
+
+**Tonight (21 Dec) and tomorrow:**
+- Jobs stall, measured: host MemAvailable 259 MB minus the 250 MB reserve (keep it: the 18 Dec outage) leaves ~9 MB, so results have not run
+  since 06:35 UTC. No stray process (the owner's ps). Permanent fix: new session **MEM** (below).
+- Missing company reports: the nightly prune keeps INGEST_LIMIT=500 (set on the server, read by the owner) and drops every other company not
+  opened in 21 days (240 on 20 Dec). 484 of the top 2,500 have no stored report (data-even's count; list in its scratchpad
+  stale/fin2500.json). C2's PR in progress: prune gets its own PRUNE_KEEP (default 2500, never below INGEST_LIMIT) plus guards (>= Rs 1,000 Cr,
+  results in 30 days, companies in merged report fact files). Do NOT raise INGEST_LIMIT (it widens the nightly ingest on a full host). The
+  nightly ingest rebuilds missing reports first, so they come back once prune stops deleting them. Disk: 9.8G free of 38G.
+- "busy" on company pages = our sessions' shared IP spending the website's 30-an-hour build queue. Rule to all sessions: batch routes only
+  (/api/batch/*), 1 call per 15 s, 15-minute pause after a 429, no single-company /api/stocks/<sym>/ calls. #2018 (A13) makes the fact
+  builder batch-only by default.
+- Report decision: reports whose medians would miss pruned companies wait for the refill; deadline **23 Dec 06:00 IST**, then they go out
+  with a gap note naming the companies (A12b #1885/#1888, A3-even-2 #2003 and batch 2, data-even batch 8).
+- Lenders (#858): tonight's ingest moves ~165 lenders to the after-interest basis; #2013 covers the rest. Read lendersPending tomorrow.
+- Owner steps still to send (one at a time, verified commands only): kpi-registry rerun after #1988 is live (check Utkarsh SFB ROA is
+  negative); D16's 9-check member prompt after the deploy; MEM's before/after memory commands and any restart, only 21:30-23:00 IST.
+
+**Permanent fixes the owner asked for (21 Dec 14:05 UTC: "work on permanent solution"), each a PR:**
+| Agent | Fix |
+|---|---|
+| CI speed | Concurrency: one main run plus one pending per workflow, PR pushes cancel their older run; auto-deploy takes the newest green commit; a main-red alarm (an issue or a #796 post) |
+| MEM `session_01BUFeL6Eawjsu9xQ2G3oGzh` (new) | >= 300 MB permanent MemAvailable: DB pools and backends, Postgres settings, workers, MALLOC_ARENA_MAX; branch claude/memory-headroom |
+| C2 | Prune keep and guards (above), plus #2015 |
+| data-even | Stored-coverage figure and healthy=false thresholds in /api/jobs/status; live lendersPending |
+| B7 | Ask figure check fails closed when the check or the flag read errors (D16's finding, #2022 adds the diagnostics) |
+
+**Approved and waiting for green main (merge in this order after #2014/#2016/#2015):** #2018, #1988, #2021 (A13); #2020 (audit check for
+leftover template text; A3-auto); #2022 (D16); #2017, #2019 (CI speed, after #2016); #2013 (data-even); #2008 (data-even, SCILAL fix
+pushed); #2010 and #1980 (A3-odd); #1992, #2001 (A3-odd-2); #2000 (B3); #2007, #2012 (B7); #1810, #1996 (A12b); #2009 (this handover).
+Held: #1885 and #1888 (refill), #2003 (rebuild after the refill). The coordinator's merge helper only squash-merges a PR whose checks are all
+green and which has no conflict (PUT pulls/N/merge with sha); recreate it if the scratchpad is gone.
+
+**Report count:** 108 deep reports on main; 49 more in open PRs; ~62 being written; target ~219 (227 industries, 8 redirects get none).
+
+**Hourly:** read notifications, merge, post the live state to workspace #796 (x-member-id 5), keep this section current.
+
 ## 21 Dec 2026, 11:55 UTC (17:25 IST): launch 25 Dec, the freeze, thirteen sessions
 
 **Launch date 25 Dec 2026** (the owner, 21 Dec: "Yeah, 25 is the launch date"). **Freeze:** risky merges by 24 Dec 18:00 IST; on 25 Dec
