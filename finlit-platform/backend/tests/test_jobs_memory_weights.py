@@ -236,7 +236,9 @@ def test_no_registry_job_is_disabled_by_its_declared_weight_in_the_800_mb_jobs_c
 def test_the_declared_weights_carry_the_measured_peaks():
     jobs = {j.name: j for j in build_jobs({})}
     assert jobs["lab-rsi"].weight_mb >= 287 * 1.1                            # measured 287 MB on 11 Dec 2026 (was 90)
-    assert jobs["world-cluster"].weight_mb >= 438                             # 308 MB + the 130 MB headline model (was 250)
+    # was >= 438 (308 MB + the 130 MB headline model, the 11 Dec estimate); for #881 (21 Dec 2026) the gate's own measurement over its last 20 runs
+    # is a p95 peak of 297 MB for the whole process, the model included (cluster.run loads it at the start of every run: embed.model())
+    assert jobs["world-cluster"].weight_mb >= 297 * 1.1
 
 
 # ------------------------------------------------------------------------------------------------ the status shows the weights (real Postgres and Redis)
@@ -261,7 +263,7 @@ async def test_status_rows_show_the_effective_weight_and_its_source(store):  # n
     job = {j["name"]: j for j in body["jobs"]}
     wc = job["world-cluster"]
     assert (wc["weightSource"], wc["measuredPeakMb"], wc["measuredRuns"], wc["weightMb"]) == ("measured", 520, 2, 580)   # the failed run's 9999 is not counted
-    assert wc["declaredWeightMb"] == 450
+    assert wc["declaredWeightMb"] == 330                                          # registry.py (450 until 21 Dec, for #881)
     assert job["results"]["weightSource"] == "declared" and job["results"]["weightMb"] == job["results"]["declaredWeightMb"]
     assert body["memoryGate"]["by"] == "status" and body["memoryGate"]["percentile"] == 0.95
     # once the supervisor publishes, the status shows exactly what its gate uses

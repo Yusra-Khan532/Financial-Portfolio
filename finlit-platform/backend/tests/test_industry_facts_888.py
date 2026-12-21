@@ -1,0 +1,114 @@
+"""Task #888 (UPGRADE-PLAN.md L1), step a: an industry's ownership and pledges (finlit/industry_facts.py) and the fact builder's ownership.
+
+1. Each company's promoter, FII, DII, retail and pledge at two quarters with the change; a company with no filing is listed with its reason,
+   never 0; the summary counts and medians; mutual funds are never shown under DII's name. 2. The route on Postgres, public. 3. The fact
+   builder's market-value weighting with its own prices, and its reason when the route is not live.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+from finlit import industry_facts as F
+from test_auth import app, new_client  # noqa: F401
+from test_integration import ingested, make_settings, store  # noqa: F401
+
+PERIODS = ["Mar 2026", "Jun 2026", "Sep 2026"]
+OWNS = {
+    "AAA": {"periods": PERIODS, "series": {"promoters": [50, 50, 50], "fii": [20, 21, 23.5], "dii": [15, 15, 14], "public": [15, 14, 12.5]}},
+    "BBB": {"periods": PERIODS, "series": {"promoters": [40, 39, 38], "fii": [30, 29, 28], "dii": [10, 12, 14], "public": [20, 20, 20]}},
+    "CCC": {"periods": ["Mar 2026", "Jun 2026"], "series": {"promoters": [60, 60], "fii": [5, 5], "dii": [5, 5], "public": [30, 30]}},
+}
+STRUCTS = {"AAA": ({"periods": ["Sep 2026", "Jun 2026"], "promoter_pledged_percent": [0, 0]}, None),
+           "BBB": ({"periods": ["Sep 2026", "Jun 2026"], "promoter_pledged_percent": [12.5, 10]}, None),
+           "CCC": (None, "premium data not fetched yet")}
+NAMES = {"AAA": "Aaa Ltd", "BBB": "Bbb Ltd", "CCC": "Ccc Ltd"}
+
+
+def test_each_company_two_quarters_with_the_change_and_the_reason_when_missing():
+    q = F.H.quarter_key
+    body = F.summarise(["AAA", "BBB", "CCC"], NAMES, OWNS, STRUCTS, q("Jun 2026"), q("Sep 2026"))
+    a, b, c = body["companies"]
+    assert a["holders"]["fii"] == {"from": 21.0, "to": 23.5, "change": 2.5} and b["holders"]["dii"]["change"] == 2.0
+    assert b["holders"]["pledge"] == {"from": 10.0, "to": 12.5, "change": 2.5}
+    assert c["holders"]["fii"]["from"] is None and "no Sep 2026 filing" in c["holders"]["fii"]["why"]        # never 0
+    assert c["holders"]["pledge"]["why"] == "premium data not fetched yet"
+    s = body["summary"]
+    assert s["fii"]["rose"] == 1 and s["fii"]["fell"] == 1 and s["fii"]["noData"] == 1 and s["fii"]["medianChange"] == 0.75
+    assert s["promoter"]["held"] == 1 and s["promoter"]["fell"] == 1
+    assert s["pledge"]["withPledge"] == 1 and s["pledge"]["ofWithFigures"] == 2 and s["pledge"]["largest"][0]["symbol"] == "BBB"
+    assert "Mutual funds" in F.MF_NOTE and "DII" in F.MF_NOTE and "mf" not in F.HOLDERS
+
+
+@pytest.mark.integration
+async def test_the_route_gives_an_industry_public(app):  # noqa: F811
+    async with app.state.store.pool.acquire() as c:
+        for s in ("AAA", "BBB", "CCC"):
+            sym = "ZZ8" + s
+            await c.execute("INSERT INTO companies (symbol, name) VALUES ($1, $2) ON CONFLICT (symbol) DO NOTHING", sym, NAMES[s])
+            await c.execute("INSERT INTO company_classification (symbol, macro_sector, sector, industry, basic_industry, source, rule_version) "
+                            "VALUES ($1, 'Zz Macro', 'Zz Sector', 'Zz Industry 888', 'Zz Basic', 'test', 1) ON CONFLICT (symbol) DO UPDATE "
+                            "SET industry = 'Zz Industry 888'", sym)
+            await c.execute("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1, 'consolidated', 'ownership', $2, 'e', now()) "
+                            "ON CONFLICT (symbol, statement, section) DO UPDATE SET body = EXCLUDED.body", sym, json.dumps(OWNS[s]))
+    try:
+        async with new_client(app) as out:
+            r = await out.get("/api/industry-facts/ownership", params={"level": "industry", "name": "Zz Industry 888"})
+            assert r.status_code == 200 and r.headers["cache-control"].startswith("public")
+            body = r.json()
+            assert body["from"] == "Jun 2026" and body["to"] == "Sep 2026" and len(body["companies"]) == 3
+            assert body["summary"]["fii"]["rose"] == 1 and "DII" in body["mutualFunds"]
+            assert (await out.get("/api/industry-facts/ownership", params={"level": "sector", "name": "No Such Sector"})).status_code == 404
+            assert (await out.get("/api/industry-facts/ownership", params={"level": "planet", "name": "Banks"})).status_code == 400
+            assert (await out.get("/api/industry-facts/ownership", params={"name": "Zz Industry 888", "to": "Aug 2026"})).status_code == 400
+    finally:
+        async with app.state.store.pool.acquire() as c:
+            for tb in ("snapshots", "company_classification", "companies"):
+                await c.execute(f"DELETE FROM {tb} WHERE symbol LIKE 'ZZ8%'")   # nosec B608 - constant table names
+
+
+def _facts():
+    p = Path(__file__).resolve().parents[1] / "scripts" / "deep_report_facts.py"
+    spec = importlib.util.spec_from_file_location("deep_report_facts_888", p)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_the_fact_builder_weights_by_its_own_market_values_and_says_why_when_not_live(monkeypatch):
+    facts = _facts()
+    q = F.H.quarter_key
+    got = {"from": "Jun 2026", "to": "Sep 2026", **F.summarise(["AAA", "BBB", "CCC"], NAMES, OWNS, STRUCTS, q("Jun 2026"), q("Sep 2026"))}
+    w = facts.weighted_holdings(got, [{"symbol": "AAA", "market_cap": 300}, {"symbol": "BBB", "market_cap": 100}, {"symbol": "CCC", "market_cap": 50}],
+                                "19 Dec 2026")
+    assert w["fii"] == {"from": 23.0, "to": 24.62, "change": 1.62, "companies": 2}     # (300*21+100*29)/400 -> (300*23.5+100*28)/400
+    assert "19 Dec 2026" in w["basis"]
+
+    def fake(base, path, tries=3):
+        assert path.startswith("/api/industry-facts/ownership?level=sub&name=Private%20Sector%20Bank")
+        return got
+    monkeypatch.setattr(facts, "get", fake)
+    o = facts.ownership_of("https://x", "sub", "Private Sector Bank", [{"symbol": "AAA", "market_cap": 300}], "19 Dec 2026")
+    assert o["status"] == "ok" and o["weighted"]["fii"]["companies"] == 1
+
+    def refused(*a, **k):
+        raise OSError("offline")
+    monkeypatch.setattr(facts, "get", refused)
+    assert facts.ownership_of("https://x", "industry", "Banks", [], None)["status"].startswith("not available")
+
+
+def test_refresh_adds_the_ownership_block_alone(tmp_path, monkeypatch):
+    facts = _facts()
+    old = {"industry": "Banks", "as_of": "18 Dec 2026", "group": {"level": "industry", "value": "Banks"}, "companies": [{"symbol": "AAA", "market_cap": 1}],
+           "aggregate": {"pe": 1}}
+    p = tmp_path / "f.json"
+    p.write_text(json.dumps(old), encoding="utf-8")
+    monkeypatch.setattr(facts, "ownership_of", lambda base, level, name, cos, as_of: {"status": "ok", "level": level, "name": name, "asOf": as_of})
+    new = facts.refresh(p, "https://x", ["ownership"])
+    assert new["ownership"] == {"status": "ok", "level": "industry", "name": "Banks", "asOf": "18 Dec 2026"}
+    assert {k: v for k, v in new.items() if k not in ("ownership", "refreshed")} == old

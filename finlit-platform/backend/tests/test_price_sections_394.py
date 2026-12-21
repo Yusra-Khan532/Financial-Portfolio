@@ -176,8 +176,11 @@ async def _api(store):
     return app, httpx.ASGITransport(app=app)
 
 
-async def test_a_chart_that_ended_20_nov_ends_23_nov_after_the_job(store):  # noqa: F811
+async def test_a_chart_that_ended_20_nov_ends_23_nov_after_the_job(store, monkeypatch):  # noqa: F811
     """The fault the founder saw: the stored chart stopped on the day its report was built although the candles held the newest close."""
+    # The price route queues the unbuilt report and raises the visitor flag (store.request_ingest, 120 s); no worker runs here, so the job would step
+    # aside for the full STEP_ASIDE_S (60 s) per chunk. The same steps run without the real wait (CI speed, 21 Dec 2026).
+    monkeypatch.setattr(price_sections, "STEP_ASIDE_S", 0)
     await _seed(store)
     app, transport = await _api(store)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=transport, base_url="http://test") as api:
@@ -291,7 +294,10 @@ async def _cache_keys(store, symbol):
     return [k async for k in store.redis.scan_iter(match=f"p3yd:{symbol}:*")]
 
 
-async def test_3y_daily_is_built_on_demand_cached_answers_304_and_falls_back_to_weekly(store):  # noqa: F811
+async def test_3y_daily_is_built_on_demand_cached_answers_304_and_falls_back_to_weekly(store, monkeypatch):  # noqa: F811
+    # The price route queues the unbuilt report and raises the visitor flag (store.request_ingest, 120 s); no worker runs here, so the job would step
+    # aside for the full STEP_ASIDE_S (60 s) per chunk. The same steps run without the real wait (CI speed, 21 Dec 2026).
+    monkeypatch.setattr(price_sections, "STEP_ASIDE_S", 0)
     await _seed(store, "ZZTHREE")
     await _seed(store, "ZZYOUNG", rows=candle_rows(start=date(2026, 6, 1)))      # candles shorter than its weekly 3Y
     for k in await _cache_keys(store, "ZZTHREE") + await _cache_keys(store, "ZZYOUNG"):
