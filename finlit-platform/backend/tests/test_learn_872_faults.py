@@ -65,6 +65,8 @@ def test_a_total_row_whose_parts_do_not_add_up():
     assert not any("Total row" in e for e in _errs(_doc(t.format("150"))))          # the margin column is a ratio, never a sum
     left = t.format("100").replace("<td>Total</td>", "<td>Total, 1 without B</td>")
     assert not any("Total row" in e for e in _errs(_doc(left)))
+    bs = t.format("999").replace("<td>Total</td>", "<td>Total assets</td>")                    # a balance-sheet line, not the rows' sum
+    assert not any("Total row" in e for e in _errs(_doc(bs)))
 
 
 def test_ebit_above_ebitda_needs_the_other_income_note():

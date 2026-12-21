@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import html
 import re
+from datetime import date
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
@@ -112,6 +113,7 @@ class Report:
     sections: List[Section]
     aspects: Dict[str, Dict[str, str]]           # what code accounts for: covered with its evidence, or no data with the reason
     sub: str = ""
+    quarters: List[str] = field(default_factory=list)   # the fact file's five quarters (the data period's latest quarter is the last)
 
     def slots(self) -> List[Slot]:
         out = []
@@ -770,7 +772,8 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
         if a_ not in aspects_mod.not_applicable(level, industry):
             asp[a_] = {"status": "no_data", "reason": why}
     return Report(doc_id or facts.get("doc_id") or "", level, title or g.get("name") or facts.get("industry") or "", path or facts.get("path"),
-                  facts.get("as_of"), facts_path or f"docs/learn-deep/facts/{doc_id or facts.get('doc_id')}.json", sections, asp)
+                  facts.get("as_of"), facts_path or f"docs/learn-deep/facts/{doc_id or facts.get('doc_id')}.json", sections, asp,
+                  quarters=list(_q(facts)))
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ assembling
@@ -789,13 +792,13 @@ ROWS = {"demand.rows": (["Measure", "Latest", "Period", "What it tells you"], "D
         "watch.rows": (["Indicator", "Why it matters", "When"], "What to watch and when")}
 
 
-def render_slot(reg: Registry, slot: Slot, text: str) -> str:
+def render_slot(reg: Registry, slot: Slot, text: str, split: bool = True) -> str:
     if slot.id in ROWS:
         head, cap = ROWS[slot.id]
         return _rows_html(reg, text, head, cap)
     if slot.id.startswith(("drivers.", "risk.")) and slot.id.split(".")[1].isdigit():
         first, _, rest = (text or "").strip().partition("\n")
-        return f"<h3>{esc(first.strip().strip('#').strip())}</h3>{reg.render(rest)}" if rest.strip() else ""
+        return f"<h3>{esc(first.strip().strip('#').strip())}</h3>{reg.render(rest, split)}" if rest.strip() else ""
     if slot.id == "faq.more":
         out = []
         for chunk in re.split(r"\n\s*\n", (text or "").strip()):
@@ -803,7 +806,7 @@ def render_slot(reg: Registry, slot: Slot, text: str) -> str:
             if q.strip() and a.strip():
                 out.append(f"<details><summary>{reg.render_text(q.strip())}</summary><p>{reg.render_text(a.strip())}</p></details>")
         return "".join(out)
-    return reg.render(text)
+    return reg.render(text, split)
 
 
 def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
@@ -814,23 +817,23 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
     prose = prose or {}
     held: Dict[str, List[str]] = {}
 
-    def one(slot: Slot) -> str:
+    def one(slot: Slot, split: bool = True) -> str:
         text = prose.get(slot.id)
         if text is None:
             held[slot.id] = ["not written yet"]
         else:
             why = reg.check(text) + (check(slot.id, text) if check else [])
             if not why:
-                return render_slot(reg, slot, text)
+                return render_slot(reg, slot, text, split)
             held[slot.id] = why
         fb = slot.fallback
         if fb and not reg.check(fb) and all(reg.has(m.group(1)) for m in re.finditer(r"\{\{\s*([^}|\s]+)", fb)):
-            return reg.render(fb)
+            return reg.render(fb, split)
         return ""
 
     sections = []
     for s in rep.sections:
-        lead_html = one(s.lead)
+        lead_html = one(s.lead, split=False)          # the one-line answer stays one paragraph
         if lead_html.startswith("<p>") and lead_html.endswith("</p>"):
             lead_html = lead_html[3:-4]
         body = "".join(b.html if b.slot is None else one(b.slot) for b in s.blocks)
@@ -839,5 +842,8 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
                          "words": len(re.sub(r"<[^>]+>", " ", re.sub(r"<table[\s\S]*?</table>", " ", body)).split())})
     doc = {"doc_id": rep.doc_id, "path": rep.path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
            "sub": rep.sub, "as_of": rep.as_of, "reviewed": None, "facts": rep.facts_path, "type": "full", "questions": [], "sections": sections,
-           "aspects": dict(rep.aspects), "writer": {"by": "a3-auto", "held": sorted(held)}}
+           "aspects": dict(rep.aspects), "writer": {"by": "a3-auto", "held": sorted(held)},
+           # task #862 (the 90-day guard): the period the figures are of and the day the report was written, both shown, never one for the other
+           "data_period": {"prices": rep.as_of, "quarter": quarter_label((rep.quarters or [None])[-1]) if rep.quarters else None},
+           "written": date.today().isoformat()}
     return doc, held
