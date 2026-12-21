@@ -485,12 +485,13 @@ def screen_from_calls(calls: Any) -> Optional[Dict[str, Any]]:
         parts.insert(0, sectors[0])
     name = ", ".join(parts)
     name = (name[:37].rstrip(" ,") + "…") if len(name) > 38 else name
-    left_out = [x for x in ("index", "query") if last.get(x)]
+    left_out = [x for x in ("index", "query", "industry") if last.get(x)]     # task #895: the NSE industry filter (classification) is not a saved-screen field
     return {"name": name[:40] or "FinLit AI screen", "state": {"ranges": ranges, "sectors": sectors, "bands": []}, "leftOut": left_out}
 
 
 async def screen_action(pool, user_id: str, screen: Dict[str, Any]) -> Dict[str, Any]:
     note = NOTE + (" The index filter is not part of a saved screen, so it is left out." if "index" in screen.get("leftOut", []) else "")
+    note += " The NSE industry filter is not part of a saved screen, so it is left out." if "industry" in screen.get("leftOut", []) else ""
     action = {"kind": "screen_save", "title": "Save this screen", "text": f"Save this screen as “{screen['name']}” in your saved screens?",
               "screen": {"name": screen["name"], "state": screen["state"]}, "confirm": "Save screen", "note": note}
     action["id"] = await record(pool, user_id, "screen_save", {"screen": action["screen"]})

@@ -37,3 +37,11 @@ opened) → Listed → the as-of line.
   +90% (±0.6) with a GMP above 85%. Worked out in the browser from `/api/ipos/gmp-record?board=all`. "How close GMP came ↓" on a card opens the section on its
   range and board. Colours: `--gv-*` in `styles/ipo-calendar.css` (not the gain and loss colours).
 * Tests: `pages/Ipo.test.tsx`, `lib/ipoCalendar.test.ts`.
+
+## FinLit AI and the MCP server (task #895, 21 Dec 2026)
+
+`get_ipo_calendar` (`finlit/mcp/tools.py`) filters by NSE sector or industry (FinLit's classification table) and by listing year or dates, returns
+every match a page at a time with the total, and gives each listed issue its change since listing (listing price and issue price against the latest
+close, each with its date and source). It reads `GET /api/ipos/history`, whose rows now also carry `sinceListingPct`, `sinceAdjustedBy`, `listingSrc`
+and `lastSrc` (`ipoapi.row`). The details are in `docs/ASK-AI.md`, section "IPOs by sector and listing year".
+

@@ -46,7 +46,7 @@ FULL_EVERY = 7 * 86400   # every row again from Postgres (tens of MB): only a sa
 MARGIN = 120             # seconds of overlap on "changed since", for a transaction that committed after a later one
 CACHE_KEY = "screener:rows"
 CACHE_TTL = 7 * 86400
-FORMAT = 2   # 2: the FinLit Prism ratings ride along (task #64)
+FORMAT = 3   # 2: the FinLit Prism ratings ride along (task #64); 3: each company's NSE levels from FinLit's classification table ride along (task #895)
 IST = timezone(timedelta(hours=5, minutes=30))
 # Columns kept on the old scores table before metrics existed: used until a company's metrics are rebuilt.
 LEGACY = {"market_cap": "market_cap", "price": "price", "pe": "pe", "pb": "pb", "roe": "roe", "roce": "roce", "dividend_yield": "dividend_yield",
@@ -170,7 +170,7 @@ def dedupe(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> List[dic
 
 class Table:
     def __init__(self, rows: List[dict], members: Dict[str, List[str]], score_move: Dict[str, float], fno: Optional[Dict[str, bool]] = None,
-                 prism: Optional[Dict[str, dict]] = None, isins: Optional[Dict[str, str]] = None):
+                 prism: Optional[Dict[str, dict]] = None, isins: Optional[Dict[str, str]] = None, cls: Optional[Dict[str, List[Optional[str]]]] = None):
         self.loaded = time.time()
         self.sig: Dict[str, Any] = {}
         rows = dedupe(rows, isins)
@@ -260,6 +260,14 @@ class Table:
             if sym in self.pos:
                 self.cols["fno"][self.pos[sym]] = 1.0 if on else 0.0
         self.members: Dict[str, set] = {code: {s for s in syms if s in self.pos} for code, syms in members.items()}
+        # Task #895: each company's four NSE levels as FinLit's classification table (company_classification, task #192) places it, matched by name at any
+        # level (the `nse` category: FinLit AI's screen by NSE industry). Kept apart from `industry` above (the provider's label the website's filter shows).
+        from ..taxonomy import key as _tkey
+        self.nse_keys: List[frozenset] = [frozenset()] * n
+        for sym, levels in (cls or {}).items():
+            i = self.pos.get(sym)
+            if i is not None:
+                self.nse_keys[i] = frozenset(_tkey(v) for v in levels if v)
         # facets and per-filter ranges for the filter panel
         self.sectors = self._facet(self.sector)
         self.industries: List[Tuple[str, Optional[str], int]] = []
@@ -337,6 +345,9 @@ class Table:
             want = set(cats["nsector"]); idx = [i for i in idx if self.nsector[i] in want]
         if cats.get("industry"):
             want = {self.industry_alias.get(w, w) for w in cats["industry"]}; idx = [i for i in idx if self.industry[i] in want]
+        if cats.get("nse"):        # task #895: NSE's names at any level, as FinLit's classification table places each company (OR inside the list)
+            from ..taxonomy import key as _tkey
+            want = {_tkey(w) for w in cats["nse"]}; idx = [i for i in idx if self.nse_keys[i] & want]
         if cats.get("cap"):
             want = set(cats["cap"]); idx = [i for i in idx if self.cap[i] in want]
         if cats.get("band"):
@@ -359,13 +370,13 @@ class Table:
         steps: List[dict] = []
         have: Dict[str, Dict[str, Optional[float]]] = {}
         stages = [("size", {"cap": cats.get("cap") or []}), ("sector", {"sector": cats.get("sector") or []}), ("macro", {"macro": cats.get("macro") or []}),
-                  ("nsector", {"nsector": cats.get("nsector") or []}), ("industry", {"industry": cats.get("industry") or []}),
+                  ("nsector", {"nsector": cats.get("nsector") or []}), ("industry", {"industry": cats.get("industry") or []}), ("nse", {"nse": cats.get("nse") or []}),
                   ("index", {"index": cats.get("index") or []}), ("band", {"band": cats.get("band") or []}), ("band", {"pband": cats.get("pband") or []})]
         cur = list(range(self.n))
         for name, c in stages:
             if not any(c.values()):
                 continue
-            nxt = set(self.match({}, {**{k: [] for k in ("sector", "macro", "nsector", "industry", "cap", "band", "pband", "index")}, **c}))
+            nxt = set(self.match({}, {**{k: [] for k in ("sector", "macro", "nsector", "industry", "nse", "cap", "band", "pband", "index")}, **c}))
             before = len(cur)
             cur = [i for i in cur if i in nxt]
             steps.append({"key": name, "before": before, "after": len(cur), "missing": 0})
@@ -502,6 +513,13 @@ async def _extras(store, state: dict) -> None:
                 "WHERE h.model = 'v1' AND h.day <= current_date - 80 AND h.overall IS NOT NULL AND s.overall IS NOT NULL ORDER BY h.symbol, h.day DESC"):
             move[r["symbol"]] = float(r["d"])
     state["mem"], state["move"] = mem, move
+    try:        # task #895: each company's NSE levels from FinLit's classification table (placed by `worker classify-companies`; changes a report at a time)
+        async with store.pool.acquire() as conn:
+            state["cls"] = {r["symbol"]: [r["macro_sector"], r["sector"], r["industry"], r["basic_industry"]]
+                            for r in await conn.fetch("SELECT symbol, macro_sector, sector, industry, basic_industry FROM company_classification")}
+    except Exception:   # nosec B110 - no classification table yet: the NSE-level filter finds nothing, every other filter is unaffected
+        log.warning("screener: the classification table was not read; the NSE-level filter finds nothing", exc_info=True)
+        state.setdefault("cls", {})
     try:        # FinLit Prism (Gold): the newest stored rating of every company, the small card only (prism_screen); refreshed with the other day-at-a-time rows
         state["prism"] = await asyncio.to_thread(prism_screen.cards, await store.prism_cards(None))
     except Exception:   # nosec B110 - no Prism ratings yet (or the table is missing): the Prism columns stay empty, every other figure is unaffected
@@ -602,7 +620,7 @@ def _build(state: dict) -> Table:
             rows[i] = {**r, "metrics": {**m, **fill}}
     light = [with_listing({**r, **{k: lq.get(r["symbol"], {}).get(k) for k in QUOTE_COLS}}) for r in state["light"].values()]
     # task #789: a listing that no longer trades (missing from the market-wide list for weeks) and a rights entitlement are not companies here
-    t = Table(trading.leave_out(rows + light, state.get("gone") or {}), state["mem"], state["move"], state["fno"], state.get("prism"), state.get("isin"))
+    t = Table(trading.leave_out(rows + light, state.get("gone") or {}), state["mem"], state["move"], state["fno"], state.get("prism"), state.get("isin"), state.get("cls"))
     t.sig = state.get("sig") or {}      # when the newest quote and the newest score were written: the page header names them (task #64, S-9)
     return t
 

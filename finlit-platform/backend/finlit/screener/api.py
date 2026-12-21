@@ -55,6 +55,9 @@ class Cats(BaseModel):
     macro: List[str] = Field(default_factory=list, max_length=12)      # task #259: NSE macro sector (12)
     nsector: List[str] = Field(default_factory=list, max_length=22)    # task #259: NSE sector (22)
     industry: List[str] = Field(default_factory=list, max_length=60)
+    # Task #895: NSE's names at any level (macro sector, sector, industry, basic industry) as FinLit's classification table places each company
+    # (company_classification); FinLit AI's screen by NSE industry sends it. The website's own filters do not (they send macro, nsector, industry).
+    nse: List[str] = Field(default_factory=list, max_length=20)
     index: List[str] = Field(default_factory=list, max_length=20)
     cap: List[Literal["Large", "Mid", "Small", "Micro"]] = Field(default_factory=list, max_length=4)   # task #262: four sizes
     # FinLit Prism's rating words (strong, healthy, average, weak, poor), Gold only (task #283: Prism is the only company score).
@@ -433,6 +436,10 @@ async def query(request: Request, body: Query_):
             r["r"] = {k: (None if v[i] != v[i] else round(v[i], 4)) for k, v in rv.items()}
     for r in rows:      # task #283: the retired FinLit IQ's band word is never sent (FinLit Prism's, `pband`, is the rating)
         r["band"] = None
+    if any(BY_KEY[c].group == "quarterly" for c in cols if c in BY_KEY):     # task #895: a quarterly figure keeps its date: the quarter-end it is for
+        for r, i in zip(rows, page):
+            q = t.q_end[i]
+            r["qEnd"] = f"{int(q) // 10000:04d}-{int(q) // 100 % 100:02d}-{int(q) % 100:02d}" if q == q else None
     out = {"total": total, "offset": off, "limit": lim, "capped": capped, "columns": cols, "rows": rows,
            "took": round((time.perf_counter() - started) * 1000, 1)}
     if body.funnel:        # task #259 (SHARED §1): each option's count follows the other filters already set (its own level left out)

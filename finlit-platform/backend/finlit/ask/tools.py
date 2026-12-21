@@ -27,6 +27,9 @@ from . import myexposure as MX   # task #769 (plan D1): the member's holdings jo
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
 RESULT_CAP = 12_000
+# Task #895: get_ipo_calendar returns every match a page at a time; a full page (25 listed issues, each with its change since listing) is about 14 KB, so
+# its cap is larger: a page cut by the size limit would leave issues between this page and the next unseen.
+RESULT_CAPS = {"get_ipo_calendar": 24_000}
 SOURCE_MINE = "The member's own saved lists on FinLit, read with FinLit's figures for each company"
 
 # The MCP descriptions speak of what "a visitor" or "the free website" sees; for a member the routes return their plan's view, so say that instead.
@@ -34,7 +37,11 @@ DESCRIBE = {
     "get_ratios": "Margins, returns (ROE, ROCE), valuation and the other ratios the FinLit website shows on this member's plan, with the period each one is for, plus a short history.",
     "get_finlit_score": "FinLit Prism, FinLit's only company score (0 to 100, with its label and four parts), where this member's plan includes it. If the plan does not include it, the result says so.",
     "get_quarter_results": "Companies that announced results for a quarter or on a date, with status and the figures this member's plan shows.",
-    "screen_stocks": "Filter listed companies on the FinLit screener metrics (market cap, price, P/E, ROE, ROCE, margins, growth, debt, returns). Each filter is {min, max} in the metric's unit.",
+    # task #895: the NSE industry filter and the latest quarter's figures (Silver tier: every paid plan; refused, with the reason, on a plan without them)
+    "screen_stocks": "Filter listed companies on the FinLit screener metrics (market cap, price, P/E, ROE, ROCE, margins, growth, debt, returns), by NSE industry "
+                     "as FinLit's classification places each company, and on the latest quarter's results (sales and profit against the same quarter a year ago "
+                     "and the quarter before, quarterly margins, the last 12 months) where this member's plan has them (every paid plan); on a plan without "
+                     "them the screen is refused, saying why. Each filter is {min, max} in the metric's unit; a quarterly figure comes with the quarter it is for.",
 }
 
 
@@ -266,7 +273,7 @@ async def run(gw: Gateway, name: str, args: Any) -> Dict[str, Any]:
     try:
         clean, notes = validate(args, tool.listing()["inputSchema"])
         out = await asyncio.wait_for(tool.handler(gw, clean), timeout=P.TIMEOUTS.get(name, 20))
-        env = envelope(name, out, notes, RESULT_CAP)
+        env = envelope(name, out, notes, RESULT_CAPS.get(name, RESULT_CAP))
     except ArgError as e:
         return {"text": f"Invalid arguments: {e}", "error": True}
     except ToolError as e:
