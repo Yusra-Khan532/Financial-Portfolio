@@ -55,10 +55,18 @@ def test_a_non_lender_gets_revenue_and_no_below_book_line():
 
 def test_a_figure_not_held_is_left_out_and_fewer_than_five_means_no_box():
     figs, facts = stores("A-I-construction-materials--cement-cement-products")
-    assert highlights.build(figs, None, "") == []                       # four figures: not enough for a box
+    # without the night's facts a non-lender has four figures; the median 1-year return fills the fifth place (launch check, 21 Dec 2026)
+    items = highlights.build(figs, None, "")
+    assert [i["key"] for i in items] == ["size", "top5", "pe", "rose", "median_ret"]
+    m = figs["group"]["median_return_1y"]
+    assert items[-1]["value"] == (f"+{m:.1f}%" if m >= 0 else f"−{abs(m):.1f}%") and "₹100 Cr or more" in items[-1]["period"]
+    no_med = dict(figs, group=dict(figs["group"], median_return_1y=None))
+    assert highlights.build(no_med, None, "") == []                     # still four: not enough for a box
     assert highlights.build(None, None, "") == []
-    items = highlights.build(figs, {"quarter_sums": None}, "all")       # a lender without facts: size, top5, pe, rose, book
+    items = highlights.build(figs, {"quarter_sums": None}, "all")       # a lender without facts: size, top5, pe, rose, book (five: no fill-in)
     assert [i["key"] for i in items] == ["size", "top5", "pe", "rose", "book"]
+    full = highlights.build(*stores("A-I-construction-materials--cement-cement-products"), "")
+    assert "median_ret" not in [i["key"] for i in full]                 # with the facts the quarter lines are there and no fill-in is needed
 
 
 class FakeConn:
