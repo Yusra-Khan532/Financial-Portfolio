@@ -1266,7 +1266,11 @@ pages, so a figure found in a filing carries its document, filing date and page 
 `/filing/<id>/<page>?f=<the figure>` (`id`: the first 16 hex of the filing link's md5, `figcheck.filing_id`; indexed by migration 315). That page
 (`pages/FilingPage.tsx`) shows the page as FinLit read it from the company's file (`GET /api/filings/{id}/{page}`, `ask/filingpage.py`, public, kept
 an hour), the sentences holding the figure marked and the first scrolled into view, the next and previous pages, and the exchange's own file opened
-at that page. A figure from any other read links where it did before. Part 2, replaying an answer on the same data, is the next step.
+at that page. A figure from any other read links where it did before. Part 2 (same task): with the Console switch "ask_trace" on (migration 316, **off** by default), each written answer keeps what it read
+(`ask/replay.py`): filing pages as references (the kept filing's link and page), every other read as one compressed copy shared by sha256, the
+member's own lists never (no member id is kept either); `done` carries the answer's `trace` id, and `GET /api/ask/trace/<id>` (administrators)
+shows the answer, the data it read and its figures checked again on that data (`same`: the check gives what it gave then). Kept 30 days, pruned
+as answers are written (at most hourly). Measured read sizes and the growth estimate: docs/STORAGE.md, 18 Dec 2026, task #840.
 
 ## Answer cards for visitors and the Free plan (task #827, FinLit AI plan E1, 18 Dec 2026)
 
