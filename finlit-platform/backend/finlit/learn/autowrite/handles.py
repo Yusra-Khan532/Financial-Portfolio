@@ -351,10 +351,9 @@ class Registry:
                 h = self.add(Handle(f"k.{s}.{kid}", num(v["value"]), str(v["asPrinted"]),
                                     f"{nm}'s {v.get('label') or kid}, {v.get('period') or 'latest quarter'}, as printed in its {kind.lower()}"
                                     + (f" ({v['basis']})" if v.get("basis") else ""), "level"))
-                # the figure's source must be the document it is printed in: the registry cell's own src (A13, #1975) only when it names that
-                # document, else one built from the document, so sources.check sees the real link and refuses one that would mislead (#890)
-                cell_src, link = v.get("src") or {}, str(d.get("link") or "").split("#")[0]
-                h.src = cell_src if cell_src and (not link or str(cell_src.get("url") or "").split("#")[0] == link) else kpi_src(nm, v)
+                # the figure's source must be the document it is printed in (sources.matched: the cell's own src, A13 #1975, only when its file
+                # is the document's file and both pass the check; otherwise unmarked, never linked to another page)
+                h.src = sources.matched(v.get("src"), d.get("link"), kpi_src(nm, v))
                 if kid in own:
                     h.alone = True
                     h.meaning += "; printed on its own basis, so read against its own past, never against another company's"
