@@ -22,8 +22,16 @@ FinLit AI (`get_financials`) and every rebuild agree. Tests: `backend/tests/test
 | Rule | Shape | What is served |
 |---|---|---|
 | Likely unit slip | One period about 100 times (40 to 250 times) the periods beside it on revenue and expenses and on two thirds of the money lines, its neighbours steady (within 5 times of each other), AND either isolated (back at the old size after it) or, for the newest or oldest period, its EPS x shares disagreeing with its profit by the same factor (a slip multiplies crore lines, not EPS; a merger moves both) | Every figure of that period blank, `withheld` entry with the reason "Figures about 100 times the quarters beside it; being checked" |
-| Negative revenue | Revenue below zero, yearly or quarterly | Revenue, total income (when below zero) and operating profit (FinLit's own, worked out from revenue) blank; the reason names the figure received; every reported line (expenses, profit, tax, EPS) stays |
+| Negative revenue | Revenue below zero, yearly or quarterly | Revenue, total income and operating profit SHOWN as reported, with the note "negative revenue as reported by the company" on the period (the table's `flagged` list, `dataQuality.flaggedFigures`). Every ratio built on it is blank with the reason "not meaningful with negative revenue": each margin over it (operating, net, pre-tax, EBIT, EBITDA, gross, asset turnover and the other ratios over sales) and each revenue growth rate whose current value or base it is (YoY, QoQ, CAGR). Decided by the coordinator on the PR, 21 Dec 2026 (it replaced a first version that blanked the revenue itself) |
 | Stale newest quarter | The newest stored quarter ends 9 months or more before the latest quarter end whose results were due (45 days after a quarter, 60 after January to March) | Nothing blanked: `stale` on the quarterly table (read time, so it follows the date) and `dataQuality.staleQuarters` in the summary, with the date; the company page's quarter section and FinLit AI's notes say it is not the current quarter |
+
+Where the negative-revenue rule reaches (each returns blank for that period only; a positive revenue is never touched): `screener/compute.py`
+(q_opm, q_npm, q_sales_yoy, q_sales_qoq through a wrapper of `quarter_block`, and the yearly margins, sales growth and CAGR, turnover and every
+other ratio over sales), `analytics/derived.py` (opm, npm, sales growth), the report's ratio view (`sanity.blank_ratio_view`: latest and history,
+reasons in `notMeaningful` and `blanks`), `results.py` (the results page's revenue growth, margins, margin change and gap, with `revenueNote` and
+`ratiosWhy` on the row), `advanced/derive.py` (reason code `neg_revenue` for the negative year; a growth from a negative earlier year keeps `base_le0`, "the earlier year was zero or negative"), the company page's latest-quarter card, Financials tiles and Trends
+(`frontend/src/stock/sanityNotes789.ts` `revenueForRatios`), and FinLit AI's `get_financials` and `get_ratios` notes. The TTM revenue sum and
+the "quarters / years with sales up" counts are sums and counts of reported figures and are left as they were.
 
 No factor is ever guessed and nothing is "corrected". A false positive costs a blank with its reason, never a wrong figure; the rules are built so
 a lasting jump (an acquisition, a merger), a single big order (revenue alone), a small or sparse company and a company whose quarters already swing
@@ -44,15 +52,16 @@ are left alone (the tests use real stored tables for each).
   likely out of date, so the stored EPS and market value may lag the merger; (c) the report shows standalone figures, while the consolidated
   quarter (total income about 2,364.50 Cr, profit about 200.43 Cr by the same reports) is the group's.
 
-### 2. Rrp Semiconductor (504346): negative revenue, now blank with its reason
+### 2. Rrp Semiconductor (504346): negative revenue, shown as reported with its note; its ratios blank
 
 - FinLit stores: Jul-Sep 2025 revenue -6.82 Cr (total income -6.80, operating profit -6.93), and FY26 revenue -6.82 Cr.
 - What the company says: its filing not read at the source (BSE-only company; BSE refused). Press reports of its results (Arihant Capital, Nirmal
   Bang, Trendlyne, read 21 Dec 2026) give the same -6.82 Cr (-682.14 lakh) for the quarter and for FY26: the store matches the filing; the figure
   is a negative revenue as reported, with no explanation found. BSE revoked its listing approval on 8 Apr 2025; SAT ordered the status quo on
   2 May 2025 (as reported).
-- Done: the guard blanks revenue, total income and operating profit for those periods with the reason "Revenue below zero (-6.82 Cr as received),
-  so no margin or growth can be worked out from it; being checked"; expenses, profit, tax and EPS stay as reported.
+- Done: revenue (-6.82 Cr), total income and operating profit are shown as reported for those periods, with the note "negative revenue as
+  reported by the company"; every margin over them and every revenue growth rate from or to them is blank, "not meaningful with negative
+  revenue".
 
 ### 3. Dhani Services (DHANI): stale newest quarter, now flagged
 

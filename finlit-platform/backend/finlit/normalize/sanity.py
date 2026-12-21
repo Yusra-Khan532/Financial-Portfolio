@@ -19,11 +19,15 @@ no factor is guessed, a doubtful figure is served blank with its reason, and the
        multiplies the crore lines but not EPS, which is in rupees per share; a real acquisition or merger moves profit and EPS together. Without EPS
        and shares for that period an edge period is never flagged.
    Such a period is shown blank (every row of the column, EPS included) with its reason, in the table's `withheld` list.
-2. A NEGATIVE REVENUE (yearly or quarterly): revenue below zero is shown blank, with its reason, which names the figure received (Rrp
-   Semiconductor's -6.82 Cr is what its own results filing printed, by the reports read on 21 Dec 2026: the reason says what it is, and only the
-   margins and growth rates that cannot be worked out from a negative revenue are kept from it). Total income is blanked too when it is below zero,
-   and operating profit, which FinLit works out from that revenue. Every other line (expenses, profit before tax, tax, net profit, EPS) is the
-   company's own reported line and stays.
+2. A NEGATIVE REVENUE (yearly or quarterly; the coordinator's decision on the PR, 21 Dec 2026): the revenue is SHOWN as reported (Rrp
+   Semiconductor's -6.82 Cr is what its own results filing printed, by the reports read on 21 Dec 2026), and so are total income and operating
+   profit. The period carries a note, NEGATIVE_NOTE ("negative revenue as reported by the company"), in the table's `flagged` list (never in
+   `withheld`) and in dataQuality.flaggedFigures. What is blank is every RATIO built on that revenue, with the reason NOT_MEANINGFUL ("not
+   meaningful with negative revenue"): each margin worked out from it (operating, net, pre-tax, EBIT, EBITDA, gross; asset turnover and the other
+   ratios over sales) and each growth rate whose current value or base is that revenue (YoY, QoQ, CAGR). Every reader that works these out
+   reads the revenue through ratio_revenue() / negative() below: screener/compute.py, analytics/derived.py and the ratio view (snapshot,
+   blank_ratio_view), results.py, advanced/derive.py ("neg_revenue" for this year; a negative earlier year keeps its "base_le0"), the company page's latest-quarter card and Trends, and FinLit AI's notes.
+   A positive revenue is never touched.
 3. A STALE NEWEST QUARTER: the newest stored quarter ends STALE_MONTHS (9) months or more before the latest quarter end whose results were due by
    today (listed companies file within 45 days of a quarter's end, 60 for the January-March quarter: SEBI LODR regulation 33), i.e. three or more
    quarters' results are missing. Nothing is blanked: the payload says so (`stale` on the quarterly table, dataQuality.staleQuarters in the
@@ -56,8 +60,22 @@ NEIGHBOURS = 2                       # periods looked at on each side
 STALE_MONTHS = 9                     # three quarters or more behind the latest quarter with results due
 
 SLIP_REASON = "Figures about 100 times the {kind} beside it; being checked"
-NEGATIVE_REASON = "Revenue below zero ({value} Cr as received), so no margin or growth can be worked out from it; being checked"   # the figure is named, never hidden
-NEGATIVE_ROWS = ("revenue", "total_income", "operating_profit")
+NEGATIVE_NOTE = "negative revenue as reported by the company"
+NOT_MEANINGFUL = "not meaningful with negative revenue"
+# Ratio-view keys built on revenue (or on total income, which a negative revenue drags with it): blanked for a negative-revenue year
+MARGIN_KEYS = ("opm", "npm", "operating_margin", "net_margin", "pretax_margin", "ebit_margin", "ebitda_margin", "gross_margin", "asset_turnover")
+GROWTH_KEYS = {"sales_growth_latest": 1, "revenue_cagr_3y": 3, "revenue_cagr_5y": 5}   # key -> years back to its base
+
+
+def negative(v: Any) -> bool:
+    """Is this a revenue below zero (the shape rule 2 is about)?"""
+    x = _num(v)
+    return x is not None and x < 0
+
+
+def ratio_revenue(series: Any) -> List[Optional[float]]:
+    """A revenue row as a ratio may use it: a negative revenue becomes None (no margin, no growth), every other value as it is."""
+    return [None if negative(v) else v for v in (series or [])]
 
 
 def _num(v: Any) -> Optional[float]:
@@ -148,13 +166,15 @@ def _entry(table: Dict[str, Any], i: int, rule: str, reason: str, rows: Any) -> 
 
 
 def guard_pl(table: Any) -> Tuple[Any, List[Dict[str, Any]]]:
-    """A built (or stored) profit and loss table with rules 1 and 2 applied: (table, the newly withheld entries). The same object comes back,
+    """A built (or stored) profit and loss table with rules 1 and 2 applied: (table, the newly withheld or flagged entries). The same object comes back,
     untouched, when nothing is found, so a clean table keeps its bytes. Running it twice changes nothing more (a blank is never judged again)."""
     if not isinstance(table, dict) or not table.get("periods") or not isinstance(table.get("rows"), dict):
         return table, []
     kind = "quarters" if table.get("period") == "quarterly" else "years"
     slips = slip_columns(table)
-    negs = [i for i in negative_revenue_columns(table) if i not in slips]
+    have = {str(e.get("periodEnd")) for e in table.get("flagged") or [] if isinstance(e, dict) and e.get("rule") == "negative_revenue"}
+    ends = table.get("periodEnds") or []
+    negs = [i for i in negative_revenue_columns(table) if i not in slips and str(ends[i] if i < len(ends) else None) not in have]
     if not slips and not negs:
         return table, []
     rows = {k: (list(v) if isinstance(v, list) else v) for k, v in table["rows"].items()}
@@ -164,19 +184,15 @@ def guard_pl(table: Any) -> Tuple[Any, List[Dict[str, Any]]]:
             if isinstance(v, list) and i < len(v):
                 v[i] = None
         added.append(_entry(table, i, "unit_slip", SLIP_REASON.format(kind=kind), "all"))
-    for i in negs:
-        value = _num(rows["revenue"][i])
-        gone = []
-        for k in NEGATIVE_ROWS:
-            v = rows.get(k)
-            if isinstance(v, list) and i < len(v) and v[i] is not None and (k == "operating_profit" or v[i] < 0):
-                v[i] = None
-                gone.append(k)
-        added.append(_entry(table, i, "negative_revenue", NEGATIVE_REASON.format(value=f"\u2212{abs(value or 0):,.2f}"), gone))
-    added.sort(key=lambda e: str(e.get("periodEnd") or ""))
-    out = {**table, "rows": rows, "withheld": list(table.get("withheld") or []) + added}
-    log.warning("%s profit and loss: %s", table.get("period"), "; ".join(describe(added)))
-    return out, added
+    flags = [{"period": (table.get("periods") or [None] * (i + 1))[i], "periodEnd": ends[i] if i < len(ends) else None, "rule": "negative_revenue",
+              "note": NEGATIVE_NOTE, "ratios": NOT_MEANINGFUL} for i in negs]
+    out = {**table, "rows": rows}
+    if slips:
+        out["withheld"] = list(table.get("withheld") or []) + added
+    if flags:
+        out["flagged"] = list(table.get("flagged") or []) + flags
+    log.warning("%s profit and loss: %s", table.get("period"), "; ".join(describe(added + flags)))
+    return out, added + flags
 
 
 def describe(entries: Sequence[Dict[str, Any]]) -> List[str]:
@@ -185,7 +201,7 @@ def describe(entries: Sequence[Dict[str, Any]]) -> List[str]:
     for e in entries:
         rows = e.get("rows")
         which = f" ({', '.join(rows)})" if isinstance(rows, list) else ""
-        out.append(f"{e.get('period') or e.get('periodEnd')}{which}: {e.get('reason')}")
+        out.append(f"{e.get('period') or e.get('periodEnd')}{which}: {e.get('reason') or e.get('note')}")
     return out
 
 
@@ -268,15 +284,67 @@ def guard_financials(section: Any, today: date) -> Tuple[Any, bool]:
     return out, changed
 
 
-def withheld_of(section: Any) -> List[Dict[str, Any]]:
-    """Every withheld period of a financials section, flat, with its table named ('quarterly' or 'yearly')."""
+def withheld_of(section: Any, key: str = "withheld") -> List[Dict[str, Any]]:
+    """Every withheld (or, with key="flagged", noted) period of a financials section, flat, with its table named ('quarterly' or 'yearly')."""
     out: List[Dict[str, Any]] = []
     for part in ("yearly", "quarterly"):
         t = ((section or {}).get(part) or {}).get("pl") if isinstance(section, dict) and isinstance(section.get(part), dict) else None
-        for e in (t or {}).get("withheld") or [] if isinstance(t, dict) else []:
+        for e in (t or {}).get(key) or [] if isinstance(t, dict) else []:
             if isinstance(e, dict):
                 out.append({"table": part, **e})
     return out
+
+
+def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any]) -> List[str]:
+    """Rule 2 on the report's ratio view (latest and history): every margin of a negative-revenue year, and every revenue growth rate whose
+    current year or base year is one, is taken out with NOT_MEANINGFUL (in ratio_view["notMeaningful"] {key: {"periods", "reason"}} and, for a
+    latest figure, in ratio_view["blanks"]). Returns the keys touched; nothing changes for a company without a negative revenue."""
+    periods = list((pl or {}).get("periods") or [])
+    rev = list(((pl or {}).get("rows") or {}).get("revenue") or [])
+    bad = {p for p, v in zip(periods, rev) if negative(v)}
+    if not bad:
+        return []
+    touched: Dict[str, set] = {}
+    hist = ratio_view.get("history") or {}
+    hp, hrows = list(hist.get("periods") or []), hist.get("rows") or {}
+    for key in MARGIN_KEYS:
+        row = hrows.get(key)
+        if isinstance(row, list):
+            for j, p in enumerate(hp):
+                if p in bad and j < len(row) and row[j] is not None:
+                    row[j] = None
+                    touched.setdefault(key, set()).add(p)
+    latest = ratio_view.get("latest") or {}
+    last = periods[-1] if periods else None
+    for key in MARGIN_KEYS:
+        e = latest.get(key)
+        if isinstance(e, dict) and (e.get("period") in bad or (e.get("period") in (None, "Latest", "TTM") and last in bad)):
+            latest.pop(key)
+            touched.setdefault(key, set()).add(e.get("period") or last)
+    if last in bad:   # FinLit's own margins of the latest year (analytics/derived.py leaves them out): say why, present or not
+        for key in ("opm", "npm"):
+            latest.pop(key, None)
+            touched.setdefault(key, set()).add(last)
+    n = len(rev)
+    for key, back in list(GROWTH_KEYS.items()) + [("sales_cagr", 5)]:
+        e = latest.get(key)
+        span = back
+        if isinstance(e, dict) and key == "sales_cagr" and isinstance(e.get("period"), str) and e["period"].endswith("Y") and e["period"][:-1].isdigit():
+            span = int(e["period"][:-1])
+        if n <= span or (isinstance(e, dict) and str(e.get("period") or "").startswith("Latest quarter")):
+            continue     # too short a history, or a growth measured on quarters (derived.py's fallback), which this year's revenue is not part of
+        if negative(rev[-1]) or negative(rev[-1 - span]):   # the current value or the base of this growth rate is a negative revenue
+            latest.pop(key, None)
+            touched.setdefault(key, set()).add(last)
+    if not touched:
+        return []
+    nm = ratio_view.setdefault("notMeaningful", {})
+    blanks = ratio_view.setdefault("blanks", {})
+    for key, ps in touched.items():
+        nm[key] = {"periods": sorted(p for p in ps if p), "reason": NOT_MEANINGFUL}
+        if key not in latest:
+            blanks.setdefault(key, NOT_MEANINGFUL)
+    return sorted(touched)
 
 
 _SEEN: "OrderedDict[Tuple[str, str], Optional[Tuple[bytes, str]]]" = OrderedDict()   # (etag, day) -> None (nothing to change) or (body, etag)

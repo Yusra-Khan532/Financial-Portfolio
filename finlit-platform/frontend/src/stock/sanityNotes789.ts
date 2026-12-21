@@ -1,9 +1,24 @@
 /** Task #789 (data faults, 21 Dec 2026): what the backend's guard (backend/finlit/normalize/sanity.py) puts on a profit and loss table.
- *  `withheld`: a likely unit slip (every figure of the period) or a revenue below zero (revenue, total income, operating profit) shown blank, with
- *  its reason. `stale`: the newest stored quarter is three or more quarters behind the results due, with its date. */
+ *  `withheld`: a likely unit slip, every figure of the period shown blank with its reason. `flagged`: a negative revenue, shown as reported with
+ *  the note "negative revenue as reported by the company"; every margin and revenue growth rate built on it is blank, "not meaningful with negative
+ *  revenue" (revenueForRatios). `stale`: the newest stored quarter is three or more quarters behind the results due, with its date. */
 export type Withheld = { period: string; periodEnd?: string | null; rule: string; rows: string[] | "all"; reason: string };
 export type StaleQuarter = { newestQuarter: string; newestQuarterEnd: string; resultsDueTo: string; monthsBehind: number; reason: string };
-type Guarded = { withheld?: Withheld[]; stale?: StaleQuarter };
+export type Flagged = { period: string; periodEnd?: string | null; rule: string; note: string; ratios?: string };
+type Guarded = { withheld?: Withheld[]; flagged?: Flagged[]; stale?: StaleQuarter };
+
+export const NEGATIVE_NOTE = "negative revenue as reported by the company";
+export const NOT_MEANINGFUL = "not meaningful with negative revenue";
+
+/** A revenue row as a margin or growth rate may use it: a negative revenue becomes null; every other value as it is (positive revenues unchanged). */
+export function revenueForRatios(v: (number | null | undefined)[]): (number | null)[] {
+  return v.map((x) => (x != null && x < 0 ? null : x ?? null));
+}
+
+/** One line per period with a negative revenue: "Sep 2025: negative revenue as reported by the company; its margins and growth rates are not meaningful with negative revenue." */
+export function flaggedNotes(t?: unknown): string[] {
+  return (((t || {}) as Guarded).flagged || []).map((e) => `${e.period}: ${e.note || NEGATIVE_NOTE}; its margins and growth rates are ${e.ratios || NOT_MEANINGFUL}.`);
+}
 
 const ROW_NAMES: Record<string, string> = { revenue: "revenue", total_income: "total income", operating_profit: "operating profit" };
 

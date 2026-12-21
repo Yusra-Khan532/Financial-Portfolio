@@ -10,7 +10,7 @@ import { useSection, type Events, type Financials, type Ratios, type Table } fro
 import { useBasis, type Basis } from "../lib/basis";
 import { SectionHead, yearGaps } from "./Sections";
 import { PlfSlot } from "./PlFlagsLayer";
-import { staleNote, withheldNotes } from "./sanityNotes789";
+import { NOT_MEANINGFUL, flaggedNotes, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";
 import { TabGroup } from "../components/TabGroup";
 import { badgeOf, insightLine, lastIndex, shortPeriod, yoyChange, type Tone } from "../lib/trendInsight";
 import { IndustryCard, industryKeyLine, useIndustryRead } from "./IndustryCard";
@@ -20,7 +20,7 @@ const pctf = (v: number) => num(v, 1) + "%";
 const eps = (v: number) => (v < 0 ? MINUS : "") + "₹" + nf(v, 1);
 const row = (t: Table | undefined, k: string) => (t?.rows[k] || []) as (number | null)[];
 const chg = (a: number | null | undefined, b: number | null | undefined) => (a == null || b == null || !b ? null : ((a - b) / Math.abs(b)) * 100);
-const ratio = (a: (number | null)[], b: (number | null)[]) => a.map((x, i) => (x != null && b[i] ? (x / (b[i] as number)) * 100 : null));
+const ratio = (a: (number | null)[], b: (number | null)[]) => a.map((x, i) => (x != null && b[i] && (b[i] as number) > 0 ? (x / (b[i] as number)) * 100 : null));   // task #789: no margin over a negative revenue
 // developer file 45 (founder, 27 Nov 2026: "too many colours? yes"): a chart of one line of this company is blue; a second line beside it is the palette's
 // second colour. The quarter tiles and the trend cards had four colours (green, blue, orange, violet) for single lines with no meaning between them.
 const ONE = "var(--c1)", TWO = "var(--c2)";
@@ -38,8 +38,8 @@ function readQuarter(q: Table) {
   const good: string[] = [], bad: string[] = [];
   const say = (what: string, v: number | null, ref: string, hi = 5) => { if (v == null) return; if (v >= hi) good.push(`${what} grew ${nf(v, 1)}% ${ref}.`); else if (v <= -hi) bad.push(`${what} fell ${nf(Math.abs(v), 1)}% ${ref}.`); };
   const y = (a: (number | null)[]) => (yoy >= 0 ? chg(a[last], a[yoy]) : null), qn = (a: (number | null)[]) => chg(a[last], a[qoq]);
-  say("Sales", y(rev), "from a year ago"); say("Net profit", y(np), "from a year ago", 8); say("Earnings per share", y(ep), "from a year ago", 8);
-  say("Sales", qn(rev), "on the previous quarter"); say("Net profit", qn(np), "on the previous quarter", 10);
+  say("Sales", y(revenueForRatios(rev)), "from a year ago"); say("Net profit", y(np), "from a year ago", 8); say("Earnings per share", y(ep), "from a year ago", 8);
+  say("Sales", qn(revenueForRatios(rev)), "on the previous quarter"); say("Net profit", qn(np), "on the previous quarter", 10);
   if (yoy >= 0 && opm[last] != null && opm[yoy] != null) { const d = (opm[last] as number) - (opm[yoy] as number); if (d >= 1) good.push(`Operating margin widened by ${nf(d, 1)} points to ${nf(opm[last] as number, 1)}%.`); else if (d <= -1) bad.push(`Operating margin narrowed by ${nf(Math.abs(d), 1)} points to ${nf(opm[last] as number, 1)}%.`); }
   if (yoy >= 0 && npm[last] != null && npm[yoy] != null) { const d = (npm[last] as number) - (npm[yoy] as number); if (d >= 1) good.push(`Net margin improved by ${nf(d, 1)} points.`); else if (d <= -1) bad.push(`Net margin slipped by ${nf(Math.abs(d), 1)} points.`); }
   const fy = y(fin); if (fy != null && fy >= 15) bad.push(`Interest cost rose ${nf(fy, 1)}% from a year ago.`);
@@ -69,14 +69,14 @@ export function QuarterSection({ f }: { f?: Financials }) {
   const rev = row(q, "revenue"), op = row(q, "operating_profit"), np = row(q, "net_profit"), ep = row(q, "eps");
   const opm = ratio(op, rev), npm = ratio(np, rev);
   const end = q.periodEnds?.[last] ? dateFormat({ day: "numeric", month: "long", year: "numeric" }).format(new Date(q.periodEnds[last])) : q.periods[last];
-  const stale = staleNote(q), held = withheldNotes(q);   // task #789: a stale newest quarter is named with its date, never as the current one
+  const stale = staleNote(q), held = [...withheldNotes(q), ...flaggedNotes(q)];   // task #789: a stale newest quarter is named with its date, never as the current one
   const tiles = [
-    { k: "Revenue", v: rev, fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + cr(Math.abs(x)) + " Cr", bar: crf, ic: "rupee", c: ONE },
+    { k: "Revenue", v: rev, g: revenueForRatios(rev), fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + cr(Math.abs(x)) + " Cr", bar: crf, ic: "rupee", c: ONE },
     { k: "Operating profit", v: op, fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + cr(Math.abs(x)) + " Cr", bar: crf, ic: "growth", c: ONE, sub: opm[last] != null ? `${nf(opm[last] as number, 1)}% margin` : "" },
     { k: "Net profit", v: np, fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + cr(Math.abs(x)) + " Cr", bar: crf, ic: "profit", c: ONE, sub: npm[last] != null ? `${nf(npm[last] as number, 1)}% margin` : "" },
     { k: "Earnings per share", v: ep, fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + nf(x, 2), bar: eps, ic: "coins", c: ONE },
   ];
-  const npY = chg(np[last], yoy >= 0 ? np[yoy] : null), rvY = chg(rev[last], yoy >= 0 ? rev[yoy] : null);
+  const npY = chg(np[last], yoy >= 0 ? np[yoy] : null), rvY = chg(revenueForRatios(rev)[last], yoy >= 0 ? revenueForRatios(rev)[yoy] : null);
   const lines: [string, (number | null)[], boolean?][] = [["Revenue", rev], ["Expenses", row(q, "expenses")], ["Operating profit", op, true], ["Other income", row(q, "other_income")], ["Interest", row(q, "finance_costs")], ["Depreciation", row(q, "depreciation")], ["Profit before tax", row(q, "profit_before_tax"), true], ["Tax", row(q, "tax")], ["Net profit", np, true], ["EPS (₹)", ep]];
   const cols = [last, last - 1, yoy].filter((i) => i >= 0);
   return (
@@ -87,7 +87,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
           <div className="qt-h"><span className="qt-i"><Icon name={t.ic} /></span><span className="label">{t.k}</span></div>
           <div className="qt-v">{t.v[last] == null ? "—" : t.fmt(t.v[last] as number)}</div>
           {t.sub && <div className="qt-s">{t.sub}</div>}
-          <div className="qt-d"><Delta v={chg(t.v[last], yoy >= 0 ? t.v[yoy] : null)} label="vs year ago" /><Delta v={chg(t.v[last], t.v[last - 1])} label="vs last quarter" /></div>
+          <div className="qt-d"><Delta v={chg((t.g ?? t.v)[last], yoy >= 0 ? (t.g ?? t.v)[yoy] : null)} label="vs year ago" /><Delta v={chg((t.g ?? t.v)[last], (t.g ?? t.v)[last - 1])} label="vs last quarter" /></div>
           <MiniBars labels={q.periods.slice(-8)} series={[{ key: t.k, label: t.k, values: t.v.slice(-8), color: t.c }]} fmt={t.bar} height={116} highlight={7 - (t.v.slice(-8).length < 8 ? 8 - t.v.slice(-8).length : 0)} />
         </div>))}</div>
       {[stale, ...held].filter(Boolean).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{t}</p>)}
@@ -99,11 +99,11 @@ export function QuarterSection({ f }: { f?: Financials }) {
         <HScroll className="" label="table"><table className="qtt qtt-sub"><thead><tr><th className="fp-l">Line</th>{cols.map((i, j) => j === 0
             ? <th key={i} className="latest">{q.periods[i]} (latest)<small className="qtt-subh">change vs last quarter · vs year ago</small></th>
             : <th key={i}>{q.periods[i]}{j === 1 ? " (last quarter)" : " (year ago)"}</th>)}</tr></thead>
-          <tbody>{lines.map(([k, v, b]) => { const qoq = chg(v[last], v[last - 1]), yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
+          <tbody>{lines.map(([k, v0, b]) => { const v = k === "Revenue" ? revenueForRatios(v0) : v0, neg = (i: number) => k === "Revenue" && i >= 0 && (v0[i] ?? 0) < 0, nmQ = neg(last) || neg(last - 1), nmY = neg(last) || neg(yoy), qoq = chg(v[last], v[last - 1]), yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
             const part = (c: number | null, label: string, why: string) => c == null ? <span className="faint" title={why} aria-label={`${label}: no figure, ${why}`}>—</span> : <span className={"chg " + (c >= 0 ? "pos" : "neg")} title={label} aria-label={`${label} ${c >= 0 ? "+" : MINUS}${nf(Math.abs(c), 1)}%`}>{c >= 0 ? "+" : MINUS}{nf(Math.abs(c), 1)}%</span>;
-            return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td className="fp-l">{k}</td>{cols.map((i, j) => { const x = v[i];
+            return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td className="fp-l">{k}</td>{cols.map((i, j) => { const x = v0[i];
               return j === 0 ? <td key={i} className="latest">{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}
-                <span className="qtt-chgs">{part(qoq, "vs last quarter", "a quarter's figure is missing or negative")}<i aria-hidden="true">·</i>{part(yoyC, "vs year ago", yoy < 0 ? "the same quarter a year earlier is not in the filings" : "a quarter's figure is missing or negative")}</span></td>
+                <span className="qtt-chgs">{part(qoq, "vs last quarter", nmQ ? NOT_MEANINGFUL : "a quarter's figure is missing or negative")}<i aria-hidden="true">·</i>{part(yoyC, "vs year ago", yoy < 0 ? "the same quarter a year earlier is not in the filings" : nmY ? NOT_MEANINGFUL : "a quarter's figure is missing or negative")}</span></td>
                 : <td key={i}>{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}</td>; })}</tr>; })}</tbody></table></HScroll>
         <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "10px 0 0" }}>The small figures under each latest value show how much it changed against the previous quarter and against the same quarter a year earlier. Figures are as reported on the exchange filing.</p>
       </div>
@@ -253,6 +253,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
         views={[{ key: "key", label: "Key metrics" }, { key: "margin", label: "Margins and investment" }, { key: "div", label: "Dividends" }]} />
       {chosen && f.meta.statement !== pageBasis && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>This section now shows {f.meta.statement} accounts; the rest of this page uses {pageBasis} accounts.</p>}
       {mode === "a" && yearGaps(A.pl.periods).map((g) => <p key={g} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>No {f.meta.statement} figures for {g} in our data sources: neighbouring columns and the trend lines below skip those years.</p>)}
+      {[...new Set(flaggedNotes(mode === "a" ? A.pl : f.quarterly.pl))].map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{t}</p>)}
       {chosen && wantOther && ratQ.isError && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>The {chosen} ratios (return on equity and capital, payout) could not be loaded right now, so those charts are left out.</p>}
       <p className="sr-only" role="status" aria-live="polite">{`Showing ${mode === "q" ? "quarterly" : "annual"} figures, ${shownCount} of ${list.length} charts in ${tabName}.`}</p>
       <div className="tr-grid" id="trpanel" aria-label={tabName}>{built.map(({ c, d }) => {

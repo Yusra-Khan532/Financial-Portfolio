@@ -168,29 +168,160 @@ def test_the_reliance_report_is_unchanged(reliance_sections):
     for part in ("yearly", "quarterly"):
         assert "withheld" not in fin[part]["pl"]
     assert reliance_sections["summary"]["dataQuality"]["withheldFigures"] == []
+    assert reliance_sections["summary"]["dataQuality"]["flaggedFigures"] == [] and "notMeaningful" not in reliance_sections["ratios"]
 
 
 # ------------------------------------------------------------------------------------------------ rule 2: a negative revenue
-def test_rrp_semiconductor_negative_revenue_is_blank_with_its_reason_and_the_reported_lines_stay():
+# The coordinator's decision on the PR (21 Dec 2026): the revenue is SHOWN as reported, with the note "negative revenue as reported by the company";
+# every ratio built on it (margins, revenue growth as current value or base, CAGR) is blank with "not meaningful with negative revenue".
+NOTE, NM = "negative revenue as reported by the company", "not meaningful with negative revenue"
+
+
+def test_rrp_semiconductor_negative_revenue_is_shown_as_reported_with_its_note():
     out, added = sanity.guard_pl(RRP)
     i = RRP["periods"].index("Sep 2025")
-    (w,) = added
-    assert w["rule"] == "negative_revenue" and w["period"] == "Sep 2025" and w["rows"] == ["revenue", "total_income", "operating_profit"]
-    assert "\u22126.82 Cr as received" in w["reason"] and w["reason"].endswith("being checked")
-    for k in ("revenue", "total_income", "operating_profit"):
-        assert out["rows"][k][i] is None
-    for k in ("expenses", "profit_before_tax", "net_profit", "eps", "tax"):
-        assert out["rows"][k][i] == RRP["rows"][k][i], k
-    assert RRP["rows"]["revenue"][i] == -6.82, "the input table is never changed"
-    assert out["rows"]["revenue"][-1] == 0.0 and out["rows"]["revenue"][0] is None, "zero and missing revenues are not negative"
+    (f,) = added
+    assert f == {"period": "Sep 2025", "periodEnd": "2025-09-30", "rule": "negative_revenue", "note": NOTE, "ratios": NM}
+    assert out["flagged"] == [f] and "withheld" not in out, "a negative revenue is noted, never withheld"
+    assert out["rows"] == RRP["rows"], "every figure as reported: revenue -6.82, total income -6.80, operating profit -6.93"
+    assert out["rows"]["revenue"][i] == -6.82 and out["rows"]["total_income"][i] == -6.8 and out["rows"]["operating_profit"][i] == -6.93
+    assert sanity.negative(-6.82) and not sanity.negative(0.0) and not sanity.negative(None) and not sanity.negative(14.82)
+    assert sanity.ratio_revenue([5.66, -6.82, 0.0, None]) == [5.66, None, 0.0, None]
 
 
-def test_a_negative_yearly_revenue_is_blank_on_the_build_path_too():
+def test_a_negative_yearly_revenue_is_shown_and_noted_on_the_build_path_too():
     years = [{"period_end": f"20{y}-03-31", "year": 2000 + y, "revenueFromOperations": v * CR, "income": v * CR, "expenses": 1.0 * CR,
               "profitBeforeTax": (v - 1) * CR, "profitLossForPeriod": (v - 1) * CR} for y, v in ((24, 0.38), (25, 31.59), (26, -6.82))]
     t = statements.profit_and_loss(years, "yearly")
-    assert t["rows"]["revenue"] == [0.38, 31.59, None] and t["rows"]["net_profit"][-1] == pytest.approx(-7.82)
-    assert t["withheld"][0]["period"] == "FY26"
+    assert t["rows"]["revenue"] == [0.38, 31.59, -6.82] and t["rows"]["net_profit"][-1] == pytest.approx(-7.82)
+    assert t["flagged"][0]["period"] == "FY26" and t["flagged"][0]["note"] == NOTE and "withheld" not in t
+
+
+def _years_with(last_revenue):
+    return [{"period_end": f"20{y}-03-31", "year": 2000 + y, "revenueFromOperations": v * CR, "income": (v + 0.1) * CR, "otherIncome": 0.1 * CR,
+             "expenses": 2.0 * CR, "profitBeforeTax": (v - 1.9) * CR, "taxExpense": 0, "profitLossForPeriod": (v - 1.9) * CR}
+            for y, v in ((21, 10.0), (22, 12.0), (23, 14.0), (24, 15.0), (25, 31.59), (26, last_revenue))]
+
+
+def test_derived_margins_and_growth_are_blank_for_a_negative_revenue_and_unchanged_otherwise():
+    from finlit.analytics import derived
+    neg = statements.profit_and_loss(_years_with(-6.82), "yearly")
+    out = derived.compute(neg, {}, {}, {}, None, None, None)
+    assert out["opm"] is None and out["npm"] is None and out["sales_growth_latest"] is None
+    assert "revenue_cagr_3y" not in out and "revenue_cagr_5y" not in out and out["sales_cagr"] is None
+    pos = derived.compute(statements.profit_and_loss(_years_with(40.0), "yearly"), {}, {}, {}, None, None, None)
+    assert pos["opm"] is not None and pos["npm"] is not None and pos["sales_growth_latest"] == pytest.approx(26.62, abs=0.01)
+    assert pos["revenue_cagr_5y"] is not None
+    # a negative base gives no growth either (that was already so: the base must be above zero)
+    base_neg = statements.profit_and_loss(_years_with(-6.82) + [{**_years_with(20.0)[-1], "period_end": "2027-03-31", "year": 2027}], "yearly")
+    assert base_neg["rows"]["revenue"][-2:] == [-6.82, 20.0]
+    assert derived.compute(base_neg, {}, {}, {}, None, None, None)["sales_growth_latest"] is None
+    # a single year and five quarters: the quarter fallback gives no growth when the latest quarter's revenue is negative, and is as before otherwise
+    one = {"rows": {"revenue": [10.0]}, "periods": ["FY26"]}
+    q = {"rows": {"revenue": [5.0, 5.0, 5.0, 5.0, -1.0], "net_profit": [1.0] * 5}, "periodEnds": []}
+    assert derived.compute(one, {}, {}, {}, None, None, None, pl_q=q)["sales_growth_latest"] is None
+    q["rows"]["revenue"][-1] = 6.0
+    assert derived.compute(one, {}, {}, {}, None, None, None, pl_q=q)["sales_growth_latest"] == 20.0
+
+
+def test_the_ratio_view_says_not_meaningful_for_each_ratio_it_takes_out():
+    pl = statements.profit_and_loss(_years_with(-6.82), "yearly")
+    view = {"latest": {"opm": {"value": 106.0, "period": "FY26"}, "net_margin": {"value": 113.0, "period": "FY26"},
+                       "sales_growth_latest": {"value": -121.6, "period": "FY26"}, "revenue_cagr_5y": {"value": 1.0, "period": "5Y"},
+                       "roe": {"value": -10.0, "period": "FY26"}, "pe": {"value": 12.0, "period": "Latest"}},
+            "history": {"periods": pl["periods"], "rows": {"net_margin": [10.0, 11.0, 12.0, 13.0, 14.0, 113.0], "roe": [1.0] * 6}}, "blanks": {}}
+    keys = sanity.blank_ratio_view(view, pl)
+    assert {"opm", "npm", "net_margin", "sales_growth_latest", "revenue_cagr_5y"} <= set(keys)
+    assert view["history"]["rows"]["net_margin"] == [10.0, 11.0, 12.0, 13.0, 14.0, None] and view["history"]["rows"]["roe"] == [1.0] * 6
+    assert set(view["latest"]) == {"roe", "pe"}, "only ratios over revenue go; return on equity and P/E stay"
+    assert view["notMeaningful"]["net_margin"] == {"periods": ["FY26"], "reason": NM} and view["blanks"]["opm"] == NM
+    clean = {"latest": {"opm": {"value": 10.0, "period": "FY26"}}, "history": {"periods": [], "rows": {}}, "blanks": {}}
+    assert sanity.blank_ratio_view(clean, statements.profit_and_loss(_years_with(40.0), "yearly")) == [] and "notMeaningful" not in clean
+
+
+def test_the_screener_shows_the_revenue_and_leaves_its_ratios_out():
+    from finlit.screener import compute as sc
+    q = sanity.guard_pl(RRP)[0]
+    at = sc.quarter_block(q, date(2025, 9, 30))
+    assert at["q_revenue"] == -6.82 and at["q_net_profit"] == -7.15
+    assert at["q_sales_yoy"] is None and at["q_sales_qoq"] is None and at["q_opm"] is None and at["q_npm"] is None
+    nxt = sc.quarter_block(q, date(2025, 12, 31))     # Dec 2025 against Sep 2025 (-6.82): the base is negative
+    assert nxt["q_revenue"] == 0.03 and nxt["q_sales_qoq"] is None
+    fine = sc.quarter_block(SIZEMASTERS)              # a positive company: exactly as before
+    assert fine["q_sales_yoy"] == pytest.approx((12.75 / 12.72 - 1) * 100) and fine["q_sales_qoq"] == pytest.approx((12.75 / 8.79 - 1) * 100)
+    pl = statements.profit_and_loss(_years_with(-6.82), "yearly")
+    m = sc.compute({"financials": {"yearly": {"pl": pl, "bs": {}, "cf": {}}, "quarterly": {"pl": q}},
+                    "ratios": {"latest": {"operating_margin": {"value": 106.0}, "net_margin": {"value": 113.0}, "sales_growth_latest": {"value": -121.6}}}},
+                   today=TODAY)
+    assert m["revenue"] == -6.82, "the revenue figure is as reported"
+    for k in ("operating_margin", "net_margin", "sales_growth", "sales_cagr_3y", "sales_cagr_5y", "opm_change", "asset_turnover", "ev_sales",
+              "sales_ps", "capex_to_sales", "working_capital_to_sales", "interest_to_revenue"):
+        assert m.get(k) is None, k
+    mp = sc.compute({"financials": {"yearly": {"pl": statements.profit_and_loss(_years_with(40.0), "yearly"), "bs": {}, "cf": {}}, "quarterly": {"pl": SIZEMASTERS}},
+                     "ratios": {"latest": {"operating_margin": {"value": 50.0}}}}, today=TODAY)
+    assert mp["operating_margin"] == 50.0 and mp["sales_growth"] == pytest.approx(26.62, abs=0.01) and mp["opm_change"] is not None
+
+
+def test_the_results_page_row_names_the_note_and_the_reason():
+    from finlit import results
+    decl = results.Decl(date=date(2025, 11, 14), confirmed=True, company="Rrp Semiconductor Ltd")
+    m = {"q_revenue": -6.82, "q_net_profit": -7.15, "q_operating_profit": -6.93, "q_eps": -5.21, "q_sales_yoy": -220.5, "q_profit_yoy": None,
+         "q_sales_qoq": None, "q_profit_qoq": None, "q_opm": 101.6, "q_npm": 104.8}
+    row = results.build_row("504346", decl, {"name": "Rrp Semiconductor Ltd"}, m, date(2025, 9, 30), date(2025, 12, 1), None, [])
+    assert row["revenue"] == -6.82 and row["revenueNote"] == NOTE and row["ratiosWhy"] == NM
+    assert row["revenueYoY"] is None and row["opm"] is None and row["npm"] is None and row["npmChange"] is None and row["gap"] is None
+    assert results.not_judged_why({**row, "verdict": None}) == "Negative revenue as reported by the company"
+    ok = results.build_row("X", decl, {"name": "X"}, {**m, "q_revenue": 12.75, "q_sales_yoy": 0.2, "q_opm": 5.6, "q_npm": 0.8}, date(2026, 9, 30), date(2026, 12, 1), None, [])
+    assert ok["revenueYoY"] == 0.2 and ok["opm"] == 5.6 and "revenueNote" not in ok
+
+
+def test_the_advanced_charts_say_neg_revenue():
+    from finlit.advanced.catalog import REASONS
+    from finlit.advanced.derive import history
+    pl = statements.profit_and_loss(_years_with(-6.82), "yearly")
+    h = history({"financials": {"yearly": {"pl": pl, "bs": {}, "cf": {}}, "quarterly": {"pl": {}}}}, TODAY)
+    vals, miss = h["values"], h["miss"]
+    assert vals["revenue"][-1] == -6.82
+    for k in ("opm", "npm", "g_rev", "ebit_margin"):
+        assert vals[k][-1] is None and miss[k][-1] == "neg_revenue", k
+    assert vals["opm"][-2] is not None and vals["g_rev"][-2] is not None, "the years before are unchanged"
+    assert REASONS["neg_revenue"].startswith("Not meaningful with negative revenue")
+
+
+def test_a_report_built_with_a_negative_latest_revenue_end_to_end(reliance_bundle):
+    """snapshot.build: the revenue is shown as reported, dataQuality names the note, and the ratio view leaves out the margins and revenue growth of
+    that year with the reason (the score and the screener read the same view); every other year and ratio stays."""
+    from finlit.snapshot import build
+    b = copy.deepcopy(reliance_bundle)
+    rows = b["pl_annual"]["financials"] if isinstance(b["pl_annual"], dict) else b["pl_annual"]
+    last = max(rows, key=lambda r: str(r.get("period_end") or r.get("year")))
+    last["revenueFromOperations"] = -abs(last["revenueFromOperations"]) / 1000   # a small negative revenue, as a reversal would print it
+    s = build(b)
+    pl = s["financials"]["yearly"]["pl"]
+    fy = pl["periods"][-1]
+    assert pl["rows"]["revenue"][-1] < 0 and pl["flagged"][-1]["period"] == fy
+    dq = s["summary"]["dataQuality"]
+    assert any(f["table"] == "yearly" and f["period"] == fy and f["note"] == NOTE for f in dq["flaggedFigures"])
+    r = s["ratios"]
+    for k in ("opm", "npm"):
+        assert k not in r["latest"] and r["notMeaningful"][k]["reason"] == NM and r["blanks"][k] == NM, k
+    # the yearly growth is not worked out (FY26 is negative); the latest quarter against a year earlier, which is not built on FY26, is kept as labelled
+    assert r["latest"]["sales_growth_latest"]["period"] == "Latest quarter vs year ago"
+    hp = r["history"]["periods"]
+    for k in ("net_margin", "operating_margin", "pretax_margin"):
+        if k in r["history"]["rows"] and fy in hp:
+            assert r["history"]["rows"][k][hp.index(fy)] is None, k
+            assert r["history"]["rows"][k][hp.index(fy) - 1] is not None, k
+    assert "roe" in r["latest"] and "pe" in r["latest"], "ratios not built on revenue stay"
+    clean = build(reliance_bundle)
+    assert "notMeaningful" not in clean["ratios"] and clean["ratios"]["latest"]["opm"]["value"] == 10.38
+
+
+def test_finlit_ai_is_told_the_revenue_is_as_reported_and_its_ratios_are_not_meaningful():
+    from finlit.mcp.tools import sanity_notes
+    lines = sanity_notes(sanity.guard_pl(RRP)[0], 8)
+    assert len(lines) == 1 and "Sep 2025" in lines[0] and NOTE in lines[0] and NM in lines[0]
+    assert sanity_notes(sanity.guard_pl(RRP)[0], 2) == [], "a period outside the ones shown is not named"
 
 
 def test_the_guard_runs_twice_without_changing_anything_more():
@@ -251,7 +382,7 @@ def test_a_stored_section_is_guarded_on_read_with_a_new_etag_and_a_clean_one_kee
     body, etag = sanity.guard_body(jsonx.dumps(_section(pl=RRP)), '"rrp"', TODAY)
     assert etag.startswith('"rrp-s') and etag.endswith('"')
     got = jsonx.loads(body)["quarterly"]["pl"]
-    assert got["rows"]["revenue"][7] is None and got["withheld"][0]["rule"] == "negative_revenue"
+    assert got["rows"]["revenue"][7] == -6.82 and got["flagged"][0]["note"] == NOTE
     body, etag = sanity.guard_body(jsonx.dumps(_section(pl=DHANI)), '"dh"', TODAY)
     assert jsonx.loads(body)["quarterly"]["pl"]["stale"]["newestQuarter"] == "Jun 2025" and etag != '"dh"'
     # the stale flag follows the date: the same stored bytes read in July 2025 carry none
@@ -273,7 +404,7 @@ def test_store_get_section_guards_only_the_financials_section():
 
     fake = Fake()
     fin = asyncio.run(Store.get_section(fake, "504346", "consolidated", "financials"))
-    assert fin[1] != '"f1"' and jsonx.loads(fin[0])["quarterly"]["pl"]["withheld"]
+    assert fin[1] != '"f1"' and jsonx.loads(fin[0])["quarterly"]["pl"]["flagged"]
     assert asyncio.run(Store.get_section(fake, "504346", "consolidated", "summary")) == stored["summary"]
     assert asyncio.run(Store.get_section(fake, "504346", "consolidated", "events")) is None
     assert stored["financials"][0] == jsonx.dumps(_section(pl=RRP)), "the stored bytes are never changed"
@@ -282,9 +413,9 @@ def test_store_get_section_guards_only_the_financials_section():
 # ------------------------------------------------------------------------------------------------ FinLit AI (the MCP tool's notes)
 def test_finlit_ai_is_told_why_a_figure_is_blank_and_that_a_stale_quarter_is_not_current():
     from finlit.mcp.tools import sanity_notes
-    guarded, _ = sanity.guard_pl(RRP)
+    guarded = statements.profit_and_loss(_steady({4: 100.0}), "quarterly")
     (line,) = sanity_notes(guarded, 8)
-    assert "Sep 2025: revenue, total income, operating profit" in line and "never work a growth rate" in line
+    assert "Sep 2025: every figure" in line and "never work a growth rate" in line
     assert sanity_notes(guarded, 2) == [], "a withheld period outside the periods shown is not named"
     stale = {**DHANI, "stale": sanity.stale_quarters(DHANI, TODAY)}
     (line,) = sanity_notes(stale, 4)

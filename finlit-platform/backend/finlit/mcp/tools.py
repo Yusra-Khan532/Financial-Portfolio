@@ -173,7 +173,8 @@ async def _stored_only(gw: Gateway, path: str, params: Dict[str, Any]) -> Option
     return body if isinstance(body, dict) else None
 
 
-# Task #789 (data faults, 21 Dec 2026): a likely unit slip or a revenue below zero is served blank with its reason, and a newest stored quarter
+# Task #789 (data faults, 21 Dec 2026): a likely unit slip is served blank with its reason, a negative revenue is given as reported with its note
+# and no margin or growth from it, and a newest stored quarter
 # three or more quarters behind the results due is named with its date (normalize/sanity.py). Runtime notes only: the tool's description and
 # schema are unchanged (hashes pinned in tests/test_ask_sectors.py and test_world_ai_649.py).
 def sanity_notes(pl: Any, n: int) -> List[str]:
@@ -192,6 +193,11 @@ def sanity_notes(pl: Any, n: int) -> List[str]:
         out.append("These figures are shown as null because they fail a check on the data FinLit received and are being checked against the "
                    "company's own filing: " + "; ".join(lines) + ". Say so if asked about them, and never work a growth rate, a four-quarter "
                    "total or a ratio from them, or guess what they should be.")
+    flags = [f"{e['period']}" for e in pl.get("flagged") or [] if isinstance(e, dict) and e.get("period") in shown and e.get("rule") == "negative_revenue"]
+    if flags:
+        out.append("Revenue for " + ", ".join(flags) + " is a negative revenue as reported by the company: give it as reported, with that note. Every "
+                   "margin worked out from it and every growth rate whose current value or base it is (year on year, quarter on quarter, CAGR) is "
+                   "not meaningful with negative revenue: never work one out, and say so if asked.")
     stale = pl.get("stale")
     if isinstance(stale, dict) and stale.get("reason"):
         out.append(str(stale["reason"]) + " Name the quarter's date whenever its figures are used, and never call it the current or latest "
@@ -294,6 +300,10 @@ async def get_ratios(gw: Gateway, a: Dict[str, Any]) -> Out:
     hist = r.get("history") or {}
     notes = list(r.get("notes") or [])
     notes.append("Only the ratios the website shows to a visitor without an account are included.")
+    nm = r.get("notMeaningful") or {}   # task #789: ratios over a negative revenue (as reported by the company) are left out, with the reason
+    if isinstance(nm, dict) and nm:
+        notes.append("Left out, " + "not meaningful with negative revenue (negative revenue as reported by the company): "
+                     + "; ".join(f"{k} ({', '.join(v.get('periods') or []) or 'latest'})" for k, v in sorted(nm.items()) if isinstance(v, dict)) + ".")
     periods = [v["period"] for v in latest.values() if v.get("period")]
     return Out({"symbol": sym, "latest": latest, "history": {"periods": _tail(hist.get("periods"), 8), "rows": {k: _tail(v, 8) for k, v in (hist.get("rows") or {}).items()}}},
                as_of=(r.get("meta") or {}).get("generatedAt"), routes=[f"/api/stocks/{sym}/ratios"], notes=notes + ([f"Periods covered include: {sorted(set(periods))[:6]}"] if periods else []))
