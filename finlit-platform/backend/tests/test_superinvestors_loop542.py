@@ -34,7 +34,7 @@ async def _seed(st):
 async def test_the_rebuilds_python_work_runs_off_the_event_loop_and_the_site_keeps_answering(app, anon, monkeypatch):  # noqa: F811
     await _seed(app.state.store)
     real_build, real_tracked = si.build, si.tracked.build
-    threads = []
+    threads, ticks, during = [], [0], []
 
     def busy(seconds):   # pure Python CPU, as on the small server: holds the GIL in slices, never yields to the loop by itself
         end = time.perf_counter() + seconds
@@ -43,25 +43,28 @@ async def test_the_rebuilds_python_work_runs_off_the_event_loop_and_the_site_kee
 
     def slow_build(*a, **k):
         threads.append(threading.current_thread() is threading.main_thread())
+        before = ticks[0]
         busy(0.6)
-        return real_build(*a, **k)
+        out = real_build(*a, **k)
+        during.append(ticks[0] - before)
+        return out
 
     def slow_tracked(*a, **k):
         threads.append(threading.current_thread() is threading.main_thread())
+        before = ticks[0]
         busy(0.3)
-        return real_tracked(*a, **k)
+        out = real_tracked(*a, **k)
+        during.append(ticks[0] - before)
+        return out
 
     monkeypatch.setattr(si, "build", slow_build)
     monkeypatch.setattr(si.tracked, "build", slow_tracked)
-    gaps, stop = [], asyncio.Event()
+    stop = asyncio.Event()
 
-    async def ticker():   # how long the event loop goes without running anything else
-        last = time.perf_counter()
+    async def ticker():   # counts the event loop's turns; a heavy step that ran on the loop would see none happen while it ran
         while not stop.is_set():
             await asyncio.sleep(0.01)
-            now = time.perf_counter()
-            gaps.append(now - last)
-            last = now
+            ticks[0] += 1
 
     tick = asyncio.create_task(ticker())
     r = await anon.get("/api/superinvestors")
@@ -69,7 +72,10 @@ async def test_the_rebuilds_python_work_runs_off_the_event_loop_and_the_site_kee
     await tick
     assert r.status_code == 200 and r.json()["count"] == 2
     assert threads and not any(threads)                     # every heavy step ran in a worker thread
-    assert max(gaps) < 0.25, max(gaps)                      # before: the loop stood still for the whole build (0.6 s + 0.3 s per tracked build here)
+    # The loop kept turning DURING every heavy step (before: it stood still for the whole build, 0.6 s + 0.3 s per tracked build here, so no turn
+    # could happen inside a step). Counted on the test's own work, not a wall-clock gap, so a loaded CI runner cannot fail it (it failed on PR #1979
+    # with a 7.2 s gap against 0.25 s); a step run on the loop still gives exactly 0 turns, whatever the runner's speed.
+    assert len(during) == len(threads) and all(n > 0 for n in during), during
 
 
 async def test_the_list_and_the_tracked_tab_are_rendered_once_per_build(app, anon, monkeypatch):  # noqa: F811
@@ -124,7 +130,7 @@ async def test_the_redis_copy_is_compressed_kept_from_eviction_and_an_old_or_dam
         return await real_touch(*keys)
 
     monkeypatch.setattr(redis, "touch", spy)
-    si._touched[0] = 0.0
+    si._touched[0] = float("-inf")                                                     # never touched yet (0.0 failed on a machine up < 600 s, #721)
     await anon.get("/api/superinvestors")
     await anon.get("/api/superinvestors")
     assert touched == [(si.CACHE_KEY,)]                                                # once per TOUCH_SECONDS, served from memory
@@ -140,3 +146,25 @@ async def test_the_redis_copy_is_compressed_kept_from_eviction_and_an_old_or_dam
     assert r.status_code == 200 and r.json()["count"] == 2
     assert (await redis.get(si.CACHE_KEY))[:2] == b"\x1f\x8b" and si._decode(await redis.get(si.CACHE_KEY))["builtAt"]
     assert "timeout=BUILD_QUERY_TIMEOUT" in inspect.getsource(si._load) and si.BUILD_QUERY_TIMEOUT > 10
+
+
+async def test_the_first_touch_happens_at_once_even_on_a_machine_booted_a_minute_ago(monkeypatch):
+    """Workspace #721: the monotonic clock counts from the machine's boot. Starting from 0 meant a machine up for less than TOUCH_SECONDS (a fresh CI
+    runner, or the server just after a reboot) skipped the first touch. A fixed clock here, so the test no longer depends on the machine's uptime."""
+    touched, now = [], [60.0]                                                          # booted a minute ago
+
+    class Redis:
+        async def touch(self, *keys):
+            touched.append(keys)
+
+    app = type("App", (), {"state": type("S", (), {"store": type("St", (), {"redis": Redis()})()})()})()
+    monkeypatch.setattr(si, "_clock", lambda: now[0])
+    monkeypatch.setattr(si, "_touched", [float("-inf")])
+    await si._keep_copy(app)
+    assert touched == [(si.CACHE_KEY,)]                                                # at once
+    now[0] += si.TOUCH_SECONDS - 1
+    await si._keep_copy(app)
+    assert len(touched) == 1                                                           # not again inside TOUCH_SECONDS
+    now[0] += 1
+    await si._keep_copy(app)
+    assert len(touched) == 2                                                           # and again after it

@@ -111,6 +111,7 @@ class FakeSignals:
         self.notes: List[tuple] = []
         self.started: List[str] = []
         self.json: Dict[str, Any] = {}
+        self.ttls: Dict[str, int] = {}          # the time-to-live each key was written with
         self.cred: Dict[str, str] = {}
 
     async def acquire_lock(self) -> bool:
@@ -148,6 +149,7 @@ class FakeSignals:
 
     async def set_json(self, key, value, ttl=0) -> None:
         self.json[key] = value
+        self.ttls[key] = ttl
 
     async def get_json(self, key):
         return self.json.get(key)

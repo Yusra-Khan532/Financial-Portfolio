@@ -156,8 +156,10 @@ SOURCES: tuple[dict, ...] = (
          limits="20 items per read with no dates; reg=3 gives the English titles (without it the site answers in Hindi, seen 7 Dec 2026); each new release's page is read once for its time and its ministry, at most 8 a run. Since 10 Dec 2026 (task #646) only the economic ministries, the Cabinet and NITI Aayog are stored when the page names the ministry; the market gate leaves out greetings, visits, ceremonies and scheme launches either way.",
          group="wire-in-pib", priority=1, max_age_h=48,
          attribution="Source: Press Information Bureau, Government of India.",
-         evidence="https://pib.gov.in/Content/102_2_Copyright-Policy.aspx", part=3, status="active",
-         note="Government of India decisions on trade, tariffs, taxes, energy and industry from the economic ministries."),
+         evidence="https://pib.gov.in/Content/102_2_Copyright-Policy.aspx", part=3, status="retired",
+         note="Not read since 21 Dec 2026: PIB refuses FinLit's reader (HTTP 403 to the weekly drift check on 21 Dec 2026, 403 to the alt-data reader on 18 Dec; "
+              "the server's reads never succeeded). A refusal is honoured, never worked around: a person sets it back to active only once PIB lets the reader in. "
+              "Government of India decisions on trade, tariffs, taxes, energy and industry from the economic ministries."),
     dict(id="nse-announcements", name="NSE corporate announcements", kind="official", uses=("wire",), region="IN",
          homepage="https://www.nseindia.com/", endpoint="https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml",
          method="rss", relay=False, key_env=None, refresh_s=300, delay="release",

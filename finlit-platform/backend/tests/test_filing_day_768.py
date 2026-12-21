@@ -5,6 +5,7 @@ exchange archive and the model are faked."""
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace
 from typing import Any, Dict
@@ -60,6 +61,18 @@ def test_the_quarter_line_describes_with_figures_and_links_and_passes_the_learn_
     assert FD.line_issues(html.replace("revenue", "a target price of ₹900; revenue")) != []                             # advice words hold a line
 
 
+def test_the_line_is_read_in_its_visible_text_so_the_filing_stamp_never_decides_it():
+    """Task #860: the check "the old figures are not shown" read the line's HTML, and a filing stamped 19:00:46 put "900" in a link's file name."""
+    stamp = datetime(2026, 12, 18, 19, 0, 46, tzinfo=IST)                     # the CI run of 18 Dec 2026, 14:30 UTC, used this stamp
+    filings = [{"kind": "Investor presentation", "link": _filing("IP", stamp), "filed": stamp.date()},
+               {"kind": "Results filing", "link": _filing("R", stamp - timedelta(minutes=5)), "filed": stamp.date()}]
+    line = FD.line_html(SYM, "Zz Filing Day Bank Ltd", "Q2 FY27", filings, None)
+    assert "900" in line and "190046" in line                                 # the stamp is in the HTML ...
+    assert "900" not in visible(line) and "not in its results data yet" in visible(line)   # ... and never in what a reader sees
+    shown = FD.line_html(SYM, "Zz Filing Day Bank Ltd", "Q2 FY27", filings, {"revenue": 900.0, "revenue_yoy": None, "profit": None, "profit_yoy": None})
+    assert "900" in visible(shown)                                            # a figure in the text is still caught
+
+
 def test_the_job_starts_only_outside_market_hours_and_the_sector_jobs_hours():
     ok = R.FILING_HOURS.ok
     wed = datetime(2026, 12, 16, tzinfo=IST)
@@ -112,6 +125,11 @@ class FakeWriter:
         text = json.dumps({"sections": {"figures": [{"point": "Deposits grew 15.1%.", "page": 2, "quote": "Deposits grew 15.1% year on year"}]}})
         return SimpleNamespace(content=[SimpleNamespace(type="text", text=text)], stop_reason="end_turn",
                                usage=SimpleNamespace(input_tokens=1000, output_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0))
+
+
+def visible(html: str) -> str:
+    """What a reader sees of a line: its text, without tags or the links inside them (task #860)."""
+    return re.sub(r"<[^>]*>", "", html)
 
 
 def _filing(kind: str, stamp: datetime) -> str:
@@ -189,7 +207,9 @@ async def test_a_new_filing_is_read_indexed_written_up_and_reaches_its_industrys
                                  f"filing:{SYM}:{fy}Q{q}")
     assert [r["doc_id"] for r in lines] == [PSB, BANKS] and not any(r["held"] for r in lines)
     line = lines[0]["text_html"]
-    assert "Zz Filing Day Bank Ltd</a> " + DH.period_label(fy, q) in line and "not in its results data yet" in line and "900" not in line
+    # the old quarter's figures (revenue 900) are not shown: read in the line's visible text, never in its links, whose file names carry the
+    # exchange's stamp (task #860: at 19:00:46 the stamp "..._18122026190046_IP.pdf" holds "900", and the test failed by the clock)
+    assert "Zz Filing Day Bank Ltd</a> " + DH.period_label(fy, q) in line and "not in its results data yet" in line and "900" not in visible(line)
     assert rf in line and ip in line and bad not in line and lines[0]["kind"] == "filing" and lines[0]["happened_on"] == today
     # the Industry doc's live What changed block shows it, newest first
     from finlit.learn import api as learn_api

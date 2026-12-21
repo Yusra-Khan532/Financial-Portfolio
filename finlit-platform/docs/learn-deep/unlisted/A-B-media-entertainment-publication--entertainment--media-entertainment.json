@@ -1,0 +1,129 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--entertainment--media-entertainment",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "rbnl",
+   "name": "Reliance Broadcast Network Limited",
+   "cin": null,
+   "basic_industry": "Media & Entertainment",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Sapphire Media (100% since 7 Apr 2025, by Crisil Ratings)",
+   "what": "Operates the Big FM 92.7 radio network (Crisil Ratings).",
+   "aliases": [
+    "Big FM",
+    "RBNL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "rbnl",
+   "measure": "revenue",
+   "label": "Operating revenue (provisional, Crisil Ratings-adjusted), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 266,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+   "page": null,
+   "quote": "Operating revenue Rs crore 266 221"
+  },
+  {
+   "company": "rbnl",
+   "measure": "revenue",
+   "label": "Operating revenue (Crisil Ratings-adjusted), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 221,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+   "page": null,
+   "quote": "Operating revenue Rs crore 266 221"
+  },
+  {
+   "company": "rbnl",
+   "measure": "net_profit",
+   "label": "Profit after tax (provisional, Crisil Ratings-adjusted), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 51,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 51 888*"
+  },
+  {
+   "company": "rbnl",
+   "measure": "stations",
+   "label": "Big FM radio stations, Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+   "period": "latest (rationale of 26 May 2026)",
+   "period_end": "2026-05-26",
+   "value": 67,
+   "unit": "stations",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+   "page": null,
+   "quote": "RBNL which operates Big FM has 67 stations"
+  },
+  {
+   "company": "rbnl",
+   "measure": "acquisition_cost",
+   "label": "Amount Sapphire Media paid to acquire it under the insolvency process, Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+   "period": "7 Apr 2025",
+   "period_end": "2025-04-07",
+   "value": 261,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+   "page": null,
+   "quote": "SML acquired RBNL on April 07, 2025 for Rs. 261 crore under Corporate Insolvency Resolution Process (CIRP)"
+  },
+  {
+   "company": "rbnl",
+   "measure": "debt",
+   "label": "Total debt, Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 139,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+   "page": null,
+   "quote": "the total debt stood at Rs. 139 crore as on March 31, 2026 compared to Rs. 255 crore in fiscal 2025"
+  },
+  {
+   "company": "rbnl",
+   "measure": "listeners",
+   "label": "Listeners across India (Big FM), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+   "period": "latest (rationale of 26 May 2026)",
+   "period_end": "2026-05-26",
+   "value": 340,
+   "unit": "million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+   "page": null,
+   "quote": "340 million listeners across India"
+  },
+  {
+   "company": "rbnl",
+   "measure": "fct_revenue_share",
+   "label": "Share of income from FCT (free commercial time, radio advertising airtime), Crisil Ratings rationale of 26 May 2026 (read 21 Dec 2026 15:29 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 70,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceBroadcastNetworkLimited_May%2026_%202026_RR_391189.html",
+   "page": null,
+   "quote": "Around ~70% of income in FY26 was earned from FCT"
+  }
+ ],
+ "totals": []
+}

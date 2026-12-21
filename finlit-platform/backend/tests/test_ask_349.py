@@ -277,11 +277,12 @@ async def test_H_any_other_400_is_not_retried_and_reaches_the_caller_with_its_me
 
 
 @pg
-async def test_H_the_member_sees_a_clear_error_and_the_question_is_given_back(app):  # noqa: F811
+async def test_H_a_refused_request_is_answered_from_finlits_data_and_the_question_is_given_back(app):  # noqa: F811
     enable(app, FakeClient([], fail=bad_request("messages.0: an unexpected field")))
     m = await signed_in(app, "h349@example.com", plan="silver")
     r, ev = await ask(m, "What is P/E?")
-    assert ev[-1] == ("error", {"code": "refused", "text": "FinLit AI could not take this question just now. Please ask it again, or in other words."})
+    # task #771: the provider's 400 is not a dead end: FinLit's own data (or what FinLit has on this), never an error event
+    assert ev[-1][0] == "done" and ev[-1][1]["reason"] == "refused_request" and ev[-1][1]["fallback"] in ("data", "have")
     assert (await m.get("/api/ask/quota")).json()["used"] == 0
 
 

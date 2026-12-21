@@ -1,0 +1,3086 @@
+{
+ "doc_id": "A-I-services--transport-infrastructure",
+ "industry": "Transport Infrastructure",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T10:15:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Transport Infrastructure",
+  "column": "industry",
+  "value": "Transport Infrastructure",
+  "industry": null,
+  "split_by": "basic_industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-services--transport-infrastructure",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "aai",
+    "name": "Airports Authority of India",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (a statutory body under an Act of Parliament)",
+    "what": "The government body that owns and runs most of India's airports and provides air traffic management over Indian airspace.",
+    "aliases": [
+     "AAI"
+    ],
+    "site": null
+   },
+   {
+    "key": "dial",
+    "name": "Delhi International Airport Limited",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "GMR Airports Ltd (74%) and Airports Authority of India (26%)",
+    "what": "Runs Indira Gandhi International Airport in Delhi under a 30-year concession; its results are inside GMR Airports' consolidated results.",
+    "aliases": [
+     "DIAL"
+    ],
+    "site": null
+   },
+   {
+    "key": "mial",
+    "name": "Mumbai International Airport Limited",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Adani group (74%, directly and indirectly) and Airports Authority of India (26%)",
+    "what": "Runs Chhatrapati Shivaji Maharaj International Airport in Mumbai and holds 74% of the company building Navi Mumbai's airport.",
+    "aliases": [
+     "MIAL"
+    ],
+    "site": null
+   },
+   {
+    "key": "bial",
+    "name": "Bangalore International Airport Limited",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": "Fairfax companies (74%), Airports Authority of India (13%) and KSIIDC (13%)",
+    "what": "Runs Kempegowda International Airport in Bengaluru, the largest airport in South India.",
+    "aliases": [
+     "BIAL"
+    ],
+    "site": null
+   },
+   {
+    "key": "jnpa",
+    "name": "Jawaharlal Nehru Port Authority",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (a Major Port Authority under the Major Port Authorities Act, 2021)",
+    "what": "The government port authority at Nhava Sheva near Mumbai, a landlord port whose container terminals are run by private operators under concessions.",
+    "aliases": [
+     "JNPA",
+     "JNPT",
+     "Jawaharlal Nehru Port"
+    ],
+    "site": null
+   },
+   {
+    "key": "dpa",
+    "name": "Deendayal Port Authority",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (a Major Port Authority under the Major Port Authorities Act, 2021)",
+    "what": "The government port authority at Kandla in Gujarat, a multi-cargo port with dry cargo berths and oil jetties, and an offshore oil terminal at Vadinar.",
+    "aliases": [
+     "DPA",
+     "Deendayal Port",
+     "Kandla"
+    ],
+    "site": null
+   },
+   {
+    "key": "ppa",
+    "name": "Paradip Port Authority",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (a Major Port Authority under the Major Port Authorities Act, 2021)",
+    "what": "The government port authority at Paradip in Odisha, with eighteen berths and jetties, three single-point moorings and a Ro-Ro jetty.",
+    "aliases": [
+     "PPA",
+     "Paradip Port"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "aai",
+    "measure": "operating_income",
+    "label": "Operating income (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 19473,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+    "page": 4,
+    "quote": "Operating income 14,963 19,473"
+   },
+   {
+    "company": "aai",
+    "measure": "pat",
+    "label": "Profit after tax (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 7233,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+    "page": 4,
+    "quote": "PAT 4,651 7,233"
+   },
+   {
+    "company": "aai",
+    "measure": "airports",
+    "label": "Airports owned and maintained",
+    "period": "Dec 2025",
+    "period_end": "2025-12-22",
+    "value": 133,
+    "unit": "airports",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+    "page": 3,
+    "quote": "AAI owns and maintains 133 airports in the country"
+   },
+   {
+    "company": "dial",
+    "measure": "operating_income",
+    "label": "Operating income (Ind AS)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 7568.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+    "page": 5,
+    "quote": "Operating income (OI) 4,805.1 5,432.8 7,568.0"
+   },
+   {
+    "company": "dial",
+    "measure": "pat",
+    "label": "Profit after tax (Ind AS)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 476.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+    "page": 5,
+    "quote": "PAT -180.6 -976.2 476.9"
+   },
+   {
+    "company": "dial",
+    "measure": "passengers",
+    "label": "Passengers handled",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 78.7,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+    "page": 3,
+    "quote": "Passenger traffic at DIAL declined marginally by 0.8% to 78.7 million in FY2026"
+   },
+   {
+    "company": "dial",
+    "measure": "capacity",
+    "label": "Passenger capacity a year",
+    "period": "Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 100,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+    "page": 5,
+    "quote": "to increase the airport capacity to 100 million passengers per annum"
+   },
+   {
+    "company": "mial",
+    "measure": "operating_income",
+    "label": "Total operating income",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4517,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 4,021 4,517"
+   },
+   {
+    "company": "mial",
+    "measure": "pat",
+    "label": "Profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": -37,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) -608 -37"
+   },
+   {
+    "company": "mial",
+    "measure": "passengers",
+    "label": "Passengers handled",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 55.1,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 1,
+    "quote": "MIAL handled 55.1 million passengers in FY25"
+   },
+   {
+    "company": "bial",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 3994.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+    "page": 5,
+    "quote": "Operating income 2,749.3 3,994.5"
+   },
+   {
+    "company": "bial",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 584.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+    "page": 5,
+    "quote": "PAT -56.8 584.0"
+   },
+   {
+    "company": "bial",
+    "measure": "passengers",
+    "label": "Passengers handled",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 44.5,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+    "page": 1,
+    "quote": "The passenger traffic at BIAL increased by 6.2% to 44.5 million in FY2026"
+   },
+   {
+    "company": "bial",
+    "measure": "capacity",
+    "label": "Passenger capacity a year",
+    "period": "May 2026",
+    "period_end": "2026-05-28",
+    "value": 51.5,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+    "page": 1,
+    "quote": "with a passenger handling capacity of 51.5 million passengers per annum"
+   },
+   {
+    "company": "dial",
+    "measure": "aero_revenue",
+    "label": "Aeronautical revenue",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3011,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+    "page": 1,
+    "quote": "The new tariffs, effective April 16, 2025, translated into a considerable step-up in aeronautical revenues to Rs. 3,011 crore in FY2026 compared to Rs. 1,153 crore in FY2025"
+   },
+   {
+    "company": "mial",
+    "measure": "non_aero_revenue",
+    "label": "Non-aeronautical revenue",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2820,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 2,
+    "quote": "MIAL registered y-o-y growth of 15.7% in non-aero revenue with non-aero revenue of ₹2,820 crore for FY25 compared to ₹2,437 crore in FY24"
+   },
+   {
+    "company": "mial",
+    "measure": "nmial_capacity",
+    "label": "Navi Mumbai airport (74% held by MIAL), phase-I capacity",
+    "period": "Dec 2025",
+    "period_end": "2025-12-25",
+    "value": 20,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "NMIAL’s phase-I capacity is 20 million, and the airport commenced operations from December 25, 2025"
+   },
+   {
+    "company": "jnpa",
+    "measure": "cargo",
+    "label": "Cargo handled",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 92.12,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 37,
+    "quote": "with a capacity of 145.87 MTPA. The port handled traffic of 92.12 MMT during 2024-2025"
+   },
+   {
+    "company": "jnpa",
+    "measure": "capacity",
+    "label": "Cargo capacity a year",
+    "period": "2025-26",
+    "period_end": "2025-12-31",
+    "value": 145.87,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 37,
+    "quote": "with a capacity of 145.87 MTPA"
+   },
+   {
+    "company": "jnpa",
+    "measure": "container_capacity",
+    "label": "Container terminal capacity a year",
+    "period": "2025-26",
+    "period_end": "2025-12-31",
+    "value": 10.4,
+    "unit": "million TEUs a year",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 37,
+    "quote": "5 fully automated Container Terminals with a total container handling capacity of 10.4 Million TEUs"
+   },
+   {
+    "company": "dpa",
+    "measure": "cargo",
+    "label": "Cargo handled",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 150.16,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 35,
+    "quote": "Port handled traffic of 150.16 MMT during 2024-2025"
+   },
+   {
+    "company": "dpa",
+    "measure": "cargo_9m",
+    "label": "Cargo handled",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 116.24,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "DPA and PPA handled 116.24 MMT and 115.25 MMT respectively during April-December 2025, setting a new record for efficiency in cargo handling, and registering a 6.92% and 5.24% YoY growth rates respectively"
+   },
+   {
+    "company": "ppa",
+    "measure": "cargo",
+    "label": "Cargo handled",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 150.408,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 50,
+    "quote": "The port handled 150.408 MMT of traffic in the year 2024-25"
+   },
+   {
+    "company": "ppa",
+    "measure": "cargo_9m",
+    "label": "Cargo handled",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 115.25,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "DPA and PPA handled 116.24 MMT and 115.25 MMT respectively during April-December 2025, setting a new record for efficiency in cargo handling, and registering a 6.92% and 5.24% YoY growth rates respectively"
+   },
+   {
+    "company": "ppa",
+    "measure": "capacity",
+    "label": "Rated cargo capacity a year",
+    "period": "2025-26",
+    "period_end": "2025-12-31",
+    "value": 289.55,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 50,
+    "quote": "rated capacity of 289.55 MMTPA"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "cargo_all_ports",
+    "label": "Cargo handled at all Indian ports, major and non-major",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "value": 1602.56,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "During 2024-25, major and non-major ports in India handled a total cargo throughput of around 1602.56 Million Metric Tonnes (MMT) and 1542.88 MMT during 2023-24"
+   },
+   {
+    "measure": "cargo_all_ports_prev",
+    "label": "Cargo handled at all Indian ports, major and non-major",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "value": 1542.88,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "1542.88 MMT during 2023-24. The traffic increased by 3.87% over the corresponding period of the previous year"
+   },
+   {
+    "measure": "cargo_all_ports_growth",
+    "label": "Growth in cargo at all Indian ports",
+    "period": "FY2025 against FY2024",
+    "value": 3.87,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "The traffic increased by 3.87% over the corresponding period of the previous year"
+   },
+   {
+    "measure": "major_ports_count",
+    "label": "Major Ports",
+    "period": "2025-26",
+    "value": 12,
+    "unit": "ports",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "The 12 Major Ports handled traffic of 672.98 MMT during April-December 2025"
+   },
+   {
+    "measure": "major_ports_cargo_9m",
+    "label": "Cargo handled at the 12 Major Ports",
+    "period": "Apr-Dec 2025",
+    "value": 672.98,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "The 12 Major Ports handled traffic of 672.98 MMT during April-December 2025 representing an increase of about 8.22% against 621.87 MMT during the corresponding period of previous year"
+   },
+   {
+    "measure": "major_ports_cargo_9m_growth",
+    "label": "Growth in cargo at the 12 Major Ports",
+    "period": "Apr-Dec 2025 against Apr-Dec 2024",
+    "value": 8.22,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "representing an increase of about 8.22% against 621.87 MMT"
+   },
+   {
+    "measure": "major_ports_cargo",
+    "label": "Cargo handled at the Major Ports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "value": 854.86,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 55,
+    "quote": "2024-25 1680.94 854.86"
+   },
+   {
+    "measure": "major_ports_capacity",
+    "label": "Cargo capacity of the Major Ports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "value": 1680.94,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 55,
+    "quote": "2024-25 1680.94 854.86"
+   },
+   {
+    "measure": "major_ports_pol",
+    "label": "POL (crude, products, LPG and LNG) handled at the Major Ports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "value": 254.51,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+   },
+   {
+    "measure": "major_ports_coal",
+    "label": "Coal handled at the Major Ports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "value": 150.13,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+   },
+   {
+    "measure": "major_ports_container",
+    "label": "Containers handled at the Major Ports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "value": 193.52,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+   },
+   {
+    "measure": "major_ports_teu",
+    "label": "Containers handled at the Major Ports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "value": 13.54,
+    "unit": "million TEUs",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86",
+    "brackets": "figure"
+   },
+   {
+    "measure": "major_ports_iron_ore",
+    "label": "Iron ore handled at the Major Ports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "value": 50.18,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 12,
+    "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+   },
+   {
+    "measure": "sagarmala_projects",
+    "label": "Sagarmala Programme projects",
+    "period": "2025-26",
+    "value": 839,
+    "unit": "projects",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 8,
+    "quote": "Sagarmala Programme envisages 839 projects with a total estimated investment of about Rs. 5.79 lakh crore by 2035"
+   },
+   {
+    "measure": "sagarmala_investment",
+    "label": "Sagarmala Programme estimated investment",
+    "period": "to 2035",
+    "value": 5.79,
+    "unit": "rupees lakh crore",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 8,
+    "quote": "Sagarmala Programme envisages 839 projects with a total estimated investment of about Rs. 5.79 lakh crore by 2035"
+   },
+   {
+    "measure": "sagarmala_completed",
+    "label": "Sagarmala projects completed",
+    "period": "2025-26",
+    "value": 277,
+    "unit": "projects",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 8,
+    "quote": "Of these, 277 projects worth approximately Rs. 1.41 lakh crore have been completed"
+   },
+   {
+    "measure": "ppp_operational",
+    "label": "PPP projects operational at Major Ports",
+    "period": "2025-26",
+    "value": 57,
+    "unit": "projects",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 10,
+    "quote": "57 PPP projects with a total value of RS. 42,235 crore are operational"
+   },
+   {
+    "measure": "ppp_operational_value",
+    "label": "Value of PPP projects operational at Major Ports",
+    "period": "2025-26",
+    "value": 42235,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 10,
+    "quote": "57 PPP projects with a total value of RS. 42,235 crore are operational"
+   },
+   {
+    "measure": "airports_count",
+    "label": "Airports in India",
+    "period": "2025",
+    "value": 164,
+    "unit": "airports",
+    "source_kind": "regulator_table",
+    "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+    "page": 6,
+    "quote": "The number of airports increased from 74 in 2014 to 164 in 2025"
+   },
+   {
+    "measure": "international_passengers",
+    "label": "India's international passenger traffic",
+    "period": "Calendar 2025 (provisional to Dec 2025)",
+    "value": 78.6,
+    "unit": "million passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+    "page": 21,
+    "quote": "India’s international passenger traffic for the year 2025 (Provisional up to December 2025) is around 78.6 million passengers, which is approximately 8.4% increase as compared to the corresponding period of 2024 (72.5 million passengers)"
+   },
+   {
+    "measure": "udan_routes",
+    "label": "RCS-UDAN routes operationalised",
+    "period": "2025",
+    "value": 657,
+    "unit": "routes",
+    "source_kind": "regulator_table",
+    "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+    "page": 14,
+    "quote": "out of which 657 RCS routes connecting 93 unserved and underserved airports (including 15 heliports & 02 water aerodromes) have been operationalized till date"
+   },
+   {
+    "measure": "udan_vgf",
+    "label": "RCS-UDAN viability gap funding disbursed",
+    "period": "2025",
+    "value": 4472.29,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+    "page": 14,
+    "quote": "Regional Air Connectivity Fund Trust (RACFT) has disbursed Rs. 4472.29 Crore to Selected Airline Operators (SAOs) under Viability Gap Funding (VGF)"
+   },
+   {
+    "measure": "green_airports",
+    "label": "Airports on 100% green energy",
+    "period": "31 Dec 2025",
+    "value": 98,
+    "unit": "airports",
+    "source_kind": "regulator_table",
+    "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+    "page": 16,
+    "quote": "98 airports in the country have switched over to 100% green energy"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 18,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 610976,
+  "total_value_text": "6,10,976",
+  "top5_share_pct": 99.5,
+  "top10_share_pct": 99.9,
+  "total_value_cr_with_overlap": 611090,
+  "total_value_text_with_overlap": "6,11,090",
+  "overlap": [
+   {
+    "leave_out": "SADBHAV",
+    "inside": "SADBHIN",
+    "why": "Sadbhav Engineering holds 69.68% of Sadbhav Infrastructure Project, its road-assets subsidiary: Sadbhav Engineering's consolidated results and its market value include it, so in a group holding both the holding company is left out.",
+    "source": "Sadbhav Infrastructure Project's shareholding pattern, 30 Sep 2026 (sadbhavinfra.co.in, Table II: Sadbhav Engineering Ltd 69.68%); found by A3 batch 4 (task #817)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 30.9,
+  "median_pb": 2.2,
+  "median_roe": 7.3,
+  "median_roce": 10.2,
+  "median_operating_margin": 20.9,
+  "median_sales_cagr": 7.4,
+  "median_profit_cagr": 14.8,
+  "median_return_1y": -15.3,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 14.2,
+  "with_pe_ttm": 7,
+  "rose_1y": 3,
+  "fell_1y": 8,
+  "with_return_1y": 11,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 9,
+  "pe_stored_differs": [
+   {
+    "symbol": "JSWINFRA",
+    "pe_stored": 48.59,
+    "pe_ttm": 52.95,
+    "differs_pct": -8.2
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (FinLit's classification table)",
+   "total": 18,
+   "rows": [
+    {
+     "label": "Port & Port services",
+     "companies": 5,
+     "value_cr": 507985,
+     "value_text": "5,07,985",
+     "share_of_value_pct": 83.1,
+     "median_pe_ttm": 22.6,
+     "with_pe_ttm": 4,
+     "symbols": [
+      "ADANIPORTS",
+      "JSWINFRA",
+      "GPPL",
+      "ATL",
+      "533427"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Airport & Airport services",
+     "companies": 2,
+     "value_cr": 99562,
+     "value_text": "99,562",
+     "share_of_value_pct": 16.3,
+     "median_pe_ttm": 198.4,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "GMRAIRPORT",
+      "DREAMFOLKS"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+     "companies": 7,
+     "value_cr": 3148,
+     "value_text": "3,148",
+     "share_of_value_pct": 0.5,
+     "median_pe_ttm": 12.3,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "BFUTILITIE",
+      "HILINFRA",
+      "INNOVISION",
+      "ATLANTAA",
+      "NOIDATOLL",
+      "GAYAHWS",
+      "MEP"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Not classified",
+     "companies": 4,
+     "value_cr": 281,
+     "value_text": "281",
+     "share_of_value_pct": 0.0,
+     "median_pe_ttm": 2.2,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "BRNL",
+      "SADBHAV",
+      "SADBHIN",
+      "520155"
+     ],
+     "left_out_of_value": [
+      "SADBHAV"
+     ]
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "basic_industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 7,
+   "revenue": [
+    14622.6,
+    15576.1,
+    16768.4,
+    16801.3,
+    17570.4
+   ],
+   "net_profit": [
+    3581.2,
+    3653.8,
+    4229.2,
+    4204.4,
+    4211.4
+   ],
+   "revenue_text": [
+    "14,623",
+    "15,576",
+    "16,768",
+    "16,801",
+    "17,570"
+   ],
+   "net_profit_text": [
+    "3,581",
+    "3,654",
+    "4,229",
+    "4,204",
+    "4,211"
+   ],
+   "revenue_yoy_pct": 20.2,
+   "revenue_qoq_pct": 4.6,
+   "net_profit_yoy_pct": 17.6,
+   "net_profit_qoq_pct": 0.2,
+   "op_margin_pct": [
+    53.4,
+    53.5,
+    50.9,
+    53.1,
+    52.6
+   ],
+   "left_out": [
+    "SADBHAV"
+   ],
+   "with_overlap": {
+    "companies": 8,
+    "revenue_text": [
+     "14,872",
+     "15,806",
+     "17,039",
+     "17,005",
+     "17,797"
+    ],
+    "net_profit_text": [
+     "3,587",
+     "3,581",
+     "4,310",
+     "4,220",
+     "4,239"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "ADANIPORTS",
+   "isin": "INE742F01042",
+   "name": "Adani Ports & Special Economic Zone Ltd",
+   "market_cap": 423052.97,
+   "pe": 30.94,
+   "pb": 4.12,
+   "roe": 13.33,
+   "roce": 12.18,
+   "dividend_yield": 0.41,
+   "debt_to_equity": 0.56,
+   "sales_cagr": 25.28,
+   "profit_cagr": 20.72,
+   "operating_margin": 46.61,
+   "return_1y": 23.27,
+   "ret_3m": 5.4,
+   "ret_6m": 0.2,
+   "pct_from_high": 7.26,
+   "sector": "Port & Port services",
+   "market_cap_text": "4,23,053",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": 13624.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.05,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 69.2
+  },
+  {
+   "symbol": "GMRAIRPORT",
+   "isin": "INE776C01039",
+   "name": "GMR Airports Ltd",
+   "market_cap": 99253.68,
+   "pe": 197.87,
+   "pb": null,
+   "roe": null,
+   "roce": 9.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 18.91,
+   "profit_cagr": null,
+   "operating_margin": 28.11,
+   "return_1y": -7.45,
+   "ret_3m": -6.24,
+   "ret_6m": -15.78,
+   "pct_from_high": 19.46,
+   "sector": "Airport & Airport services",
+   "market_cap_text": "99,254",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Airport & Airport services",
+   "ttm_net_profit": 500.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 198.39,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 16.2
+  },
+  {
+   "symbol": "JSWINFRA",
+   "isin": "INE880J01026",
+   "name": "JSW Infrastructure Ltd",
+   "market_cap": 76354.15,
+   "pe": 48.59,
+   "pb": 3.71,
+   "roe": 8.01,
+   "roce": 8.96,
+   "dividend_yield": 0.27,
+   "debt_to_equity": 0.41,
+   "sales_cagr": 19.37,
+   "profit_cagr": 14.8,
+   "operating_margin": 40.26,
+   "return_1y": 20.26,
+   "ret_3m": 0.91,
+   "ret_6m": 11.81,
+   "pct_from_high": 12.67,
+   "sector": "Port & Port services",
+   "market_cap_text": "76,354",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": 1441.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 52.95,
+   "pe_stored_vs_ttm_pct": -8.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 12.5
+  },
+  {
+   "symbol": "GPPL",
+   "isin": "INE517F01014",
+   "name": "Gujarat Pipavav Port Ltd",
+   "market_cap": 7831.73,
+   "pe": 14.28,
+   "pb": 3.22,
+   "roe": 22.52,
+   "roce": 27.28,
+   "dividend_yield": 4.94,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.57,
+   "profit_cagr": 18.34,
+   "operating_margin": 55.66,
+   "return_1y": -15.3,
+   "ret_3m": 1.03,
+   "ret_6m": 4.54,
+   "pct_from_high": 19.0,
+   "sector": "Port & Port services",
+   "market_cap_text": "7,832",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": 550.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.22,
+   "pe_stored_vs_ttm_pct": 0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "BFUTILITIE",
+   "isin": "INE243D01012",
+   "name": "BF Utilities Ltd",
+   "market_cap": 1623.19,
+   "pe": null,
+   "pb": 10.52,
+   "roe": -8.5,
+   "roce": -7.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 5.27,
+   "profit_cagr": null,
+   "operating_margin": -61.44,
+   "return_1y": -22.59,
+   "ret_3m": -18.77,
+   "ret_6m": -22.93,
+   "pct_from_high": 40.8,
+   "sector": "Road Assets–Toll, Annuity, Hybrid-Annuity",
+   "market_cap_text": "1,623",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "ATL",
+   "isin": "INE0NN701020",
+   "name": "Allcargo Terminals Ltd",
+   "market_cap": 706.24,
+   "pe": 14.03,
+   "pb": 1.86,
+   "roe": 13.28,
+   "roce": 11.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 4.6,
+   "profit_cagr": -9.06,
+   "operating_margin": 13.59,
+   "return_1y": -7.46,
+   "ret_3m": -2.5,
+   "ret_6m": 2.42,
+   "pct_from_high": 19.63,
+   "sector": "Port & Port services",
+   "market_cap_text": "706",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": 51.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.83,
+   "pe_stored_vs_ttm_pct": 1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "HILINFRA",
+   "isin": "INE00RL01028",
+   "name": "Highway Infrastructure Ltd",
+   "market_cap": 633.39,
+   "pe": 39.82,
+   "pb": 2.64,
+   "roe": 6.62,
+   "roce": 10.5,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.52,
+   "sales_cagr": 20.52,
+   "profit_cagr": 42.01,
+   "operating_margin": 4.01,
+   "return_1y": 32.99,
+   "ret_3m": 103.05,
+   "ret_6m": 84.23,
+   "pct_from_high": 1.88,
+   "sector": "Services",
+   "market_cap_text": "633",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "INNOVISION",
+   "isin": "INE0ADB01012",
+   "name": "Innovision Ltd",
+   "market_cap": 520.85,
+   "pe": 35.79,
+   "pb": 1.79,
+   "roe": 4.99,
+   "roce": 9.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.44,
+   "sales_cagr": 56.14,
+   "profit_cagr": 60.81,
+   "operating_margin": 2.61,
+   "return_1y": null,
+   "ret_3m": -14.49,
+   "ret_6m": -22.4,
+   "pct_from_high": 53.32,
+   "sector": "Services",
+   "market_cap_text": "521",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "DREAMFOLKS",
+   "isin": "INE0JS101016",
+   "name": "Dreamfolks Services Ltd",
+   "market_cap": 307.91,
+   "pe": null,
+   "pb": 1.06,
+   "roe": -15.83,
+   "roce": -17.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -5.12,
+   "profit_cagr": -45.78,
+   "operating_margin": -28.61,
+   "return_1y": -47.98,
+   "ret_3m": -11.83,
+   "ret_6m": -20.66,
+   "pct_from_high": 50.06,
+   "sector": "Airport & Airport services",
+   "market_cap_text": "308",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Airport & Airport services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ATLANTAA",
+   "isin": "INE285H01022",
+   "name": "ATLANTAA Ltd",
+   "market_cap": 257.93,
+   "pe": 12.02,
+   "pb": 1.15,
+   "roe": 9.57,
+   "roce": 11.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.43,
+   "sales_cagr": -3.5,
+   "profit_cagr": -52.42,
+   "operating_margin": 36.09,
+   "return_1y": -22.92,
+   "ret_3m": -13.85,
+   "ret_6m": -21.52,
+   "pct_from_high": 37.33,
+   "sector": "Road Assets–Toll, Annuity, Hybrid-Annuity",
+   "market_cap_text": "258",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+   "ttm_net_profit": 21.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.27,
+   "pe_stored_vs_ttm_pct": -2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "BRNL",
+   "isin": "INE727S01012",
+   "name": "Bharat Road Network Ltd",
+   "market_cap": 123.33,
+   "pe": null,
+   "pb": 0.31,
+   "roe": -33.33,
+   "roce": -17.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.08,
+   "sales_cagr": -5.93,
+   "profit_cagr": -23.65,
+   "operating_margin": -85.44,
+   "return_1y": -39.24,
+   "ret_3m": -15.39,
+   "ret_6m": -26.79,
+   "pct_from_high": 41.19,
+   "sector": "Civil Construction",
+   "market_cap_text": "123",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Industrials",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Construction",
+   "basic_industry": null,
+   "ttm_net_profit": -134.22,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "SADBHAV",
+   "isin": "INE226H01026",
+   "name": "Sadbhav Engineering Ltd",
+   "market_cap": 113.97,
+   "pe": 2.23,
+   "pb": null,
+   "roe": null,
+   "roce": 26.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -15.39,
+   "profit_cagr": null,
+   "operating_margin": 46.09,
+   "return_1y": -42.97,
+   "ret_3m": -21.02,
+   "ret_6m": -29.06,
+   "pct_from_high": 54.83,
+   "sector": "Civil Construction",
+   "market_cap_text": "114",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Industrials",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Construction",
+   "basic_industry": null,
+   "ttm_net_profit": 51.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 2.21,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "SADBHIN",
+   "isin": "INE764L01010",
+   "name": "Sadbhav Infrastructure Project Ltd",
+   "market_cap": 97.89,
+   "pe": 2.57,
+   "pb": null,
+   "roe": null,
+   "roce": 44.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -9.57,
+   "profit_cagr": -41.02,
+   "operating_margin": 48.69,
+   "return_1y": -23.89,
+   "ret_3m": 10.93,
+   "ret_6m": -8.97,
+   "pct_from_high": 37.81,
+   "sector": "Civil Construction",
+   "market_cap_text": "98",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Industrials",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Construction",
+   "basic_industry": null,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "NOIDATOLL",
+   "isin": "INE781B01015",
+   "name": "Noida Toll Bridge Company Ltd",
+   "market_cap": 61.95,
+   "pe": 2.3,
+   "pb": null,
+   "roe": null,
+   "roce": 178.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 27.09,
+   "profit_cagr": null,
+   "operating_margin": 47.42,
+   "return_1y": -20.95,
+   "ret_3m": -12.47,
+   "ret_6m": -30.5,
+   "pct_from_high": 55.48,
+   "sector": "Road Assets–Toll, Annuity, Hybrid-Annuity",
+   "market_cap_text": "62",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "520155",
+   "isin": "INE580C01019",
+   "name": "Starlog Enterprises Ltd",
+   "market_cap": 60.17,
+   "pe": null,
+   "pb": 0.96,
+   "roe": -18.61,
+   "roce": -10.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -43.47,
+   "profit_cagr": -21.62,
+   "operating_margin": -82.79,
+   "return_1y": -24.59,
+   "ret_3m": -3.11,
+   "ret_6m": -5.01,
+   "pct_from_high": 26.23,
+   "sector": "Services",
+   "market_cap_text": "60",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": null,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "533427",
+   "isin": "INE932K01015",
+   "name": "Vms Industries Ltd",
+   "market_cap": 39.78,
+   "pe": 26.23,
+   "pb": 0.4,
+   "roe": 1.53,
+   "roce": 8.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.13,
+   "sales_cagr": 0.54,
+   "profit_cagr": 22.57,
+   "operating_margin": 6.31,
+   "return_1y": -42.4,
+   "ret_3m": -13.63,
+   "ret_6m": -30.59,
+   "pct_from_high": 52.14,
+   "sector": "Services",
+   "market_cap_text": "40",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "GAYAHWS",
+   "isin": "INE287Z01012",
+   "name": "Gayatri Highways Ltd",
+   "market_cap": 39.78,
+   "pe": 0.38,
+   "pb": null,
+   "roe": null,
+   "roce": 29.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -29.13,
+   "profit_cagr": -67.65,
+   "operating_margin": 5.01,
+   "return_1y": -47.24,
+   "ret_3m": -10.42,
+   "ret_6m": -20.37,
+   "pct_from_high": 51.18,
+   "sector": "Services",
+   "market_cap_text": "40",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+   "ttm_net_profit": 108.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 0.37,
+   "pe_stored_vs_ttm_pct": 2.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "MEP",
+   "isin": "INE776I01010",
+   "name": "Mep Infrastructure Developers Ltd",
+   "market_cap": 10.65,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -207.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -51.81,
+   "profit_cagr": null,
+   "operating_margin": -779.74,
+   "return_1y": -71.09,
+   "ret_3m": -8.96,
+   "ret_6m": -25.61,
+   "pct_from_high": 73.76,
+   "sector": "Services",
+   "market_cap_text": "11",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ADANIPORTS",
+   "name": "Adani Ports & Special Economic Zone Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9167.5,
+    9704.6,
+    10737.6,
+    10820.8,
+    11340.4
+   ],
+   "operating_profit": [
+    5550.3,
+    5786.0,
+    6019.8,
+    6540.6,
+    6806.6
+   ],
+   "net_profit": [
+    3109.1,
+    3053.6,
+    3329.0,
+    3620.4,
+    3621.9
+   ],
+   "other_income": [
+    836.6,
+    234.1,
+    751.9,
+    852.9,
+    269.4
+   ],
+   "total_income": [
+    10004.1,
+    9938.7,
+    11489.5,
+    11673.7,
+    11609.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.7,
+   "revenue_qoq_pct": 4.8,
+   "net_profit_yoy_pct": 16.5,
+   "op_margin_pct": [
+    60.5,
+    59.6,
+    56.1,
+    60.4,
+    60.0
+   ],
+   "revenue_text": [
+    "9,167",
+    "9,705",
+    "10,738",
+    "10,821",
+    "11,340"
+   ],
+   "net_profit_text": [
+    "3,109",
+    "3,054",
+    "3,329",
+    "3,620",
+    "3,622"
+   ],
+   "other_income_text": [
+    "837",
+    "234",
+    "752",
+    "853",
+    "269"
+   ],
+   "total_income_text": [
+    "10,004",
+    "9,939",
+    "11,489",
+    "11,674",
+    "11,610"
+   ],
+   "total_income_yoy_pct": 16.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15934,
+    20852,
+    26711,
+    31079,
+    38736
+   ],
+   "net_profit_yearly": [
+    4728,
+    5310,
+    8111,
+    11092,
+    12806
+   ],
+   "operating_profit_yearly": [
+    8879,
+    10947,
+    15864,
+    19025,
+    22851
+   ],
+   "op_margin_yearly_pct": [
+    55.7,
+    52.5,
+    59.4,
+    61.2,
+    59.0
+   ],
+   "revenue_cagr_4y_pct": 24.9,
+   "ttm_net_profit": 13624.91,
+   "pe_ttm": 31.05
+  },
+  {
+   "symbol": "GMRAIRPORT",
+   "name": "GMR Airports Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3670.0,
+    3994.0,
+    3938.2,
+    3964.0,
+    4095.4
+   ],
+   "operating_profit": [
+    1447.0,
+    1700.5,
+    1444.7,
+    1447.1,
+    1475.5
+   ],
+   "net_profit": [
+    -37.1,
+    121.8,
+    302.4,
+    91.0,
+    -14.9
+   ],
+   "other_income": [
+    84.4,
+    88.7,
+    104.7,
+    120.5,
+    93.0
+   ],
+   "total_income": [
+    3754.4,
+    4082.8,
+    4042.9,
+    4084.5,
+    4188.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.6,
+   "revenue_qoq_pct": 3.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    39.4,
+    42.6,
+    36.7,
+    36.5,
+    36.0
+   ],
+   "revenue_text": [
+    "3,670",
+    "3,994",
+    "3,938",
+    "3,964",
+    "4,095"
+   ],
+   "net_profit_text": [
+    "−37",
+    "122",
+    "302",
+    "91",
+    "−15"
+   ],
+   "other_income_text": [
+    "84",
+    "89",
+    "105",
+    "121",
+    "93"
+   ],
+   "total_income_text": [
+    "3,754",
+    "4,083",
+    "4,043",
+    "4,085",
+    "4,188"
+   ],
+   "total_income_yoy_pct": 11.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4601,
+    6693,
+    8755,
+    10414,
+    14807
+   ],
+   "net_profit_yearly": [
+    -1023,
+    -179,
+    -559,
+    -393,
+    175
+   ],
+   "operating_profit_yearly": [
+    2103,
+    1724,
+    2966,
+    3766,
+    5757
+   ],
+   "op_margin_yearly_pct": [
+    45.7,
+    25.8,
+    33.9,
+    36.2,
+    38.9
+   ],
+   "revenue_cagr_4y_pct": 33.9,
+   "ttm_net_profit": 500.3,
+   "pe_ttm": 198.39
+  },
+  {
+   "symbol": "JSWINFRA",
+   "name": "JSW Infrastructure Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1265.6,
+    1349.7,
+    1522.3,
+    1444.8,
+    1480.9
+   ],
+   "operating_profit": [
+    609.7,
+    643.7,
+    769.2,
+    673.8,
+    674.4
+   ],
+   "net_profit": [
+    361.2,
+    359.1,
+    418.3,
+    346.6,
+    317.9
+   ],
+   "other_income": [
+    106.7,
+    59.7,
+    89.7,
+    56.8,
+    188.6
+   ],
+   "total_income": [
+    1372.3,
+    1409.4,
+    1612.0,
+    1501.6,
+    1669.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.0,
+   "revenue_qoq_pct": 2.5,
+   "net_profit_yoy_pct": -12.0,
+   "op_margin_pct": [
+    48.2,
+    47.7,
+    50.5,
+    46.6,
+    45.5
+   ],
+   "revenue_text": [
+    "1,266",
+    "1,350",
+    "1,522",
+    "1,445",
+    "1,481"
+   ],
+   "net_profit_text": [
+    "361",
+    "359",
+    "418",
+    "347",
+    "318"
+   ],
+   "other_income_text": [
+    "107",
+    "60",
+    "90",
+    "57",
+    "189"
+   ],
+   "total_income_text": [
+    "1,372",
+    "1,409",
+    "1,612",
+    "1,502",
+    "1,669"
+   ],
+   "total_income_yoy_pct": 21.7,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3763,
+    4476,
+    5361
+   ],
+   "net_profit_yearly": [
+    1156,
+    1503,
+    1523
+   ],
+   "operating_profit_yearly": [
+    1965,
+    2262,
+    2604
+   ],
+   "op_margin_yearly_pct": [
+    52.2,
+    50.5,
+    48.6
+   ],
+   "ttm_net_profit": 1441.94,
+   "pe_ttm": 52.95
+  },
+  {
+   "symbol": "GPPL",
+   "name": "Gujarat Pipavav Port Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    299.4,
+    292.2,
+    317.2,
+    331.8,
+    339.1
+   ],
+   "operating_profit": [
+    177.8,
+    160.4,
+    223.2,
+    214.0,
+    211.8
+   ],
+   "net_profit": [
+    160.7,
+    107.9,
+    142.2,
+    147.9,
+    152.7
+   ],
+   "other_income": [
+    20.2,
+    15.3,
+    16.2,
+    15.4,
+    17.3
+   ],
+   "total_income": [
+    319.6,
+    307.5,
+    333.4,
+    347.2,
+    356.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.3,
+   "revenue_qoq_pct": 2.2,
+   "net_profit_yoy_pct": -5.0,
+   "op_margin_pct": [
+    59.4,
+    54.9,
+    70.4,
+    64.5,
+    62.5
+   ],
+   "revenue_text": [
+    "299",
+    "292",
+    "317",
+    "332",
+    "339"
+   ],
+   "net_profit_text": [
+    "161",
+    "108",
+    "142",
+    "148",
+    "153"
+   ],
+   "other_income_text": [
+    "20",
+    "15",
+    "16",
+    "15",
+    "17"
+   ],
+   "total_income_text": [
+    "320",
+    "308",
+    "333",
+    "347",
+    "356"
+   ],
+   "total_income_yoy_pct": 11.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    744,
+    917,
+    988,
+    988,
+    1158
+   ],
+   "net_profit_yearly": [
+    197,
+    313,
+    342,
+    397,
+    515
+   ],
+   "operating_profit_yearly": [
+    413,
+    502,
+    573,
+    578,
+    708
+   ],
+   "op_margin_yearly_pct": [
+    55.5,
+    54.8,
+    58.0,
+    58.5,
+    61.1
+   ],
+   "revenue_cagr_4y_pct": 11.7,
+   "ttm_net_profit": 550.7,
+   "pe_ttm": 14.22
+  },
+  {
+   "symbol": "BFUTILITIE",
+   "name": "BF Utilities Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ATL",
+   "name": "Allcargo Terminals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    207.2,
+    218.3,
+    208.0,
+    214.4,
+    251.6
+   ],
+   "operating_profit": [
+    40.3,
+    42.6,
+    44.0,
+    47.5,
+    58.9
+   ],
+   "net_profit": [
+    11.3,
+    15.0,
+    8.8,
+    6.4,
+    20.9
+   ],
+   "other_income": [
+    2.5,
+    1.2,
+    1.6,
+    2.1,
+    2.9
+   ],
+   "total_income": [
+    209.6,
+    219.6,
+    209.7,
+    216.5,
+    254.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.5,
+   "revenue_qoq_pct": 17.4,
+   "net_profit_yoy_pct": 84.9,
+   "op_margin_pct": [
+    19.5,
+    19.5,
+    21.2,
+    22.1,
+    23.4
+   ],
+   "revenue_text": [
+    "207",
+    "218",
+    "208",
+    "214",
+    "252"
+   ],
+   "net_profit_text": [
+    "11",
+    "15",
+    "9",
+    "6",
+    "21"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "2",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "210",
+    "220",
+    "210",
+    "216",
+    "255"
+   ],
+   "total_income_yoy_pct": 21.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    717,
+    733,
+    758,
+    821
+   ],
+   "net_profit_yearly": [
+    59,
+    44,
+    30,
+    44
+   ],
+   "operating_profit_yearly": [
+    null,
+    117,
+    128,
+    162
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    16.0,
+    17.0,
+    19.7
+   ],
+   "ttm_net_profit": 51.06,
+   "pe_ttm": 13.83
+  },
+  {
+   "symbol": "HILINFRA",
+   "name": "Highway Infrastructure Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "INNOVISION",
+   "name": "Innovision Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DREAMFOLKS",
+   "name": "Dreamfolks Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ATLANTAA",
+   "name": "ATLANTAA Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12.1,
+    16.7,
+    30.5,
+    18.4,
+    22.1
+   ],
+   "operating_profit": [
+    -16.4,
+    6.2,
+    38.4,
+    3.9,
+    10.1
+   ],
+   "net_profit": [
+    -20.8,
+    -0.8,
+    21.6,
+    -5.1,
+    5.3
+   ],
+   "other_income": [
+    4.1,
+    6.7,
+    4.3,
+    3.9,
+    4.7
+   ],
+   "total_income": [
+    16.2,
+    23.4,
+    34.9,
+    22.2,
+    26.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 82.7,
+   "revenue_qoq_pct": 20.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -135.2,
+    37.1,
+    125.7,
+    21.2,
+    45.6
+   ],
+   "revenue_text": [
+    "12",
+    "17",
+    "31",
+    "18",
+    "22"
+   ],
+   "net_profit_text": [
+    "−21",
+    "−1",
+    "22",
+    "−5",
+    "5"
+   ],
+   "other_income_text": [
+    "4",
+    "7",
+    "4",
+    "4",
+    "5"
+   ],
+   "total_income_text": [
+    "16",
+    "23",
+    "35",
+    "22",
+    "27"
+   ],
+   "total_income_yoy_pct": 65.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    234,
+    52,
+    133,
+    68,
+    74
+   ],
+   "net_profit_yearly": [
+    -403,
+    -32,
+    539,
+    43,
+    -2
+   ],
+   "operating_profit_yearly": [
+    -288,
+    20,
+    108,
+    33,
+    36
+   ],
+   "op_margin_yearly_pct": [
+    -122.6,
+    38.1,
+    81.5,
+    48.1,
+    49.0
+   ],
+   "revenue_cagr_4y_pct": -25.1,
+   "ttm_net_profit": 21.02,
+   "pe_ttm": 12.27
+  },
+  {
+   "symbol": "BRNL",
+   "name": "Bharat Road Network Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    46.2,
+    17.1,
+    42.0,
+    48.9,
+    47.4
+   ],
+   "operating_profit": [
+    28.1,
+    -47.2,
+    34.3,
+    -39.6,
+    -73.2
+   ],
+   "net_profit": [
+    10.2,
+    4.8,
+    18.4,
+    -63.0,
+    -94.3
+   ],
+   "other_income": [
+    4.8,
+    66.5,
+    8.0,
+    -48.5,
+    6.0
+   ],
+   "total_income": [
+    51.0,
+    83.7,
+    50.1,
+    0.4,
+    53.4
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 2.5,
+   "revenue_qoq_pct": -3.1,
+   "net_profit_yoy_pct": -1022.2,
+   "op_margin_pct": [
+    60.7,
+    -275.8,
+    81.6,
+    -81.0,
+    -154.5
+   ],
+   "revenue_text": [
+    "46",
+    "17",
+    "42",
+    "49",
+    "47"
+   ],
+   "net_profit_text": [
+    "10",
+    "5",
+    "18",
+    "−63",
+    "−94"
+   ],
+   "other_income_text": [
+    "5",
+    "67",
+    "8",
+    "−48",
+    "6"
+   ],
+   "total_income_text": [
+    "51",
+    "84",
+    "50",
+    "0",
+    "53"
+   ],
+   "total_income_yoy_pct": 4.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    216,
+    326,
+    380,
+    274,
+    154
+   ],
+   "net_profit_yearly": [
+    -376,
+    -210,
+    -112,
+    141,
+    -30
+   ],
+   "operating_profit_yearly": [
+    88,
+    13,
+    138,
+    57,
+    -24
+   ],
+   "op_margin_yearly_pct": [
+    40.5,
+    3.9,
+    36.3,
+    20.6,
+    -15.8
+   ],
+   "revenue_cagr_4y_pct": -8.1,
+   "ttm_net_profit": -134.22,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SADBHAV",
+   "name": "Sadbhav Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    249.9,
+    229.9,
+    270.9,
+    204.0,
+    226.7
+   ],
+   "operating_profit": [
+    147.3,
+    165.9,
+    71.3,
+    152.8,
+    158.4
+   ],
+   "net_profit": [
+    5.6,
+    -72.6,
+    81.1,
+    15.7,
+    27.3
+   ],
+   "other_income": [
+    55.5,
+    45.6,
+    -30.9,
+    21.0,
+    14.6
+   ],
+   "total_income": [
+    305.4,
+    275.6,
+    240.1,
+    225.0,
+    241.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -9.3,
+   "revenue_qoq_pct": 11.1,
+   "net_profit_yoy_pct": 386.5,
+   "op_margin_pct": [
+    58.9,
+    72.2,
+    26.3,
+    74.9,
+    69.9
+   ],
+   "revenue_text": [
+    "250",
+    "230",
+    "271",
+    "204",
+    "227"
+   ],
+   "net_profit_text": [
+    "6",
+    "−73",
+    "81",
+    "16",
+    "27"
+   ],
+   "other_income_text": [
+    "55",
+    "46",
+    "−31",
+    "21",
+    "15"
+   ],
+   "total_income_text": [
+    "305",
+    "276",
+    "240",
+    "225",
+    "241"
+   ],
+   "total_income_yoy_pct": -21.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1908,
+    1777,
+    1923,
+    1036,
+    973
+   ],
+   "net_profit_yearly": [
+    -724,
+    -589,
+    -630,
+    -189,
+    25
+   ],
+   "operating_profit_yearly": [
+    -348,
+    48,
+    81,
+    417,
+    531
+   ],
+   "op_margin_yearly_pct": [
+    -18.2,
+    2.7,
+    4.2,
+    40.2,
+    54.6
+   ],
+   "revenue_cagr_4y_pct": -15.5,
+   "ttm_net_profit": 51.47,
+   "pe_ttm": 2.21
+  },
+  {
+   "symbol": "SADBHIN",
+   "name": "Sadbhav Infrastructure Project Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NOIDATOLL",
+   "name": "Noida Toll Bridge Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "520155",
+   "name": "Starlog Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "533427",
+   "name": "Vms Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GAYAHWS",
+   "name": "Gayatri Highways Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.8,
+    0.6,
+    14.6,
+    7.1,
+    40.9
+   ],
+   "operating_profit": [
+    -1.9,
+    -0.3,
+    0.8,
+    0.5,
+    -0.2
+   ],
+   "net_profit": [
+    -3.2,
+    -2.8,
+    6.9,
+    -2.8,
+    107.6
+   ],
+   "other_income": [
+    0.8,
+    0.6,
+    0.6,
+    0.5,
+    0.8
+   ],
+   "total_income": [
+    0.8,
+    0.6,
+    15.1,
+    7.6,
+    41.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4892.7,
+   "revenue_qoq_pct": 477.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -228.0,
+    -50.9,
+    5.8,
+    7.1,
+    -0.5
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "15",
+    "7",
+    "41"
+   ],
+   "net_profit_text": [
+    "−3",
+    "−3",
+    "7",
+    "−3",
+    "108"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "15",
+    "8",
+    "42"
+   ],
+   "total_income_yoy_pct": 4989.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    93,
+    8,
+    2,
+    6,
+    15
+   ],
+   "net_profit_yearly": [
+    -142,
+    -140,
+    -441,
+    1129,
+    -1
+   ],
+   "operating_profit_yearly": [
+    75,
+    -1,
+    -7,
+    -5,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    81.1,
+    -7.3,
+    -427.9,
+    -83.0,
+    -10.4
+   ],
+   "revenue_cagr_4y_pct": -37.1,
+   "ttm_net_profit": 108.94,
+   "pe_ttm": 0.37
+  },
+  {
+   "symbol": "MEP",
+   "name": "Mep Infrastructure Developers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "18 listed companies, worth ₹6.24 lakh Cr; ports are 82% and airports 16%. Revenue rose 19% and profit 13% in Jul–Sep 2026, led by Adani Ports; operating margin is 53%, the highest of any industry here.",
+     "text": "Companies 18 12 with full data, 100% of value Total market value ₹6.24 lakh Cr Largest 5 hold 100% · 11 Dec 2026 Net profit, Jul–Sep 2026 +13.3% 6 companies, on a year earlier Median P/E i 32.2× Companies with a profit Median 1-year move −10.8% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Adani Ports raised its guidance; GMR Airports and JSW Infrastructure earned less than a year ago.",
+     "text": "28 Oct Adani Ports : revenue +24%, profit +18%; cargo 118 Mt; raised FY27 guidance. Jul–Sep JSW Infrastructure profit −12.0%; GMR Airports a small loss (FinLit). 20 Nov Coal output +23.1% in October, a large share of port cargo. Office of the Economic Adviser"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that own and run ports, airports and toll roads.",
+     "text": "Ports earn on cargo volume i times tariffs and add logistics and marine services; airports earn aeronautical charges i plus shops, parking and property. Both are capital-heavy and borrow to expand. Who does what Company What it does Adani Ports & Special Economic Zone Largest port operator; logistics, marine GMR Airports Delhi, Hyderabad and Goa airports JSW Infrastructure Ports (JSW group) Gujarat Pipavav Port Pipavav port (APM Terminals)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "Ports and airports, by group. Revenue rose 19% overall.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Ports Adani Ports & Special Economic Zone , JSW Infrastructure , Gujarat Pipavav Port ₹5.17 lakh Cr +22.6% ₹4,093 Cr +12.7% Airports GMR Airports ₹1.02 lakh Cr +11.6% Loss ₹15 Cr Loss Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Port & Port services 5 2 ₹5.09 lakh Cr +22.9% +13.5% 42.7× Airport & Airport services 2 1 ₹1.02 lakh Cr +11.6% – 207.7× Road Assets–Toll, Annuity, Hybrid- Annuity 7 – – – – – Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Adani Ports handled 118 Mt in Jul–Sep 2026; coal output rose 23.1% in October.",
+     "text": "Measure Latest Period What it tells you Adani Ports cargo i 118 Mt Jul–Sep 2026 27.3% of India's cargo Coal output +23.1% Oct 2026 Bulk cargo Sources: company filings; Office of the Economic Adviser ; PPAC ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Operating margin was 52.9% against 53.9% a year earlier.",
+     "text": "Volumes. Cargo volume i and passengers. Tariffs. Set by the operator or a regulator. Add-ons. Logistics, marine, retail and property. Debt. Expansion is borrowed."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Brent averaged $124.77 in October and core industries grew 10.9%.",
+     "text": "Indicator Latest Period What it means here Doc Crude oil $124.77 Oct 2026 Fuel Crude oil Trade See doc Monthly Cargo Trade Rupee See doc Daily Dollar costs Rupee Sources: PPAC; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a port or airport company",
+     "lead": "Read volumes, tariffs and debt; margins are high but expansion is borrowed.",
+     "text": "Check What it tells you Volumes Demand Revenue per unit Pricing Fuel share of costs Airline risk Net debt Expansion funding Median P/E here is 32.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 12 stocks are above their 50-day average and 2 trade within 10% of their 52-week high; the median stock is 28.0% below its high and moved −6.5% in three months.",
+     "text": "Above 50-day average i 3 of 12 11 Dec 2026 Within 10% of 52-week high 2 of 12 11 Dec 2026 Median from 52-week high −28.0% Latest price Median 3-month move −6.5% Weekly closes Value-weighted 3 months +5.7% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can ports keep growing faster than trade? Adani Ports' revenue rose 24% and it raised guidance, while JSW Infrastructure's profit fell.",
+     "text": "Supporting Pressuring Adani Ports guidance raised JSW Infrastructure profit down Coal and container volumes Trade tensions Margins above 50% Debt for expansion What would answer it: monthly cargo and Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 11 companies that reported, revenue rose 19.0% and net profit rose 13.3%. Profit grew at 3 of 11; the median company's sales grew 13.3%.",
+     "text": "Companies reported 11 of 12 Jul–Sep 2026 Revenue +19.0% ₹18,145 Cr combined Operating profit +17.7% Margin 52.9% (was 53.9%) Net profit +13.3% ₹4,142 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Adani Ports & Special Economic Zone ₹11,340 Cr +23.7% +22.6% 60.0% ₹3,622 Cr +16.5% GMR Airports ₹4,095 Cr +11.6% +2.0% 36.0% ₹−15 Cr Loss JSW Infrastructure ₹1,481 Cr +17.0% +10.6% 45.5% ₹318 Cr −12.0% Gujarat Pipavav Port ₹339 Cr +13.3% – 62.5% ₹153 Cr −5.0% BF Utilities ₹6 Cr −18.4% – -47.7% ₹−3 Cr Loss Allcargo Terminals ₹252 Cr +21.5% – 23.4% ₹21 Cr +84.9% Highway Infrastructure ₹303 Cr +170.9% – 1.2% ₹1 Cr −85.5% Dreamfolks Services ₹31 Cr −84.9% – -39.2% ₹−11 Cr Loss ATLANTAA ₹22 Cr +82.7% – 45.6% ₹5 Cr From a loss Bharat Road Network ₹47 Cr +2.5% – -154.5% ₹−94 Cr Loss Sadbhav Engineering ₹227 Cr −9.3% – 69.9% ₹27 Cr +386.4% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Adani Ports & Special Economic Zone is the largest at ₹4.32 lakh Cr, 69% of the group's value; the top five hold 100%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Adani Ports & Special Economic Zone Largest port operator 4,32,407 32.2× 13.3% +23.7% +27.0% GMR Airports Delhi, Hyderabad and Goa airports 1,02,313 207.7× – +11.6% −1.4% JSW Infrastructure Ports (JSW group) 76,284 53.2× 8.0% +17.0% +30.9% Gujarat Pipavav Port Pipavav port (APM Terminals) 8,352 14.8× 22.5% +13.3% −7.7% BF Utilities None 1,744 – -8.5% −18.4% −21.0% Allcargo Terminals None 702 13.9× 13.3% +21.5% −10.8% Highway Infrastructure None 633 39.8× 6.6% +170.9% +33.0% Innovision None 526 37.3× 5.0% – – Dreamfolks Services None 336 – -15.8% −84.9% −52.2% ATLANTAA None 264 12.8× 9.6% +82.7% −19.9% Bharat Road Network None 123 – -33.3% +2.5% −39.2% Sadbhav Engineering None 114 2.2× – −9.3% −43.0% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 16.7% (+3.26 pts in a year) and domestic institutions 11.2% (−0.54 pts); promoters hold 66.9%.",
+     "text": "Foreign institutions 16.7% +3.26 pts in a year Domestic institutions 11.2% −0.54 pts in a year Promoters 66.9% −0.88 pts in a year Over the year, foreign investors added most at GMR Airports (+5.86 pts); domestic institutions added most at JSW Infrastructure (+5.96 pts). Company Promoter Change Foreign Change Domestic Change Adani Ports & Special Economic Zone 66.03% +0.14 pts 15.95% +2.34 pts 13.25% −1.78 pts GMR Airports 67.48% +1.24 pts 22.94% +5.86 pts 4.80% −0.01 pts JSW Infrastructure 73.93% −9.69 pts 12.48% +5.17 pts 8.51% +5.96 pts Gujarat Pipavav Port 44.01% 0.00 pts 23.23% +3.41 pts 13.09% −2.64 pts BF Utilities 56.72% 0.00 pts 1.38% −0.24 pts 0.02% −0.13 pts Allcargo Terminals 67.17% +1.35 pts 5.36% +0.01 pts 0.21% +0.15 pts Highway Infrastructure 70.04% 0.00 pts 0.00% 0.00 pts 0.39% −1.62 pts Innovision 74.17% – 0.51% – 5.57% – Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 11 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Regulators set tariffs and rules for ports, airports and aviation.",
+     "text": "Rule What it does Source Airport charges (AERA) i Set at major airports. AERA Major port tariffs Set by port authorities; private ports set their own. Ministry of Ports, Shipping and Waterways Fuel taxes States set VAT on ATF. State governments"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Fuel, the rupee, trade disruption and debt would show first.",
+     "text": "Risk The number that would show it early Fuel Airlines Rupee Dollar costs Trade Cargo Debt Ports, airports"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 18 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Adani Ports do? Revenue +24%, profit +18%, cargo 118 million tonnes in Jul–Sep 2026. Who sets airport charges? AERA, the airport regulator, for major airports. Why are margins so high? Ports and airports have high fixed costs but low running costs once built."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC Office of the Economic Adviser Company results for Jul–Sep 2026 (Adani Ports 28 Oct, IndiGo 29 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +19.0%, profit +13.3%. Source: FinLit. Adani Ports. +18% profit. Source: filing. Fuel. Brent $124.77 in October. Source: PPAC. Foreign holding. +3.26 pts in a year. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +19.0%, operating profit +17.7%, net profit +13.3% on a year earlier, across 11 companies; operating margin 52.9% against 53.9%.",
+     "text": "Revenue ₹18,145 Cr +19.0% YoY Operating profit ₹8,957 Cr +17.7% YoY Operating margin 52.9% was 53.9% Net profit ₹4,142 Cr +13.3% YoY Profit grew at 3 of 11 Year on year In a loss 4 of 11 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +4.2% and operating profit +3.4%. FinLit quarterly results data. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 12 companies side by side. ROE runs from -33.3% to 22.5%, median 7.3%; median P/E 32.2×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Adani Ports & Special Economic Zone 4,32,407 32.2× 4.29× 17.9× 13.3% 12.2% 0.56 59.0% 25.3% +27.0% GMR Airports 1,02,313 207.7× – 22.9× – 9.3% – 38.9% 18.9% −1.4% JSW Infrastructure 76,284 53.2× 4.06× 26.6× 8.0% 9.0% 0.41 48.6% – +30.9% Gujarat Pipavav Port 8,352 14.8× 3.33× 9.8× 22.5% 27.3% 0.00 61.1% 9.6% −7.7% BF Utilities 1,744 – 10.96× – -8.5% -7.6% 0.00 -38.3% 5.3% −21.0% Allcargo Terminals 702 13.9× 1.85× 3.5× 13.3% 11.1% 0.01 19.7% – −10.8% Highway Infrastructure 633 39.8× 2.64× 23.9× 6.6% 10.5% 0.52 4.3% – +33.0% Innovision 526 37.3× 1.86× 18.9× 5.0% 9.9% 0.44 5.6% – – Dreamfolks Services 336 – 1.08× – -15.8% -17.5% 0.02 0.4% – −52.2% ATLANTAA 264 12.8× 1.22× 7.2× 9.6% 12.0% 1.43 49.0% -3.5% −19.9% Bharat Road Network 123 – 0.31× – -33.3% -17.1% 1.08 -15.8% -5.9% −39.2% Sadbhav Engineering 114 2.2× – 4.8× – 27.0% – 54.6% -15.4% −43.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 95% of the group's ₹64,353 Cr of annual revenue, against 100% of its market value. Adani Ports & Special Economic Zone sells the most (60%).",
+     "text": "Adani Ports leads ports, with JSW Infrastructure second among listed operators; GMR runs Delhi and Hyderabad airports. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Adani Ports & Special Economic Zone 38,736 60.2% 12,806 33.1% 12.2% 25.3% GMR Airports 14,807 23.0% 175 1.2% 9.3% 18.9% JSW Infrastructure 5,361 8.3% 1,523 28.4% 9.0% – Gujarat Pipavav Port 1,158 1.8% 515 44.5% 27.3% 9.6% Innovision 981 1.5% 37 3.8% 9.9% – Sadbhav Engineering 973 1.5% 25 2.6% 27.0% -15.4% Allcargo Terminals 821 1.3% 44 5.4% 11.1% – Dreamfolks Services 661 1.0% 12 1.8% -17.5% – Highway Infrastructure 608 0.9% 32 5.2% 10.5% – Bharat Road Network 154 0.2% −30 -19.2% -17.1% -5.9% ATLANTAA 74 0.1% −2 -2.3% 12.0% -3.5% BF Utilities 19 0.0% 2 11.8% -7.6% 5.3% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "3 of 10 companies with a figure hold more cash than debt; median debt is 0.42× equity. Most stretched: ATLANTAA, with net debt 8.3× a year's operating profit.",
+     "text": "Ports and airports carry high debt to build capacity. Company Debt / equity Net debt / EBITDA ROCE ROE Adani Ports & Special Economic Zone 0.56× 2.2× 12.2% 13.3% GMR Airports – 7.2× 9.3% – JSW Infrastructure 0.41× 2.2× 9.0% 8.0% Gujarat Pipavav Port 0.00× Net cash 27.3% 22.5% BF Utilities 0.00× – -7.6% -8.5% Allcargo Terminals 0.01× Net cash 11.1% 13.3% Highway Infrastructure 0.52× 3.7× 10.5% 6.6% Innovision 0.44× 1.3× 9.9% 5.0% Dreamfolks Services 0.02× Net cash -17.5% -15.8% ATLANTAA 1.43× 8.3× 12.0% 9.6% Bharat Road Network 1.08× – -17.1% -33.3% Sadbhav Engineering – 6.0× 27.0% – FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Adani Ports handled 118 Mt in Jul–Sep: trade, coal and travel drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Trade Cargo Containers Coal Bulk cargo +23.1% output in October Air travel Airports Passengers Logistics Extra services Adani Ports"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Adani Ports raised its FY27 guidance after revenue rose 24%.",
+     "text": "Company What management said When Adani Ports Revenue +24% to ₹11,340 Cr; profit +18% to ₹3,682 Cr; cargo 118 million tonnes; 27.3% of India's cargo and 44.4% of containers; raised FY27 guidance. Results, 28 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 32.2×, median P/B 2.25×, median EV/EBITDA 17.9×. Lowest P/B: Bharat Road Network (0.31×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Adani Ports & Special Economic Zone 32.2× 4.29× 17.9× 0.40% GMR Airports 207.7× – 22.9× 0.00% JSW Infrastructure 53.2× 4.06× 26.6× 0.28% Gujarat Pipavav Port 14.8× 3.33× 9.8× 4.63% BF Utilities – 10.96× – 0.00% Allcargo Terminals 13.9× 1.85× 3.5× 0.00% Highway Infrastructure 39.8× 2.64× 23.9× 0.00% Innovision 37.3× 1.86× 18.9× 0.00% Dreamfolks Services – 1.08× – 0.00% ATLANTAA 12.8× 1.22× 7.2× 0.00% Bharat Road Network – 0.31× – 0.00% Sadbhav Engineering 2.2× – 4.8× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 16.7% (+3.26 pts in a year) and domestic institutions 11.2% (−0.54 pts); promoters hold 66.9%.",
+     "text": "Over the year, foreign investors added most at GMR Airports (+5.86 pts); domestic institutions added most at JSW Infrastructure (+5.96 pts). Company Promoter Change Foreign Change Domestic Change Adani Ports & Special Economic Zone 66.03% +0.14 pts 15.95% +2.34 pts 13.25% −1.78 pts GMR Airports 67.48% +1.24 pts 22.94% +5.86 pts 4.80% −0.01 pts JSW Infrastructure 73.93% −9.69 pts 12.48% +5.17 pts 8.51% +5.96 pts Gujarat Pipavav Port 44.01% 0.00 pts 23.23% +3.41 pts 13.09% −2.64 pts BF Utilities 56.72% 0.00 pts 1.38% −0.24 pts 0.02% −0.13 pts Allcargo Terminals 67.17% +1.35 pts 5.36% +0.01 pts 0.21% +0.15 pts Highway Infrastructure 70.04% 0.00 pts 0.00% 0.00 pts 0.39% −1.62 pts Innovision 74.17% – 0.51% – 5.57% – Dreamfolks Services 65.72% 0.00 pts 0.01% −0.01 pts 0.02% +0.02 pts ATLANTAA 74.67% 0.00 pts 0.00% 0.00 pts 0.00% 0.00 pts Bharat Road Network 51.73% −0.24 pts 0.00% 0.00 pts 0.17% +0.06 pts Sadbhav Engineering 25.52% 0.00 pts 0.20% −0.30 pts 0.00% −0.01 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 100% of the group's ₹6.24 lakh Cr; Adani Ports & Special Economic Zone alone holds 69%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Adani Ports & Special Economic Zone 4,32,407 69.3% ₹38,736 Cr GMR Airports 1,02,313 16.4% ₹14,807 Cr JSW Infrastructure 76,284 12.2% ₹5,361 Cr Gujarat Pipavav Port 8,352 1.3% ₹1,158 Cr BF Utilities 1,744 0.3% ₹19 Cr Allcargo Terminals 702 0.1% ₹821 Cr Highway Infrastructure 633 0.1% ₹608 Cr Innovision 526 0.1% ₹981 Cr Dreamfolks Services 336 0.1% ₹661 Cr ATLANTAA 264 0.0% ₹74 Cr Bharat Road Network 123 0.0% ₹154 Cr Sadbhav Engineering 114 0.0% ₹973 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −6.5%; over a year −10.8%, against +22.1% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Adani Ports & Special Economic Zone −2.1% +7.6% +27.0% −5.2% GMR Airports −0.6% +0.3% −1.4% −17.0% JSW Infrastructure +2.8% +2.1% +30.9% −12.8% Gujarat Pipavav Port +0.2% +4.7% −7.7% −13.6% BF Utilities +4.3% −11.6% −21.0% −36.4% Allcargo Terminals −8.9% −2.7% −10.8% −20.2% Highway Infrastructure +28.6% +103.0% +33.0% −1.9% Innovision −10.2% −10.3% – −52.8% Dreamfolks Services +0.9% −11.5% −52.2% −50.1% ATLANTAA −8.7% −15.0% −19.9% −35.8% Bharat Road Network +5.7% −15.4% −39.2% −41.2% Sadbhav Engineering −3.2% −21.0% −43.0% −54.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 12 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Adani Ports & Special Economic Zone ₹4,32,407 Cr Largest port operator; logistics, marine Jul–Sep 2026: revenue ₹11,340 Cr ( +23.7% ), operating profit ₹6,807 Cr ( +22.6% ), net profit ₹3,622 Cr ( +16.5% ). P/E 32.2×, ROE 13.3%, debt/equity 0.56, 1 year +27.0% . Open the company report GMR Airports ₹1,02,313 Cr Delhi, Hyderabad and Goa airports Jul–Sep 2026: revenue ₹4,095 Cr ( +11.6% ), operating profit ₹1,476 Cr ( +2.0% ), net profit ₹−15 Cr. P/E 207.7×, ROE –, debt/equity –, 1 year −1.4% . Open the company report JSW Infrastructure ₹76,284 Cr Ports (JSW group) Jul–Sep 2026: revenue ₹1,481 Cr ( +17.0% ), operating profit ₹674 Cr ( +10.6% ), net profit ₹318 Cr ( −12.0% ). P/E 53.2×, ROE 8.0%, debt/equity 0.41, 1 year +30.9% . Open the company report Gujarat Pipavav Port ₹8,352 Cr Pipavav port (APM Terminals) Jul–Sep 2026: revenue ₹339 Cr ( +13.3% ), operating profit ₹212 Cr (–), net profit ₹153 Cr ( −5.0% ). P/E 14.8×, ROE 22.5%, debt/equity 0.00, 1 year −7.7% . Open the company report BF Utilities ₹1,744 Cr . Jul–Sep 2026: revenue ₹6 Cr ( −18.4% ), operating profit ₹−3 Cr (–), net profit ₹−3 Cr. P/E –, ROE -8.5%, debt/equity 0.00, 1 year −21.0% . Open the company report Allcargo Terminals ₹702 Cr . Jul–Sep 2026: revenue ₹252 Cr ( +21.5% ), operating profit ₹59 Cr (–), net profit ₹21 Cr ( +84.9% ). P/E 13.9×, ROE 13.3%, debt/equity 0.01, 1 year −10.8% . Open the company report Highway Infrastructure ₹633 Cr . Jul–Sep 2026: revenue ₹303 Cr ( +170.9% ), operating profit ₹4 Cr (–), net profit ₹1 Cr ( −85.5% ). P/E 39.8×, ROE 6.6%, debt/equity 0.52, 1 year +33.0% . Open the company report Innovision ₹526 Cr . P/E 37.3×, ROE 5.0%, debt/equity 0.44, 1 year –. Open the company report Dreamfolks Services ₹336 Cr . Jul–Sep 2026: revenue ₹31 Cr ( −84.9% ), operating profit ₹−12 Cr (–), net profit ₹−11 Cr. P/E –, ROE -15.8%, debt/equity 0.02, 1 year −52.2% . Open the company report ATLANTAA ₹264 Cr . Jul–Sep 2026: revenue ₹22 Cr ( +82.7% ), operating profit ₹10 Cr (–), net profit ₹5 Cr. P/E 12.8×, ROE 9.6%, debt/equity 1.43, 1 year −19.9% . Open the company report Bharat Road Network ₹123 Cr . Jul–Sep 2026: revenue ₹47 Cr ( +2.5% ), operating profit ₹−73 Cr (–), net profit ₹−94 Cr. P/E –, ROE -33.3%, debt/equity 1.08, 1 year −39.2% . Open the company report Sadbhav Engineering ₹114 Cr . Jul–Sep 2026: revenue ₹227 Cr ( −9.3% ), operating profit ₹158 Cr (–), net profit ₹27 Cr ( +386.4% ). P/E 2.2×, ROE –, debt/equity –, 1 year −43.0% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Debt and trade for ports; fuel and the rupee for airlines; freight cycles for shipping.",
+     "text": "Risk Most exposed Why Debt Ports and airports Net debt Fuel Airlines Brent Cycle Shipping Freight rates"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Ports look strongest; airports depend on traffic and regulated charges.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Ports Cargo; logistics Debt Volumes Airports Traffic; retail Tariff rulings Passengers Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: monthly cargo and traffic, Oct–Dec results.",
+     "text": "Early Jan 2027 December cargo and traffic updates · Companies Volumes. Jan–Feb 2027 Oct–Dec results · Companies Margins."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Adani Ports do? Revenue +24%, profit +18%, cargo 118 million tonnes in Jul–Sep 2026. Who sets airport charges? AERA, the airport regulator, for major airports. Why are margins so high? Ports and airports have high fixed costs but low running costs once built."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Cargo volume Tonnes of cargo a port handles; containers are counted in TEUs (twenty-foot equivalent units). Aeronautical charges Fees airlines and passengers pay an airport (landing, parking, user fees), set by the regulator AERA."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources PPAC Office of the Economic Adviser Company results for Jul–Sep 2026 (Adani Ports 28 Oct, IndiGo 29 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

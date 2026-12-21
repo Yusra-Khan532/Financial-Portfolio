@@ -1,0 +1,555 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--industrial-gases",
+ "path": "/learn/sectors/chemicals/chemicals-petrochemicals/industrial-gases",
+ "title": "Industrial Gases",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed industrial gas makers earn from pipeline contracts, merchant gases and plant projects, what their Jul–Sep 2026 results, margins, debt and valuations show, and the unlisted makers beside them, from FinLit data, official output figures and filings.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-chemicals--chemicals-petrochemicals--industrial-gases.json",
+ "type": "full",
+ "questions": [
+  "Why did Linde India's profit fall in Jul–Sep 2026?",
+  "How do industrial gas companies make money?",
+  "How do Linde India, Ellenbarrie and the unlisted INOX Air Products compare?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed industrial gas companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">62,350</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), Linde India <span class=\"lv\" data-lv=\"c:LINDEINDIA:share_of_value_pct:1\">84.1</span>% of it; the six with five quarters of results grew Jul–Sep 2026 revenue 15.7% to ₹977 Cr while net profit fell 28.4% to ₹156 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">62,350</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> holds <span class=\"lv\" data-lv=\"c:LINDEINDIA:share_of_value_pct:1\">84.1</span>% and the largest five <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.9</span>%.</span></li><li><b>Results.</b> <span>Revenue of the six companies with five quarters of results rose 15.7% to ₹977 Cr in Jul–Sep 2026 on a year earlier, while net profit attributable to shareholders fell 28.4% to ₹156 Cr; profit fell at 3 of them and grew at none.</span></li><li><b>Linde India.</b> <span>Linde India's revenue rose 12.3% to ₹723 Cr but its gases revenue was ₹563 Cr against ₹560 Cr; growth came from lower-margin project engineering, and its profit fell 30.5% to ₹119 Cr (3 Nov 2026).</span></li><li><b>Margins.</b> <span>The six companies' combined operating margin was 28.1% in Jul–Sep 2026 against 39.2% a year earlier; Linde India's fell to 32.0% from 43.8%.</span></li><li><b>Steel demand.</b> <span>Steel output, the largest user of oxygen, rose 7.3% in October 2026 and cement 15.4% (Office of the Economic Adviser).</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+6.9</span>%.</span></li><li><b>Unlisted.</b> <span>INOX Air Products, unlisted and 50% owned by Air Products of the US since 1999 and reported total income of ₹3,003 Cr in FY25 and liquid capacity of more than 6,000 tonnes a day, its Sustainability Report 2024-25 states.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 230
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies separate air into oxygen, nitrogen and argon and sell gases, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">62,350</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Linde India holds <span class=\"lv\" data-lv=\"c:LINDEINDIA:share_of_value_pct:1\">84.1</span>% of that value and earned ₹2,531 Cr of revenue in FY26.",
+   "body_html": "<p>Industrial gas companies separate air into its parts and sell them. FinLit's report of 11 Dec 2026 describes the sub-industry as companies that separate air into oxygen, nitrogen and argon and sell gases to steel, chemicals, hospitals and electronics, and build gas plants. Linde India, part of Linde plc, supplies gases by pipeline from plants next to steel mills, in tankers and in cylinders, and builds air separation plants for others through project engineering. Ellenbarrie Industrial Gases, which makes industrial and medical gases, listed in 2025. Steel output drives most gas demand, the report notes.</p><p><b>The value chain.</b> It starts with air and electricity. An air separation unit (ASU) cools air until it turns liquid and splits it into oxygen, nitrogen and argon; the electricity it uses is the main cost. The gases reach customers in three ways: by pipeline from a plant built next to a large user such as a steel mill, often under a long contract; as liquid by tanker to smaller plants and hospitals; and in cylinders. INOX Air Products, unlisted, describes the same models in its <a href=\"https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf\">INOX Air Products, Sustainability Report 2024-25</a>: build-own-operate plants, long-term offtake, dedicated pipeline supply, and plants of its own design. The buyers are steel mills first, then chemical, glass, electronics and solar makers and hospitals.</p><p>This report is one part of FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals?view=full\">Chemicals &amp; Petrochemicals deep report</a>, which covers industrial gases beside petrochemicals, commodity and specialty chemicals and the industry-wide picture, and does not repeat it. The sub-industry's ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">62,350</span> Cr of value is the industrial gases part of the Chemicals &amp; Petrochemicals industry, and this report goes deeper on it: the gas and project businesses, margins over five quarters and five years, balance sheets, valuations, who owns the companies, and the unlisted makers with published figures.</p><p><b>Size and concentration.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies in the sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">62,350</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> is worth ₹<span class=\"lv\" data-lv=\"c:LINDEINDIA:market_cap:0g\">52,437</span> Cr (<span class=\"lv\" data-lv=\"c:LINDEINDIA:share_of_value_pct:1\">84.1</span>%); then come <a class=\"kd-lk2\" href=\"/stocks/STEAMHOUSE\">Steamhouse India</a> (₹4,100 Cr), <a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a> (₹3,571 Cr) and <a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a> (₹2,144 Cr), and the other four are each worth ₹45 Cr or less (prices of 21 Dec 2026). The largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.9</span>% of the value. By revenue Linde India is as far ahead: ₹2,531 Cr in FY26, against ₹495 Cr at Steamhouse India, ₹431 Cr at Stallion India Fluorochemicals and ₹342 Cr at Ellenbarrie.</p><p><b>What the companies sell.</b> No source splits the sub-industry's revenue by gas, so the split is given as each company states it. Linde India's revenue of ₹723 Cr in Jul–Sep 2026 held ₹563 Cr of gases; the rest came from project engineering, building plants for others. FinLit's sources do not describe the products of Steamhouse India, Stallion India Fluorochemicals, Hilltone Software &amp; Gases, National Oxygen, Bhagawati Gas or Gagan Gases, so they are placed here by FinLit's classification table only.</p><p><b>Listed and unlisted.</b> The largest gas makers are not all listed. INOX Air Products, a private company 50% owned by Air Products &amp; Chemicals of the US since 1999 and reported total income of ₹3,003 Cr in FY25 in its Sustainability Report 2024-25, more than Linde India's FY26 revenue of ₹2,531 Cr; FinLit's report of 11 Dec 2026 also names Air Liquide India as unlisted, and notes that steel makers run their own air separation plants. No official count of gas makers is in FinLit's sources, so the listed share of the market is not measured. Sums, shares of value and medians cover the listed companies only.</p><p><b>The operating environment.</b> Steel output rose 7.3% in October 2026 and cement 15.4%, and the index of eight core industries 10.9% (Office of the Economic Adviser), yet Linde India's gas sales were flat in Jul–Sep 2026. Costs rose across the economy: wholesale prices were 12.29% higher in October 2026 than a year earlier. FinLit's Sector Pulse read the industry as \"below trend\" in FinLit's report of 11 Dec 2026. Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">8</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table (NSE Indices)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">62,350</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Linde India <span class=\"lv\" data-lv=\"c:LINDEINDIA:share_of_value_pct:1\">84.1</span>%</td></tr><tr><td>Revenue, 6 companies with results</td><td>₹977 Cr (+15.7%)</td><td>Jul–Sep 2026</td><td>On Jul–Sep 2025</td></tr><tr><td>Net profit attributable to shareholders, 6 companies</td><td>₹156 Cr (−28.4%)</td><td>Jul–Sep 2026</td><td>Consolidated, after minority interests</td></tr><tr><td>Linde India gases revenue</td><td>₹563 Cr (₹560 Cr a year earlier)</td><td>Jul–Sep 2026</td><td>Gas sales flat; projects grew</td></tr><tr><td>Steel output</td><td>+7.3%</td><td>Oct 2026</td><td>The largest user of oxygen</td></tr><tr><td>Core industries index</td><td>+10.9%</td><td>Oct 2026</td><td>Industrial activity</td></tr><tr><td>Wholesale price inflation</td><td>12.29%</td><td>Oct 2026</td><td>Input costs</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 685
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Steel output rose 7.3% and cement 15.4% in October 2026, but Linde India's gases revenue was ₹563 Cr in Jul–Sep 2026 against ₹560 Cr; INOX Air Products, unlisted, reports more than 1,800 customers.",
+   "body_html": "<p>Gas demand comes from the industries that burn, cut, cool or protect with gases. FinLit's report of 11 Dec 2026 names steel as the driver of most gas demand, followed by chemicals, hospitals and electronics. Steel mills blow oxygen into their furnaces, so a new steel plant usually comes with an air separation unit beside it, owned by the mill or by a gas company that sells it the gas under contract.</p><p><b>Steel and cement.</b> Steel output rose 7.3% in October 2026 on a year earlier and cement output 15.4%, the core industries index shows (Office of the Economic Adviser); the eight core industries together rose 10.9%. Capital goods output rose 22.5% (MoSPI). These are the official series FinLit holds that move with gas demand; no official series of gas use itself is in FinLit's sources.</p><p><b>What the companies saw.</b> Linde India's gases revenue was ₹563 Cr in Jul–Sep 2026 against ₹560 Cr a year earlier, flat, while its total revenue rose 12.3% to ₹723 Cr on project engineering. Ellenbarrie's revenue rose 28.2% to ₹114 Cr and Stallion India Fluorochemicals' 28.9% to ₹136 Cr. FinLit's report frames the quarter's question as whether gas sales will pick up with steel, and names gas revenue and margins in Oct–Dec as the figures that would answer it.</p><p><b>New uses.</b> INOX Air Products, unlisted, describes in its Sustainability Report 2024-25 an air separation unit of 2,150 tonnes a day built at SAIL's Bokaro plant for ₹750 Cr, ultra-high-purity oxygen and nitrogen plants for solar cell makers and an electronic-grade nitrous oxide plant, and says it supplied medical oxygen during the COVID-19 crisis. Its customers number more than 1,800. These show where demand is going as the company describes it.</p><p><b>Market size, trade and capacity.</b> No official figure for the size of India's industrial gas market, or for gas exports and imports, is in FinLit's sources. Capacity is given as each company states it, on its own basis: INOX Air Products reports liquid manufacturing capacity of more than 6,000 tonnes a day in its Sustainability Report 2024-25, and more than 4,700 tonnes a day in its fact sheet; Linde India's and the other listed makers' capacity is not in FinLit's sources for this report. Company capacities are not ranked against each other.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Period</th><th>What it tells you</th><th>Source</th></tr></thead><tbody><tr><td>Steel output</td><td class=\"kd-r\">+7.3%</td><td>Oct 2026</td><td>Largest user of oxygen</td><td>Office of the Economic Adviser</td></tr><tr><td>Cement output</td><td class=\"kd-r\">+15.4%</td><td>Oct 2026</td><td>Construction</td><td>Office of the Economic Adviser</td></tr><tr><td>Core industries index</td><td class=\"kd-r\">+10.9%</td><td>Oct 2026</td><td>Industrial activity</td><td>Office of the Economic Adviser</td></tr><tr><td>Capital goods output (IIP)</td><td class=\"kd-r\">+22.5%</td><td>Oct 2026</td><td>Equipment makers</td><td>MoSPI</td></tr><tr><td>Linde India gases revenue</td><td class=\"kd-r\">₹563 Cr (flat)</td><td>Jul–Sep 2026</td><td>Gas demand and prices</td><td>Linde India, 3 Nov 2026</td></tr><tr><td>Linde India revenue</td><td class=\"kd-r\">₹723 Cr (+12.3%)</td><td>Jul–Sep 2026</td><td>Includes projects</td><td>Linde India, 3 Nov 2026</td></tr><tr><td>INOX Air Products liquid capacity</td><td class=\"kd-r\">More than 6,000 tonnes a day</td><td>FY25 report</td><td>Its own figure (unlisted)</td><td>INOX Air Products</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 377
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Gas companies earn from long supply contracts, tanker and cylinder sales and plant projects: Linde India turned ₹723 Cr of Jul–Sep 2026 revenue into ₹232 Cr of operating profit (32.0%) and ₹119 Cr of net profit.",
+   "body_html": "<p>An industrial gas company earns in three ways, FinLit's report of 11 Dec 2026 explains. <b>Pipeline supply</b>: long contracts with steel mills, often take-or-pay, so the mill pays for an agreed volume whether it takes it or not; these give steady fees. <b>Merchant gases</b>: liquid oxygen, nitrogen and argon sold by tanker, whose prices swing. <b>Projects</b>: building plants for others adds revenue but little margin. Over all three sits the power cost, because separating air uses a lot of electricity.</p><p><b>A worked example: Linde India, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹723 Cr, 12.3% more than the ₹644 Cr of Jul–Sep 2025 and 4.2% more than in Apr–Jun 2026. Of it, ₹563 Cr was gases, against ₹560 Cr a year earlier, and the rest project engineering. After power, staff and other operating costs it kept ₹232 Cr as operating profit (EBITDA, before interest, depreciation, other income and tax), an operating margin of 32.0% against 43.8% a year earlier; operating profit fell 18.0%. Other income added ₹7 Cr, making total income ₹730 Cr. After depreciation and tax, net profit attributable to shareholders was ₹119 Cr, against ₹171 Cr, down 30.5%.</p><p><b>What the example shows.</b> Revenue rose while profit fell, because the growth came from lower-margin project work while gas sales, which carry the margin, were flat, Linde India's results show. A gas company's revenue line can therefore hide its gas business, and FinLit's report says to read gas revenue, margins and new plants first, since project revenue can hide flat gas sales.</p><p><b>A smaller maker.</b> Ellenbarrie Industrial Gases earned revenue of ₹114 Cr in Jul–Sep 2026, 28.2% more than a year earlier, and kept ₹40 Cr as operating profit, a margin of 35.2%. Its other income of ₹17 Cr was large beside its revenue, so its total income was ₹131 Cr and its net profit ₹36 Cr, 2.9% lower. FinLit's data does not say what the other income was.</p><p><b>What one tonne earns.</b> Revenue or profit per tonne of gas is the measure an analyst would read, but none of the companies' figures per tonne is in FinLit's sources, so unit economics are not worked out here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to net profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Op. margin a year earlier</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a></td><td class=\"kd-r\">723</td><td class=\"kd-r\">32.0%</td><td class=\"kd-r\">43.8%</td><td class=\"kd-r\">7</td><td class=\"kd-r\">730</td><td class=\"kd-r\">119</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a></td><td class=\"kd-r\">114</td><td class=\"kd-r\">35.2%</td><td class=\"kd-r\">37.5%</td><td class=\"kd-r\">17</td><td class=\"kd-r\">131</td><td class=\"kd-r\">36</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a></td><td class=\"kd-r\">136</td><td class=\"kd-r\">2.2%</td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">3</td><td class=\"kd-r\">139</td><td class=\"kd-r\">2</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 366
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The six companies with five quarters of results earned ₹977 Cr of revenue in Jul–Sep 2026, up 15.7% on a year earlier and 6.6% on Apr–Jun; net profit fell 28.4% to ₹156 Cr, falling at 3 and growing at none.",
+   "body_html": "<p><b>The sums.</b> FinLit's results data holds five quarters for six of the sub-industry's eight listed companies: Linde India, Ellenbarrie, Stallion India Fluorochemicals, Hilltone Software &amp; Gases, Bhagawati Gas and Gagan Gases. Steamhouse India has two quarters and National Oxygen none in FinLit's data for this report. Together the six reported revenue of ₹977 Cr in Jul–Sep 2026, 15.7% more than the ₹844 Cr of Jul–Sep 2025 and 6.6% more than the ₹917 Cr of Apr–Jun 2026. Their net profit attributable to shareholders was ₹156 Cr, down 28.4% on a year earlier and 0.4% on the quarter before. The combined operating margin was 28.1%, against 39.2% a year earlier. Linde India earned ₹723 Cr of the revenue, so the sums move with it.</p><p><b>Who grew and who fell.</b> Profit fell at three of the six on a year earlier and grew at none; Hilltone Software &amp; Gases was in a loss, and the two smallest have no comparable year-earlier figure. Net profit fell 30.5% at Linde India, to ₹119 Cr, 2.9% at Ellenbarrie, to ₹36 Cr, and 78.5% at Stallion India Fluorochemicals, to ₹2 Cr, whose operating margin fell to 2.2% from 14.7%. Revenue rose 12.3% at Linde India, 28.2% at Ellenbarrie and 28.9% at Stallion; it fell 24.1% at Hilltone and 57.6% at Gagan Gases. Steamhouse India's revenue was ₹128 Cr in Jul–Sep 2026, about the same as in Apr–Jun, and its net profit ₹8 Cr against ₹18 Cr.</p><p><b>What explains the spread.</b> Linde India's own results explain its quarter: gases revenue was flat and the growth came from lower-margin project engineering, so operating profit fell 18.0%. The other companies' statements are not in FinLit's sources, so their moves, Stallion's fall in margin among them, are reported without a reason.</p><p><b>Seasonality.</b> In FinLit's five quarters the six companies' combined revenue moved ₹844 Cr, ₹895 Cr, ₹816 Cr in Jan–Mar 2026, ₹917 Cr and ₹977 Cr, and their net profit ₹218 Cr, ₹231 Cr, ₹113 Cr, ₹157 Cr and ₹156 Cr. Jan–Mar 2026 was the weakest quarter for both. Five quarters show one year's pattern only, and FinLit's data does not say what causes it.</p><p><b>In management's words.</b> Linde India reported on 3 Nov 2026 revenue of ₹723 Cr (+12.3%), operating profit of ₹232 Cr (−18%) and profit of ₹119 Cr (−30.5%), with gases revenue of ₹563 Cr against ₹560 Cr; it gave no numeric guidance, FinLit's report of 11 Dec 2026 records.</p><p><b>The two smallest.</b> Bhagawati Gas and Gagan Gases are in the sums but not shown as rows below: each had revenue below ₹1 Cr in Jul–Sep 2026, so the table's group row is the six companies' combined figure and is not the sum of the rows shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The latest quarter by company, Jul–Sep 2026 against Jul–Sep 2025</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Op. margin a year earlier</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Net profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a></td><td class=\"kd-r\">723</td><td class=\"kd-r\"><span class=\"kd-up\">+12.3%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+4.2%</span></td><td class=\"kd-r\">32.0%</td><td class=\"kd-r\">43.8%</td><td class=\"kd-r\">119</td><td class=\"kd-r\"><span class=\"kd-dn\">−30.5%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a></td><td class=\"kd-r\">114</td><td class=\"kd-r\"><span class=\"kd-up\">+28.2%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+15.8%</span></td><td class=\"kd-r\">35.2%</td><td class=\"kd-r\">37.5%</td><td class=\"kd-r\">36</td><td class=\"kd-r\"><span class=\"kd-dn\">−2.9%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a></td><td class=\"kd-r\">136</td><td class=\"kd-r\"><span class=\"kd-up\">+28.9%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+12.0%</span></td><td class=\"kd-r\">2.2%</td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">2</td><td class=\"kd-r\"><span class=\"kd-dn\">−78.5%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544308\">Hilltone Software &amp; Gases</a></td><td class=\"kd-r\">3</td><td class=\"kd-r\"><span class=\"kd-dn\">−24.1%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+65.8%</span></td><td class=\"kd-r\">−21.8%</td><td class=\"kd-r\">−15.1%</td><td class=\"kd-r\">−1</td><td class=\"kd-r\">In a loss</td></tr><tr><td><b>All six companies (Bhagawati Gas and Gagan Gases included)</b></td><td class=\"kd-r\"><b>977</b></td><td class=\"kd-r\"><span class=\"kd-up\">+15.7%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+6.6%</span></td><td class=\"kd-r\">28.1%</td><td class=\"kd-r\">39.2%</td><td class=\"kd-r\"><b>156</b></td><td class=\"kd-r\"><span class=\"kd-dn\">−28.4%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The six companies' combined results over five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">844</td><td class=\"kd-r\">218</td><td class=\"kd-r\">39.2%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">895</td><td class=\"kd-r\">231</td><td class=\"kd-r\">33.1%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">816</td><td class=\"kd-r\">113</td><td class=\"kd-r\">26.5%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">917</td><td class=\"kd-r\">157</td><td class=\"kd-r\">28.2%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">977</td><td class=\"kd-r\">156</td><td class=\"kd-r\">28.1%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 449
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> (₹52,437 Cr) leads by value (prices of 21 Dec 2026); its ROE is 11.3% and Ellenbarrie's 11.4%, while Ellenbarrie's trailing operating margin is 38.1% against Linde India's 23.0%.",
+   "body_html": "<p>The peer table sets all <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies side by side. Market values, shares of the sub-industry's value, P/E, P/B and one-year returns are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; ROE, ROCE, the operating margin and five-year sales growth are FinLit's trailing figures. The P/E is the market value over the last four quarters' profit attributable to shareholders; a dash means FinLit has no figure, as for Steamhouse India, which has only two quarters in FinLit's data, or a company with a loss over those quarters.</p><p><b>The leaders.</b> <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> has an ROE of 11.3%, an ROCE of 11.2% and a trailing operating margin of 23.0%, with five-year sales growth of 11.5% a year. <a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a>'s ROE is 11.4%, its ROCE 14.2% and its trailing operating margin 38.1%; <a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a>'s 6.1%, 8.6% and 12.7%. FinLit holds no ROE or margin for Steamhouse India. Among the smallest, Bhagawati Gas' trailing operating margin is 50.7% on revenue of under ₹1 Cr a quarter, and National Oxygen's −36.1%. The median ROE across the companies worth ₹100 Cr or more with the figure is 11.3%.</p><p><b>Who gained share.</b> Linde India's revenue grew 4.6% a year over four years, from ₹2,112 Cr in FY22 to ₹2,531 Cr in FY26, while Stallion India Fluorochemicals' grew from ₹226 Cr in FY23 to ₹431 Cr in FY26 and Steamhouse India's from ₹399 Cr in FY25 to ₹495 Cr in FY26, so the smaller listed makers gained share of the listed revenue. In Jul–Sep 2026 Ellenbarrie's revenue grew 28.2% and Stallion's 28.9%, against Linde India's 12.3%.</p><p><b>The unlisted makers.</b> INOX Air Products is the largest unlisted gas maker with figures in a source this report may use, its own Sustainability Report 2024-25: total income of ₹3,003 Cr in FY25, its highest ever, more than 6,000 tonnes a day of liquid manufacturing capacity, more than 54 operating locations in 17 states, more than 1,800 customers and ₹8,300 Cr of gross investment in fixed assets. Its fact sheet, of Apr 2026 on its website, gives a capacity of more than 4,700 tonnes a day of liquid gases; the two documents differ and this report does not choose between them. Goyal MG Gases, a smaller private maker, is the flagship of the Goyal group, accounting for about 80% of the group's consolidated revenue, ICRA's rationale of 30 May 2023 states. Neither has a share price, and neither is in any sum, share of value or median.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 8 listed industrial gas companies, prices of 21 Dec 2026 (market value ₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin (trailing)</th><th class=\"kd-r\">Sales growth, 5 years</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:LINDEINDIA:market_cap:0g\">52,437</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:share_of_value_pct:1\">84.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:pe_ttm:1\">106.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:pb:2\">12.34</span>×</td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">23.0%</td><td class=\"kd-r\">11.5%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:return_1y:1s\">+6.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STEAMHOUSE\">Steamhouse India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:STEAMHOUSE:market_cap:0g\">4,100</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STEAMHOUSE:share_of_value_pct:1\">6.6</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STEAMHOUSE:pb:2\">23.73</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">24.2%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:ELLEN:market_cap:0g\">3,571</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELLEN:share_of_value_pct:1\">5.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELLEN:pe_ttm:1\">29.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELLEN:pb:2\">3.56</span>×</td><td class=\"kd-r\">11.4%</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">38.1%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ELLEN:return_1y:1s\">−22.7</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:STALLION:market_cap:0g\">2,144</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STALLION:share_of_value_pct:1\">3.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STALLION:pe_ttm:1\">49.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STALLION:pb:2\">3.10</span>×</td><td class=\"kd-r\">6.1%</td><td class=\"kd-r\">8.6%</td><td class=\"kd-r\">12.7%</td><td class=\"kd-r\">24.0%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:STALLION:return_1y:1s\">+11.8</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544308\">Hilltone Software &amp; Gases</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544308:market_cap:0g\">45</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544308:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544308:pb:2\">2.15</span>×</td><td class=\"kd-r\">−2.7%</td><td class=\"kd-r\">−4.0%</td><td class=\"kd-r\">−6.8%</td><td class=\"kd-r\">95.9%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:544308:return_1y:1s\">−56.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/507813\">National Oxygen</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:507813:market_cap:0g\">29</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:507813:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−31.4%</td><td class=\"kd-r\">−36.1%</td><td class=\"kd-r\">−12.2%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:507813:return_1y:1s\">−50.2</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500051\">Bhagawati Gas</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:500051:market_cap:0g\">15</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500051:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500051:pe_ttm:1\">11.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500051:pb:2\">0.94</span>×</td><td class=\"kd-r\">8.1%</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\">50.7%</td><td class=\"kd-r\">−45.6%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/524624\">Gagan Gases</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:524624:market_cap:0g\">8</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524624:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524624:pe_ttm:1\">29.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524624:pb:2\">2.23</span>×</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">8.7%</td><td class=\"kd-r\">7.2%</td><td class=\"kd-r\">22.7%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:524624:return_1y:1s\">−21.4</span>%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted gas makers with published figures</caption><thead><tr><th>Company</th><th>Ownership</th><th>Measure</th><th class=\"kd-r\">Figure</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>INOX Air Products</td><td>Jain family; Air Products (US) 50%</td><td>Total income</td><td class=\"kd-r\">₹3,003 Cr</td><td>FY25</td><td><a href=\"https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf\">INOX Air Products, Sustainability Report 2024-25</a></td></tr><tr><td>INOX Air Products</td><td>–</td><td>Liquid manufacturing capacity</td><td class=\"kd-r\">More than 6,000 tonnes a day</td><td>FY25 report</td><td><a href=\"https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf\">INOX Air Products, Sustainability Report 2024-25</a></td></tr><tr><td>INOX Air Products</td><td>–</td><td>Liquid gases capacity</td><td class=\"kd-r\">More than 4,700 tonnes a day</td><td>Fact sheet, Apr 2026</td><td><a href=\"https://inoxairproducts.com/wp-content/uploads/2026/04/INOX-Air-Products-Fact-Sheet.pdf\">INOX Air Products, fact sheet</a></td></tr><tr><td>INOX Air Products</td><td>–</td><td>Gross investment in fixed assets</td><td class=\"kd-r\">₹8,300 Cr</td><td>FY25 report</td><td><a href=\"https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf\">INOX Air Products, Sustainability Report 2024-25</a></td></tr><tr><td>Goyal MG Gases</td><td>Goyal group</td><td>Share of the group's consolidated revenue</td><td class=\"kd-r\">About 80%</td><td>May 2023</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=120234\">ICRA, 30 May 2023</a></td></tr><tr><td>Goyal MG Gases</td><td>–</td><td>Cash and liquid investments</td><td class=\"kd-r\">More than ₹100 Cr</td><td>May 2023</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=120234\">ICRA, 30 May 2023</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 407
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The six companies' combined operating margin was 28.1% in Jul–Sep 2026 against 39.2% a year earlier; Linde India's fell to 32.0% from 43.8% and Stallion's to 2.2% from 14.7%, while Linde's yearly margin rose from 25.9% in FY22 to 35.9% in FY26.",
+   "body_html": "<p><b>Five quarters.</b> The operating margin, operating profit as a share of revenue, tells how much of each rupee of sales a company keeps before interest, depreciation and tax. Across FinLit's five quarters the six companies' combined margin fell from 39.2% in Jul–Sep 2025 to 33.1%, 26.5%, 28.2% and 28.1% in Jul–Sep 2026. Linde India's fell from 43.8% to 36.6%, 28.1% in Jan–Mar 2026, 28.9% and then 32.0%. Ellenbarrie's moved between 30.6% and 38.1% and was 35.2%. Stallion India Fluorochemicals' ran between 12.7% and 18.1% before falling to 2.2% in Jul–Sep 2026.</p><p><b>Who widened and who narrowed, as reported.</b> All three larger companies with five quarters narrowed on a year earlier. Linde India's operating profit fell 18.0% against revenue up 12.3%, and its results named the mix: flat gases and growing lower-margin project engineering. Ellenbarrie and Stallion did not say, in the statements FinLit holds, why their margins moved, so this report gives no reason.</p><p><b>Five years.</b> Linde India's operating margin was 25.9% in FY22, 23.1% in FY23, 25.4% in FY24, 30.8% in FY25 and 35.9% in FY26, and its operating profit rose from ₹547 Cr to ₹909 Cr while revenue rose only from ₹2,112 Cr to ₹2,531 Cr. Its net profit attributable to shareholders was ₹507 Cr in FY22, ₹439 Cr in FY23, ₹434 Cr in FY24, ₹455 Cr in FY25 and ₹549 Cr in FY26. In FY25 its revenue fell from ₹2,769 Cr to ₹2,485 Cr while its margin rose from 25.4% to 30.8%. Stallion's margin was 12.6% in FY25 and 13.4% in FY26; Ellenbarrie's 34.0% in FY26, the one year FinLit holds.</p><p><b>Power costs and pricing power.</b> Separating air uses a lot of electricity, so power is the main cost, FinLit's report notes; no official power price series for gas makers is in FinLit's sources, and wholesale prices across the economy rose 12.29% in October 2026. INOX Air Products, unlisted, reports that it used 6,82,775.86 gigajoules of electricity from renewable sources in FY25 against 30,03,689.95 from other sources, and is raising its wind-solar capacity from 127 MW to 220 MW by July 2026. History shows the contract model's hold: Linde India's margin rose in FY25 even as revenue fell, and the Jul–Sep 2026 fall came with a shift in mix, not a fall in gas revenue.</p><p><b>What keeps new makers out.</b> A gas business needs large plants and long contracts before it earns: INOX Air Products spent ₹750 Cr on one air separation unit at SAIL's Bokaro plant and reports ₹8,300 Cr of gross investment in fixed assets. Pipeline supply ties a plant to one large customer for years, so a new entrant needs a mill to sign; FinLit's report also notes that steel makers run their own air separation plants. Medical gases must meet CDSCO's standards and cylinders BIS's. Linde India's FY26 revenue of ₹2,531 Cr was more than five times that of the next listed maker.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin over five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a></td><td class=\"kd-r\">43.8%</td><td class=\"kd-r\">36.6%</td><td class=\"kd-r\">28.1%</td><td class=\"kd-r\">28.9%</td><td class=\"kd-r\">32.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a></td><td class=\"kd-r\">37.5%</td><td class=\"kd-r\">30.6%</td><td class=\"kd-r\">31.1%</td><td class=\"kd-r\">38.1%</td><td class=\"kd-r\">35.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a></td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">12.7%</td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">18.1%</td><td class=\"kd-r\">2.2%</td></tr><tr><td><b>All 6 companies</b></td><td class=\"kd-r\">39.2%</td><td class=\"kd-r\">33.1%</td><td class=\"kd-r\">26.5%</td><td class=\"kd-r\">28.2%</td><td class=\"kd-r\">28.1%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Linde India year by year (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">2,112</td><td class=\"kd-r\">547</td><td class=\"kd-r\">25.9%</td><td class=\"kd-r\">507</td></tr><tr><td>FY23</td><td class=\"kd-r\">2,505</td><td class=\"kd-r\">578</td><td class=\"kd-r\">23.1%</td><td class=\"kd-r\">439</td></tr><tr><td>FY24</td><td class=\"kd-r\">2,769</td><td class=\"kd-r\">702</td><td class=\"kd-r\">25.4%</td><td class=\"kd-r\">434</td></tr><tr><td>FY25</td><td class=\"kd-r\">2,485</td><td class=\"kd-r\">765</td><td class=\"kd-r\">30.8%</td><td class=\"kd-r\">455</td></tr><tr><td>FY26</td><td class=\"kd-r\">2,531</td><td class=\"kd-r\">909</td><td class=\"kd-r\">35.9%</td><td class=\"kd-r\">549</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Linde India's five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">644</td><td class=\"kd-r\">282</td><td class=\"kd-r\">43.8%</td><td class=\"kd-r\">171</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">701</td><td class=\"kd-r\">257</td><td class=\"kd-r\">36.6%</td><td class=\"kd-r\">193</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">614</td><td class=\"kd-r\">173</td><td class=\"kd-r\">28.1%</td><td class=\"kd-r\">77</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">694</td><td class=\"kd-r\">201</td><td class=\"kd-r\">28.9%</td><td class=\"kd-r\">105</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">723</td><td class=\"kd-r\">232</td><td class=\"kd-r\">32.0%</td><td class=\"kd-r\">119</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 480
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Debt is light: Linde India owes 0.22× its equity, Ellenbarrie 0.13× and Stallion 0.01×, and the median across the companies worth ₹100 Cr or more with the figure is 0.1×; INOX Air Products, unlisted, reports ₹8,300 Cr of gross investment in fixed assets.",
+   "body_html": "<p><b>Debt.</b> Air separation units and pipelines are long-lived assets, paid for by long contracts. Debt to equity, what a company owes for each rupee of its shareholders' funds, is 0.22× at Linde India, 0.13× at Ellenbarrie, 0.01× at Stallion India Fluorochemicals, 0.03× at Hilltone Software &amp; Gases, 0.09× at Bhagawati Gas and 0.11× at Gagan Gases; FinLit holds no debt figure for Steamhouse India or National Oxygen. The median across the companies worth ₹100 Cr or more with the figure is 0.1×. INOX Air Products, unlisted, describes itself as net debt free in its Sustainability Report 2024-25.</p><p><b>Returns on the capital.</b> Return on capital employed (ROCE, operating profit before interest over the capital a company uses) shows how much the plants earn on all the money in them. Linde India's ROCE is 11.2% and its ROE 11.3%; Ellenbarrie's 14.2% and 11.4%; Stallion's 8.6% and 6.1%. The median ROCE of the companies worth ₹100 Cr or more with the figure is 11.2%. Gas plants are capital-heavy, so returns run below their margins.</p><p><b>Capital spending.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so their spending is not measured for the listed companies. INOX Air Products, unlisted, reports gross investment of ₹8,300 Cr in fixed assets, ₹750 Cr spent on its Bokaro air separation unit, and two air separation units it is building at Tata Steel's Meramandali plant. FinLit's report names new plants as the figure that shows future supply contracts.</p><p><b>Other income.</b> Ellenbarrie's other income of ₹17 Cr in Jul–Sep 2026 was large beside its revenue of ₹114 Cr; Linde India's was ₹7 Cr on ₹723 Cr. FinLit's data does not say what either was.</p><p><b>The industry's KPIs.</b> Chemical companies are judged by their volumes, their realisation (the price they get per tonne), their capacity utilisation and, for fertiliser makers, their subsidy receivables; for gas makers FinLit's report adds gas revenue against project revenue and new plants. FinLit's KPI registry does not read these from the companies' filings for this sub-industry yet. Where a company's own statement gives a figure, as Linde India's gases revenue of ₹563 Cr in Jul–Sep 2026, the table gives it with its period and the company's own definition; a capacity or volume as one company defines it is not ranked against another's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Op. margin (trailing)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a></td><td class=\"kd-r\">0.22×</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">23.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STEAMHOUSE\">Steamhouse India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a></td><td class=\"kd-r\">0.13×</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">11.4%</td><td class=\"kd-r\">38.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a></td><td class=\"kd-r\">0.01×</td><td class=\"kd-r\">8.6%</td><td class=\"kd-r\">6.1%</td><td class=\"kd-r\">12.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544308\">Hilltone Software &amp; Gases</a></td><td class=\"kd-r\">0.03×</td><td class=\"kd-r\">−4.0%</td><td class=\"kd-r\">−2.7%</td><td class=\"kd-r\">−6.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/507813\">National Oxygen</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">−31.4%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−36.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500051\">Bhagawati Gas</a></td><td class=\"kd-r\">0.09×</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\">8.1%</td><td class=\"kd-r\">50.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/524624\">Gagan Gases</a></td><td class=\"kd-r\">0.11×</td><td class=\"kd-r\">8.7%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">7.2%</td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\">0.1×</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">23.0%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Volumes</td><td>Tonnes of gas sold</td><td>Not read yet: FinLit's KPI registry does not cover Industrial Gases yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Realisation</td><td>The price received per tonne or cubic metre</td><td>Not read yet: FinLit's KPI registry does not cover Industrial Gases yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity utilisation</td><td>Output as a share of plant capacity</td><td>INOX Air Products (unlisted): capacity of more than 6,000 tonnes a day (Sustainability Report 2024-25), utilisation not given. Listed companies: Not read yet: FinLit's KPI registry does not cover Industrial Gases yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Subsidy receivables</td><td>Government subsidy owed (a fertiliser measure in the chemicals family)</td><td>Not applicable to gas makers: none of them is paid a subsidy in FinLit's sources</td></tr><tr><td>Gas revenue against project revenue</td><td>How much revenue comes from gas sales</td><td>Linde India: gases revenue ₹563 Cr of ₹723 Cr in Jul–Sep 2026 (₹560 Cr a year earlier), its own figure. Others: Not read yet: FinLit's KPI registry does not cover Industrial Gases yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>New plants</td><td>Plants commissioned or under construction</td><td>INOX Air Products (unlisted): a 2,150 tonnes-a-day unit at Bokaro for ₹750 Cr. Listed companies: Not read yet: FinLit's KPI registry does not cover Industrial Gases yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 379
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive gas makers: steel (output +7.3% in October 2026), the mix of gas and project revenue (Linde India's gases ₹563 Cr of ₹723 Cr), power costs and new uses such as electronics, solar and green hydrogen.",
+   "body_html": "<p>Each driver below is shown with the evidence FinLit holds: official figures with their dates and the companies' own statements. None is a forecast; the dates when each will next show are in What to watch next.</p><h3>Steel</h3><p>Steel output drives most gas demand, FinLit's report of 11 Dec 2026 notes, because furnaces need oxygen and mills buy it by pipeline under long contracts. Steel output rose 7.3% in October 2026 (Office of the Economic Adviser), yet Linde India's gases revenue was flat in Jul–Sep 2026, ₹563 Cr against ₹560 Cr; the report frames the question as whether gas sales will pick up with steel, with new steel capacity on the supporting side. INOX Air Products' air separation unit at SAIL's Bokaro plant, 2,150 tonnes a day, shows how a new mill brings a new gas plant, and its two units being built at Tata Steel's Meramandali plant show the same. Cement, up 15.4% in October 2026, and the wider core industries, up 10.9%, add to the industrial demand around the mills.</p><h3>The mix of gas and projects</h3><p>Project engineering, building plants for others, adds revenue at lower margins. In Jul–Sep 2026 it lifted Linde India's revenue 12.3% while its operating profit fell 18.0% and its margin to 32.0% from 43.8%. Over five years the mix worked the other way: Linde India's margin rose from 25.9% in FY22 to 35.9% in FY26 on revenue up 4.6% a year. FinLit's report names project orders on the supporting side and lower margins on projects on the pressuring side.</p><h3>Power costs</h3><p>Separating air uses a lot of electricity, so power prices move margins. Wholesale prices rose 12.29% in October 2026. INOX Air Products, unlisted, reports raising its wind-solar capacity from 127 MW to 220 MW by July 2026 to meet nearly half its energy needs at its merchant plants, and over 60 MWp of captive solar plants; its renewable electricity was 6,82,775.86 gigajoules in FY25 against 2,60,207.96 the year before.</p><h3>New uses</h3><p>Gases are finding new buyers, and the technology of the business is changing with them. INOX Air Products describes India's first green hydrogen plant for the float glass industry, ultra-high-purity oxygen and nitrogen plants for solar cell makers and an electronic-grade nitrous oxide plant for the semiconductor chain in its Sustainability Report 2024-25. FinLit's report names chemicals, hospitals and electronics among the buyers beside steel; medical oxygen falls under CDSCO's standards for medical gases. Stallion India Fluorochemicals' revenue rose 28.9% in Jul–Sep 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 412
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "CDSCO sets standards for medical gases, BIS for gas cylinders, and the Office of the Economic Adviser publishes the steel and core output (steel +7.3% in October 2026) that gas demand follows.",
+   "body_html": "<p>FinLit's report of 11 Dec 2026 names the rules and data that shape gas makers. <b>Medical oxygen</b>: the Central Drugs Standard Control Organisation (CDSCO) sets standards for medical gases, which matter for hospital supply. <b>Cylinders</b>: the Bureau of Indian Standards (BIS) sets gas cylinder standards. <b>Industrial output</b>: the Office of the Economic Adviser's monthly core industries data, in which steel rose 7.3% and cement 15.4% in October 2026, tracks the demand. <b>Prices</b>: MoSPI's monthly consumer price index, 6.09% in October 2026.</p><p>Steel capacity plans shape the sub-industry more than any rule aimed at it, the report notes, because each new mill brings a new air separation unit. Power prices for industrial users set the main cost. The taxes and duties on gases, and any central scheme for their makers, are not in FinLit's sources for this report.</p><p>Two of the largest makers are owned from abroad, which shapes how they report: Linde India's promoter, the Linde group, held 75.00% of it at 30 Sep 2026, and Air Products of the US has held 50% of the unlisted INOX Air Products since 1999 according to its fact sheet. Linde India, as a listed company, files quarterly results with the exchanges; INOX Air Products publishes a sustainability report on its own website, the source of its figures here. Medical oxygen became a matter of public supply during the COVID-19 crisis, when INOX Air Products says it kept hospitals supplied.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>What it does</th><th>Who it affects</th></tr></thead><tbody><tr><td>Medical gas standards (CDSCO)</td><td>In force</td><td>Standards for medical gases</td><td>Makers supplying hospitals</td></tr><tr><td>Gas cylinder standards (BIS)</td><td>In force</td><td>Standards for cylinders</td><td>Cylinder suppliers</td></tr><tr><td>Core industries index (Office of the Economic Adviser)</td><td>Monthly; steel +7.3% in Oct 2026</td><td>Steel, cement and other output</td><td>All makers</td></tr><tr><td>Consumer price index (MoSPI)</td><td>Monthly; 6.09% in Oct 2026</td><td>Prices</td><td>All makers</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 241
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Across the 3 companies worth ₹100 Cr or more with four quarters of profit the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">49.8</span>× and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">8.0</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> stocks with a price record rose over the year.",
+   "body_html": "<p><b>The medians.</b> The P/E here is the market value over the last four quarters' profit attributable to shareholders. Across the 3 companies worth ₹100 Cr or more with a profit over those quarters in FinLit's results data the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">49.8</span>×; across the 4 worth ₹100 Cr or more the median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">8.0</span>× and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> trades at <span class=\"lv\" data-lv=\"c:LINDEINDIA:pe_ttm:1\">106.1</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:LINDEINDIA:pb:2\">12.34</span>× its book value; <a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a> at <span class=\"lv\" data-lv=\"c:ELLEN:pe_ttm:1\">29.9</span>× and <span class=\"lv\" data-lv=\"c:ELLEN:pb:2\">3.56</span>×; <a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a> at <span class=\"lv\" data-lv=\"c:STALLION:pe_ttm:1\">49.8</span>× and <span class=\"lv\" data-lv=\"c:STALLION:pb:2\">3.10</span>×. <a class=\"kd-lk2\" href=\"/stocks/STEAMHOUSE\">Steamhouse India</a> trades at <span class=\"lv\" data-lv=\"c:STEAMHOUSE:pb:2\">23.73</span>× its book value and has no P/E here.</p><p><b>Against growth and returns.</b> Set beside what each company earns: Linde India's ROE is 11.3% and its five-year profit growth 29.4% a year; Ellenbarrie's ROE is 11.4%; Stallion's 6.1%, with five-year profit growth of 65.0% a year. EV/EBITDA, the value of the whole business, debt included, over a year's operating profit, was 61.6× for Linde India in FinLit's figures of 10 Dec 2026. These are comparisons of the figures, not a view on any share.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> has a dividend yield of <span class=\"lv\" data-lv=\"c:LINDEINDIA:dividend_yield:2\">0.20</span>% on FinLit's figures (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the other listed companies pay none.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+6.9</span>%. <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> moved <span class=\"lv\" data-lv=\"c:LINDEINDIA:return_1y:1s\">+6.9</span>%, <a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a> <span class=\"lv\" data-lv=\"c:STALLION:return_1y:1s\">+11.8</span>% and <a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a> <span class=\"lv\" data-lv=\"c:ELLEN:return_1y:1s\">−22.7</span>%; <a class=\"kd-lk2\" href=\"/stocks/STEAMHOUSE\">Steamhouse India</a> has no one-year record but moved <span class=\"lv\" data-lv=\"c:STEAMHOUSE:ret_3m:1s\">+56.6</span>% over three months. <a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a> is <span class=\"lv\" data-lv=\"c:ELLEN:pct_from_high:1\">35.9</span>% below its 52-week high and <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> <span class=\"lv\" data-lv=\"c:LINDEINDIA:pct_from_high:1\">23.6</span>%.</p><p><b>Who owns them.</b> At 30 Sep 2026 promoters, the Linde group, held 75.00% of Linde India, unchanged in a year; foreign institutions held 2.12% (−0.23 points) and domestic institutions 6.74% (−0.01 points), FinLit's shareholding data shows. The other companies' shareholding is not in FinLit's report for this sub-industry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:pe_ttm:1\">106.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:pb:2\">12.34</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:dividend_yield:2\">0.20</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:return_1y:1s\">+6.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LINDEINDIA:ret_3m:1s\">+1.7</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:LINDEINDIA:pct_from_high:1\">23.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STEAMHOUSE\">Steamhouse India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STEAMHOUSE:pb:2\">23.73</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STEAMHOUSE:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STEAMHOUSE:ret_3m:1s\">+56.6</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:STEAMHOUSE:pct_from_high:1\">20.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELLEN:pe_ttm:1\">29.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELLEN:pb:2\">3.56</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELLEN:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELLEN:return_1y:1s\">−22.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELLEN:ret_3m:1s\">−29.2</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:ELLEN:pct_from_high:1\">35.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STALLION:pe_ttm:1\">49.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STALLION:pb:2\">3.10</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STALLION:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STALLION:return_1y:1s\">+11.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STALLION:ret_3m:1s\">−19.8</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:STALLION:pct_from_high:1\">33.8</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns Linde India, 30 Sep 2026</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Change in a year</th></tr></thead><tbody><tr><td>Promoters (Linde group)</td><td class=\"kd-r\">75.00%</td><td class=\"kd-r\">0.00 points</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">2.12%</td><td class=\"kd-r\">−0.23 points</td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">6.74%</td><td class=\"kd-r\">−0.01 points</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 343
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Weak steel demand, power costs, a shift to low-margin projects, merchant gas prices and the weight of one company are the main risks; Linde India is 84.1% of the value (prices of 21 Dec 2026) and its margin fell to 32.0% from 43.8%.",
+   "body_html": "<p>Each risk below names the companies most exposed according to the figures in this report; it describes exposure and makes no forecast.</p><h3>Weak steel demand</h3><p>Steel drives most gas demand, so a slowdown at the mills shows in gas volumes first, FinLit's report of 11 Dec 2026 notes. Steel output rose 7.3% in October 2026, yet Linde India's gases revenue was flat in Jul–Sep 2026. Most exposed: Linde India, which supplies steel mills by pipeline, and INOX Air Products among the unlisted, with its Bokaro and Meramandali units.</p><h3>Power costs</h3><p>Separating air uses a lot of electricity, and the report names margins as the figure that would show a power cost rise first. Wholesale prices were 12.29% higher in October 2026. INOX Air Products' electricity from non-renewable sources was 30,03,689.95 gigajoules in FY25. Most exposed: the merchant gas sellers, whose tanker prices may not follow costs at once.</p><h3>A shift to low-margin projects</h3><p>Project engineering adds revenue at lower margins. In Jul–Sep 2026 it lifted Linde India's revenue 12.3% while its operating profit fell 18.0%. The report names the project mix and margins as the figures that would show it. Most exposed: Linde India, the one listed company FinLit's sources show building plants for others.</p><h3>Merchant gas prices</h3><p>Liquid gases sold by tanker swing in price, the report notes, and revenue would show a fall first. Stallion India Fluorochemicals' operating margin fell to 2.2% in Jul–Sep 2026 from 14.7% a year earlier, and its profit 78.5%; FinLit's data does not say why. Most exposed: the smaller sellers without long contracts.</p><h3>The weight of one company</h3><p>Linde India was 84.1% of the sub-industry's value (prices of 21 Dec 2026) and ₹723 Cr of the six companies' ₹977 Cr of Jul–Sep 2026 revenue, so every sum and median here moves with it. The four smallest are each worth ₹45 Cr or less (prices of 21 Dec 2026) and two have revenue below ₹1 Cr a quarter. Most exposed: anyone reading the sub-industry's figures as a spread of companies rather than as one.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 340
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The core industries index for November 2026 (around 21 Dec 2026), the Union Budget (1 Feb 2027) and the Oct–Dec results (by 14 Feb 2027) will show whether steel's 7.3% growth reached gas sales after Linde India's flat ₹563 Cr.",
+   "body_html": "<p>The numbers below will show where the sub-industry is heading. None of them is a forecast. First comes the core industries index for November 2026, due around 21 Dec 2026: steel output rose 7.3% in October and cement 15.4%. The Union Budget on 1 Feb 2027 sets taxes and spending.</p><p>Then the Oct–Dec 2026 results, due by 14 Feb 2027, will show whether the six companies' 28.4% profit fall and 28.1% operating margin turned. FinLit's report of 11 Dec 2026 names Linde India's gas revenue and margins in Oct–Dec as the figures that would answer whether gas sales picked up with steel; its gases revenue was ₹563 Cr in Jul–Sep 2026. New plants, project orders and merchant gas prices are the other figures it names. Stallion India Fluorochemicals' margin, 2.2% in Jul–Sep 2026, and Ellenbarrie's other income, ₹17 Cr, will show in the same results whether the smaller listed makers' quarters were one-offs.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dates and indicators ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Core industries index for November 2026 (Office of the Economic Adviser)</td><td>Steel, cement and coal output</td><td>Around 21 Dec 2026</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td>Taxes and spending</td><td>1 Feb 2027</td></tr><tr><td>Oct–Dec 2026 results</td><td>Gas revenue, project mix and margins</td><td>By 14 Feb 2027</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 153
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> (₹52,437 Cr) leads the eight listed companies (prices of 21 Dec 2026); INOX Air Products, unlisted, reported total income of ₹3,003 Cr in FY25.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies, by value, then the unlisted makers with figures in a source FinLit may use. Each listed snapshot ends with a link to its company report; each unlisted one with a link to its source. Market values are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results are FinLit's for Jul–Sep 2026 unless a year is named, and net profit is attributable to shareholders. Every listed company has its own snapshot, so there is no table of the next largest.</p><h3>Linde India</h3><p>Linde India, part of Linde plc, supplies oxygen, nitrogen and argon by pipeline from plants next to steel mills, in tankers and in cylinders, and builds air separation plants through project engineering. Worth ₹<span class=\"lv\" data-lv=\"c:LINDEINDIA:market_cap:0g\">52,437</span> Cr (<span class=\"lv\" data-lv=\"c:LINDEINDIA:share_of_value_pct:1\">84.1</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹723 Cr (+12.3%), operating margin 32.0%, net profit ₹119 Cr (−30.5%). P/E <span class=\"lv\" data-lv=\"c:LINDEINDIA:pe_ttm:1\">106.1</span>×, P/B <span class=\"lv\" data-lv=\"c:LINDEINDIA:pb:2\">12.34</span>×, ROE 11.3%, ROCE 11.2%, debt 0.22× equity, 1 year <span class=\"lv\" data-lv=\"c:LINDEINDIA:return_1y:1s\">+6.9</span>%. Its gases revenue was ₹563 Cr against ₹560 Cr; its FY26 revenue was ₹2,531 Cr and its FY26 margin 35.9%, up from 25.9% in FY22. Promoters held 75.00% at 30 Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Open the company report</a></p><h3>Steamhouse India</h3><p>FinLit's classification table places it in the Industrial Gases sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:STEAMHOUSE:market_cap:0g\">4,100</span> Cr (<span class=\"lv\" data-lv=\"c:STEAMHOUSE:share_of_value_pct:1\">6.6</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/B <span class=\"lv\" data-lv=\"c:STEAMHOUSE:pb:2\">23.73</span>×. FinLit holds two quarters for it: revenue of ₹129 Cr in Apr–Jun 2026 and ₹128 Cr in Jul–Sep 2026, with net profit of ₹18 Cr and ₹8 Cr. Its yearly revenue was ₹495 Cr in FY26 against ₹399 Cr in FY25, and its net profit ₹39 Cr against ₹31 Cr. Over three months it moved <span class=\"lv\" data-lv=\"c:STEAMHOUSE:ret_3m:1s\">+56.6</span>%. <a class=\"kd-lk2\" href=\"/stocks/STEAMHOUSE\">Open the company report</a></p><h3>Ellenbarrie Industrial Gases</h3><p>Ellenbarrie Industrial Gases makes industrial and medical gases and listed in 2025, FinLit's report of 11 Dec 2026 notes. Worth ₹<span class=\"lv\" data-lv=\"c:ELLEN:market_cap:0g\">3,571</span> Cr (<span class=\"lv\" data-lv=\"c:ELLEN:share_of_value_pct:1\">5.7</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹114 Cr (+28.2%), operating margin 35.2%, net profit ₹36 Cr (−2.9%). P/E <span class=\"lv\" data-lv=\"c:ELLEN:pe_ttm:1\">29.9</span>×, P/B <span class=\"lv\" data-lv=\"c:ELLEN:pb:2\">3.56</span>×, ROE 11.4%, ROCE 14.2%, debt 0.13× equity, 1 year <span class=\"lv\" data-lv=\"c:ELLEN:return_1y:1s\">−22.7</span>%. Its other income was ₹17 Cr beside revenue of ₹114 Cr; its FY26 revenue was ₹342 Cr and net profit ₹104 Cr. It is <span class=\"lv\" data-lv=\"c:ELLEN:pct_from_high:1\">35.9</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Open the company report</a></p><h3>Stallion India Fluorochemicals</h3><p>FinLit's classification table places it in the Industrial Gases sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:STALLION:market_cap:0g\">2,144</span> Cr (<span class=\"lv\" data-lv=\"c:STALLION:share_of_value_pct:1\">3.4</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹136 Cr (+28.9%), operating margin 2.2%, net profit ₹2 Cr (−78.5%). P/E <span class=\"lv\" data-lv=\"c:STALLION:pe_ttm:1\">49.8</span>×, P/B <span class=\"lv\" data-lv=\"c:STALLION:pb:2\">3.10</span>×, ROE 6.1%, ROCE 8.6%, debt 0.01× equity, 1 year <span class=\"lv\" data-lv=\"c:STALLION:return_1y:1s\">+11.8</span>%. Its operating margin fell to 2.2% from 14.7% a year earlier; its yearly revenue grew from ₹226 Cr in FY23 to ₹431 Cr in FY26 and its net profit from ₹10 Cr to ₹44 Cr. <a class=\"kd-lk2\" href=\"/stocks/STALLION\">Open the company report</a></p><h3>Hilltone Software &amp; Gases</h3><p>FinLit's classification table places it in the Industrial Gases sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:544308:market_cap:0g\">45</span> Cr (<span class=\"lv\" data-lv=\"c:544308:share_of_value_pct:1\">0.1</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹3 Cr (−24.1%), operating margin −21.8%, net profit ₹−1 Cr. P/B <span class=\"lv\" data-lv=\"c:544308:pb:2\">2.15</span>×, ROE −2.7%, ROCE −4.0%, debt 0.03× equity, 1 year <span class=\"lv\" data-lv=\"c:544308:return_1y:1s\">−56.0</span>%. It was in a loss in Jul–Sep 2026; its yearly revenue was ₹15 Cr in FY26 against ₹8 Cr in FY25. <a class=\"kd-lk2\" href=\"/stocks/544308\">Open the company report</a></p><h3>National Oxygen</h3><p>FinLit's classification table places it in the Industrial Gases sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:507813:market_cap:0g\">29</span> Cr (<span class=\"lv\" data-lv=\"c:507813:share_of_value_pct:1\">0.0</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. ROCE −31.4%, 1 year <span class=\"lv\" data-lv=\"c:507813:return_1y:1s\">−50.2</span>%. FinLit holds no quarterly results for it for this report; its trailing operating margin is −36.1% and its five-year sales growth −12.2% a year. It is <span class=\"lv\" data-lv=\"c:507813:pct_from_high:1\">56.2</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/507813\">Open the company report</a></p><h3>Bhagawati Gas</h3><p>FinLit's classification table places it in the Industrial Gases sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:500051:market_cap:0g\">15</span> Cr (<span class=\"lv\" data-lv=\"c:500051:share_of_value_pct:1\">0.0</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹0 Cr (−66.7%), operating margin −600.0%, net profit ₹0 Cr. P/E <span class=\"lv\" data-lv=\"c:500051:pe_ttm:1\">11.7</span>×, P/B <span class=\"lv\" data-lv=\"c:500051:pb:2\">0.94</span>×, ROE 8.1%, ROCE 9.8%, debt 0.09× equity. Its revenue was below ₹1 Cr in each of FinLit's five quarters, and its other income was larger than its revenue; its five-year sales growth is −45.6% a year. <a class=\"kd-lk2\" href=\"/stocks/500051\">Open the company report</a></p><h3>Gagan Gases</h3><p>FinLit's classification table places it in the Industrial Gases sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:524624:market_cap:0g\">8</span> Cr (<span class=\"lv\" data-lv=\"c:524624:share_of_value_pct:1\">0.0</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹1 Cr (−57.6%), operating margin 4.3%, net profit ₹0 Cr. P/E <span class=\"lv\" data-lv=\"c:524624:pe_ttm:1\">29.0</span>×, P/B <span class=\"lv\" data-lv=\"c:524624:pb:2\">2.23</span>×, ROE 7.8%, ROCE 8.7%, debt 0.11× equity, 1 year <span class=\"lv\" data-lv=\"c:524624:return_1y:1s\">−21.4</span>%. Its yearly revenue was ₹6 Cr in FY26 against ₹3 Cr in FY22, and its FY26 operating margin 3.5%. <a class=\"kd-lk2\" href=\"/stocks/524624\">Open the company report</a></p><h3>INOX Air Products</h3><p>INOX Air Products makes industrial, electronic and specialty gases. It was established in 1963 by the Jain family as Industrial Oxygen Company in Pune, and Air Products &amp; Chemicals of the US acquired 50% of it in 1999 according to its fact sheet. Its Sustainability Report 2024-25 gives total income of ₹3,003 Cr in FY25, more than 6,000 tonnes a day of liquid capacity, more than 1,700 employees and more than 54 operating locations. It supplies gases on-site under build-own-operate and long-term offtake models and by dedicated pipeline, and built an air separation unit of 2,150 tonnes a day at SAIL's Bokaro plant for ₹750 Cr. It supplied medical oxygen during the COVID-19 crisis, the report says. It has no share price. <a href=\"https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf\">INOX Air Products, Sustainability Report 2024-25</a></p><h3>Goyal MG Gases</h3><p>Goyal MG Gases is a private company engaged in making and processing industrial gases and is the flagship of the Goyal group, which also owns operating wind power assets, ICRA's rationale of 30 May 2023 for the group's Poysha Power Generation states. It accounted for about 80% of the group's consolidated revenue and held more than ₹100 Cr in cash and liquid investments. The rationale is over three years old and gives no revenue figure of its own for the company, so its size is not compared with the listed makers. It has no share price and is in no sum. <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=120234\">ICRA, 30 May 2023</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1042
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Linde India's gases revenue was ₹563 Cr in Jul–Sep 2026; eight common questions on the makers, steel, projects, power, margins, debt, valuation and medical oxygen, answered with figures.",
+   "body_html": "<details><summary>Who makes industrial gases in India?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies in Industrial Gases; Linde India is <span class=\"lv\" data-lv=\"c:LINDEINDIA:share_of_value_pct:1\">84.1</span>% of their combined value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), and Steamhouse India, Ellenbarrie Industrial Gases and Stallion India Fluorochemicals follow. INOX Air Products, unlisted and 50% owned by Air Products of the US, reported total income of ₹3,003 Cr in FY25, and FinLit's report names Air Liquide India as unlisted too.</p></details><details><summary>Why did Linde India's profit fall?</summary><p>Its gases revenue was flat at ₹563 Cr while growth came from lower-margin projects; revenue rose 12.3% to ₹723 Cr but operating profit fell 18% to ₹232 Cr and net profit 30.5% to ₹119 Cr in Jul–Sep 2026.</p></details><details><summary>Who are the main customers?</summary><p>Steel mills, supplied by pipeline, then chemicals, hospitals and electronics, FinLit's report of 11 Dec 2026 notes. Steel output rose 7.3% in October 2026.</p></details><details><summary>How do gas companies make money?</summary><p>From long supply contracts with large users, often take-or-pay, from liquid gases sold by tanker and in cylinders, and from building plants for others at lower margins. Linde India kept 32.0% of its Jul–Sep 2026 revenue as operating profit.</p></details><details><summary>Do power costs matter?</summary><p>Yes: separating air uses a lot of electricity, so power is the main cost. INOX Air Products, unlisted, used 6,82,775.86 gigajoules of renewable electricity in FY25 and is raising its wind-solar capacity from 127 MW to 220 MW.</p></details><details><summary>How much debt do these companies carry?</summary><p>Little. Debt to equity is 0.22× at Linde India, 0.13× at Ellenbarrie and 0.01× at Stallion India Fluorochemicals; the median across the companies worth ₹100 Cr or more with the figure is 0.1×.</p></details><details><summary>What P/E do industrial gas stocks trade at?</summary><p>Across the 3 companies worth ₹100 Cr or more with four quarters of profit the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">49.8</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/LINDEINDIA\">Linde India</a> trades at <span class=\"lv\" data-lv=\"c:LINDEINDIA:pe_ttm:1\">106.1</span>×, <a class=\"kd-lk2\" href=\"/stocks/STALLION\">Stallion India Fluorochemicals</a> at <span class=\"lv\" data-lv=\"c:STALLION:pe_ttm:1\">49.8</span>× and <a class=\"kd-lk2\" href=\"/stocks/ELLEN\">Ellenbarrie Industrial Gases</a> at <span class=\"lv\" data-lv=\"c:ELLEN:pe_ttm:1\">29.9</span>×.</p></details><details><summary>Who regulates medical oxygen?</summary><p>CDSCO sets standards for medical gases and BIS for gas cylinders, FinLit's report notes. INOX Air Products says it supplied medical oxygen during the COVID-19 crisis, and Ellenbarrie makes industrial and medical gases.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 361
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "10 terms, from air separation unit and take-or-pay to merchant gases, project engineering and ROCE, explained in plain English.",
+   "body_html": "<dl><dt>Air separation unit (ASU)</dt><dd>A plant that cools air until it is liquid and splits it into oxygen, nitrogen and argon.</dd><dt>Pipeline supply</dt><dd>Gas piped from a plant built next to a large user, such as a steel mill, under a long contract.</dd><dt>Take-or-pay</dt><dd>A contract under which the buyer pays for an agreed volume whether or not it takes it.</dd><dt>Merchant gases</dt><dd>Liquid oxygen, nitrogen and argon sold by tanker or in cylinders to many smaller buyers, at prices that swing.</dd><dt>Project engineering</dt><dd>Designing and building air separation plants for customers, booked as projects progress; lower margins than selling gas.</dd><dt>Tonnes per day (TPD)</dt><dd>The daily output of a gas plant.</dd><dt>Medical oxygen</dt><dd>Oxygen of the purity hospitals need, made to CDSCO's standards.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit before interest as a share of all the capital a company uses, debt included.</dd><dt>Price to earnings (P/E)</dt><dd>The market value divided by the last four quarters' profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 183
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies, results to Jul–Sep 2026; output figures from the Office of the Economic Adviser and MoSPI; unlisted figures from INOX Air Products' own reports and ICRA.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 8 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Industrial Gases, in FinLit's data of 21 Dec 2026: Linde India, Steamhouse India, Ellenbarrie Industrial Gases, Stallion India Fluorochemicals, Hilltone Software &amp; Gases, National Oxygen, Bhagawati Gas and Gagan Gases. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 4 companies worth ₹100 Cr or more, each median over those with the figure (P/E: the 3 with a profit over the last four quarters in FinLit's results data; one-year return: the 3 with a price record). ROE, ROCE, operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing figures; EV/EBITDA is FinLit's figure of 10 Dec 2026 as carried in FinLit's report of 11 Dec 2026. No company of this sub-industry sits inside another's results in FinLit's list and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Linde India's gases revenue of ₹563 Cr.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; for Linde India the two differ by 3.3% and for Ellenbarrie by 4.5%. Companies without four quarters of results or with a loss over them have no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 6 companies with those quarters (Linde India, Ellenbarrie Industrial Gases, Stallion India Fluorochemicals, Hilltone Software &amp; Gases, Bhagawati Gas and Gagan Gases). Steamhouse India has two quarters in FinLit's data and is in no sum; National Oxygen's results were not stored in FinLit's copies of company statements when the fact file was rebuilt on 21 Dec 2026, so they are in no sum; it is worth under ₹100 Cr. Yearly figures are FY22 to FY26 where FinLit holds them. A quarter label names the quarter's last month. FinLit's report of 11 Dec 2026 covered Linde India alone (revenue ₹723 Cr, net profit ₹119 Cr), so its totals differ from the 6-company sums here. The companies' statements, shareholding at 30 Sep 2026, the official output figures and the dates ahead are from FinLit's analyst-written report of 11 Dec 2026, which cites the companies' filings and the official sources named.</p><p><b>Unlisted figures.</b> INOX Air Products' figures are from its own Sustainability Report 2024-25 (pages 3, 11, 14, 26 and 27) and its fact sheet (page 1), both on the company's website, inoxairproducts.com, read on 21 Dec 2026 at 18:49 IST; total income is as the report states it, and the two documents give different capacities, both shown with their source. Goyal MG Gases' figures are from ICRA's rationale of 30 May 2023 for Poysha Power Generation (page 1), read on 21 Dec 2026 at 18:27 IST. Air Liquide India, which FinLit's report names, is left out: no source this report may use gave its figures. INOX Air Products' published rating rationales come from agencies outside this report's sources, so its own documents are used instead. No unlisted company is in any sum, share of value or median, and none has a market value, P/E or return.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: index of eight core industries and wholesale price index, October 2026 (released 20 Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production and consumer prices, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://cdsco.gov.in\">CDSCO</a>: standards for medical gases (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.bis.gov.in\">BIS</a>: gas cylinder standards (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Linde India, results for Jul–Sep 2026 (3 Nov 2026)</li><li><a href=\"https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf\">INOX Air Products</a>: Sustainability Report 2024-25 (published Apr 2026)</li><li><a href=\"https://inoxairproducts.com/wp-content/uploads/2026/04/INOX-Air-Products-Fact-Sheet.pdf\">INOX Air Products</a>: fact sheet (published Apr 2026)</li><li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=120234\">ICRA</a>: rating rationale for Poysha Power Generation, Goyal group, 30 May 2023</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Sector Pulse, 9 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 8 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Named mid-size companies</b>: The sub-industry has only 8 listed companies in FinLit's data of 21 Dec 2026, and every one has its own snapshot, so there are no companies beyond the top 15 to name</li><li><b>Organised against unorganised</b>: FinLit holds no official split of gas making between organised and unorganised makers, nor an official count of makers</li><li><b>Market size and growth</b>: No official figure for the size or growth of India's industrial gas market is in FinLit's sources</li><li><b>Exports and imports</b>: FinLit holds no official trade series for industrial gases, and the companies' statements give no export figure</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split power, staff and freight costs out of the listed companies' operating costs; only the unlisted INOX Air Products' electricity use is given</li><li><b>Unit economics</b>: FinLit does not yet hold volumes, revenue or profit per tonne from the companies' filings; its KPI registry does not cover Industrial Gases yet</li><li><b>Working capital and cash conversion</b>: FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's sources name Ellenbarrie's listing in 2025 without its date or size, and FinLit does not yet hold the exchanges' corporate-action filings for the sub-industry</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes</b>: FinLit's sources for this report name no central scheme for gas makers, and FinLit does not yet hold the ministries' scheme pages</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no GST or customs rates for industrial gases, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>The world</b>: FinLit holds no global gas price series and no figures for foreign peers beyond the parents' names (Linde plc, Air Products)</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the listed companies' BRSR sustainability disclosures under SEBI's rules; the unlisted INOX Air Products' own report is used for its measures</li><li><b>Industry KPI table per company</b>: The Industry KPI registry does not cover Industrial Gases yet, so no per-company table of volumes, realisation and capacity utilisation for five quarters can be shown; the fact file's kpis hold no rows for this family</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1283
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Industrial gas companies separate air into its parts and sell them"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "It starts with air and electricity"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "revenue of ₹723 Cr in Jul–Sep 2026 held ₹563 Cr of gases"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The largest five hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of value is the industrial gases part of the"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Steel output rose 7.3% in October 2026 on a year earlier"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "reports liquid manufacturing capacity of more than 6,000 tonnes a day"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹723 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together the six reported revenue of ₹977 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit fell 30.5% at Linde India"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jan–Mar 2026 was the weakest quarter for both"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Linde India reported on 3 Nov 2026 revenue of ₹723 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "has an ROE of 11.3%, an ROCE of 11.2%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so the smaller listed makers gained share of the listed revenue"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Steamhouse India's from ₹399 Cr in FY25 to ₹495 Cr in FY26"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Linde India's fell from 43.8% to 36.6%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Linde India's operating margin was 25.9% in FY22"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "In FY25 its revenue fell from ₹2,769 Cr to ₹2,485 Cr"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "wholesale prices across the economy rose 12.29% in October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "History shows the contract model's hold"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "A gas business needs large plants and long contracts before it earns"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "is 0.22× at Linde India, 0.13× at Ellenbarrie"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "reports gross investment of ₹8,300 Cr in fixed assets"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "as Linde India's gases revenue of ₹563 Cr in Jul–Sep 2026"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "the technology of the business is changing with them"
+  },
+  "esg_metrics": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "its renewable electricity was 6,82,775.86 gigajoules in FY25"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "in which steel rose 7.3%"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more with a price record rose"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters, the Linde group, held 75.00% of Linde India"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 2.12%"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "In Jul–Sep 2026 it lifted Linde India's revenue 12.3% while its operating profit fell 18.0%"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "total income of ₹3,003 Cr in FY25, its highest ever"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 8 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 8 listed companies in FinLit's data of 21 Dec 2026, and every one has its own snapshot, so there are no companies beyond the top 15 to name"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official split of gas making between organised and unorganised makers, nor an official count of makers"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official figure for the size or growth of India's industrial gas market is in FinLit's sources"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit holds no official trade series for industrial gases, and the companies' statements give no export figure"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power, staff and freight costs out of the listed companies' operating costs; only the unlisted INOX Air Products' electricity use is given"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold volumes, revenue or profit per tonne from the companies' filings; its KPI registry does not cover Industrial Gases yet"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources name Ellenbarrie's listing in 2025 without its date or size, and FinLit does not yet hold the exchanges' corporate-action filings for the sub-industry"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central scheme for gas makers, and FinLit does not yet hold the ministries' scheme pages"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no GST or customs rates for industrial gases, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit holds no global gas price series and no figures for foreign peers beyond the parents' names (Linde plc, Air Products)"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the listed companies' BRSR sustainability disclosures under SEBI's rules; the unlisted INOX Air Products' own report is used for its measures"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Industrial Gases yet, so no per-company table of volumes, realisation and capacity utilisation for five quarters can be shown; the fact file's kpis hold no rows for this family"
+  }
+ },
+ "standard": 2
+}

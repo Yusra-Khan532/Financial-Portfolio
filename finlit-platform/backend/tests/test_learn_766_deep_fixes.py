@@ -14,6 +14,7 @@ the nightly figures, the page, the standard) and each has a check here that fail
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -300,5 +301,29 @@ def test_the_fact_builder_never_guesses_kpis_and_the_audit_warns_where_the_stand
     audit = _load("deep_report_audit")
     doc, f = _report(BANKS), _facts(BANKS)
     warns = audit.depth_warnings(doc, dict(f, kpis={"companies": [{"symbol": "HDFCBANK", "values": {"casa": 1}}]}))
-    assert any("KPI table" in w for w in warns) and any("₹10,000 Cr" in w for w in warns)
+    assert any("KPI table" in w for w in warns)
+    # task #777: the Banks report now names every bank worth ₹10,000 Cr or more; the warning still fires for a report that leaves some out
+    bare = dict(doc, sections=[dict(s, body_html=re.sub(r'href="/stocks/[^"]+"', 'href="/x"', s.get("body_html") or "")) for s in doc["sections"]])
+    assert not any("₹10,000 Cr" in w for w in audit.depth_warnings(doc, f))
+    assert any("₹10,000 Cr" in w for w in audit.depth_warnings(bare, f))
     assert not any("KPI table" in w for w in audit.depth_warnings(doc, dict(f, kpis={"status": "not available"})))
+
+
+def test_a_listing_that_no_longer_trades_is_not_a_company_of_its_group():
+    """A3 (18 Dec 2026): a listing left after a merger (ICICI Securities, Inox Wind Energy, J.B. Chemicals, Piramal Enterprises, ...) carries a
+    stale value and P/E: measures.GONE leaves it out of the group altogether, counts, medians and sums, in the nightly figures too."""
+    from finlit.learn import figures
+    gone = {e["symbol"] for e in measures.GONE}
+    assert {"ISEC", "IWEL", "JBCHEPHARM", "PEL"} <= gone and all(e["why"] and "http" in e["source"] for e in measures.GONE)
+    assert not gone & {e["leave_out"] for e in measures.OVERLAP}            # one rule per symbol
+    rows = [{"symbol": "ANGELONE", "market_cap": 20000, "pe": 20.0, "ttm_net_profit": 1000},
+            {"symbol": "ISEC", "market_cap": 30000, "pe": 15.0, "ttm_net_profit": 2000},
+            {"symbol": "CDSL", "market_cap": 30000, "pe": 60.0, "ttm_net_profit": 500}]
+    g = figures.group_of(rows)
+    assert g["companies"] == 2 and g["total_value_cr"] == 50000 and g["median_pe_ttm"] == 40.0
+    assert "ISEC" not in figures.companies_of(measures.once(rows))
+
+
+def test_the_waaree_subsidiaries_are_inside_waaree_energies():
+    left = {e["leave_out"] for e in measures.left_out(["WAAREEENER", "WAAREERTL", "WAAREEINDO", "ABB"])}
+    assert left == {"WAAREERTL", "WAAREEINDO"}

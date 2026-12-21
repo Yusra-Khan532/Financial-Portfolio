@@ -16,7 +16,10 @@ from finlit.web import mount_frontend
 from test_seo import BASE, INDEX
 from test_seo_company import GROUP, sections, visible
 
-TODAY = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+def today() -> date:
+    """India's date now, read inside each test (task #864): a constant fixed when the module loads is a day behind once the run crosses
+    00:00 IST, while the page reads the date at request time."""
+    return datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
 
 def page(next_results=None):
@@ -97,7 +100,7 @@ async def test_the_page_reads_the_calendar_s_next_date_for_the_company(site, mon
     r = await client.get("/stocks/EXIND")
     assert "board meeting for its next results on 20 Jan 2027" in r.text
     assert "FROM feed_items WHERE kind = 'result' AND symbol = $1 AND source = $2 AND item_date >= $3" in seen["q"]
-    assert seen["a"] == ("EXIND", SOURCE_RESULTS, TODAY)                    # the provider's calendar only, today or later in India
+    assert seen["a"] == ("EXIND", SOURCE_RESULTS, today())                   # the provider's calendar only, today or later in India
     seen["answer"] = None
     seo._cache.clear()
     r = await client.get("/stocks/EXIND")
@@ -119,8 +122,9 @@ async def test_the_earliest_calendar_date_from_today_is_the_one_named(store, tmp
         return {}
     monkeypatch.setattr(isin_mod, "symbol_isins", none)
     monkeypatch.setattr(company_names, "completed", none)
-    rows = [(TODAY - timedelta(days=30), SOURCE_RESULTS, "a"), (TODAY + timedelta(days=40), SOURCE_RESULTS, "b"), (TODAY + timedelta(days=9), SOURCE_RESULTS, "c"),
-            (TODAY + timedelta(days=2), "NSE filings", "d")]
+    day = today()
+    rows = [(day - timedelta(days=30), SOURCE_RESULTS, "a"), (day + timedelta(days=40), SOURCE_RESULTS, "b"), (day + timedelta(days=9), SOURCE_RESULTS, "c"),
+            (day + timedelta(days=2), "NSE filings", "d")]
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO companies (symbol, name, nse_code) VALUES ('ZZNXT', 'Zed Next Industries Ltd', 'ZZNXT') ON CONFLICT DO NOTHING")
         await conn.executemany("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ('ZZNXT', 'consolidated', $1, $2, 'e', now())",
@@ -137,7 +141,7 @@ async def test_the_earliest_calendar_date_from_today_is_the_one_named(store, tmp
     seo._cache.clear()
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         r = await client.get("/stocks/ZZNXT")
-    assert f"board meeting for its next results on {seo.say_day(TODAY + timedelta(days=9))}" in r.text   # not the past one, not another source's
+    assert f"board meeting for its next results on {seo.say_day(day + timedelta(days=9))}" in r.text   # not the past one, not another source's
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM feed_items WHERE symbol = 'ZZNXT'")
         await conn.execute("DELETE FROM snapshots WHERE symbol = 'ZZNXT'")

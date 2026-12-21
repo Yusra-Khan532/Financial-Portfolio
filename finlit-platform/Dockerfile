@@ -10,6 +10,9 @@ ARG GIT_COMMIT=unknown
 RUN NODE_OPTIONS=--max-old-space-size=2048 VITE_BASE=/ APP_VERSION=$GIT_COMMIT npx vite build
 # Source maps stay on the build machine: they carry the unminified code and its comments (task #79: the Stress Lab engine was readable through them).
 RUN find dist -name '*.map' -delete && ! find dist -name '*.map' | grep -q .
+# S6 (task #666): a Brotli copy of each script and style sheet, sent to browsers that take br (backend/finlit/web.py precompressed): the home page's
+# first download is 369 KB instead of 450 KB with gzip. About 30 s of one core at build time; a failure only leaves the files without copies.
+RUN node scripts/precompress.mjs dist/assets || echo "precompress failed; the build files go out as before"
 
 # Task #365: the news-sentiment model, exported once here to an int8 ONNX file (about 83 MB) so the server needs no PyTorch. The model revision is
 # pinned in the script; this stage's tools never reach the final image.
@@ -25,6 +28,10 @@ RUN mkdir -p /models/sentiment && (python /tmp/export_sentiment_model.py /models
 # way and just as fail-soft: without it the world-cluster job uses its first two steps only (finlit/world/embed.py returns None).
 COPY backend/scripts/export_embed_model.py /tmp/export_embed_model.py
 RUN mkdir -p /models/embed && (python /tmp/export_embed_model.py /models/embed || (echo "embedding model export failed; shipping without it" && rm -f /models/embed/*))
+# Task #800 (FinLit AI F4 = B5): FinLit's own document re-ranker (cross-encoder/ms-marco-MiniLM-L6-v2, Apache-2.0, int8 ONNX, about 23 MB), made
+# the same way and just as fail-soft: without it the search keeps its fused order in local mode (finlit/ask/ownrank.py returns None).
+COPY backend/scripts/export_rerank_model.py /tmp/export_rerank_model.py
+RUN mkdir -p /models/rerank && (python /tmp/export_rerank_model.py /models/rerank || (echo "re-ranker model export failed; shipping without it" && rm -f /models/rerank/*))
 
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
@@ -44,6 +51,7 @@ COPY site-api/backend ./site-api/backend
 COPY --from=web /web/dist ./web
 COPY --from=sentiment /models/sentiment ./models/sentiment
 COPY --from=sentiment /models/embed ./models/embed
+COPY --from=sentiment /models/rerank ./models/rerank
 COPY deploy/start.sh deploy/scheduler.sh deploy/jobs.sh ./
 RUN chmod +x start.sh scheduler.sh jobs.sh && useradd --create-home finlit && chown -R finlit /app
 # task #326: the scores export folder; a new named volume mounted here takes this owner, so the job (user finlit) can write it

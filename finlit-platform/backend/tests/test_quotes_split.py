@@ -90,7 +90,8 @@ def test_the_follow_up_of_each_price_is_inside_the_budget_and_none_is_lost(monke
     import time
     from finlit import scorelive
     from finlit.screener import jobs as screener_jobs
-    monkeypatch.setattr(worker.market, "quote", lambda payload, symbol: {"price": payload["price"]})
+    # a quote as market.quote gives it, with its trade time (asOf): the fallback guard of #899 never writes a timeless fallback price
+    monkeypatch.setattr(worker.market, "quote", lambda payload, symbol: {"price": payload["price"], "asOf": "2026-11-17T10:00:00+05:30"})
     async def no_score(*a, **k):
         return None
     monkeypatch.setattr(scorelive, "apply_live_price", no_score)

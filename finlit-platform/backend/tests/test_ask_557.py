@@ -5,7 +5,7 @@ What should happen: the financials tool says per-share figures are already adjus
 any CAGR is recomputed from the tool's own numbers before the answer is sent (ask/growth.py, ask/api.growth_checked)."""
 from types import SimpleNamespace as NS
 
-from finlit.ask import growth, service
+from finlit.ask import notes, growth, service
 from finlit.ask import tools as T
 from finlit.mcp.tools import Out
 from test_ask import FakeClient, FakeGateway, ask, enable, pg  # noqa: F401
@@ -94,6 +94,7 @@ async def test_a_wrong_cagr_is_asked_again_once_and_the_rewrite_is_shown(app, mo
     assert r.status_code == 200 and len(client.calls) == 3
     retry = client.calls[2]["messages"]
     assert retry[-2] == {"role": "assistant", "content": WRONG} and "(59.69 / 36.33)^(1/5) - 1 = 10.4% a year" in retry[-1]["content"]
+    assert retry[-1]["content"].endswith(notes.CLEAN_REWRITE)                         # task #866: the rewrite reads as one finished answer
     assert ("status", {"text": "Checking the growth figures"}) in ev and ("replace", {"text": RIGHT}) in ev and ev[-1][0] == "done"
     assert {"symbol": "RELIANCE", "period": "annual", "limit": 12} in seen
     assert (await m.get("/api/ask/quota")).json()["used"] == 1                     # one question, however many tries
