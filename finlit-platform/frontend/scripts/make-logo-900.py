@@ -30,6 +30,10 @@ from PIL import Image
 SRC = "../docs/design/logo-900"
 BRAND = "public/brand"
 VERSION = "900"            # the files keep their names; their addresses carry ?v=900 so browsers and Cloudflare fetch the new files at once
+# The header and footer lockup SVGs carry ?v=901 (21 Dec 2026): a check made before the deploy asked Cloudflare for finlit-lockup-light.svg?v=900 while the
+# old file was still served, and Cloudflare kept that old file under the new address for 4 hours (the header still showed the cut "s"). Never ask for a new
+# ?v= address before the files are live; a new address is fetched afresh by Cloudflare and by every browser.
+LOCKUP_VERSION = "901"
 SPLIT_X = 1500             # PNG pixels: the mark is left of it, the words right of it
 MARGIN = 3                 # units of clear space kept around the drawn shapes where a frame edge has to move
 
@@ -283,8 +287,9 @@ open("src/components/brandLogo.ts", "w").write(
     HEAD +
     "// Task #900: where the logo files are and their shape, in one place for the header, the phone menu and the footer. The files keep their names;\n"
     "// the ?v= mark makes browsers and Cloudflare (both keep /brand/ files for 4 hours) fetch the new files at once.\n"
-    f'export const LOCKUP_LIGHT = "/brand/finlit-lockup-light.svg?v={VERSION}";\n'
-    f'export const LOCKUP_DARK = "/brand/finlit-lockup-dark.svg?v={VERSION}";\n'
+    "// ?v=901, not 900: Cloudflare had kept the old light file under ?v=900, asked for before the deploy (see LOCKUP_VERSION in the generator).\n"
+    f'export const LOCKUP_LIGHT = "/brand/finlit-lockup-light.svg?v={LOCKUP_VERSION}";\n'
+    f'export const LOCKUP_DARK = "/brand/finlit-lockup-dark.svg?v={LOCKUP_VERSION}";\n'
     f"/** The lockup's width : height (its frame, {LVB[2]} x {LVB[3]} units). */\n"
     f"export const LOCKUP_RATIO = {LVB[2]} / {LVB[3]};\n"
     "/** The lockup's width in px for a height in px, to 0.1 px. */\n"

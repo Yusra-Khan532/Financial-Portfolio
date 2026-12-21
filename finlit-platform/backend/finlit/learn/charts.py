@@ -226,7 +226,7 @@ def kpi_chart(table: Optional[Dict[str, Any]], kpi: Any, order: List[str], indus
             continue
         series.append({"name": r.get("name") or sym, "values": [_r(v, 2) for v in vals]})
         newest = next((cells[q["periodEnd"]] for q in reversed(qs) if (cells.get(q["periodEnd"]) or {}).get("value") is not None), None)
-        src = sources.check((newest or {}).get("src"))
+        src = sources.matched((newest or {}).get("src"), ((newest or {}).get("document") or {}).get("link"))      # the same rule as the reports
         if src:
             links.append({"label": sources.label(src), "href": sources.href(src)})
         if len(series) == KPI_LINES:
@@ -317,10 +317,29 @@ async def for_doc(conn, app, d: Dict[str, Any], figs: Optional[Dict[str, Any]] =
         figs = await figures.read(conn, doc_id)
     top = [s for s, _ in sorted(((s, _n(c.get("share_of_value_pct")) or -1) for s, c in ((figs or {}).get("companies") or {}).items()),
                                 key=lambda t: -t[1])[:TOP_SHARES]]
-    built = {"quarters": quarters_chart(facts, lender), "margins": margins_chart(facts, lender),
-             "shares": shares_chart(figs, await _names(conn, top)), "valuation": valuation_chart(doc_id, await _index(app, doc_id))}
-    ktable, kpi, nse = await _kpi_table(conn, d, top[:2 * KPI_LINES])
-    built["kpi"] = kpi_chart(ktable, kpi, top, nse or industry)
+    async def kpi() -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+        ktable, k, nse = await _kpi_table(conn, d, top[:2 * KPI_LINES])
+        return kpi_chart(ktable, k, top, nse or industry)
+
+    async def shares() -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+        return shares_chart(figs, await _names(conn, top))
+
+    async def valuation() -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+        return valuation_chart(doc_id, await _index(app, doc_id))
+
+    async def now(fn, *a):
+        return fn(*a)
+
+    # each chart on its own: one whose store cannot be read, or whose builder fails, is left out without taking the others with it
+    makers = {"quarters": lambda: now(quarters_chart, facts, lender), "margins": lambda: now(margins_chart, facts, lender),
+              "shares": shares, "valuation": valuation, "kpi": kpi}
+    built: Dict[str, Tuple[Optional[Dict[str, Any]], Optional[str]]] = {}
+    for cid, make in makers.items():
+        try:
+            built[cid] = await make()
+        except Exception:       # noqa: BLE001 - the report keeps its other charts
+            log.exception("report charts: the %s chart of %s not built", cid, doc_id)
+            built[cid] = (None, None)
     for cid, (c, why) in built.items():
         key = SECTION[cid]
         if c:
