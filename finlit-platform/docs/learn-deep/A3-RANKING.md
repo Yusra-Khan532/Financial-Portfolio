@@ -61,15 +61,15 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 | deep |
 | 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 | deep |
 | 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 | deep |
-| 58 | even | `A-S-construction` | Construction | sector | 180 | 9,17,821 |  |
+| 58 | even | `A-S-construction` | Construction | sector | 180 | 9,17,821 | deep |
 | 59 | odd | `A-I-construction-materials--cement-cement-products` | Cement & Cement Products | industry | 46 | 9,17,531 | deep |
 | 60 | even | `A-B-construction-materials--cement-cement-products--cement-cement-products` | Cement & Cement Products | sub | 45 | 9,17,458 |  |
 | 61 | odd | `A-B-construction--construction--civil-construction` | Civil Construction | sub | 176 | 9,13,439 | deep |
 | 62 | even | `A-B-capital-goods--aerospace-defense--aerospace-defense` | Aerospace & Defense | sub | 29 | 9,09,441 |  |
 | 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 | deep |
-| 64 | even | `A-I-fast-moving-consumer-goods--diversified-fmcg` | Diversified FMCG | industry | 5 | 8,90,749 |  |
+| 64 | even | `A-I-fast-moving-consumer-goods--diversified-fmcg` | Diversified FMCG | industry | 5 | 8,90,749 | deep |
 | 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 | deep |
-| 66 | even | `A-I-healthcare--healthcare-services` | Healthcare Services | industry | 92 | 8,53,950 |  |
+| 66 | even | `A-I-healthcare--healthcare-services` | Healthcare Services | industry | 92 | 8,53,950 | deep |
 | 67 | odd | `A-I-metals-mining--ferrous-metals` | Ferrous Metals | industry | 36 | 8,46,121 | deep |
 | 68 | even | `A-I-realty--realty` | Realty | industry | 197 | 8,34,175 |  |
 | 69 | odd | `A-S-realty` | Realty | sector | 197 | 8,34,175 | deep |

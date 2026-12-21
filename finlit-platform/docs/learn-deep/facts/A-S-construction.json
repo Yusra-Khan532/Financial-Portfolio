@@ -3,7 +3,7 @@
  "industry": "Construction",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T06:00:04+00:00",
+ "fetched_at": "2026-12-21T06:09:28+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -29,9 +29,722 @@
   "status": "not at the sector level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-S-construction.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-S-construction",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "meil",
+    "name": "Megha Engineering and Infrastructures Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Closely held; incorporated in 2006 by P Pitchi Reddy and PV Krishna Reddy",
+    "what": "A closely held EPC company headquartered in Hyderabad, working in irrigation, drinking water, roads, power generation and transmission, hydrocarbons, buildings, city gas distribution, renewables and railways.",
+    "aliases": [
+     "MEIL",
+     "Megha Engineering"
+    ],
+    "site": null
+   },
+   {
+    "key": "tpl",
+    "name": "Tata Projects Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Tata Sons Private Limited (a direct subsidiary)",
+    "what": "A Tata group engineering, procurement and construction company with 8 direct subsidiaries, 5 indirect subsidiaries and 28 unincorporated jointly controlled operations at 31 Mar 2026.",
+    "aliases": [
+     "Tata Projects",
+     "TPL"
+    ],
+    "site": "tataprojects.com"
+   },
+   {
+    "key": "spcpl",
+    "name": "Shapoorji Pallonji and Company Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Shapoorji Pallonji group",
+    "what": "A construction company that primarily executes industrial and building construction projects; it is also the holding-cum-operating company of the Shapoorji Pallonji group, with stakes in listed and unlisted entities.",
+    "aliases": [
+     "Shapoorji Pallonji",
+     "SPCPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "necl",
+    "name": "Navayuga Engineering Company Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Navayuga group of Hyderabad, promoted by CV Rao and Chinta Sridhar in 1986",
+    "what": "A civil engineering construction company that executes contracts on an EPC basis in marine structures, pile foundations, irrigation, roads, bridges, flyovers and power projects.",
+    "aliases": [
+     "Navayuga Engineering",
+     "NECL"
+    ],
+    "site": null
+   },
+   {
+    "key": "gcl",
+    "name": "Gawar Construction Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by Rakesh Singh and Ravinder Singh",
+    "what": "A civil construction company, incorporated in 2008, working mainly on roads, bridges and government buildings.",
+    "aliases": [
+     "Gawar Construction",
+     "GCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "draipl",
+    "name": "Dineshchandra R. Agrawal Infracon Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Founded in 1972 by Dineshchandra R Agrawal",
+    "what": "A construction company that builds roads and bridges, power transmission lines, railways, urban transport and buildings, and holds hybrid annuity (HAM) road projects.",
+    "aliases": [
+     "Dineshchandra R. Agrawal Infracon",
+     "DRAIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "mcl",
+    "name": "Montecarlo Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A construction company, incorporated in 1995, that builds roads and highways, railways and metros, mining and overburden removal, irrigation and water works, transmission works and buildings, mainly on an EPC basis.",
+    "aliases": [
+     "Montecarlo",
+     "MCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "brcl",
+    "name": "Bridge & Roof Company (India) Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Department of Heavy Industry); a Mini Ratna Category-I public sector enterprise",
+    "what": "A government-owned engineering construction company, incorporated in 1920, engaged in civil and mechanical construction and turnkey projects, with a plant making bailey bridges, bunk houses, railway wagons and steel fabrication.",
+    "aliases": [
+     "Bridge & Roof",
+     "BRCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "wapcos",
+    "name": "WAPCOS Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Ministry of Jal Shakti); a Mini Ratna-I public sector enterprise",
+    "what": "A government-owned consultancy and EPC organisation, incorporated in 1969, working in water, power and infrastructure in India and abroad.",
+    "aliases": [
+     "WAPCOS"
+    ],
+    "site": null
+   },
+   {
+    "key": "urc",
+    "name": "URC Construction Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A construction company, founded in 1956 as a partnership firm, that builds industrial complexes, educational and infrastructure buildings, railway and metro projects, residential and hospitality projects and IT parks.",
+    "aliases": [
+     "URC Construction",
+     "URC"
+    ],
+    "site": null
+   },
+   {
+    "key": "pil",
+    "name": "Patel Infrastructure Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Managed by Pravin Patel and Arvind Patel and their family",
+    "what": "A Gujarat-based company that builds roads, bridges and buildings on an EPC basis and holds three BOT road projects.",
+    "aliases": [
+     "Patel Infrastructure",
+     "PIL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "meil",
+    "measure": "revenue",
+    "label": "Operating income (standalone, Acuite rationale of 29 Jan 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 32579.68,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/29769-RR-20260129.pdf",
+    "page": 6,
+    "quote": "Operating Income Rs. Cr. 32579.68 31904.29"
+   },
+   {
+    "company": "meil",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone, Acuite rationale of 29 Jan 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2682.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/29769-RR-20260129.pdf",
+    "page": 6,
+    "quote": "PAT Rs. Cr. 2682.70 2600.09"
+   },
+   {
+    "company": "tpl",
+    "measure": "revenue",
+    "label": "Gross income (consolidated), Board's Report 2025-26 (read 21 Dec 2026 11:35 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 16539.95,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://tataprojects.com/annual-report/25-26/pdf/Board%E2%80%99s%20Report.pdf",
+    "page": 1,
+    "quote": "Gross Income 16,125.68 16,363.10 16,539.95 16,930.50"
+   },
+   {
+    "company": "tpl",
+    "measure": "net_profit",
+    "label": "Profit / (loss) attributable to owners (consolidated, a loss), Board's Report 2025-26 (read 21 Dec 2026 11:35 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -893.2,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://tataprojects.com/annual-report/25-26/pdf/Board%E2%80%99s%20Report.pdf",
+    "page": 1,
+    "quote": "Profit / (Loss) attributable to owners (863.46) (750.66) (893.20) (716.92)"
+   },
+   {
+    "company": "spcpl",
+    "measure": "revenue",
+    "label": "Total operating income (provisional, CARE rationale of 8 Oct 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8033,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 6,995 8,033"
+   },
+   {
+    "company": "spcpl",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (provisional) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 799,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+    "page": 5,
+    "quote": "PBILDT* 408 799"
+   },
+   {
+    "company": "spcpl",
+    "measure": "net_profit",
+    "label": "Profit after tax (provisional) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 117,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 249 117"
+   },
+   {
+    "company": "spcpl",
+    "measure": "order_book",
+    "label": "Order book (read 21 Dec 2026 11:34 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 25009,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "SPCPL had a robust order book of ₹25,009 crore as on March 31, 2026"
+   },
+   {
+    "company": "spcpl",
+    "measure": "order_inflow",
+    "label": "Fresh orders secured (read 21 Dec 2026 11:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7122,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "worth around ₹7,122 crore secured in FY26"
+   },
+   {
+    "company": "spcpl",
+    "measure": "receivable_days",
+    "label": "Receivable days (read 21 Dec 2026 11:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 227,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+    "page": 1,
+    "quote": "receivable days reduced to 227 days in FY26"
+   },
+   {
+    "company": "necl",
+    "measure": "revenue",
+    "label": "Total operating income (CARE rationale of 5 Oct 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7647,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151026_Navayuga_Engineering_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 7,564 7,647 1,541"
+   },
+   {
+    "company": "necl",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 976,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151026_Navayuga_Engineering_Company_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 1,048 976 208"
+   },
+   {
+    "company": "necl",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 498,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151026_Navayuga_Engineering_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 223 498 NA"
+   },
+   {
+    "company": "necl",
+    "measure": "order_book",
+    "label": "Order book (read 21 Dec 2026 11:34 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 17570,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151026_Navayuga_Engineering_Company_Limited.pdf",
+    "page": 2,
+    "quote": "(₹17,570 crore as on December 31, 2025)"
+   },
+   {
+    "company": "gcl",
+    "measure": "revenue",
+    "label": "Total operating income (CARE rationale of 6 Mar 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7354,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Gawar_Construction_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 7,287 7,354 2,664"
+   },
+   {
+    "company": "gcl",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 814,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Gawar_Construction_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 961 814 317"
+   },
+   {
+    "company": "gcl",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1821,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Gawar_Construction_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 784 1,821 NA"
+   },
+   {
+    "company": "gcl",
+    "measure": "order_book",
+    "label": "Order book (read 21 Dec 2026 11:34 IST)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 15557,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Gawar_Construction_Limited.pdf",
+    "page": 2,
+    "quote": "GCL had an outstanding order book of ₹15,557 crore as on September 30, 2025"
+   },
+   {
+    "company": "draipl",
+    "measure": "revenue",
+    "label": "Total operating income (CARE rationale of 2 Apr 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7116,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604140407_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 6,382 7,116 5,303"
+   },
+   {
+    "company": "draipl",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 611,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604140407_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 499 611 442"
+   },
+   {
+    "company": "draipl",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 408,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604140407_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 311 408 297"
+   },
+   {
+    "company": "draipl",
+    "measure": "order_book",
+    "label": "Order book (read 21 Dec 2026 11:34 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 36285,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604140407_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+    "page": 4,
+    "quote": "DRAIPL has total order book of ₹36,285 crore as on December 31, 2025"
+   },
+   {
+    "company": "mcl",
+    "measure": "revenue",
+    "label": "Total operating income (CARE rationale of 29 Jan 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4504,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130140_Montecarlo_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 4,830 4,504 2,620"
+   },
+   {
+    "company": "mcl",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 444,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130140_Montecarlo_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 451 444 302"
+   },
+   {
+    "company": "mcl",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 231,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130140_Montecarlo_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 259 231 205"
+   },
+   {
+    "company": "mcl",
+    "measure": "order_book",
+    "label": "Order book (read 21 Dec 2026 11:34 IST)",
+    "period": "30 Jun 2025",
+    "period_end": "2025-06-30",
+    "value": 12004,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130140_Montecarlo_Limited.pdf",
+    "page": 2,
+    "quote": "MCL has a strong order book of ₹12,004 crore as on June 30, 2025"
+   },
+   {
+    "company": "brcl",
+    "measure": "revenue",
+    "label": "Total operating income (CARE rationale of 18 Sep 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4516.91,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120920_Bridge_%26_Roof_Company_(India)_Limited.pdf",
+    "page": 1,
+    "quote": "Total operating income 4004.57 4516.91"
+   },
+   {
+    "company": "brcl",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 207.02,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120920_Bridge_%26_Roof_Company_(India)_Limited.pdf",
+    "page": 1,
+    "quote": "PBILDT* 181.70 207.02"
+   },
+   {
+    "company": "brcl",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 102.37,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120920_Bridge_%26_Roof_Company_(India)_Limited.pdf",
+    "page": 1,
+    "quote": "Profit after tax (PAT) 74.92 102.37"
+   },
+   {
+    "company": "wapcos",
+    "measure": "revenue",
+    "label": "Total operating income (CARE rationale of 6 May 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1612.04,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202605140525_WAPCOS_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1,536.64 1,612.04"
+   },
+   {
+    "company": "wapcos",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 44.41,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202605140525_WAPCOS_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 91.76 44.41"
+   },
+   {
+    "company": "wapcos",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 15.83,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202605140525_WAPCOS_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 58.41 15.83"
+   },
+   {
+    "company": "wapcos",
+    "measure": "order_book",
+    "label": "Order book (read 21 Dec 2026 11:34 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 15219,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202605140525_WAPCOS_Limited.pdf",
+    "page": 2,
+    "quote": "WAPCOS has a robust order book of ₹15,219 crore as on March 31, 2025"
+   },
+   {
+    "company": "urc",
+    "measure": "revenue",
+    "label": "Total operating income (CARE rationale of 24 Mar 2026) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2326.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130343_URC_Construction_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1,917.62 2,326.30 2,054.99"
+   },
+   {
+    "company": "urc",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 211.44,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130343_URC_Construction_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 177.60 211.44 202.20"
+   },
+   {
+    "company": "urc",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 21 Dec 2026 11:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 64.64,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130343_URC_Construction_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 45.03 64.64 47.12"
+   },
+   {
+    "company": "urc",
+    "measure": "order_book",
+    "label": "Order book (read 21 Dec 2026 11:34 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 7437.56,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130343_URC_Construction_Private_Limited.pdf",
+    "page": 2,
+    "quote": "URC’s order book remained robust at ₹7,437.56 crore as on December 31, 2025"
+   },
+   {
+    "company": "pil",
+    "measure": "revenue",
+    "label": "Total operating income (CARE rationale of 10 Apr 2026) (read 21 Dec 2026 11:36 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3577,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160454_Patel_Infrastructure_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 2951 3577 2217"
+   },
+   {
+    "company": "pil",
+    "measure": "operating_profit",
+    "label": "PBILDT, profit before interest, lease rentals, depreciation and tax (read 21 Dec 2026 11:36 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 334,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160454_Patel_Infrastructure_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 328 334 269"
+   },
+   {
+    "company": "pil",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 21 Dec 2026 11:36 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 123,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160454_Patel_Infrastructure_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 73 123 95"
+   },
+   {
+    "company": "pil",
+    "measure": "order_book",
+    "label": "Order book (read 21 Dec 2026 11:36 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 14153,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160454_Patel_Infrastructure_Limited.pdf",
+    "page": 2,
+    "quote": "PIL has an outstanding order book position of ₹14,153 crore as on December 31, 2025"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],
