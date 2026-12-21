@@ -201,6 +201,11 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   companies, results and sums, not the pack text, other income, margins, five years or measures a report needs; building it on the runner reads
   the same public routes the sessions read and puts no compute on the 2 GB server. On the server, each fact file is cross-checked with
   `doc_facts` (the company count, the latest quarter's combined revenue within 1%); one that disagrees is kept held with the reason.
+- **How the runner reads the site** (the coordinator's rule of 21 Dec 2026, 13:55 UTC; `deep_writer.polite`): batch routes only, never a
+  single company's on-demand route (the site's build queue allows 30 an hour per address), so the companies the batch does not hold keep
+  their blank and its reason (never prepared on demand, never filled from elsewhere, e.g. those the nightly prune dropped); one call at least
+  15 s after the last, one try, each path once per run; at the first refusal (429 or 403) it reads nothing more and the docs left wait for
+  next week's run (`dropped.refused`). The A3 sessions' script itself is unchanged.
 - Job `deep-auto` (light, weight 150 MB, Saturday night 23:00 to 01:00 IST, `SATURDAY_NIGHT`; the offload dispatcher sends only in the NIGHT
   window): one GitHub call. Its rhythm (weekly) and SLA (8 days) put it under #1883's starved rule. The results are checked when they arrive
   (0.3 s and 75 MB a report).
