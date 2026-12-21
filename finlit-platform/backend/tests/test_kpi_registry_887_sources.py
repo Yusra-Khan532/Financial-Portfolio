@@ -40,3 +40,12 @@ def test_the_table_cells_carry_it():
     g = t["companies"][0]["kpis"]["gnpa"][0]
     assert g["src"]["doc"] == "ABC Bank, results for Jul–Sep 2026" and g["src"]["page"] == 7
     assert "src" not in t["companies"][0]["kpis"]["casa"][0]                       # a blank has no source, only its reason
+
+
+def test_a_quote_without_its_label_is_marked():
+    assert S.quote_has_label("% of Gross NPAs to Gross Advances 1.24% 1.33% 1.36%") is True
+    assert S.quote_has_label("50.58 50.39 47.90 44.65") is False and S.quote_has_label(None) is False
+    rows = [_v(quote="50.58 50.39 47.90 44.65")]
+    docs = [{"link": LINK, "symbol": "ABCBANK", "kind": R.RESULTS, "filed": date(2026, 10, 18), "title": None}]
+    t = S.table(R.BANKS, [{"symbol": "ABCBANK", "name": "ABC Bank"}], rows, docs, {LINK: "rules"}, date(2026, 12, 20))
+    assert t["companies"][0]["kpis"]["gnpa"][0]["quoteHasLabel"] is False

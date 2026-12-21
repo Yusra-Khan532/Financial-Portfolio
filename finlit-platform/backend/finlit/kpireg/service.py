@@ -184,6 +184,12 @@ def src_of(v: Dict[str, Any], name: str) -> Optional[Dict[str, Any]]:
     return SRC.check(raw)
 
 
+def quote_has_label(quote: Optional[str]) -> bool:
+    """Whether a quote says what its figure is: at least two words of three or more letters (a table row copied without its heading, "50.58
+    50.39 47.90 44.65", does not, so a card or a page never shows it as the evidence and cites the document and page instead). Pure: tested."""
+    return len(re.findall(r"[A-Za-z]{3,}", quote or "")) >= 2
+
+
 def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str = "") -> Dict[str, Any]:
     """One filled cell. Every value kept is checked (a rule value is the line copied from its page; a model value passed task #763's check:
     its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
@@ -193,7 +199,7 @@ def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str =
             "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
             "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
                          **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
-            "quote": v.get("quote"), "src": src_of(v, name or v.get("symbol") or "")}
+            "quote": v.get("quote"), "quoteHasLabel": quote_has_label(v.get("quote")), "src": src_of(v, name or v.get("symbol") or "")}
 
 
 def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence[Dict[str, Any]], docs: Sequence[Dict[str, Any]],
@@ -398,6 +404,26 @@ def _resp(body: Any, status: int = 200) -> Response:
 async def registry_list() -> Response:
     """The registry: every industry covered, its NSE levels and its KPIs (definition, unit, where filed, how read, reason when not filed)."""
     return _resp({"industries": R.every(), "planned": list(R.PLANNED)})
+
+
+@router.get("/readers")
+async def registry_readers(request: Request) -> Response:
+    """What the rule readers have read (task #887): per reader, the filings read by outcome, the values kept, the newest filing read, and the
+    most common reasons values were dropped; plus the kpi-registry job's last run. Counts only, no company's figures; the same for everyone."""
+    async with request.app.state.store.pool.acquire() as conn:
+        reads = await conn.fetch("SELECT reader, status, count(*) AS n, max(made_at) AS at FROM kpi_rule_reads GROUP BY reader, status")
+        vals = await conn.fetch("SELECT reader, count(*) AS n, count(DISTINCT symbol) AS companies, max(period_end) AS newest FROM kpi_rule_values GROUP BY reader")
+        drops = await conn.fetch("SELECT reader, key, sum(value::text::int) AS n FROM kpi_rule_reads, jsonb_each(checks) "
+                                 "WHERE jsonb_typeof(value) = 'number' GROUP BY reader, key ORDER BY n DESC LIMIT 40")
+    out: Dict[str, Any] = {}
+    for _, rid, _ in READERS:
+        out[rid] = {"files": {r["status"]: r["n"] for r in reads if r["reader"] == rid},
+                    "lastRead": max((r["at"] for r in reads if r["reader"] == rid), default=None),
+                    "values": next(({"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals if r["reader"] == rid),
+                                   {"rows": 0, "companies": 0, "newestPeriod": None}),
+                    "dropped": {r["key"]: int(r["n"]) for r in drops if r["reader"] == rid}}
+    return _resp({"readers": out, "note": "Each filing read once per reader version; a value is kept only when its line holds one figure per "
+                                         "column of the table and the figure is a plausible ratio; what is dropped is counted here."})
 
 
 @router.get("/industry/{name}")
