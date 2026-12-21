@@ -139,6 +139,22 @@ Every change to what the server keeps is written here: what changed, what was re
 | `promise_claims` (migration `313_promise_claims.sql`): each guidance or margin point of a checked call-transcript article as a claim, with its quote, page, date, the measure, range and period read by rules, and what the company reported next; no member data | new table, rebuilt each night by `promise-tracker`; size not measured on the live database (a few hundred bytes a claim; at most the guidance and margin points of the kept transcripts, 8 quarters) | the database | `DROP TABLE promise_claims` (nothing else reads it but `/api/stocks/{symbol}/promises` and FinLit AI's company section "promises") |
 | `promises:last`: the job's last counts | one key, kept 8 days | Redis | expires on its own |
 
+**18 Dec 2026, task #840 part 2** (FinLit AI plan D7, replay; two new tables, off by default, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+Measured first (18 Dec 2026, the tools' own output from the live site's public routes, 20 large companies; compressed with zlib level 6): company card
+7.6 KB raw / 2.9 KB kept, ratios 4.2 / 1.3 KB, financials 3.9 / 1.9 KB, shareholding 2.4 / 1.0 KB, quote 0.6 / 0.4 KB, India economy 11.7 / 3.9 KB; a
+filing read is a reference, about 100 bytes a page. A typical answer (two company cards, ratios, financials, the economy page) keeps about 13 KB
+before sharing (the same read by two answers is kept once). Answers a day are not readable from outside the server (the cost table), so the growth
+is given per rate: 100 answers a day about 39 MB a month, 300 a day about 117 MB, 1,000 a day about 390 MB, at most 30 days kept (the table stops
+growing after 30 days). Above 50 MB a month at about 130 answers a day, so it stays **off** until the team switches it on (Console > Features).
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask_trace` (migration `316_ask_trace.sql`): one row per kept answer (question, answer, engine, the reads as references or shas; no member id) | new table, empty while the switch is off; rows older than 30 days pruned as answers are written | the database | `DROP TABLE ask_trace, ask_trace_blob` |
+| `ask_trace_blob`: each distinct read once, zlib | new table; a blob no trace uses is pruned after a day | the database | as above |
+| `feature_flags` row `ask_trace`, off | one row | the database | `DELETE FROM feature_flags WHERE name = 'ask_trace'` |
+| `ask:trace:pruned` | one key, an hour | Redis | expires on its own |
+
 **18 Dec 2026, task #840** (FinLit AI plan D7; one index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
