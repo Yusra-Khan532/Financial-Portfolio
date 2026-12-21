@@ -169,11 +169,32 @@ def moved(old: Optional[Dict[str, Any]], new: Dict[str, Any]) -> List[str]:
 BUDGET_S = 240              # the share of the learn-docs job's 10 minutes this step may use; the docs left wait for the next night
 
 
+def full_report_docs() -> List[Dict[str, Any]]:
+    """The docs whose facts the night works out: family A with a Full report (the deep reports)."""
+    return [d for d in tree.doc_list() if d.get("family") == "A" and d.get("full_report")]
+
+
+async def has_work(store: Any) -> Optional[bool]:
+    """The learn-facts probe (A14, 21 Dec 2026): a deep report whose facts were never worked out, or were worked out before the docs' last nightly
+    write (learn-docs' last success). None when it cannot be read (the supervisor then keeps its last answer)."""
+    try:
+        ids = [d["doc_id"] for d in full_report_docs()]
+        if not ids:
+            return False
+        async with store.pool.acquire() as conn:
+            since = await conn.fetchval("SELECT last_success_at FROM job_state WHERE job = 'learn-docs'")
+            made = {r["doc_id"]: r["made_at"] for r in await conn.fetch("SELECT doc_id, made_at FROM doc_facts WHERE doc_id = ANY($1::text[])", ids)}
+        return any(i not in made or (since is not None and made[i] < since) for i in ids)
+    except Exception:
+        log.exception("learn-facts probe")
+        return None
+
+
 async def run(pool, docs: Optional[List[Dict[str, Any]]] = None, budget_s: float = BUDGET_S) -> Dict[str, Any]:
     """Every doc with a Full report: its facts worked out and kept, flagged when its written figures moved. The docs worked out longest ago go
     first, and the step stops at its time budget, so a slow night never holds the job: the rest go first the next night. Never raises."""
     started, counts = time.monotonic(), {"docs": 0, "built": 0, "moved": 0, "errors": 0, "left": 0}
-    docs = docs if docs is not None else [d for d in tree.doc_list() if d.get("family") == "A" and d.get("full_report")]
+    docs = docs if docs is not None else full_report_docs()
     try:
         async with pool.acquire() as conn:
             made = {r["doc_id"]: r["made_at"] for r in await conn.fetch("SELECT doc_id, made_at FROM doc_facts")}
