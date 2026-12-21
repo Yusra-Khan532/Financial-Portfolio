@@ -377,6 +377,37 @@ def check(text: str, slot: Dict[str, Any]) -> List[str]:
         out.append(f"too short ({n} words, at least {lo})")
     elif n > int(hi * 1.5) + 10:
         out.append(f"too long ({n} words, at most {hi})")
+    return out + own_basis(text, slot)
+
+
+# a KPI each company prints on its own base (the KPI registry's comparableAcrossCompanies false: NIM, PCR, credit cost; task #887, #1962) is read
+# against the company's own past only: never ranked, never set against another company's figure (the coordinator, 21 Dec 2026)
+ACROSS = re.compile(r"\b(highest|lowest|largest|smallest|biggest|best|worst|top|bottom|most|least|leads?|leading|led|ranks?|ranked|ranking|"
+                    r"among|peers?|rivals?|versus|vs\.?|ahead of|behind|median|average|compared with (?:the )?(?:other|rest|its peers|peers)|"
+                    r"than (?:the other|other|its peers|peers|the rest)|of the (?:banks|lenders|companies|insurers|leaders))\b", re.I)
+
+
+def own_basis(text: str, slot: Dict[str, Any]) -> List[str]:
+    """Held: a KPI marked own basis in a sentence that ranks or compares companies, next to another company's figure of the same KPI, or in a
+    sentence naming more than one company."""
+    alone = {h["id"] for h in slot.get("handles") or [] if h.get("alone")}
+    if not alone:
+        return []
+    names = _names(slot)
+    out: List[str] = []
+    for sent in re.findall(r"(?:[^.!?]|[.!?](?=\d)|[.](?=[A-Za-z0-9_&-]+[.|}]))+(?:[.!?]+|$)", text or ""):
+        ids = [m.group(1) for m in HANDLE.finditer(sent)]
+        mine = [i for i in ids if i in alone]
+        if not mine:
+            continue
+        kpis = {i.split(".", 2)[2] for i in mine}
+        same = {i.split(".")[1] for i in ids if i.startswith("k.") and i.split(".", 2)[2] in kpis}
+        words_only = HANDLE.sub(" ", sent)
+        why = ("it is set against another company's figure" if len(same) > 1 else
+               "the sentence names more than one company" if len(_named(sent, names)) > 1 else
+               f"the sentence ranks or compares companies ({ACROSS.search(words_only).group(0)})" if ACROSS.search(words_only) else "")
+        if why:
+            out.append(f"{{{{{mine[0]}}}}} is printed on each company's own basis and is never compared across companies: {why}")
     return out
 
 

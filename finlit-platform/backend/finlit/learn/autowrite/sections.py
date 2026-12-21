@@ -494,7 +494,8 @@ def _kpi_blocks(f: Dict[str, Any], w: str) -> Tuple[List[Block], Dict[str, str]]
     blocks.append(Block(slot=Slot("bs.kpis", f"Read the {w}'s own measures in the tables above: what each KPI shows (its definition from the "
                                   "registry), where the companies stand on the newest quarter and how it moved over five quarters, naming the "
                                   "company for each figure. Say how many cells are filed and why the blanks are blank (not due, not printed, not "
-                                  "read yet), never a blank as zero.", (80, 200), ("k.", "c."), aspects=("kpis",), fallback="")))
+                                  "read yet), never a blank as zero. A KPI each company prints on its own basis is read against that company's own past only, never "
+                                  "ranked or set against another company's.", (80, 200), ("k.", "c."), aspects=("kpis",), fallback="")))
     return blocks, {"kpis": wide[0]}                 # the audit finds the evidence in the section's text: the table's own caption
 
 

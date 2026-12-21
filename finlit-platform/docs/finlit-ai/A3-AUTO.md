@@ -162,6 +162,11 @@ fairly free. So the job can be done there to update the documents, deep reports.
   handle with a source is wrapped by `learn/sources.mark`: a link to the document's page (`url#page=N`), else its name and date as text; a
   source that would mislead (not https, a research site, no day) leaves the figure unmarked. The KPI's source is the registry's document
   (`handles.kpi_src`), or the fact file's own `src` once the fact builder attaches one to each figure (A13).
+- **KPIs on each company's own basis (#1962, the coordinator, 21 Dec 2026).** A KPI the registry marks `comparableAcrossCompanies` false (NIM,
+  PCR, credit cost: each company prints it on its own base) is a handle marked `alone`, its meaning says so, and the runner and the server
+  hold a sentence that ranks or compares companies on it (highest, among, peers, ahead of, median ...), sets it against another company's
+  figure of the same KPI, or names more than one company (`deep_writer.own_basis`). Reading it against the company's own past stays allowed.
+  Until #1962 merges, the registry carries no flag and every KPI reads as comparable.
 - **The checks.** A KPI is its company's own figure: in a sentence about another company it is held. The attribution check also no longer
   counts a name inside a handle's id (`{{c.HDFCBANK.pe}}`) as the sentence naming that company; before, another bank's sentence could carry
   HDFC Bank's figure unheld (a test shows the old code missed it).

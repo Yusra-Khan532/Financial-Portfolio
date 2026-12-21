@@ -94,6 +94,7 @@ class Handle:
     fmt_suffix: str = ""
     body: str = ""                  # the marked number alone
     src: Optional[Dict[str, Any]] = None   # the document the figure is printed in (learn/sources.py, task #890): linked to its page
+    alone: bool = False             # a KPI each company prints on its own basis: never ranked or compared across companies (#887)
 
     def html(self, flt: Optional[str] = None, freeze: bool = False) -> str:
         """The figure as HTML; a figure with a source is wrapped with it (a link to the document's page, else its name and date), a word
@@ -336,6 +337,7 @@ class Registry:
         reason stay in the code-filled table)."""
         k = self.facts.get("kpis") or {}
         names = {c.get("symbol"): short_name(c.get("name") or c.get("symbol") or "") for c in self.facts.get("companies") or []}
+        own = {x.get("id") for x in k.get("registry") or [] if x.get("comparableAcrossCompanies") is False}
         for co in k.get("companies") or []:
             s = co.get("symbol")
             if not s:
@@ -350,6 +352,9 @@ class Registry:
                                     f"{nm}'s {v.get('label') or kid}, {v.get('period') or 'latest quarter'}, as printed in its {kind.lower()}"
                                     + (f" ({v['basis']})" if v.get("basis") else ""), "level"))
                 h.src = v.get("src") or kpi_src(nm, v)
+                if kid in own:
+                    h.alone = True
+                    h.meaning += "; printed on its own basis, so read against its own past, never against another company's"
 
     def _results(self, r: Dict[str, Any]) -> None:
         s = r.get("symbol")

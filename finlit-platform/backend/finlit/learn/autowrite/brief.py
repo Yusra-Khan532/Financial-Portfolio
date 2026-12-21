@@ -127,6 +127,8 @@ def _entry(reg: Registry, hid: str, text: str, means: str) -> Dict[str, Any]:
     e: Dict[str, Any] = {"id": hid, "text": text, "means": means}
     if h.kind == "change" and h.value:
         e["sign"] = "+" if h.value > 0 else "−"
+    if h.alone:
+        e["alone"] = True            # printed on the company's own basis: read against its own past, never compared across companies
     return e
 
 
@@ -158,6 +160,6 @@ def server_check(briefs: Dict[str, Dict[str, Any]]):
         allowed = {h["id"] for h in b["handles"]}
         stray = sorted({m.group(1) for m in deep_writer.HANDLE.finditer(text or "")} - allowed)
         return ([f"{{{{{h}}}}} was not offered to this slot" for h in stray] + deep_writer.attribution(text, b)
-                + deep_writer.superlatives(text, b) + deep_writer.comparisons(text, b))
+                + deep_writer.superlatives(text, b) + deep_writer.comparisons(text, b) + deep_writer.own_basis(text, b))
     return check
 

@@ -138,3 +138,43 @@ def test_with_nothing_filed_yet_one_table_says_why_and_the_aspect_is_no_data_not
     assert bs.count("own KPIs") == 1 and "last five quarters" not in bs and "filing kept, not read yet" in bs
     assert not any(s.id == "bs.kpis" for s in rep.slots()) and not [h for h in reg.handles if h.startswith("k.")]
     assert rep.aspects["kpis"]["status"] == "no_data" and "no values read yet" in rep.aspects["kpis"]["reason"]
+
+
+def _own_basis_facts():
+    """The registry marks a KPI comparableAcrossCompanies false (#1962: NIM, PCR, credit cost); here gross NPA stands in for one, since the
+    fixture's bank files the results' ratios, and a second bank files it too."""
+    f = _facts()
+    for k in f["kpis"]["registry"]:
+        k["comparableAcrossCompanies"] = k["id"] != "gnpa"
+    hdfc = f["kpis"]["companies"][0]
+    f["kpis"]["companies"].append({"symbol": "ICICIBANK", "values": {"gnpa": dict(hdfc["values"]["gnpa"], value=1.5, asPrinted="1.5%")}})
+    return f
+
+
+def test_a_kpi_on_each_companys_own_basis_is_never_ranked_or_compared_across_companies():
+    f = _own_basis_facts()
+    reg = handles.Registry(f)
+    assert reg.handles["k.HDFCBANK.gnpa"].alone and not reg.handles["k.HDFCBANK.car"].alone
+    assert "never against another company" in reg.handles["k.HDFCBANK.gnpa"].meaning
+    rep = sections.skeleton(f, reg, doc_id=BANKS)
+    b = {x["id"]: x for x in brief.doc_brief(rep, reg, f)["slots"]}["bs.kpis"]
+    assert next(h for h in b["handles"] if h["id"] == "k.HDFCBANK.gnpa")["alone"] is True
+    check = brief.server_check({"bs.kpis": b})
+    ok = "{{c.HDFCBANK.name}} printed a gross NPA of {{k.HDFCBANK.gnpa}} for the quarter, on its own basis."
+    assert check("bs.kpis", ok) == [] and deep_writer.own_basis(ok, b) == []
+    for bad in ("{{c.HDFCBANK.name}} has the lowest gross NPA among the banks, at {{k.HDFCBANK.gnpa}}.",
+                "{{c.HDFCBANK.name}} printed {{k.HDFCBANK.gnpa}} against {{k.ICICIBANK.gnpa}} at {{c.ICICIBANK.name}}.",
+                "Gross NPA was {{k.HDFCBANK.gnpa}} at {{c.HDFCBANK.name}} and {{c.ICICIBANK.name}} in the quarter.",
+                "{{c.HDFCBANK.name}} printed {{k.HDFCBANK.gnpa}}, ahead of its peers."):
+        got = check("bs.kpis", bad)
+        assert any("own basis" in g for g in got), bad
+    # a KPI the registry marks comparable may still be compared (the other checks still apply)
+    assert deep_writer.own_basis("{{c.HDFCBANK.name}} has the highest capital adequacy among the banks, at {{k.HDFCBANK.car}}.", b) == []
+    # the runner's own check holds it too
+    assert any("own basis" in x for x in deep_writer.check("{{c.HDFCBANK.name}} leads the banks on gross NPA at {{k.HDFCBANK.gnpa}}.",
+                                                            dict(b, words=[0, 500])))
+
+
+def test_without_the_registry_flag_every_kpi_reads_as_comparable():
+    reg = handles.Registry(_facts())                        # main's registry before #1962: no comparableAcrossCompanies
+    assert not [h for h in reg.handles.values() if h.alone]
