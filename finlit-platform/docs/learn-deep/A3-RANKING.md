@@ -101,7 +101,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 95 | odd | `A-B-consumer-services--retailing--speciality-retail` | Speciality Retail | sub | 27 | 3,57,271 | deep |
 | 96 | even | `A-B-fast-moving-consumer-goods--personal-products--personal-care` | Personal Care | sub | 23 | 3,54,978 |  |
 | 97 | odd | `A-I-fast-moving-consumer-goods--personal-products` | Personal Products | industry | 23 | 3,54,978 | deep |
-| 98 | even | `A-I-oil-gas-consumable-fuels--gas` | Gas | industry | 13 | 3,53,311 |  |
+| 98 | even | `A-I-oil-gas-consumable-fuels--gas` | Gas | industry | 13 | 3,53,311 | deep |
 | 99 | odd | `A-I-metals-mining--metals-minerals-trading` | Metals & Minerals Trading | industry | 14 | 3,50,634 | deep |
 | 100 | even | `A-B-capital-goods--industrial-products--iron-steel-products` | Iron & Steel Products | sub | 155 | 3,48,930 |  |
 | 101 | odd | `A-B-consumer-durables--consumer-durables--paints` | Paints | sub | 10 | 3,30,360 | deep |
