@@ -28,7 +28,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .. import checks, figures, measures
+from .. import checks, figures, measures, sources
 
 HANDLE = re.compile(r"\{\{\s*([A-Za-z0-9_.&\-/]+?)\s*(?:\|\s*([a-z]+)\s*)?\}\}")
 WORDS: Dict[str, Tuple[str, str]] = {"rose": ("rose", "fell"), "up": ("up", "down"), "grew": ("grew", "fell"), "higher": ("higher", "lower"),
@@ -93,8 +93,16 @@ class Handle:
     fmt_prefix: str = ""            # around the marked number: "₹" ... " Cr"
     fmt_suffix: str = ""
     body: str = ""                  # the marked number alone
+    src: Optional[Dict[str, Any]] = None   # the document the figure is printed in (learn/sources.py, task #890): linked to its page
+    alone: bool = False             # a KPI each company prints on its own basis: never ranked or compared across companies (#887)
 
     def html(self, flt: Optional[str] = None, freeze: bool = False) -> str:
+        """The figure as HTML; a figure with a source is wrapped with it (a link to the document's page, else its name and date), a word
+        filter never is (it writes a word, not the figure)."""
+        out = self._html(flt, freeze)
+        return sources.mark(out, self.src) if self.src and flt not in WORDS else out
+
+    def _html(self, flt: Optional[str] = None, freeze: bool = False) -> str:
         if flt in WORDS:
             words = WORDS[flt]
             if self.value is None:
@@ -119,6 +127,18 @@ class Handle:
             return (f'{html.escape(self.fmt_prefix)}<span class="lv" data-lv="{html.escape(self.mark, quote=True)}">{html.escape(self.body)}</span>'
                     f'{html.escape(self.fmt_suffix)}')
         return html.escape(self.text)
+
+
+KIND_OF = {"Results filing": "results", "Investor presentation": "presentation", "Call transcript": "call", "Annual report": "annual_report"}
+
+
+def kpi_src(name: str, v: Dict[str, Any]) -> Dict[str, Any]:
+    """A KPI's source in learn/sources.py's shape, from the registry's document (kind, filed, page, link); sources.check refuses one that
+    would mislead, and the figure is then written unmarked."""
+    d = v.get("document") or {}
+    kind = d.get("kind") or "filing"
+    return {"doc": f"{name}, {kind.lower()} for {v.get('period') or 'the quarter'}", "url": d.get("link"), "page": d.get("page"),
+            "date": str(d.get("filed") or "")[:10], "kind": KIND_OF.get(kind, "filing")}
 
 
 PARA_WORDS = 70                                         # the longest written paragraph, in words (the Quick view's openings, task #890)
@@ -170,6 +190,7 @@ class Registry:
             self._company(c)
         for r in f.get("results_top") or []:
             self._results(r)
+        self._kpis()
         self._pack()
 
     # ------------------------------------------------------------------------------------------------------------------ adding handles
@@ -309,6 +330,31 @@ class Registry:
         F(p + "from_high", c.get("pct_from_high"), f"how far {nm}'s share price is below its 52-week high", "pct", mark=f"c:{s}:pct_from_high")
         F(p + "div_yield", c.get("dividend_yield"), f"{nm}'s dividend yield", "pct", 2, mark=f"c:{s}:dividend_yield")
         F(p + "debt_equity", c.get("debt_to_equity"), f"{nm}'s debt to equity", "ratio", 2)
+
+    def _kpis(self) -> None:
+        """k.<SYMBOL>.<kpi>: each company's own KPI as its filing prints it (the Industry KPI registry, task #887, and the KPI reader of
+        task #763), newest quarter, with the document and page it is printed in as its source. A KPI not filed has no handle (its blank and
+        reason stay in the code-filled table)."""
+        k = self.facts.get("kpis") or {}
+        names = {c.get("symbol"): short_name(c.get("name") or c.get("symbol") or "") for c in self.facts.get("companies") or []}
+        own = {x.get("id") for x in k.get("registry") or [] if x.get("comparableAcrossCompanies") is False}
+        for co in k.get("companies") or []:
+            s = co.get("symbol")
+            if not s:
+                continue
+            nm = names.get(s) or s
+            for kid, v in (co.get("values") or {}).items():
+                if v.get("source") != "filing" or num(v.get("value")) is None or not v.get("asPrinted"):
+                    continue
+                d = v.get("document") or {}
+                kind = d.get("kind") or "filing"
+                h = self.add(Handle(f"k.{s}.{kid}", num(v["value"]), str(v["asPrinted"]),
+                                    f"{nm}'s {v.get('label') or kid}, {v.get('period') or 'latest quarter'}, as printed in its {kind.lower()}"
+                                    + (f" ({v['basis']})" if v.get("basis") else ""), "level"))
+                h.src = v.get("src") or kpi_src(nm, v)
+                if kid in own:
+                    h.alone = True
+                    h.meaning += "; printed on its own basis, so read against its own past, never against another company's"
 
     def _results(self, r: Dict[str, Any]) -> None:
         s = r.get("symbol")

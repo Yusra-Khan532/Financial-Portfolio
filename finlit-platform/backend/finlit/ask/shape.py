@@ -108,6 +108,50 @@ def plain_words(text: str) -> str:
     return "\n".join(out)
 
 
+# Task #867 (the owner's signed-in check of 21 Dec 2026): an answer about TCS's dividends ended with two different "Sources:" lines. plain_words()
+# drops only a line repeated word for word, and tidy() keeps the first and drops the rest with their sources. one_sources() merges every
+# "Sources:" line, written inline ("Sources: A; B.") or as a list under a bare "Sources:" line, into one line where the last one stood, each
+# source once, in the order written. Sources are split on ";" only: a source's own name can hold commas ("TCS annual report, FY26").
+_SRC_ITEM = re.compile(r"^\s*(?:[-•*·▪–]|\d{1,2}[.)])\s+(.+?)\s*$")
+
+
+def one_sources(text: str) -> str:
+    lines = (text or "").split("\n")
+    blocks: List[tuple] = []                       # (first line, last line + 1, items)
+    i = 0
+    while i < len(lines):
+        if not _SOURCES.match(lines[i]):
+            i += 1
+            continue
+        start, rest = i, _SOURCES.sub("", lines[i], count=1).strip()
+        items = [x for x in (y.strip() for y in rest.split(";")) if x]
+        i += 1
+        if not items:                              # "Sources:" alone: the list under it
+            while i < len(lines) and _SRC_ITEM.match(lines[i]):
+                items.append(_SRC_ITEM.match(lines[i]).group(1))
+                i += 1
+        blocks.append((start, i, items))
+    if len(blocks) < 2:
+        return text
+    seen, merged = set(), []
+    for _, _, items in blocks:
+        for item in items:
+            item = item.rstrip(" .")
+            key = re.sub(r"\s+", " ", item.lower())
+            if item and key not in seen:
+                seen.add(key)
+                merged.append(item)
+    out: List[str] = []
+    drop = {n for a, b, _ in blocks[:-1] for n in range(a, b)}
+    last_a, last_b, _ = blocks[-1]
+    for n, line in enumerate(lines):
+        if n in drop or last_a < n < last_b:
+            continue
+        out.append("Sources: " + "; ".join(merged) + "." if n == last_a else line)
+    text = "\n".join(out)
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
 # Task #867 (the owner's member run of 20 Dec 2026): an answer named its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal
 # name of the tool it called. tool_names() writes each tool's own title instead ("Portfolio risk"), with or without code marks around it, wherever
 # the model wrote the name; a word that is not a tool's name is never touched. Every answer goes through it, whichever engine wrote it.

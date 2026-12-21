@@ -1677,42 +1677,6 @@ export const AREAS = [
       "shield"
      ]
     ]
-   ],
-   [
-    "conn",
-    "Connect AI assistants",
-    "Gold",
-    "Bring FinLit data into the AI assistant you already use.",
-    [
-     "Company and fund data in the assistant you already use",
-     "Read-only: it cannot change an account, a watchlist or a portfolio"
-    ],
-    "From Gold",
-    "/mcp",
-    null,
-    false,
-    [
-     [
-      "Your assistant",
-      "The one you already use",
-      "plug"
-     ],
-     [
-      "Company data",
-      "Right in your chat",
-      "building"
-     ],
-     [
-      "Mutual fund data",
-      "Right in your chat",
-      "pie"
-     ],
-     [
-      "Read-only",
-      "Cannot change anything",
-      "shield"
-     ]
-    ]
    ]
   ]
  }
@@ -2926,23 +2890,6 @@ export const PLANS = {
      ],
      "ao": "",
      "subs": []
-    },
-    {
-     "n": "Connect AI assistants",
-     "line": "Bring FinLit data into the AI assistant you already use.",
-     "k": "FinLit data · In your AI assistant",
-     "added": null,
-     "usp": false,
-     "v": [
-      "N",
-      "N",
-      "N",
-      "Y",
-      "Y",
-      "N"
-     ],
-     "ao": "",
-     "subs": []
     }
    ]
   }
@@ -3011,7 +2958,6 @@ export const CLIPS = {
  "Insights & blog": "/landing/golive/clips/insights-blog.mp4",
  "Discussion forums": "/landing/golive/clips/discussion-forums.mp4",
  "Browser extension": "/landing/golive/clips/browser-extension.mp4",
- "Connect AI assistants": "/landing/golive/clips/connect-ai-assistants.mp4",
  "Query builder & baskets": "/landing/golive/clips/query-builder.mp4",
  "All my investments": "/landing/golive/clips/all-my-investments.mp4",
  "Equity portfolio": "/landing/golive/clips/equity-portfolio.mp4",

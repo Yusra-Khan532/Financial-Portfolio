@@ -429,7 +429,7 @@ def test_the_world_news_and_world_cluster_jobs():
     jobs = {j.name: j for j in build_jobs({})}
     news, clu = jobs["world-news"], jobs["world-cluster"]
     assert news.args == ("refresh-world-news", "--max-minutes", "3") and news.interval_min == 10 and news.max_runtime_min == 8 and news.weight_mb == 120
-    assert clu.args == ("refresh-world-cluster", "--max-minutes", "4") and clu.interval_min == 10 and clu.max_runtime_min == 9 and clu.weight_mb == 450
+    assert clu.args == ("refresh-world-cluster", "--max-minutes", "4") and clu.interval_min == 10 and clu.max_runtime_min == 9 and clu.weight_mb == 330   # 450 until 21 Dec (for #881: the measured p95 297 MB + 10%)
     for j in (news, clu):
         assert j.sla.kind == "hours" and j.sla.hours == 1 and LIMIT_POLICY[j.name].startswith("deadline: ") and not j.catchup
         assert j.gate is None or j.gate.disabled_reason({}) is None

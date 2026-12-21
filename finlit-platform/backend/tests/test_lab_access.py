@@ -139,6 +139,7 @@ def test_the_email_check_needs_no_regular_expression_and_is_quick_on_any_string(
         assert looks_like_email(ok), ok
     for bad in ("", "a", "a@b", "@b.co", "a@.co", "a@b.", "a b@c.co", "a@@b.co", "a@b@c.co", "x" * 300 + "@b.co"):
         assert not looks_like_email(bad), bad
-    t = time.perf_counter()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t = time.thread_time()
     looks_like_email("!" * 250 + "@" + "!" * 3)
-    assert time.perf_counter() - t < 0.01
+    assert time.thread_time() - t < 0.01
