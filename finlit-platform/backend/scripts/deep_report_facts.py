@@ -444,6 +444,24 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
+REFRESHABLE = ("kpis",)
+
+
+def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
+    """Task #887: rewrite only the named blocks of an existing fact file (`kpis`: the KPI registry's per-company table), over the same companies,
+    so a report written from it keeps every other figure, price and date as it was. Returns the file's new content."""
+    facts = json.loads(path.read_text(encoding="utf-8"))
+    g = facts.get("group") or {"level": "industry", "value": facts.get("industry")}
+    symbols = [c["symbol"] for c in facts.get("companies") or []]
+    for key in keys:
+        if key == "kpis":
+            facts["kpis"] = kpis_of(base, facts.get("industry") or g.get("value"), g.get("level") or "industry", symbols, g.get("value"))
+        else:
+            raise SystemExit(f"--refresh takes {', '.join(REFRESHABLE)}, not {key!r}")
+    facts.setdefault("refreshed", {}).update({k: datetime.now(timezone.utc).isoformat(timespec="seconds") for k in keys})
+    return facts
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("doc_id")
@@ -451,9 +469,18 @@ def main() -> None:
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts"))
     ap.add_argument("--prices-from", help="keep the companies and prices of this fact file (the date a report was written on); results are fetched now")
+    ap.add_argument("--refresh", help="rewrite only these blocks of the existing fact file, comma-separated (" + ", ".join(REFRESHABLE) + "); "
+                                      "every other figure, price and date stays as it was")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.refresh:
+        p = out / f"{a.doc_id}.json"
+        facts = refresh(p, a.base.rstrip("/"), [k.strip() for k in a.refresh.split(",") if k.strip()])
+        p.write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding="utf-8")
+        k = facts.get("kpis") or {}
+        print(p, "kpis:", k.get("status"), json.dumps(k.get("coverage") or {}))
+        return
     facts = build(a.doc_id, a.base.rstrip("/"), a.top, Path(a.prices_from) if a.prices_from else None)
     p = out / f"{a.doc_id}.json"
     p.write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -25,7 +25,7 @@ import os
 from . import jsonx
 import redis.asyncio as aioredis
 
-from .snapshot import SNAPSHOT_VERSION
+from .snapshot import LENDER_OP, SNAPSHOT_VERSION
 from .config import Settings, get_settings
 
 
@@ -1084,7 +1084,11 @@ class Store:
                 "WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[])) AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
                 "OR (s.body::jsonb -> 'quote' ->> 'price') IS NULL "   # a report saved without a price (half-loaded) is reloaded at once
                 "OR (jsonb_array_length(coalesce(s.body::jsonb -> 'dataQuality' -> 'missing', '[]'::jsonb)) > 0 AND s.generated_at < now() - interval '3 hours') "   # a part the provider failed to send: ask again
-                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION}) "   # built by older code: rebuild
+                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "   # built by older code: rebuild
+                # task #789: a lender other than a bank whose report was built before its operating profit was struck after interest (#1845)
+                "OR (coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "
+                f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderOp')::int, 0) < {LENDER_OP} "
+                "AND NOT EXISTS (SELECT 1 FROM company_classification c WHERE c.symbol = r.symbol AND c.industry = 'Banks'))) "
                 # refused by the accuracy checks within the refresh window: asked again once per window, not first in every run (14 Nov 2026: 105 rebuilds a day)
                 "AND NOT EXISTS (SELECT 1 FROM (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = r.symbol AND x.statement = $1 ORDER BY x.started_at DESC LIMIT 1) last "
                 "WHERE last.status = 'rejected' AND last.started_at > now() - make_interval(hours => $2)) "
