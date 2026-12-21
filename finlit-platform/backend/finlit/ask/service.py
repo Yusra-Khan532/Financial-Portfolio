@@ -746,7 +746,10 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
             break
         # A tool round: the words before the calls ("Let me check ...") are not part of the answer (task #349 L).
         await clear_lead_in()
-        messages.append({"role": "assistant", "content": msg.content})
+        # Task #866 (the owner's signed-in check, 21 Dec 2026): the cleared words are not sent back either. Seen as its own "earlier answer", a
+        # first guess ("RBL Bank had the highest reported NIM") came back as "My earlier answer named RBL ...; that was incorrect". The model
+        # keeps its thinking and its calls; only its text before the calls is left out.
+        messages.append({"role": "assistant", "content": [b for b in msg.content if getattr(b, "type", None) != "text"] or msg.content})
         for c in calls:
             await emit("status", {"text": T.label(c.name, c.input if isinstance(c.input, dict) else {})})
         results = await _run_tools(gw, calls, started + budget.tools_until - time.monotonic())

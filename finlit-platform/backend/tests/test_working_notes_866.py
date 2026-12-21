@@ -178,3 +178,15 @@ async def test_a_correction_never_reaches_the_member(app):
     shown = texts(ev)
     assert "earlier answer" not in shown and "correct page" not in shown and "12 MTPA" in shown and not notes.found(shown)
     assert ev[-1][0] == "done" and not ev[-1][1].get("fallback")
+
+
+async def test_the_words_before_a_tool_call_are_not_sent_back_as_an_earlier_answer():
+    # the owner's NIM case: a first guess written before the calls was cleared from the screen, but the model saw it as its earlier answer
+    from test_ask import FakeGateway, RATIOS, collect
+    client = FakeClient([{"text": ["RBL Bank had the highest reported NIM: 4.61%."], "tools": [("get_ratios", {"symbol": "tcs"})]},
+                         {"text": ["TCS's ROE was 41.2% in FY2026."]}])
+    res, events = await collect(client, FakeGateway({"/api/stocks/TCS/ratios": RATIOS}))
+    sent = client.calls[1]["messages"][-2]
+    assert sent["role"] == "assistant" and [getattr(b, "type", None) for b in sent["content"]] == ["tool_use"]
+    assert "RBL" not in str([getattr(b, "text", "") for b in sent["content"]]) and res["text"] == "TCS's ROE was 41.2% in FY2026."
+    assert ("replace", {"text": ""}) in events                                       # the cleared words still leave the screen as before
