@@ -400,6 +400,10 @@ class Supervisor:
         if st is None or not yields_to_move(job):
             return None
         since = st.last_success_at or st.first_seen_at
+        if job.due_by and now < datetime.fromisoformat(job.due_by) and not market_open(now):
+            # for #899: work that must be done by a date (FinEdge's capture before its access ends) is overdue whenever it is due, not after two
+            # days; outside market hours only, so inside them it never takes a turn ahead of a run-alone job only to be stopped for it again
+            return max((now - since).total_seconds() / 3600, 0.01) if since is not None else NO_PROMISE_DUE_H
         if since is None:
             return None
         waited = (now - since).total_seconds() / 3600
