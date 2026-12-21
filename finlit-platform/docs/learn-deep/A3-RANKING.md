@@ -85,7 +85,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 | deep |
 | 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 |  |
 | 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 | deep |
-| 82 | even | `A-I-consumer-services--leisure-services` | Leisure Services | industry | 131 | 4,91,275 |  |
+| 82 | even | `A-I-consumer-services--leisure-services` | Leisure Services | industry | 131 | 4,91,275 | deep |
 | 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 | deep |
 | 84 | even | `A-B-financial-services--finance--holding-company` | Holding Company | sub | 16 | 4,71,306 |  |
 | 85 | odd | `A-I-services--transport-services` | Transport Services | industry | 122 | 4,34,465 | deep |
