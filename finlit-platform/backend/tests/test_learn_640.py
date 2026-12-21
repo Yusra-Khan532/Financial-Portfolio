@@ -420,8 +420,9 @@ async def test_the_ai_read_names_doc_section_and_date_and_reads_only_what_the_pl
     await _seed(app.state.store)
     q = "Explain 'How it makes money' in plain words"
     # a team-written Quick view: a deep report's Quick view is composed from its Full report (#1923), and Aerospace & Defense became one in A3
-    # batch 5, so the doc here is Metals & Mining (its "How it makes money" is a paid section, as Aerospace & Defense's was)
-    mm, path = "A-S-metals-mining", "/learn/sectors/metals-mining"
+    # batch 5, so the doc was Metals & Mining, which became one in A3 even batch 4 (task #857); now Forest Materials (rank 204, no deep report
+    # in any open batch), whose "How it makes money" is a paid section too
+    mm, path = "A-S-forest-materials", "/learn/sectors/forest-materials"
     c = await signed_in(app, "ai640@example.com", plan="free")
     try:
         r = (await c.get("/api/learn/ai", params={"id": path, "q": q})).json()

@@ -43,8 +43,9 @@ def checked(doc_id, view="quick"):
 
 HELD_KEYS = ("money", "ind", "read", "buy")
 # the doc whose team-written Quick view is given held sections: one that is not a deep report, since a deep report's Quick view is composed
-# from its Full report (#1923) and the team's text, held or not, no longer stands in (Private Sector Bank became a deep report in A3 batch 2)
-HELD, HELD_PATH = "A-S-metals-mining", "/learn/sectors/metals-mining"
+# from its Full report (#1923) and the team's text, held or not, no longer stands in (Private Sector Bank became a deep report in A3 batch 2,
+# Metals & Mining in A3 even batch 4, task #857; Forest Materials, rank 204, has no deep report in any open batch)
+HELD, HELD_PATH = "A-S-forest-materials", "/learn/sectors/forest-materials"
 _STORED = content.stored
 
 
