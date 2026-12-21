@@ -1,0 +1,1330 @@
+{
+ "doc_id": "A-B-metals-mining--non-ferrous-metals--zinc",
+ "industry": "Non - Ferrous Metals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T12:05:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Zinc",
+  "column": "basic_industry",
+  "value": "Zinc",
+  "industry": "Non - Ferrous Metals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-metals-mining--non-ferrous-metals--zinc",
+  "checked_on": "2026-12-21",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "zinc_ingots_fy26",
+    "label": "India's zinc ingot production, Apr 2025–Mar 2026 (IBM, MSMP March 2026, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 827045.62,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Zinc Ingots t 79594.000 2,46,79,473 70378.620 2,19,21,251 827045.620 22,95,00,713 826812.000 21,74,60,016"
+   },
+   {
+    "measure": "zinc_ingots_fy25",
+    "label": "India's zinc ingot production, Apr 2024–Mar 2025 (IBM, MSMP March 2026, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 826812.0,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Zinc Ingots t 79594.000 2,46,79,473 70378.620 2,19,21,251 827045.620 22,95,00,713 826812.000 21,74,60,016"
+   },
+   {
+    "measure": "zinc_ingots_mar26",
+    "label": "India's zinc ingot production, March 2026 (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 79594.0,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Zinc Ingots t 79594.000 2,46,79,473 70378.620 2,19,21,251 827045.620 22,95,00,713 826812.000 21,74,60,016"
+   },
+   {
+    "measure": "lead_primary_fy26",
+    "label": "India's primary lead production, Apr 2025–Mar 2026 (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 196830.0,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Lead (Primary) t 19113.000 36,20,270 17599.000 33,40,748 196830.000 3,69,45,790 225470.000 4,20,49,957"
+   },
+   {
+    "measure": "lead_primary_fy25",
+    "label": "India's primary lead production, Apr 2024–Mar 2025 (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 225470.0,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Lead (Primary) t 19113.000 36,20,270 17599.000 33,40,748 196830.000 3,69,45,790 225470.000 4,20,49,957"
+   },
+   {
+    "measure": "silver_metal_fy26",
+    "label": "India's silver metal production, Apr 2025–Mar 2026, including Hindalco's (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 758862.816,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Silver # Kg 79476.486 1,89,82,443 66277.526 1,61,00,058 758862.816 11,83,89,852 755045.053 6,27,04,203"
+   },
+   {
+    "measure": "silver_metal_fy25",
+    "label": "India's silver metal production, Apr 2024–Mar 2025, including Hindalco's (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 755045.053,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Silver # Kg 79476.486 1,89,82,443 66277.526 1,61,00,058 758862.816 11,83,89,852 755045.053 6,27,04,203"
+   },
+   {
+    "measure": "zinc_conc_fy26",
+    "label": "Zinc concentrate produced in India, FY26 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1807163.436,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 24,
+    "quote": "Zinc Conc. t 191193.550 2,76,45,938 152931.676 2,32,80,938 1807163.436 24,98,46,135 1721520.752 10,00,86,962"
+   },
+   {
+    "measure": "zinc_conc_fy25",
+    "label": "Zinc concentrate produced in India, FY25 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1721520.752,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 24,
+    "quote": "Zinc Conc. t 191193.550 2,76,45,938 152931.676 2,32,80,938 1807163.436 24,98,46,135 1721520.752 10,00,86,962"
+   },
+   {
+    "measure": "lead_conc_fy26",
+    "label": "Lead concentrate produced in India, FY26 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 356043.954,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 24,
+    "quote": "Lead Conc. t 37882.548 36,22,832 32541.245 33,09,411 356043.954 3,50,87,918 392550.705 2,88,13,077"
+   },
+   {
+    "measure": "lead_conc_fy25",
+    "label": "Lead concentrate produced in India, FY25 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 392550.705,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 24,
+    "quote": "Lead Conc. t 37882.548 36,22,832 32541.245 33,09,411 356043.954 3,50,87,918 392550.705 2,88,13,077"
+   },
+   {
+    "measure": "silver_mine_fy26",
+    "label": "Silver produced from mines in India, FY26 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 632619.816,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 24,
+    "quote": "Silver Kg 67973.486 1,61,26,143 55214.526 1,33,27,258 632619.816 9,91,31,614 664507.053 5,46,58,403"
+   },
+   {
+    "measure": "silver_mine_fy25",
+    "label": "Silver produced from mines in India, FY25 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 664507.053,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 24,
+    "quote": "Silver Kg 67973.486 1,61,26,143 55214.526 1,33,27,258 632619.816 9,91,31,614 664507.053 5,46,58,403"
+   },
+   {
+    "measure": "lead_zinc_ore_fy26",
+    "label": "Lead and zinc ore produced in India, FY26 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 16613448.0,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 23,
+    "quote": "Lead & Zinc Ore t 1692520.000 0 1344337.000 0 16613448.000 0 16332170.000 0"
+   },
+   {
+    "measure": "lead_zinc_ore_fy25",
+    "label": "Lead and zinc ore produced in India, FY25 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 16332170.0,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 23,
+    "quote": "Lead & Zinc Ore t 1692520.000 0 1344337.000 0 16613448.000 0 16332170.000 0"
+   },
+   {
+    "measure": "lead_zinc_ore_kt_fy26",
+    "label": "Lead and zinc ore produced in India, FY26, thousand tonnes (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 16613,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 14,
+    "quote": "The production of Lead & Zinc Ore at 16613 thousand tonne in 2025-26 increased by 1.7% as compared to that in the previous year."
+   },
+   {
+    "measure": "lead_zinc_ore_growth_fy26",
+    "label": "Growth in lead and zinc ore production, FY26 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1.7,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 14,
+    "quote": "The production of Lead & Zinc Ore at 16613 thousand tonne in 2025-26 increased by 1.7% as compared to that in the previous year."
+   },
+   {
+    "measure": "lead_zinc_mines_fy26",
+    "label": "Private sector mines reporting lead and zinc ore, FY26 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 10,
+    "unit": "mines",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 14,
+    "quote": "increased by 1.7% as compared to that in the previous year. There were 10 mines"
+   },
+   {
+    "measure": "lead_conc_growth_fy26",
+    "label": "Change in lead concentrate production, FY26, a fall (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -9.3,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 15,
+    "quote": "During the year, the production of Lead Concentrate declined by 9.3%, whereas the production of Zinc Concentrate registered an increase of 5.0%."
+   },
+   {
+    "measure": "zinc_conc_growth_fy26",
+    "label": "Growth in zinc concentrate production, FY26 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 5.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 15,
+    "quote": "During the year, the production of Lead Concentrate declined by 9.3%, whereas the production of Zinc Concentrate registered an increase of 5.0%."
+   },
+   {
+    "measure": "mineral_value_fy26",
+    "label": "Value of India's mineral production excluding atomic, fuel and minor minerals, FY26 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 188927,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 13,
+    "quote": "the total value of mineral production (excluding atomic, fuel and minor minerals) in the country was at Rs 188927 crore indicating an increase of 26.2% over the previous year."
+   },
+   {
+    "measure": "mineral_value_growth_fy26",
+    "label": "Growth in the value of India's mineral production, FY26 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 26.2,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 13,
+    "quote": "the total value of mineral production (excluding atomic, fuel and minor minerals) in the country was at Rs 188927 crore indicating an increase of 26.2% over the previous year."
+   },
+   {
+    "measure": "lme_zinc_mar26",
+    "label": "Average LME zinc price in rupees, March 2026 (IBM, table 6(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 295848,
+    "unit": "₹ per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 60,
+    "quote": "Zinc ₹/tonne LME 295848"
+   },
+   {
+    "measure": "lme_lead_mar26",
+    "label": "Average LME lead price in rupees, March 2026 (IBM, table 6(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 174481,
+    "unit": "₹ per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 60,
+    "quote": "Lead ₹/tonne LME 174481"
+   },
+   {
+    "measure": "lbma_silver_mar26",
+    "label": "Average London (LBMA) silver price in rupees, March 2026 (IBM, table 6(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 234051,
+    "unit": "₹ per kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 60,
+    "quote": "Silver ₹/kg LBMA 234051"
+   },
+   {
+    "measure": "lme_zinc_may26",
+    "label": "Average LME zinc price in rupees, May 2026 (IBM, table 6(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 333574,
+    "unit": "₹ per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 65,
+    "quote": "Zinc ₹/tonne LME 333574"
+   },
+   {
+    "measure": "lme_lead_may26",
+    "label": "Average LME lead price in rupees, May 2026 (IBM, table 6(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 190389,
+    "unit": "₹ per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 65,
+    "quote": "Lead ₹/tonne LME 190389"
+   },
+   {
+    "measure": "zinc_exports_fy25",
+    "label": "Exports of zinc and alloys including scrap, FY25 provisional (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 244655,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Zinc and Alloys Incl. Scrap Tonne 354217 106078261 263413 60177420 244655 62634220"
+   },
+   {
+    "measure": "zinc_exports_fy24",
+    "label": "Exports of zinc and alloys including scrap, FY24 (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 263413,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Zinc and Alloys Incl. Scrap Tonne 354217 106078261 263413 60177420 244655 62634220"
+   },
+   {
+    "measure": "zinc_exports_fy23",
+    "label": "Exports of zinc and alloys including scrap, FY23 (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 354217,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Zinc and Alloys Incl. Scrap Tonne 354217 106078261 263413 60177420 244655 62634220"
+   },
+   {
+    "measure": "lead_exports_fy25",
+    "label": "Exports of lead and alloys including scrap, FY25 provisional (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 425632,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Lead and Alloys Incl. Scrap Tonne 202248 38752553 342724 64700569 425632 80131433"
+   },
+   {
+    "measure": "lead_exports_fy24",
+    "label": "Exports of lead and alloys including scrap, FY24 (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 342724,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Lead and Alloys Incl. Scrap Tonne 202248 38752553 342724 64700569 425632 80131433"
+   },
+   {
+    "measure": "lead_exports_fy23",
+    "label": "Exports of lead and alloys including scrap, FY23 (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 202248,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Lead and Alloys Incl. Scrap Tonne 202248 38752553 342724 64700569 425632 80131433"
+   },
+   {
+    "measure": "silver_exports_fy25",
+    "label": "Exports of silver, FY25 provisional (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 714,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Silver Tonne 130 5737293 132 5252653 714 40294204"
+   },
+   {
+    "measure": "silver_exports_fy24",
+    "label": "Exports of silver, FY24 (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 132,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Silver Tonne 130 5737293 132 5252653 714 40294204"
+   },
+   {
+    "measure": "silver_exports_fy23",
+    "label": "Exports of silver, FY23 (IBM, table 12(b)) (read 21 Dec 2026 17:32 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 130,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Silver Tonne 130 5737293 132 5252653 714 40294204"
+   },
+   {
+    "measure": "zinc_ingots_aprmay26",
+    "label": "India's zinc ingot production, Apr–May 2026 (IBM, MSMP May 2026, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2026",
+    "period_end": "2026-05-31",
+    "value": 143778.7,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Zinc Ingots t 72206.520 2,53,43,333 71572.180 2,39,28,799 143778.700 4,92,72,132 133475.000 3,25,18,966"
+   },
+   {
+    "measure": "zinc_ingots_aprmay25",
+    "label": "India's zinc ingot production, Apr–May 2025 (IBM, MSMP May 2026, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2025",
+    "period_end": "2025-05-31",
+    "value": 133475.0,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Zinc Ingots t 72206.520 2,53,43,333 71572.180 2,39,28,799 143778.700 4,92,72,132 133475.000 3,25,18,966"
+   },
+   {
+    "measure": "zinc_ingots_may26",
+    "label": "India's zinc ingot production, May 2026 (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 72206.52,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Zinc Ingots t 72206.520 2,53,43,333 71572.180 2,39,28,799 143778.700 4,92,72,132 133475.000 3,25,18,966"
+   },
+   {
+    "measure": "lead_primary_aprmay26",
+    "label": "India's primary lead production, Apr–May 2026 (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2026",
+    "period_end": "2026-05-31",
+    "value": 29894.04,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Lead (Primary) t 18607.280 38,56,861 11286.760 22,07,205 29894.040 60,64,066 31085.000 55,82,629"
+   },
+   {
+    "measure": "lead_primary_aprmay25",
+    "label": "India's primary lead production, Apr–May 2025 (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2025",
+    "period_end": "2025-05-31",
+    "value": 31085.0,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Lead (Primary) t 18607.280 38,56,861 11286.760 22,07,205 29894.040 60,64,066 31085.000 55,82,629"
+   },
+   {
+    "measure": "silver_metal_aprmay26",
+    "label": "India's silver metal production, Apr–May 2026, including Hindalco's (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2026",
+    "period_end": "2026-05-31",
+    "value": 174238.891,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Silver # Kg 133134.384 3,36,82,653 41104.507 98,69,017 174238.891 4,35,51,670 121932.122 1,09,59,493"
+   },
+   {
+    "measure": "silver_metal_aprmay25",
+    "label": "India's silver metal production, Apr–May 2025, including Hindalco's (IBM, table 9) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2025",
+    "period_end": "2025-05-31",
+    "value": 121932.122,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Silver # Kg 133134.384 3,36,82,653 41104.507 98,69,017 174238.891 4,35,51,670 121932.122 1,09,59,493"
+   },
+   {
+    "measure": "zinc_conc_aprmay26",
+    "label": "Zinc concentrate produced in India, Apr–May 2026 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2026",
+    "period_end": "2026-05-31",
+    "value": 289070.042,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 20,
+    "quote": "Zinc Conc. t 152647.493 2,54,60,552 136422.549 2,14,93,305 289070.042 4,69,53,857 283859.786 3,44,78,949"
+   },
+   {
+    "measure": "zinc_conc_aprmay25",
+    "label": "Zinc concentrate produced in India, Apr–May 2025 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2025",
+    "period_end": "2025-05-31",
+    "value": 283859.786,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 20,
+    "quote": "Zinc Conc. t 152647.493 2,54,60,552 136422.549 2,14,93,305 289070.042 4,69,53,857 283859.786 3,44,78,949"
+   },
+   {
+    "measure": "lead_conc_aprmay26",
+    "label": "Lead concentrate produced in India, Apr–May 2026 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2026",
+    "period_end": "2026-05-31",
+    "value": 55114.756,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 20,
+    "quote": "Lead Conc. t 28000.183 32,73,524 27114.573 29,73,429 55114.756 62,46,953 53905.708 49,48,166"
+   },
+   {
+    "measure": "lead_conc_aprmay25",
+    "label": "Lead concentrate produced in India, Apr–May 2025 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2025",
+    "period_end": "2025-05-31",
+    "value": 53905.708,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 20,
+    "quote": "Lead Conc. t 28000.183 32,73,524 27114.573 29,73,429 55114.756 62,46,953 53905.708 49,48,166"
+   },
+   {
+    "measure": "silver_mine_aprmay26",
+    "label": "Silver produced from mines in India, Apr–May 2026 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2026",
+    "period_end": "2026-05-31",
+    "value": 93461.133,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 20,
+    "quote": "Silver Kg 62523.814 1,46,99,557 30937.319 70,31,368 93461.133 2,17,30,925 99735.893 87,62,323"
+   },
+   {
+    "measure": "silver_mine_aprmay25",
+    "label": "Silver produced from mines in India, Apr–May 2025 (IBM, table 3) (read 21 Dec 2026 17:32 IST)",
+    "period": "Apr–May 2025",
+    "period_end": "2025-05-31",
+    "value": 99735.893,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 20,
+    "quote": "Silver Kg 62523.814 1,46,99,557 30937.319 70,31,368 93461.133 2,17,30,925 99735.893 87,62,323"
+   },
+   {
+    "measure": "zinc_conc_value_share_may26",
+    "label": "Zinc concentrate's share of the value of India's mineral production, May 2026 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 12.7,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 11,
+    "quote": "Zinc Conc. accounted for 12.7 % at Rs. 2546 crores."
+   },
+   {
+    "measure": "zinc_conc_value_may26",
+    "label": "Value of zinc concentrate produced in India, May 2026 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 2546,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 11,
+    "quote": "Zinc Conc. accounted for 12.7 % at Rs. 2546 crores."
+   },
+   {
+    "measure": "silver_value_share_may26",
+    "label": "Silver's share of the value of India's mineral production, May 2026 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 7.4,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 11,
+    "quote": "Silver accounted for 7.4 % at Rs. 1470 crores."
+   },
+   {
+    "measure": "silver_value_may26",
+    "label": "Value of silver produced in India, May 2026 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 1470,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 11,
+    "quote": "Silver accounted for 7.4 % at Rs. 1470 crores."
+   },
+   {
+    "measure": "mineral_value_may26",
+    "label": "Value of India's mineral production excluding fuel, atomic and minor minerals, May 2026 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 19981,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 11,
+    "quote": "Rs.19981 crores in May 2026."
+   },
+   {
+    "measure": "rajasthan_value_share_may26",
+    "label": "Rajasthan's share of the value of India's mineral production, May 2026 (IBM highlights) (read 21 Dec 2026 17:32 IST)",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 24.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 11,
+    "quote": "Rajasthan accounted for 24.9 % at Rs. 4968 crores."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 2,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 226903,
+  "total_value_text": "2,26,903",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 45.8,
+  "median_pb": 9.6,
+  "median_roe": 41.9,
+  "median_roce": 47.4,
+  "median_operating_margin": 31.8,
+  "median_sales_cagr": 38.3,
+  "median_profit_cagr": 32.7,
+  "median_return_1y": 16.3,
+  "median_dividend_yield": 1.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 44.1,
+  "with_pe_ttm": 2,
+  "rose_1y": 1,
+  "fell_1y": 1,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 2,
+  "pe_stored_differs": [
+   {
+    "symbol": "513496",
+    "pe_stored": 80.67,
+    "pe_ttm": 77.34,
+    "differs_pct": 4.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    8561.7,
+    10987.3,
+    13553.7,
+    13755.8,
+    15105.8
+   ],
+   "net_profit": [
+    2650.5,
+    3917.0,
+    5033.9,
+    5469.8,
+    6412.1
+   ],
+   "revenue_text": [
+    "8,562",
+    "10,987",
+    "13,554",
+    "13,756",
+    "15,106"
+   ],
+   "net_profit_text": [
+    "2,650",
+    "3,917",
+    "5,034",
+    "5,470",
+    "6,412"
+   ],
+   "revenue_yoy_pct": 76.4,
+   "revenue_qoq_pct": 9.8,
+   "net_profit_yoy_pct": 141.9,
+   "net_profit_qoq_pct": 17.2,
+   "op_margin_pct": [
+    51.9,
+    55.1,
+    56.9,
+    58.5,
+    61.2
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "HINDZINC",
+   "isin": "INE267A01025",
+   "name": "Hindustan Zinc Ltd",
+   "market_cap": 226688.31,
+   "pe": 10.89,
+   "pb": 7.57,
+   "roe": 69.51,
+   "roce": 77.22,
+   "dividend_yield": 2.05,
+   "debt_to_equity": 0.21,
+   "sales_cagr": 8.53,
+   "profit_cagr": 9.48,
+   "operating_margin": 52.07,
+   "return_1y": -5.54,
+   "ret_3m": -4.33,
+   "ret_6m": -4.83,
+   "pct_from_high": 26.77,
+   "sector": "Zinc",
+   "market_cap_text": "2,26,688",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Zinc",
+   "ttm_net_profit": 20830.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.88,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 99.9
+  },
+  {
+   "symbol": "513496",
+   "isin": "INE235U01012",
+   "name": "Sizemasters Technology Ltd",
+   "market_cap": 215.0,
+   "pe": 80.67,
+   "pb": 11.55,
+   "roe": 14.32,
+   "roce": 17.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 68.08,
+   "profit_cagr": 55.89,
+   "operating_margin": 11.53,
+   "return_1y": 38.17,
+   "ret_3m": -38.8,
+   "ret_6m": -39.07,
+   "pct_from_high": 50.23,
+   "sector": "Metals & Mining",
+   "market_cap_text": "215",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Zinc",
+   "ttm_net_profit": 2.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 77.34,
+   "pe_stored_vs_ttm_pct": 4.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "HINDZINC",
+   "name": "Hindustan Zinc Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8549.0,
+    10980.0,
+    13544.0,
+    13747.0,
+    15093.0
+   ],
+   "operating_profit": [
+    4445.0,
+    6054.0,
+    7706.0,
+    8050.0,
+    9248.0
+   ],
+   "net_profit": [
+    2649.0,
+    3916.0,
+    5033.0,
+    5469.0,
+    6412.0
+   ],
+   "other_income": [
+    238.0,
+    293.0,
+    280.0,
+    316.0,
+    374.0
+   ],
+   "total_income": [
+    8787.0,
+    11273.0,
+    13824.0,
+    14063.0,
+    15467.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 76.5,
+   "revenue_qoq_pct": 9.8,
+   "net_profit_yoy_pct": 142.1,
+   "op_margin_pct": [
+    52.0,
+    55.1,
+    56.9,
+    58.6,
+    61.3
+   ],
+   "revenue_text": [
+    "8,549",
+    "10,980",
+    "13,544",
+    "13,747",
+    "15,093"
+   ],
+   "net_profit_text": [
+    "2,649",
+    "3,916",
+    "5,033",
+    "5,469",
+    "6,412"
+   ],
+   "other_income_text": [
+    "238",
+    "293",
+    "280",
+    "316",
+    "374"
+   ],
+   "total_income_text": [
+    "8,787",
+    "11,273",
+    "13,824",
+    "14,063",
+    "15,467"
+   ],
+   "total_income_yoy_pct": 76.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    29440,
+    33272,
+    28932,
+    34083,
+    40844
+   ],
+   "net_profit_yearly": [
+    9629,
+    10511,
+    7759,
+    10353,
+    13832
+   ],
+   "operating_profit_yearly": [
+    16225,
+    16680,
+    13656,
+    17388,
+    22064
+   ],
+   "op_margin_yearly_pct": [
+    55.1,
+    50.1,
+    47.2,
+    51.0,
+    54.0
+   ],
+   "revenue_cagr_4y_pct": 8.5,
+   "ttm_net_profit": 20830.0,
+   "pe_ttm": 10.88
+  },
+  {
+   "symbol": "513496",
+   "name": "Sizemasters Technology Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12.7,
+    7.3,
+    9.7,
+    8.8,
+    12.8
+   ],
+   "operating_profit": [
+    1.9,
+    1.2,
+    1.3,
+    1.2,
+    0.7
+   ],
+   "net_profit": [
+    1.5,
+    1.0,
+    0.9,
+    0.8,
+    0.1
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    12.9,
+    7.5,
+    9.7,
+    8.9,
+    12.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.2,
+   "revenue_qoq_pct": 45.1,
+   "net_profit_yoy_pct": -93.2,
+   "op_margin_pct": [
+    14.9,
+    16.3,
+    13.2,
+    14.2,
+    5.6
+   ],
+   "revenue_text": [
+    "13",
+    "7",
+    "10",
+    "9",
+    "13"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "13",
+    "7",
+    "10",
+    "9",
+    "13"
+   ],
+   "total_income_yoy_pct": -0.4,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13,
+    17,
+    36
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    4
+   ],
+   "operating_profit_yearly": [
+    2,
+    3,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    16.6,
+    16.5,
+    15.5
+   ],
+   "ttm_net_profit": 2.78,
+   "pe_ttm": 77.34
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "2 listed companies; FinLit covers 1, worth ₹2.25 lakh Cr. Hindustan Zinc's revenue rose 77% and profit +142.1% in Jul–Sep 2026, on record output, silver and lower costs. The median stock trades at 11.2× earnings and is up 12% in a year.",
+     "text": "Companies 2 1 with full data Total market value ₹2.25 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +142.1% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 11.2× Companies with a profit Median 1-year move +12.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Hindustan Zinc's profit rose 142% to a record ₹6,412 Cr on record output, higher silver sales and lower costs.",
+     "text": "19 Oct Hindustan Zinc : revenue ₹15,093 Cr (+77%); EBITDA ₹9,285 Cr (+108%), a 62% margin; profit ₹6,412 Cr (+142%). 19 Oct Mined metal 271 kt (+5%), refined metal 264 kt (+7%), silver 173 tonnes (+20%); zinc cost of production i $703 a tonne before royalty (−29%). 19 Oct Silver sales ₹4,111 Cr (+141%); silver gave about 45% of Apr–Sep profit. 20 Nov Steel output, zinc's biggest user through galvanising i , rose 7.3% in October. Office of the Economic Adviser"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "India's zinc, lead and silver producer, Hindustan Zinc, which calls itself the world's largest integrated zinc producer.",
+     "text": "Hindustan Zinc mines zinc-lead ore in Rajasthan and smelts it into zinc, lead and silver. Vedanta owns a majority and the government a minority stake. Zinc is used mostly for galvanising i steel; silver comes with the lead and now earns a large share of profit. FinLit has data only for Hindustan Zinc among the two listed companies here. Who does what Company What it does Hindustan Zinc Zinc, lead and silver (Vedanta group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Hindustan Zinc is the only company here with FinLit data, so the table below sets out its main figures for Jul–Sep 2026.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Zinc, lead and silver Hindustan Zinc ₹2.25 lakh Cr +76.5% ₹6,412 Cr +142.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Hindustan Zinc in numbers Measure Jul–Sep 2026 Change What it shows Reported Revenue ₹15,093 Cr +77% Record quarter 19 Oct EBITDA ₹9,285 Cr (62% margin) +108% Highest ever 19 Oct Profit ₹6,412 Cr +142% Record 19 Oct Refined metal 264 kt +7% Record 19 Oct Silver 173 tonnes +20% Silver sales ₹4,111 Cr, +141% 19 Oct Zinc cost of production i $703 a tonne −29% Before royalty 19 Oct Source: Hindustan Zinc results, Jul–Sep 2026, on NSE ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Refined metal output rose 7% in Jul–Sep 2026, and steel output, zinc's biggest user, rose 7.3% in October.",
+     "text": "Measure Latest Period What it tells you Hindustan Zinc refined metal 264 kt (+7%) Jul–Sep 2026 Supply Silver output 173 tonnes (+20%) Jul–Sep 2026 By-product earnings Steel output, core index i +7.3% Oct 2026 Demand for galvanising Finished steel used 99.4 Mt (+7.5%) Apr–Oct 2026 Steel demand at home Zinc cost of production i $703 a tonne (−29%) Jul–Sep 2026 Margin cushion Sources: Hindustan Zinc, 19 Oct 2026; Office of the Economic Adviser ; Ministry of Steel , 26 Nov 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Hindustan Zinc earns the gap between world metal prices and its low production costs, plus silver. Operating margin was 61.3% against 52.0%.",
+     "text": "Metal prices. Zinc, lead and silver are priced off world prices in dollars. Costs i . Its zinc cost fell 29% to $703 a tonne. Silver. Silver sales rose 141% to ₹4,111 Cr. Rupee. A weaker rupee raises rupee revenue, since prices are set in dollars."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a zinc producer",
+     "lead": "Metal prices and costs set profit; output and silver add to it.",
+     "text": "Check What it tells you Metal prices Revenue per tonne Cost of production i Margin Silver output By-product profit Mined metal Ore supply for the smelters Dividends Cash returned to shareholders Median P/E here is 11.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 27.3% below its high and moved −7.6% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −27.3% Latest price Median 3-month move −7.6% Weekly closes Value-weighted 3 months −7.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can profit stay this high if metal prices fall? Profit rose 142% in Jul–Sep 2026 on higher prices, silver and lower costs.",
+     "text": "Supporting Pressuring Record output Metal prices can fall Cost down 29% Royalty and power costs Silver +20% Rupee movements What would answer it: costs and silver output in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 76.5% and net profit rose 142.1%. Profit grew at 1 of 1; the median company's sales grew 76.5%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +76.5% ₹15,093 Cr combined Operating profit +108.1% Margin 61.3% (was 52.0%) Net profit +142.1% ₹6,412 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Hindustan Zinc ₹15,093 Cr +76.5% +108.1% 61.3% ₹6,412 Cr +142.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Hindustan Zinc is the largest at ₹2.25 lakh Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Hindustan Zinc Zinc, lead and silver (Vedanta group) 2,25,146 11.2× 69.5% +76.5% +12.2% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 2.4% (+1.05 pts in a year) and domestic institutions 4.8% (−0.07 pts); promoters hold 60.7%.",
+     "text": "Foreign institutions 2.4% +1.05 pts in a year Domestic institutions 4.8% −0.07 pts in a year Promoters 60.7% −1.13 pts in a year Company Promoter Change Foreign Change Domestic Change Hindustan Zinc 60.71% −1.13 pts 2.36% +1.05 pts 4.85% −0.07 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Mining leases and royalty are set by law; the government still holds a minority stake.",
+     "text": "Rule What it does Source Mining leases and royalty Under the mines and minerals law. Ministry of Mines Environment Clearances for mines and smelters. Ministry of Environment Government stake The government's minority holding is managed by DIPAM. DIPAM"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A fall in metal prices, silver prices, power costs or a stronger rupee would show first.",
+     "text": "Risk The number that would show it early Zinc and lead prices Revenue per tonne Silver prices By-product profit Power and coal costs Cost of production Rupee Rupee revenue"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 2 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did Hindustan Zinc's profit jump 142%? Record output, higher metal and silver prices and a 29% lower zinc cost. How much silver does it produce? 173 tonnes in Jul–Sep 2026, up 20%; silver gave about 45% of Apr–Sep profit. Who owns Hindustan Zinc? Vedanta owns a majority; the government holds a minority stake."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser : core industries, October 2026 Ministry of Steel : Apr–Oct 2026 Ministry of Mines Hindustan Zinc, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +76.5%, profit +142.1%. Source: FinLit. Output. Refined metal +7%; silver +20%. Source: Hindustan Zinc. Cost. Zinc cost $703 a tonne, −29%. Source: Hindustan Zinc. Steel. October output +7.3%. Source: Office of the Economic Adviser. Valuation. Median P/E 11.2×; median one-year return +12.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +76.5%, operating profit +108.1%, net profit +142.1% on a year earlier, across 1 companies; operating margin 61.3% against 52.0%.",
+     "text": "Revenue ₹15,093 Cr +76.5% YoY Operating profit ₹9,248 Cr +108.1% YoY Operating margin 61.3% was 52.0% Net profit ₹6,412 Cr +142.1% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +9.8% and operating profit +14.9%. FinLit quarterly results data. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 11.2×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Hindustan Zinc 2,25,146 11.2× 7.78× 7.2× 69.5% 77.2% 0.21 54.0% – +12.2% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹40,844 Cr of annual revenue. Hindustan Zinc sells the most (100%).",
+     "text": "Hindustan Zinc dominates Indian primary zinc; imports and recycled zinc are the other sources. Abroad it competes with large miners and smelters. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Hindustan Zinc 40,844 100.0% 13,832 33.9% 77.2% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 142%: metal prices, silver and lower costs drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Metal prices Zinc and lead Revenue +77% Silver By-product Sales +141% Costs i Mining and smelting −29% Steel demand i Galvanising Steel output +7.3%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Hindustan Zinc reported record quarterly revenue, EBITDA and profit.",
+     "text": "Company What management said When Hindustan Zinc Revenue ₹15,093 Cr (+77%); profit ₹6,412 Cr (+142%); zinc cost $703 a tonne; Apr–Sep refined metal a record 524 kt. Results, 19 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 11.2×, median P/B 7.78×, median EV/EBITDA 7.2×. Lowest P/B: Hindustan Zinc (7.78×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Hindustan Zinc 11.2× 7.78× 7.2× 2.06% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 2.4% (+1.05 pts in a year) and domestic institutions 4.8% (−0.07 pts); promoters hold 60.7%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Hindustan Zinc 60.71% −1.13 pts 2.36% +1.05 pts 4.85% −0.07 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Hindustan Zinc holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Hindustan Zinc 2,25,146 100.0% ₹40,844 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.6%; over a year +12.2%, against +12.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Hindustan Zinc −3.1% −7.6% +12.2% −27.3% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Hindustan Zinc ₹2,25,146 Cr Zinc, lead and silver (Vedanta group) Jul–Sep 2026: revenue ₹15,093 Cr ( +76.5% ), operating profit ₹9,248 Cr ( +108.1% ), net profit ₹6,412 Cr ( +142.1% ). P/E 11.2×, ROE 69.5%, debt/equity 0.21, 1 year +12.2% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A fall in metal prices, silver prices, power costs or a stronger rupee would show first.",
+     "text": "Risk Most exposed Why Zinc and lead prices Companies here Revenue per tonne Silver prices Companies here By-product profit Power and coal costs Companies here Cost of production Rupee Companies here Rupee revenue"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Output is at records; metal and silver prices decide how long margins stay this high.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Zinc Steel and galvanising demand Price falls Cost of production Silver Output growth Silver prices Silver sales Lead Batteries Prices Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec production update in early January; results by 14 Feb 2027.",
+     "text": "Early Jan 2027 Oct–Dec production · Hindustan Zinc Output. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did Hindustan Zinc's profit jump 142%? Record output, higher metal and silver prices and a 29% lower zinc cost. How much silver does it produce? 173 tonnes in Jul–Sep 2026, up 20%; silver gave about 45% of Apr–Sep profit. Who owns Hindustan Zinc? Vedanta owns a majority; the government holds a minority stake."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Cost of production What it costs to produce a tonne of metal. Hindustan Zinc quotes it before royalty paid to the government. Galvanising Coating steel with zinc to stop rust; the largest use of zinc."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser : core industries, October 2026 Ministry of Steel : Apr–Oct 2026 Ministry of Mines Hindustan Zinc, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

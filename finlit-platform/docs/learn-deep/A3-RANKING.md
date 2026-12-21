@@ -123,7 +123,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 117 | odd | `A-B-fast-moving-consumer-goods--beverages--breweries-distilleries` | Breweries & Distilleries | sub | 29 | 2,48,044 || deep |
 | 118 | even | `A-B-financial-services--insurance--general-insurance` | General Insurance | sub | 6 | 2,34,556 |  |
 | 119 | odd | `A-B-capital-goods--industrial-products--compressors-pumps-diesel-engines` | Compressors, Pumps & Diesel Engines | sub | 15 | 2,30,086 || deep |
-| 120 | even | `A-B-metals-mining--non-ferrous-metals--zinc` | Zinc | sub | 2 | 2,27,991 |  |
+| 120 | even | `A-B-metals-mining--non-ferrous-metals--zinc` | Zinc | sub | 2 | 2,27,991 | deep |
 | 121 | odd | `A-B-services--transport-services--airline` | Airline | sub | 4 | 2,14,715 || deep |
 | 122 | even | `A-I-financial-services--financial-technology` | Financial Technology (Fintech) | industry | 15 | 2,11,971 |  |
 | 123 | odd | `A-B-textiles--textiles-apparels--other-textile-products` | Other Textile Products | sub | 283 | 2,11,604 || deep |
