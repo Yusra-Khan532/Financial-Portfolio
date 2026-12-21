@@ -81,3 +81,44 @@ async def test_a_report_the_code_says_to_rebuild_comes_before_a_merely_stale_one
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", [top, low])
             await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTY50' AND symbol = 'TCS'")
+
+
+async def test_a_company_attempted_last_night_waits_behind_a_page_built_days_ago(store):  # noqa: F811
+    # C2's rotation (21 Dec 2026): about 20% of the top set had never loaded, some failing every night, and as "never loaded" they went first every
+    # night, so the top pages stayed stale up to 243 h. Never loaded goes first only if never attempted; the rest go oldest first by the later of
+    # their build and their last attempt. A code-driven rebuild already attempted since its report was built also waits its turn.
+    async with FinEdgeClient(make_settings()) as client:
+        await worker.refresh_universe(client, store)
+        await worker.ingest_one(client, store, "RELIANCE")
+    async with store.pool.acquire() as conn:
+        ranked = [r["symbol"] for r in await conn.fetch(f"SELECT symbol FROM ({store.RANKED}) x ORDER BY rn")]
+        old, tried, fresh = "TCS", ranked[-1], ranked[-2]                     # a page built 3 days ago; a missing company tried last night; one never tried
+        body = await conn.fetchval("SELECT body FROM snapshots WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'summary'")
+        cols = [r["column_name"] for r in await conn.fetch("SELECT column_name FROM information_schema.columns WHERE table_name = 'snapshots'")]
+        sel = ", ".join(c for c in cols if c not in ("symbol", "body", "generated_at", "id"))
+        await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", [old, tried, fresh])
+        await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, $2, now() - interval '3 days', {sel} FROM snapshots "  # nosec B608
+                           "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'summary'", old, body)
+        await conn.execute("INSERT INTO ingest_runs (symbol, statement, status, started_at) VALUES ($1, 'consolidated', 'failed', now() - interval '12 hours')",
+                           tried)
+    try:
+        pending = await store.pending_symbols()
+        assert {old, tried, fresh} <= set(pending)                            # all three still selected
+        assert pending.index(fresh) < pending.index(old) < pending.index(tried)
+        # a lender report to rebuild, already attempted (failed) after it was built: no longer first, it waits behind the 3-day-old page
+        lender = json.loads(body)
+        lender["iqInputs"]["lender"] = True
+        lender["meta"].pop("lenderOp", None)
+        async with store.pool.acquire() as conn:
+            await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, $2, now() - interval '1 day', {sel} FROM snapshots "  # nosec B608
+                               "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'summary' ON CONFLICT DO NOTHING", tried, json.dumps(lender))
+        pending = await store.pending_symbols()
+        assert pending.index(old) < pending.index(tried)
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM ingest_runs WHERE symbol = $1", tried)
+        pending = await store.pending_symbols()
+        assert pending.index(tried) < pending.index(old)                      # not yet attempted since its build: first among the rebuilds
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", [old, tried, fresh])
+            await conn.execute("DELETE FROM ingest_runs WHERE symbol = $1", tried)
