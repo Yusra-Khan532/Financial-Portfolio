@@ -28,6 +28,8 @@ def _facts(with_table=True):
     if with_table:
         body = json.loads(json.dumps(_body()).replace("ABCBANK", "HDFCBANK").replace("XYZBANK", "ICICIBANK"))
         f["kpis"] = REP.fact_block(body, "https://finlitventures.com/api/kpi-registry/industry/banks")
+    else:       # an older fact file, from before the registry (main's Banks file carries its kpis block since A13's refresh, #1961)
+        f.pop("kpis", None)
     return f
 
 
