@@ -126,6 +126,11 @@ def fixed(text: str, error: Optional[str], row: Dict[str, Any], engine: Optional
         if not ok():
             score -= 12
             notes.append(why)
+    from .reconcile import unreconciled
+    sums = unreconciled(t)                  # 22 Dec 2026: parts added up that do not match a stated total (the owner's check: UltraTech's capacity)
+    if sums:
+        score -= 15
+        notes.append("figures that do not add up, with no reason given: " + "; ".join(sums[:2]))
     if intent == "HOW" and not refusal and not SITE.search(t):
         score -= 8
         notes.append("no official site named")

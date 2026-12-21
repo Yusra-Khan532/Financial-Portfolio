@@ -123,6 +123,10 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
     from . import notes as working
     if working.found(text):       # task #866: a working note or planning text in the answer ("search timed out", "One last web search ...")
         score -= 50; notes.append("holds a working note or planning text")
+    from .reconcile import unreconciled
+    sums = unreconciled(text)                # 22 Dec 2026: parts added up that do not match a stated total (ask/reconcile.py)
+    if sums:
+        score -= 15; notes.append("figures that do not add up, with no reason given: " + "; ".join(sums[:2]))
     low = text.lower()
     missed = [m for m in must if not re.search(m, low, re.I)]
     if missed:
