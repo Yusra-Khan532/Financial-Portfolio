@@ -410,7 +410,9 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
         await tellme.record_read(conn, ctx.user_id, d["doc_id"], view)
     following = bool(ctx.user_id and await conn.fetchval("SELECT 1 FROM doc_follow WHERE member_id = $1 AND doc_id = $2", ctx.user_id, d["doc_id"]))
-    if view == "full":      # task #890 (A14, step a): a deep report's charts, from the figures FinLit keeps for it, on the sections open to this reader
+    # task #890 (A14, step a): a deep report's charts, from the figures FinLit keeps for it, on the sections open to this reader; its Quick view
+    # carries the Full report's sections (step e, learn/quickview.py), so it carries their charts too
+    if view == "full" or d["doc_id"] in pack.deep_ids():
         from . import charts
         try:
             charts.attach(out["sections"], await charts.for_doc(conn, app, d))
