@@ -54,6 +54,13 @@ IDLE_WINDOW_S = 6 * 3600.0
 # they merged, and quotes had not run since 18 Dec. A due job that has waited longer than its own rhythm plus STARVE_GRACE_H (since its last
 # attempt, or since it was first seen when it never ran) is starved, and gets the next turn before the late jobs, the longest wait first.
 STARVE_GRACE_H = 3.0
+# 20 Dec 2026 (task #899, the coordinator, from the live /api/jobs/status): data-shadow (audit, no time promise, resumable) had not completed since
+# 17 Dec. A job with no time promise gives way to every other: it waits behind each run-alone turn (only light jobs go in the gap), steps aside
+# for a late job waiting for memory, and once running it is stopped for the next run-alone job (yields_to_move). On the 2 GB host a run-alone
+# world job is nearly always waiting, so it never had a turn. Jobs never stop: one that has not completed for NO_PROMISE_DUE_H (since its last
+# success, or since it was first seen) takes the run-alone turn itself and is not asked to give way to a run-alone or late job until it has
+# run. A deploy's drain still stops it (it is resumable and continues after the move).
+NO_PROMISE_DUE_H = 48.0
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -302,7 +309,8 @@ class Supervisor:
             for name in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]:
                 if name != job.name and self.jobs[name].group == job.group:
                     return f"waiting for {name} (one {job.group} job at a time)"
-        late = self._late_memory_wait(plan, now) if yields_to_move(job) else None
+        overdue = self.no_promise_overdue(job, plan.states.get(job.name), now) is not None      # task #899: it has given way for days
+        late = self._late_memory_wait(plan, now) if yields_to_move(job) and not overdue else None
         if late:
             # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
             # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
@@ -322,7 +330,8 @@ class Supervisor:
             # takes the run-alone turn itself, so it is looked at first and starts as soon as the memory frees (or its wait ends). Only the order
             # changes; no job is skipped or weakened, and from the raise's end it falls back by itself (priority_at).
             raised = job.cls == "light" and job.priority_at(now) != job.priority
-            if (most is None or need <= most) and not raised:
+            # Task #899: a job with no time promise that has not completed for NO_PROMISE_DUE_H takes the run-alone turn the same way.
+            if (most is None or need <= most) and not raised and not overdue:
                 self._alone_since.pop(job.name, None)
                 return f"waiting for memory: {int(avail)} MB free, needs about {need} MB"
             # more than this container has had free with no job running: it can never fit beside another job, so it runs alone (never skipped)
@@ -373,6 +382,19 @@ class Supervisor:
             return None
         waited = (now - since).total_seconds() / 3600
         return waited if waited > cls.period_min(job) / 60 + STARVE_GRACE_H else None
+
+    @staticmethod
+    def no_promise_overdue(job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
+        """Hours since a job that gives way (yields_to_move: no time promise, resumable, long) last completed, when that is more than
+        NO_PROMISE_DUE_H (since it was first seen, when it never completed); None otherwise. Counted from the last success, so a run that was
+        stopped does not reset it. Pure: tested."""
+        if st is None or not yields_to_move(job):
+            return None
+        since = st.last_success_at or st.first_seen_at
+        if since is None:
+            return None
+        waited = (now - since).total_seconds() / 3600
+        return waited if waited > NO_PROMISE_DUE_H else None
 
     @staticmethod
     def _in_deadline_hours(job: Job, now: datetime) -> bool:
@@ -467,7 +489,8 @@ class Supervisor:
         else:
             plan.yield_for = alone.name
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
-        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) for r in live):
+        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) 
+                               and not self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) for r in live):
             return []
         return live
 
@@ -531,6 +554,12 @@ class Supervisor:
         # raise lasts: it counts as starved with the longest wait, so no starved job outranks it
         starved.update({n: float("inf") for n, j in self.jobs.items() if j.cls == "light" and verdicts[n].due and n not in self.running
                         and j.priority_at(now) != j.priority})
+        # task #899: a job with no time promise that has not completed for NO_PROMISE_DUE_H counts as starved from its last success, so a stopped
+        # run does not send it to the back
+        for n, j in self.jobs.items():
+            w = self.no_promise_overdue(j, states.get(n), now) if verdicts[n].due and n not in self.running and n not in yields else None
+            if w is not None and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites):
+                starved[n] = max(starved.get(n, 0.0), w)
         plan.starved = sorted(starved, key=lambda n: -starved[n])
         for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
