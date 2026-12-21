@@ -202,12 +202,8 @@ def test_the_fact_builder_reads_guarded_figures_and_names_the_blanks(monkeypatch
     drf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(drf)   # type: ignore[union-attr]
     monkeypatch.setattr(drf.time, "sleep", lambda s: None)
-    answer = {"items": {"KRISHNAGVK": served("KRISHNAGVK"), "MMTC": served("MMTC")}}
-    monkeypatch.setattr(drf, "get", lambda base, path, *a, **k: answer)
-    if hasattr(drf, "fetch_json"):                                   # the script's reader since #2018 (A13), which returns three parts
-        monkeypatch.setattr(drf, "fetch_json", lambda base, path, *a, **k: answer)
+    monkeypatch.setattr(drf, "get", lambda base, path, *a, **k: {"items": {"KRISHNAGVK": served("KRISHNAGVK"), "MMTC": served("MMTC")}})
     fin = drf.fetch_financials("http://x", ["KRISHNAGVK", "MMTC"], [])
-    fin = fin[0] if isinstance(fin, tuple) else fin                  # (financials, failed, not stored) since #2018
     per, rows = drf.q_rows(fin["KRISHNAGVK"])
     assert per[-1] == "Sep 2026" and rows["revenue"][-1] is None and rows["net_profit"][-1] is None
     assert drf.blanked_periods(fin["MMTC"]) == [{"table": "quarterly pl", "period": "Jun 2025", "sameAs": "Jun 2024", "reason": "Same figures as Jun 2024; being checked"}]
