@@ -630,7 +630,7 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
 
 def _total_rows(tbl: List[List[str]]) -> List[str]:
     """A table whose last row is its Total: each plain additive column (counts, ₹ values, shares) adds up to it, within rounding."""
-    if len(tbl) < 3 or not tbl[-1] or not re.match(r"^total\b", tbl[-1][0].strip(), re.I):
+    if len(tbl) < 3 or not tbl[-1] or not re.match(r"^total\s*(?:$|[,(:])", tbl[-1][0].strip(), re.I):    # "Total", "Total, 12 without X"; never "Total assets" (a balance-sheet line)
         return []
     head = [h.lower() for h in tbl[0]]
     body = tbl[1:-1]
