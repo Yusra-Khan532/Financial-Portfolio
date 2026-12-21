@@ -43,6 +43,9 @@ PACE_S = 15.0            # the builder's own pace: at most one call to the live 
 _LAST = [0.0]
 
 
+_SLEEP: List[Any] = [None]    # the wait fetch_json was given, used by `get`'s pace (tests pass their own)
+
+
 def pace(sleep: Any = None, clock: Any = None) -> None:
     """Waits until PACE_S has passed since the builder's last call to the live site (every call, the retries included, goes through here)."""
     sleep, clock = sleep or time.sleep, clock or time.monotonic
@@ -54,7 +57,7 @@ def pace(sleep: Any = None, clock: Any = None) -> None:
 
 def get(base: str, path: str, tries: int = 3) -> Any:
     for i in range(tries):
-        pace()
+        pace(_SLEEP[0])
         try:
             req = urllib.request.Request(base + path, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -186,18 +189,12 @@ def fetch_json(base: str, path: str, tries: int = 3, sleep: Any = None) -> Optio
     broken connection or a reply that is not JSON is a failure, tried again after a wait (a 429: at least RATE_WAIT_S or the server's
     Retry-After; else RETRY_WAIT_S more each try), at most `tries` times, then FetchFailed. Never loosens the callers' own pace."""
     sleep = sleep or time.sleep
+    _SLEEP[0] = sleep
     why = ""
     for i in range(tries):
         wait = RETRY_WAIT_S * (i + 1)
-        pace(sleep)
         try:
-            req = urllib.request.Request(base + path, headers={"User-Agent": UA, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=60) as r:   # nosec B310 - a fixed https base given by the operator
-                raw = r.read()
-            try:
-                return json.loads(raw.decode("utf-8"))
-            except ValueError:
-                why = "a reply that is not JSON"
+            return get(base, path, tries=1)                  # the module's `get` (paced): a runner that wraps it (A3-auto's) is obeyed
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 return None
@@ -205,11 +202,13 @@ def fetch_json(base: str, path: str, tries: int = 3, sleep: Any = None) -> Optio
             if exc.code == 429:
                 try:
                     wait = max(RATE_WAIT_S, float(exc.headers.get("Retry-After") or 0))
-                except (TypeError, ValueError):
+                except (TypeError, ValueError, AttributeError):
                     wait = RATE_WAIT_S
             elif exc.code < 500:
                 raise FetchFailed(why) from None             # a refusal (400, 401, 403): asking again would not change it
-        except Exception as exc:   # noqa: BLE001 - a timeout or a broken connection
+        except ValueError:
+            why = "a reply that is not JSON"
+        except (urllib.error.URLError, OSError) as exc:      # a timeout or a broken connection; anything else (a runner's refusal) goes up
             why = type(exc).__name__
         if i < tries - 1:
             sleep(wait)
@@ -233,7 +232,14 @@ SINGLE_ROUTE = False     # single-company calls (/api/stocks/<symbol>/financials
 
 
 def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: Any = None,
-                     single_route: Optional[bool] = None) -> Tuple[Dict[str, Any], Dict[str, str], Dict[str, str]]:
+                     single_route: Optional[bool] = None) -> Dict[str, Any]:
+    """The stored financials of many companies, as a dict (the shape A3-auto's runner, finlit/world/offload/deep_writer.py, reads): the first
+    part of fetch_financials_all."""
+    return fetch_financials_all(base, symbols, prepare, sleep=sleep, single_route=single_route)[0]
+
+
+def fetch_financials_all(base: str, symbols: List[str], prepare: List[str], sleep: Any = None,
+                         single_route: Optional[bool] = None) -> Tuple[Dict[str, Any], Dict[str, str], Dict[str, str]]:
     """The stored financials (consolidated, as /api/stocks/<symbol>/financials serves them) of many companies: one batch call per 150 (stored
     copies only, nothing prepared); only with --single-route (off: the site's build queue allows 30 single-company calls an hour per address),
     the single route for every company the batch left out, the `prepare` companies (the largest) first.
@@ -500,7 +506,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
 
     # the results of every company worth ₹100 Cr or more (their last four quarters' profit gives the P/E basis of point 4), in full for the largest `top`
     big_syms = [c["symbol"] for c in companies if (c["market_cap"] or 0) >= figures.BIG_CR]
-    fin, failed, not_stored = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)),
+    fin, failed, not_stored = fetch_financials_all(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)),
                                                [c["symbol"] for c in companies[:top]])
     if failed:      # for #789: never a sum or median without a company whose results could not be fetched; the file is not written
         names = {c["symbol"]: c.get("name") or c["symbol"] for c in companies}

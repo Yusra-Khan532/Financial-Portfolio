@@ -99,7 +99,7 @@ def test_a_company_the_batch_left_out_is_asked_once_on_the_single_route(monkeypa
     # the batch holds AAA only; the single route: BBB answers 404 (a real "no results"), DDD answers busy (not stored at build time)
     plan = [{"items": {"AAA": {"quarterly": {"pl": {}}}}}, _http(404), {"status": "busy"}]
     calls = _serve(monkeypatch, facts, plan)
-    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB", "DDD"], [], sleep=waits.append, single_route=True)
+    fin, failed, not_stored = facts.fetch_financials_all("https://x", ["AAA", "BBB", "DDD"], [], sleep=waits.append, single_route=True)
     assert set(fin) == {"AAA"} and failed == {} and set(not_stored) == {"DDD"} and "busy" in not_stored["DDD"]
     assert "BBB" not in not_stored                                                   # a 404 is an answer: no results
     assert [c.rsplit("/", 2)[-2] for c in calls[1:]] == ["BBB", "DDD"] and len(calls) == 3                                   # one call each
@@ -108,11 +108,11 @@ def test_a_company_the_batch_left_out_is_asked_once_on_the_single_route(monkeypa
 def test_a_failed_single_call_is_named_and_a_stored_answer_is_kept(monkeypatch):
     facts = _facts()
     _serve(monkeypatch, facts, [{"items": {}}, {"quarterly": {"pl": {"periods": ["Sep 2026"]}}}, _http(429), _http(429), _http(429)])
-    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "CCC"], ["AAA"], sleep=lambda s: None, single_route=True)
+    fin, failed, not_stored = facts.fetch_financials_all("https://x", ["AAA", "CCC"], ["AAA"], sleep=lambda s: None, single_route=True)
     assert set(fin) == {"AAA"} and set(failed) == {"CCC"} and "429" in failed["CCC"] and not_stored == {}
     # a whole batch that fails, and whose companies then fail one by one too, names every company
     _serve(monkeypatch, facts, [_http(502)])
-    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB"], [], sleep=lambda s: None, single_route=True)
+    fin, failed, not_stored = facts.fetch_financials_all("https://x", ["AAA", "BBB"], [], sleep=lambda s: None, single_route=True)
     assert fin == {} and set(failed) == {"AAA", "BBB"} and "502" in failed["AAA"]
 
 
@@ -143,7 +143,7 @@ def test_the_build_refuses_before_any_sum_when_a_fetch_failed(monkeypatch):
                                                 "basic_industry": "Private Sector Bank"} for r in rows}}
         return {}
     monkeypatch.setattr(facts, "get", fake_get)
-    monkeypatch.setattr(facts, "fetch_financials",
+    monkeypatch.setattr(facts, "fetch_financials_all",
                         lambda base, syms, prep, sleep=None: ({"AAA": {}}, {"NEOGEN": "its results call failed: HTTP 429"}, {}))
     with pytest.raises(facts.FactBuildFailed) as e:
         facts.build("A-I-financial-services--banks", "https://x", 25)
@@ -163,7 +163,7 @@ def test_a_company_not_stored_at_build_time_is_named_in_the_fact_file(monkeypatc
                                                 "basic_industry": "Private Sector Bank"} for r in rows}}
         raise OSError("offline")                                                      # every optional block keeps its reason
     monkeypatch.setattr(facts, "get", fake_get)
-    monkeypatch.setattr(facts, "fetch_financials", lambda base, syms, prep, sleep=None: (
+    monkeypatch.setattr(facts, "fetch_financials_all", lambda base, syms, prep, sleep=None: (
         {"AAA": {}}, {}, {"BIKAJI": "not stored at build time: FinLit's copy of its statements was being prepared (busy)"}))
     f = facts.build("A-I-financial-services--banks", "https://x", 25)
     assert f["results_not_stored"] == [{"symbol": "BIKAJI", "name": "Bikaji Foods",
@@ -194,11 +194,33 @@ def test_by_default_no_single_company_call_is_made_and_the_left_out_are_named(mo
     # the sessions share one address and the site's build queue allows 30 single-company calls an hour (the coordinator, 21 Dec 13:55Z)
     facts = _facts()
     calls = _serve(monkeypatch, facts, [{"items": {"AAA": {"quarterly": {"pl": {}}}}}])
-    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BIKAJI", "DODLA"], ["BIKAJI"], sleep=lambda s: None)
+    fin, failed, not_stored = facts.fetch_financials_all("https://x", ["AAA", "BIKAJI", "DODLA"], ["BIKAJI"], sleep=lambda s: None)
     assert len(calls) == 1 and "/api/batch/" in calls[0]                               # the batch only
     assert set(fin) == {"AAA"} and failed == {} and set(not_stored) == {"BIKAJI", "DODLA"}
     assert "not in FinLit's stored copies" in not_stored["BIKAJI"] and facts.SINGLE_ROUTE is False
     # a failed batch is still a failure, named, never "not stored"
     _serve(monkeypatch, facts, [_http(429)])
-    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA"], [], sleep=lambda s: None)
+    fin, failed, not_stored = facts.fetch_financials_all("https://x", ["AAA"], [], sleep=lambda s: None)
     assert set(failed) == {"AAA"} and not_stored == {}
+
+
+def test_a_runner_that_wraps_get_is_obeyed_and_its_refusal_goes_up_and_fetch_financials_keeps_its_dict_shape():
+    # A3-auto's runner (finlit/world/offload/deep_writer.py polite) replaces the script's `get` with its own paced, refusal-aware one and reads
+    # `fetch_financials` as a dict: every call of the builder goes through that `get`, and a refusal it raises is never retried or swallowed
+    facts = _facts()
+    calls = []
+
+    class Refused(Exception):
+        pass
+
+    def runner_get(base, path, tries=1):
+        calls.append(path)
+        if path.startswith("/api/batch/stocks/financials"):
+            return {"items": {"AAA": {"quarterly": {"pl": {}}}}}
+        raise Refused(path)
+    facts.get = runner_get
+    got = facts.fetch_financials("https://x", ["AAA", "BBB"], ["AAA"])
+    assert got == {"AAA": {"quarterly": {"pl": {}}}} and calls == ["/api/batch/stocks/financials?symbols=AAA,BBB"]
+    with pytest.raises(Refused):
+        facts.fetch_json("https://x", "/api/screener/universe", sleep=lambda s: None)
+    assert calls[-1] == "/api/screener/universe" and calls.count("/api/screener/universe") == 1
