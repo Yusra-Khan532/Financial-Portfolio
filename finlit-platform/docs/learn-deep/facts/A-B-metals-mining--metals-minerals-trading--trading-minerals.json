@@ -1,0 +1,1417 @@
+{
+ "doc_id": "A-B-metals-mining--metals-minerals-trading--trading-minerals",
+ "industry": "Metals & Minerals Trading",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T10:51:14+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Trading - Minerals",
+  "column": "basic_industry",
+  "value": "Trading - Minerals",
+  "industry": "Metals & Minerals Trading",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-metals-mining--metals-minerals-trading--trading-minerals",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "accpl",
+    "name": "Agarwal Coal Corporation Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Minerals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A family-owned importer and trader of non-coking (thermal) coal, the lead company of the Agarwal group, selling mainly to small and medium users in textiles, steel, captive power and ceramics, and providing stevedoring and inland transport.",
+    "aliases": [
+     "Agarwal Coal Corporation",
+     "ACCPL",
+     "Agarwal group"
+    ],
+    "site": null
+   },
+   {
+    "key": "crpl",
+    "name": "Carbon Resources Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Minerals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A maker of calcined petroleum coke, electrically calcined anthracite, carbon paste and ferroalloys that, with its subsidiaries, runs a commodity trading business in anthracite coal, PCI coal, semicoke and manganese ore.",
+    "aliases": [
+     "Carbon Resources",
+     "CRPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "pcbpl",
+    "name": "Phil Coal Benefication Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Minerals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Bilaspur (Chhattisgarh) company that washes, crushes, trades and transports coal bought from South Eastern Coalfields.",
+    "aliases": [
+     "Phil Coal Benefication",
+     "PCBPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "accpl",
+    "measure": "revenue",
+    "label": "Operating income (Agarwal group, combined)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 9962,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "Key Financial Indicators (consolidated)* As on / for the period ended March 31 Unit 2024 2023 Operating income Rs crore 9,962 13,153"
+   },
+   {
+    "company": "accpl",
+    "measure": "revenue",
+    "label": "Operating income (Agarwal group, combined)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 13153,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "Key Financial Indicators (consolidated)* As on / for the period ended March 31 Unit 2024 2023 Operating income Rs crore 9,962 13,153"
+   },
+   {
+    "company": "accpl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Agarwal group, combined)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 336,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "PAT Rs crore 336 506"
+   },
+   {
+    "company": "accpl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Agarwal group, combined)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 506,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "PAT Rs crore 336 506"
+   },
+   {
+    "company": "accpl",
+    "measure": "ebitda_per_tonne",
+    "label": "EBITDA per tonne of coal (Agarwal group)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 213,
+    "unit": "₹ per tonne",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "The group reported earnings before interest, tax, depreciation and amortisation (Ebitda) per tonne of Rs 213 for fiscal 2024 against Rs 618 the previous fiscal."
+   },
+   {
+    "company": "accpl",
+    "measure": "ebitda_per_tonne",
+    "label": "EBITDA per tonne of coal (Agarwal group)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 618,
+    "unit": "₹ per tonne",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "The group reported earnings before interest, tax, depreciation and amortisation (Ebitda) per tonne of Rs 213 for fiscal 2024 against Rs 618 the previous fiscal."
+   },
+   {
+    "company": "accpl",
+    "measure": "revenue",
+    "label": "Operating income of the group's Indian companies, first half",
+    "period": "Apr-Sep 2024",
+    "period_end": "2024-09-30",
+    "value": 5800,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "During the first half of fiscal 2025, the Indian entities of the group reported operating income of around Rs 5,800 crore and profit after tax (PAT) of Rs 155 crore."
+   },
+   {
+    "company": "accpl",
+    "measure": "net_profit",
+    "label": "Profit after tax of the group's Indian companies, first half",
+    "period": "Apr-Sep 2024",
+    "period_end": "2024-09-30",
+    "value": 155,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "During the first half of fiscal 2025, the Indian entities of the group reported operating income of around Rs 5,800 crore and profit after tax (PAT) of Rs 155 crore."
+   },
+   {
+    "company": "accpl",
+    "measure": "market_share_low",
+    "label": "Share of India's imported non-coking coal trade, lower end, as Crisil Ratings states it",
+    "period": "since FY18",
+    "period_end": "2024-03-31",
+    "value": 6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "The Agarwal group is a leading player in the imported non-coking coal trading business in India and has been maintaining its market share of 6- 8 % since fiscal 2018."
+   },
+   {
+    "company": "accpl",
+    "measure": "market_share_high",
+    "label": "Share of India's imported non-coking coal trade, upper end, as Crisil Ratings states it",
+    "period": "since FY18",
+    "period_end": "2024-03-31",
+    "value": 8,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "The Agarwal group is a leading player in the imported non-coking coal trading business in India and has been maintaining its market share of 6- 8 % since fiscal 2018."
+   },
+   {
+    "company": "accpl",
+    "measure": "forex_loss",
+    "label": "Forex loss including hedging cost (Agarwal group)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 47,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "The group incurred a forex loss (including hedging cost) of Rs 47 crore during fiscal 2024 (Rs 176 crore in fiscal 2023)"
+   },
+   {
+    "company": "accpl",
+    "measure": "forex_hedged_share",
+    "label": "Share of forex exposure hedged (Agarwal group)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 81,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "the extent of hedging differs each year (81% for fiscal 2024 and 72% for fiscal 2023)"
+   },
+   {
+    "company": "accpl",
+    "measure": "total_debt",
+    "label": "Total debt (Agarwal group)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1600,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html",
+    "page": null,
+    "quote": "the group has reduced its total debt to around Rs 1,600 crore in fiscal 2024 from Rs 2,592 crore in fiscal 2023."
+   },
+   {
+    "company": "crpl",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3544.0,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html",
+    "page": null,
+    "quote": "Key Financial Indicators As on / for the period ended March 31 2025* 2024 Operating income Rs crore 3544.00 2915.09"
+   },
+   {
+    "company": "crpl",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 2915.09,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html",
+    "page": null,
+    "quote": "Key Financial Indicators As on / for the period ended March 31 2025* 2024 Operating income Rs crore 3544.00 2915.09"
+   },
+   {
+    "company": "crpl",
+    "measure": "trading_revenue",
+    "label": "Revenue from the trading segment",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2900,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html",
+    "page": null,
+    "quote": "The trading segment, where anthracite and pulvarized coal injection (PCI) coal, are the highest traded commodities along with other products such as semicoke and manganese ore, contributed to about Rs 2,900 crore to the topline in fiscal 2025."
+   },
+   {
+    "company": "crpl",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6.4,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html",
+    "page": null,
+    "quote": "earnings before interest, tax, depreciation and amortisation (Ebitda) came down by about 200 basis points in fiscal 2025 to 6.4%."
+   },
+   {
+    "company": "crpl",
+    "measure": "net_worth",
+    "label": "Net worth",
+    "period": "as of 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 1117,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html",
+    "page": null,
+    "quote": "strong networth of Rs 1,117 crore as on March 31, 2025, continues to support the capital structure."
+   },
+   {
+    "company": "crpl",
+    "measure": "gearing",
+    "label": "Gearing (debt to net worth)",
+    "period": "as of 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 1.5,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html",
+    "page": null,
+    "quote": "Gearing was 1.5 times as on March 31, 2025, compared with 1.2 times as on March 31, 2024."
+   },
+   {
+    "company": "crpl",
+    "measure": "gross_current_asset_days",
+    "label": "Gross current assets, days",
+    "period": "as of 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 200,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html",
+    "page": null,
+    "quote": "resulted in gross current assets of 200 days as on March 31, 2025, compared with around 186 days as on March 31, 2024."
+   },
+   {
+    "company": "crpl",
+    "measure": "capacity",
+    "label": "Ferroalloy plant capacity, annualised",
+    "period": "Jan-Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 36000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html",
+    "page": null,
+    "quote": "In the fourth quarter of fiscal 2025, CRPL came up with a ferroalloys plant with annualised capacity of 36,000 MTPA near Durgapur, West Bengal"
+   },
+   {
+    "company": "pcbpl",
+    "measure": "revenue",
+    "label": "Operating income (provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 612.26,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html",
+    "page": null,
+    "quote": "Key Financial Indicators As on / for the period ended March 31 2026* 2025 Operating income Rs crore 612.26 576.59"
+   },
+   {
+    "company": "pcbpl",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 576.59,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html",
+    "page": null,
+    "quote": "Key Financial Indicators As on / for the period ended March 31 2026* 2025 Operating income Rs crore 612.26 576.59"
+   },
+   {
+    "company": "pcbpl",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 106.08,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 106.08 85.01"
+   },
+   {
+    "company": "pcbpl",
+    "measure": "net_profit",
+    "label": "Reported profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 85.01,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 106.08 85.01"
+   },
+   {
+    "company": "pcbpl",
+    "measure": "net_worth",
+    "label": "Net worth",
+    "period": "as of 31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 713.6,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html",
+    "page": null,
+    "quote": "Networth rose to over Rs 713.6 crore as on March 31, 2026"
+   },
+   {
+    "company": "pcbpl",
+    "measure": "gross_current_asset_days",
+    "label": "Gross current assets, days",
+    "period": "as of 31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 177,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html",
+    "page": null,
+    "quote": "Gross current assets stood at 177 days as on March 31, 2026, driven by moderate receivables, advances to South Eastern Coalfields Ltd (SECL) for procurement of coal and large cash and bank balance."
+   },
+   {
+    "company": "pcbpl",
+    "measure": "invested_in_group",
+    "label": "Invested in group companies",
+    "period": "as of 31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 224,
+    "unit": "₹ Cr",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html",
+    "page": null,
+    "quote": "PCBPL had invested Rs 224 crore in group companies by way of equity or preference shares as on March 31, 2026, which is more than 30% of its networth."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 309742,
+  "total_value_text": "3,09,742",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 625.0,
+  "median_pb": 3.1,
+  "median_roe": 1.6,
+  "median_roce": 2.2,
+  "median_operating_margin": 7.0,
+  "median_sales_cagr": 77.1,
+  "median_profit_cagr": 19.0,
+  "median_return_1y": 7.0,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 938.9,
+  "with_pe_ttm": 3,
+  "rose_1y": 2,
+  "fell_1y": 1,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [
+   {
+    "symbol": "514446",
+    "pe_stored": 3175.0,
+    "pe_ttm": 4155.35,
+    "differs_pct": -23.6
+   },
+   {
+    "symbol": "540492",
+    "pe_stored": 625.0,
+    "pe_ttm": 938.86,
+    "differs_pct": -33.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    21285.5,
+    24839.9,
+    32467.4,
+    32944.5,
+    37235.3
+   ],
+   "net_profit": [
+    3200.3,
+    5627.8,
+    -223.2,
+    -1159.4,
+    1493.0
+   ],
+   "revenue_text": [
+    "21,286",
+    "24,840",
+    "32,467",
+    "32,944",
+    "37,235"
+   ],
+   "net_profit_text": [
+    "3,200",
+    "5,628",
+    "−223",
+    "−1,159",
+    "1,493"
+   ],
+   "revenue_yoy_pct": 74.9,
+   "revenue_qoq_pct": 13.0,
+   "net_profit_yoy_pct": -53.3,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    15.5,
+    14.7,
+    11.5,
+    15.2,
+    14.8
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "ADANIENT",
+   "isin": "INE423A01024",
+   "name": "Adani Enterprises Ltd",
+   "market_cap": 306726.47,
+   "pe": 54.33,
+   "pb": 3.15,
+   "roe": 5.86,
+   "roce": 7.33,
+   "dividend_yield": 0.05,
+   "debt_to_equity": 0.99,
+   "sales_cagr": 20.5,
+   "profit_cagr": 58.87,
+   "operating_margin": 10.22,
+   "return_1y": 7.02,
+   "ret_3m": -21.0,
+   "ret_6m": -20.83,
+   "pct_from_high": 30.18,
+   "sector": "Trading - Minerals",
+   "market_cap_text": "3,06,726",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Minerals",
+   "ttm_net_profit": 5738.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.45,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 99.0
+  },
+  {
+   "symbol": "514446",
+   "isin": null,
+   "name": "Ls Industries Ltd",
+   "market_cap": 2742.53,
+   "pe": 3175.0,
+   "pb": 67.55,
+   "roe": 1.64,
+   "roce": 2.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 77.1,
+   "profit_cagr": null,
+   "operating_margin": -4.79,
+   "return_1y": -60.34,
+   "ret_3m": 2.95,
+   "ret_6m": -20.66,
+   "pct_from_high": 76.8,
+   "sector": "Metals & Mining",
+   "market_cap_text": "2,743",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Minerals",
+   "ttm_net_profit": 0.66,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 4155.35,
+   "pe_stored_vs_ttm_pct": -23.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "540492",
+   "isin": "INE594W01042",
+   "name": "Starlineps Enterprises Ltd",
+   "market_cap": 262.88,
+   "pe": 625.0,
+   "pb": 1.59,
+   "roe": 0.17,
+   "roce": 0.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 79.49,
+   "profit_cagr": -20.9,
+   "operating_margin": 7.05,
+   "return_1y": 93.12,
+   "ret_3m": -25.09,
+   "ret_6m": -43.09,
+   "pct_from_high": 57.9,
+   "sector": "Metals & Mining",
+   "market_cap_text": "263",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Minerals",
+   "ttm_net_profit": 0.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 938.86,
+   "pe_stored_vs_ttm_pct": -33.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ARENTERP",
+   "isin": "INE610C01014",
+   "name": "Rajdarshan Industries Ltd",
+   "market_cap": 10.16,
+   "pe": null,
+   "pb": 0.5,
+   "roe": -0.77,
+   "roce": 0.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -14.53,
+   "profit_cagr": null,
+   "operating_margin": 5.6,
+   "return_1y": -36.51,
+   "ret_3m": -11.57,
+   "ret_6m": -22.85,
+   "pct_from_high": 38.34,
+   "sector": "Trading - Minerals",
+   "market_cap_text": "10",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Minerals",
+   "ttm_net_profit": -0.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ADANIENT",
+   "name": "Adani Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    21248.5,
+    24819.6,
+    32439.3,
+    32924.0,
+    37215.6
+   ],
+   "operating_profit": [
+    3306.6,
+    3641.5,
+    3730.8,
+    5019.3,
+    5508.6
+   ],
+   "net_profit": [
+    3198.8,
+    5627.0,
+    -220.7,
+    -1160.2,
+    1492.0
+   ],
+   "other_income": [
+    595.6,
+    655.9,
+    747.8,
+    622.3,
+    807.5
+   ],
+   "total_income": [
+    21844.1,
+    25475.4,
+    33187.1,
+    33546.3,
+    38023.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 75.1,
+   "revenue_qoq_pct": 13.0,
+   "net_profit_yoy_pct": -53.4,
+   "op_margin_pct": [
+    15.6,
+    14.7,
+    11.5,
+    15.2,
+    14.8
+   ],
+   "revenue_text": [
+    "21,249",
+    "24,820",
+    "32,439",
+    "32,924",
+    "37,216"
+   ],
+   "net_profit_text": [
+    "3,199",
+    "5,627",
+    "−221",
+    "−1,160",
+    "1,492"
+   ],
+   "other_income_text": [
+    "596",
+    "656",
+    "748",
+    "622",
+    "807"
+   ],
+   "total_income_text": [
+    "21,844",
+    "25,475",
+    "33,187",
+    "33,546",
+    "38,023"
+   ],
+   "total_income_yoy_pct": 74.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    69420,
+    136978,
+    96421,
+    97895,
+    100469
+   ],
+   "net_profit_yearly": [
+    777,
+    2473,
+    3241,
+    7099,
+    9339
+   ],
+   "operating_profit_yearly": [
+    3713,
+    8828,
+    11377,
+    14252,
+    13989
+   ],
+   "op_margin_yearly_pct": [
+    5.3,
+    6.4,
+    11.8,
+    14.6,
+    13.9
+   ],
+   "revenue_cagr_4y_pct": 9.7,
+   "ttm_net_profit": 5738.12,
+   "pe_ttm": 53.45
+  },
+  {
+   "symbol": "514446",
+   "name": "Ls Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    0.5,
+    1.2,
+    1.1,
+    1.9,
+    1.3
+   ],
+   "operating_profit": [
+    -0.7,
+    -0.7,
+    -0.6,
+    -0.5,
+    -0.4
+   ],
+   "net_profit": [
+    -0.2,
+    -0.2,
+    -0.1,
+    -0.3,
+    1.3
+   ],
+   "other_income": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.6
+   ],
+   "total_income": [
+    0.5,
+    1.7,
+    1.6,
+    2.4,
+    1.9
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 149.0,
+   "revenue_qoq_pct": -33.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -143.1,
+    -61.0,
+    -54.4,
+    -24.5,
+    -33.9
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "1"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "−0",
+    "1"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "0",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_yoy_pct": 264.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "net_profit_yearly": [
+    -2,
+    -9,
+    -3,
+    -21,
+    -1
+   ],
+   "operating_profit_yearly": [
+    -2,
+    -8,
+    -3,
+    -27,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -353.5,
+    -1851.1,
+    -646.7,
+    -9169.0,
+    -49.6
+   ],
+   "revenue_cagr_4y_pct": 77.1,
+   "ttm_net_profit": 0.66,
+   "pe_ttm": 4155.35
+  },
+  {
+   "symbol": "540492",
+   "name": "Starlineps Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    36.9,
+    20.2,
+    28.0,
+    20.2,
+    19.7
+   ],
+   "operating_profit": [
+    2.2,
+    1.0,
+    1.6,
+    0.6,
+    -1.1
+   ],
+   "net_profit": [
+    1.6,
+    0.7,
+    -2.1,
+    0.4,
+    1.2
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    1.2,
+    0.0,
+    3.2
+   ],
+   "total_income": [
+    36.9,
+    20.2,
+    29.3,
+    20.2,
+    22.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -46.6,
+   "revenue_qoq_pct": -2.5,
+   "net_profit_yoy_pct": -20.4,
+   "op_margin_pct": [
+    5.9,
+    4.9,
+    5.7,
+    3.0,
+    -5.4
+   ],
+   "revenue_text": [
+    "37",
+    "20",
+    "28",
+    "20",
+    "20"
+   ],
+   "net_profit_text": [
+    "2",
+    "1",
+    "−2",
+    "0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "3"
+   ],
+   "total_income_text": [
+    "37",
+    "20",
+    "29",
+    "20",
+    "23"
+   ],
+   "total_income_yoy_pct": -38.0,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30,
+    73,
+    98
+   ],
+   "net_profit_yearly": [
+    2,
+    7,
+    1
+   ],
+   "operating_profit_yearly": [
+    null,
+    7,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    10.0,
+    6.1
+   ],
+   "ttm_net_profit": 0.28,
+   "pe_ttm": 938.86
+  },
+  {
+   "symbol": "ARENTERP",
+   "name": "Rajdarshan Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.1,
+    0.1,
+    0.3,
+    0.0
+   ],
+   "operating_profit": [
+    -0.0,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.2
+   ],
+   "net_profit": [
+    -0.1,
+    0.1,
+    -0.4,
+    0.4,
+    -0.2
+   ],
+   "other_income": [
+    -0.0,
+    0.2,
+    -0.1,
+    0.5,
+    0.0
+   ],
+   "total_income": [
+    0.1,
+    0.2,
+    -0.0,
+    0.8,
+    0.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -66.7,
+   "revenue_qoq_pct": -90.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -44.4,
+    -85.7,
+    -90.9,
+    -33.3,
+    -666.7
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "−0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "−0",
+    "0",
+    "−0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_yoy_pct": -66.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    2,
+    2,
+    2,
+    1
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -84.1,
+    -12.1,
+    -12.0,
+    -20.4,
+    -57.9
+   ],
+   "revenue_cagr_4y_pct": 6.7,
+   "ttm_net_profit": -0.16,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "4 listed companies; FinLit covers 1, worth ₹3.36 lakh Cr. Adani Enterprises' revenue rose 75% in Jul–Sep 2026, but its profit fell 53% from a stronger year-ago quarter. The median stock trades at 57.3× earnings and is up 14% in a year.",
+     "text": "Companies 4 1 with full data Total market value ₹3.36 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −53.4% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 57.3× Companies with a profit Median 1-year move +13.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Adani Enterprises' revenue rose 75% on copper, airports and solar, while profit fell 55% from ₹3,304 Cr a year earlier.",
+     "text": "28 Oct Adani Enterprises : revenue ₹37,216 Cr (+75%); EBITDA ₹6,316 Cr (+62%); profit to shareholders ₹1,492 Cr (−55%). 28 Oct Copper sales 80.6 thousand tonnes, 5.8 times a year earlier; solar module sales 1,478 MW (+35%); coal trading i volume −34%. 28 Oct Airports: income ₹3,786 Cr (+20%) and EBITDA ₹1,641 Cr (+55%), though passengers fell 6% to 21.2 million. 20 Nov Coal output rose 23.1% in October. Office of the Economic Adviser"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "A sub-industry that is, in practice, Adani Enterprises: coal trading plus the group's new businesses.",
+     "text": "Adani Enterprises began as a coal trader ( integrated resource management i ) and runs mining services for coal and mineral mines. It also incubates i new businesses: airports, solar modules and wind turbines (Adani New Industries), copper, data centres and roads. NSE classes it under mineral trading because of its coal business; FinLit has data only for it among the four listed companies here. Who does what Company What it does Adani Enterprises Coal trading, airports, solar, copper (Adani group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Adani Enterprises is the only company here with FinLit data, so the table below takes it business by business.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Coal trading and new businesses Adani Enterprises ₹3.36 lakh Cr +75.1% ₹1,492 Cr −53.4% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Business by business Business Jul–Sep 2026 Change What it shows Reported Airports Income ₹3,786 Cr; EBITDA ₹1,641 Cr +20%; +55% Passengers 21.2 million, −6%; cargo +11% 28 Oct Solar and wind (Adani New Industries) Module sales 1,478 MW; income ₹3,669 Cr +35%; +15% EBITDA −7%; module lines now 10 GW 28 Oct Copper Sales 80.6 thousand tonnes 5.8× New smelter ramping up 28 Oct Coal trading i Sales 7.4 million tonnes; handling 6.0 million tonnes −34%; +41% Trading shrinking 28 Oct Mining services Dispatch 10.7 million tonnes +2% Contract mining for mine owners 28 Oct Source: Adani Enterprises, results for Jul–Sep 2026, 28 Oct 2026."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Coal output rose 23.1% in October 2026, while domestic air passengers fell 5.2% from a year earlier.",
+     "text": "Measure Latest Period What it tells you Coal output, core index +23.1% Oct 2026 More domestic coal, less need to import Domestic air passengers 132.96 lakh (−5.2%) Oct 2026 Airport traffic Renewable capacity added 28.78 GW Apr–Oct 2026 Demand for modules and turbines Adani airport passengers 21.2 million (−6%) Jul–Sep 2026 Its own airports Copper sales 80.6 kt (5.8×) Jul–Sep 2026 New smelter output Sources: Office of the Economic Adviser ; DGCA ; CEA data cited by Hitachi Energy India; Adani Enterprises, 28 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Adani Enterprises earns trading margins on coal and fees on mining services, and builds new businesses that need heavy investment. Operating margin was 14.8% against 15.6%.",
+     "text": "Coal trading i . A margin on each tonne bought abroad and delivered in India. Mining services. Fees for running mines for their owners. Airports. Charges set by the airport regulator, plus shops, parking and other income. Manufacturing. Solar modules, wind turbines and copper, which need large spending before they earn."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read Adani Enterprises",
+     "lead": "Read each business separately; the group total mixes very different businesses.",
+     "text": "Check What it tells you EBITDA by business Which parts earn Capital spending How much the new businesses consume Net debt Funding of that spending Profit to shareholders After minority owners and one-offs Coal volumes The shrinking trading business Median P/E here is 57.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 23.4% below its high and moved −18.3% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −23.4% Latest price Median 3-month move −18.3% Weekly closes Value-weighted 3 months −18.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can the new businesses carry profit as coal trading shrinks? EBITDA rose 62% in Jul–Sep 2026, but coal trading volumes fell 34%.",
+     "text": "Supporting Pressuring Copper and airports growing Coal trading −34% Module lines at 10 GW Heavy capital spending Credit rating raised to AA/Stable Profit −55% from a stronger year What would answer it: EBITDA by business and net debt in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 75.1% and net profit fell 53.4%. Profit grew at 0 of 1; the median company's sales grew 75.1%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +75.1% ₹37,216 Cr combined Operating profit +66.6% Margin 14.8% (was 15.6%) Net profit −53.4% ₹1,492 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Adani Enterprises ₹37,216 Cr +75.1% +66.6% 14.8% ₹1,492 Cr −53.4% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Adani Enterprises is the largest at ₹3.36 lakh Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Adani Enterprises Coal trading, airports, solar, copper (Adani group) 3,36,292 57.3× 5.9% +75.1% +13.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 10.7% (−1.14 pts in a year) and domestic institutions 10.6% (+4.09 pts); promoters hold 72.0%.",
+     "text": "Foreign institutions 10.7% −1.14 pts in a year Domestic institutions 10.6% +4.09 pts in a year Promoters 72.0% −2.00 pts in a year Company Promoter Change Foreign Change Domestic Change Adani Enterprises 71.97% −2.00 pts 10.66% −1.14 pts 10.62% +4.09 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Airport charges, coal policy and solar rules shape these businesses.",
+     "text": "Rule What it does Source Airport charges Set for major airports by the regulator. AERA Coal Domestic output and import policy. Ministry of Coal Solar manufacturing ALMM lists for modules and cells. MNRE Mining and copper Mineral and metal policy. Ministry of Mines"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Execution of new businesses, debt, airport traffic and coal demand would show first.",
+     "text": "Risk The number that would show it early New-business execution EBITDA by business Debt Net debt Airport traffic Passengers Coal demand Trading volumes"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 4 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why does NSE call Adani Enterprises a mineral trader? Because of its coal trading business; most of its value now sits in airports and new businesses. Why did profit fall 55%? Profit to shareholders was ₹1,492 Cr against ₹3,304 Cr a year earlier, though EBITDA rose 62%. What else hit Apr–Sep profit? A one-time ₹2,644 Cr OFAC settlement booked in Apr–Jun 2026, which the company leaves out of continuing profit."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser : core industries, October 2026 DGCA : domestic traffic, October 2026 AERA Adani Enterprises, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +75.1%, profit −53.4%. Source: FinLit. Airports. EBITDA +55%. Source: Adani Enterprises. Copper. Sales 5.8 times a year earlier. Source: Adani Enterprises. Coal. October output +23.1%. Source: Office of the Economic Adviser. Valuation. Median P/E 57.3×; median one-year return +13.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +75.1%, operating profit +66.6%, net profit −53.4% on a year earlier, across 1 companies; operating margin 14.8% against 15.6%.",
+     "text": "Revenue ₹37,216 Cr +75.1% YoY Operating profit ₹5,509 Cr +66.6% YoY Operating margin 14.8% was 15.6% Net profit ₹1,492 Cr −53.4% YoY Profit grew at 0 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +13.0% and operating profit +9.7%. FinLit quarterly results data. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 57.3×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Adani Enterprises 3,36,292 57.3× 3.32× 18.7× 5.9% 7.3% 0.99 13.9% 20.5% +13.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹1.00 lakh Cr of annual revenue. Adani Enterprises sells the most (100%).",
+     "text": "Adani Enterprises competes with other coal importers, with GMR Airports in airports, with Waaree and Premier Energies in solar modules, and with Hindalco and Hindustan Copper in copper. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Adani Enterprises 1,00,469 100.0% 9,339 9.3% 7.3% 20.5% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 75%: copper, airports and solar drove it while coal trading shrank.",
+     "text": "Driver What it means for companies here The evidence so far Copper New smelter Sales 5.8× Airports Passengers and charges EBITDA +55% Solar and wind Modules, turbines Module sales +35% Coal trading i Imports Volume −34%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "The company plans ₹35,000–40,000 Cr of capital spending a year for the next couple of years, led by airports, data centres and PVC.",
+     "text": "Company What management said When Adani Enterprises Revenue ₹37,216 Cr (+75%); EBITDA ₹6,316 Cr (+62%); module lines 10 GW after 4.3 GW of TOPCon in September; a 6 GW cell line under construction. Results, 28 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 57.3×, median P/B 3.32×, median EV/EBITDA 18.7×. Lowest P/B: Adani Enterprises (3.32×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Adani Enterprises 57.3× 3.32× 18.7× 0.05% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 10.7% (−1.14 pts in a year) and domestic institutions 10.6% (+4.09 pts); promoters hold 72.0%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Adani Enterprises 71.97% −2.00 pts 10.66% −1.14 pts 10.62% +4.09 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Adani Enterprises holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Adani Enterprises 3,36,292 100.0% ₹1,00,469 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −18.3%; over a year +13.6%, against +13.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Adani Enterprises −7.2% −18.3% +13.6% −23.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Adani Enterprises ₹3,36,292 Cr Coal trading, airports, solar, copper (Adani group) Jul–Sep 2026: revenue ₹37,216 Cr ( +75.1% ), operating profit ₹5,509 Cr ( +66.6% ), net profit ₹1,492 Cr ( −53.4% ). P/E 57.3×, ROE 5.9%, debt/equity 0.99, 1 year +13.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Execution of new businesses, debt, airport traffic and coal demand would show first.",
+     "text": "Risk Most exposed Why New-business execution Companies here EBITDA by business Debt Companies here Net debt Airport traffic Companies here Passengers Coal demand Companies here Trading volumes"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "New businesses are growing fast; coal trading is shrinking and capital spending is heavy.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Airports Charges, non-aero income Passenger slowdown EBITDA Solar and wind ALMM, installations Module oversupply Utilisation Copper Ramp-up Metal prices Volumes Coal trading Domestic coal output Lower imports Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; DGCA traffic data monthly.",
+     "text": "Monthly Domestic air traffic · DGCA Airport passengers. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why does NSE call Adani Enterprises a mineral trader? Because of its coal trading business; most of its value now sits in airports and new businesses. Why did profit fall 55%? Profit to shareholders was ₹1,492 Cr against ₹3,304 Cr a year earlier, though EBITDA rose 62%. What else hit Apr–Sep profit? A one-time ₹2,644 Cr OFAC settlement booked in Apr–Jun 2026, which the company leaves out of continuing profit."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Integrated resource management Adani Enterprises' name for its coal trading: buying coal abroad and delivering it to Indian power plants and factories. Incubation Starting new businesses inside a parent company until they are large enough to stand alone or be listed separately."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser : core industries, October 2026 DGCA : domestic traffic, October 2026 AERA Adani Enterprises, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

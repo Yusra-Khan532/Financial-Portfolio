@@ -655,6 +655,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
     app.include_router(__import__("finlit.screener.trading_api", fromlist=["admin"]).admin)   # /api/admin/screener/not-trading (task #789)
     app.include_router(__import__("finlit.learn.api", fromlist=["admin"]).admin)   # /api/admin/learn/versions: section versions and deep-report figures (task #764)
+    app.include_router(__import__("finlit.unlisted.api", fromlist=["router"]).router)   # /api/unlisted/*: unlisted companies and their reported figures (task #806, FinLit AI A12b)
     app.include_router(__import__("finlit.learn.timemachine", fromlist=["router"]).router)   # /api/learn/versions, /as-of, /changes: the time machine (task #813, D6)
     app.include_router(__import__("finlit.learn.autowrite.api", fromlist=["admin"]).admin)   # /api/admin/learn/deep-auto: the pipeline's deep reports (task #862)
     app.include_router(__import__("finlit.brokerlink", fromlist=["router"]).router)   # /api/me/broker/*: broker import, read-only (task #816, FinLit AI D14; switch broker_link)

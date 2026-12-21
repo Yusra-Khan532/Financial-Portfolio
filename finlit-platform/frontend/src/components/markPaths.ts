@@ -1,6 +1,6 @@
 // Made by scripts/make-logo-900.py from the PNGs attached to task #900 (docs/design/logo-900/source-*.png); do not edit by hand.
 // Task #900 (21 Dec 2026): the FinLit mark, three faces of a prism and the gold growth arrow, as public/brand/finlit-mark-{light,dark}.svg
-// draw it (the dark file has the same shapes in its own colours); markPaths553.test.ts and logo900.test.ts check they still match both files.
+// draw it (the dark file has the same shapes in its own colours); LogoLoader.test.tsx and logo900.test.ts check they still match both files.
 // Used by the loading animation (LogoLoader), the first-load splash (index.html, lib/splash.tsx), the landing page's opening animation and
 // the launch page. It replaces the 6 Dec 2026 pack's mark (task #553) and, before it, the 28 Nov 2026 logo with the walking figure.
 export const MARK_VIEWBOX = "0 0 433 367";

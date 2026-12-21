@@ -38,8 +38,8 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     expect(existsSync(resolve(FE, "public/brand/finlit-ventures-logo.webp"))).toBe(false);
     // task #900: the picture-box logo (.lg-mark, the account pages) is the new lockup, with no background, in each theme
     const css = read("src/styles/finlit.css");
-    expect(css).toContain('url("/brand/finlit-lockup-light.svg?v=900")');
-    expect(css).toMatch(/:root\[data-theme="dark"\] \.lg-mark, footer \.lg-mark \{ background-image: url\("\/brand\/finlit-lockup-dark\.svg\?v=900"\)/);
+    expect(css).toContain('url("/brand/finlit-lockup-light.svg?v=901")');
+    expect(css).toMatch(/:root\[data-theme="dark"\] \.lg-mark, footer \.lg-mark \{ background-image: url\("\/brand\/finlit-lockup-dark\.svg\?v=901"\)/);
     expect(css).not.toMatch(/finlit-ventures-logo/);
   });
 
@@ -71,6 +71,6 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     for (const [s] of Object.values(REC)) expect(starts).toContain(s);         // every tool preview starts on a section
     const total = LEN.reduce((a, b) => a + b, 0) - (LEN.length - 1) * FADE;
     for (const t of ["light", "dark"]) expect(mp4Seconds(resolve(FE, `public/landing/finlit-tour-${t}-720p.mp4`))).toBeCloseTo(total, 1);
-    expect(rec).toContain("finlit-lockup-' + theme + '.svg?v=900");               // task #900: the end card shows the new lockup in either theme
+    expect(rec).toContain("finlit-lockup-' + theme + '.svg?v=901");               // task #900: the end card shows the new lockup in either theme
   });
 });

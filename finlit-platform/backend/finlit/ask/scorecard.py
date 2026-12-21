@@ -687,7 +687,15 @@ async def build(app) -> Dict[str, Any]:
             except Exception:   # noqa: BLE001  the 5c count is one line of the row: a fault leaves it out, never the row
                 log.warning("scorecard: the documents live and fresh count could not be read", exc_info=True)
                 docs = None
-            return coverage_row(*await _coverage(conn), aspects=deep_aspects(), docs=docs)
+            r = coverage_row(*await _coverage(conn), aspects=deep_aspects(), docs=docs)
+        try:                                    # task #806 (A12b): the unlisted companies counted on the same row; never hides the row
+            from ..unlisted.store import coverage as unlisted_coverage, coverage_lines
+            u = await unlisted_coverage(store.pool)
+            r["lines"] = r["lines"] + coverage_lines(u)
+            r["numbers"]["unlisted"] = {k: u[k] for k in ("companies", "figures", "companies_with_figures", "documents", "newest_period_end")}
+        except Exception:
+            log.warning("ai scorecard: the unlisted companies could not be counted", exc_info=True)
+        return r
 
     costs: Dict[str, Any] = {}
 

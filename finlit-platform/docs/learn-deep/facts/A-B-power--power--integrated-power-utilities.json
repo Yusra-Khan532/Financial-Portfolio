@@ -1,0 +1,1802 @@
+{
+ "doc_id": "A-B-power--power--integrated-power-utilities",
+ "industry": "Power",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:03:10+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Integrated Power Utilities",
+  "column": "basic_industry",
+  "value": "Integrated Power Utilities",
+  "industry": "Power",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Integrated%20Power%20Utilities answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-power--power--integrated-power-utilities",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "dvc",
+    "name": "Damodar Valley Corporation",
+    "cin": null,
+    "basic_industry": "Integrated Power Utilities",
+    "ownership": [
+     "government"
+    ],
+    "parent": "A statutory body under the Ministry of Power",
+    "what": "A statutory body under the Ministry of Power and a major integrated power utility in the Eastern Region, whose main functions are the generation, transmission and distribution of electricity.",
+    "aliases": [
+     "DVC",
+     "Damodar Valley"
+    ],
+    "site": null
+   },
+   {
+    "key": "pspcl",
+    "name": "Punjab State Power Corporation Limited",
+    "cin": null,
+    "basic_industry": "Integrated Power Utilities",
+    "ownership": [
+     "government"
+    ],
+    "parent": null,
+    "what": "Punjab's state-sector power utility, whose thermal and hydro plants the Central Electricity Authority monitors under the state sector.",
+    "aliases": [
+     "PSPCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "kseb",
+    "name": "Kerala State Electricity Board Limited",
+    "cin": null,
+    "basic_industry": "Integrated Power Utilities",
+    "ownership": [
+     "government"
+    ],
+    "parent": null,
+    "what": "Kerala's state-sector power utility, whose hydro plants the Central Electricity Authority monitors under the state sector and which commissioned the Thottiyar hydro units in 2024.",
+    "aliases": [
+     "KSEB",
+     "KSEBL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "dvc",
+    "measure": "thermal_capacity_mw",
+    "label": "DVC: thermal capacity monitored by CEA, Nov 2026 (6,540 MW) (read 21 Dec 2026 14:02 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 6540.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-5_2026-NOV.pdf",
+    "page": 1,
+    "quote": "Total DVC 6540.00 44000.00 3444.00 3191.71 2962.69 92.67 107.73 28297.00 27316.48 26343.94 96.53 103.69 72.89 67.78 62.92 73.72 71.33 68.79"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_generation_gwh",
+    "label": "DVC: thermal generation, Apr–Nov 2026 (27,316.48 GWh) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 27316.48,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-5_2026-NOV.pdf",
+    "page": 1,
+    "quote": "Total DVC 6540.00 44000.00 3444.00 3191.71 2962.69 92.67 107.73 28297.00 27316.48 26343.94 96.53 103.69 72.89 67.78 62.92 73.72 71.33 68.79"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_generation_last_year_gwh",
+    "label": "DVC: thermal generation, Apr–Nov 2025 (26,343.94 GWh) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 26343.94,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-5_2026-NOV.pdf",
+    "page": 1,
+    "quote": "Total DVC 6540.00 44000.00 3444.00 3191.71 2962.69 92.67 107.73 28297.00 27316.48 26343.94 96.53 103.69 72.89 67.78 62.92 73.72 71.33 68.79"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_plf",
+    "label": "DVC: thermal plant load factor, Apr–Nov 2026 (71.33%) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 71.33,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-5_2026-NOV.pdf",
+    "page": 1,
+    "quote": "Total DVC 6540.00 44000.00 3444.00 3191.71 2962.69 92.67 107.73 28297.00 27316.48 26343.94 96.53 103.69 72.89 67.78 62.92 73.72 71.33 68.79"
+   },
+   {
+    "company": "dvc",
+    "measure": "hydro_capacity_mw",
+    "label": "DVC: hydro capacity monitored by CEA, Nov 2026 (143.20 MW) (read 21 Dec 2026 14:02 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 143.2,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-8_2026-NOV.pdf",
+    "page": 1,
+    "quote": "Total DVC 143.20 295.00 9.00 8.70 17.96 96.67 48.44 255.00 230.33 292.77 90.33 78.67"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_generation_fy24_mu",
+    "label": "DVC: thermal generation, FY24 (44,128 MU), Ministry of Power annual report 2024-25 (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 44128,
+    "unit": "MU",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 151,
+    "quote": "Thermal Generation (MU) 44128 32525 11675 44200 43700 44200"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_plf_fy24",
+    "label": "DVC: thermal plant load factor, FY24 (76.81%), Ministry of Power annual report 2024-25 (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 76.81,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 151,
+    "quote": "Thermal PLF (%) 76.81 75.35 82.6 77.15 76.27 77.15"
+   },
+   {
+    "company": "dvc",
+    "measure": "ehv_lines_ckm",
+    "label": "DVC: EHV transmission lines (7,118 circuit km), Ministry of Power annual report 2024-25 (read 21 Dec 2026 14:00 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7118,
+    "unit": "circuit km",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 152,
+    "quote": "7118 CKM of EHV transmission lines."
+   },
+   {
+    "company": "dvc",
+    "measure": "capex_apr_dec_2024",
+    "label": "DVC: capital spending, Apr–Dec 2024 (₹1,813 Cr of a ₹3,262 Cr FY25 target) (read 21 Dec 2026 14:00 IST)",
+    "period": "Apr–Dec 2024",
+    "period_end": "2024-12-31",
+    "value": 1813,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 152,
+    "quote": "DVC has achieved 56 % of FY 2024-25 Capex target (i.e. Rs. 1813 Cr. out of Rs. 3262 Cr.) up to December 2024"
+   },
+   {
+    "company": "pspcl",
+    "measure": "thermal_capacity_mw",
+    "label": "PSPCL: thermal capacity monitored by CEA, Nov 2026 (2,300 MW) (read 21 Dec 2026 14:02 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2300.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+    "page": 1,
+    "quote": "PSPCL 2300.00 12800.00 974.00 856.13 1045.09 87.90 81.92 8721.00 7995.95 8670.54 91.69 92.22 58.82 51.70 63.11 64.75 59.37 64.38"
+   },
+   {
+    "company": "pspcl",
+    "measure": "thermal_generation_gwh",
+    "label": "PSPCL: thermal generation, Apr–Nov 2026 (7,995.95 GWh) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 7995.95,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+    "page": 1,
+    "quote": "PSPCL 2300.00 12800.00 974.00 856.13 1045.09 87.90 81.92 8721.00 7995.95 8670.54 91.69 92.22 58.82 51.70 63.11 64.75 59.37 64.38"
+   },
+   {
+    "company": "pspcl",
+    "measure": "thermal_generation_last_year_gwh",
+    "label": "PSPCL: thermal generation, Apr–Nov 2025 (8,670.54 GWh) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 8670.54,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+    "page": 1,
+    "quote": "PSPCL 2300.00 12800.00 974.00 856.13 1045.09 87.90 81.92 8721.00 7995.95 8670.54 91.69 92.22 58.82 51.70 63.11 64.75 59.37 64.38"
+   },
+   {
+    "company": "pspcl",
+    "measure": "thermal_plf",
+    "label": "PSPCL: thermal plant load factor, Apr–Nov 2026 (59.37%) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 59.37,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+    "page": 1,
+    "quote": "PSPCL 2300.00 12800.00 974.00 856.13 1045.09 87.90 81.92 8721.00 7995.95 8670.54 91.69 92.22 58.82 51.70 63.11 64.75 59.37 64.38"
+   },
+   {
+    "company": "pspcl",
+    "measure": "hydro_capacity_mw",
+    "label": "PSPCL: hydro capacity monitored by CEA, Nov 2026 (1,051 MW) (read 21 Dec 2026 14:02 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1051.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+    "page": 1,
+    "quote": "PSPCL 1051.00 3570.00 264.00 193.05 216.41 73.12 89.21 2684.00 2785.48 2803.14 103.78 99.37"
+   },
+   {
+    "company": "pspcl",
+    "measure": "hydro_generation_gwh",
+    "label": "PSPCL: hydro generation, Apr–Nov 2026 (2,785.48 GWh) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2785.48,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+    "page": 1,
+    "quote": "PSPCL 1051.00 3570.00 264.00 193.05 216.41 73.12 89.21 2684.00 2785.48 2803.14 103.78 99.37"
+   },
+   {
+    "company": "pspcl",
+    "measure": "hydro_generation_last_year_gwh",
+    "label": "PSPCL: hydro generation, Apr–Nov 2025 (2,803.14 GWh) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 2803.14,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+    "page": 1,
+    "quote": "PSPCL 1051.00 3570.00 264.00 193.05 216.41 73.12 89.21 2684.00 2785.48 2803.14 103.78 99.37"
+   },
+   {
+    "company": "kseb",
+    "measure": "hydro_capacity_mw",
+    "label": "KSEB: hydro capacity monitored by CEA, Nov 2026 (2,008.15 MW) (read 21 Dec 2026 14:02 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2008.15,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+    "page": 1,
+    "quote": "KSEB 2008.15 7740.00 530.00 249.45 580.37 47.07 42.98 5475.00 3705.83 7049.41 67.69 52.57"
+   },
+   {
+    "company": "kseb",
+    "measure": "hydro_generation_gwh",
+    "label": "KSEB: hydro generation, Apr–Nov 2026 (3,705.83 GWh) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3705.83,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+    "page": 1,
+    "quote": "KSEB 2008.15 7740.00 530.00 249.45 580.37 47.07 42.98 5475.00 3705.83 7049.41 67.69 52.57"
+   },
+   {
+    "company": "kseb",
+    "measure": "hydro_generation_last_year_gwh",
+    "label": "KSEB: hydro generation, Apr–Nov 2025 (7,049.41 GWh) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 7049.41,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+    "page": 1,
+    "quote": "KSEB 2008.15 7740.00 530.00 249.45 580.37 47.07 42.98 5475.00 3705.83 7049.41 67.69 52.57"
+   },
+   {
+    "company": "kseb",
+    "measure": "thottiyar_unit2_mw",
+    "label": "KSEB: Thottiyar hydro Unit-2 commissioned 30 Sep 2024 (30 MW), Ministry of Power annual report 2024-25 (read 21 Dec 2026 14:00 IST)",
+    "period": "30 Sep 2024",
+    "period_end": "2024-09-30",
+    "value": 30,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 187,
+    "quote": "KSEB's Thottiyar HEP Unit-2 of 30 MW has been commissioned on 30.09.2024."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "installed_capacity_all_india",
+    "label": "All-India installed capacity, 30 Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+    "period": "30 Nov 2026",
+    "value": 569346.92,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+   },
+   {
+    "measure": "installed_capacity_private",
+    "label": "Private-sector installed capacity, 30 Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+    "period": "30 Nov 2026",
+    "value": 312150.97,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "17 PVT SECTOR 73092.51 1830.00 5408.50 71.99 80403.00 6001.00 225746.97 0.00 312150.97"
+   },
+   {
+    "measure": "installed_capacity_state",
+    "label": "State-sector installed capacity, 30 Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+    "period": "30 Nov 2026",
+    "value": 130638.03,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "16 STATE SECTOR 77045.00 900.00 6497.60 216.35 84658.96 27524.94 18454.13 0.00 130638.03"
+   },
+   {
+    "measure": "installed_capacity_central",
+    "label": "Central-sector installed capacity, 30 Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+    "period": "30 Nov 2026",
+    "value": 126557.92,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "18 CENTRAL SECTOR 74930.00 3640.00 7237.91 0.00 85807.91 18788.72 13181.29 8780.00 126557.92"
+   },
+   {
+    "measure": "state_thermal_plf",
+    "label": "State-sector thermal plant load factor, Apr–Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 63.35,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+    "page": 1,
+    "quote": "Total STATE 84658.96 467975.00 36701.00 33836.07 27566.64 92.19 122.74 301592.00 295099.31 250961.68 97.85 117.59 65.44 59.25 50.15 66.08 63.35 56.28"
+   },
+   {
+    "measure": "discom_atc_loss_fy24",
+    "label": "Distribution utilities' AT&C loss, FY24 provisional (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 16.73,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 39,
+    "quote": "AT&C Losses (%) 21.91 16.23 15.37 16.73"
+   },
+   {
+    "measure": "discom_atc_loss_fy21",
+    "label": "Distribution utilities' AT&C loss, FY21 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY21",
+    "value": 21.91,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 39,
+    "quote": "AT&C Losses (%) 21.91 16.23 15.37 16.73"
+   },
+   {
+    "measure": "discom_debt_fy24",
+    "label": "Distribution utilities' borrowings, FY24 provisional (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 753257,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 39,
+    "quote": "Borrowings / Total Outstanding Debt (Rs. Crore) 5,76,112 6,14,853 6,84,379 7,53,257"
+   },
+   {
+    "measure": "discom_accumulated_losses_fy24",
+    "label": "Distribution utilities' accumulated losses, FY24 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 692269,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 38,
+    "quote": "The total accumulated losses for the Distribution Utilities as in FY24 is to the tune of Rs. 6,92,269 Cr."
+   },
+   {
+    "measure": "discom_acs_arr_gap_fy21",
+    "label": "Gap between average cost of supply and revenue, FY21 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY21",
+    "value": 0.63,
+    "unit": "₹ per unit",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 39,
+    "quote": "ACS-ARR Gap (Rs./unit) 0.63 0.10 0.46 0.21"
+   },
+   {
+    "measure": "discom_acs_arr_gap_fy24",
+    "label": "Gap between average cost of supply and revenue, FY24 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 0.21,
+    "unit": "₹ per unit",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 38,
+    "quote": "The ACS-ARR Gap has indeed reduced from Rs.0.63 per unit in FY 21 to Rs. 0.21 per unit in FY24"
+   },
+   {
+    "measure": "lps_legacy_dues_paid",
+    "label": "Legacy dues paid by discoms under the late payment surcharge rules, to Dec 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "Dec 2024",
+    "value": 115263,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 38,
+    "quote": "As of December, 2024, DISCOMs had paid ₹1,15,263 crore out of the ₹1,39,947 crore legacy dues"
+   },
+   {
+    "measure": "lps_legacy_dues_total",
+    "label": "Legacy dues under the late payment surcharge rules (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "Dec 2024",
+    "value": 139947,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 38,
+    "quote": "As of December, 2024, DISCOMs had paid ₹1,15,263 crore out of the ₹1,39,947 crore legacy dues"
+   },
+   {
+    "measure": "rdss_gbs",
+    "label": "Revamped Distribution Sector Scheme: central budgetary support (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY22–FY26",
+    "value": 97631,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 34,
+    "quote": "estimated Gross Budgetary Support (GBS) from Central Government of Rs. 97,631 Cr."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 6,
+  "companies_100cr_plus": 6,
+  "total_value_cr": 544683,
+  "total_value_text": "5,44,683",
+  "top5_share_pct": 99.9,
+  "top10_share_pct": 100.0,
+  "median_pe": 21.9,
+  "median_pb": 2.0,
+  "median_roe": 11.0,
+  "median_roce": 8.2,
+  "median_operating_margin": 14.5,
+  "median_sales_cagr": 11.9,
+  "median_profit_cagr": 13.4,
+  "median_return_1y": -16.8,
+  "median_dividend_yield": 0.4,
+  "median_debt_to_equity": 1.0,
+  "median_pe_ttm": 21.9,
+  "with_pe_ttm": 6,
+  "rose_1y": 1,
+  "fell_1y": 5,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 6,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    48577.5,
+    41634.5,
+    43792.8,
+    58093.5,
+    61631.5
+   ],
+   "net_profit": [
+    6935.9,
+    4192.7,
+    6692.5,
+    7398.5,
+    9772.6
+   ],
+   "revenue_text": [
+    "48,578",
+    "41,634",
+    "43,793",
+    "58,094",
+    "61,632"
+   ],
+   "net_profit_text": [
+    "6,936",
+    "4,193",
+    "6,692",
+    "7,398",
+    "9,773"
+   ],
+   "revenue_yoy_pct": 26.9,
+   "revenue_qoq_pct": 6.1,
+   "net_profit_yoy_pct": 40.9,
+   "net_profit_qoq_pct": 32.1,
+   "op_margin_pct": [
+    26.4,
+    25.2,
+    19.4,
+    24.5,
+    23.8
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ADANIPOWER",
+   "isin": "INE814H01029",
+   "name": "Adani Power Ltd",
+   "market_cap": 362841.53,
+   "pe": 19.91,
+   "pb": 4.77,
+   "roe": 23.74,
+   "roce": 17.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.81,
+   "sales_cagr": 15.65,
+   "profit_cagr": 58.82,
+   "operating_margin": 34.8,
+   "return_1y": 34.55,
+   "ret_3m": -7.98,
+   "ret_6m": -17.54,
+   "pct_from_high": 25.97,
+   "sector": "Integrated Power Utilities",
+   "market_cap_text": "3,62,842",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Integrated Power Utilities",
+   "ttm_net_profit": 18221.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.91,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 66.6
+  },
+  {
+   "symbol": "TATAPOWER",
+   "isin": "INE245A01021",
+   "name": "Tata Power Company Ltd",
+   "market_cap": 103385.21,
+   "pe": 23.99,
+   "pb": 2.49,
+   "roe": 10.4,
+   "roce": 7.01,
+   "dividend_yield": 0.77,
+   "debt_to_equity": 1.78,
+   "sales_cagr": 13.97,
+   "profit_cagr": 27.15,
+   "operating_margin": 14.31,
+   "return_1y": -13.87,
+   "ret_3m": -13.83,
+   "ret_6m": -19.84,
+   "pct_from_high": 30.39,
+   "sector": "Integrated Power Utilities",
+   "market_cap_text": "1,03,385",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Integrated Power Utilities",
+   "ttm_net_profit": 4309.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.99,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 19.0
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "isin": "INE813H01021",
+   "name": "Torrent Power Ltd",
+   "market_cap": 57974.1,
+   "pe": 23.96,
+   "pb": 2.79,
+   "roe": 11.52,
+   "roce": 9.87,
+   "dividend_yield": 1.74,
+   "debt_to_equity": 1.1,
+   "sales_cagr": 18.93,
+   "profit_cagr": 13.36,
+   "operating_margin": 14.72,
+   "return_1y": -9.58,
+   "ret_3m": -8.36,
+   "ret_6m": -19.6,
+   "pct_from_high": 36.92,
+   "sector": "Integrated Power Utilities",
+   "market_cap_text": "57,974",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Integrated Power Utilities",
+   "ttm_net_profit": 2420.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.95,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.6
+  },
+  {
+   "symbol": "CESC",
+   "isin": "INE486A01021",
+   "name": "CESC Ltd",
+   "market_cap": 17447.15,
+   "pe": 11.39,
+   "pb": 1.42,
+   "roe": 12.42,
+   "roce": 9.39,
+   "dividend_yield": 4.56,
+   "debt_to_equity": 1.77,
+   "sales_cagr": 9.79,
+   "profit_cagr": 2.99,
+   "operating_margin": 17.03,
+   "return_1y": -19.71,
+   "ret_3m": -5.96,
+   "ret_6m": -22.02,
+   "pct_from_high": 35.61,
+   "sector": "Integrated Power Utilities",
+   "market_cap_text": "17,447",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Integrated Power Utilities",
+   "ttm_net_profit": 1549.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.26,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.2
+  },
+  {
+   "symbol": "RELINFRA",
+   "isin": "INE036A01016",
+   "name": "Reliance Infrastructure Ltd",
+   "market_cap": 2377.01,
+   "pe": 1.55,
+   "pb": 0.13,
+   "roe": 8.31,
+   "roce": -3.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 4.12,
+   "profit_cagr": null,
+   "operating_margin": -3.95,
+   "return_1y": -64.77,
+   "ret_3m": 16.26,
+   "ret_6m": -28.73,
+   "pct_from_high": 66.46,
+   "sector": "Integrated Power Utilities",
+   "market_cap_text": "2,377",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Integrated Power Utilities",
+   "ttm_net_profit": 1534.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1.55,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "DPSCLTD",
+   "isin": "INE360C01024",
+   "name": "DPSC Ltd",
+   "market_cap": 658.28,
+   "pe": 32.14,
+   "pb": 0.73,
+   "roe": 2.24,
+   "roce": -0.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 5.94,
+   "profit_cagr": -13.21,
+   "operating_margin": -0.37,
+   "return_1y": -33.4,
+   "ret_3m": -6.42,
+   "ret_6m": -11.84,
+   "pct_from_high": 38.55,
+   "sector": "Power",
+   "market_cap_text": "658",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Integrated Power Utilities",
+   "ttm_net_profit": 20.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.46,
+   "pe_stored_vs_ttm_pct": -1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ADANIPOWER",
+   "name": "Adani Power Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    13456.8,
+    12451.4,
+    14223.1,
+    18901.9,
+    19438.7
+   ],
+   "operating_profit": [
+    5150.3,
+    4238.1,
+    4732.5,
+    7948.7,
+    8231.3
+   ],
+   "net_profit": [
+    2952.8,
+    2479.6,
+    4017.1,
+    4805.7,
+    6919.4
+   ],
+   "other_income": [
+    851.0,
+    543.3,
+    1766.0,
+    420.4,
+    511.9
+   ],
+   "total_income": [
+    14307.8,
+    12994.7,
+    15989.1,
+    19322.3,
+    19950.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 44.5,
+   "revenue_qoq_pct": 2.8,
+   "net_profit_yoy_pct": 134.3,
+   "op_margin_pct": [
+    38.3,
+    34.0,
+    33.3,
+    42.1,
+    42.3
+   ],
+   "revenue_text": [
+    "13,457",
+    "12,451",
+    "14,223",
+    "18,902",
+    "19,439"
+   ],
+   "net_profit_text": [
+    "2,953",
+    "2,480",
+    "4,017",
+    "4,806",
+    "6,919"
+   ],
+   "other_income_text": [
+    "851",
+    "543",
+    "1,766",
+    "420",
+    "512"
+   ],
+   "total_income_text": [
+    "14,308",
+    "12,995",
+    "15,989",
+    "19,322",
+    "19,951"
+   ],
+   "total_income_yoy_pct": 39.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    27711,
+    38773,
+    50351,
+    56203,
+    54241
+   ],
+   "net_profit_yearly": [
+    4912,
+    10727,
+    20829,
+    12939,
+    12834
+   ],
+   "operating_profit_yearly": [
+    9814,
+    10045,
+    18181,
+    21305,
+    19806
+   ],
+   "op_margin_yearly_pct": [
+    35.4,
+    25.9,
+    36.1,
+    37.9,
+    36.5
+   ],
+   "revenue_cagr_4y_pct": 18.3,
+   "ttm_net_profit": 18221.8,
+   "pe_ttm": 19.91
+  },
+  {
+   "symbol": "TATAPOWER",
+   "name": "Tata Power Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15544.9,
+    13948.4,
+    14900.2,
+    19051.3,
+    19635.9
+   ],
+   "operating_profit": [
+    3301.9,
+    3054.9,
+    2599.2,
+    4013.3,
+    3666.8
+   ],
+   "net_profit": [
+    919.4,
+    772.0,
+    995.9,
+    1175.9,
+    1366.1
+   ],
+   "other_income": [
+    505.4,
+    320.7,
+    555.3,
+    388.4,
+    328.4
+   ],
+   "total_income": [
+    16050.3,
+    14269.1,
+    15455.5,
+    19439.7,
+    19964.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.3,
+   "revenue_qoq_pct": 3.1,
+   "net_profit_yoy_pct": 48.6,
+   "op_margin_pct": [
+    21.2,
+    21.9,
+    17.4,
+    21.1,
+    18.7
+   ],
+   "revenue_text": [
+    "15,545",
+    "13,948",
+    "14,900",
+    "19,051",
+    "19,636"
+   ],
+   "net_profit_text": [
+    "919",
+    "772",
+    "996",
+    "1,176",
+    "1,366"
+   ],
+   "other_income_text": [
+    "505",
+    "321",
+    "555",
+    "388",
+    "328"
+   ],
+   "total_income_text": [
+    "16,050",
+    "14,269",
+    "15,455",
+    "19,440",
+    "19,964"
+   ],
+   "total_income_yoy_pct": 24.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    42816,
+    55109,
+    61449,
+    65478,
+    62429
+   ],
+   "net_profit_yearly": [
+    1741,
+    3336,
+    3696,
+    3971,
+    3747
+   ],
+   "operating_profit_yearly": [
+    7511,
+    7706,
+    10784,
+    13930,
+    13095
+   ],
+   "op_margin_yearly_pct": [
+    17.5,
+    14.0,
+    17.5,
+    21.3,
+    21.0
+   ],
+   "revenue_cagr_4y_pct": 9.9,
+   "ttm_net_profit": 4309.93,
+   "pe_ttm": 23.99
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "name": "Torrent Power Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7876.0,
+    6777.9,
+    6406.1,
+    8124.1,
+    9801.6
+   ],
+   "operating_profit": [
+    1505.8,
+    1403.1,
+    1149.3,
+    1537.9,
+    1738.4
+   ],
+   "net_profit": [
+    723.7,
+    643.1,
+    318.2,
+    638.9,
+    820.2
+   ],
+   "other_income": [
+    77.9,
+    69.2,
+    70.9,
+    80.7,
+    249.2
+   ],
+   "total_income": [
+    7953.9,
+    6847.0,
+    6476.9,
+    8204.8,
+    10050.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.4,
+   "revenue_qoq_pct": 20.6,
+   "net_profit_yoy_pct": 13.3,
+   "op_margin_pct": [
+    19.1,
+    20.7,
+    17.9,
+    18.9,
+    17.7
+   ],
+   "revenue_text": [
+    "7,876",
+    "6,778",
+    "6,406",
+    "8,124",
+    "9,802"
+   ],
+   "net_profit_text": [
+    "724",
+    "643",
+    "318",
+    "639",
+    "820"
+   ],
+   "other_income_text": [
+    "78",
+    "69",
+    "71",
+    "81",
+    "249"
+   ],
+   "total_income_text": [
+    "7,954",
+    "6,847",
+    "6,477",
+    "8,205",
+    "10,051"
+   ],
+   "total_income_yoy_pct": 26.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14258,
+    25694,
+    27183,
+    29165,
+    28966
+   ],
+   "net_profit_yearly": [
+    454,
+    2117,
+    1833,
+    2988,
+    2416
+   ],
+   "operating_profit_yearly": [
+    3591,
+    4759,
+    4559,
+    5307,
+    5541
+   ],
+   "op_margin_yearly_pct": [
+    25.2,
+    18.5,
+    16.8,
+    18.2,
+    19.1
+   ],
+   "revenue_cagr_4y_pct": 19.4,
+   "ttm_net_profit": 2420.32,
+   "pe_ttm": 23.95
+  },
+  {
+   "symbol": "CESC",
+   "name": "CESC Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5267.0,
+    4005.0,
+    4096.0,
+    5485.0,
+    5607.0
+   ],
+   "operating_profit": [
+    1061.0,
+    779.0,
+    743.0,
+    895.0,
+    1039.0
+   ],
+   "net_profit": [
+    425.0,
+    285.0,
+    439.0,
+    402.0,
+    423.0
+   ],
+   "other_income": [
+    152.0,
+    257.0,
+    531.0,
+    254.0,
+    178.0
+   ],
+   "total_income": [
+    5419.0,
+    4262.0,
+    4627.0,
+    5739.0,
+    5785.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.5,
+   "revenue_qoq_pct": 2.2,
+   "net_profit_yoy_pct": -0.5,
+   "op_margin_pct": [
+    20.1,
+    19.5,
+    18.1,
+    16.3,
+    18.5
+   ],
+   "revenue_text": [
+    "5,267",
+    "4,005",
+    "4,096",
+    "5,485",
+    "5,607"
+   ],
+   "net_profit_text": [
+    "425",
+    "285",
+    "439",
+    "402",
+    "423"
+   ],
+   "other_income_text": [
+    "152",
+    "257",
+    "531",
+    "254",
+    "178"
+   ],
+   "total_income_text": [
+    "5,419",
+    "4,262",
+    "4,627",
+    "5,739",
+    "5,785"
+   ],
+   "total_income_yoy_pct": 6.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12544,
+    14246,
+    15293,
+    17001,
+    18570
+   ],
+   "net_profit_yearly": [
+    1359,
+    1343,
+    1376,
+    1369,
+    1542
+   ],
+   "operating_profit_yearly": [
+    2917,
+    2149,
+    2126,
+    2689,
+    3447
+   ],
+   "op_margin_yearly_pct": [
+    23.3,
+    15.1,
+    13.9,
+    15.8,
+    18.6
+   ],
+   "revenue_cagr_4y_pct": 10.3,
+   "ttm_net_profit": 1549.0,
+   "pe_ttm": 11.26
+  },
+  {
+   "symbol": "RELINFRA",
+   "name": "Reliance Infrastructure Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6234.9,
+    4296.5,
+    4001.3,
+    6344.3,
+    6953.6
+   ],
+   "operating_profit": [
+    1774.9,
+    1036.1,
+    -721.0,
+    -153.4,
+    0.1
+   ],
+   "net_profit": [
+    1911.2,
+    11.1,
+    918.1,
+    371.8,
+    233.9
+   ],
+   "other_income": [
+    74.6,
+    66.1,
+    153.1,
+    64.2,
+    89.7
+   ],
+   "total_income": [
+    6309.5,
+    4362.6,
+    4154.3,
+    6408.4,
+    7043.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.5,
+   "revenue_qoq_pct": 9.6,
+   "net_profit_yoy_pct": -87.8,
+   "op_margin_pct": [
+    28.5,
+    24.1,
+    -18.0,
+    -2.4,
+    0.0
+   ],
+   "revenue_text": [
+    "6,235",
+    "4,297",
+    "4,001",
+    "6,344",
+    "6,954"
+   ],
+   "net_profit_text": [
+    "1,911",
+    "11",
+    "918",
+    "372",
+    "234"
+   ],
+   "other_income_text": [
+    "75",
+    "66",
+    "153",
+    "64",
+    "90"
+   ],
+   "total_income_text": [
+    "6,309",
+    "4,363",
+    "4,154",
+    "6,408",
+    "7,043"
+   ],
+   "total_income_yoy_pct": 11.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    18411,
+    20646,
+    22067,
+    23592,
+    20441
+   ],
+   "net_profit_yearly": [
+    -938,
+    -3221,
+    -1609,
+    4938,
+    2900
+   ],
+   "operating_profit_yearly": [
+    1828,
+    1219,
+    2051,
+    3756,
+    1004
+   ],
+   "op_margin_yearly_pct": [
+    9.9,
+    5.9,
+    9.3,
+    15.9,
+    4.9
+   ],
+   "revenue_cagr_4y_pct": 2.6,
+   "ttm_net_profit": 1534.9,
+   "pe_ttm": 1.55
+  },
+  {
+   "symbol": "DPSCLTD",
+   "name": "DPSC Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    197.9,
+    155.3,
+    166.1,
+    186.9,
+    194.7
+   ],
+   "operating_profit": [
+    6.8,
+    -6.3,
+    -2.8,
+    10.2,
+    19.9
+   ],
+   "net_profit": [
+    3.8,
+    1.9,
+    4.2,
+    4.2,
+    10.0
+   ],
+   "other_income": [
+    3.3,
+    4.2,
+    4.9,
+    1.3,
+    1.5
+   ],
+   "total_income": [
+    201.2,
+    159.5,
+    171.0,
+    188.2,
+    196.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -1.6,
+   "revenue_qoq_pct": 4.2,
+   "net_profit_yoy_pct": 164.0,
+   "op_margin_pct": [
+    3.4,
+    -4.1,
+    -1.7,
+    5.5,
+    10.2
+   ],
+   "revenue_text": [
+    "198",
+    "155",
+    "166",
+    "187",
+    "195"
+   ],
+   "net_profit_text": [
+    "4",
+    "2",
+    "4",
+    "4",
+    "10"
+   ],
+   "other_income_text": [
+    "3",
+    "4",
+    "5",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "201",
+    "160",
+    "171",
+    "188",
+    "196"
+   ],
+   "total_income_yoy_pct": -2.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    632,
+    692,
+    666,
+    652,
+    683
+   ],
+   "net_profit_yearly": [
+    15,
+    16,
+    17,
+    7,
+    13
+   ],
+   "operating_profit_yearly": [
+    60,
+    62,
+    59,
+    -40,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    9.4,
+    9.0,
+    8.8,
+    -6.1,
+    0.5
+   ],
+   "revenue_cagr_4y_pct": 1.9,
+   "ttm_net_profit": 20.28,
+   "pe_ttm": 32.46
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "6 listed companies, worth ₹5.44 lakh Cr. Revenue rose 29% in Jul–Sep 2026 and profit +89.8% (+26.2% without Adani Power, whose profit included ₹2,422 Cr for earlier periods); the median stock trades at 22.0× earnings and is down 11% in a year.",
+     "text": "Companies 6 4 with full data Total market value ₹5.44 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +89.8% 4 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 22.0× Companies with a profit Median 1-year move −11.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit for the group rose about 90%, but most of the jump is Adani Power, including income for earlier years; without it profit rose 26%.",
+     "text": "23 Oct Adani Power : profit ₹7,019 Cr (+142%), including ₹2,422 Cr of prior-period income i after energy charges in some contracts were revised; PLF i 70.1% against 62.8%. 11 Nov Tata Power : record profit ₹1,652 Cr (+33%); before one-time items ₹1,521 Cr (+22%); 426 MWp of rooftop solar installed in the quarter. 4 Nov Torrent Power : revenue ₹9,801 Cr (+24%); profit ₹838 Cr (+13%), with the Nabha plant now in the group. 1 Dec Power use in November 136.54 billion units (+11%); peak demand 235.56 GW. Ministry of Power"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that generate power and also distribute it to customers, or own transmission, solar factories and renewable projects.",
+     "text": "Adani Power runs coal plants that sell under long contracts. Tata Power generates, holds distribution licences i in Mumbai, Delhi and Odisha, and makes solar cells and modules. Torrent Power supplies Ahmedabad, Surat and other cities and builds renewables; CESC supplies Kolkata and is adding renewable capacity through Purvah Green. Who does what Company What it does Adani Power Largest private coal generator Tata Power Company Generation, distribution, solar manufacturing (Tata group) Torrent Power Distribution in Gujarat and other cities; generation CESC Kolkata distribution and generation (RPSG group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Coal generation Adani Power ₹3.63 lakh Cr +44.5% ₹6,919 Cr +134.3% Generation, distribution and renewables Tata Power Company , Torrent Power , CESC ₹1.81 lakh Cr +22.2% ₹2,609 Cr +26.2% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Utility by utility Company Revenue, Jul–Sep 2026 Profit Operations Reported Adani Power ₹17,528 Cr continuing, +28.5% ₹7,019 Cr, +142% (₹2,422 Cr prior-period) PLF 70.1% (62.8%); 18,150 MW; tariff ₹6.4 a unit (+12.7%) 23 Oct Tata Power ₹19,886 Cr, +26% ₹1,652 Cr, +33% (₹1,521 Cr before one-time items) Rooftop 5.12 GWp installed; 1 GW of modules made 11 Nov Torrent Power ₹9,801 Cr, +24% ₹838 Cr, +13% Distribution and renewables; Nabha plant added 4 Nov CESC ₹5,686 Cr, +6% −0.5% (FinLit) EBITDA flat at ₹1,217 Cr; new wind and round-the-clock awards Nov Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. Brackets: a year earlier."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Power use rose 11% in November 2026 and coal plants across India ran at a 70.37% PLF in Apr–Sep.",
+     "text": "Measure Latest Period What it tells you Power use 136.54 BU (+11%) Nov 2026 Demand growth Peak demand 235.56 GW Nov 2026 215.55 GW a year earlier Coal PLF, all India i 70.37% Apr–Sep 2026 66.02% a year earlier Exchange price ₹4.09 a unit Nov 2026 ₹6.66 in October Thermal under construction 39,545 MW 2026 New coal plants Sources: Ministry of Power ; CEA (via NTPC, 31 Oct 2026); IEX ; PIB ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Utilities earn on generation contracts, regulated distribution returns, and newer businesses such as solar manufacturing. Operating margin was 26.9% against 26.1%.",
+     "text": "Generation. Capacity and energy charges under long contracts; a higher PLF i earns more. Distribution. A regulated return on the network in each licence i area. Renewables and storage. Fixed tariffs for 25 years on new projects. Manufacturing and rooftop solar. Tata Power makes cells and modules and installs rooftop systems."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an integrated utility",
+     "lead": "Separate one-off income from running profit, then read plant use, distribution losses and capacity added.",
+     "text": "Check What it tells you Prior-period income i One-off; strip it out PLF i How hard plants run Distribution losses Efficiency of the network Capacity under construction Growth Debt Cost of building Median P/E here is 22.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 4 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 32.4% below its high and moved −10.7% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 0 of 4 11 Dec 2026 Within 10% of 52-week high 0 of 4 11 Dec 2026 Median from 52-week high −32.4% Latest price Median 3-month move −10.7% Weekly closes Value-weighted 3 months −10.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Part of the profit will not repeat: group profit rose 89.8%, but 26% without Adani Power's one-off income.",
+     "text": "Supporting Pressuring Demand +11% in November Prior-period income will not recur Coal plants running harder Exchange prices fell back in November Rooftop and storage growth High capex and debt What would answer it: running profit, without one-off items, in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 29.3% and net profit rose 89.8%. Profit grew at 3 of 4; the median company's sales grew 25.4%.",
+     "text": "Companies reported 4 of 4 Jul–Sep 2026 Revenue +29.3% ₹54,483 Cr combined Operating profit +33.2% Margin 26.9% (was 26.1%) Net profit +89.8% ₹9,529 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Adani Power ₹19,439 Cr +44.5% +59.8% 42.4% ₹6,919 Cr +134.3% Tata Power Company ₹19,636 Cr +26.3% +11.1% 18.7% ₹1,366 Cr +48.6% Torrent Power ₹9,802 Cr +24.4% +15.4% 17.7% ₹820 Cr +13.3% CESC ₹5,607 Cr +6.5% −2.1% 18.5% ₹423 Cr −0.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. Adani Power's profit includes ₹2,422 Cr booked for earlier periods; the lead gives totals with and without the company."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Adani Power is the largest at ₹3.63 lakh Cr, 67% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Adani Power Largest private coal generator 3,62,938 19.6× 23.7% +44.5% +34.6% Tata Power Company Generation, distribution, solar manufacturing (Tata group) 1,04,504 24.4× 10.4% +26.3% −12.6% Torrent Power Distribution in Gujarat and other cities 59,612 24.3× 11.5% +24.4% −10.3% CESC Kolkata distribution and generation (RPSG group) 16,568 10.6× 12.4% +6.5% −25.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 10.6% (−0.38 pts in a year) and domestic institutions 9.8% (+1.59 pts); promoters hold 66.2%.",
+     "text": "Foreign institutions 10.6% −0.38 pts in a year Domestic institutions 9.8% +1.59 pts in a year Promoters 66.2% 0.00 pts in a year Over the year, domestic institutions added most at Tata Power Company (+1.82 pts). Company Promoter Change Foreign Change Domestic Change Adani Power 74.96% 0.00 pts 11.03% −0.50 pts 4.47% +1.78 pts Tata Power Company 46.86% 0.00 pts 10.13% −0.06 pts 18.48% +1.82 pts Torrent Power 51.09% 0.00 pts 8.36% −0.45 pts 22.80% +0.64 pts CESC 52.11% 0.00 pts 11.49% +0.41 pts 24.94% −0.71 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 4 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "State regulators set distribution tariffs; central rules govern payments and new coal capacity.",
+     "text": "Rule What it does Source Late payment surcharge rules Push distribution companies to clear dues on time. Ministry of Power Thermal expansion 39,545 MW of coal plants under construction. PIB Renewable tenders SECI's wind, solar and round-the-clock power auctions. MNRE Renewable targets National non-fossil capacity goals. MNRE"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Tariff revisions, payment delays and coal costs would show first.",
+     "text": "Risk The number that would show it early One-off income Prior-period items Payment delays Receivables Coal costs Fuel cost per unit Debt Interest cost"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 6 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did Adani Power's profit jump 142%? Higher sales and plant use, plus ₹2,422 Cr booked for earlier periods after energy charges were revised. Who distributes power in cities? Tata Power (Mumbai, Delhi, Odisha), Torrent Power (Ahmedabad, Surat and others) and CESC (Kolkata). What is PLF? How much a plant produced against its maximum; Adani Power's was 70.1%."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Power : November 2026 demand CEA IEX PIB Company results for Jul–Sep 2026: Adani Power, Tata Power, Torrent Power, CESC FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +29.3%, profit +89.8%. Source: FinLit. One-off. Adani Power ₹2,422 Cr prior-period. Source: Adani Power. Demand. Power use +11% in November. Source: Ministry of Power. Rooftop. Tata Power 5.12 GWp. Source: Tata Power. Valuation. Median P/E 22.0×; median one-year return −11.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +29.3%, operating profit +33.2%, net profit +89.8% on a year earlier, across 4 companies; operating margin 26.9% against 26.1%.",
+     "text": "Revenue ₹54,483 Cr +29.3% YoY Operating profit ₹14,676 Cr +33.2% YoY Operating margin 26.9% was 26.1% Net profit ₹9,529 Cr +89.8% YoY Profit grew at 3 of 4 Year on year In a loss 0 of 4 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +5.7% and operating profit +1.9%. FinLit quarterly results data. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 10.4% to 23.7%, median 12.0%; median P/E 22.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Adani Power 3,62,938 19.6× 4.67× 14.6× 23.7% 17.2% 0.81 36.5% 15.7% +34.6% Tata Power Company 1,04,504 24.4× 2.53× 11.4× 10.4% 7.0% 1.78 21.0% 14.0% −12.6% Torrent Power 59,612 24.3× 2.80× 11.5× 11.5% 9.9% 1.10 19.1% 18.9% −10.3% CESC 16,568 10.6× 1.32× 7.2× 12.4% 9.4% 1.77 18.6% 9.8% −25.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹1.64 lakh Cr of annual revenue. Tata Power Company sells the most (38%).",
+     "text": "Adani Power is the largest private coal generator; Tata Power has the widest spread of businesses; Torrent Power and CESC lead city distribution. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Tata Power Company 62,429 38.0% 3,747 6.0% 7.0% 14.0% Adani Power 54,241 33.0% 12,834 23.7% 17.2% 15.7% Torrent Power 28,966 17.6% 2,416 8.3% 9.9% 18.9% CESC 18,570 11.3% 1,542 8.3% 9.4% 9.8% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 4 companies with a figure hold more cash than debt; median debt is 1.44× equity. Most stretched: Tata Power Company, with net debt 5.1× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Adani Power 0.81× 2.7× 17.2% 23.7% Tata Power Company 1.78× 5.1× 7.0% 10.4% Torrent Power 1.10× 2.3× 9.9% 11.5% CESC 1.77× 5.0× 9.4% 12.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Power use rose 11% in November: demand, plant use and renewables drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Demand More units sold November +11% Plant use Coal plants run harder Adani Power PLF 70.1% Rooftop solar New business Tata Power 426 MWp in a quarter City distribution Steady returns Torrent, CESC, Tata Power"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Adani Power won a 1,320 MW contract; Tata Power's profit before one-time items rose 22%.",
+     "text": "Company What management said When Adani Power Letter of award for 1,320 MW of coal capacity from Uttarakhand under a 25-year agreement. Results, 23 Oct 2026 Tata Power Made 0.9 GW of cells and 1 GW of modules; EBITDA ₹4,245 Cr (+5%). Results, 11 Nov 2026 CESC Purvah Green won awards for 175 MW of wind and 70 MW of round-the-clock power from SECI. Investor update, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 22.0×, median P/B 2.67×, median EV/EBITDA 11.5×. Lowest P/B: CESC (1.32×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Adani Power 19.6× 4.67× 14.6× 0.00% Tata Power Company 24.4× 2.53× 11.4× 0.76% Torrent Power 24.3× 2.80× 11.5× 1.69% CESC 10.6× 1.32× 7.2× 4.80% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 10.6% (−0.38 pts in a year) and domestic institutions 9.8% (+1.59 pts); promoters hold 66.2%.",
+     "text": "Over the year, domestic institutions added most at Tata Power Company (+1.82 pts). Company Promoter Change Foreign Change Domestic Change Adani Power 74.96% 0.00 pts 11.03% −0.50 pts 4.47% +1.78 pts Tata Power Company 46.86% 0.00 pts 10.13% −0.06 pts 18.48% +1.82 pts Torrent Power 51.09% 0.00 pts 8.36% −0.45 pts 22.80% +0.64 pts CESC 52.11% 0.00 pts 11.49% +0.41 pts 24.94% −0.71 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Adani Power holds 67% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Adani Power 3,62,938 66.8% ₹54,241 Cr Tata Power Company 1,04,504 19.2% ₹62,429 Cr Torrent Power 59,612 11.0% ₹28,966 Cr CESC 16,568 3.0% ₹18,570 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −10.7%; over a year −11.4%, against +18.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Adani Power −7.7% −11.0% +34.6% −25.9% Tata Power Company −7.4% −10.5% −12.6% −29.6% Torrent Power −5.5% −10.2% −10.3% −35.1% CESC −4.3% −13.7% −25.9% −38.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Adani Power ₹3,62,938 Cr Largest private coal generator Jul–Sep 2026: revenue ₹19,439 Cr ( +44.5% ), operating profit ₹8,231 Cr ( +59.8% ), net profit ₹6,919 Cr ( +134.3% ). P/E 19.6×, ROE 23.7%, debt/equity 0.81, 1 year +34.6% . Open the company report Tata Power Company ₹1,04,504 Cr Generation, distribution, solar manufacturing (Tata group) Jul–Sep 2026: revenue ₹19,636 Cr ( +26.3% ), operating profit ₹3,667 Cr ( +11.1% ), net profit ₹1,366 Cr ( +48.6% ). P/E 24.4×, ROE 10.4%, debt/equity 1.78, 1 year −12.6% . Open the company report Torrent Power ₹59,612 Cr Distribution in Gujarat and other cities; generation Jul–Sep 2026: revenue ₹9,802 Cr ( +24.4% ), operating profit ₹1,738 Cr ( +15.4% ), net profit ₹820 Cr ( +13.3% ). P/E 24.3×, ROE 11.5%, debt/equity 1.10, 1 year −10.3% . Open the company report CESC ₹16,568 Cr Kolkata distribution and generation (RPSG group) Jul–Sep 2026: revenue ₹5,607 Cr ( +6.5% ), operating profit ₹1,039 Cr ( −2.1% ), net profit ₹423 Cr ( −0.5% ). P/E 10.6×, ROE 12.4%, debt/equity 1.77, 1 year −25.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Tariff revisions, payment delays and coal costs would show first.",
+     "text": "Risk Most exposed Why One-off income Companies here Prior-period items Payment delays Companies here Receivables Coal costs Companies here Fuel cost per unit Debt Companies here Interest cost"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Distribution and rooftop solar look steadiest; coal earnings depend on demand and one-off items.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Coal generation Demand, new contracts One-off income, fuel costs PLF Distribution Regulated returns Tariff delays Losses Renewables and rooftop Targets, subsidies Execution, panel prices MW added Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: December power demand on 1 Jan 2027; Oct–Dec results by 14 Feb 2027.",
+     "text": "1 Jan 2027 December power demand · Ministry of Power Demand. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did Adani Power's profit jump 142%? Higher sales and plant use, plus ₹2,422 Cr booked for earlier periods after energy charges were revised. Who distributes power in cities? Tata Power (Mumbai, Delhi, Odisha), Torrent Power (Ahmedabad, Surat and others) and CESC (Kolkata). What is PLF? How much a plant produced against its maximum; Adani Power's was 70.1%."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Prior-period income Money a company books this quarter for power it supplied in earlier years, after a regulator or buyer revised the tariff. It does not repeat. PLF Plant load factor: how much a power plant produced against what it could produce running all the time. Distribution licence The right to supply electricity to homes and businesses in a city or area, at tariffs set by the state regulator."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Power : November 2026 demand CEA IEX PIB Company results for Jul–Sep 2026: Adani Power, Tata Power, Torrent Power, CESC FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
