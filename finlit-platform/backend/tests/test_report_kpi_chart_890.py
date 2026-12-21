@@ -68,16 +68,24 @@ async def test_the_bank_report_carries_the_gross_npa_trend_with_its_filing_links
     figs = {"as_of": raw["as_of"], "source": figures.SOURCE, "group": figures.group_of(raw["companies"]), "companies": figures.companies_of(raw["companies"])}
     top = [s for s, _ in sorted(((s, c.get("share_of_value_pct") or -1) for s, c in figs["companies"].items()), key=lambda t: -t[1])[:3]]
     async with pool.acquire() as conn:
-        await conn.execute("INSERT INTO doc_figures (doc_id, industry, as_of, figures) VALUES ($1, 'Banks', $2, $3::jsonb) "
-                           "ON CONFLICT (doc_id) DO UPDATE SET figures = EXCLUDED.figures", BANKS, date.fromisoformat(raw["as_of"]), json.dumps(figs))
-        for sym in top:
-            await conn.execute("INSERT INTO company_classification (symbol, macro_sector, sector, industry, basic_industry, rule_version) VALUES ($1, "
-                               "'Financial Services', 'Financial Services', 'Banks', 'Private Sector Bank', 1) ON CONFLICT (symbol) DO UPDATE SET industry = 'Banks'", sym)
-            for i, end in enumerate((date(2026, 9, 30), date(2026, 6, 30), date(2026, 3, 31))):
-                await conn.execute("INSERT INTO kpi_rule_values (symbol, kpi, period, period_end, value, unit, link, kind, filed, page, quote, reader) "
-                                   "VALUES ($1, 'gnpa', $2, $3, $4, '%', $5, 'Results filing', $6, 9, 'Gross NPA (%) 1.2', 'bank-results-1')",
-                                   sym, f"Q{2 - i} FY27", end, 1.0 + i / 10, PDF.format(sym + str(i)), date(2026, 10, 18))
-        gold = await learn_api.doc_payload(conn, tree.by_id()[BANKS], "full", Ctx(user_id=str(uuid.uuid4()), plan="gold", plan_key="gold"), record=False)
+        had = {r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE symbol = ANY($1::text[])", top)}
+        try:
+            await conn.execute("INSERT INTO doc_figures (doc_id, industry, as_of, figures) VALUES ($1, 'Banks', $2, $3::jsonb) "
+                               "ON CONFLICT (doc_id) DO UPDATE SET figures = EXCLUDED.figures", BANKS, date.fromisoformat(raw["as_of"]), json.dumps(figs))
+            for sym in top:
+                if sym not in had:
+                    await conn.execute("INSERT INTO company_classification (symbol, macro_sector, sector, industry, basic_industry, rule_version) "
+                                       "VALUES ($1, 'Financial Services', 'Financial Services', 'Banks', 'Private Sector Bank', 1)", sym)
+                for i, end in enumerate((date(2026, 9, 30), date(2026, 6, 30), date(2026, 3, 31))):
+                    await conn.execute("INSERT INTO kpi_rule_values (symbol, kpi, period, period_end, value, unit, link, kind, filed, page, quote, reader) "
+                                       "VALUES ($1, 'gnpa', $2, $3, $4, '%', $5, 'Results filing', $6, 9, 'Gross NPA (%) 1.2', 'test-a14-890')",
+                                       sym, f"Q{2 - i} FY27", end, 1.0 + i / 10, PDF.format(sym + str(i)), date(2026, 10, 18))
+            gold = await learn_api.doc_payload(conn, tree.by_id()[BANKS], "full", Ctx(user_id=str(uuid.uuid4()), plan="gold", plan_key="gold"),
+                                               record=False)
+        finally:        # other tests count the KPI rows and the banks: leave the tables as they were
+            await conn.execute("DELETE FROM kpi_rule_values WHERE reader = 'test-a14-890'")
+            await conn.execute("DELETE FROM company_classification WHERE symbol = ANY($1::text[])", [s_ for s_ in top if s_ not in had])
+            await conn.execute("DELETE FROM doc_figures WHERE doc_id = $1", BANKS)
     bs = next(s for s in gold["sections"] if s["key"] == "bs")
     kc = next(c for c in bs.get("charts") or [] if c["id"] == "kpi")
     assert kc["title"] == "Gross NPA, five quarters" and len(kc["series"]) == len(top)
