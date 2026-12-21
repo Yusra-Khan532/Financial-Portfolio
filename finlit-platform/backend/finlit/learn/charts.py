@@ -7,7 +7,9 @@ Every chart is built here, by code, from three stores that exist already; nothin
     "Share of the industry's market value";
   - the saved daily valuation of the NSE index that covers the same companies (finlit/indices.py, NSE's published P/E via the data provider, kept
     six hours). Gives "Valuation against its own five years". Only a doc with an index of its own companies has it (INDEX below); a doc
-    without one has no such chart, never a stand-in index.
+    without one has no such chart, never a stand-in index;
+  - the Industry KPI registry's per-company table (kpireg/service.industry_table, A13: every value the company's own, copied from its filing's
+    page). Gives the KPI trend (a bank's gross NPA, five quarters, the largest companies), each line's newest point linked to its filing page.
 
 A chart is a plain dict the page draws (frontend learn/ReportCharts.tsx, the FinLit AI chart component for bars and lines): its title, unit,
 periods, series, the data table it is drawn from (the same numbers), its source and the date of its figures. A chart missing what it needs is
@@ -19,12 +21,14 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import figures, measures, pack
+from . import figures, measures, pack, sources
 
 log = logging.getLogger(__name__)
 
 # where each chart sits: the section of the Full report that discusses its figures (every deep report has these 17 keys)
-SECTION = {"quarters": "quarter", "margins": "profit", "shares": "peer", "valuation": "val"}
+SECTION = {"quarters": "quarter", "margins": "profit", "shares": "peer", "valuation": "val", "kpi": "bs"}
+KPI_LINES = 3                       # companies drawn in the KPI trend (the chart's colour-checked series)
+KPI_MIN_QUARTERS = 3                # a company is drawn with three filed quarters or more
 TOP_SHARES = 10                     # companies named in the share chart; the rest are one "Other companies" row
 SRC_RESULTS = "FinLit data: each company's quarterly results as filed with the exchanges (consolidated where filed)"
 SRC_VALUE = figures.SOURCE
@@ -46,6 +50,16 @@ INDEX: Dict[str, Tuple[str, str]] = {
     "A-S-consumer-durables": ("NIFCONDUR", "Nifty Consumer Durables"),
     "A-M-energy": ("NIFENE", "Nifty Energy"),
     "A-M-commodities": ("NIFCOM", "Nifty Commodities"),
+    # launch check, 21 Dec 2026: the deep reports added since (A3 batches 3 to 8) whose NSE index holds the group's own companies; a mixed index
+    # (Nifty Auto for 2/3 wheelers alone, Nifty Financial Services ex-Bank for NBFCs) is not this group's history and stays out
+    "A-B-financial-services--banks--private-sector-bank": ("NIFPRIBAN", "Nifty Private Bank"),
+    "A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals": ("NIFPHA", "Nifty Pharma"),
+    "A-I-consumer-durables--consumer-durables": ("NIFCONDUR", "Nifty Consumer Durables"),
+    "A-I-financial-services--capital-markets": ("NIFCAPMAR", "Nifty Capital Markets"),
+    "A-M-healthcare": ("NIFHEAIND", "Nifty Healthcare"),
+    "A-S-financial-services": ("NIFFINSER", "Nifty Financial Services"),
+    "A-S-media-entertainment-publication": ("NIFMED", "Nifty Media"),
+    "A-S-realty": ("NIFREA", "Nifty Realty"),
 }
 
 
@@ -183,6 +197,52 @@ def valuation_chart(doc_id: str, saved: Optional[Dict[str, Any]]) -> Tuple[Optio
     return c, None
 
 
+def kpi_pick(ind: Any) -> Optional[Any]:
+    """The KPI the trend draws: the first every company must file and that can be compared across companies (a regulator's format, one base for
+    all: a bank's gross NPA), else the first comparable one. A KPI each company prints on its own base (NIM, PCR, credit cost) is never put side
+    by side (kpireg/registry.Kpi.comparable)."""
+    comparable = [k for k in getattr(ind, "kpis", ()) if getattr(k, "comparable", True)]
+    return next((k for k in comparable if getattr(k, "required", False)), comparable[0] if comparable else None)
+
+
+def kpi_chart(table: Optional[Dict[str, Any]], kpi: Any, order: List[str], industry: str) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+    """Five quarters of one registry KPI for the largest companies (by market value, `order`) with three filed quarters or more, from the KPI
+    registry's per-company table (kpireg/service.industry_table: every value the company's own, copied from its filing's page). Each line's newest
+    point links to its filing page (`links`, learn/sources)."""
+    if not table or kpi is None:
+        return None, None
+    qs = list(reversed(table.get("quarters") or []))                       # the table is newest first; the chart reads left to right
+    if len(qs) < KPI_MIN_QUARTERS:
+        return None, None
+    rows = {r["symbol"]: r for r in table.get("companies") or []}
+    series, links = [], []
+    for sym in order:
+        r = rows.get(sym)
+        if not r:
+            continue
+        cells = {c["periodEnd"]: c for c in (r.get("kpis") or {}).get(kpi.id, [])}
+        vals = [_n((cells.get(q["periodEnd"]) or {}).get("value")) for q in qs]
+        if sum(v is not None for v in vals) < KPI_MIN_QUARTERS:
+            continue
+        series.append({"name": r.get("name") or sym, "values": [_r(v, 2) for v in vals]})
+        newest = next((cells[q["periodEnd"]] for q in reversed(qs) if (cells.get(q["periodEnd"]) or {}).get("value") is not None), None)
+        src = sources.matched((newest or {}).get("src"), ((newest or {}).get("document") or {}).get("link"))      # the same rule as the reports
+        if src:
+            links.append({"label": sources.label(src), "href": sources.href(src)})
+        if len(series) == KPI_LINES:
+            break
+    if not series:
+        return None, (f"{kpi.name}, five quarters: the largest companies' filings with this figure are not read yet for three quarters or more; "
+                      "the KPI table of this report shows each one with its reason.")
+    x = [q["quarter"] for q in qs]
+    note = (f"{kpi.definition} Each value is the company's own, copied from its filing (never worked out by FinLit); the {len(series)} largest "
+            f"{industry} companies by market value with three filed quarters or more. A blank quarter is one whose filing is not read yet.")
+    c = chart("kpi", "line", f"{kpi.name}, five quarters", {"cr": "₹ Cr", "%": "%"}.get(kpi.unit, kpi.unit), x, series,
+              "Each company's own filings (results, presentations), as FinLit's KPI registry reads them", table.get("asOf"), note)
+    c["links"] = links
+    return c, None
+
+
 # ------------------------------------------------------------------------------------------------------------------------- reading the stores
 async def _facts(conn, doc_id: str) -> Optional[Dict[str, Any]]:
     from .. import jsonx
@@ -218,6 +278,28 @@ async def _index(app, doc_id: str) -> Optional[Dict[str, Any]]:
     return indices.shape_history(raw, indices.HISTORY_YEARS) if raw is not None else None
 
 
+async def _kpi_table(conn, d: Dict[str, Any], order: List[str]) -> Tuple[Optional[Dict[str, Any]], Any, str]:
+    """The registry industry of the doc (an industry or basic-industry doc the KPI registry covers), its KPI to draw, and the per-company table
+    of the largest companies only (a few rows, never the whole industry). (None, None, "") when the registry does not cover the doc."""
+    try:
+        from ..kpireg import registry as KR, service as KS
+    except Exception:
+        return None, None, ""
+    found = KR.find(d.get("name") or d.get("industry") or "")
+    if not found:
+        return None, None, ""
+    ind, level, nse = found
+    kpi = kpi_pick(ind)
+    if kpi is None or not order:
+        return None, None, ""
+    try:
+        table = await KS.industry_table(conn, ind, level, nse, symbols=order)
+    except Exception:
+        log.exception("report charts: the KPI table of %s not read", d.get("doc_id"))
+        return None, kpi, nse
+    return table, kpi, nse
+
+
 async def for_doc(conn, app, d: Dict[str, Any], figs: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """{"by_section": {section key: [chart, ...]}, "notes": {section key: [why a chart is not drawn, ...]}} for a deep report's Full report;
     empty for any other doc. Never raises: a store that cannot be read leaves its chart out, with its reason."""
@@ -235,8 +317,29 @@ async def for_doc(conn, app, d: Dict[str, Any], figs: Optional[Dict[str, Any]] =
         figs = await figures.read(conn, doc_id)
     top = [s for s, _ in sorted(((s, _n(c.get("share_of_value_pct")) or -1) for s, c in ((figs or {}).get("companies") or {}).items()),
                                 key=lambda t: -t[1])[:TOP_SHARES]]
-    built = {"quarters": quarters_chart(facts, lender), "margins": margins_chart(facts, lender),
-             "shares": shares_chart(figs, await _names(conn, top)), "valuation": valuation_chart(doc_id, await _index(app, doc_id))}
+    async def kpi() -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+        ktable, k, nse = await _kpi_table(conn, d, top[:2 * KPI_LINES])
+        return kpi_chart(ktable, k, top, nse or industry)
+
+    async def shares() -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+        return shares_chart(figs, await _names(conn, top))
+
+    async def valuation() -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+        return valuation_chart(doc_id, await _index(app, doc_id))
+
+    async def now(fn, *a):
+        return fn(*a)
+
+    # each chart on its own: one whose store cannot be read, or whose builder fails, is left out without taking the others with it
+    makers = {"quarters": lambda: now(quarters_chart, facts, lender), "margins": lambda: now(margins_chart, facts, lender),
+              "shares": shares, "valuation": valuation, "kpi": kpi}
+    built: Dict[str, Tuple[Optional[Dict[str, Any]], Optional[str]]] = {}
+    for cid, make in makers.items():
+        try:
+            built[cid] = await make()
+        except Exception:       # noqa: BLE001 - the report keeps its other charts
+            log.exception("report charts: the %s chart of %s not built", cid, doc_id)
+            built[cid] = (None, None)
     for cid, (c, why) in built.items():
         key = SECTION[cid]
         if c:

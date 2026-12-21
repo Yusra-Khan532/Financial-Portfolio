@@ -100,9 +100,10 @@ def test_the_figure_check_reads_hostile_text_in_linear_time():
     from finlit.ask import figcheck
     for bad in ["](" * 100_000, " " * 200_000 + "x", "- " + " " * 200_000 + "5%", "#" * 200_000 + "x", "|" + " " * 200_000 + "x",
                 " " * 200_000 + "|" + " " * 200_000 + ":x", "1" * 200_000 + ". 5%"]:
-        t0 = _t.perf_counter()
+        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+        t0 = _t.thread_time()
         figcheck.figures_in(bad)
-        assert _t.perf_counter() - t0 < 0.5
+        assert _t.thread_time() - t0 < 0.5
     got = figcheck.figures_in("1. Revenue rose 12.5% to ₹4,200 Cr [link](https://x.com/a/2025/99) on 17 Dec\n   - Margin 21.1%\n## Profit 7,364 crore")
     assert [f["text"] for f in got] == ["12.5%", "₹4,200 Cr", "21.1%", "7,364 crore"]
 

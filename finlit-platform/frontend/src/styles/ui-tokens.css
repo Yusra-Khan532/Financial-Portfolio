@@ -365,12 +365,12 @@
    countdown line 2) are read only through --r-card, --r-ctl and --ui-r-mark on its own parts, as --ui-r-logo above. */
 :root {
   --ui-fli-bg-l: #f7f3ea; --ui-fli-glow-l: rgba(201, 162, 78, .30); --ui-fli-sheen-l: #e9c977;
-  --ui-fli-1-l: #4FAE7F; --ui-fli-2-l: #2B8A5E; --ui-fli-3-l: #1F6B49; --ui-fli-a-l: #C9A24E; --ui-fli-t-l: #1C1A15; --ui-fli-v-l: #1F6B49;
+  --ui-fli-1-l: #8EDDB4; --ui-fli-2-l: #52AF80; --ui-fli-3-l: #2E8B5E; --ui-fli-a-l: #C9A24E; --ui-fli-t-l: #0C2A1F; --ui-fli-v-l: #2E8B5E;   /* task #900: the logo PNGs' colours */
   --ui-fli-bg-d: radial-gradient(90% 70% at 70% 10%, rgba(93, 153, 127, .28), rgba(23, 49, 37, 0) 70%), #173125; --ui-fli-glow-d: rgba(212, 178, 106, .34); --ui-fli-sheen-d: #fff3cf;
-  --ui-fli-1-d: #8EDDB2; --ui-fli-2-d: #4FAE7F; --ui-fli-3-d: #2B8A5E; --ui-fli-a-d: #D4B26A; --ui-fli-t-d: #F3EEE2; --ui-fli-v-d: #8EDDB2;
+  --ui-fli-1-d: #8EDDB4; --ui-fli-2-d: #52AF80; --ui-fli-3-d: #2E8B5E; --ui-fli-a-d: #D4B26A; --ui-fli-t-d: #F3EFE4; --ui-fli-v-d: #8EDDB4;
   --ui-fli-comet: #fff5d6;
   --ui-fls-gold: #e2c27a; --ui-fls-ink: #f6f1e4; --ui-fls-mute: #c3cfc6; --ui-fls-btn-ink: #1d1608;
-  --ui-fls-m1: #8EDDB2; --ui-fls-m2: #4FAE7F; --ui-fls-m3: #2B8A5E; --ui-fls-ma: #E2C27A;
+  --ui-fls-m1: #8EDDB4; --ui-fls-m2: #52AF80; --ui-fls-m3: #2E8B5E; --ui-fls-ma: #D4B26A;   /* task #900: the dark logo PNG's mark */
   --ui-fls-card: radial-gradient(120% 140% at 0% 0%, rgba(226, 194, 122, .16), rgba(226, 194, 122, 0) 46%) padding-box, linear-gradient(160deg, #18352a 0%, #0e1f17 62%, #0b1812 100%) padding-box, linear-gradient(125deg, rgba(233, 201, 119, .95), rgba(233, 201, 119, .18) 38%, rgba(233, 201, 119, .1) 60%, rgba(233, 201, 119, .7)) border-box;
   --ui-fls-shadow: 0 30px 70px -18px rgba(6, 18, 12, .6), 0 10px 24px -10px rgba(6, 18, 12, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
   --ui-fls-sheen: linear-gradient(100deg, rgba(255, 240, 200, 0), rgba(255, 240, 200, .16), rgba(255, 240, 200, 0));

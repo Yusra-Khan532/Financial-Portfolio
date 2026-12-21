@@ -64,6 +64,8 @@ def build(doc_id: str, facts: Dict[str, Any], prose: Dict[str, str]) -> Dict[str
     key = next((s for s in report["sections"] if s["key"] == "key"), None)
     report["sub"] = html.unescape(re.sub(r"<[^>]+>", "", key["lead"])) if key and key.get("lead") else ""
     errors, warns, stats = audit_mod.run_doc(report, facts)
+    if queue.redirected(doc_id):                     # a single-child sub whose page redirects: never published, the industry's report is
+        held["redirect"] = [f"its page redirects to its industry ({queue.redirected(doc_id)}); the industry's report is written instead"]
     qmin = quick_minutes(doc_id, report)
     if not QUICK_MINUTES[0] <= qmin <= QUICK_MINUTES[1]:
         held["quickview"] = [f"the Quick view reads in {qmin} minutes, not {QUICK_MINUTES[0]} to {QUICK_MINUTES[1]}"]
@@ -162,7 +164,8 @@ async def summary(conn, limit: int = 40) -> Dict[str, Any]:
         a = _day((pack.doc(d, "full") or {}).get("as_of"))
         if a and (date.today() - a).days > MAX_DAYS:
             seed_late.append({"doc_id": d, "as_of": a.isoformat(), "age_days": (date.today() - a).days})
-    return {"switch": await switch_on(conn), "queue": {"total": len(q), "next": q[:limit], "sessionRanks": dict(queue.SESSION_RANKS)},
+    return {"switch": await switch_on(conn), "queue": {"total": len(q), "next": q[:limit], "sessionRanks": dict(queue.SESSION_RANKS),
+                      "sessionHolds": [{"session": w, "queue": qu, "first": lo, "last": hi, "left": list(left)} for w, qu, lo, hi, left in queue.SESSION_HOLDS]},
             "rewrites": {"due": due, "late": [d for d in due if d["late"]], "rewriteDays": REWRITE_DAYS, "maxDays": MAX_DAYS,
                          "sessionReportsLate": seed_late},
             "docs": sorted(docs, key=lambda d: (d["status"] != "held", d["docId"])), "shadow": shadow_scores,

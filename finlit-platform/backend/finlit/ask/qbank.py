@@ -181,6 +181,14 @@ def industry_frame(question: str) -> bool:
     return bool(_INDUSTRY_FRAME.search(q) or _INDUSTRY_PEERS.search(q)) and not _NOT_INDUSTRY.search(q)
 
 
+# What others bought or sold (past or ongoing, "did FIIs buy or sell", "have mutual funds been buying"): a flow figure, never an advice request,
+# unless the member asks about their own money (21 Dec 2026, Iris MKT-17 scored 7.1 with the advice intent).
+_OTHERS_TRADED = re.compile(r"\b(?:did|do|does|have|has|had|were|was|are)\s+(?:the\s+)?(?:fiis?|fpis?|diis?|foreign (?:portfolio )?(?:investors|funds|institutions)|"
+                            r"(?:domestic )?institution(?:al investor)?s|mutual funds?|mfs|promoters?|insiders?|retail investors|hnis?|big investors)\b"
+                            r"[^?]{0,60}?\b(?:buy|buying|bought|sell|selling|sold)\b", re.I)
+_MINE = re.compile(r"\b(?:i|me|my|mine|we|our)\b|\bshould\b|\bshall\b|\brecommend", re.I)
+
+
 # Intent: what the wording asks for. Checked in this order; the first that matches is a strong vote (the neighbours vote too).
 _INTENT_CUES: List[Tuple[str, float, re.Pattern]] = [(c, w, re.compile(p, re.I)) for c, w, p in [
     ("ADV", 1.4, r"\b(should i|shall i|is it (?:a )?(?:good|right|safe) (?:time|idea|stock|buy|to)|worth (?:buying|investing)|which (?:stock|share|fund|etf) (?:to|should|is best)|"
@@ -436,6 +444,8 @@ def classify(question: str, k: int = 7, exclude: Optional[str] = None, models: O
     lr = models if models is not None else _trained()
     intent = _predict(lr["intent"], q)
     first = next((c for c, _w, p in _INTENT_CUES if p.search(q)), None)
+    if first == "ADV" and _OTHERS_TRADED.search(q) and not _MINE.search(q):
+        first = None                    # "How much did FIIs buy or sell this month?" asks what others did (a figure), not what to do (Iris MKT-17)
     if first in ("ADV", "CALC", "HOW"):
         intent = first                  # an advice request, a calculation or a how-to is never missed when its words are there
     refusal = refusal_of(q)

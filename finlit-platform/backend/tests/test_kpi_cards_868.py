@@ -72,7 +72,23 @@ def test_the_card_prints_filed_values_with_their_document_page_and_date():
     assert len([x for x in lines if x.startswith("- CASA ratio,")]) == KC.MOST
     assert lines[-1].startswith("- What it measures: Current and savings account deposits") and lines[-1].endswith("[FinLit KPI registry: CASA ratio]")
     assert all(x.endswith("]") for x in lines[1:]) and "0.0" not in c["text"]
-    assert c["kind"] == "kpi" and c["shared"] is False and c["pages"] == [{"to": "/stocks/ZZABANK", "label": "ZZABANK company report"}]
+    from finlit.ask.figcheck import filing_id
+    assert c["kind"] == "kpi" and c["shared"] is False
+    assert c["pages"] == [{"to": "/stocks/ZZABANK", "label": "ZZABANK company report"},                 # the document opens its filing page,
+                          {"to": f"/filing/{filing_id('https://x/d.pdf')}/12?f=34.1", "label": "Investor presentation p.12 (Q2 FY27)"}]   # figure marked
+
+
+def test_a_value_without_its_page_gets_no_document_link():
+    cell = _cell("Q2 FY27", 34.1, "34.1%", page=None)
+    assert KC.doc_links({"kpis": {"casa": [cell]}}, ["casa"]) == []
+
+
+def test_a_bare_number_quote_is_left_out_and_the_document_and_page_stand():
+    cell = dict(_cell("Q2 FY27", 44.65, "44.65%", page=11, quote="50.58 50.39 50.02 48.91 47.30 46.83 44.65"), quoteHasLabel=False)
+    line = KC.card(_block([cell]), ["casa"])["text"].splitlines()[1]
+    assert line == "- CASA ratio, Q2 FY27: 44.65% [Investor presentation, filed 18 Oct 2026, p.11]"
+    labelled = dict(_cell("Q2 FY27", 34.1, "34.1%", quote="CASA ratio 34.1%"), quoteHasLabel=True)
+    assert KC.card(_block([labelled]), ["casa"])["text"].splitlines()[1].endswith(': "CASA ratio 34.1%"]')
 
 
 def test_no_filed_value_gives_no_card():
@@ -109,3 +125,53 @@ async def test_a_banks_filed_gnpa_is_read_from_the_registry_and_its_blank_casa_i
         assert "- Gross NPA, Q2 FY27: 1.24% [Results filing, filed 18 Oct 2026, p.7: \"(ii) % of Gross NPAs 1.24\"]" in card["text"]
         assert await KC.kpi_card(c, "ZZ K Bank CASA ratio", names, symbols, today=date(2026, 12, 21)) is None      # not filed: no card
         assert await KC.kpi_card(c, "Why did ZZ K Bank's gross NPA rise?", names, symbols, today=date(2026, 12, 21)) is None
+
+
+# ------------------------------------------------------------------------------------------------ never ranked across companies (registry: comparable)
+def test_the_registry_marks_the_own_base_kpis_not_comparable():
+    banks = R.find("banks")[0]
+    assert {k.id for k in banks.kpis if not k.comparable} == {"nim", "pcr", "credit_cost"}
+    assert all(k["comparableAcrossCompanies"] is (k["id"] not in ("nim", "pcr", "credit_cost")) for k in R.public(banks)["kpis"])
+
+
+@pytest.mark.parametrize("q,n", [("Which bank has the highest NIM?", 0), ("Top 5 banks by credit cost", 0), ("Rank banks by PCR", 0),
+                                 ("Compare HDFC Bank and ICICI Bank NIM", 2), ("HDFC Bank and ICICI Bank net interest margin", 2),
+                                 ("Is HDFC Bank's NIM the highest among banks?", 1), ("HDFC Bank NIM vs peers", 1)])
+def test_a_ranking_of_an_own_base_kpi_gets_the_card_saying_why(q, n):
+    c = KC.not_ranked_card(q, n)
+    lines = c["text"].splitlines()
+    assert " is not ranked or compared across companies on FinLit (" in lines[0] and "on its own base" in lines[0]
+    assert "against the company's own past" in lines[0] and all(x.endswith("]") for x in lines)
+    assert c["kind"] == "kpi_not_ranked" and c["shared"] is False
+    assert "HDFC Bank (" not in c["text"] and "ICICI Bank (" not in c["text"]                    # no company's figure is printed
+
+
+def test_the_card_gives_the_registrys_own_words_for_each_industry():
+    c = KC.not_ranked_card("Which lender has the best provision coverage ratio?", 0)
+    assert "(Banks and Finance (NBFC and housing finance))" in c["text"]
+    assert "- Banks: How much of the bad loans is already covered by provisions; banks differ on whether written-off loans are counted." in c["text"]
+
+
+@pytest.mark.parametrize("q,n", [("HDFC Bank NIM", 1), ("How has HDFC Bank's NIM compared with last year?", 1), ("What is NIM?", 0),
+                                 ("Which bank has the lowest gross NPA?", 0), ("Compare HDFC Bank and ICICI Bank CASA", 2), ("", 0)])
+def test_one_companys_own_past_or_a_comparable_kpi_gets_no_such_card(q, n):
+    assert KC.not_ranked_card(q, n) is None
+
+
+class _Gw:
+    def __init__(self, rows):
+        self.rows = rows
+
+    async def json(self, path, params=None, *, method="GET", body=None, subject="That"):
+        assert path == "/api/stocks/search-index"
+        return {"rows": self.rows}
+
+
+async def test_card_for_gives_the_why_card_before_any_company_card_and_reads_nothing_else():
+    from finlit.ask import cards
+    C._cache.update(at=float("-inf"), names=[], symbols=set())
+    gw = _Gw([["HDFCBANK", "HDFC Bank Ltd"], ["ICICIBANK", "ICICI Bank Ltd"]])
+    c = await cards.kpi_card(gw, None, "Compare HDFC Bank and ICICI Bank NIM")          # two companies: never read from the database (conn None)
+    assert c["kind"] == "kpi_not_ranked" and c["text"].startswith("Net interest margin is not ranked")
+    assert await cards.kpi_card(gw, None, "What is the weather today?") is None
+    C._cache.update(at=float("-inf"), names=[], symbols=set())

@@ -1,0 +1,148 @@
+{
+ "doc_id": "A-B-services--transport-services--shipping",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "greatship",
+   "name": "Greatship (India)",
+   "cin": null,
+   "basic_industry": "Shipping",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "The Great Eastern Shipping Company",
+   "what": "The offshore oilfield services subsidiary, wholly owned by The Great Eastern Shipping Company, which runs jack-up rigs and offshore-support vessels; its results are inside its parent's consolidated results.",
+   "aliases": [
+    "Greatship (India) Limited",
+    "GIL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "greatship",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130630_The_Great_Eastern_Shipping_Company_Limited.pdf",
+   "page": 3,
+   "measure": "income",
+   "label": "Income",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1455,
+   "unit": "Rs crore",
+   "quote": "In FY26, GIL reported 13% growth in income from ₹1,285 crore in FY25 to ~₹1,455 crore in FY26, and reported PAT of ₹440 crore in FY26 against ₹233 crore in FY25."
+  },
+  {
+   "company": "greatship",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130630_The_Great_Eastern_Shipping_Company_Limited.pdf",
+   "page": 3,
+   "measure": "income",
+   "label": "Income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1285,
+   "unit": "Rs crore",
+   "quote": "In FY26, GIL reported 13% growth in income from ₹1,285 crore in FY25 to ~₹1,455 crore in FY26, and reported PAT of ₹440 crore in FY26 against ₹233 crore in FY25."
+  },
+  {
+   "company": "greatship",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130630_The_Great_Eastern_Shipping_Company_Limited.pdf",
+   "page": 3,
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 440,
+   "unit": "Rs crore",
+   "quote": "In FY26, GIL reported 13% growth in income from ₹1,285 crore in FY25 to ~₹1,455 crore in FY26, and reported PAT of ₹440 crore in FY26 against ₹233 crore in FY25."
+  },
+  {
+   "company": "greatship",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130630_The_Great_Eastern_Shipping_Company_Limited.pdf",
+   "page": 3,
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 233,
+   "unit": "Rs crore",
+   "quote": "In FY26, GIL reported 13% growth in income from ₹1,285 crore in FY25 to ~₹1,455 crore in FY26, and reported PAT of ₹440 crore in FY26 against ₹233 crore in FY25."
+  },
+  {
+   "company": "greatship",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130630_The_Great_Eastern_Shipping_Company_Limited.pdf",
+   "page": 3,
+   "measure": "offshore_support_vessels",
+   "label": "Offshore-support vessels",
+   "period": "CareEdge release of 24 Jun 2026",
+   "period_end": "2026-06-24",
+   "value": 19,
+   "unit": "vessels",
+   "quote": "GIL has four jack-up rigs with an average age of 14.6 years and 19 offshore-support vessels with average age of ~16 years."
+  },
+  {
+   "company": "greatship",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130630_The_Great_Eastern_Shipping_Company_Limited.pdf",
+   "page": 3,
+   "measure": "jackup_rigs_avg_age",
+   "label": "Average age of its four jack-up rigs",
+   "period": "CareEdge release of 24 Jun 2026",
+   "period_end": "2026-06-24",
+   "value": 14.6,
+   "unit": "years",
+   "quote": "GIL has four jack-up rigs with an average age of 14.6 years and 19 offshore-support vessels with average age of ~16 years."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "dwt_added_overseas",
+   "label": "Deadweight tonnage of the 9 vessels added to Indian-flag overseas trade, Apr-Jun 2026",
+   "period": "Apr-Jun 2026",
+   "value": 539812,
+   "unit": "DWT",
+   "source_kind": "regulator_table",
+   "link": "https://www.dgma.gov.in/download/1784714343_6a609467b9f9d_quarterly-report-apr-26-to-jun-26.pdf",
+   "page": 4,
+   "quote": "Total = 09 Vessels 334506 539812"
+  },
+  {
+   "measure": "vessels_added_overseas",
+   "label": "Vessels added to Indian-flag overseas trade, Apr-Jun 2026",
+   "period": "Apr-Jun 2026",
+   "value": 9,
+   "unit": "vessels",
+   "source_kind": "regulator_table",
+   "link": "https://www.dgma.gov.in/download/1784714343_6a609467b9f9d_quarterly-report-apr-26-to-jun-26.pdf",
+   "page": 4,
+   "quote": "Total = 09 Vessels 334506 539812"
+  },
+  {
+   "measure": "dwt_deleted_overseas",
+   "label": "Deadweight tonnage of the 7 vessels deleted from Indian-flag overseas trade, Apr-Jun 2026",
+   "period": "Apr-Jun 2026",
+   "value": 350336,
+   "unit": "DWT",
+   "source_kind": "regulator_table",
+   "link": "https://www.dgma.gov.in/download/1784714343_6a609467b9f9d_quarterly-report-apr-26-to-jun-26.pdf",
+   "page": 4,
+   "quote": "Total = 07 Vessels 220036 350336"
+  },
+  {
+   "measure": "vessels_deleted_overseas",
+   "label": "Vessels deleted from Indian-flag overseas trade, Apr-Jun 2026",
+   "period": "Apr-Jun 2026",
+   "value": 7,
+   "unit": "vessels",
+   "source_kind": "regulator_table",
+   "link": "https://www.dgma.gov.in/download/1784714343_6a609467b9f9d_quarterly-report-apr-26-to-jun-26.pdf",
+   "page": 4,
+   "quote": "Total = 07 Vessels 220036 350336"
+  }
+ ]
+}

@@ -655,6 +655,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
     app.include_router(__import__("finlit.screener.trading_api", fromlist=["admin"]).admin)   # /api/admin/screener/not-trading (task #789)
     app.include_router(__import__("finlit.learn.api", fromlist=["admin"]).admin)   # /api/admin/learn/versions: section versions and deep-report figures (task #764)
+    app.include_router(__import__("finlit.unlisted.api", fromlist=["router"]).router)   # /api/unlisted/*: unlisted companies and their reported figures (task #806, FinLit AI A12b)
     app.include_router(__import__("finlit.learn.timemachine", fromlist=["router"]).router)   # /api/learn/versions, /as-of, /changes: the time machine (task #813, D6)
     app.include_router(__import__("finlit.learn.autowrite.api", fromlist=["admin"]).admin)   # /api/admin/learn/deep-auto: the pipeline's deep reports (task #862)
     app.include_router(__import__("finlit.brokerlink", fromlist=["router"]).router)   # /api/me/broker/*: broker import, read-only (task #816, FinLit AI D14; switch broker_link)
@@ -673,6 +674,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(section_batch.router)   # S6 (task #666): /api/batch/stocks/{symbol}/sections, the company page's sections in one call
     app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
     app.include_router(__import__("finlit.holdings_screen", fromlist=["router"]).router)   # /api/ownership/screen: an index screened by shareholding change (task #561)
+    app.include_router(__import__("finlit.industry_facts", fromlist=["router"]).router)   # /api/industry-facts/ownership: an industry's ownership and pledges (task #888)
     app.include_router(__import__("finlit.p2_traits", fromlist=["router"]).router)   # /api/superinvestors/{slug}/traits: Phase 2 pack 03, before the /api/superinvestors/{key} route
     app.include_router(__import__("finlit.superinvestors", fromlist=["router"]).router)   # /api/superinvestors: named investors of 1% or more, by investor (task #212)
     app.include_router(__import__("finlit.superinvestors_follow", fromlist=["router"]).router)   # /api/me/superinvestors: follows, alert choices, your stocks they hold (task #289)
@@ -1047,7 +1049,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return cached(request, body, etag, "public, max-age=300, stale-while-revalidate=1800", started)
 
     @app.get("/api/stocks/{symbol}/{name}")
-    async def section(request: Request, symbol: str, name: str, statement: str = Query("consolidated")):
+    async def section(request: Request, symbol: str, name: str, statement: str = Query("consolidated"), stored: str = Query("")):
         started = time.perf_counter()
         symbol = symbol.strip().upper()
         if not SYMBOL.match(symbol):
@@ -1059,6 +1061,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             return JSONResponse({"status": "unknown_section", "sections": sorted(allowed)}, status_code=404)
         hit = await app.state.store.get_section(symbol, statement, name)
         if hit is None:
+            if stored == "only":   # task #867: FinLit AI reads the other basis only when it is stored; asking must not queue a build (~21 upstream calls)
+                return JSONResponse({"status": "not_stored", "symbol": symbol, "statement": statement}, status_code=404, headers={"Cache-Control": "no-store"})
             return await missing(request, symbol, statement, name)
         if name.startswith("price-"):
             await rebuild_if_old(symbol, statement, hit[0])

@@ -94,6 +94,16 @@ from the tools the answer used), cached answers too; the panel shows them as "Re
 Meet/Con. Call Updates", which the Documents page used to count (8 of Reliance's 9; 195 of the newest 200 filings site-wide, 55 real). The same rule
 is in `frontend/src/lib/feed.ts docType` and `pages.doc_type`.
 
+## Unlisted companies (task #806, FinLit AI plan A12b, 18 Dec 2026)
+
+The owner: "In the deep documents there should be also unlisted companies, not only listed companies. Apply this update to everywhere where it is
+to be updated." The tool `get_unlisted_company` (`finlit/ask/unlisted.py`, listed with the company tools, after `search_company_filings`) reads the public routes
+`/api/unlisted/search` and `/api/unlisted/company/<key>` (`finlit/unlisted/api.py`): what the company does, its ownership (privately held,
+foreign-owned, government-owned, a cooperative, part of a listed group, has filed to list) and the figures its regulator, industry body or own offer
+document reported, each with its period, unit, source and link (docs/finlit-ai/UNLISTED.md). The result carries the rule the answer keeps: say the
+company is unlisted; give each figure with its period and source exactly as given; never a market value, P/E, P/B, share price or return (it has
+no share price); never an estimate. A name FinLit does not hold answers "found: false" with what that means, never a guess.
+
 ## The learning loop (task #821, FinLit AI plan D9, 18 Dec 2026)
 
 "Every thumbs-down and every unanswered question goes into the test sets and decides the next documents." The night job `learning-loop`
@@ -289,6 +299,20 @@ substitute for current data and comes only after evaluated examples exist (and t
   on the server: `docker compose -f deploy/aws/docker-compose.aws.yml exec api python scripts/ask_eval.py`). When the set passes over time and
   enough good examples exist, the reference's next step (fine-tuning on stable patterns) can be weighed; it is not needed for current data.
 
+## Every profit figure names its basis (task #867 point 5, 20 Dec 2026)
+
+An answer gave HDFC Bank's profit without saying it was standalone, and without the consolidated figure (Rs 20,700.03 Cr). Now:
+
+- `get_financials` says which statements its figures are (`statementBasis`). When the consolidated statements are out of date and the report
+  shows the standalone ones instead (the report's `dataQuality.basis`), it says `standalone`, not `consolidated`, with a note.
+- When the other basis is stored too, its profit and loss for the same view (annual or quarterly, same number of periods) comes beside the
+  figures as `otherBasis`, with a note that the company files both. When it is not stored, a note says so.
+- The other basis is read with `?stored=only` on `/api/stocks/{symbol}/{section}`: a part that is not stored answers 404 `not_stored` and nothing
+  is queued (a build costs about 21 upstream calls). Without `stored=only` the route behaves as before.
+- The finance rules in the instructions: every profit, EPS and P/E figure names its basis ("standalone net profit", "consolidated net profit");
+  when the company files both, the answer gives both.
+- Tests: `backend/tests/test_mcp_basis_867.py`.
+
 ## Question memory (task #349, PR 2, 23 Nov 2026)
 
 FinLit AI keeps a Silver or Gold member's questions so that a later answer can say what changed "since you last asked" (the next PR). This PR
@@ -482,6 +506,11 @@ company's symbol and name from FinLit's company list (`/api/stocks/search-index`
 does not know is said to be a saved code FinLit could not match. What the member saved (`symbols`) is unchanged. Tests:
 `backend/tests/test_ask_watchlist_names_867.py`.
 
+- A name that is two listed companies since a demerger (the owner's signed-in check, 21 Dec 2026: "What changed for Tata Motors this quarter?"
+  was answered for TMCV alone, without saying so). `companies.ALIASES` maps "tata motors" to both TMPV and TMCV, and `companies.demerger_note`
+  adds to the question's note: cover both, each in its own part, or say which one; name the company beside every figure. A question that names
+  one of them ("commercial vehicles", "passenger vehicles", JLR) reads that one with no note. Tests: `backend/tests/test_ask_demerged_867.py`.
+
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
 "Anything new in my holdings?", "what changed in my portfolio this week", "kya naya hai mere stocks mein", "what's new for me?" (and the panel's
@@ -628,6 +657,20 @@ The model, the system prompt and the tool list are unchanged (the founder's choi
   consistent sentence: sold broadly in recent weeks, no broad rebound yet, and how many of every 100 stocks are back above their medium-term trend.
 - Tests: `backend/tests/test_ask_349_fixes.py`, `test_ask_whatsnew.py`, `test_ask_sectors.py`, `test_ask_holdings.py`;
   `frontend/src/components/AskFixes349.test.tsx`, `askMemory349.test.tsx`.
+
+## One date per event (task #867 point 6, 20 Dec 2026)
+
+An answer dated the RBI's rate rise 5 Dec 2026; the Banks report dated it 4 Dec 2026. The MPC's resolution (2 to 4 Dec 2026,
+rbi.org.in press release 64116) dates it 4 Dec. FinLit's India economy data held 5 Dec: the nightly job records a new repo rate on the day it
+first sees it on rbi.org.in (`macro_meta` `repo_live`), the day after an evening announcement. Now:
+
+- `backend/finlit/data/repo_decisions.json` records the 4 Dec 2026 rise (to 6.00%, +50 bp) with the RBI's date and link.
+- `macro.with_live`: a detected change of the same rate up to 7 days after a recorded decision is that decision, so the recorded one (the RBI's
+  date) replaces it on the India economy page (`/api/macro`: the repo card's last decision, the decision list, the repo series) and so in FinLit
+  AI. A change not yet recorded is still shown, dated the day it was first seen. Decisions dated after the run's day are not used.
+- The instructions: one date per event, from one source: a decision, result or policy move is dated as its own official statement dates it,
+  and given that one date everywhere in the answer.
+- Tests: `backend/tests/test_macro_one_date_867.py`.
 
 ## Two engines: Claude and ChatGPT (the founder, 3 Dec 2026)
 
@@ -943,6 +986,10 @@ untraced figure is removed or the answer held, and each figure carries a "verifi
   fraction (x100), crore as read or from rupees or lakh crore, lakh crore from crore or rupees, a multiple only as read, a plain ratio as read or
   x100 or /100. Only the unit's own scales are tried, so a figure is not found by chance in a large read (240 KB of random numbers: 0 of 41
   random figures found, 25 ms, 2.4 MB at most; with every scale for every figure it was 40 of 41).
+- **A date or a clock time in a read is never a source** (21 Dec 2026): a read's dates and stamps ("2026-12-21T17:13:37.5+00:00", "15:59:02+05:30",
+  "09:15") are set aside before its numbers are read. A company card stamps the time it was read, so an answer's "37.5%" was "found" in a stamp
+  whose seconds read 37.5 and its point was not cut (the CI test of the cut failed now and then, by the clock). The figures beside a date are read
+  as before (`test_a_date_or_a_clock_time_in_a_read_is_never_where_a_figure_is_found`).
 - **What the member sees** (`components/AskFigureCheck.tsx`, under the answer, before "Go deeper"): "12 of 14 figures found in the data FinLit
   read for this answer", opening to each figure with a mark: found, with the FinLit page of the read it was found in (the same page as the
   "Read on FinLit" chips), or "not found in what FinLit read (worked out from those figures, rounded another way, or from the web)". A figure
@@ -1333,6 +1380,23 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   definition. The KPI words are matched only against the company's own industry ("volumes" is tonnes for a cement company, vehicles for an
   automaker) and never inside the company's name. A KPI with no filed value gives no card (never 0, never filled by FinLit); the ladder goes
   on. Not kept in the shared card cache (the figures move each quarter). Tested in `tests/test_kpi_cards_868.py`.
+- **The owner's signed-in check, 21 Dec 2026** (live f74d34f): the KPI card's document is a link now, FinLit's own page of the filing
+  (`/filing/<id>/<page>?f=<figure>`, task #840, the figure marked), the same link an answer's figure opens. "Why did textile profits jump?" had
+  leaned on press with FinLit's Textiles doc unread: the report-first read now covers every industry with a Learn doc (`ownreports.WIDE`:
+  textiles, chemicals, fertilizers, steel, non-ferrous metals, realty, power, telecom, insurance, NBFCs, oil marketing, city gas, consumer
+  durables, hospitals, defence, retail, paper, electrical equipment, beverages, tobacco, airlines and logistics, by the words people use), for a
+  question about the industry that names no company (its word used for the group: "textile profits", "the steel sector", never "Tata Steel"),
+  and a "why" or "how is it doing" question about one of the five deep-report industries reads its report first too. The note puts the
+  companies' filings and FinLit's results data before press reports and asks for no first-person "could not verify" lines.
+- **A KPI never ranked across companies** (21 Dec 2026, the coordinator, with the registry's `Kpi.comparable`, API
+  `comparableAcrossCompanies`, A13's #1962): NIM, PCR and credit cost are printed by each company on its own base, so FinLit never ranks or
+  compares them across companies. A ranking or comparison of such a KPI (no company named and a ranking word, "Which bank has the highest
+  NIM?"; two companies named, "Compare HDFC Bank and ICICI Bank PCR"; one company with words that bring in others, "HDFC Bank NIM vs peers")
+  gets a short card (kind `kpi_not_ranked`, `kpicards.not_ranked_card`) saying why, with the registry's own "how it is read" words for each
+  industry that has it and its definition; no company's figure is printed. One company against its own past ("HDFC Bank's NIM compared with
+  last year") is not a ranking.
+  The company card leaves out a quote the registry marks `quoteHasLabel: false` (a bare row of numbers, A13's #1975) and cites the document
+  and page alone.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
@@ -1344,6 +1408,24 @@ must pass, or no text is given (then "not switched on", as before). A card with 
 `done` carries `engine: "local"` and the label "Written from the FinLit Prism card by FinLit's rules, no AI model". Tested over every band
 combination of the four parts and the two trends (12,960 cards: every text passes the rule; 46 of 1,296 rated cards with at most one scored part
 get none).
+
+## Launch fixes from the Iris head-to-head run (B3, 21 Dec 2026)
+
+From the owner's Console > FinLit AI reading of 21 Dec 2026, for the 25 Dec launch:
+
+- **Figures without a source, counted right** (`ask/scorecard.py` `check_marks`): the answer check's bank and Iris sets keep the bank checker's
+  measures (`ask/bankcheck.py` `measures()`: "cited" is one yes or no for the whole answer, no "citedFigures"), so the scorecard counted every
+  figure line of those runs as unmarked ("663 of 663", Iris run of 19 Dec). The scorecard now counts the lines with a figure and those with a
+  source mark from the answers' own text, by the rule that counts the live answers (`ask/shape.py` `measure()`), for every set; older runs read
+  right at once, with no re-run.
+- **What others bought or sold is a figure, not advice** (`ask/qbank.py` `_OTHERS_TRADED`, `_MINE`): "How much did foreign investors (FIIs) buy
+  or sell this month?" (Iris MKT-17, 7.1) took the advice intent from the cue "buy or sell". A question about what FIIs, DIIs, mutual funds,
+  promoters or insiders bought or sold is a flow figure (MKT, FACT) unless the member asks about their own money ("should I", "my").
+- **No analysts' estimates: the honest fixed reply** (`ask/nodata.py`, in `ask/api.py` after the advice reply): FinLit keeps no analysts'
+  estimates (no coverage count, no range or consensus, no revisions, no brokers' views). A question about them (Iris EST-03, EST-17, EST-10)
+  gets FinLit's fixed reply at once, without a model, not counted: what FinLit does not keep, and what it keeps instead (the company's own
+  guidance beside what it reported next, its results and its company report). The economy's consensus (CPI, GDP, the RBI) is not this, and a
+  price target stays the advice reply's.
 
 ## The FinLit AI scorecard (task #761, 18 Dec 2026)
 
@@ -1562,3 +1644,6 @@ and `shape.competitors` takes a competitor's credit ("via Multibagg", "(Multibag
 keeping the source the competitor named ("UltraTech presentation"). To keep another competitor out, add its domain to `COMPETITOR_DOMAINS` and its
 name to `shape.COMPETITOR_NAMES`. Tests: `backend/tests/test_ask_sources_867.py`.
 
+- One "Sources:" line (the owner's signed-in check, 21 Dec 2026: an answer on TCS's dividends ended with two). `shape.one_sources` merges every
+  "Sources:" line, inline or a list under a bare "Sources:", into one line where the last one stood, each source once and in the order written
+  (split on ";" only, as a source's name can hold commas). Same pass as `clean_links`. Tests: `backend/tests/test_ask_one_sources_867.py`.

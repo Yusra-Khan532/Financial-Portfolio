@@ -29,19 +29,18 @@ function mp4Seconds(p: string): number {
 describe("task #400: no old FinLit logo anywhere on the site", () => {
   it("no page, style, script or manifest names an old logo file, and none of them is served", () => {
     const src = [...files(resolve(FE, "src"), /\.(tsx?|jsx?|css)$/), resolve(FE, "index.html"), ...files(resolve(FE, "public"), /\.(html|js|css|json|webmanifest|svg)$/)]
-      .filter((p) => !p.endsWith("logo400.test.ts"));
+      .filter((p) => !p.endsWith("logo400.test.ts") && !p.endsWith("logo900.test.ts"));   // the two guards name the old files to search for them
     const hits = src.filter((p) => OLD.test(readFileSync(p, "utf8")));
     expect(hits).toEqual([]);
     for (const f of ["public/brand/finlit-logo.png", "public/brand/finlit-logo-on-light.png", "public/brand/finlit-logo-on-dark.png", "public/favicon.svg"]) expect(existsSync(resolve(FE, f))).toBe(false);
-    for (const f of ["logo-on-light", "logo-on-dark"]) expect(existsSync(resolve(FE, `public/brand/finlit-ventures-${f}.png`))).toBe(true);   // the tour's end card (record-home-tour.mjs)
     // owner, 28 Nov 2026: the logo is shown whole, with VENTURES, as the artwork; the cut-down wordmarks without VENTURES are gone
     for (const f of ["wordmark-on-light", "wordmark-on-dark"]) expect(existsSync(resolve(FE, `public/brand/finlit-ventures-${f}.png`))).toBe(false);
-    // owner, 28 Nov 2026: the logo has no background: black Fin and VENTURES on the light site, white on the dark site
-    for (const v of ["light", "dark"]) expect(existsSync(resolve(FE, `public/brand/finlit-ventures-logo-${v}.webp`))).toBe(true);
     expect(existsSync(resolve(FE, "public/brand/finlit-ventures-logo.webp"))).toBe(false);
+    // task #900: the picture-box logo (.lg-mark, the account pages) is the new lockup, with no background, in each theme
     const css = read("src/styles/finlit.css");
-    expect(css).toContain('url("/brand/finlit-ventures-logo-light.webp")');
-    expect(css).toMatch(/:root\[data-theme="dark"\] \.lg-mark, footer \.lg-mark \{ background-image: url\("\/brand\/finlit-ventures-logo-dark\.webp"\)/);
+    expect(css).toContain('url("/brand/finlit-lockup-light.svg?v=900")');
+    expect(css).toMatch(/:root\[data-theme="dark"\] \.lg-mark, footer \.lg-mark \{ background-image: url\("\/brand\/finlit-lockup-dark\.svg\?v=900"\)/);
+    expect(css).not.toMatch(/finlit-ventures-logo/);
   });
 
   // Task #553 (the team's developer pack of 6 Dec 2026: "the loading screen still shows the old logo today"): the loader and the first-load splash are
@@ -50,7 +49,7 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     expect(existsSync(resolve(FE, "src/components/logoPaths.ts"))).toBe(false);
     expect(existsSync(resolve(FE, "../scripts/trace-logo.py"))).toBe(false);   // it wrote the old shapes back into the loader
     const paths = read("src/components/markPaths.ts");
-    expect(paths).toContain("01-logo/finlit-mark-{light,dark}.svg");
+    expect(paths).toContain("public/brand/finlit-mark-{light,dark}.svg");       // task #900: made from the team's logo PNGs
     const vb = paths.match(/MARK_VIEWBOX = "([^"]+)"/)?.[1] ?? "";
     expect(vb).toBe("0 0 433 367");                                           // the viewBox of public/brand/finlit-mark-*.svg
     expect(read("index.html")).toContain(`<svg class="ll ll-play ll-xl" viewBox="${vb}"`);   // the splash is the regenerated markup
@@ -72,6 +71,6 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     for (const [s] of Object.values(REC)) expect(starts).toContain(s);         // every tool preview starts on a section
     const total = LEN.reduce((a, b) => a + b, 0) - (LEN.length - 1) * FADE;
     for (const t of ["light", "dark"]) expect(mp4Seconds(resolve(FE, `public/landing/finlit-tour-${t}-720p.mp4`))).toBeCloseTo(total, 1);
-    expect(rec).toContain("finlit-ventures-logo-on-' + theme + '.png");          // the end card shows the new logo in either theme
+    expect(rec).toContain("finlit-lockup-' + theme + '.svg?v=900");               // task #900: the end card shows the new lockup in either theme
   });
 });

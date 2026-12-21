@@ -554,15 +554,15 @@ def figures_ask(question: str, names: List[Tuple[str, str, bool]], symbols: set)
         return None
     q = f" {C.norm(question.replace('/', ' ').replace('-', ' '))} "
     def where(sym: str) -> int:               # the companies in the order the question names them
-        keys = [k for k, s_, _ in names if s_ == sym] + [a for a, s_ in C.ALIASES.items() if s_ == sym] + [sym.lower()]
+        keys = [k for k, s_, _ in names if s_ == sym] + [a for a, s_ in C.ALIASES.items() if sym in C.alias_symbols(s_)] + [sym.lower()]
         at = [q.find(f" {k} ") for k in keys if f" {k} " in q] + [q.find(f" {k}s ") for k in keys if f" {k}s " in q]
         return min(at) if at else 10 ** 6
     found.sort(key=where)
     for key, sym, _ in names:                       # the companies' own words go first (their names may hold a measure word: "Price")
         if sym in found and f" {key} " in q:
             q = q.replace(f" {key} ", " ")
-    for alias, sym in C.ALIASES.items():
-        if sym in found:
+    for alias, syms in C.ALIASES.items():
+        if any(sym in found for sym in C.alias_symbols(syms)):
             q = q.replace(f" {alias} ", " ")
     for sym in found:
         q = re.sub(rf"\s{re.escape(sym.lower())}s?\s", " ", q)
@@ -913,12 +913,19 @@ async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
 
 
 async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
-    """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move)."""
+    """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
+    or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
     from . import kpicards as KC
-    if not KC.asks_kpi(question):
+    if not KC.not_comparable(question) and not KC.asks_kpi(question):
         return None
     try:
         names, symbols = await C.load(gw)
+        n = len(C.find(question, names, symbols, limit=3))
+        why = KC.not_ranked_card(question, n)          # a KPI each company prints on its own base is never ranked (registry: comparable)
+        if why is not None:
+            return passes_guard(why)
+        if not KC.asks_kpi(question):
+            return None
         return passes_guard(await KC.kpi_card(conn, question, names, symbols))
     except Exception as e:       # the registry tables missing on an older database: the ladder goes on
         log.warning("ask cards: the KPI card was not read (%s)", type(e).__name__)

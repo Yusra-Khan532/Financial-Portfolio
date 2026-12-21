@@ -116,7 +116,7 @@ def _handle_keys(slot: Dict[str, Any]) -> Dict[Tuple[str, str], List[Dict[str, A
 
 def _subject(hid: str) -> str:
     p = hid.split(".")
-    return p[1] if p[0] in ("c", "r") and len(p) >= 3 else ""
+    return p[1] if p[0] in ("c", "r", "k") and len(p) >= 3 else ""        # k.: a company's own KPI (task #887)
 
 
 def _names(slot: Dict[str, Any]) -> Dict[str, str]:
@@ -125,7 +125,7 @@ def _names(slot: Dict[str, Any]) -> Dict[str, str]:
 
 
 def _named(sentence: str, names: Dict[str, str]) -> set:
-    low = sentence.lower()
+    low = HANDLE.sub(" ", sentence).lower()          # a name in the words, never inside a handle's id ({{k.HDFCBANK.gnpa}} names no one)
     out = {s for s, nm in names.items() if nm and (nm.lower() in low or (len(nm.split()[0]) >= 4 and nm.split()[0].lower() in low))}
     out |= {_subject(m.group(1)) for m in HANDLE.finditer(sentence) if m.group(1).endswith(".name")}
     return {x for x in out if x}
@@ -386,6 +386,37 @@ def check(text: str, slot: Dict[str, Any]) -> List[str]:
         out.append(f"too short ({n} words, at least {lo})")
     elif n > int(hi * 1.5) + 10:
         out.append(f"too long ({n} words, at most {hi})")
+    return out + own_basis(text, slot)
+
+
+# a KPI each company prints on its own base (the KPI registry's comparableAcrossCompanies false: NIM, PCR, credit cost; task #887, #1962) is read
+# against the company's own past only: never ranked, never set against another company's figure (the coordinator, 21 Dec 2026)
+ACROSS = re.compile(r"\b(highest|lowest|largest|smallest|biggest|best|worst|top|bottom|most|least|leads?|leading|led|ranks?|ranked|ranking|"
+                    r"among|peers?|rivals?|versus|vs\.?|ahead of|behind|median|average|compared with (?:the )?(?:other|rest|its peers|peers)|"
+                    r"than (?:the other|other|its peers|peers|the rest)|of the (?:banks|lenders|companies|insurers|leaders))\b", re.I)
+
+
+def own_basis(text: str, slot: Dict[str, Any]) -> List[str]:
+    """Held: a KPI marked own basis in a sentence that ranks or compares companies, next to another company's figure of the same KPI, or in a
+    sentence naming more than one company."""
+    alone = {h["id"] for h in slot.get("handles") or [] if h.get("alone")}
+    if not alone:
+        return []
+    names = _names(slot)
+    out: List[str] = []
+    for sent in re.findall(r"(?:[^.!?]|[.!?](?=\d)|[.](?=[A-Za-z0-9_&-]+[.|}]))+(?:[.!?]+|$)", text or ""):
+        ids = [m.group(1) for m in HANDLE.finditer(sent)]
+        mine = [i for i in ids if i in alone]
+        if not mine:
+            continue
+        kpis = {i.split(".", 2)[2] for i in mine}
+        same = {i.split(".")[1] for i in ids if i.startswith("k.") and i.split(".", 2)[2] in kpis}
+        words_only = HANDLE.sub(" ", sent)
+        why = ("it is set against another company's figure" if len(same) > 1 else
+               "the sentence names more than one company" if len(_named(sent, names)) > 1 else
+               f"the sentence ranks or compares companies ({ACROSS.search(words_only).group(0)})" if ACROSS.search(words_only) else "")
+        if why:
+            out.append(f"{{{{{mine[0]}}}}} is printed on each company's own basis and is never compared across companies: {why}")
     return out
 
 
@@ -427,6 +458,49 @@ def fetch_model(where: Any = None, opener: Any = None) -> Any:
     return path
 
 
+# the site's rules for automated reads (the coordinator, 21 Dec 2026, 13:55 UTC): batch routes only, never a single company's on-demand route
+# (the build queue allows 30 an hour per address), one call per 15 s, and stop at the first refusal (429 or 403)
+PAUSE_S = 15.0
+REFUSED = (403, 429)
+
+
+class Refused(Exception):
+    """The site refused a read: the run reads nothing more, and the docs left wait for next week's run."""
+
+
+def polite(drf: Any, pause: float = PAUSE_S, sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> Any:
+    """scripts/deep_report_facts.py as the runner may use it: its `get` one call at a time at least `pause` seconds apart, one try (no quick
+    retry), each path read once per run, and after a refusal nothing more; its `fetch_financials` from the batch route only (the companies the
+    batch does not hold keep their blank and its reason: never prepared on demand, never filled from elsewhere). The A3 sessions' script is
+    not changed."""
+    raw, cache, state = drf.get, {}, {"last": None, "refused": False}
+    fin = drf.fetch_financials
+
+    def get(base: str, path: str, tries: int = 1) -> Any:
+        if state["refused"]:
+            raise Refused(path)
+        if path in cache:
+            return cache[path]
+        if state["last"] is not None and clock() - state["last"] < pause:
+            sleep(pause - (clock() - state["last"]))
+        state["last"] = clock()
+        try:
+            got = raw(base, path, tries=1)
+        except Exception as exc:              # noqa: BLE001
+            if getattr(exc, "code", None) in REFUSED:
+                state["refused"] = True
+                raise Refused(path) from exc
+            raise
+        cache[path] = got
+        return got
+
+    def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[str, Any]:
+        return fin(base, symbols, [])
+
+    drf.get, drf.fetch_financials = get, fetch_financials
+    return drf
+
+
 def facts_only(export: Dict[str, Any]) -> Dict[str, Any]:
     """The server's reduced run: no model on the server, so nothing is written (the docs wait for the next run)."""
     return {"task": TASK, "promptVersion": PROMPT_VERSION, "asOf": export.get("asOf"), "docs": [], "scope": "reduced"}
@@ -448,6 +522,7 @@ def run(export: Dict[str, Any], writer: Optional["Writer"] = None, facts_of: Opt
         spec = importlib.util.spec_from_file_location("deep_report_facts", Path(__file__).resolve().parents[3] / "scripts" / "deep_report_facts.py")
         drf = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(drf)          # type: ignore[union-attr]
+        polite(drf)
 
         def facts_of(doc_id: str) -> Dict[str, Any]:
             return drf.build(doc_id, base, 25)
@@ -461,6 +536,9 @@ def run(export: Dict[str, Any], writer: Optional["Writer"] = None, facts_of: Opt
             continue
         try:
             facts = facts_of(d["doc_id"])
+        except Refused:                       # the site refused: nothing more is read this run; the docs left wait for next week
+            out["dropped"]["refused"] = out["dropped"].get("refused", 0) + 1
+            continue
         except Exception:                     # noqa: BLE001 - a doc whose facts cannot be read waits for the next run
             out["dropped"]["facts"] = out["dropped"].get("facts", 0) + 1
             continue

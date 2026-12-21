@@ -733,6 +733,8 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     ~5,800 stale companies, reached the job's hard limit, was killed mid-chunk and never recorded a success, so the job showed overdue for days."""
     pending = await store.pending_symbols(statement, hours, limit)
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
+    lenders_before = await _lenders_pending(store, statement, limit)
+    fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
     deadline = time.monotonic() + max_minutes * 60 if max_minutes is not None else None
     tried = 0
@@ -751,7 +753,40 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         tried += len(batch) - skipped
         log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
-    return {**done, "tried": tried, "waiting": len(pending) - tried}
+    lenders_after = await _lenders_pending(store, statement, limit)
+    fin_after = await _count(store, "financials_missing", statement, limit)
+    out = {**done, "tried": tried, "waiting": len(pending) - tried}
+    if fin_before is not None:
+        out["financialsMissing"] = {"before": fin_before, "after": fin_after}
+        log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
+    if lenders_before is not None:
+        out["lendersPending"] = {"before": lenders_before, "after": lenders_after}
+        log.info("ingest-all: lenders still before #1845 (no lenderOp): before %s, after %s", lenders_before, lenders_after)
+    return out
+
+
+async def _count(store, name: str, statement: str, limit: Optional[int]) -> Optional[int]:
+    """One of the store's counts for the run's log and result (financials_missing); None when the store cannot tell. Never raises."""
+    count = getattr(store, name, None)
+    if count is None:
+        return None
+    try:
+        return await count(statement, limit)
+    except Exception:   # noqa: BLE001 - a count never stops the run
+        log.warning("ingest-all: %s not read", name, exc_info=True)
+        return None
+
+
+async def _lenders_pending(store, statement: str, limit: Optional[int]) -> Optional[Dict[str, int]]:
+    """Task #789: the count of non-bank lenders still on the basis before #1845, inside and outside the top set; None when the store cannot tell."""
+    count = getattr(store, "lender_rebuilds_pending", None)
+    if count is None:
+        return None
+    try:
+        return await count(statement, limit)
+    except Exception:   # noqa: BLE001 - a count never stops the run
+        log.warning("ingest-all: lender count not read", exc_info=True)
+        return None
 
 
 # The date check runs first (MATERIALIZED), so only reports not reloaded lately are parsed: parsing every stored report took longer than the pool's
@@ -1168,6 +1203,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sa.add_argument("--days", type=int, default=7, help="a score older than this many days is refreshed")
     p_sa.add_argument("--max-minutes", type=float, default=90.0, help="stop starting new batches after this long")
     p_sa.add_argument("--parallel", type=int, default=2)
+    sub.add_parser("stored-coverage", help="measure how many of the top 1,000 and 2,500 companies have their report stored (shown on /api/jobs/status)")
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
     p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: INGEST_LIMIT, else 500)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
@@ -1333,6 +1369,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_sec.add_argument("--symbols", nargs="*", default=None, help="only these stocks (testing; never replaces the live set unless the checks pass)")
     p_sec.add_argument("--import", dest="import_dir", default=None, metavar="FOLDER", help="do not build: check and swap in a batch output folder built elsewhere (python -m finlit_technicals batch --out ...) and uploaded to the server")
     sub.add_parser("forecast-calibrate", help="nightly, after the statements load: the walk-forward accuracy test of the models the forecast page shows, over every company's stored financials; replaces the rows of forecast_calibration (ranges and accuracy for GET /api/forecast) in one transaction, or keeps the previous rows when it fails (finlit/forecast/job.py; database only)")
+    p_lf = sub.add_parser("refresh-learn-facts", help="A14: every deep report's facts worked out from the database (finlit/learn/nightfacts.py), the oldest first, until --max-minutes; the rest at the next run")
+    p_lf.add_argument("--max-minutes", type=float, default=20.0, help="start no new doc after this many minutes")
     sub.add_parser("refresh-learn-docs", help="after each sector build: FinLit Learn's docs written again with the nightly data date (task #640 rework; finlit/learn/loader.py nightly): the checks, FinLit AI's chunks and the as-of date of every section that reads FinLit's data")
     p_br = sub.add_parser("refresh-breadth", help="after each sector build: market breadth for Sector Pulse (Phase 2 pack 01): how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, for each session of the past year and by company size (finlit/breadth_job.py); new sessions only")
     p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
@@ -2299,6 +2337,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0 if res.get("status") == "ok" else 1
+        if args.cmd == "refresh-learn-facts":
+            from .learn import nightfacts
+            from .mf import record_run
+            res = await nightfacts.run(store.pool, budget_s=args.max_minutes * 60)
+            await record_run(store, args.cmd, {"status": "ok" if not res.get("errors") else "partial", **res})
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "refresh-learn-docs":
             from .learn import loader as learn_loader
             from .mf import record_run
@@ -2881,6 +2926,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 return 0 if all(r["status"] in ("ok", "warnings") for r in results) else 1
             elif args.cmd == "ingest-all":
                 print(await ingest_all(client, store, args.statement, args.hours, args.limit, args.parallel, max_minutes=args.max_minutes))
+                from . import stored_coverage   # 21 Dec 2026: how many of the top set have their report stored, shown on /api/jobs/status (never raises)
+                await stored_coverage.refresh(store, "ingest-all")
+            elif args.cmd == "stored-coverage":
+                from . import stored_coverage
+                cov = await stored_coverage.refresh(store, "manual")
+                print(json.dumps(stored_coverage.judge(cov, os.environ), indent=1, default=str))
+                return 0 if cov else 1
             elif args.cmd == "probe":
                 results = await probe(client, args.symbol)
                 for key, state, ms in results:
@@ -2905,6 +2957,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 info: Dict[str, Any] = {"status": ("partial" if ok_steps else "failed") if failed else "ok", "counts": res}
                 info.update({k: {"status": "failed", "error": v} for k, v in failed.items()})
                 await prune_record(store, "prune", info)
+                from . import stored_coverage   # what the prune left of the top set, shown on /api/jobs/status (never raises)
+                await stored_coverage.refresh(store, "prune")
                 print(res, failed or "")
                 if failed:
                     return 1 if info["status"] == "failed" else PARTIAL_EXIT

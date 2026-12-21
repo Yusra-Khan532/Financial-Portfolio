@@ -166,3 +166,26 @@ def test_each_report_names_its_bullets_in_its_own_words_and_the_text_decides(doc
 def test_plain_text_closes_up_the_spaces_round_a_live_value():
     html = '<li><b>Size.</b><span class="lv" data-lv="a:x"> ₹ 6,80,330 </span>Cr together ( <span>17 Dec 2026</span> ) ;</li>'
     assert O.bullets(html) == [("size", "Size. ₹6,80,330 Cr together (17 Dec 2026);")]
+
+
+# ------------------------------------------------------------------------------------------------ 21 Dec 2026: every industry with a Learn doc
+@pytest.mark.parametrize("q,doc", [("Why did textile profits jump?", "A-I-textiles--textiles-apparels"),
+                                   ("Which textile companies grew fastest?", "A-I-textiles--textiles-apparels"),
+                                   ("How is the steel sector doing?", "A-I-metals-mining--ferrous-metals"),
+                                   ("Why did bank profits jump?", "A-I-financial-services--banks"),
+                                   ("Why are hospital chains doing well?", "A-I-healthcare--healthcare-services")])
+def test_a_sector_question_with_no_company_reads_its_learn_doc_first(q, doc):
+    assert O.wants_report(q)[0] == doc
+
+
+@pytest.mark.parametrize("q,named", [("How is Tata Steel doing?", ()), ("Why did Arvind's textile profits jump?", ("ARVIND",)),
+                                     ("What is denim?", ()), ("Why did steel and cement prices rise?", ())])
+def test_a_company_a_definition_or_two_industries_reads_no_industry_doc(q, named):
+    assert O.wants_report(q, named) is None
+
+
+def test_every_wide_industry_has_its_learn_doc_and_the_note_puts_filings_before_press():
+    from finlit.learn import tree
+    slugs = O.slugs_of(tree.by_slug())
+    assert all(d in slugs for d, _, _ in O.WIDE)
+    assert "filings and FinLit's results data come before press reports" in O.NOTE and "first person" in O.NOTE

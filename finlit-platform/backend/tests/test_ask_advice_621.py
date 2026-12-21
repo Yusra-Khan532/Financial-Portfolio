@@ -97,9 +97,10 @@ def test_no_rule_runs_long_on_any_input():
     import time
     for q in ["define stock tip" + " " * 5000 + "!", "what " * 400, "should " + "a " * 2000 + "buy", "will " + "TCS " * 600 + "rise",
               "where will" + " price" * 500, "what is the target " + "x" * 3000 + " for TCS", ("is it a good " * 300)]:
-        t = time.perf_counter()
+        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+        t = time.thread_time()
         advice.advice_intent(q)
-        assert time.perf_counter() - t < 0.05, q[:40]
+        assert time.thread_time() - t < 0.05, q[:40]
     assert advice.advice_intent("define stock tip" + " " * 5000 + "?") is None and advice.advice_intent("Should   I\n\tbuy TCS?") == "should_i"
 
 
