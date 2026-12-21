@@ -1,0 +1,351 @@
+{
+ "doc_id": "A-B-capital-goods--electrical-equipment--heavy-electrical-equipment",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "shirdi_sai",
+   "name": "Shirdi Sai Electricals Limited",
+   "cin": null,
+   "basic_industry": "Heavy Electrical Equipment",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Kadapa (Andhra Pradesh) maker of power and distribution transformers up to 20 MVA and 66 kV, with a turnkey transmission projects division and subsidiaries that make solar modules and alloy aluminium conductors.",
+   "aliases": [
+    "Shirdi Sai Electricals",
+    "SSEL"
+   ],
+   "site": null
+  },
+  {
+   "key": "senvion_india",
+   "name": "Senvion Wind Technology Private Limited",
+   "cin": null,
+   "basic_industry": "Heavy Electrical Equipment",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Global Renewable Energy Development Holding Company Limited, set up by the promoters of Alfanar Co. (Saudi Arabia)",
+   "what": "A maker of wind turbine generators with plants in Maharashtra, Gujarat and Tamil Nadu, owned by the Saudi Arabia based Alfanar group since 2021.",
+   "aliases": [
+    "Senvion Wind Technology",
+    "Senvion India",
+    "SWTPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "doosan_india",
+   "name": "Doosan Power Systems India Private Limited",
+   "cin": null,
+   "basic_industry": "Heavy Electrical Equipment",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Doosan Enerbility Co., Ltd. (South Korea)",
+   "what": "A subsidiary of South Korea's Doosan Enerbility that builds power plants and makes boilers and boiler parts; it closed its Chennai factory in FY23.",
+   "aliases": [
+    "Doosan Power Systems India",
+    "DPSI"
+   ],
+   "site": null
+  },
+  {
+   "key": "voith_hydro",
+   "name": "Voith Hydro Private Limited",
+   "cin": null,
+   "basic_industry": "Heavy Electrical Equipment",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Voith Hydro Holding GmbH & Co. KG (Germany)",
+   "what": "The Indian arm of Germany's Voith group that designs, makes and installs turbine-generator sets for hydropower plants, from one factory at Vadodara.",
+   "aliases": [
+    "Voith Hydro",
+    "VHPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "vijai",
+   "name": "Vijai Electricals Limited",
+   "cin": null,
+   "basic_industry": "Heavy Electrical Equipment",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A maker of distribution transformers from 5 kVA to 10 MVA, conductors and cables, in business since 1973.",
+   "aliases": [
+    "Vijai Electricals"
+   ],
+   "site": null
+  },
+  {
+   "key": "tesla_tr",
+   "name": "Tesla Transformers (India) Limited",
+   "cin": null,
+   "basic_industry": "Heavy Electrical Equipment",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Bhopal (Madhya Pradesh) maker of power and distribution transformers, managed by the Jain family since a demerger in 2018.",
+   "aliases": [
+    "Tesla Transformers"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "shirdi_sai",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (Key financial indicators, provisional) (read 20 Dec 2026 18:46 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3654.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139431",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 2051.8 3608.7 2947.1 2419.6 3821.7 3654.4"
+  },
+  {
+   "company": "shirdi_sai",
+   "measure": "revenue_prev",
+   "label": "Operating income, consolidated, FY24 (Key financial indicators, audited) (read 20 Dec 2026 18:46 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3821.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139431",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 2051.8 3608.7 2947.1 2419.6 3821.7 3654.4"
+  },
+  {
+   "company": "shirdi_sai",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Key financial indicators, provisional) (read 20 Dec 2026 18:46 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 466.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139431",
+   "page": 4,
+   "quote": "PAT (Rs. crore) 278.8 608.5 394.2 300.9 632.3 466.1"
+  },
+  {
+   "company": "shirdi_sai",
+   "measure": "order_book",
+   "label": "Order book, standalone (read 20 Dec 2026 18:46 IST)",
+   "period": "As on 31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 7160,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139431",
+   "page": 2,
+   "quote": "Further, the company has a strong order book of ~Rs. 7,160 crore at standalone level as on March 31, 2025,"
+  },
+  {
+   "company": "senvion_india",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (Brief Financials, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 2456.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120159_Senvion_Wind_Technology_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,219.3 2,456.9"
+  },
+  {
+   "company": "senvion_india",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Brief Financials, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 36.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120159_Senvion_Wind_Technology_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT -53.8 36.5"
+  },
+  {
+   "company": "senvion_india",
+   "measure": "order_book",
+   "label": "Order book (about 390 MW of orders) (read 20 Dec 2026 18:45 IST)",
+   "period": "As on 31 Dec 2024",
+   "period_end": "2024-12-31",
+   "value": 1870,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120159_Senvion_Wind_Technology_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The company has a healthy order book position as reflected by order inflow of ~390 MW accumulating to Rs. ~1,870 crore as on"
+  },
+  {
+   "company": "senvion_india",
+   "measure": "capacity",
+   "label": "Annual manufacturing capacity of wind turbine generators (read 20 Dec 2026 18:45 IST)",
+   "period": "As on September 2024",
+   "period_end": "2024-09-30",
+   "value": 1.0,
+   "unit": "GW a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120159_Senvion_Wind_Technology_Private_Limited.pdf",
+   "page": 2,
+   "quote": "capacity of 1.0 GW of WTGs spread across Maharashtra, Gujarat and Tamil Nadu."
+  },
+  {
+   "company": "doosan_india",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1033.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130401_Doosan_Power_Systems_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,752.04 1,033.54"
+  },
+  {
+   "company": "doosan_india",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": -702.79,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130401_Doosan_Power_Systems_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT -703.41 -702.79"
+  },
+  {
+   "company": "doosan_india",
+   "measure": "order_book",
+   "label": "Unexecuted order book (read 20 Dec 2026 18:45 IST)",
+   "period": "As on 31 Dec 2023",
+   "period_end": "2023-12-31",
+   "value": 1313,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130401_Doosan_Power_Systems_India_Private_Limited.pdf",
+   "page": 1,
+   "quote": "₹1,313 crore as on December 31, 2023, which is 0.75x the FY23 revenue of DPSI."
+  },
+  {
+   "company": "voith_hydro",
+   "measure": "revenue",
+   "label": "Operating income (Key financial indicators, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 836.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143590",
+   "page": 3,
+   "quote": "Operating income 871.2 836.4"
+  },
+  {
+   "company": "voith_hydro",
+   "measure": "net_profit",
+   "label": "Profit after tax (Key financial indicators, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 10.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143590",
+   "page": 3,
+   "quote": "PAT 26.8 10.7"
+  },
+  {
+   "company": "voith_hydro",
+   "measure": "order_book",
+   "label": "Order book (read 20 Dec 2026 18:45 IST)",
+   "period": "As on 31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 2600,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143590",
+   "page": 1,
+   "quote": "The ratings also favourably factor in VHPL’s healthy order book of ~Rs. 2,600 crore as on March 31, 2026, providing strong"
+  },
+  {
+   "company": "vijai",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 760.98,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140436_Vijai_Electricals_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 361.78 760.98 346.19"
+  },
+  {
+   "company": "vijai",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 48.35,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140436_Vijai_Electricals_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 6.57 48.35 29.21"
+  },
+  {
+   "company": "vijai",
+   "measure": "capacity",
+   "label": "Installed capacity, in value of transformers (read 20 Dec 2026 18:45 IST)",
+   "period": "As on April 2026",
+   "period_end": "2026-04-10",
+   "value": 1750,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140436_Vijai_Electricals_Limited.pdf",
+   "page": 2,
+   "quote": "installed capacity of ₹1,750 crore in value comprising transformers of various sizes."
+  },
+  {
+   "company": "tesla_tr",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 414.15,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121013_Tesla_Transformers_(India)_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 319.24 414.15 210.00"
+  },
+  {
+   "company": "tesla_tr",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, audited) (read 20 Dec 2026 18:45 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 12.82,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121013_Tesla_Transformers_(India)_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 8.01 12.82 NA"
+  }
+ ],
+ "totals": []
+}

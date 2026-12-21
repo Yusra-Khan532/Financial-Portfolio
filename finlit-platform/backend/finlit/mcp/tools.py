@@ -159,6 +159,20 @@ PER_SHARE = ("Per-share figures (eps) are already adjusted for every later split
              "Never adjust them again for a split or bonus.")
 
 
+def _statement(st: Dict[str, Any], n: int) -> Dict[str, Any]:
+    return {"periods": _tail(st.get("periods"), n), "periodEnds": _tail(st.get("periodEnds"), n),
+            "rows": {k: _tail(v, n) for k, v in (st.get("rows") or {}).items()}}
+
+
+async def _stored_only(gw: Gateway, path: str, params: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A stored report part, or None: asked with stored=only, so a part that is not stored is never queued for a build (task #867)."""
+    try:
+        body = await gw.json(path, {**params, "stored": "only"}, subject="That part of the report")
+    except ToolError:
+        return None
+    return body if isinstance(body, dict) else None
+
+
 async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
     sym = clean_symbol(a["symbol"])
     period, n = a["period"], a["limit"]
@@ -169,16 +183,81 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
         st = block.get(code)
         if not st:
             continue
-        out[label] = {"periods": _tail(st.get("periods"), n), "periodEnds": _tail(st.get("periodEnds"), n),
-                      "rows": {k: _tail(v, n) for k, v in (st.get("rows") or {}).items()}}
+        out[label] = _statement(st, n)
     notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period.", PER_SHARE]
     missing = [name for code, name in (("pl", "profit and loss"), ("bs", "balance sheet"), ("cf", "cash flow")) if not block.get(code)]
     if missing:
         notes.append(f"Not available for the {period} view: {', '.join(missing)}.")
+    eps_extra = eps_reported_view(f, n) if period != "quarterly" else {}
+    if eps_extra:
+        notes += eps_notes(eps_extra)
     last = ((out.get("profitAndLoss") or {}).get("periodEnds") or [None])[-1]
-    return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": (f.get("meta") or {}).get("statement"),
-                "perShareBasis": "adjusted for every later split, bonus and rights issue", **out},
-               as_of=last, routes=[f"/api/stocks/{sym}/financials"], notes=notes)
+    basis = (f.get("meta") or {}).get("statement")
+    routes = [f"/api/stocks/{sym}/financials"]
+    # Task #867 (HDFC Bank's profit shown without its basis, and without the consolidated figure): the figures say which statements they are, and
+    # when the other basis is stored too, its profit and loss for the same view comes beside them (otherBasis). Read only when stored: no build is queued.
+    summary = await _stored_only(gw, f"/api/stocks/{sym}", {"statement": basis}) if basis == "consolidated" else None
+    chosen = (((summary or {}).get("dataQuality") or {}).get("basis") or {}).get("chosen")
+    other_basis = None
+    if chosen == "standalone":   # the company's consolidated statements are out of date: every figure here is standalone (snapshot basisChoice)
+        basis = "standalone"
+        notes.append("The consolidated statements are out of date, so these figures are the standalone ones.")
+    elif basis in ("consolidated", "standalone"):
+        other = "standalone" if basis == "consolidated" else "consolidated"
+        o = await _stored_only(gw, f"/api/stocks/{sym}/financials", {"statement": other})
+        o_pl = ((o or {}).get("quarterly") if period == "quarterly" else (o or {}).get("yearly") or {}) or {}
+        if o and (o.get("meta") or {}).get("statement") == other and o_pl.get("pl"):
+            other_basis = {"statementBasis": other, "profitAndLoss": _statement(o_pl["pl"], n)}
+            routes.append(f"/api/stocks/{sym}/financials?statement={other}")
+            notes.append(f"The company files both bases: these figures are {basis}; otherBasis holds the {other} profit and loss for the same view.")
+        else:
+            notes.append(f"These figures are {basis}; the {other} statements are not stored in FinLit.")
+    return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": basis,
+                "perShareBasis": "adjusted for every later split, bonus and rights issue", **out, **eps_extra,
+                **({"otherBasis": other_basis} if other_basis else {})},
+               as_of=last, routes=routes, notes=notes)
+
+
+# Task #896 (seen 20 Dec 2026, M5 Q5): beside the provider's eps row, the EPS each company reported in its own results filing or annual report
+# (finlit/repeps), with the bonus and split adjustment named, and the provider's basis where FinLit can show it. Runtime result data and notes only:
+# the tool's description and schema are unchanged (their hashes are pinned in tests/test_ask_sectors.py and test_world_ai_649.py).
+def eps_reported_view(f: Dict[str, Any], n: int) -> Dict[str, Any]:
+    rep, basis = f.get("epsReported"), f.get("epsBasis")
+    if not isinstance(rep, dict) and not isinstance(basis, dict):
+        return {}
+    out: Dict[str, Any] = {}
+    if isinstance(rep, dict):
+        years = [{k: y.get(k) for k in ("fiscalYear", "basis", "epsBasic", "epsDiluted", "adjusted", "provider", "source")}
+                 for y in (rep.get("years") or []) if isinstance(y, dict)][-n:]
+        out["epsReported"] = {"years": years, "missing": (rep.get("missing") or [])[-n:]}
+        if rep.get("error"):
+            out["epsReported"]["error"] = rep["error"]
+    if isinstance(basis, dict):
+        out["epsBasis"] = {k: basis.get(k) for k in ("provider", "providerKind", "reported") if basis.get(k)}
+    return out
+
+
+def eps_notes(extra: Dict[str, Any]) -> List[str]:
+    rep = extra.get("epsReported") or {}
+    prov = (extra.get("epsBasis") or {}).get("provider")
+    years = rep.get("years") or []
+    notes: List[str] = []
+    if years:
+        shown = ", ".join(f"{y['fiscalYear']} Rs {y['epsBasic']:g} as reported ({y['basis']}"
+                          + (f"; Rs {y['adjusted']['epsBasic']:g} after {' and '.join(y['adjusted']['actions'])}" if (y.get("adjusted") or {}).get("status") == "adjusted" else "")
+                          + ")" for y in years[-3:] if isinstance(y.get("epsBasic"), (int, float)))
+        notes.append("For EPS history and growth, use epsReported first: the EPS the company reported in its own results filing or annual report "
+                     "(document, page and basis given), and its 'adjusted' figure, already divided by each bonus and split dated after that filing "
+                     f"(never adjust it again). Name the basis of every EPS figure you give. Latest: {shown}.")
+        notes.append("Work a growth rate from the adjusted reported figures of both years when both are in epsReported; otherwise from the eps row "
+                     "of both years, saying it is the provider's figure. Never mix the two in one growth rate.")
+    else:
+        why = "; ".join(f"{m['fiscalYear']}: {m['reason']}" for m in (rep.get("missing") or [])[-2:] if isinstance(m, dict))
+        notes.append("No EPS reported in the company's own filings is held for these years" + (f" ({why})" if why else "") +
+                     "; the eps row is the provider's figure: say so when giving it.")
+    if prov:
+        notes.append(f"Basis of the eps row: {prov}")
+    return notes
 
 
 async def get_ratios(gw: Gateway, a: Dict[str, Any]) -> Out:

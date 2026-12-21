@@ -1,0 +1,2557 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier",
+ "industry": "Gas",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T05:54:59+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "LPG/CNG/PNG/LN G Supplier",
+  "column": "basic_industry",
+  "value": "LPG/CNG/PNG/LN G Supplier",
+  "industry": "Gas",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "torrent_gas",
+    "name": "Torrent Gas Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "private",
+     "ipo_candidate"
+    ],
+    "parent": "Torrent Investments Limited (its promoter and the selling shareholder in its proposed offer for sale)",
+    "what": "An integrated city gas distribution company selling CNG, piped natural gas and compressed biogas in its authorised areas; it filed an updated draft red herring prospectus dated 8 Sep 2026.",
+    "aliases": [
+     "Torrent Gas",
+     "TGL"
+    ],
+    "site": "torrentgas.com"
+   },
+   {
+    "key": "ioagpl",
+    "name": "IndianOil-Adani Gas Private Limited",
+    "cin": "U40300DL2013PTC258690",
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "private"
+    ],
+    "parent": "A joint venture of Indian Oil Corporation and Adani Total Gas (both listed)",
+    "what": "A city gas distributor present in 19 geographical areas across 10 states and 3 union territories, a joint venture of Indian Oil and Adani Total Gas.",
+    "aliases": [
+     "IndianOil-Adani Gas",
+     "Indian Oil-Adani Gas",
+     "IOAGPL"
+    ],
+    "site": "ioagpl.com"
+   },
+   {
+    "key": "mngl",
+    "name": "Maharashtra Natural Gas Limited",
+    "cin": "U11102PN2006PLC021839",
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "government",
+     "ipo_candidate"
+    ],
+    "parent": "A joint venture of GAIL (India) and Bharat Petroleum (both listed)",
+    "what": "The city gas distributor of Pune and five other authorised geographical areas in Maharashtra, a joint venture of GAIL and BPCL whose annual report looks ahead to an initial public offering.",
+    "aliases": [
+     "Maharashtra Natural Gas",
+     "MNGL"
+    ],
+    "site": "mngl.in"
+   },
+   {
+    "key": "aavantika",
+    "name": "Aavantika Gas Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "government"
+    ],
+    "parent": "Promoted by GAIL (India) and Hindustan Petroleum with equal stakes (both listed)",
+    "what": "The sole city gas distributor in Indore and Gwalior, promoted by GAIL and HPCL with equal stakes.",
+    "aliases": [
+     "Aavantika Gas",
+     "AGL Indore"
+    ],
+    "site": null
+   },
+   {
+    "key": "gail_gas",
+    "name": "GAIL Gas Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "government"
+    ],
+    "parent": "GAIL (India) Limited (listed)",
+    "what": "The city gas distribution arm of GAIL, authorised for 16 geographical areas.",
+    "aliases": [
+     "GAIL Gas"
+    ],
+    "site": null
+   },
+   {
+    "key": "megha",
+    "name": "Megha City Gas Distribution Private Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private city gas distributor authorised for 22 geographical areas.",
+    "aliases": [
+     "Megha City Gas Distribution",
+     "Megha City Gas"
+    ],
+    "site": null
+   },
+   {
+    "key": "hazira_lng",
+    "name": "Hazira LNG Private Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Operates the Hazira LNG import and regasification terminal in Gujarat, commissioned in 2005.",
+    "aliases": [
+     "Hazira LNG"
+    ],
+    "site": null
+   },
+   {
+    "key": "konkan_lng",
+    "name": "Konkan LNG Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": null,
+    "what": "Operates the Dabhol LNG terminal in Maharashtra, commissioned in 2013.",
+    "aliases": [
+     "Konkan LNG"
+    ],
+    "site": null
+   },
+   {
+    "key": "indianoil_lng",
+    "name": "Indian Oil LNG Private Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": null,
+    "what": "Operates the Ennore LNG terminal in Tamil Nadu, commissioned in 2019.",
+    "aliases": [
+     "Indian Oil LNG",
+     "Ennore LNG"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "torrent_gas",
+    "measure": "revenue",
+    "label": "Revenue from operations, FY26 (₹59,333.92 million, about ₹5,933 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 59333.92,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 10,
+    "quote": "Revenue from operations 17,880.11 13,967.81 59,333.92 44,017.39 31,536.28"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "revenue",
+    "label": "Revenue from operations, Apr-Jun 2026 (₹17,880.11 million, about ₹1,788 crore)",
+    "period": "Apr-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 17880.11,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 10,
+    "quote": "Revenue from operations 17,880.11 13,967.81 59,333.92 44,017.39 31,536.28"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "revenue",
+    "label": "Revenue from operations, FY25 (₹44,017.39 million, about ₹4,402 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 44017.39,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 10,
+    "quote": "Revenue from operations 17,880.11 13,967.81 59,333.92 44,017.39 31,536.28"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "revenue_growth",
+    "label": "Growth in revenue from operations, FY26 (34.80%)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 34.8,
+    "unit": "percent",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 10,
+    "quote": "Growth in Revenue (in %) 28.01 N.A.* 34.80 39.58 N.A.*"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "net_profit",
+    "label": "Restated profit for the year, FY26 (₹2,808.54 million, about ₹281 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2808.54,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 10,
+    "quote": "Restated Profit / (Loss) for 1,298.54 556.78 2,808.54 1,350.48 (173.49)"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "net_profit",
+    "label": "Restated profit for the year, FY25 (₹1,350.48 million, about ₹135 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1350.48,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 10,
+    "quote": "Restated Profit / (Loss) for 1,298.54 556.78 2,808.54 1,350.48 (173.49)"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "ebitda",
+    "label": "EBITDA, FY26 (₹8,507.94 million, about ₹851 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8507.94,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 10,
+    "quote": "Earnings Before Interest 3,067.44 1,851.91 8,507.94 6,687.08 4,006.52"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "sales_volume",
+    "label": "Gas volume excluding trading, FY26 (947.73 MMSCM)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 947.73,
+    "unit": "MMSCM",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 11,
+    "quote": "Volume (Excluding. (in 278.89 219.77 947.73 703.60 504.95"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "ebitda_per_unit",
+    "label": "EBITDA per SCM, FY26 (₹8.98 per SCM)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8.98,
+    "unit": "rupees per SCM",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 11,
+    "quote": "EBITDA per SCM(5) (in ₹ / 11.00 8.43 8.98 9.50 7.93"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "cng_stations",
+    "label": "CNG stations, 30 Jun 2026 (557)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 557,
+    "unit": "stations",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 3,
+    "quote": "comprised 557 CNG stations, approximately 271,983 PNG consumers (including 270,242 domestic PNG"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "png_connections",
+    "label": "PNG consumers, 30 Jun 2026 (about 271,983)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 271983,
+    "unit": "consumers",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 3,
+    "quote": "comprised 557 CNG stations, approximately 271,983 PNG consumers (including 270,242 domestic PNG"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "net_debt_to_equity",
+    "label": "Net debt to equity, FY26 (1.52 times)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1.52,
+    "unit": "times",
+    "source_kind": "offer_document",
+    "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+    "page": 11,
+    "quote": "Net Debt to Equity (number of 1.38 1.46 1.52 1.31 1.29"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "geographical_areas",
+    "label": "Authorised geographical areas of Torrent Gas Limited, 31 Mar 2026 (14)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 14,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 20,
+    "quote": "56 Torrent Gas Limited 14"
+   },
+   {
+    "company": "ioagpl",
+    "measure": "revenue",
+    "label": "Revenue from operations, FY26 (₹3,57,256.86 lakh, about ₹3,573 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 357256.86,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+    "page": 35,
+    "quote": "i. Revenue from Operations 25 357,256.86 287,007.24"
+   },
+   {
+    "company": "ioagpl",
+    "measure": "net_profit",
+    "label": "Net profit for the year, FY26 (₹49.10 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 49.1,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+    "page": 6,
+    "quote": "Net profit for the year stood at Rs. 49.10 Crore"
+   },
+   {
+    "company": "ioagpl",
+    "measure": "ebitda",
+    "label": "EBITDA, FY26 (₹361 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 361,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+    "page": 6,
+    "quote": "The Company reported total revenue of Rs. 3,309 Crore and an EBITDA of Rs. 361 Crore"
+   },
+   {
+    "company": "ioagpl",
+    "measure": "sales_volume",
+    "label": "Total sales volume, FY26 (681 MMSCM, of which 512 MMSCM from city gas sales)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 681,
+    "unit": "MMSCM",
+    "source_kind": "annual_report",
+    "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+    "page": 6,
+    "quote": "The total sales volume for the year stood at 681 MMSCM, including 512 MMSCM from CGD sales."
+   },
+   {
+    "company": "ioagpl",
+    "measure": "cng_stations",
+    "label": "CNG stations, FY26 (464)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 464,
+    "unit": "stations",
+    "source_kind": "annual_report",
+    "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+    "page": 7,
+    "quote": "commissioned 39 new CNG stations taking the total number of stations to 464"
+   },
+   {
+    "company": "ioagpl",
+    "measure": "excise_duty_paid",
+    "label": "Excise duty on sale of CNG, FY26 (₹26,307.62 lakh, about ₹263 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 26307.62,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+    "page": 35,
+    "quote": "c Excise duty on sale of Compressed Natural Gas (CNG) 26,307.62 21,601.96"
+   },
+   {
+    "company": "ioagpl",
+    "measure": "geographical_areas",
+    "label": "Authorised geographical areas of Indian Oil-Adani Gas, 31 Mar 2026 (19)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 19,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 20,
+    "quote": "38 Indian Oil-Adani Gas Private Limited 19"
+   },
+   {
+    "company": "mngl",
+    "measure": "revenue",
+    "label": "Revenue from operations, FY25 (₹3,59,182.41 lakh, about ₹3,592 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 359182.41,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://mngl.in/storage/109733/MNGL_AR2025_12.09.2025.pdf",
+    "page": 90,
+    "quote": "Revenue from Operations 21 3,59,182.41 2,99,354.99"
+   },
+   {
+    "company": "mngl",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (₹652.53 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 652.53,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://mngl.in/storage/109733/MNGL_AR2025_12.09.2025.pdf",
+    "page": 21,
+    "quote": "Profit After Tax (PAT) 652.53 610.12"
+   },
+   {
+    "company": "mngl",
+    "measure": "cng_stations",
+    "label": "CNG stations, 31 Mar 2025 (298)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 298,
+    "unit": "stations",
+    "source_kind": "annual_report",
+    "link": "https://mngl.in/storage/109733/MNGL_AR2025_12.09.2025.pdf",
+    "page": 22,
+    "quote": "to 298 as on March 31, 2025, compared to 246 stations in"
+   },
+   {
+    "company": "mngl",
+    "measure": "geographical_areas",
+    "label": "Authorised geographical areas of Maharashtra Natural Gas, 31 Mar 2026 (6)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 6,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 20,
+    "quote": "43 Maharashtra Natural Gas Limited 6"
+   },
+   {
+    "company": "aavantika",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹761 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 761,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 678 761 644"
+   },
+   {
+    "company": "aavantika",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (₹80 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 80,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 76 80 69"
+   },
+   {
+    "company": "aavantika",
+    "measure": "sales_volume",
+    "label": "Gas sales volume, FY25 (148.34 MMSCM)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 148.34,
+    "unit": "MMSCM",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+    "page": 2,
+    "quote": "MMSCM in FY21 to 148.34 MMSCM in FY25. In FY25, the company reported 12% growth in volumes from FY24 (FY24: 132.84"
+   },
+   {
+    "company": "aavantika",
+    "measure": "cng_stations",
+    "label": "CNG stations, 31 Dec 2025 (117)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 117,
+    "unit": "stations",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+    "page": 2,
+    "quote": "2025, the company has 117 CNG stations and over 2 lakh PNG-Domestic connections. The established network supported"
+   },
+   {
+    "company": "aavantika",
+    "measure": "ebitda_margin",
+    "label": "PBILDT margin, FY25 (18.95%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 18.95,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+    "page": 1,
+    "quote": "they continued to remain satisfactory. PBILDT margins stood at 18.95% in FY25 (FY24: 20.08%) and 17.79% in 9MFY26."
+   },
+   {
+    "company": "aavantika",
+    "measure": "infrastructure_exclusivity",
+    "label": "Infrastructure exclusivity under PNGRB guidelines (25 years from authorisation)",
+    "period": "from authorisation",
+    "period_end": "2026-03-31",
+    "value": 25,
+    "unit": "years",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+    "page": 2,
+    "quote": "and infrastructure exclusivity of 25 years from the date of authorisation, where other players are not allowed to operate within"
+   },
+   {
+    "company": "gail_gas",
+    "measure": "geographical_areas",
+    "label": "Authorised geographical areas of GAIL Gas, 31 Mar 2026 (16)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 16,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 19,
+    "quote": "17 GAIL Gas Limited 16"
+   },
+   {
+    "company": "megha",
+    "measure": "geographical_areas",
+    "label": "Authorised geographical areas of Megha City Gas Distribution, 31 Mar 2026 (22)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 22,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 20,
+    "quote": "44 Megha City Gas Distribution Private Limited 22"
+   },
+   {
+    "company": "hazira_lng",
+    "measure": "capacity",
+    "label": "Hazira LNG terminal capacity, 31 Mar 2026 (6.0 MMTPA)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 6.0,
+    "unit": "MMTPA",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 53,
+    "quote": "Hazira Gujarat Hazira LNG Pvt. Ltd. 6.0 2005"
+   },
+   {
+    "company": "hazira_lng",
+    "measure": "utilisation",
+    "label": "Hazira terminal capacity utilisation, FY26 (27.2%)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 27.2,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 54,
+    "quote": "Hazira 6.0 27.2%"
+   },
+   {
+    "company": "konkan_lng",
+    "measure": "capacity",
+    "label": "Dabhol LNG terminal capacity, 31 Mar 2026 (5.0 MMTPA)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 5.0,
+    "unit": "MMTPA",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 53,
+    "quote": "Dabhol Maharashtra Konkan LNG Ltd. 5.0 2013"
+   },
+   {
+    "company": "konkan_lng",
+    "measure": "utilisation",
+    "label": "Dabhol terminal capacity utilisation, FY26 (34.5%)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 34.5,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 54,
+    "quote": "Dabhol 5.0 34.5%"
+   },
+   {
+    "company": "indianoil_lng",
+    "measure": "capacity",
+    "label": "Ennore LNG terminal capacity, 31 Mar 2026 (5.0 MMTPA)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 5.0,
+    "unit": "MMTPA",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 53,
+    "quote": "Ennore Tamil Nadu 5.0 2019"
+   },
+   {
+    "company": "indianoil_lng",
+    "measure": "utilisation",
+    "label": "Ennore terminal capacity utilisation, FY26 (25.10%)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 25.1,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 54,
+    "quote": "Ennore 5.0 25.10%"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "geographical_areas",
+    "label": "City gas geographical areas authorised, 31 Mar 2026 (307)",
+    "period": "31 Mar 2026",
+    "value": 307,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Geographical Areas (GAs) authorized 307"
+   },
+   {
+    "measure": "cng_stations",
+    "label": "CNG stations in India, 31 Mar 2026 (8,916)",
+    "period": "31 Mar 2026",
+    "value": 8916,
+    "unit": "stations",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "CNG stations 8,916"
+   },
+   {
+    "measure": "cng_stations_added",
+    "label": "CNG stations added in FY26 (849)",
+    "period": "FY26",
+    "value": 849,
+    "unit": "stations",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "CNG stations added during FY 849"
+   },
+   {
+    "measure": "domestic_png_connections",
+    "label": "Domestic PNG connections, 31 Mar 2026 (1.69 crore)",
+    "period": "31 Mar 2026",
+    "value": 1.69,
+    "unit": "crore connections",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Domestic PNG connections 1.69 crore"
+   },
+   {
+    "measure": "png_connections_added",
+    "label": "PNG domestic connections added in FY26 (19.08 lakh)",
+    "period": "FY26",
+    "value": 19.08,
+    "unit": "lakh connections",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "PNG Domestic connections added during FY 19.08 lakh"
+   },
+   {
+    "measure": "cgd_sales",
+    "label": "Total city gas sales, FY26 (17,061 MMSCM)",
+    "period": "FY26",
+    "value": 17061,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Total CGD gas sales 17,061 MMSCM"
+   },
+   {
+    "measure": "cng_sales",
+    "label": "CNG sales, FY26 (about 10,721 MMSCM)",
+    "period": "FY26",
+    "value": 10721,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "CNG sales ~10,721 MMSCM"
+   },
+   {
+    "measure": "png_industrial_sales",
+    "label": "Industrial piped gas sales, FY26 (about 4,663 MMSCM)",
+    "period": "FY26",
+    "value": 4663,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "PNG-I sales ~4,663 MMSCM"
+   },
+   {
+    "measure": "png_domestic_sales",
+    "label": "Domestic piped gas sales, FY26 (about 1,328 MMSCM)",
+    "period": "FY26",
+    "value": 1328,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "PNG-D sales ~1,328 MMSCM"
+   },
+   {
+    "measure": "png_commercial_sales",
+    "label": "Commercial piped gas sales, FY26 (about 350 MMSCM)",
+    "period": "FY26",
+    "value": 350,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "PNG-C sales ~350 MMSCM"
+   },
+   {
+    "measure": "industrial_png_customers",
+    "label": "Industrial PNG customers, 31 Mar 2026 (21,831)",
+    "period": "31 Mar 2026",
+    "value": 21831,
+    "unit": "customers",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Industrial PNG customers 21,831"
+   },
+   {
+    "measure": "commercial_png_customers",
+    "label": "Commercial PNG customers, 31 Mar 2026 (49,994)",
+    "period": "31 Mar 2026",
+    "value": 49994,
+    "unit": "customers",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Commercial PNG customers 49,994"
+   },
+   {
+    "measure": "lng_terminals",
+    "label": "Operational LNG terminals, 31 Mar 2026 (8)",
+    "period": "31 Mar 2026",
+    "value": 8,
+    "unit": "terminals",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 16,
+    "quote": "Operational LNG terminals 8"
+   },
+   {
+    "measure": "regas_capacity",
+    "label": "LNG regasification capacity, 31 Mar 2026 (53.5 MMTPA)",
+    "period": "31 Mar 2026",
+    "value": 53.5,
+    "unit": "MMTPA",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 16,
+    "quote": "Total regasification capacity (MMTPA) 53.5"
+   },
+   {
+    "measure": "lng_imports",
+    "label": "LNG imports, FY26 (34,216 MMSCM, down 4.21%)",
+    "period": "FY26",
+    "value": 34216,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "LNG imports (MMSCM) 34,216 35,720 −4.21%"
+   },
+   {
+    "measure": "gas_production",
+    "label": "Gross natural gas production, FY26 (34,326 MMSCM, down 3.56%)",
+    "period": "FY26",
+    "value": 34326,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Gross Natural gas production (MMSCM) 34,326 35,594 −3.56%"
+   },
+   {
+    "measure": "gas_consumption",
+    "label": "Natural gas consumption, FY26 (68,542 MMSCM, down 3.89%)",
+    "period": "FY26",
+    "value": 68542,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Natural Gas consumption (MMSCM) 68,542 71,314 −3.89%"
+   },
+   {
+    "measure": "dahej_capacity",
+    "label": "Dahej terminal capacity, 31 Mar 2026 (17.5 MMTPA)",
+    "period": "31 Mar 2026",
+    "value": 17.5,
+    "unit": "MMTPA",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 53,
+    "quote": "Dahej Gujarat Petronet LNG Ltd. 17.5 2004"
+   },
+   {
+    "measure": "dahej_utilisation",
+    "label": "Dahej terminal capacity utilisation, FY26 (91.9%)",
+    "period": "FY26",
+    "value": 91.9,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 54,
+    "quote": "Dahej 17.5 91.9%"
+   },
+   {
+    "measure": "kochi_utilisation",
+    "label": "Kochi terminal capacity utilisation, FY26 (26.30%)",
+    "period": "FY26",
+    "value": 26.3,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 54,
+    "quote": "Kochi 5.0 26.30%"
+   },
+   {
+    "measure": "geographical_areas_gujarat_gas",
+    "label": "Authorised geographical areas of Gujarat Gas Limited, 31 Mar 2026 (27)",
+    "period": "31 Mar 2026",
+    "value": 27,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 20,
+    "quote": "24 Gujarat Gas Limited 27"
+   },
+   {
+    "measure": "geographical_areas_atgl",
+    "label": "Authorised geographical areas of Adani Total Gas, 31 Mar 2026 (33)",
+    "period": "31 Mar 2026",
+    "value": 33,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 19,
+    "quote": "2 Adani Total Gas Limited 33"
+   },
+   {
+    "measure": "geographical_areas_igl",
+    "label": "Authorised geographical areas of Indraprastha Gas, 31 Mar 2026 (10)",
+    "period": "31 Mar 2026",
+    "value": 10,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 20,
+    "quote": "39 Indraprastha Gas Limited 10"
+   },
+   {
+    "measure": "geographical_areas_mgl",
+    "label": "Authorised geographical areas of Mahanagar Gas, 31 Mar 2026 (3)",
+    "period": "31 Mar 2026",
+    "value": 3,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 20,
+    "quote": "42 Mahanagar Gas Limited 3"
+   },
+   {
+    "measure": "geographical_areas_irm",
+    "label": "Authorised geographical areas of IRM Energy, 31 Mar 2026 (4)",
+    "period": "31 Mar 2026",
+    "value": 4,
+    "unit": "geographical areas",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 20,
+    "quote": "40 IRM Energy Private Limited 4"
+   },
+   {
+    "measure": "cng_station_target_achievement",
+    "label": "Achievement against pro-rata MWP targets, FY26 (DPNG 41%, CNG stations 133%, pipeline 82%)",
+    "period": "FY26",
+    "value": 133,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "DPNG — 41% | CNG Stations — 133% | Pipeline — 82%"
+   },
+   {
+    "measure": "uft_zone1_tariff",
+    "label": "Unified pipeline tariff, Zone-1, Jan-Mar 2026 (₹54/MMBTU), applied to CNG and domestic piped gas irrespective of distance",
+    "period": "Jan-Mar 2026",
+    "value": 54,
+    "unit": "rupees per MMBTU",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 8,
+    "quote": "revised further with Zone-1 at ₹54/MMBTU and Zone-2 at ₹102.86/MMBTU for January–March 2026."
+   },
+   {
+    "measure": "uft_zone2_tariff",
+    "label": "Unified pipeline tariff, Zone-2, Jan-Mar 2026 (₹102.86/MMBTU)",
+    "period": "Jan-Mar 2026",
+    "value": 102.86,
+    "unit": "rupees per MMBTU",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 8,
+    "quote": "revised further with Zone-1 at ₹54/MMBTU and Zone-2 at ₹102.86/MMBTU for January–March 2026."
+   },
+   {
+    "measure": "uft_cgd_saving",
+    "label": "Estimated cut in city gas transport costs from Zone-1 treatment (about ₹1,000 crore a year)",
+    "period": "2025-26",
+    "value": 1000,
+    "unit": "rupees crore a year",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 8,
+    "quote": "reform estimated to reduce CGD-sector transportation costs by approximately ₹1,000 crore annually,"
+   },
+   {
+    "measure": "cbg_plants",
+    "label": "Functional compressed biogas plants, 31 Mar 2026 (207)",
+    "period": "31 Mar 2026",
+    "value": 207,
+    "unit": "plants",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 17,
+    "quote": "Functional CBG plants 207"
+   },
+   {
+    "measure": "billed_dpng",
+    "label": "Billed domestic PNG connections, 31 Mar 2026 (1.07 crore)",
+    "period": "31 Mar 2026",
+    "value": 1.07,
+    "unit": "crore connections",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Billed domestic PNG connections 1.07 crore"
+   },
+   {
+    "measure": "billed_ratio",
+    "label": "Billed to connected domestic PNG ratio, 31 Mar 2026 (about 63%)",
+    "period": "31 Mar 2026",
+    "value": 63,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "Billed / connected DPNG ratio ~63%"
+   },
+   {
+    "measure": "districts",
+    "label": "Districts covered by city gas areas, 31 Mar 2026 (748)",
+    "period": "31 Mar 2026",
+    "value": 748,
+    "unit": "districts",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 15,
+    "quote": "No. of Districts covered 748"
+   },
+   {
+    "measure": "mundra_utilisation",
+    "label": "Mundra terminal capacity utilisation, FY26 (17.40%)",
+    "period": "FY26",
+    "value": 17.4,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 54,
+    "quote": "Mundra 5.0 17.40%"
+   },
+   {
+    "measure": "dhamra_utilisation",
+    "label": "Dhamra terminal capacity utilisation, FY26 (34.10%)",
+    "period": "FY26",
+    "value": 34.1,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 54,
+    "quote": "Dhamra 5.0 34.10%"
+   },
+   {
+    "measure": "chhara_utilisation",
+    "label": "Chhara terminal capacity utilisation, FY26 (6.2%)",
+    "period": "FY26",
+    "value": 6.2,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+    "page": 54,
+    "quote": "Chhara 5.0 6.2%"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 9,
+  "companies_100cr_plus": 9,
+  "total_value_cr": 166064,
+  "total_value_text": "1,66,064",
+  "top5_share_pct": 96.2,
+  "top10_share_pct": 100.0,
+  "median_pe": 11.5,
+  "median_pb": 1.7,
+  "median_roe": 11.1,
+  "median_roce": 12.5,
+  "median_operating_margin": 10.2,
+  "median_sales_cagr": 19.8,
+  "median_profit_cagr": 6.6,
+  "median_return_1y": -11.7,
+  "median_dividend_yield": 0.7,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 13.9,
+  "with_pe_ttm": 6,
+  "rose_1y": 2,
+  "fell_1y": 5,
+  "with_return_1y": 7,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 9,
+  "pe_stored_differs": [
+   {
+    "symbol": "GUJENERGY",
+    "pe_stored": 9.33,
+    "pe_ttm": 10.06,
+    "differs_pct": -7.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    23548.6,
+    23713.7,
+    24286.6,
+    25233.1,
+    27926.3
+   ],
+   "net_profit": [
+    1863.9,
+    1902.3,
+    2373.4,
+    2744.3,
+    2114.9
+   ],
+   "revenue_text": [
+    "23,549",
+    "23,714",
+    "24,287",
+    "25,233",
+    "27,926"
+   ],
+   "net_profit_text": [
+    "1,864",
+    "1,902",
+    "2,373",
+    "2,744",
+    "2,115"
+   ],
+   "revenue_yoy_pct": 18.6,
+   "revenue_qoq_pct": 10.7,
+   "net_profit_yoy_pct": 13.5,
+   "net_profit_qoq_pct": -22.9,
+   "op_margin_pct": [
+    11.3,
+    11.8,
+    14.3,
+    15.4,
+    11.3
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ATGL",
+   "isin": "INE399L01023",
+   "name": "Adani Total Gas Ltd",
+   "market_cap": 56530.24,
+   "pe": 88.01,
+   "pb": 10.92,
+   "roe": 12.4,
+   "roce": 12.28,
+   "dividend_yield": 0.05,
+   "debt_to_equity": 0.45,
+   "sales_cagr": 29.14,
+   "profit_cagr": 7.22,
+   "operating_margin": 13.35,
+   "return_1y": -11.68,
+   "ret_3m": -22.2,
+   "ret_6m": -29.04,
+   "pct_from_high": 40.21,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "56,530",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 641.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 88.06,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 34.0
+  },
+  {
+   "symbol": "PETRONET",
+   "isin": "INE347G01014",
+   "name": "Petronet LNG Ltd",
+   "market_cap": 50430.0,
+   "pe": 10.88,
+   "pb": 2.08,
+   "roe": 19.13,
+   "roce": 23.64,
+   "dividend_yield": 2.97,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.82,
+   "profit_cagr": 5.89,
+   "operating_margin": 18.42,
+   "return_1y": 26.51,
+   "ret_3m": 16.22,
+   "ret_6m": 17.97,
+   "pct_from_high": 4.8,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "50,430",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 4633.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.88,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 30.4
+  },
+  {
+   "symbol": "GUJENERGY",
+   "isin": "INE844O01030",
+   "name": "Gujarat Energy Ltd",
+   "market_cap": 21279.07,
+   "pe": 9.33,
+   "pb": 0.84,
+   "roe": 11.06,
+   "roce": 12.62,
+   "dividend_yield": 3.92,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 19.45,
+   "profit_cagr": 9.58,
+   "operating_margin": 10.19,
+   "return_1y": -41.15,
+   "ret_3m": -3.63,
+   "ret_6m": -39.99,
+   "pct_from_high": 27.98,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "21,279",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 2115.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.06,
+   "pe_stored_vs_ttm_pct": -7.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 12.8
+  },
+  {
+   "symbol": "IGL",
+   "isin": "INE203G01027",
+   "name": "Indraprastha Gas Ltd",
+   "market_cap": 20391.02,
+   "pe": 20.43,
+   "pb": 1.76,
+   "roe": 8.63,
+   "roce": 8.44,
+   "dividend_yield": 3.26,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 26.83,
+   "profit_cagr": 5.73,
+   "operating_margin": 5.13,
+   "return_1y": -25.7,
+   "ret_3m": -1.96,
+   "ret_6m": -14.32,
+   "pct_from_high": 26.88,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "20,391",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 997.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.43,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 12.3
+  },
+  {
+   "symbol": "MGL",
+   "isin": "INE002S01010",
+   "name": "Mahanagar Gas Ltd",
+   "market_cap": 11057.18,
+   "pe": 16.76,
+   "pb": 1.68,
+   "roe": 10.03,
+   "roce": 12.5,
+   "dividend_yield": 2.68,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.5,
+   "profit_cagr": -18.82,
+   "operating_margin": 9.35,
+   "return_1y": -0.21,
+   "ret_3m": 3.49,
+   "ret_6m": -7.54,
+   "pct_from_high": 10.67,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "11,057",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 659.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.76,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.7
+  },
+  {
+   "symbol": "GSPLTRANS",
+   "isin": "INE1TUG01013",
+   "name": "GSPL Transmission Ltd",
+   "market_cap": 3213.42,
+   "pe": 11.06,
+   "pb": 0.47,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 35.6,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "3,213",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "CONFIPET",
+   "isin": "INE552D01024",
+   "name": "Confidence Petroleum India Ltd",
+   "market_cap": 2072.51,
+   "pe": 11.49,
+   "pb": 1.35,
+   "roe": 11.77,
+   "roce": 14.71,
+   "dividend_yield": 0.16,
+   "debt_to_equity": 0.67,
+   "sales_cagr": 40.38,
+   "profit_cagr": 13.55,
+   "operating_margin": 4.62,
+   "return_1y": 89.8,
+   "ret_3m": -28.37,
+   "ret_6m": -13.71,
+   "pct_from_high": 33.06,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "2,073",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "IRMENERGY",
+   "isin": "INE07U701015",
+   "name": "IRM Energy Ltd",
+   "market_cap": 942.73,
+   "pe": 10.96,
+   "pb": 0.9,
+   "roe": 8.18,
+   "roce": 11.85,
+   "dividend_yield": 0.65,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 10.12,
+   "profit_cagr": -21.19,
+   "operating_margin": 10.28,
+   "return_1y": -17.35,
+   "ret_3m": -15.03,
+   "ret_6m": -13.8,
+   "pct_from_high": 37.39,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "943",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 85.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.96,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "AXIOMGAS",
+   "isin": "INE16J201028",
+   "name": "Axiom Gas Engineering Ltd",
+   "market_cap": 148.09,
+   "pe": 15.67,
+   "pb": 4.45,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 20.21,
+   "profit_cagr": 71.91,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 26.49,
+   "sector": "Oil Gas & Consumable Fuels",
+   "market_cap_text": "148",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ATGL",
+   "name": "Adani Total Gas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1576.4,
+    1639.2,
+    1694.6,
+    1906.8,
+    2109.7
+   ],
+   "operating_profit": [
+    295.4,
+    305.1,
+    300.9,
+    270.1,
+    327.5
+   ],
+   "net_profit": [
+    163.5,
+    158.7,
+    168.3,
+    141.7,
+    173.3
+   ],
+   "other_income": [
+    8.7,
+    9.0,
+    12.1,
+    13.0,
+    14.0
+   ],
+   "total_income": [
+    1585.1,
+    1648.2,
+    1706.7,
+    1919.8,
+    2123.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 33.8,
+   "revenue_qoq_pct": 10.6,
+   "net_profit_yoy_pct": 6.0,
+   "op_margin_pct": [
+    18.7,
+    18.6,
+    17.8,
+    14.2,
+    15.5
+   ],
+   "revenue_text": [
+    "1,576",
+    "1,639",
+    "1,695",
+    "1,907",
+    "2,110"
+   ],
+   "net_profit_text": [
+    "163",
+    "159",
+    "168",
+    "142",
+    "173"
+   ],
+   "other_income_text": [
+    "9",
+    "9",
+    "12",
+    "13",
+    "14"
+   ],
+   "total_income_text": [
+    "1,585",
+    "1,648",
+    "1,707",
+    "1,920",
+    "2,124"
+   ],
+   "total_income_yoy_pct": 34.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3206,
+    4683,
+    4816,
+    5412,
+    6409
+   ],
+   "net_profit_yearly": [
+    509,
+    546,
+    668,
+    654,
+    656
+   ],
+   "operating_profit_yearly": [
+    773,
+    870,
+    1104,
+    1133,
+    1195
+   ],
+   "op_margin_yearly_pct": [
+    24.1,
+    18.6,
+    22.9,
+    20.9,
+    18.6
+   ],
+   "revenue_cagr_4y_pct": 18.9,
+   "ttm_net_profit": 641.98,
+   "pe_ttm": 88.06
+  },
+  {
+   "symbol": "PETRONET",
+   "name": "Petronet LNG Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    11009.1,
+    11163.8,
+    9442.1,
+    5557.8,
+    7202.2
+   ],
+   "operating_profit": [
+    1116.7,
+    1198.3,
+    1861.2,
+    1535.2,
+    1661.7
+   ],
+   "net_profit": [
+    830.3,
+    869.6,
+    1370.7,
+    1137.1,
+    1256.4
+   ],
+   "other_income": [
+    233.7,
+    213.6,
+    200.2,
+    207.5,
+    233.0
+   ],
+   "total_income": [
+    11242.8,
+    11377.4,
+    9642.3,
+    5765.4,
+    7435.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -34.6,
+   "revenue_qoq_pct": 29.6,
+   "net_profit_yoy_pct": 51.3,
+   "op_margin_pct": [
+    10.1,
+    10.7,
+    19.7,
+    27.6,
+    23.1
+   ],
+   "revenue_text": [
+    "11,009",
+    "11,164",
+    "9,442",
+    "5,558",
+    "7,202"
+   ],
+   "net_profit_text": [
+    "830",
+    "870",
+    "1,371",
+    "1,137",
+    "1,256"
+   ],
+   "other_income_text": [
+    "234",
+    "214",
+    "200",
+    "208",
+    "233"
+   ],
+   "total_income_text": [
+    "11,243",
+    "11,377",
+    "9,642",
+    "5,765",
+    "7,435"
+   ],
+   "total_income_yoy_pct": -33.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    43169,
+    59899,
+    52729,
+    50982,
+    43495
+   ],
+   "net_profit_yearly": [
+    3438,
+    3464,
+    3652,
+    3973,
+    3913
+   ],
+   "operating_profit_yearly": [
+    5249,
+    4854,
+    5205,
+    5524,
+    5335
+   ],
+   "op_margin_yearly_pct": [
+    12.2,
+    8.1,
+    9.9,
+    10.8,
+    12.3
+   ],
+   "revenue_cagr_4y_pct": 0.2,
+   "ttm_net_profit": 4633.92,
+   "pe_ttm": 10.88
+  },
+  {
+   "symbol": "GUJENERGY",
+   "name": "Gujarat Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3978.9,
+    3865.1,
+    6002.4,
+    9771.4,
+    9857.3
+   ],
+   "operating_profit": [
+    447.2,
+    447.3,
+    608.8,
+    1380.7,
+    844.1
+   ],
+   "net_profit": [
+    279.8,
+    266.8,
+    351.2,
+    999.2,
+    498.3
+   ],
+   "other_income": [
+    71.3,
+    54.6,
+    158.8,
+    193.0,
+    139.5
+   ],
+   "total_income": [
+    4050.2,
+    3919.7,
+    6161.2,
+    9964.4,
+    9996.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 147.7,
+   "revenue_qoq_pct": 0.9,
+   "net_profit_yoy_pct": 78.1,
+   "op_margin_pct": [
+    11.2,
+    11.6,
+    10.1,
+    14.1,
+    8.6
+   ],
+   "revenue_text": [
+    "3,979",
+    "3,865",
+    "6,002",
+    "9,771",
+    "9,857"
+   ],
+   "net_profit_text": [
+    "280",
+    "267",
+    "351",
+    "999",
+    "498"
+   ],
+   "other_income_text": [
+    "71",
+    "55",
+    "159",
+    "193",
+    "140"
+   ],
+   "total_income_text": [
+    "4,050",
+    "3,920",
+    "6,161",
+    "9,964",
+    "9,997"
+   ],
+   "total_income_yoy_pct": 146.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16787,
+    17306,
+    16293,
+    17185,
+    24425
+   ],
+   "net_profit_yearly": [
+    1287,
+    1528,
+    1144,
+    1148,
+    2019
+   ],
+   "operating_profit_yearly": [
+    2076,
+    2392,
+    1876,
+    1880,
+    3052
+   ],
+   "op_margin_yearly_pct": [
+    12.4,
+    13.8,
+    11.5,
+    10.9,
+    12.5
+   ],
+   "revenue_cagr_4y_pct": 9.8,
+   "ttm_net_profit": 2115.6,
+   "pe_ttm": 10.06
+  },
+  {
+   "symbol": "IGL",
+   "name": "Indraprastha Gas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4446.0,
+    4489.0,
+    4584.6,
+    5043.4,
+    5615.4
+   ],
+   "operating_profit": [
+    441.1,
+    470.9,
+    421.1,
+    293.9,
+    -31.7
+   ],
+   "net_profit": [
+    386.3,
+    392.0,
+    340.5,
+    239.5,
+    25.9
+   ],
+   "other_income": [
+    94.9,
+    89.2,
+    100.2,
+    101.9,
+    136.0
+   ],
+   "total_income": [
+    4540.9,
+    4578.2,
+    4684.8,
+    5145.4,
+    5751.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.3,
+   "revenue_qoq_pct": 11.3,
+   "net_profit_yoy_pct": -93.3,
+   "op_margin_pct": [
+    9.9,
+    10.5,
+    9.2,
+    5.8,
+    -0.6
+   ],
+   "revenue_text": [
+    "4,446",
+    "4,489",
+    "4,585",
+    "5,043",
+    "5,615"
+   ],
+   "net_profit_text": [
+    "386",
+    "392",
+    "341",
+    "239",
+    "26"
+   ],
+   "other_income_text": [
+    "95",
+    "89",
+    "100",
+    "102",
+    "136"
+   ],
+   "total_income_text": [
+    "4,541",
+    "4,578",
+    "4,685",
+    "5,145",
+    "5,751"
+   ],
+   "total_income_yoy_pct": 26.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8485,
+    15603,
+    15457,
+    16467,
+    17846
+   ],
+   "net_profit_yearly": [
+    1502,
+    1640,
+    1985,
+    1718,
+    1550
+   ],
+   "operating_profit_yearly": [
+    1881,
+    2040,
+    2364,
+    1973,
+    1844
+   ],
+   "op_margin_yearly_pct": [
+    22.2,
+    13.1,
+    15.3,
+    12.0,
+    10.3
+   ],
+   "revenue_cagr_4y_pct": 20.4,
+   "ttm_net_profit": 997.9,
+   "pe_ttm": 20.43
+  },
+  {
+   "symbol": "MGL",
+   "name": "Mahanagar Gas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2256.4,
+    2267.9,
+    2258.9,
+    2598.9,
+    2778.1
+   ],
+   "operating_profit": [
+    337.9,
+    352.1,
+    260.0,
+    342.8,
+    304.8
+   ],
+   "net_profit": [
+    191.4,
+    201.2,
+    129.9,
+    193.0,
+    135.6
+   ],
+   "other_income": [
+    29.0,
+    29.6,
+    29.1,
+    30.4,
+    23.6
+   ],
+   "total_income": [
+    2285.4,
+    2297.5,
+    2288.0,
+    2629.3,
+    2801.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.1,
+   "revenue_qoq_pct": 6.9,
+   "net_profit_yoy_pct": -29.1,
+   "op_margin_pct": [
+    15.0,
+    15.5,
+    11.5,
+    13.2,
+    11.0
+   ],
+   "revenue_text": [
+    "2,256",
+    "2,268",
+    "2,259",
+    "2,599",
+    "2,778"
+   ],
+   "net_profit_text": [
+    "191",
+    "201",
+    "130",
+    "193",
+    "136"
+   ],
+   "other_income_text": [
+    "29",
+    "30",
+    "29",
+    "30",
+    "24"
+   ],
+   "total_income_text": [
+    "2,285",
+    "2,298",
+    "2,288",
+    "2,629",
+    "2,802"
+   ],
+   "total_income_yoy_pct": 22.6,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6914,
+    7979,
+    9065
+   ],
+   "net_profit_yearly": [
+    1276,
+    1041,
+    841
+   ],
+   "operating_profit_yearly": [
+    1844,
+    1570,
+    1451
+   ],
+   "op_margin_yearly_pct": [
+    26.7,
+    19.7,
+    16.0
+   ],
+   "ttm_net_profit": 659.71,
+   "pe_ttm": 16.76
+  },
+  {
+   "symbol": "GSPLTRANS",
+   "name": "GSPL Transmission Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    289.6
+   ],
+   "operating_profit": [
+    169.1
+   ],
+   "net_profit": [
+    99.5
+   ],
+   "other_income": [
+    49.4
+   ],
+   "total_income": [
+    338.9
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1245
+   ],
+   "net_profit_yearly": [
+    291
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CONFIPET",
+   "name": "Confidence Petroleum India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "IRMENERGY",
+   "name": "IRM Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    281.8,
+    288.7,
+    304.0,
+    354.8,
+    363.6
+   ],
+   "operating_profit": [
+    26.7,
+    29.6,
+    30.1,
+    61.8,
+    47.3
+   ],
+   "net_profit": [
+    12.6,
+    14.0,
+    12.8,
+    33.8,
+    25.4
+   ],
+   "other_income": [
+    5.5,
+    6.3,
+    5.4,
+    5.3,
+    4.7
+   ],
+   "total_income": [
+    287.3,
+    295.0,
+    309.4,
+    360.0,
+    368.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.0,
+   "revenue_qoq_pct": 2.5,
+   "net_profit_yoy_pct": 102.5,
+   "op_margin_pct": [
+    9.5,
+    10.3,
+    9.9,
+    17.4,
+    13.0
+   ],
+   "revenue_text": [
+    "282",
+    "289",
+    "304",
+    "355",
+    "364"
+   ],
+   "net_profit_text": [
+    "13",
+    "14",
+    "13",
+    "34",
+    "25"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "5",
+    "5",
+    "5"
+   ],
+   "total_income_text": [
+    "287",
+    "295",
+    "309",
+    "360",
+    "368"
+   ],
+   "total_income_yoy_pct": 28.2,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    957,
+    1056,
+    1160
+   ],
+   "net_profit_yearly": [
+    86,
+    45,
+    53
+   ],
+   "operating_profit_yearly": [
+    149,
+    96,
+    112
+   ],
+   "op_margin_yearly_pct": [
+    15.6,
+    9.1,
+    9.7
+   ],
+   "ttm_net_profit": 85.98,
+   "pe_ttm": 10.96
+  },
+  {
+   "symbol": "AXIOMGAS",
+   "name": "Axiom Gas Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2024"
+   ],
+   "revenue": [
+    21.2
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    2.2
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    58,
+    75,
+    90,
+    101
+   ],
+   "net_profit_yearly": [
+    2,
+    6,
+    8,
+    9
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "9 listed companies; FinLit covers 4, worth ₹1.54 lakh Cr. Profit rose 18% in Jul–Sep 2026 on Petronet's jump, while Indraprastha Gas's fell 93%; Gujarat Energy's merger distorts revenue. The median stock trades at 15.8× earnings and is down 14% in a year.",
+     "text": "Companies 9 4 with full data Total market value ₹1.54 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +17.7% 4 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 15.8× Companies with a profit Median 1-year move −14.0% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 17.7% on Petronet's 53% jump; Indraprastha Gas and Mahanagar Gas sold more gas but earned far less as gas costs rose.",
+     "text": "22 Oct Adani Total Gas : revenue ₹2,102 Cr (+34%); volumes 315 MMSCM (+12%), CNG +17%; profit ₹167 Cr (+3%); the company cited high spot gas prices and less APM gas i . 30 Oct Indraprastha Gas : revenue ₹5,614 Cr (+26%); volumes +8%, with daily sales above 10 MMSCMD for the first time; standalone profit ₹24 Cr (−93.5%) on higher gas costs. 2 Nov Petronet LNG : revenue ₹7,200 Cr (−35%); profit ₹1,235 Cr (+53%), its best Jul–Sep; 231 TBTU of LNG processed (+1%) despite disrupted Qatar supplies. 3 Nov Mahanagar Gas , which FinLit keeps without a sub-industry: revenue ₹2,777 Cr (+23%); profit ₹137 Cr (−28%), after a ₹17 Cr impairment."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "City gas distributors that sell CNG and piped gas, and Petronet LNG, which imports and regasifies LNG.",
+     "text": "Gujarat Energy (formerly Gujarat Gas, which absorbed GSPC and GSPL on 1 May 2026), Adani Total Gas, Indraprastha Gas and Mahanagar Gas sell CNG to vehicles and piped gas to homes, shops and factories in their licensed areas. Petronet LNG runs the Dahej and Kochi import terminals. Since 9 March 2026 a government order ranks who gets gas first: homes and CNG get 100% of past use, factories on city networks about 80%. APM gas i is the cheapest source. Who does what Company What it does Gujarat Energy City gas and gas trading (formerly Gujarat Gas) Petronet LNG LNG import terminals, Dahej and Kochi Adani Total Gas City gas (Adani and TotalEnergies) Indraprastha Gas City gas, Delhi region"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "City gas revenue looks 76% higher only because FinLit compares Gujarat Energy with Gujarat Gas before its merger; Adani Total Gas and Indraprastha Gas together grew revenue +28.3%.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth City gas Adani Total Gas , Gujarat Energy , Indraprastha Gas ₹1.02 lakh Cr +75.8% ₹697 Cr −15.9% LNG import terminals Petronet LNG ₹0.51 lakh Cr −34.6% ₹1,256 Cr +51.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit Volumes and costs Reported Gujarat Energy ₹9,826 Cr; +59% on the merged base +22% on the merged base; ₹498 Cr (FinLit) City gas, gas trading and production after the merger; FinLit compares with Gujarat Gas alone 5 Nov Petronet LNG ₹7,200 Cr, −35% ₹1,235 Cr, +53% 231 TBTU processed, +1%; Dahej 216 TBTU 2 Nov Indraprastha Gas ₹5,614 Cr, +26% ₹24 Cr, −93.5% Volumes +8%; gas costs up 30 Oct Adani Total Gas ₹2,102 Cr, +34% ₹167 Cr, +3% 315 MMSCM, +12%; 11.81 lakh homes connected 22 Oct Mahanagar Gas ₹2,777 Cr, +23% ₹137 Cr, −28% Mumbai CNG and piped gas; no sub-industry in FinLit 3 Nov Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. Without Gujarat Energy, FinLit's totals show revenue −12.4% and profit +5.5%."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "City gas networks used 25% more gas in Apr–Aug 2026 while LPG use fell 17% during the supply crisis.",
+     "text": "Measure Latest Period What it tells you Gas used by city gas networks 8,410 MMSCM (+25%) Apr–Aug 2026 CNG and piped gas demand LNG imports 15,232 MMSCM (+7%) Apr–Aug 2026 Terminal volumes Domestic gas production 13,884 MMSCM (−4%) Apr–Aug 2026 Less cheap local gas LPG consumption 11,161 TMT (−17%) Apr–Aug 2026 Supply crisis; shift to piped gas CNG stations 9,158 (+10%) Aug 2026 Network growth Piped gas connections released 7.47 lakh (+27%) Apr–Aug 2026 New homes and businesses Source: PNGRB monthly bulletin , August 2026 (net production; growth on Apr–Aug 2025)."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "City gas companies earn the gap between what they pay for gas and what they charge for CNG and piped gas; Petronet earns terminal fees. Operating margin was 11.3% against 10.9%.",
+     "text": "Gas cost. APM gas i is cheapest; spot LNG is dearest. Selling prices. CNG competes with petrol and diesel; companies raise prices with a lag. Volumes. New CNG stations and piped connections add sales each year. Terminal fees. Petronet earns regasification i fees on each unit processed."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a city gas or LNG company",
+     "lead": "Read volumes, margin per unit of gas and gas sourcing first.",
+     "text": "Check What it tells you Volume growth Demand EBITDA per unit of gas Margin Share of APM gas i Cost advantage CNG price changes Pricing power Terminal use (Petronet) Throughput Median P/E here is 15.8×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 4 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 24.4% below its high and moved −6.1% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 3 of 4 11 Dec 2026 Within 10% of 52-week high 1 of 4 11 Dec 2026 Median from 52-week high −24.4% Latest price Median 3-month move −6.1% Weekly closes Value-weighted 3 months +1.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can city gas margins recover? Indraprastha Gas earned ₹24 Cr in Jul–Sep 2026 against ₹373 Cr a year earlier.",
+     "text": "Supporting Pressuring City gas use +25% (Apr–Aug) Spot LNG prices Piped connections +27% Less APM gas LPG users moving to piped gas Price rises lag costs What would answer it: margins per unit in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 18.0% and net profit rose 17.7%. Profit grew at 3 of 4; the median company's sales grew 30.1%.",
+     "text": "Companies reported 4 of 4 Jul–Sep 2026 Revenue +18.0% ₹24,785 Cr combined Operating profit +21.8% Margin 11.3% (was 10.9%) Net profit +17.7% ₹1,954 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Adani Total Gas ₹2,110 Cr +33.8% +10.9% 15.5% ₹173 Cr +6.0% Petronet LNG ₹7,202 Cr −34.6% +48.8% 23.1% ₹1,256 Cr +51.3% Gujarat Energy ₹9,857 Cr +147.7% +88.7% 8.6% ₹498 Cr +78.1% Indraprastha Gas ₹5,615 Cr +26.3% −107.2% -0.6% ₹26 Cr −93.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Adani Total Gas is the largest at ₹59,032 Cr, 38% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Adani Total Gas City gas (Adani and TotalEnergies) 59,032 92.3× 12.4% +33.8% −8.4% Petronet LNG LNG import terminals, Dahej and Kochi 51,090 11.2× 19.1% −34.6% +28.8% Gujarat Energy City gas and gas trading (formerly Gujarat Gas) 22,247 9.3× 11.1% +147.7% −40.7% Indraprastha Gas City gas, Delhi region 21,172 20.4× 8.6% +26.3% −19.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 16.7% (−0.54 pts in a year) and domestic institutions 14.4% (+2.66 pts); promoters hold 57.2%.",
+     "text": "Foreign institutions 16.7% −0.54 pts in a year Domestic institutions 14.4% +2.66 pts in a year Promoters 57.2% −3.18 pts in a year Over the year, foreign investors added most at Gujarat Energy (+8.24 pts); cut most at Indraprastha Gas (−7.48 pts); domestic institutions added most at Gujarat Energy (+6.37 pts). Company Promoter Change Foreign Change Domestic Change Adani Total Gas 74.80% 0.00 pts 12.84% −0.04 pts 6.38% +0.14 pts Petronet LNG 50.00% 0.00 pts 25.98% −2.05 pts 14.21% +2.56 pts Gujarat Energy 38.94% −21.95 pts 11.94% +8.24 pts 21.34% +6.37 pts Indraprastha Gas 45.00% 0.00 pts 9.73% −7.48 pts 30.08% +6.00 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 4 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The government allocates scarce gas by priority; PNGRB licenses city gas areas.",
+     "text": "Rule What it does Source Gas allocation order Homes and CNG first since 9 Mar 2026; city-network factories about 80%. Ministry of Petroleum LPG and piped gas Non-domestic LPG restored on 25 Jun 2026; businesses on gas networks stay on piped gas. PIB City gas licences PNGRB authorises areas and monitors targets. PNGRB Gas prices APM and domestic gas prices set monthly. PPAC"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Spot LNG prices, APM cuts and supply disruptions would show first.",
+     "text": "Risk The number that would show it early Spot LNG prices Gas costs APM allocation Margins Supply disruption Volumes Petrol and diesel prices CNG demand"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 9 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did Indraprastha Gas's profit collapse? Gas costs rose faster than selling prices; standalone profit fell 93.5% to ₹24 Cr even as volumes rose 8%. Why did Petronet's profit rise while revenue fell? Profit rose 53% to a record ₹1,235 Cr on higher Dahej throughput and efficiency gains the company reported; revenue fell 35%. What is Gujarat Energy? Gujarat Gas, renamed after absorbing GSPC and GSPL on 1 May 2026; GSPL's pipelines went to GSPL Transmission."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PNGRB : monthly bulletin, August 2026 PIB : LPG supplies, 25 Jun 2026 Ministry of Petroleum Company results for Jul–Sep 2026: Petronet LNG, Gujarat Energy, Adani Total Gas, Indraprastha Gas, Mahanagar Gas FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +18.0%, profit +17.7%. Source: FinLit. Petronet. Profit +53%. Source: Petronet LNG. Indraprastha Gas. Profit −93.5%. Source: Indraprastha Gas. Demand. City gas use +25% in Apr–Aug. Source: PNGRB. Valuation. Median P/E 15.8×; median one-year return −14.0%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +18.0%, operating profit +21.8%, net profit +17.7% on a year earlier, across 4 companies; operating margin 11.3% against 10.9%.",
+     "text": "Revenue ₹24,785 Cr +18.0% YoY Operating profit ₹2,802 Cr +21.8% YoY Operating margin 11.3% was 10.9% Net profit ₹1,954 Cr +17.7% YoY Profit grew at 3 of 4 Year on year In a loss 0 of 4 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +11.2% and operating profit −19.5%. FinLit quarterly results data. Figures cover 4 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 8.6% to 19.1%, median 11.7%; median P/E 15.8×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Adani Total Gas 59,032 92.3× 11.45× 48.7× 12.4% 12.3% 0.45 18.6% 29.1% −8.4% Petronet LNG 51,090 11.2× 2.15× 6.9× 19.1% 23.6% 0.00 12.3% 10.8% +28.8% Gujarat Energy 22,247 9.3× 0.84× 6.6× 11.1% 12.6% 0.17 12.5% 19.4% −40.7% Indraprastha Gas 21,172 20.4× 1.76× 13.3× 8.6% 8.4% 0.00 10.3% 26.8% −19.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹92,174 Cr of annual revenue. Petronet LNG sells the most (47%).",
+     "text": "Gujarat Energy, Adani Total Gas, Indraprastha Gas and Mahanagar Gas each hold licences for their own areas, so they compete mostly with petrol, diesel and LPG rather than with each other; Petronet competes with other LNG terminals, such as Hazira. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Petronet LNG 43,495 47.2% 3,913 9.0% 23.6% 10.8% Gujarat Energy 24,425 26.5% 2,019 8.3% 12.6% 19.4% Indraprastha Gas 17,846 19.4% 1,550 8.7% 8.4% 26.8% Adani Total Gas 6,409 7.0% 656 10.2% 12.3% 29.1% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 4 companies with a figure hold more cash than debt; median debt is 0.09× equity. Most stretched: Adani Total Gas, with net debt 1.6× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Adani Total Gas 0.45× 1.6× 12.3% 12.4% Petronet LNG 0.00× Net cash 23.6% 19.1% Gujarat Energy 0.17× 0.7× 12.6% 11.1% Indraprastha Gas 0.00× Net cash 8.4% 8.6% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 17.7%: gas costs, volumes and LNG supply drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Gas costs APM and spot LNG IGL profit −93.5% Volumes CNG and piped gas ATGL +12% LNG imports Terminals Petronet 231 TBTU Policy Gas allocation order Homes and CNG first"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Adani Total Gas plans 80–90 new CNG stations this year; Petronet posted its best Jul–Sep profit.",
+     "text": "Company What management said When Adani Total Gas Volumes +12%; 80–90 new CNG stations planned this year; 11.81 lakh homes connected. Results and call, 22 Oct 2026 Petronet LNG Record Jul–Sep profit ₹1,235 Cr; interim dividend ₹7 a share. Results, 2 Nov 2026 Gujarat Energy Revenue ₹9,826 Cr against ₹6,165 Cr restated; profit +22% on the merged base. Results, 5 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 15.8×, median P/B 1.96×, median EV/EBITDA 10.1×. Lowest P/B: Gujarat Energy (0.84×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Adani Total Gas 92.3× 11.45× 48.7× 0.05% Petronet LNG 11.2× 2.15× 6.9× 2.93% Gujarat Energy 9.3× 0.84× 6.6× 3.75% Indraprastha Gas 20.4× 1.76× 13.3× 3.14% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 16.7% (−0.54 pts in a year) and domestic institutions 14.4% (+2.66 pts); promoters hold 57.2%.",
+     "text": "Over the year, foreign investors added most at Gujarat Energy (+8.24 pts); cut most at Indraprastha Gas (−7.48 pts); domestic institutions added most at Gujarat Energy (+6.37 pts). Company Promoter Change Foreign Change Domestic Change Adani Total Gas 74.80% 0.00 pts 12.84% −0.04 pts 6.38% +0.14 pts Petronet LNG 50.00% 0.00 pts 25.98% −2.05 pts 14.21% +2.56 pts Gujarat Energy 38.94% −21.95 pts 11.94% +8.24 pts 21.34% +6.37 pts Indraprastha Gas 45.00% 0.00 pts 9.73% −7.48 pts 30.08% +6.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Adani Total Gas holds 38% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Adani Total Gas 59,032 38.4% ₹6,409 Cr Petronet LNG 51,090 33.3% ₹43,495 Cr Gujarat Energy 22,247 14.5% ₹24,425 Cr Indraprastha Gas 21,172 13.8% ₹17,846 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −6.1%; over a year −14.0%, against −2.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Adani Total Gas −6.1% −10.5% −8.4% −37.6% Petronet LNG +8.2% +21.2% +28.8% −3.6% Gujarat Energy +5.9% −8.8% −40.7% −24.7% Indraprastha Gas +4.4% −3.4% −19.6% −24.1% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Adani Total Gas ₹59,032 Cr City gas (Adani and TotalEnergies) Jul–Sep 2026: revenue ₹2,110 Cr ( +33.8% ), operating profit ₹328 Cr ( +10.9% ), net profit ₹173 Cr ( +6.0% ). P/E 92.3×, ROE 12.4%, debt/equity 0.45, 1 year −8.4% . Open the company report Petronet LNG ₹51,090 Cr LNG import terminals, Dahej and Kochi Jul–Sep 2026: revenue ₹7,202 Cr ( −34.6% ), operating profit ₹1,662 Cr ( +48.8% ), net profit ₹1,256 Cr ( +51.3% ). P/E 11.2×, ROE 19.1%, debt/equity 0.00, 1 year +28.8% . Open the company report Gujarat Energy ₹22,247 Cr City gas and gas trading (formerly Gujarat Gas) Jul–Sep 2026: revenue ₹9,857 Cr ( +147.7% ), operating profit ₹844 Cr ( +88.7% ), net profit ₹498 Cr ( +78.1% ). P/E 9.3×, ROE 11.1%, debt/equity 0.17, 1 year −40.7% . Open the company report Indraprastha Gas ₹21,172 Cr City gas, Delhi region Jul–Sep 2026: revenue ₹5,615 Cr ( +26.3% ), operating profit ₹−32 Cr ( −107.2% ), net profit ₹26 Cr ( −93.3% ). P/E 20.4×, ROE 8.6%, debt/equity 0.00, 1 year −19.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Spot LNG prices, APM cuts and supply disruptions would show first.",
+     "text": "Risk Most exposed Why Spot LNG prices Companies here Gas costs APM allocation Companies here Margins Supply disruption Companies here Volumes Petrol and diesel prices Companies here CNG demand"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Volumes keep growing; margins depend on gas costs and allocation.",
+     "text": "Segment Supporting it Weighing on it The number that settles it CNG Vehicle demand Gas costs Margin per unit Piped gas LPG switch Connection pace New connections LNG terminals Imports Supply disruption Throughput Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: monthly gas data from PPAC and PNGRB; Oct–Dec results by 14 Feb 2027.",
+     "text": "Monthly Gas production and use · PPAC / PNGRB Demand. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did Indraprastha Gas's profit collapse? Gas costs rose faster than selling prices; standalone profit fell 93.5% to ₹24 Cr even as volumes rose 8%. Why did Petronet's profit rise while revenue fell? Profit rose 53% to a record ₹1,235 Cr on higher Dahej throughput and efficiency gains the company reported; revenue fell 35%. What is Gujarat Energy? Gujarat Gas, renamed after absorbing GSPC and GSPL on 1 May 2026; GSPL's pipelines went to GSPL Transmission."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "APM gas Cheaper gas from older domestic fields at a government-set price, allocated first to household piped gas and CNG. Regasification Turning imported liquid LNG back into gas at a terminal; Petronet charges a fee for each unit."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources PNGRB : monthly bulletin, August 2026 PIB : LPG supplies, 25 Jun 2026 Ministry of Petroleum Company results for Jul–Sep 2026: Petronet LNG, Gujarat Energy, Adani Total Gas, Indraprastha Gas, Mahanagar Gas FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

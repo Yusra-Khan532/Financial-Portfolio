@@ -58,6 +58,11 @@ LIMIT_DAY_RE = re.compile(r"\b(daily|per[\s-]day|today|for\s+the\s+day|24[\s-]?h
 LIMIT_WORD_RE = re.compile(r"\b(limit|quota|exhausted|exceeded|reached|used\s+up)\b", re.I)
 LIMIT_STATUSES = (402, 403, 429)
 KEY_QUIET = timedelta(hours=6)
+# Task #899 (20 Dec 2026): FinEdge's plan ended at 18:29 UTC that day. From then on a run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
+# 401, 402, 403 or 410 on the market-wide company list, or 401/403 on a request) ends at once and is recorded as a completed run with this note:
+# nothing is captured, nothing is marked failed, and finedge_raw is left as it is. It does not read the whole store for the report (about 1 GB),
+# so the run takes seconds. Retiring the job is the owner's decision (in writing); until then it asks once after each KEY_QUIET and says so.
+PLAN_ENDED_NOTE = "FinEdge's plan ended on 20 Dec 2026; nothing to capture; the stored copy finedge_raw is unchanged"
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
 EXPORTS_KEPT = 1                            # 11 Dec 2026 (the owner: clear what is waste): the newest complete, checksummed export per tier is the durable copy; an older one is superseded
@@ -501,8 +506,9 @@ async def insert_rows(conn, rows: Iterable[Dict[str, Any]]) -> int:
 async def build_plan(store, client, today: Optional[date] = None) -> Dict[str, Any]:
     """The plan from FinEdge's own company list (the answer is kept as a tier-0 row, so the manifest states the universe)."""
     today = today or datetime.now(IST).date()
+    from .dataplatform import PLAN_ENDED
     status, body = await client.get_raw("/stock-symbols", timeout=60)
-    if status in (401, 403):
+    if status in PLAN_ENDED:            # the market-wide list refused: the key or the plan (402 or 410 here means the plan, not one endpoint)
         raise KeyRefused(status)
     if status != 200:
         raise FinEdgeError("/stock-symbols", status, redact(body[:200]))
@@ -1561,6 +1567,25 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
         lim = await get_meta(conn, META_LIMIT)
     if lim and lim.get("day") == now_ist().date().isoformat():
         return {"status": "limit-wait", "stop": f"FinEdge's daily limit was reached at {lim.get('at')}: the capture waits for the next IST day", "run": stats}
+    async with store.pool.acquire() as conn:
+        before = await get_meta(conn, META_KEY)
+    if before:
+        # FinEdge refused before (the plan ended on 20 Dec 2026): one request for the market-wide list first, before any planning or the report
+        from .dataplatform import PLAN_ENDED
+        stats["calls"] += 1
+        try:
+            status, _ = await client.get_raw("/stock-symbols", timeout=60)
+        except Exception:               # the network: the normal run below decides
+            status = None
+        if status in PLAN_ENDED:
+            stats["key_refused"] = status
+            stop = f"FinEdge refused the key (HTTP {status}): {PLAN_ENDED_NOTE}"
+            async with store.pool.acquire() as conn:
+                await set_meta(conn, META_KEY, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": status})
+                prev = await get_meta(conn, META_LAST) or {}
+                await set_meta(conn, META_LAST, {**prev, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": stop,
+                                                 "seconds": round(clock() - started), "run": stats})
+            return {"status": "plan-ended", "stop": stop, "run": stats}
     async with store.pool.acquire() as lock_conn:
         if not await lock_conn.fetchval("SELECT pg_try_advisory_lock(hashtext('finedge-capture'))"):
             return {"status": "busy", "stop": "another capture run holds the lock", "run": stats}
@@ -1636,7 +1661,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
             except PlanUnavailable as exc:
                 stop = f"the company list could not be read, so no plan yet: {exc}"
             except KeyRefused as exc:
-                stop = str(exc)
+                stop = f"{exc}: {PLAN_ENDED_NOTE}"
                 stats["key_refused"] = exc.status
                 async with store.pool.acquire() as conn:
                     await set_meta(conn, META_KEY, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": exc.status})
@@ -1648,8 +1673,13 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
             # only the report was late. A slow report now keeps the last one (marked not refreshed, with the reason) and the run ends ok; the next
             # run refreshes it. A cancelled statement can close its connection, so the summary is written on a fresh one.
             try:
-                async with store.pool.acquire() as conn:
-                    rep = await report(conn)
+                if stats.get("key_refused"):     # task #899: nothing was captured, so the last report stands (no 1 GB scan for a refused run)
+                    async with store.pool.acquire() as conn:
+                        prev = (await get_meta(conn, META_LAST) or {}).get("report") or {}
+                    rep = {**prev, "notRefreshed": PLAN_ENDED_NOTE}
+                else:
+                    async with store.pool.acquire() as conn:
+                        rep = await report(conn)
             except (asyncio.TimeoutError, TimeoutError) as exc:
                 log.warning("finedge capture: the report did not finish in time; the last one is kept: %s", type(exc).__name__)
                 async with store.pool.acquire() as conn:
@@ -1663,6 +1693,13 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
         finally:
             await lock_conn.execute("SELECT pg_advisory_unlock(hashtext('finedge-capture'))")
     return summary
+
+
+def plan_ended(summary: Dict[str, Any]) -> Optional[str]:
+    """The run's note when FinEdge refused it (its plan ended on 20 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
+    if summary.get("status") == "plan-ended" or (summary.get("run") or {}).get("key_refused"):
+        return f"finedge capture: {summary.get('stop') or PLAN_ENDED_NOTE}"
+    return None
 
 
 def one_line(summary: Dict[str, Any]) -> str:

@@ -329,7 +329,7 @@ async def step_rbi_home(src: Sources, conn, today: date, full: bool) -> dict:
         raise RuntimeError("the Current Rates panel was not found on rbi.org.in")
     decisions = load_decisions()
     live = await get_meta(conn, "repo_live") or {"decisions": []}
-    known = [*decisions, *[S.Decision(date.fromisoformat(x["date"]), x["rate"], x["bp"], x["source"]) for x in live["decisions"]]]
+    known = [d for d in with_live(decisions, live["decisions"]) if d.date <= today]   # a decision recorded ahead of a run dated earlier is not yet known
     got = check_rbi_rates(got, known)
     seen = today.isoformat()
     await set_meta(conn, "rbi_rates", {**got, "seenOn": seen})
@@ -577,6 +577,22 @@ STEPS: List[Tuple[str, Callable]] = [("cpi", step_cpi), ("wpi", step_wpi), ("gdp
 def load_decisions() -> List[S.Decision]:
     raw = json.loads(DECISIONS.read_text())
     return [S.Decision(date.fromisoformat(x["date"]), float(x["rate"]), int(x["bp"]), x.get("url") or raw["sourceUrl"]) for x in raw["decisions"]]
+
+
+LIVE_MATCH_DAYS = 7   # a change the nightly job saw on rbi.org.in is the recorded decision of the same rate made up to a week before
+
+
+def with_live(recorded: List[S.Decision], live: List[dict]) -> List[S.Decision]:
+    """The recorded decisions plus the changes the nightly job detected on rbi.org.in (macro_meta repo_live). A detected change is dated the day it
+    was first seen, a day after an evening announcement (the 4 Dec 2026 rise was first seen on 5 Dec). Task #867: once that decision is recorded with
+    the date of the MPC's resolution, the recorded entry replaces the detected one, so every FinLit page and FinLit AI give one date per decision."""
+    out = list(recorded)
+    for x in live:
+        d = date.fromisoformat(x["date"])
+        if any(r.date <= d and (d - r.date).days <= LIVE_MATCH_DAYS and abs(r.rate - float(x["rate"])) < 1e-9 for r in recorded):
+            continue
+        out.append(S.Decision(d, x["rate"], x["bp"], x["source"]))
+    return out
 
 
 async def refresh(store, transport: Optional[httpx.AsyncBaseTransport] = None, today: Optional[date] = None, full: bool = False,
@@ -896,7 +912,7 @@ async def build(store, today: date) -> dict:
         labels = await get_meta(conn, "cpi_labels") or {}
         live = await get_meta(conn, "repo_live") or {"decisions": []}
         runs = {r["key"][4:]: (json.loads(r["body"]) if isinstance(r["body"], str) else r["body"]) for r in await conn.fetch("SELECT key, body FROM macro_meta WHERE key LIKE 'run:%'")}
-    decisions = load_decisions() + [S.Decision(date.fromisoformat(x["date"]), x["rate"], x["bp"], x["source"]) for x in live["decisions"]]
+    decisions = [d for d in with_live(load_decisions(), live["decisions"]) if d.date <= today]
     series, breaks, notes = derive(raw, decisions, today)
     series, issues = checked(series, today)
     if issues:

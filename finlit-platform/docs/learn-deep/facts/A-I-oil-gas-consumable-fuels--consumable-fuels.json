@@ -1,0 +1,1987 @@
+{
+ "doc_id": "A-I-oil-gas-consumable-fuels--consumable-fuels",
+ "industry": "Consumable Fuels",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T04:26:52+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Consumable Fuels",
+  "column": "industry",
+  "value": "Consumable Fuels",
+  "industry": null,
+  "split_by": "basic_industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-oil-gas-consumable-fuels--consumable-fuels",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "mcl",
+    "name": "Mahanadi Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group",
+     "ipo_candidate"
+    ],
+    "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+    "what": "Coal India's subsidiary mining thermal coal in Odisha, Coal India's largest producer; the team's report of 11 Dec 2026 says it now lists separately, but FinLit's classification table does not hold it yet.",
+    "aliases": [
+     "Mahanadi Coalfields",
+     "MCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "secl",
+    "name": "South Eastern Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+    "what": "Coal India's subsidiary mining coal in Chhattisgarh and Madhya Pradesh.",
+    "aliases": [
+     "South Eastern Coalfields",
+     "SECL"
+    ],
+    "site": null
+   },
+   {
+    "key": "ncl",
+    "name": "Northern Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+    "what": "Coal India's subsidiary mining coal in the Singrauli coalfield of Madhya Pradesh and Uttar Pradesh.",
+    "aliases": [
+     "Northern Coalfields",
+     "NCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "ccl",
+    "name": "Central Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+    "what": "Coal India's subsidiary mining thermal and coking coal in Jharkhand.",
+    "aliases": [
+     "Central Coalfields",
+     "CCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "wcl",
+    "name": "Western Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+    "what": "Coal India's subsidiary mining coal in Maharashtra and Madhya Pradesh.",
+    "aliases": [
+     "Western Coalfields",
+     "WCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "ecl",
+    "name": "Eastern Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+    "what": "Coal India's subsidiary mining coal in West Bengal and Jharkhand.",
+    "aliases": [
+     "Eastern Coalfields",
+     "ECL"
+    ],
+    "site": null
+   },
+   {
+    "key": "sccl",
+    "name": "The Singareni Collieries Company Limited",
+    "cin": "U10102TG1920SGC000571",
+    "basic_industry": "Coal",
+    "ownership": [
+     "government"
+    ],
+    "parent": null,
+    "what": "Mines coal in Telangana; owned by the Telangana government (51.096%) and the central government (48.902%).",
+    "aliases": [
+     "Singareni Collieries",
+     "SCCL"
+    ],
+    "site": "scclmines.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "mcl",
+    "measure": "coal_production",
+    "label": "Coal production, FY26 (7.49 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.49,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "7 MCL 24.51 20.49 83.59 22.15 ▼ 7.49 218.31 225.17 ▼ 3.05"
+   },
+   {
+    "company": "mcl",
+    "measure": "coal_production",
+    "label": "Coal production, FY25 (218.31 million tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 218.31,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "7 MCL 24.51 20.49 83.59 22.15 ▼ 7.49 218.31 225.17 ▼ 3.05"
+   },
+   {
+    "company": "mcl",
+    "measure": "coal_offtake",
+    "label": "Coal offtake (dispatch), FY26 (7.34 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.34,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "7 MCL 22.79 19.48 85.46 18.14 ▲ 7.34 211.35 212.02 ▼ 0.32"
+   },
+   {
+    "company": "secl",
+    "measure": "coal_production",
+    "label": "Coal production, FY26 (7.04 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.04,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "6 SECL 25.87 19.44 75.15 20.92 ▼ 7.04 176.29 167.49 ▲ 5.25"
+   },
+   {
+    "company": "secl",
+    "measure": "coal_production",
+    "label": "Coal production, FY25 (176.29 million tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 176.29,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "6 SECL 25.87 19.44 75.15 20.92 ▼ 7.04 176.29 167.49 ▲ 5.25"
+   },
+   {
+    "company": "secl",
+    "measure": "coal_offtake",
+    "label": "Coal offtake (dispatch), FY26 (7.53 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.53,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "6 SECL 19.38 16.73 86.35 15.56 ▲ 7.53 178.63 170.74 ▲ 4.62"
+   },
+   {
+    "company": "ncl",
+    "measure": "coal_production",
+    "label": "Coal production, FY26 (7.90 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.9,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "4 NCL 10.67 11.73 109.98 10.87 ▲ 7.90 140.50 139.00 ▲ 1.08"
+   },
+   {
+    "company": "ncl",
+    "measure": "coal_production",
+    "label": "Coal production, FY25 (140.50 million tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 140.5,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "4 NCL 10.67 11.73 109.98 10.87 ▲ 7.90 140.50 139.00 ▲ 1.08"
+   },
+   {
+    "company": "ncl",
+    "measure": "coal_offtake",
+    "label": "Coal offtake (dispatch), FY26 (0.97 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 0.97,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "4 NCL 12.86 11.80 91.79 11.92 ▼ 0.97 137.08 137.70 ▼ 0.45"
+   },
+   {
+    "company": "ccl",
+    "measure": "coal_production",
+    "label": "Coal production, FY26 (1.81 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1.81,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "3 CCL 12.31 11.90 96.70 11.69 ▲ 1.81 82.21 87.54 ▼ 6.09"
+   },
+   {
+    "company": "ccl",
+    "measure": "coal_production",
+    "label": "Coal production, FY25 (82.21 million tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 82.21,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "3 CCL 12.31 11.90 96.70 11.69 ▲ 1.81 82.21 87.54 ▼ 6.09"
+   },
+   {
+    "company": "ccl",
+    "measure": "coal_offtake",
+    "label": "Coal offtake (dispatch), FY26 (2.18 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2.18,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "3 CCL 9.92 7.74 78.02 7.91 ▼ 2.18 76.25 85.69 ▼ 11.01"
+   },
+   {
+    "company": "wcl",
+    "measure": "coal_production",
+    "label": "Coal production, FY26 (3.78 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3.78,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "5 WCL 8.50 9.09 106.96 8.76 ▲ 3.78 63.03 69.12 ▼ 8.81"
+   },
+   {
+    "company": "wcl",
+    "measure": "coal_production",
+    "label": "Coal production, FY25 (63.03 million tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 63.03,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "5 WCL 8.50 9.09 106.96 8.76 ▲ 3.78 63.03 69.12 ▼ 8.81"
+   },
+   {
+    "company": "wcl",
+    "measure": "coal_offtake",
+    "label": "Coal offtake (dispatch), FY26 (17.76 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 17.76,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "5 WCL 7.13 5.42 75.95 6.58 ▼ 17.76 60.00 68.56 ▼ 12.48"
+   },
+   {
+    "company": "ecl",
+    "measure": "coal_production",
+    "label": "Coal production, FY26 (4.35 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4.35,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "1 ECL 7.11 7.37 103.72 7.07 ▲ 4.35 52.09 52.03 ▲ 0.10"
+   },
+   {
+    "company": "ecl",
+    "measure": "coal_production",
+    "label": "Coal production, FY25 (52.09 million tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 52.09,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "1 ECL 7.11 7.37 103.72 7.07 ▲ 4.35 52.09 52.03 ▲ 0.10"
+   },
+   {
+    "company": "ecl",
+    "measure": "coal_offtake",
+    "label": "Coal offtake (dispatch), FY26 (2.88 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2.88,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "1 ECL 5.89 5.54 94.09 5.39 ▲ 2.88 48.33 49.62 ▼ 2.60"
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_production",
+    "label": "Coal production, FY26 (42.04 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 42.04,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "9 SCCL 7.05 5.17 73.26 8.91 ▼ 42.04 58.00 69.01 ▼ 15.94"
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_production",
+    "label": "Coal production, FY25 (58.00 million tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 58.0,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "9 SCCL 7.05 5.17 73.26 8.91 ▼ 42.04 58.00 69.01 ▼ 15.94"
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_offtake",
+    "label": "Coal offtake (dispatch), FY26 (9.59 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 9.59,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "9 SCCL 7.05 6.549 92.89 7.24 ▼ 9.59 62.07 65.26 ▼ 4.89"
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_supply_power",
+    "label": "Coal supplied to the power sector, 2025-26 (56.947 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 56.947,
+    "unit": "million tonnes",
+    "source_kind": "annual_report",
+    "link": "https://scclmines.com/scclnew/arti.asp?rt=179.PDF",
+    "page": 4,
+    "quote": "Supply to Power Sector (MT) 5.950 5.790 97.3 6.592 -0.80 -12.2 63.000 56.947 90.4 59.482 -2.53 -4.3"
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_mines",
+    "label": "Coal-producing mines (38: 17 opencast, 21 underground)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 38,
+    "unit": "mines",
+    "source_kind": "annual_report",
+    "link": "https://scclmines.com/scclnew/arti.asp?rt=179.PDF",
+    "page": 1,
+    "quote": "Total 38"
+   },
+   {
+    "company": "sccl",
+    "measure": "plan_expenditure",
+    "label": "Plan (capital) expenditure, 2025-26 (Rs 2,025.22 crore, against a target of Rs 1,700 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2025.22,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://scclmines.com/scclnew/arti.asp?rt=179.PDF",
+    "page": 4,
+    "quote": "Plan Expenditure(Rs Cr) 141.67 593.51 418.9 609.45-15.94 -2.6 1700.00 2025.22 119.1 2150.28 -125.06 -5.8"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "coal_production_all_india",
+    "label": "All-India coal production, FY26 (1,040.83 million tonnes)",
+    "period": "FY26",
+    "value": 1040.83,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "Grand Total 100.53 113.67 113.07 118.52 ▼ 4.09 1040.83 1047.52 ▼ 0.64"
+   },
+   {
+    "measure": "coal_production_all_india",
+    "label": "All-India coal production, FY25 (1,047.52 million tonnes)",
+    "period": "FY25",
+    "value": 1047.52,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "Grand Total 100.53 113.67 113.07 118.52 ▼ 4.09 1040.83 1047.52 ▼ 0.64"
+   },
+   {
+    "measure": "coal_production_cil",
+    "label": "Coal India's coal production, FY26 (768.14 million tonnes)",
+    "period": "FY26",
+    "value": 768.14,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "CIL 93.48 84.46 90.34 85.78 ▼ 1.55 768.14 781.06 ▼ 1.65"
+   },
+   {
+    "measure": "coal_production_cil",
+    "label": "Coal India's coal production, FY25 (781.06 million tonnes)",
+    "period": "FY25",
+    "value": 781.06,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "CIL 93.48 84.46 90.34 85.78 ▼ 1.55 768.14 781.06 ▼ 1.65"
+   },
+   {
+    "measure": "coal_production_bccl",
+    "label": "Bharat Coking Coal's coal production, FY26 (35.52 million tonnes)",
+    "period": "FY26",
+    "value": 35.52,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "2 BCCL 4.50 4.42 98.24 4.33 ▲ 1.98 35.52 40.50 ▼ 12.30"
+   },
+   {
+    "measure": "coal_production_captive",
+    "label": "Captive and other miners' coal production, FY26 (214.69 million tonnes)",
+    "period": "FY26",
+    "value": 214.69,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "10 Captives/Others 24.05 23.83 ▲ 0.96 214.69 197.46 ▲ 8.72"
+   },
+   {
+    "measure": "coal_production_captive",
+    "label": "Captive and other miners' coal production, FY25 (197.46 million tonnes)",
+    "period": "FY25",
+    "value": 197.46,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "10 Captives/Others 24.05 23.83 ▲ 0.96 214.69 197.46 ▲ 8.72"
+   },
+   {
+    "measure": "coal_offtake_all_india",
+    "label": "All-India coal offtake (dispatch), FY26 (1,019.50 million tonnes)",
+    "period": "FY26",
+    "value": 1019.5,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "Grand Total 88.93 96.78 108.83 95.38 ▲ 1.47 1019.50 1025.33 ▼ 0.57"
+   },
+   {
+    "measure": "coal_offtake_cil",
+    "label": "Coal India's coal offtake (dispatch), FY26 (744.88 million tonnes)",
+    "period": "FY26",
+    "value": 744.88,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "CIL 81.88 69.39 84.75 69.04 ▲ 0.51 744.88 762.83 ▼ 2.35"
+   },
+   {
+    "measure": "coal_production_all_india_month",
+    "label": "All-India coal production, March 2026 (113.67 million tonnes)",
+    "period": "Mar 2026",
+    "value": 113.67,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 1,
+    "quote": "Grand Total 100.53 113.67 113.07 118.52 ▼ 4.09 1040.83 1047.52 ▼ 0.64"
+   },
+   {
+    "measure": "lignite_production_all_india",
+    "label": "All-India lignite production, FY26 (41.44 million tonnes)",
+    "period": "FY26",
+    "value": 41.44,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 5,
+    "quote": "Grand Total 5.27 5.18 ▲ 1.87 41.44 45.29 ▼ 8.50"
+   },
+   {
+    "measure": "coal_offtake_bccl",
+    "label": "Bharat Coking Coal's coal offtake (dispatch), FY26 (33.06 million tonnes)",
+    "period": "FY26",
+    "value": 33.06,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "2 BCCL 3.88 2.66 68.48 3.52 ▼ 24.59 33.06 38.25 ▼ 13.57"
+   },
+   {
+    "measure": "coal_offtake_captive",
+    "label": "Captive miners' coal offtake (dispatch), FY26 (212.55 million tonnes)",
+    "period": "FY26",
+    "value": 212.55,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+    "page": 3,
+    "quote": "10 Captives 20.840 19.09 ▲ 9.16 212.55 197.24 ▲ 7.76"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 8,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 245895,
+  "total_value_text": "2,45,895",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "total_value_cr_with_overlap": 259252,
+  "total_value_text_with_overlap": "2,59,252",
+  "overlap": [
+   {
+    "leave_out": "BHARATCOAL",
+    "inside": "COALINDIA",
+    "why": "Bharat Coking Coal is a subsidiary of Coal India: Coal India's consolidated results and its market value include Bharat Coking Coal's.",
+    "source": "Ministry of Coal, coal statistics (coal.gov.in): Bharat Coking Coal listed under Coal India; found by A3 batch 1 (task #778)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 34.2,
+  "median_pb": 2.1,
+  "median_roe": 2.2,
+  "median_roce": 3.1,
+  "median_operating_margin": 10.1,
+  "median_sales_cagr": 13.3,
+  "median_profit_cagr": 23.8,
+  "median_return_1y": -5.4,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 53.4,
+  "with_pe_ttm": 3,
+  "rose_1y": 1,
+  "fell_1y": 1,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [
+   {
+    "symbol": "SINDHUTRAD",
+    "pe_stored": 44.16,
+    "pe_ttm": 53.38,
+    "differs_pct": -17.3
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (FinLit's classification table)",
+   "total": 8,
+   "rows": [
+    {
+     "label": "Coal",
+     "companies": 4,
+     "value_cr": 242320,
+     "value_text": "2,42,320",
+     "share_of_value_pct": 98.5,
+     "median_pe_ttm": 114.8,
+     "with_pe_ttm": 2,
+     "symbols": [
+      "COALINDIA",
+      "BHARATCOAL",
+      "CMLL",
+      "513579"
+     ],
+     "left_out_of_value": [
+      "BHARATCOAL"
+     ]
+    },
+    {
+     "label": "Trading - Coal",
+     "companies": 3,
+     "value_cr": 77,
+     "value_text": "77",
+     "share_of_value_pct": 0.0,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "ANMOL",
+      "543617",
+      "539393"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Not classified",
+     "companies": 1,
+     "value_cr": 3499,
+     "value_text": "3,499",
+     "share_of_value_pct": 1.4,
+     "median_pe_ttm": 53.4,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "SINDHUTRAD"
+     ],
+     "left_out_of_value": []
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "basic_industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 4,
+   "revenue": [
+    30542.8,
+    35351.4,
+    46916.4,
+    46842.2,
+    44589.3
+   ],
+   "net_profit": [
+    4365.0,
+    7174.9,
+    10854.7,
+    8897.7,
+    6518.6
+   ],
+   "revenue_text": [
+    "30,543",
+    "35,351",
+    "46,916",
+    "46,842",
+    "44,589"
+   ],
+   "net_profit_text": [
+    "4,365",
+    "7,175",
+    "10,855",
+    "8,898",
+    "6,519"
+   ],
+   "revenue_yoy_pct": 46.0,
+   "revenue_qoq_pct": -4.8,
+   "net_profit_yoy_pct": 49.3,
+   "net_profit_qoq_pct": -26.7,
+   "op_margin_pct": [
+    22.0,
+    26.4,
+    27.0,
+    25.8,
+    19.1
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "COALINDIA",
+   "isin": "INE522F01014",
+   "name": "Coal India Ltd",
+   "market_cap": 238497.6,
+   "pe": 7.06,
+   "pb": 1.85,
+   "roe": 26.17,
+   "roce": 19.72,
+   "dividend_yield": 6.85,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 13.34,
+   "profit_cagr": 19.61,
+   "operating_margin": 24.41,
+   "return_1y": 0.16,
+   "ret_3m": -9.48,
+   "ret_6m": -15.25,
+   "pct_from_high": 21.17,
+   "sector": "Coal",
+   "market_cap_text": "2,38,498",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Coal",
+   "ttm_net_profit": 33364.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.15,
+   "pe_stored_vs_ttm_pct": -1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 97.0
+  },
+  {
+   "symbol": "BHARATCOAL",
+   "isin": "INE05XR01022",
+   "name": "Bharat Coking Coal Ltd",
+   "market_cap": 13356.28,
+   "pe": 220.62,
+   "pb": 2.29,
+   "roe": 2.22,
+   "roce": 3.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 2.06,
+   "return_1y": null,
+   "ret_3m": -12.3,
+   "ret_6m": -32.62,
+   "pct_from_high": 36.56,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "13,356",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Coal",
+   "ttm_net_profit": 60.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 222.42,
+   "pe_stored_vs_ttm_pct": -0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "CMLL",
+   "isin": "INE11XY01018",
+   "name": "Caliber Mining & Logistics Ltd",
+   "market_cap": 3818.59,
+   "pe": 24.3,
+   "pb": 5.9,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 32.61,
+   "profit_cagr": 28.01,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 21.81,
+   "ret_6m": null,
+   "pct_from_high": 10.8,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "3,819",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Coal",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "SINDHUTRAD",
+   "isin": "INE325D01025",
+   "name": "Sindhu Trade Links Ltd",
+   "market_cap": 3498.69,
+   "pe": 44.16,
+   "pb": 0.93,
+   "roe": 2.09,
+   "roce": 1.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": -10.11,
+   "profit_cagr": null,
+   "operating_margin": 10.06,
+   "return_1y": -10.97,
+   "ret_3m": -23.18,
+   "ret_6m": -25.47,
+   "pct_from_high": 33.39,
+   "sector": "Logistics Solution Provider",
+   "market_cap_text": "3,499",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Services",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Transport Services",
+   "basic_industry": null,
+   "ttm_net_profit": 65.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.38,
+   "pe_stored_vs_ttm_pct": -17.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "ANMOL",
+   "isin": "INE02AR01019",
+   "name": "Anmol India Ltd",
+   "market_cap": 60.39,
+   "pe": 4.11,
+   "pb": 0.47,
+   "roe": 11.54,
+   "roce": 18.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.32,
+   "sales_cagr": 15.43,
+   "profit_cagr": 2.71,
+   "operating_margin": 2.33,
+   "return_1y": -23.67,
+   "ret_3m": -25.44,
+   "ret_6m": -11.58,
+   "pct_from_high": 42.93,
+   "sector": "Trading Coal",
+   "market_cap_text": "60",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Trading - Coal",
+   "ttm_net_profit": 14.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.11,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543617",
+   "isin": "INE0MKO01015",
+   "name": "Reetech International Ltd",
+   "market_cap": 8.58,
+   "pe": 9.35,
+   "pb": 0.73,
+   "roe": 7.83,
+   "roce": 5.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.23,
+   "sales_cagr": -77.47,
+   "profit_cagr": -23.05,
+   "operating_margin": 19.94,
+   "return_1y": null,
+   "ret_3m": 30.97,
+   "ret_6m": -10.77,
+   "pct_from_high": 38.48,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "9",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Trading - Coal",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539393",
+   "isin": "INE926E01010",
+   "name": "Kabra Commercial Ltd",
+   "market_cap": 7.58,
+   "pe": 9.02,
+   "pb": 0.34,
+   "roe": 3.35,
+   "roce": 9.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.49,
+   "sales_cagr": 8.69,
+   "profit_cagr": -45.42,
+   "operating_margin": 15.92,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "8",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Trading - Coal",
+   "ttm_net_profit": 0.84,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.02,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "513579",
+   "isin": "INE617C01027",
+   "name": "Foundry Fuel Products Ltd",
+   "market_cap": 3.99,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 11.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": -1.03,
+   "operating_margin": 68.29,
+   "return_1y": -28.65,
+   "ret_3m": -13.09,
+   "ret_6m": 7.1,
+   "pct_from_high": 28.55,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "4",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Coal",
+   "ttm_net_profit": -0.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "COALINDIA",
+   "name": "Coal India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    30186.7,
+    34924.2,
+    46490.0,
+    46254.8,
+    44178.7
+   ],
+   "operating_profit": [
+    6716.1,
+    9331.3,
+    12673.2,
+    12068.5,
+    8498.6
+   ],
+   "net_profit": [
+    4354.3,
+    7157.4,
+    10839.2,
+    8852.1,
+    6516.1
+   ],
+   "other_income": [
+    2140.5,
+    2391.6,
+    5127.7,
+    2040.5,
+    2654.0
+   ],
+   "total_income": [
+    32327.2,
+    37315.8,
+    51617.8,
+    48295.3,
+    46832.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 46.4,
+   "revenue_qoq_pct": -4.5,
+   "net_profit_yoy_pct": 49.6,
+   "op_margin_pct": [
+    22.2,
+    26.7,
+    27.3,
+    26.1,
+    19.2
+   ],
+   "revenue_text": [
+    "30,187",
+    "34,924",
+    "46,490",
+    "46,255",
+    "44,179"
+   ],
+   "net_profit_text": [
+    "4,354",
+    "7,157",
+    "10,839",
+    "8,852",
+    "6,516"
+   ],
+   "other_income_text": [
+    "2,140",
+    "2,392",
+    "5,128",
+    "2,040",
+    "2,654"
+   ],
+   "total_income_text": [
+    "32,327",
+    "37,316",
+    "51,618",
+    "48,295",
+    "46,833"
+   ],
+   "total_income_yoy_pct": 44.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    109714,
+    138252,
+    142324,
+    143369,
+    168400
+   ],
+   "net_profit_yearly": [
+    17358,
+    28165,
+    37402,
+    35358,
+    31094
+   ],
+   "operating_profit_yearly": [
+    24691,
+    36818,
+    47971,
+    47063,
+    41242
+   ],
+   "op_margin_yearly_pct": [
+    22.5,
+    26.6,
+    33.7,
+    32.8,
+    24.5
+   ],
+   "revenue_cagr_4y_pct": 11.3,
+   "ttm_net_profit": 33364.83,
+   "pe_ttm": 7.15
+  },
+  {
+   "symbol": "BHARATCOAL",
+   "name": "Bharat Coking Coal Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2782.8,
+    3282.9,
+    3587.3,
+    4412.6
+   ],
+   "operating_profit": [
+    33.7,
+    -335.3,
+    -64.5,
+    200.3
+   ],
+   "net_profit": [
+    -22.9,
+    27.3,
+    -68.1,
+    123.7
+   ],
+   "other_income": [
+    70.4,
+    556.5,
+    136.0,
+    158.6
+   ],
+   "total_income": [
+    2853.2,
+    3839.5,
+    3723.2,
+    4571.1
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13645
+   ],
+   "net_profit_yearly": [
+    128
+   ],
+   "operating_profit_yearly": [
+    -494
+   ],
+   "op_margin_yearly_pct": [
+    -3.6
+   ],
+   "ttm_net_profit": 60.05,
+   "pe_ttm": 222.42
+  },
+  {
+   "symbol": "CMLL",
+   "name": "Caliber Mining & Logistics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SINDHUTRAD",
+   "name": "Sindhu Trade Links Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    124.3,
+    119.2,
+    115.3,
+    129.2,
+    141.5
+   ],
+   "operating_profit": [
+    -2.0,
+    2.9,
+    5.2,
+    21.3,
+    7.6
+   ],
+   "net_profit": [
+    10.8,
+    13.9,
+    14.0,
+    38.7,
+    -1.0
+   ],
+   "other_income": [
+    25.1,
+    8.4,
+    13.0,
+    4.8,
+    5.5
+   ],
+   "total_income": [
+    149.4,
+    127.6,
+    128.2,
+    134.0,
+    147.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.8,
+   "revenue_qoq_pct": 9.5,
+   "net_profit_yoy_pct": -109.5,
+   "op_margin_pct": [
+    -1.6,
+    2.5,
+    4.5,
+    16.5,
+    5.4
+   ],
+   "revenue_text": [
+    "124",
+    "119",
+    "115",
+    "129",
+    "142"
+   ],
+   "net_profit_text": [
+    "11",
+    "14",
+    "14",
+    "39",
+    "−1"
+   ],
+   "other_income_text": [
+    "25",
+    "8",
+    "13",
+    "5",
+    "5"
+   ],
+   "total_income_text": [
+    "149",
+    "128",
+    "128",
+    "134",
+    "147"
+   ],
+   "total_income_yoy_pct": -1.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1007,
+    1177,
+    1686,
+    1731,
+    524
+   ],
+   "net_profit_yearly": [
+    -53,
+    -3,
+    71,
+    122,
+    57
+   ],
+   "operating_profit_yearly": [
+    115,
+    51,
+    137,
+    -225,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    11.4,
+    4.3,
+    8.1,
+    -13.0,
+    3.7
+   ],
+   "revenue_cagr_4y_pct": -15.1,
+   "ttm_net_profit": 65.54,
+   "pe_ttm": 53.38
+  },
+  {
+   "symbol": "ANMOL",
+   "name": "Anmol India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    228.3,
+    303.2,
+    308.5,
+    455.7,
+    266.5
+   ],
+   "operating_profit": [
+    1.0,
+    5.1,
+    2.8,
+    9.9,
+    4.7
+   ],
+   "net_profit": [
+    0.1,
+    2.9,
+    2.5,
+    6.0,
+    3.3
+   ],
+   "other_income": [
+    2.6,
+    2.3,
+    2.5,
+    2.6,
+    2.1
+   ],
+   "total_income": [
+    230.9,
+    305.4,
+    311.0,
+    458.3,
+    268.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.7,
+   "revenue_qoq_pct": -41.5,
+   "net_profit_yoy_pct": 4557.1,
+   "op_margin_pct": [
+    0.4,
+    1.7,
+    0.9,
+    2.2,
+    1.8
+   ],
+   "revenue_text": [
+    "228",
+    "303",
+    "309",
+    "456",
+    "266"
+   ],
+   "net_profit_text": [
+    "0",
+    "3",
+    "3",
+    "6",
+    "3"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "2",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "231",
+    "305",
+    "311",
+    "458",
+    "269"
+   ],
+   "total_income_yoy_pct": 16.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1059,
+    1410,
+    1501,
+    1274,
+    1417
+   ],
+   "net_profit_yearly": [
+    16,
+    19,
+    21,
+    7,
+    11
+   ],
+   "operating_profit_yearly": [
+    22,
+    29,
+    29,
+    16,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    2.1,
+    2.0,
+    1.9,
+    1.2,
+    1.4
+   ],
+   "revenue_cagr_4y_pct": 7.5,
+   "ttm_net_profit": 14.71,
+   "pe_ttm": 4.11
+  },
+  {
+   "symbol": "543617",
+   "name": "Reetech International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    165,
+    29,
+    12,
+    2
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    -4,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    1,
+    -1,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    0.1,
+    2.5,
+    -6.6,
+    -43.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539393",
+   "name": "Kabra Commercial Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.5,
+    4.8,
+    2.6,
+    2.5,
+    2.6
+   ],
+   "operating_profit": [
+    -0.1,
+    1.6,
+    -1.7,
+    -0.1,
+    0.3
+   ],
+   "net_profit": [
+    -0.2,
+    0.7,
+    -1.0,
+    0.9,
+    0.2
+   ],
+   "other_income": [
+    0.1,
+    -0.1,
+    0.7,
+    1.3,
+    0.5
+   ],
+   "total_income": [
+    3.6,
+    4.6,
+    3.3,
+    3.9,
+    3.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -25.4,
+   "revenue_qoq_pct": 4.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -4.2,
+    33.8,
+    -66.2,
+    -2.4,
+    10.2
+   ],
+   "revenue_text": [
+    "4",
+    "5",
+    "3",
+    "3",
+    "3"
+   ],
+   "net_profit_text": [
+    "−0",
+    "1",
+    "−1",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "−0",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "4",
+    "5",
+    "3",
+    "4",
+    "3"
+   ],
+   "total_income_yoy_pct": -13.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14,
+    12,
+    20,
+    24,
+    13
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    2,
+    0
+   ],
+   "operating_profit_yearly": [
+    1,
+    0,
+    1,
+    2,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    5.4,
+    2.0,
+    3.6,
+    6.6,
+    -3.9
+   ],
+   "revenue_cagr_4y_pct": -0.6,
+   "ttm_net_profit": 0.84,
+   "pe_ttm": 9.02
+  },
+  {
+   "symbol": "513579",
+   "name": "Foundry Fuel Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [],
+   "operating_profit": [
+    -0.1,
+    -0.0,
+    -0.0,
+    -0.1,
+    -0.1
+   ],
+   "net_profit": [
+    -0.1,
+    -0.0,
+    -0.1,
+    -0.1,
+    -0.1
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ttm_net_profit": -0.26,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "8 listed companies, worth ₹2.62 lakh Cr; Coal India is almost all of it. Coal India's offtake rose 12% in Jul–Sep 2026 and its profit about 53%, as power plants drew more coal; India's coal output rose 23.1% in October.",
+     "text": "Companies 8 4 with full data, 100% of value Total market value ₹2.62 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 – 0 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 34.1× Companies with a profit Median 1-year move −7.0% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Coal India's offtake and profit jumped as power demand surged; coal output kept rising in October.",
+     "text": "Oct Coal India : profit +53% to ₹6,516 Cr; revenue +21% to ₹44,179 Cr; production +4% to 151 Mt; offtake i +12% to 186 Mt. 20 Nov Coal output +23.1% in October. Office of the Economic Adviser via AIR 1 Dec Power use rose 11% in November (Ministry of Power data), keeping coal demand high."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Coal miners and traders; Coal India produces most of India's coal.",
+     "text": "Coal India sells mostly to power plants under fuel supply agreements i at notified prices, and the rest in e-auctions. Its subsidiaries, such as Mahanadi Coalfields and Bharat Coking Coal, now list separately too. Who does what Company What it does Coal India Largest coal miner; state-owned Bharat Coking Coal Coking coal (Coal India subsidiary) Caliber Mining & Logistics Coal mining Sindhu Trade Links Coal trading and logistics"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Coal India Coal India ₹2.40 lakh Cr – – – Listed subsidiaries Bharat Coking Coal , Caliber Mining & Logistics ₹0.18 lakh Cr – – – Traders Sindhu Trade Links ₹0.03 lakh Cr +13.8% Loss ₹1 Cr Loss Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Coal 4 2 ₹2.54 lakh Cr – – 119.5× Trading - Coal 3 – – – – – Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Coal India's offtake rose 12% in Jul–Sep 2026 and India's coal output 23.1% in October.",
+     "text": "Measure Latest Period What it tells you Coal India offtake i 186 Mt +12% Jul–Sep 2026 Dispatches Coal India production 151 Mt +4% Jul–Sep 2026 Output India coal output +23.1% Oct 2026 Core industries Power use +11% Nov 2026 Main buyer Sources: Coal India results, Oct 2026; Office of the Economic Adviser ; Ministry of Power data."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Coal India earns on volume times notified and auction prices, minus large wage and contractor costs.",
+     "text": "Volumes. Power demand. FSA and e-auction i . Auction prices swing with demand. Wages. A large fixed cost. Dividends. Coal India pays out most profit."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Coal output rose 23.1% in October and power use 11% in November.",
+     "text": "Indicator Latest Period What it means here Doc Core industries +23.1% coal Oct 2026 Output Core industries Power demand +11% Nov 2026 Coal demand Power demand Sources: Office of the Economic Adviser; Ministry of Power."
+    },
+    {
+     "key": "read",
+     "title": "How to read a coal company",
+     "lead": "Read offtake and realisation first; Coal India's offtake rose 12%.",
+     "text": "Check What it tells you Offtake i Demand Realisation per tonne FSA and auction prices Cost per tonne Wages and contractors Dividend Payout Median P/E here is 34.1×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 4 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 27.2% below its high and moved −8.3% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 4 11 Dec 2026 Within 10% of 52-week high 1 of 4 11 Dec 2026 Median from 52-week high −27.2% Latest price Median 3-month move −8.3% Weekly closes Value-weighted 3 months −6.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can coal demand stay this strong as renewables grow? Offtake rose 12%, but solar keeps adding capacity.",
+     "text": "Supporting Pressuring Power use +11% in November Renewables add capacity Offtake +12% Auction prices swing Dividends Wage costs What would answer it: offtake and auction prices in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 13.8%. Profit grew at 0 of 1; the median company's sales grew 13.8%.",
+     "text": "Companies reported 1 of 4 Jul–Sep 2026 Revenue +13.8% ₹142 Cr combined Net profit – ₹0 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Sindhu Trade Links ₹142 Cr +13.8% – 5.4% ₹−1 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit's data for Coal India is still its Apr–Jun 2026 quarter, so the table above covers only Sindhu Trade Links. Coal India's Jul–Sep figures in this doc come from its filing: revenue +21% to ₹44,179 Cr and profit +53% to ₹6,516 Cr."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Coal India is the largest at ₹2.40 lakh Cr, 92% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Coal India Largest coal miner 2,40,377 7.7× 26.1% – +3.5% Bharat Coking Coal Coking coal (Coal India subsidiary) 13,910 231.3× 2.2% – – Caliber Mining & Logistics Coal mining 3,880 24.7× – – – Sindhu Trade Links Coal trading and logistics 3,392 43.6× 2.1% +13.8% −17.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.5% (+1.60 pts in a year) and domestic institutions 23.1% (+0.64 pts); promoters hold 61.3%.",
+     "text": "Foreign institutions 9.5% +1.60 pts in a year Domestic institutions 23.1% +0.64 pts in a year Promoters 61.3% −1.99 pts in a year Over the year, foreign investors added most at Coal India (+1.63 pts); domestic institutions added most at Coal India (+0.65 pts). Company Promoter Change Foreign Change Domestic Change Coal India 61.13% −2.00 pts 9.59% +1.63 pts 23.45% +0.65 pts Bharat Coking Coal 90.00% – 0.06% – 0.98% – Caliber Mining & Logistics 74.18% – 1.11% – 10.85% – Sindhu Trade Links 73.92% −1.05 pts 2.70% −0.23 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The government owns Coal India and sets prices and mining rules.",
+     "text": "Rule What it does Source Notified coal prices Set FSA prices. Ministry of Coal Commercial coal mining Lets private companies mine and sell coal. Ministry of Coal Royalties and GST Taxes per tonne. Ministry of Finance"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Offtake rose 12% on power demand; weaker demand, auction prices and costs would show first.",
+     "text": "Risk The number that would show it early Mild weather Power demand Renewables Coal use Auction prices Realisation Wages Costs"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 8 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Coal India do? Profit +53% to ₹6,516 Cr; offtake +12% in Jul–Sep 2026. Why is Coal India missing from the results table? FinLit's data still holds its Apr–Jun 2026 quarter; this doc uses its Jul–Sep filing instead. What is offtake? Coal dispatched to customers."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Coal Office of the Economic Adviser FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Coal India. Profit +53% to ₹6,516 Cr. Source: Coal India filing. Offtake. +12% at Coal India. Source: Coal India. Output. Coal +23.1% in October. Source: OEA. Valuation. Median P/E 34.1×; median one-year return −7.0%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +13.8% on a year earlier, across 1 companies.",
+     "text": "Revenue ₹142 Cr +13.8% YoY Net profit ₹0 Cr Profit grew at 0 of 1 Year on year In a loss 1 of 1 Jul–Sep 2026 FinLit quarterly results data. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 2.1% to 26.1%, median 2.2%; median P/E 34.1×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Coal India 2,40,377 7.7× 2.02× 4.7× 26.1% 19.4% 0.12 24.5% 13.3% +3.5% Bharat Coking Coal 13,910 231.3× 2.41× 20.6× 2.2% 3.1% 0.35 -3.6% – – Caliber Mining & Logistics 3,880 24.7× 5.99× – – – – – – – Sindhu Trade Links 3,392 43.6× 0.92× 55.9× 2.1% 1.1% 0.31 3.7% -10.1% −17.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹1.84 lakh Cr of annual revenue. Coal India sells the most (91%).",
+     "text": "Coal India dominates; its subsidiaries Bharat Coking Coal and Mahanadi Coalfields list separately; captive and commercial miners are growing. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Coal India 1,68,400 91.4% 31,094 18.5% 19.4% 13.3% Bharat Coking Coal 13,645 7.4% 128 0.9% 3.1% – Caliber Mining & Logistics 1,685 0.9% 157 9.3% – – Sindhu Trade Links 524 0.3% 57 11.0% 1.1% -10.1% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 2 companies with a figure hold more cash than debt; median debt is 0.31× equity. Most stretched: Sindhu Trade Links, with net debt 23.2× a year's operating profit.",
+     "text": "Coal India holds large cash and pays most of its profit as dividends. Company Debt / equity Net debt / EBITDA ROCE ROE Coal India 0.12× 0.1× 19.4% 26.1% Bharat Coking Coal 0.35× – 3.1% 2.2% Sindhu Trade Links 0.31× 23.2× 1.1% 2.1% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Coal India's offtake rose 12%: power demand, auction prices and output drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Power demand Offtake +11% in November Auctions Prices E-auction premium Output Volumes +23.1% in October"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Coal India's profit rose 53%.",
+     "text": "Company What management said When Coal India Revenue +21% to ₹44,179 Cr; profit +53% to ₹6,516 Cr; production +4%; offtake +12%; second interim dividend ₹10.25 a share. Results, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 34.1×, median P/B 2.21×, median EV/EBITDA 20.6×. Lowest P/B: Sindhu Trade Links (0.92×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Coal India 7.7× 2.02× 4.7× 6.80% Bharat Coking Coal 231.3× 2.41× 20.6× 0.00% Caliber Mining & Logistics 24.7× 5.99× – 0.00% Sindhu Trade Links 43.6× 0.92× 55.9× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.5% (+1.60 pts in a year) and domestic institutions 23.1% (+0.64 pts); promoters hold 61.3%.",
+     "text": "Over the year, foreign investors added most at Coal India (+1.63 pts); domestic institutions added most at Coal India (+0.65 pts). Company Promoter Change Foreign Change Domestic Change Coal India 61.13% −2.00 pts 9.59% +1.63 pts 23.45% +0.65 pts Bharat Coking Coal 90.00% – 0.06% – 0.98% – Caliber Mining & Logistics 74.18% – 1.11% – 10.85% – Sindhu Trade Links 73.92% −1.05 pts 2.70% −0.23 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Coal India holds 92% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Coal India 2,40,377 91.9% ₹1,68,400 Cr Bharat Coking Coal 13,910 5.3% ₹13,645 Cr Caliber Mining & Logistics 3,880 1.5% ₹1,685 Cr Sindhu Trade Links 3,392 1.3% ₹524 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −8.3%; over a year −7.0%, against +3.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Coal India −2.6% −7.1% +3.5% −20.5% Bharat Coking Coal −6.2% −9.5% – −33.9% Caliber Mining & Logistics +17.1% +29.7% – −9.4% Sindhu Trade Links −10.7% −25.2% −17.5% −35.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Coal India ₹2,40,377 Cr Largest coal miner; state-owned P/E 7.7×, ROE 26.1%, debt/equity 0.12, 1 year +3.5% . Open the company report Bharat Coking Coal ₹13,910 Cr Coking coal (Coal India subsidiary) P/E 231.3×, ROE 2.2%, debt/equity 0.35, 1 year –. Open the company report Caliber Mining & Logistics ₹3,880 Cr Coal mining P/E 24.7×, ROE –, debt/equity –, 1 year –. Open the company report Sindhu Trade Links ₹3,392 Cr Coal trading and logistics Jul–Sep 2026: revenue ₹142 Cr ( +13.8% ), operating profit ₹8 Cr (–), net profit ₹−1 Cr. P/E 43.6×, ROE 2.1%, debt/equity 0.31, 1 year −17.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Offtake rose 12% on power demand; weaker demand, auction prices and costs would show first.",
+     "text": "Risk Most exposed Why Mild weather Companies here Power demand Renewables Companies here Coal use Auction prices Companies here Realisation Wages Companies here Costs"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand is strong while power use grows about 11%.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Coal India Power demand Renewables Offtake Subsidiaries Listing Costs Output Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Coal India do? Profit +53% to ₹6,516 Cr; offtake +12% in Jul–Sep 2026. Why is Coal India missing from the results table? FinLit's data still holds its Apr–Jun 2026 quarter; this doc uses its Jul–Sep filing instead. What is offtake? Coal dispatched to customers."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Offtake Coal actually dispatched to customers; it can differ from production when stocks are built or drawn down. FSA and e-auction Coal India sells most coal under fuel supply agreements at notified prices, and the rest in e-auctions at market prices."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources Ministry of Coal Office of the Economic Adviser FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

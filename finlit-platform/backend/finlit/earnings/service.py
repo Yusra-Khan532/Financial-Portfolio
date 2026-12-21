@@ -230,13 +230,20 @@ async def summarise_call(store, provider: LlmProvider, pacer: Pacer, call: Mappi
         prompt = build_prompt(name, label, asked, _prompt_text(cur_pages), previous=_prompt_text(prv_pages) if wants_prev else None, previous_label=prev_label)
         if attempt == 2:
             prompt["user"] += "\n\nYour earlier answer to these questions had sentences whose quotes could not be found in the transcript. Copy each quote exactly, character for character."
-        answers = parse_json(await ask(provider, pacer, prompt, report, sleep) or "")
+        raw = await ask(provider, pacer, prompt, report, sleep) or ""
+        answers = parse_json(raw)
         retry = []
         for q in asked:
             c = results[q.id] = check_answer(answers.get(q.id), cur, prv, allow_previous=q.needs_previous)
             report.setdefault("dropped", []).extend(r for r, _ in c.dropped)
             if not enough(c, final=attempt == 2):
                 retry.append(q)
+        if raw:     # task #782 (plan F1): the public transcript's prompt and the reply kept as a training pair, with the quote checks' verdict
+            from ..ai import pairs
+            pairs.keep("earnings-call", getattr(provider, "model", ""), f"{prompt['system']}\n\n{prompt['user']}", raw, "failed" if retry else "passed",
+                       {"asked": len(asked), "short": len(retry), "attempt": attempt},
+                       {"symbol": call.get("symbol"), "fy": call.get("fiscal_year"), "quarter": call.get("quarter"), "promptVersion": PROMPT_VERSION,
+                        "questions": [q.id for q in asked]})
         asked = retry
         if not asked:
             break

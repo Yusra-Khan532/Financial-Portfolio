@@ -1,0 +1,456 @@
+{
+ "doc_id": "A-S-media-entertainment-publication",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "jiostar",
+   "name": "JioStar India Private Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Reliance Industries (16.55% directly, 46.61% through Studio18); The Walt Disney Company 36.84% (CareEdge, 19 Feb 2026)",
+   "what": "India's largest media and entertainment company by CareEdge's account: over 100 TV channels (Star Plus, Colors, Star Sports), the JioHotstar streaming service and cricket media rights.",
+   "aliases": [
+    "JioStar",
+    "Star India",
+    "JIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "bccl",
+   "name": "Bennett, Coleman and Company Limited",
+   "cin": null,
+   "basic_industry": "Print Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Times group",
+   "what": "The flagship of the Times group: publisher of The Times of India and The Economic Times, with radio (through the listed ENIL), television and internet businesses held through subsidiaries.",
+   "aliases": [
+    "BCCL",
+    "Times group",
+    "Times of India"
+   ],
+   "site": null
+  },
+  {
+   "key": "tataplay",
+   "name": "Tata Play Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons (about 70% directly and indirectly, by Crisil Ratings)",
+   "what": "India's largest direct-to-home (DTH) satellite TV distributor by subscribers, which also sells broadband and the Tata Play Binge streaming bundle.",
+   "aliases": [
+    "Tata Play",
+    "Tata Sky"
+   ],
+   "site": null
+  },
+  {
+   "key": "abp",
+   "name": "ABP Private Limited",
+   "cin": null,
+   "basic_industry": "Print Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Kolkata publisher of the Bengali daily Ananda Bazar Patrika and other papers, which runs the ABP News channels through its subsidiary ABP Network.",
+   "aliases": [
+    "ABP",
+    "Ananda Bazar Patrika",
+    "ABP Network"
+   ],
+   "site": null
+  },
+  {
+   "key": "lokmat",
+   "name": "Lokmat Media Private Limited",
+   "cin": null,
+   "basic_industry": "Print Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Maharashtra publisher of the Marathi daily Lokmat, the Hindi Lokmat Samachar and the English Lokmat Times.",
+   "aliases": [
+    "Lokmat",
+    "LMPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "jiostar",
+   "measure": "total_income",
+   "label": "Consolidated total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 21256,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 20,142 21,256 15,780"
+  },
+  {
+   "company": "jiostar",
+   "measure": "total_income",
+   "label": "Consolidated total operating income (provisional)",
+   "period": "H1 FY26 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 15780,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 20,142 21,256 15,780"
+  },
+  {
+   "company": "jiostar",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 462,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 5,
+   "quote": "PAT # -12,718 462 1,902"
+  },
+  {
+   "company": "jiostar",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax (provisional)",
+   "period": "H1 FY26 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 1902,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 5,
+   "quote": "PAT # -12,718 462 1,902"
+  },
+  {
+   "company": "jiostar",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax (after a provision of ₹12,319 crore for expected losses on sports media rights)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": -12718,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 5,
+   "quote": "PAT # -12,718 462 1,902"
+  },
+  {
+   "company": "jiostar",
+   "measure": "operating_profit",
+   "label": "Consolidated PBILDT (profit before interest, lease rentals, depreciation and tax)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 379,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "However, JIPL's profitability was adversely impacted in FY25 marked by PBILDT of ₹379 crore in FY25"
+  },
+  {
+   "company": "jiostar",
+   "measure": "ad_share",
+   "label": "Advertisement revenue as a share of total operating income (over)",
+   "period": "latest (rationale of 19 Feb 2026)",
+   "period_end": "2026-02-19",
+   "value": 50,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "JIPL's advertisement revenue constitutes over 50% of its TOI."
+  },
+  {
+   "company": "jiostar",
+   "measure": "cash",
+   "label": "Cash and liquid investments",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 9937,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "JIPL's strong liquidity is marked by healthy cash and liquid investments of ₹9,937 crore against external debt of ₹3,170 crore"
+  },
+  {
+   "company": "jiostar",
+   "measure": "rights_fee",
+   "label": "IPL TV and digital rights fee, seasons 2023 to 2027",
+   "period": "2023 to 2027",
+   "period_end": "2027-12-31",
+   "value": 47551,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "exclusive TV and digital rights to broadcast IPL cricket matches in various geographies for seasons from 2023 to 2027, acquired for a rights fee of ₹47,551 crore"
+  },
+  {
+   "company": "bccl",
+   "measure": "total_income",
+   "label": "Standalone operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5739,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+   "page": null,
+   "quote": "Operating income | Rs crore | 5739 | 5,898"
+  },
+  {
+   "company": "bccl",
+   "measure": "total_income",
+   "label": "Standalone operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 5898,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+   "page": null,
+   "quote": "Operating income | Rs crore | 5739 | 5,898"
+  },
+  {
+   "company": "bccl",
+   "measure": "net_profit",
+   "label": "Standalone profit after tax (includes exceptional gains of ₹913 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1834,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+   "page": null,
+   "quote": "Profit after tax (PAT)* | Rs crore | 1834 | 1050"
+  },
+  {
+   "company": "bccl",
+   "measure": "exceptional_gain",
+   "label": "Exceptional gains included in profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 913,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+   "page": null,
+   "quote": "* FY25 PAT includes exceptional gains of Rs 913 crore"
+  },
+  {
+   "company": "tataplay",
+   "measure": "revenue",
+   "label": "Consolidated revenue (Crisil Ratings adjusted)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3530,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "Revenue | Rs crore | 3530 | 4082"
+  },
+  {
+   "company": "tataplay",
+   "measure": "revenue",
+   "label": "Consolidated revenue (Crisil Ratings adjusted)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4082,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "Revenue | Rs crore | 3530 | 4082"
+  },
+  {
+   "company": "tataplay",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax (Crisil Ratings adjusted)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -551,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "PAT | Rs crore | (551) | 529"
+  },
+  {
+   "company": "tataplay",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax (Crisil Ratings adjusted)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 529,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "PAT | Rs crore | (551) | 529"
+  },
+  {
+   "company": "tataplay",
+   "measure": "subscriber_share",
+   "label": "DTH subscriber market share, as per TRAI's data quoted by Crisil Ratings",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 31.1,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "As per TRAI's data, Tata Play had a subscriber market share of 31.1%, the largest in the industry, as on December 31, 2025."
+  },
+  {
+   "company": "tataplay",
+   "measure": "licence_fee_demand",
+   "label": "Disputed licence fee demanded by the Ministry of Information and Broadcasting (consolidated)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 4548,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+   "page": null,
+   "quote": "As of March 31, 2026, the company has received a consolidated demand for Rs 4548 crore against which Tata Play has made provision of around ~Rs 2331 crore"
+  },
+  {
+   "company": "abp",
+   "measure": "total_income",
+   "label": "Consolidated total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1036.89,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 1,056.53 1,036.89 688.10"
+  },
+  {
+   "company": "abp",
+   "measure": "total_income",
+   "label": "Consolidated total operating income (unaudited)",
+   "period": "9M FY26 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 688.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 1,056.53 1,036.89 688.10"
+  },
+  {
+   "company": "abp",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -26.05,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Profit after tax (PAT) -62.34 -26.05 NA"
+  },
+  {
+   "company": "abp",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": -62.34,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Profit after tax (PAT) -62.34 -26.05 NA"
+  },
+  {
+   "company": "abp",
+   "measure": "circulation",
+   "label": "Daily circulation of Ananda Bazar Patrika",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7.18,
+   "unit": "lakh copies",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+   "page": 2,
+   "quote": "‘Ananda Bazar Patrika’, is the leading Bengali daily in West Bengal having a daily circulation of 7.18 lakh copies in FY25 (7.54 lakh copies in FY24)"
+  },
+  {
+   "company": "lokmat",
+   "measure": "total_income",
+   "label": "Operating income (provisional, Crisil Ratings adjusted)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 671,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/LokmatMediaPrivateLimited_November%2026_%202025_RR_384181.html",
+   "page": null,
+   "quote": "Operating income | Rs crore | 671 | 649"
+  },
+  {
+   "company": "lokmat",
+   "measure": "net_profit",
+   "label": "Profit after tax (provisional, Crisil Ratings adjusted)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 141,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/LokmatMediaPrivateLimited_November%2026_%202025_RR_384181.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) | Rs crore | 141 | 132"
+  },
+  {
+   "company": "lokmat",
+   "measure": "ad_revenue_growth",
+   "label": "Advertising revenue growth on the year",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/LokmatMediaPrivateLimited_November%2026_%202025_RR_384181.html",
+   "page": null,
+   "quote": "Advertising (ad) revenue growth of 6% on-year in fiscal 2025, supported by additional ad revenue from the Maharashtra state elections"
+  },
+  {
+   "company": "lokmat",
+   "measure": "cash",
+   "label": "Net cash",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 490,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/LokmatMediaPrivateLimited_November%2026_%202025_RR_384181.html",
+   "page": null,
+   "quote": "The financial risk profile was robust driven by net cash position of Rs 490 crore as on March 31, 2025."
+  }
+ ]
+}
