@@ -254,6 +254,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                 if qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
                     row = by_id[qid]
                     fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
+                    fixed = own_apply(fixed, got["text"], await held_for(pool, question, row.get("symbol"), info.get("engine")))
                     if qset == "iris":
                         fixed = irischeck.adjust(fixed, got["text"], row)
                     g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" and any(engines.keys(st).values()) else None
@@ -272,6 +273,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"])
                 else:
                     fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
+                    fixed = own_apply(fixed, got["text"], await held_for(pool, question, None, info.get("engine")))
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
                     if g is None and got["text"] and client is None:
                         from .graders_local import answer_grade  # plan F3 (NO-API.md row 13): no grader model, graded by code
@@ -443,3 +445,25 @@ async def stop(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> 
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE ask_check_runs SET status = 'stopped' WHERE id = $1 AND status = 'running'", run_id)
     return _reply({"id": run_id, "status": "stopped"})
+
+
+FIXED_ENGINES = ("guard", "refusal", "fixed")      # a fixed reply (the guard, the advice reply, the no-estimates reply) reads nothing by design
+
+
+async def held_for(pool: Any, question: str, symbol: Optional[str], engine: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """What FinLit holds for a question (ask/owncheck.py: its industry report, the company's filed KPI values); None for a fixed reply, and when it
+    cannot be read, so a store that cannot be read never costs an answer points."""
+    if engine in FIXED_ENGINES:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            return await owncheck.holds(conn, question, symbol)
+    except Exception as e:      # the registry tables missing on an older database, or a busy pool
+        log.warning("ask check: what FinLit holds was not read (%s)", type(e).__name__)
+        return None
+
+
+def own_apply(fixed: Dict[str, Any], text: str, held: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """The fixed checks' result with #868's reading order applied (ask/owncheck.py apply)."""
+    from . import owncheck
+    return owncheck.apply(fixed, text, held)
