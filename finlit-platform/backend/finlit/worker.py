@@ -1168,6 +1168,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sa.add_argument("--days", type=int, default=7, help="a score older than this many days is refreshed")
     p_sa.add_argument("--max-minutes", type=float, default=90.0, help="stop starting new batches after this long")
     p_sa.add_argument("--parallel", type=int, default=2)
+    sub.add_parser("stored-coverage", help="measure how many of the top 1,000 and 2,500 companies have their report stored (shown on /api/jobs/status)")
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
     p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: INGEST_LIMIT, else 500)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
@@ -2890,6 +2891,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 return 0 if all(r["status"] in ("ok", "warnings") for r in results) else 1
             elif args.cmd == "ingest-all":
                 print(await ingest_all(client, store, args.statement, args.hours, args.limit, args.parallel, max_minutes=args.max_minutes))
+                from . import stored_coverage   # 21 Dec 2026: how many of the top set have their report stored, shown on /api/jobs/status (never raises)
+                await stored_coverage.refresh(store, "ingest-all")
+            elif args.cmd == "stored-coverage":
+                from . import stored_coverage
+                cov = await stored_coverage.refresh(store, "manual")
+                print(json.dumps(stored_coverage.judge(cov, os.environ), indent=1, default=str))
+                return 0 if cov else 1
             elif args.cmd == "probe":
                 results = await probe(client, args.symbol)
                 for key, state, ms in results:
@@ -2914,6 +2922,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 info: Dict[str, Any] = {"status": ("partial" if ok_steps else "failed") if failed else "ok", "counts": res}
                 info.update({k: {"status": "failed", "error": v} for k, v in failed.items()})
                 await prune_record(store, "prune", info)
+                from . import stored_coverage   # what the prune left of the top set, shown on /api/jobs/status (never raises)
+                await stored_coverage.refresh(store, "prune")
                 print(res, failed or "")
                 if failed:
                     return 1 if info["status"] == "failed" else PARTIAL_EXIT
