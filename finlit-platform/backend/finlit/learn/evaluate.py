@@ -40,7 +40,7 @@ def key_phrase(text: str) -> str:
 
 def item_questions() -> List[Dict[str, Any]]:
     """One question for each of ITEM_SAMPLE risks and drivers, from the docs as published: a table row (its cells are the answer) or a deep report's
-    headed item (its paragraphs are the answer)."""
+    headed item (its paragraphs and list items are the answer; an item with neither is skipped)."""
     from . import chunker, content, tree
     rows = []
     for d in tree.phase1():
@@ -62,9 +62,11 @@ def item_questions() -> List[Dict[str, Any]]:
                 elif heading and sum(1 for h, _ in parts if h) >= 2:
                     # a deep report's risk or driver: an <h3> and its text (one piece per heading, chunker.pieces); its answer is that text,
                     # paragraph by paragraph, as a row's answer is its cells
-                    paras = [chunker._plain(x) for x in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", html, re.I)]
-                    rows.append({"doc": d["doc_id"], "title": doc["title"], "key": sec["key"], "name": chunker._plain(heading),
-                                 "cells": [x for x in paras if x]})
+                    paras = [chunker._plain(x) for x in re.findall(r"<(?:p|li)\b[^>]*>([\s\S]*?)</(?:p|li)>", html, re.I)]
+                    paras = [x for x in paras if x]
+                    if paras:                   # an item with no text of its own has no answer to score (and answered() would read "gold")
+                        rows.append({"doc": d["doc_id"], "title": doc["title"], "key": sec["key"], "name": chunker._plain(heading),
+                                     "cells": paras})
     rows.sort(key=lambda r: hashlib.md5(f"{r['doc']}|{r['key']}|{r['name']}".encode(), usedforsecurity=False).hexdigest())
     out = []
     for r in rows[:ITEM_SAMPLE]:
