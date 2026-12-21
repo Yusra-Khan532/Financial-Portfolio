@@ -242,3 +242,28 @@ def test_refresh_adds_the_ownership_block_alone(tmp_path, monkeypatch):
     new = facts.refresh(p, "https://x", ["ownership"])
     assert new["ownership"] == {"status": "ok", "level": "industry", "name": "Banks", "asOf": "18 Dec 2026"}
     assert {k: v for k, v in new.items() if k not in ("ownership", "refreshed")} == old
+
+
+def test_results_sources_are_opt_in_paced_and_stop_at_the_first_429(monkeypatch):
+    # per-company filing-feed calls on the shared address: only with --sources, one every 15 s, once per company, stop at the first 429
+    import urllib.error
+    facts = _facts()
+    results = [{"symbol": s, "name": s, "quarters": ["Sep 2026"]} for s in ("AAA", "BBB", "CCC")]
+    calls = []
+
+    def never(base, path, tries=3):
+        calls.append(path)
+        return {"items": []}
+    monkeypatch.setattr(facts, "get", never)
+    assert facts.add_results_srcs("https://x", results)["status"].startswith("off") and calls == []      # off by default
+    waits = []
+
+    def feed(base, path, tries=3):
+        calls.append(path)
+        if "BBB" in path:
+            raise urllib.error.HTTPError(path, 429, "too many", {}, None)
+        return {"items": FEED}
+    monkeypatch.setattr(facts, "get", feed)
+    r = facts.add_results_srcs("https://x", results, enabled=True, sleep=waits.append)
+    assert r == {"status": "stopped at a 429", "read": 1, "notRead": ["BBB", "CCC"]}
+    assert len(calls) == 2 and waits == [15.0, 900.0]                                 # paced, then the 15-minute pause, CCC never asked

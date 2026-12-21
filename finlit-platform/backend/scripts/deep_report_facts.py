@@ -419,20 +419,41 @@ def results_srcs(items: List[Dict[str, Any]], name: str, quarters: List[str]) ->
     return out
 
 
-def add_results_srcs(base: str, results: List[Dict[str, Any]]) -> None:
-    """Adds `src` (quarter -> source) to each company of results_top, one feed request a second; a company whose feed cannot be read keeps none."""
-    for item in results:
-        if item.get("error") or not item.get("quarters"):
-            continue
-        time.sleep(1.0)
+SOURCES = False          # per-company filing-feed calls for the results figures' sources: opt-in only (--sources; the coordinator, 21 Dec)
+SOURCES_PACE_S = 15.0    # one call every 15 s, once per company per run
+SOURCES_429_WAIT_S = 900.0
+
+
+def add_results_srcs(base: str, results: List[Dict[str, Any]], enabled: Optional[bool] = None, sleep: Any = None) -> Dict[str, Any]:
+    """Adds `src` (quarter -> source) to each company of results_top from its exchange results filings in FinLit's filing feed. Only with
+    --sources (each is a per-company call on the shared address): one call every 15 s, once per company per run; at the first 429 the run
+    stops asking, waits 15 minutes, and names the companies not read. A company whose feed is not read keeps no src (its figure is written
+    unmarked, never with a wrong source). Returns what was done, for the fact file."""
+    sleep = sleep or time.sleep
+    if not (SOURCES if enabled is None else enabled):
+        return {"status": "off: per-company filing-feed calls run only with --sources"}
+    todo = [i for i in results if not i.get("error") and i.get("quarters")]
+    read, not_read = 0, []
+    for n, item in enumerate(todo):
+        if n:
+            sleep(SOURCES_PACE_S)
         try:
             got = get(base, f"/api/feed?kind=result&symbol={urllib.parse.quote(item['symbol'], safe='')}&limit=40", tries=1)
-        except Exception:   # noqa: BLE001 - the figure is then written unmarked, never with a wrong source
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                not_read += [i["symbol"] for i in todo[n:]]
+                sleep(SOURCES_429_WAIT_S)
+                return {"status": "stopped at a 429", "read": read, "notRead": not_read}
+            not_read.append(item["symbol"])
             continue
+        except Exception:   # noqa: BLE001 - the figure is then written unmarked, never with a wrong source
+            not_read.append(item["symbol"])
+            continue
+        read += 1
         srcs = results_srcs(got.get("items") or [], item.get("name") or item["symbol"], item["quarters"])
         if srcs:
             item["src"] = srcs
-
+    return {"status": "ok", "read": read, "notRead": not_read}
 
 def unlisted_of(doc_id: str) -> Dict[str, Any]:
     """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
@@ -636,7 +657,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         agg["quarter_profit_grew"] = sum(1 for x in yoy if x > 0)
         agg["quarter_profit_fell"] = sum(1 for x in yoy if x <= 0)
         agg["quarter_in_loss"] = sum(1 for r in same if (r["net_profit"][-1] or 0) < 0)
-    add_results_srcs(base, results)       # A14's figure sources (#890 step c): each quarter's results filing
+    results_sources = add_results_srcs(base, results)    # A14's figure sources (#890 step c): each quarter's results filing (--sources only)
     return {"doc_id": doc_id, "industry": industry, "path": d.get("path"), "as_of": as_of,
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": base,
             "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's "
@@ -653,6 +674,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "fpi_flows": fpi_flows_of(base, g["level"], g["value"], companies),
             "insider": insider_of(base, g["level"], g["value"]),
             "alt_data": alt_data_of(base, doc_id),
+            "results_sources": results_sources,
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
@@ -678,15 +700,19 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
 
 
 def main() -> None:
+    global SOURCES
     ap = argparse.ArgumentParser()
     ap.add_argument("doc_id")
     ap.add_argument("--base", default="https://finlitventures.com")
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts"))
     ap.add_argument("--prices-from", help="keep the companies and prices of this fact file (the date a report was written on); results are fetched now")
+    ap.add_argument("--sources", action="store_true", help="read each top company's results filings from the filing feed for its figures' "
+                                                               "sources (a per-company call, one every 15 s; off by default)")
     ap.add_argument("--refresh", help="rewrite only these blocks of the existing fact file, comma-separated (" + ", ".join(REFRESHABLE) + "); "
                                       "every other figure, price and date stays as it was")
     a = ap.parse_args()
+    SOURCES = bool(a.sources)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if a.refresh:
