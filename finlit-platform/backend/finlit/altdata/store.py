@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
-from .series import BY_KEY, FAMILIES, SERIES, for_doc
+from .series import BY_KEY, FAMILIES, SERIES, for_company, for_doc
 
 
 @dataclass
@@ -94,8 +94,11 @@ async def view(conn, keys: Sequence[str], months: int = 24) -> List[Dict[str, An
     for k in keys:
         s = BY_KEY[k]
         pts = await series_points(conn, k, months)
-        out.append({"key": k, "label": s.label, "unit": s.unit, "family": s.family, "what": s.what, "industries": list(s.industries),
-                    "latest": pts[0] if pts else None, **_change(pts), "points": pts})
+        row = {"key": k, "label": s.label, "unit": s.unit, "family": s.family, "what": s.what, "industries": list(s.industries),
+               "latest": pts[0] if pts else None, **_change(pts), "points": pts}
+        if s.company is not None:                  # task #893: a maker's series from FADA's maker-wise tables
+            row["company"] = s.company
+        out.append(row)
     return out
 
 
@@ -115,5 +118,37 @@ async def for_industry(conn, doc_id: str, months: int = 13) -> List[Dict[str, An
     return await view(conn, [s.key for s in for_doc(doc_id)], months)
 
 
+async def for_industry_makers(conn, doc_id: str, months: int = 13) -> List[Dict[str, Any]]:
+    """Task #893: the listed makers' series (FADA's maker-wise tables) that describe one Learn document."""
+    return await _with_given(conn, await view(conn, [s.key for s in for_doc(doc_id, makers=True)], months))
+
+
+async def for_company_view(conn, symbol: str, months: int = 24) -> List[Dict[str, Any]]:
+    """Task #893: one listed maker's series, each marked with whether FADA's newest table of its class gives it."""
+    return await _with_given(conn, await view(conn, [s.key for s in for_company(symbol)], months))
+
+
+async def _with_given(conn, rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Each maker series gets `newestTable`, the newest month any listed maker of its class was read for, and `given`: whether that month's table
+    gives this series. A month FADA does not give is said so ("not given"), never shown as 0."""
+    if not rows:
+        return rows
+    prefixes = sorted({"veh_" + r["key"].split("_")[1] + "_" for r in rows})
+    keys = [s.key for s in SERIES if s.company is not None]
+    newest = {}
+    for pre in prefixes:
+        m = await conn.fetchval("SELECT max(month) FROM alt_point WHERE superseded_at IS NULL AND series = ANY($1::text[]) AND series LIKE $2",
+                                [k for k in keys if k.startswith(pre)], pre + "%")
+        newest[pre] = m.isoformat()[:7] if m else None
+    for r in rows:
+        n = newest["veh_" + r["key"].split("_")[1] + "_"]
+        r["newestTable"] = n
+        r["given"] = bool(n and r["latest"] and r["latest"]["month"] == n)
+        if n and not r["given"]:
+            r["notGiven"] = f"FADA's maker table for {n} does not give this figure (not given; never shown as 0)"
+    return rows
+
+
 def all_keys() -> List[str]:
-    return [s.key for s in SERIES]
+    """The general list's series: the industry series only (task #893: the makers' series are read by company or by industry)."""
+    return [s.key for s in SERIES if s.company is None]

@@ -552,7 +552,21 @@ cmd_jobs() {
     local since
     since="$(cat "$STATE/jobs_pending_since" 2>/dev/null || true)"
     case "$since" in ''|*[!0-9]*) since="$(date +%s)"; echo "$since" > "$STATE/jobs_pending_since" ;; esac
-    verdict="$(jobs_gate check "jobs-$want" --since "$since")"
+    # 21 Dec 2026 (for #881): the jobs container moves at most once every JOBS_MOVE_SPACING_MIN (240) minutes (deploy_gate.py); a commit since its
+    # last move whose message says [jobs-urgent] lets this move skip that spacing (it still waits for the running long jobs; `force` skips the gate)
+    local urgent="" last started
+    last="$(cat "$STATE/jobs_commit" 2>/dev/null || true)"
+    if [ -n "$last" ]; then
+      if git -C "$SRC" log --format=%B "$last..HEAD" 2>/dev/null | grep -F '[jobs-urgent]' >/dev/null; then urgent="--urgent"; fi   # grep reads it all: with pipefail an early exit would fail git (SIGPIPE)
+    else
+      # 21 Dec 2026 (for #881): no move recorded yet (the record began with this script; the move before it ran the older one), so the commits made
+      # since the running jobs container started (a merge's commit time is when it was merged): a [jobs-urgent] among them counts. Without a
+      # start time it is never urgent (the safe side).
+      started="$(docker inspect -f '{{.State.StartedAt}}' "$(printf '%s\n' "$running" | head -n 1)" 2>/dev/null | head -n 1 || true)"
+      case "$started" in *.*) started="${started%%.*}+00:00" ;; esac      # docker gives UTC with nanoseconds: 2026-12-21T04:30:40.123456789Z
+      if [ -n "$started" ] && git -C "$SRC" log --since="$started" --format=%B 2>/dev/null | grep -F '[jobs-urgent]' >/dev/null; then urgent="--urgent"; fi
+    fi
+    verdict="$(jobs_gate check "jobs-$want" --since "$since" $urgent)"
     case "$verdict" in
       wait:*)
         rm -f "$STATE/jobs_gate_silent_since"
@@ -580,6 +594,7 @@ cmd_jobs() {
   fi
   dc up -d --no-deps --no-build --force-recreate jobs
   echo "$want" > "$STATE/jobs_code"
+  git -C "$SRC" rev-parse HEAD > "$STATE/jobs_commit" 2>/dev/null || rm -f "$STATE/jobs_commit"   # where the next [jobs-urgent] search starts
   rm -f "$STATE/jobs_pending" "$STATE/jobs_gate_silent_since" "$STATE/jobs_pending_since"
   jobs_gate release >/dev/null 2>&1 || true   # long jobs may start again (the flag also expires by itself)
   info "the jobs container runs the new code (job code $want)"

@@ -536,8 +536,31 @@ TASKS: Dict[str, OffloadTask] = {t.name: t for t in (
                      "impact-stats job"),
 )}
 
+# The order of TASKS is what the Console, /api/jobs/status and the dispatcher show and walk. analog-stats and own-writer add themselves from
+# their own modules, so plain dict insertion would follow whichever module a process imported first (importing analog_tasks first runs this
+# file's imports below while analog_tasks is half-loaded, so own-writer lands before analog-stats). register() keeps one fixed order instead;
+# a task not in ORDER goes after these, in the order it was added.
+ORDER: Tuple[str, ...] = (betas.TASK, factors.TASK, "analog-stats", "own-writer", "deep-writer")
+
+
+def register(task: OffloadTask) -> OffloadTask:
+    TASKS[task.name] = task
+    rank = {n: i for i, n in enumerate(ORDER)}
+    ordered = sorted(TASKS.items(), key=lambda kv: rank.get(kv[0], len(ORDER)))
+    TASKS.clear()
+    TASKS.update(ordered)
+    return task
+
+
 # Part 14b (docs/WORLD.md D85-D88): analogs and event studies (analog-stats), dispatched by the same weekday-night job as factor-betas
 # (impact-stats), after it. analog_tasks.py imports this module's helpers and adds its task to TASKS itself; importing it here makes sure it is
 # registered whichever of the two modules is imported first.
 from . import analog_tasks as _an  # noqa: E402,F401
 
+
+# Task #814 (FinLit AI plan F6): our own writer (own-writer), dispatched by its own night job (own-writer: ask/ownwriter.run reads tonight's
+# packs first). Registered the same way as analog-stats.
+from . import writer_tasks as _ow  # noqa: E402,F401
+
+# Task #862 (FinLit AI plan A3-auto): the deep reports' prose (deep-writer), dispatched weekly by its own job (deep-auto, Saturday evening).
+from . import deep_writer_tasks as _dw  # noqa: E402,F401

@@ -1,0 +1,452 @@
+"""Task #887 (UPGRADE-PLAN.md L1a): the per-company KPI table of a registry industry, the job that reads its filings by rules, and the routes.
+
+The table: every listed company FinLit classifies in the industry (company_classification, at the NSE level asked: the industry or one basic
+industry), each KPI of the registry, the last five quarters. A cell is either a value with its document, page, date and the line it was copied
+from, or no value with the reason, worked out from what FinLit keeps (never 0.00, never a guess):
+- `due`: the quarter's results are not due yet (SEBI allows 45 days after a quarter, 60 after the year's last);
+- `no_document`: FinLit keeps no results filing, presentation or call transcript of the company for the quarter;
+- `not_kept`: the KPI is printed in another document (a CASA ratio is in the presentation) and FinLit keeps only the results filing;
+- `not_read`: the document is kept but not read for its KPIs yet;
+- `not_printed`: the documents were read and do not print it (with the registry's reason; for a KPI the regulator's format requires, the reason
+  says FinLit could not read the line, so the blank is FinLit's, never the company's).
+The coverage (cells filled and not, by reason and by KPI) is measured from the same table, so a pull request states it from the live data.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import re
+import time
+from datetime import date, timedelta
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from fastapi import APIRouter, Request
+from fastapi.responses import Response
+
+from .. import jsonx
+from . import bank_results as BR
+from . import insurance_results as IR
+from . import nbfc_results as NR
+from . import registry as R
+
+log = logging.getLogger("finlit.kpireg")
+
+QUARTERS = 5
+KINDS = (R.RESULTS, R.DECK, R.CALL, "Investor day")
+KIND_RANK = {R.RESULTS: 0, R.DECK: 1, "Investor day": 2, R.CALL: 3}
+
+
+# ---------------------------------------------------------------------------------------------------- quarters (pure)
+def quarter_end_on_or_before(d: date) -> date:
+    for m, day in ((12, 31), (9, 30), (6, 30), (3, 31)):
+        e = date(d.year, m, day)
+        if e <= d:
+            return e
+    return date(d.year - 1, 12, 31)
+
+
+def due_by(end: date) -> date:
+    """The last day for a quarter's results: 45 days after a quarter, 60 after the year's last (31 March). Pure."""
+    return end + timedelta(days=60 if end.month == 3 else 45)
+
+
+def reports_on(filed: date) -> date:
+    """The quarter a results filing, presentation or call of that day reports on: the last quarter ended before it (filed 18 Oct 2026 -> 30 Sep
+    2026; filed 20 May 2026 -> 31 Mar 2026). Each document belongs to one quarter only. Pure."""
+    return quarter_end_on_or_before(filed - timedelta(days=1))
+
+
+def quarter_label(end: date) -> str:
+    return BR._label_of(end)
+
+
+def quarters(today: date, newest_seen: Optional[date], n: int = QUARTERS) -> List[date]:
+    """The table's quarters, newest first: from the newest quarter any company of the industry has a value or a kept document for (not after
+    today's last quarter end), else the newest quarter whose results are due by now. Pure."""
+    last = quarter_end_on_or_before(today)
+    if newest_seen and newest_seen <= last:
+        top = quarter_end_on_or_before(newest_seen)
+    else:
+        top = last
+        while due_by(top) > today:
+            top = BR.prev_quarter_end(top)
+    out = [top]
+    while len(out) < n:
+        out.append(BR.prev_quarter_end(out[-1]))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------- cells (pure)
+def _kinds_said(kinds: Sequence[str]) -> str:
+    ks = [k.lower() for k in kinds]
+    return ks[0] if len(ks) == 1 else ", ".join(ks[:-1]) + " and " + ks[-1]
+
+
+def _doc(d: Dict[str, Any]) -> Dict[str, Any]:
+    return {"kind": d["kind"], "filed": d["filed"].isoformat() if d.get("filed") else None, "link": d["link"],
+            **({"title": d["title"]} if d.get("title") else {})}
+
+
+def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[str, Any]], read: Dict[str, str]) -> Dict[str, Any]:
+    """Why a cell has no value, from the documents FinLit keeps for that company and quarter and which of them were read. Pure: tested."""
+    q = quarter_label(end)
+    if not docs:
+        if today <= due_by(end):
+            return {"reason": "due", "why": f"{name}'s results for {q} are due by {due_by(end):%d %b %Y}; not filed yet."}
+        return {"reason": "no_document", "why": f"FinLit keeps no results filing, investor presentation or call transcript of {name} for {q}."}
+    where = [d for d in docs if d["kind"] in kpi.filed]
+    if not where:
+        kept = sorted({d["kind"] for d in docs}, key=lambda k: KIND_RANK.get(k, 9))
+        return {"reason": "not_kept", "why": f"{kpi.name} is printed in the {_kinds_said(kpi.filed)}; FinLit keeps only the {_kinds_said(kept)} of "
+                                             f"{name} for {q}. {kpi.not_filed}"}
+    done = [d for d in where if d["link"] in read]
+    if not done:
+        d = min(where, key=lambda x: KIND_RANK.get(x["kind"], 9))
+        return {"reason": "not_read", "why": f"The {d['kind'].lower()} of {d['filed']:%d %b %Y} is kept but not read for its KPIs yet.",
+                "document": _doc(d)}
+    d = min(done, key=lambda x: KIND_RANK.get(x["kind"], 9))
+    said = ", ".join(f"the {x['kind'].lower()} of {x['filed']:%d %b %Y}" for x in sorted(done, key=lambda x: KIND_RANK.get(x["kind"], 9)))
+    if kpi.required and d["kind"] == R.RESULTS:
+        return {"reason": "not_printed", "why": f"Not read from {said}: its format requires {kpi.name}, so FinLit could not read the line by rules; "
+                                                f"the figure is in the filing.", "document": _doc(d)}
+    return {"reason": "not_printed", "why": f"Not printed in {said}. {kpi.not_filed}", "document": _doc(d)}
+
+
+def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
+    """One value per company, KPI and quarter: a results filing before a presentation before a call; the rule reader before the model on the
+    same document kind; then the newest filing. Pure."""
+    out: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
+
+    def rank(v: Dict[str, Any]) -> Tuple[int, int, int]:
+        return (KIND_RANK.get(v.get("kind") or "", 9), 0 if v["source"] == "rules" else 1, -(v["filed"].toordinal() if v.get("filed") else 0))
+
+    for v in values:
+        k = (v["symbol"], v["kpi"], v["period_end"])
+        if k not in out or rank(v) < rank(out[k]):
+            out[k] = v
+    return out
+
+
+def _indian(n: float, dec: int = 0) -> str:
+    """Indian grouping: 2,60,876; 1,23,45,678.5. Pure."""
+    neg = n < 0
+    whole, _, frac = f"{abs(n):.{dec}f}".partition(".")
+    head, tail = whole[:-3], whole[-3:]
+    while len(head) > 2:
+        tail = head[-2:] + "," + tail
+        head = head[:-2]
+    body = (head + "," + tail if head else tail) + ("." + frac.rstrip("0") if frac and frac.rstrip("0") else "")
+    return ("-" if neg else "") + body
+
+
+def value_text(value: float, unit: str) -> str:
+    """The figure in the house format, so a card never formats it again: "1.24%", "₹2,60,876 Cr", "US$ 1,520 mn", "3,42,000", "₹5,320/t". Pure."""
+    v = float(value)
+    if unit == "%":
+        return f"{v:.2f}".rstrip("0").rstrip(".") + "%"
+    if unit == "cr":
+        return ("-₹" if v < 0 else "₹") + _indian(abs(v)) + " Cr"
+    if unit == "usd_mn":
+        return f"US$ {_indian(v, 1)} mn"
+    if unit in ("count", "units"):
+        return _indian(v)
+    if unit in ("mt", "mtpa"):
+        return f"{v:.2f}".rstrip("0").rstrip(".") + (" MTPA" if unit == "mtpa" else " mn t")
+    if unit == "rs_t":
+        return f"₹{_indian(v)}/t"
+    if unit == "rs":
+        return f"₹{_indian(v)}"
+    if unit == "x":
+        return f"{v:.2f}".rstrip("0").rstrip(".") + "x"
+    return f"{v:g} {unit}".strip()
+
+
+# A14's figure-source contract (docs/finlit-ai/SOURCES.md, learn/sources.py, task #890 step c): every filed cell carries `src`
+SRC_KIND = {R.RESULTS: "results", R.DECK: "presentation", "Investor day": "presentation", R.CALL: "call"}
+SRC_WORD = {"results": "results", "presentation": "investor presentation", "call": "earnings call"}
+_QWORDS = {3: "Jan–Mar", 6: "Apr–Jun", 9: "Jul–Sep", 12: "Oct–Dec"}
+
+
+def src_of(v: Dict[str, Any], name: str) -> Optional[Dict[str, Any]]:
+    """The figure's source in A14's shape: {doc, url, page, date, kind}, e.g. "ABC Bank, results for Jul–Sep 2026", the filing's link, its page
+    and filed day; checked by learn/sources.check when it is there (None when it would mislead: the cell then has no src). Pure: tested."""
+    end, filed = v.get("period_end"), v.get("filed")
+    if not v.get("link") or not filed or not hasattr(end, "month"):
+        return None
+    kind = SRC_KIND.get(v.get("kind") or "", "filing")
+    word = SRC_WORD.get(kind, "exchange filing")
+    raw = {"doc": f"{name}, {word} for {_QWORDS.get(end.month, end.strftime('%b'))} {end.year}"[:160], "url": v["link"],
+           "page": v.get("page") if isinstance(v.get("page"), int) and v["page"] >= 1 else None,
+           "date": filed.isoformat() if hasattr(filed, "isoformat") else str(filed)[:10], "kind": kind}
+    try:
+        from ..learn import sources as SRC   # A14's helper (#1913); until it is on main the shape is kept as built here
+    except ImportError:
+        return raw if raw["url"].startswith("https://") else None
+    return SRC.check(raw)
+
+
+def quote_has_label(quote: Optional[str]) -> bool:
+    """Whether a quote says what its figure is: at least two words of three or more letters (a table row copied without its heading, "50.58
+    50.39 47.90 44.65", does not, so a card or a page never shows it as the evidence and cites the document and page instead). Pure: tested."""
+    return len(re.findall(r"[A-Za-z]{3,}", quote or "")) >= 2
+
+
+def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str = "") -> Dict[str, Any]:
+    """One filled cell. Every value kept is checked (a rule value is the line copied from its page; a model value passed task #763's check:
+    its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
+    return {"id": f"{v['source']}:{v['id']}" if v.get("id") is not None else None, "kpi": v["kpi"], "label": label, "value": v["value"],
+            "valueText": value_text(v["value"], v["unit"]), "unit": v["unit"], "period": v["period"], "periodKind": "quarter",
+            "basis": v.get("basis"), "source": v["source"], "status": "filed", "checked": True,
+            "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
+            "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
+                         **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
+            "quote": v.get("quote"), "quoteHasLabel": quote_has_label(v.get("quote")), "src": src_of(v, name or v.get("symbol") or "")}
+
+
+def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence[Dict[str, Any]], docs: Sequence[Dict[str, Any]],
+          read: Dict[str, str], today: date, titles: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
+    """The per-company KPI table and its coverage. Pure: tested."""
+    titles = titles or {}
+    chosen = pick(values)
+    seen = [v["period_end"] for v in values] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
+    qs = quarters(today, max(seen) if seen else None)
+    by_doc: Dict[str, List[Dict[str, Any]]] = {}
+    for d in docs:
+        by_doc.setdefault(d["symbol"], []).append(d)
+    rows, filled, total, by_reason = [], 0, 0, {}
+    per_kpi = {k.id: {"filled": 0, "cells": 0} for k in ind.kpis}
+    for c in companies:
+        sym, name = c["symbol"], c.get("name") or c["symbol"]
+        cells: Dict[str, List[Dict[str, Any]]] = {}
+        for k in ind.kpis:
+            lst = []
+            for end in qs:
+                total += 1
+                per_kpi[k.id]["cells"] += 1
+                if k.applies and c.get("basic_industry") not in k.applies:
+                    by_reason["not_applicable"] = by_reason.get("not_applicable", 0) + 1
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None,
+                                "status": "not_applicable", "reason": "not_applicable",
+                                "why": f"{k.name} is reported by {' and '.join(a.lower() + ' companies' for a in k.applies)}; "
+                                       f"{name} is {('a ' + c['basic_industry'].lower() + ' company') if c.get('basic_industry') else 'not one of them'}."})
+                    continue
+                v = chosen.get((sym, k.id, end))
+                if v is not None:
+                    filled += 1
+                    per_kpi[k.id]["filled"] += 1
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name)})
+                    continue
+                window = [d for d in by_doc.get(sym, []) if d.get("filed") and reports_on(d["filed"]) == end]
+                r = reason(k, name, end, today, window, read)
+                by_reason[r["reason"]] = by_reason.get(r["reason"], 0) + 1
+                lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None, "status": "not_filed", **r})
+            cells[k.id] = lst
+        rows.append({"symbol": sym, "name": name, "basicIndustry": c.get("basic_industry"),
+                     "filled": sum(1 for lst in cells.values() for x in lst if x["value"] is not None), "kpis": cells})
+    return {"quarters": [{"quarter": quarter_label(e), "periodEnd": e.isoformat()} for e in qs], "companies": rows,
+            "coverage": {"companies": len(companies), "kpis": len(ind.kpis), "quarters": len(qs), "cells": total, "filled": filled,
+                         "notFilled": total - filled, "applicable": total - by_reason.get("not_applicable", 0), "byReason": dict(sorted(by_reason.items())),
+                         "companiesWithAValue": sum(1 for r in rows if r["filled"]),
+                         "byKpi": {k: {**v, "share": round(v["filled"] / v["cells"], 3) if v["cells"] else 0.0} for k, v in per_kpi.items()}}}
+
+
+# ---------------------------------------------------------------------------------------------------- the database
+async def _companies(conn: Any, level: str, nse: str, symbols: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
+    col = "basic_industry" if level == "basic_industry" else "industry"
+    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of two constants
+           f"LEFT JOIN companies co ON co.symbol = c.symbol WHERE c.{col} = $1 ORDER BY c.symbol")
+    rows = [dict(r) for r in await conn.fetch(sql, nse)]
+    return [r for r in rows if symbols is None or r["symbol"] in symbols]
+
+
+async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: date) -> List[Dict[str, Any]]:
+    to_kpi = {s: k.id for k in ind.kpis for s in k.sources}
+    out = [dict(r, source="rules") for r in await conn.fetch(
+        "SELECT id, symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, made_at FROM kpi_rule_values "
+        "WHERE symbol = ANY($1::text[]) AND period_end >= $2", list(symbols), since)]
+    for r in await conn.fetch(
+            "SELECT id, symbol, measure, period, period_end, value_std AS value, unit_std AS unit, link, kind, filed, page, quote, made_at FROM company_kpis "
+            "WHERE source = 'filing' AND symbol = ANY($1::text[]) AND measure = ANY($2::text[]) AND period_end >= $3 AND period ~ '^Q[1-4] FY[0-9]{2}$'",
+            list(symbols), list(to_kpi), since):
+        d = dict(r)
+        d["kpi"] = to_kpi[d.pop("measure")]
+        d["source"], d["basis"] = "filing", None
+        out.append(d)
+    return out
+
+
+async def _docs(conn: Any, symbols: Sequence[str], since: date) -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
+    docs = [dict(r) for r in await conn.fetch(
+        "SELECT link, symbol, kind, title, filed FROM document_pages WHERE symbol = ANY($1::text[]) AND kind = ANY($2::text[]) AND filed > $3",
+        list(symbols), list(KINDS), since)]
+    links = [d["link"] for d in docs]
+    read = {r["link"]: "rules" for r in await conn.fetch("SELECT link FROM kpi_rule_reads WHERE link = ANY($1::text[]) AND status <> 'failed'", links)}
+    for r in await conn.fetch("SELECT link FROM doc_kpi_reads WHERE link = ANY($1::text[]) AND status IN ('ok', 'none')", links):
+        read.setdefault(r["link"], "model")
+    return docs, read
+
+
+async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today: Optional[date] = None,
+                         symbols: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+    today = today or date.today()
+    companies = await _companies(conn, level, nse, symbols)
+    syms = [c["symbol"] for c in companies]
+    since = today - timedelta(days=QUARTERS * 92 + 200)
+    values = await _values(conn, ind, syms, since) if syms else []
+    docs, read = await _docs(conn, syms, since) if syms else ([], {})
+    titles = {d["link"]: d["title"] for d in docs if d.get("title")}
+    body = table(ind, companies, values, docs, read, today, titles)
+    return {"industry": ind.name, "key": ind.key, "level": level, "nseName": nse, "asOf": today.isoformat(),
+            "kpis": R.public(ind)["kpis"], "note": ind.note, **body,
+            "rule": ("Each figure is the company's own, copied from the document, page and line given with it (never worked out by FinLit); a "
+                     "blank gives its reason. Describes the companies' filings; not a recommendation.")}
+
+
+async def company_table(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Any]:
+    c = await conn.fetchrow("SELECT industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
+    ind = R.for_classification(c["industry"], c["basic_industry"]) if c else None
+    if ind is None:
+        return {"symbol": symbol, "industry": None,
+                "why": "FinLit's KPI registry does not cover this company's industry yet (the industries follow one by one, "
+                       "UPGRADE-PLAN.md L1a)."}
+    level, nse = ind.levels[0]
+    body = await industry_table(conn, ind, level, nse, today, symbols=[symbol])
+    row = (body["companies"] or [None])[0]
+    return {"symbol": symbol, "industry": ind.name, "basicIndustry": c["basic_industry"], "asOf": body["asOf"], "quarters": body["quarters"],
+            "kpis": body["kpis"], "company": row, "rule": body["rule"]}
+
+
+# ---------------------------------------------------------------------------------------------------- the job (rules, no model)
+# (NSE industry, reader id, reader): each rule reader reads the kept results filings of the companies NSE classifies in its industry
+READERS: Tuple[Tuple[str, str, Any], ...] = (("Banks", BR.READER, BR.read), ("Insurance", IR.READER, IR.read),
+                                              ("Finance", NR.READER, NR.read))
+
+
+async def _symbols(conn: Any, industry: str) -> List[str]:
+    return [r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE industry = $1", industry)]
+
+
+PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
+           "WHERE d.kind = $1 AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
+
+
+async def has_work(store: Any) -> bool:
+    async with store.pool.acquire() as conn:
+        for industry, reader, _ in READERS:
+            syms = await _symbols(conn, industry)
+            if syms and await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, syms, reader):   # nosec B608 - a constant fragment
+                return True
+    return False
+
+
+async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[str, Any]:
+    """Read the kept results filings of each rule reader's industry not read yet by that reader's version, newest first: their ratios kept with
+    their page and line, every read recorded (with what was dropped and why). Database only; no network; no model."""
+    started = time.monotonic()
+    res: Dict[str, Any] = {"status": "ok", "readers": [r for _, r, _ in READERS], "read": 0, "withValues": 0, "values": 0, "dropped": {},
+                           "byIndustry": {}}
+    todo: List[Tuple[Any, str, Any]] = []
+    async with store.pool.acquire() as conn:
+        for industry, reader, fn in READERS:
+            syms = await _symbols(conn, industry)
+            if not syms:
+                res["byIndustry"][industry] = "no companies classified"
+                continue
+            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608 - constant
+                                    R.RESULTS, syms, reader, limit)
+            todo += [(t, reader, fn) for t in rows]
+            res["byIndustry"][industry] = len(rows)
+    todo.sort(key=lambda x: x[0]["filed"] or date.min, reverse=True)
+    for t, reader, fn in todo[:limit]:
+        if time.monotonic() - started > max_minutes * 60:
+            res["status"] = "partial (time)"
+            break
+        async with store.pool.acquire() as conn:
+            pages = await conn.fetchval("SELECT pages FROM document_pages WHERE link = $1", t["link"])
+            if isinstance(pages, str):
+                pages = json.loads(pages)
+            try:
+                vals, checks = fn(pages or [], t["filed"])
+                status = "ok" if vals else "none"
+            except Exception as exc:   # noqa: BLE001 - one bad file never stops the run; recorded
+                vals, checks, status = [], {"error": f"{type(exc).__name__}"}, "failed"
+            async with conn.transaction():
+                await conn.execute("DELETE FROM kpi_rule_values WHERE link = $1", t["link"])
+                for v in vals:
+                    await conn.execute(
+                        "INSERT INTO kpi_rule_values (symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, reader) "
+                        "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
+                        t["symbol"], v["kpi"], v["period"], v["period_end"], v["value"], v["unit"], v["basis"], t["link"], R.RESULTS, t["filed"],
+                        v["page"], v["quote"], reader)
+                await conn.execute(
+                    "INSERT INTO kpi_rule_reads (link, symbol, reader, status, checks, made_at) VALUES ($1, $2, $3, $4, $5::jsonb, now()) "
+                    "ON CONFLICT (link) DO UPDATE SET reader = $3, status = $4, checks = $5::jsonb, made_at = now()",
+                    t["link"], t["symbol"], reader, status, json.dumps(checks))
+        res["read"] += 1
+        res["withValues"] += 1 if vals else 0
+        res["values"] += len(vals)
+        for k, n in checks.items():
+            if isinstance(n, int):
+                res["dropped"][k] = res["dropped"].get(k, 0) + n
+    res["seconds"] = round(time.monotonic() - started, 1)
+    return res
+
+
+# ---------------------------------------------------------------------------------------------------- routes (public: the companies' own filings, the same for everyone)
+router = APIRouter(prefix="/api/kpi-registry")
+PUBLIC = {"Cache-Control": "public, max-age=600"}
+SYMBOL = re.compile(r"^[A-Z0-9&\-]{1,20}$")
+
+
+def _resp(body: Any, status: int = 200) -> Response:
+    return Response(jsonx.dumps(body, default=str), status_code=status, media_type="application/json", headers=PUBLIC)
+
+
+@router.get("")
+async def registry_list() -> Response:
+    """The registry: every industry covered, its NSE levels and its KPIs (definition, unit, where filed, how read, reason when not filed)."""
+    return _resp({"industries": R.every(), "planned": list(R.PLANNED)})
+
+
+@router.get("/readers")
+async def registry_readers(request: Request) -> Response:
+    """What the rule readers have read (task #887): per reader, the filings read by outcome, the values kept, the newest filing read, and the
+    most common reasons values were dropped; plus the kpi-registry job's last run. Counts only, no company's figures; the same for everyone."""
+    async with request.app.state.store.pool.acquire() as conn:
+        reads = await conn.fetch("SELECT reader, status, count(*) AS n, max(made_at) AS at FROM kpi_rule_reads GROUP BY reader, status")
+        vals = await conn.fetch("SELECT reader, count(*) AS n, count(DISTINCT symbol) AS companies, max(period_end) AS newest FROM kpi_rule_values GROUP BY reader")
+        drops = await conn.fetch("SELECT reader, key, sum(value::text::int) AS n FROM kpi_rule_reads, jsonb_each(checks) "
+                                 "WHERE jsonb_typeof(value) = 'number' GROUP BY reader, key ORDER BY n DESC LIMIT 40")
+    out: Dict[str, Any] = {}
+    for _, rid, _ in READERS:
+        out[rid] = {"files": {r["status"]: r["n"] for r in reads if r["reader"] == rid},
+                    "lastRead": max((r["at"] for r in reads if r["reader"] == rid), default=None),
+                    "values": next(({"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals if r["reader"] == rid),
+                                   {"rows": 0, "companies": 0, "newestPeriod": None}),
+                    "dropped": {r["key"]: int(r["n"]) for r in drops if r["reader"] == rid}}
+    return _resp({"readers": out, "note": "Each filing read once per reader version; a value is kept only when its line holds one figure per "
+                                         "column of the table and the figure is a plausible ratio; what is dropped is counted here."})
+
+
+@router.get("/industry/{name}")
+async def registry_industry(request: Request, name: str) -> Response:
+    """The per-company KPI table of an industry or basic industry (banks, private-sector-bank, public-sector-bank, other-bank): every listed
+    company, five quarters, each cell with its document, page and date or the reason it is blank; and its coverage."""
+    hit = R.find(name)
+    if hit is None:
+        return _resp({"industry": None, "why": "Not in FinLit's KPI registry yet.", "covered": [i.name for i in R.INDUSTRIES]}, 404)
+    ind, level, nse = hit
+    async with request.app.state.store.pool.acquire() as conn:
+        body = await industry_table(conn, ind, level, nse)
+    return _resp(body)
+
+
+@router.get("/company/{symbol}")
+async def registry_company(request: Request, symbol: str) -> Response:
+    """One company's KPI block (a bank's NIM, CASA, GNPA...): five quarters, each with its document, page and date or the reason it is blank."""
+    sym = symbol.strip().upper()
+    if not SYMBOL.match(sym):
+        return _resp({"symbol": None, "why": "Not a company symbol."}, 400)
+    async with request.app.state.store.pool.acquire() as conn:
+        body = await company_table(conn, sym)
+    return _resp(body)

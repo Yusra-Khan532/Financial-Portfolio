@@ -200,3 +200,15 @@ def test_the_official_series_keep_13_months_and_a_series_with_no_reading_says_wh
         raise urllib.error.HTTPError(path, 404, "nf", {}, None)
     monkeypatch.setattr(facts, "get", nf)
     assert facts.alt_data_of("https://x", "A-I-none")["status"] == "no official series is linked to this group"
+
+
+def test_refresh_adds_the_ownership_block_alone(tmp_path, monkeypatch):
+    facts = _facts()
+    old = {"industry": "Banks", "as_of": "18 Dec 2026", "group": {"level": "industry", "value": "Banks"}, "companies": [{"symbol": "AAA", "market_cap": 1}],
+           "aggregate": {"pe": 1}}
+    p = tmp_path / "f.json"
+    p.write_text(json.dumps(old), encoding="utf-8")
+    monkeypatch.setattr(facts, "ownership_of", lambda base, level, name, cos, as_of: {"status": "ok", "level": level, "name": name, "asOf": as_of})
+    new = facts.refresh(p, "https://x", ["ownership"])
+    assert new["ownership"] == {"status": "ok", "level": "industry", "name": "Banks", "asOf": "18 Dec 2026"}
+    assert {k: v for k, v in new.items() if k not in ("ownership", "refreshed")} == old

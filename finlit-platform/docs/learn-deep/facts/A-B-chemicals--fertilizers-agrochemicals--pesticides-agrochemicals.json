@@ -1,0 +1,3916 @@
+{
+ "doc_id": "A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals",
+ "industry": "Fertilizers & Agrochemicals",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T06:03:25+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Pesticides & Agrochemicals",
+  "column": "basic_industry",
+  "value": "Pesticides & Agrochemicals",
+  "industry": "Fertilizers & Agrochemicals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "gharda",
+    "name": "Gharda Chemicals Limited",
+    "cin": null,
+    "basic_industry": "Pesticides & Agrochemicals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A privately held maker of agrochemicals from intermediates and technicals to formulations, with plants at Dombivli, Sayakha, Lote, Panoli and Ankleshwar, selling in more than 90 countries; it also makes pigments, polymers, plant nutrients and veterinary drugs.",
+    "aliases": [
+     "Gharda"
+    ],
+    "site": null
+   },
+   {
+    "key": "indofil",
+    "name": "Indofil Industries Limited",
+    "cin": null,
+    "basic_industry": "Pesticides & Agrochemicals",
+    "ownership": [
+     "private"
+    ],
+    "parent": "K.K. Modi Group",
+    "what": "A K.K. Modi group company that makes fungicides, insecticides and herbicides, both technicals and formulations, at three plants at Dahej, and sells in over 120 countries; a major maker of the fungicide mancozeb.",
+    "aliases": [
+     "Indofil"
+    ],
+    "site": null
+   },
+   {
+    "key": "willowood",
+    "name": "Willowood Chemicals Limited",
+    "cin": null,
+    "basic_industry": "Pesticides & Agrochemicals",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Willowood Group",
+    "what": "The Indian company of the Hong Kong-based Willowood group, making and selling insecticides, herbicides, fungicides and other crop protection products, with an active-ingredient plant at Dahej through a subsidiary.",
+    "aliases": [
+     "Willowood"
+    ],
+    "site": null
+   },
+   {
+    "key": "tropical",
+    "name": "Tropical Agrosystem (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Pesticides & Agrochemicals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A closely held Chennai-based seller of pesticides, bio-pesticides and plant nutrients to farmers, with more than 320 formulations registered with the Central Insecticides Board and plants at Chennai, Loni and Sikandrabad.",
+    "aliases": [
+     "Tropical Agrosystem",
+     "TAIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "fmcindia",
+    "name": "FMC India Private Limited",
+    "cin": null,
+    "basic_industry": "Pesticides & Agrochemicals",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "FMC Agricultural Products International GmbH",
+    "what": "The Indian crop protection subsidiary of the FMC group; listed Crystal Crop Protection announced in 2026 that it would buy all of it.",
+    "aliases": [
+     "FMC India"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "gharda",
+    "measure": "revenue",
+    "label": "Operating income (CRISIL key financial indicators, FY2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3619,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+    "page": null,
+    "quote": "reported a healthy revenue recovery of 20% to Rs. 3,619 crores in fiscal 2025, up from Rs. 3,004 crore in fiscal 2024"
+   },
+   {
+    "company": "gharda",
+    "measure": "net_profit",
+    "label": "Profit after tax (CRISIL key financial indicators, FY2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 132,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+    "page": null,
+    "quote": "Profit after tax Rs crore 132 40"
+   },
+   {
+    "company": "gharda",
+    "measure": "revenue_h1",
+    "label": "Revenue, Apr-Sep 2025 (CRISIL, H1 FY2026)",
+    "period": "H1 FY26",
+    "period_end": "2025-09-30",
+    "value": 2048,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+    "page": null,
+    "quote": "In the first half of fiscal 2026, the company's revenues further increased by 14.5% to Rs. 2,048 crore"
+   },
+   {
+    "company": "gharda",
+    "measure": "export_share",
+    "label": "Exports as a share of sales, FY2025",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 57,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+    "page": null,
+    "quote": "Exports, which accounted for 57% of sales, registered a strong recovery of 36% in fiscal 2025"
+   },
+   {
+    "company": "indofil",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA key financial indicators, FY2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3325.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+    "page": 4,
+    "quote": "Operating income 3,069.6 3,325.3"
+   },
+   {
+    "company": "indofil",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA key financial indicators, FY2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 381.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+    "page": 4,
+    "quote": "PAT 274.0 381.8"
+   },
+   {
+    "company": "indofil",
+    "measure": "op_margin",
+    "label": "OPBDIT/OI, consolidated (ICRA, FY2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 16.7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+    "page": 4,
+    "quote": "OPBDIT/OI 14.6% 16.7%"
+   },
+   {
+    "company": "indofil",
+    "measure": "mancozeb_share",
+    "label": "Mancozeb technical and formulations as a share of revenue, FY2025",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 43,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+    "page": 1,
+    "quote": "Mancozeb technical and its formulations (accounting for ~43% of the revenues in FY2025)"
+   },
+   {
+    "company": "willowood",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA key financial indicators, FY2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2075.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+    "page": 4,
+    "quote": "Operating income 1,797.7 2075.4 1,742.5"
+   },
+   {
+    "company": "willowood",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA key financial indicators, FY2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 28.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+    "page": 4,
+    "quote": "PAT 6.5 28.2 69.6"
+   },
+   {
+    "company": "willowood",
+    "measure": "revenue_9m",
+    "label": "Operating income, consolidated, Apr-Dec 2025, provisional (ICRA, 9M FY2026)",
+    "period": "9M FY26",
+    "period_end": "2025-12-31",
+    "value": 1742.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+    "page": 4,
+    "quote": "Operating income 1,797.7 2075.4 1,742.5"
+   },
+   {
+    "company": "willowood",
+    "measure": "net_profit_9m",
+    "label": "Profit after tax, consolidated, Apr-Dec 2025, provisional (ICRA, 9M FY2026)",
+    "period": "9M FY26",
+    "period_end": "2025-12-31",
+    "value": 69.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+    "page": 4,
+    "quote": "PAT 6.5 28.2 69.6"
+   },
+   {
+    "company": "willowood",
+    "measure": "kharif_share",
+    "label": "Kharif season sales as a share of revenue (over)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 70,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+    "page": 2,
+    "quote": "seasonal concentration with sales during the kharif season contributing to over 70% of its total revenue"
+   },
+   {
+    "company": "willowood",
+    "measure": "china_sourcing_share",
+    "label": "Share of active ingredients procured from China (lower end of 65-70%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 65,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+    "page": 2,
+    "quote": "The supplier concentration risk is also high with 65-70% of the active ingredients (AIs) procured from China."
+   },
+   {
+    "company": "tropical",
+    "measure": "revenue",
+    "label": "Operating income (CRISIL key financial indicators, FY2026, provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1800,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+    "page": null,
+    "quote": "In fiscal 2026, TAIPL’s revenue grew by 6% on-year to Rs. 1,800 crore"
+   },
+   {
+    "company": "tropical",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (CRISIL key financial indicators, FY2026, provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 185,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 185 133"
+   },
+   {
+    "company": "tropical",
+    "measure": "op_margin",
+    "label": "Operating profitability, FY2026",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 15.5,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+    "page": null,
+    "quote": "Operating profitability improved to 15.5% in fiscal 2026, from 11.9% in fiscal 2025"
+   },
+   {
+    "company": "tropical",
+    "measure": "receivable_days",
+    "label": "Receivables, days, 31 Mar 2026",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 134,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+    "page": null,
+    "quote": "Receivables remained at similar levels of 134 days as on March 31, 2026"
+   },
+   {
+    "company": "tropical",
+    "measure": "revenue_q1",
+    "label": "Revenue, Apr-Jun 2026 (Q1 FY2027)",
+    "period": "Q1 FY27",
+    "period_end": "2026-06-30",
+    "value": 551,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+    "page": null,
+    "quote": "reporting a 7% increase in revenue to Rs. 551 crore"
+   },
+   {
+    "company": "fmcindia",
+    "measure": "acquisition_consideration",
+    "label": "Amount of Crystal Crop Protection's announced acquisition of FMC India",
+    "period": "2026",
+    "period_end": "2026-05-20",
+    "value": 2268,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CrystalCropProtectionLimited_May%2020_%202026_RR_396241.html",
+    "page": null,
+    "quote": "impact of additional debt availed to fund the Rs. 2268 crore acquisition of FMC India Private Limited"
+   },
+   {
+    "company": "fmcindia",
+    "measure": "skus",
+    "label": "Products (SKUs) in FMC India's portfolio (over)",
+    "period": "2026",
+    "period_end": "2026-05-20",
+    "value": 300,
+    "unit": "SKUs",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CrystalCropProtectionLimited_May%2020_%202026_RR_396241.html",
+    "page": null,
+    "quote": "FMC India has a portfolio of over 300 SKUs with 21 new products under development"
+   },
+   {
+    "company": "fmcindia",
+    "measure": "farmers",
+    "label": "Farmers in FMC India's customer base (over, million)",
+    "period": "2026",
+    "period_end": "2026-05-20",
+    "value": 11,
+    "unit": "million farmers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CrystalCropProtectionLimited_May%2020_%202026_RR_396241.html",
+    "page": null,
+    "quote": "a customer based of over 11 million farmers"
+   },
+   {
+    "company": "gharda",
+    "measure": "us_revenue_share",
+    "label": "Share of revenue from the US (over)",
+    "period": "H1 FY26",
+    "period_end": "2025-09-30",
+    "value": 35,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+    "page": null,
+    "quote": "although the company derives over 35% of its revenues from the US, most of its products (except for 2-3) are exempt from tariffs"
+   },
+   {
+    "company": "indofil",
+    "measure": "domestic_credit_days",
+    "label": "Credit extended to domestic customers (about, days)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 90,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+    "page": 3,
+    "quote": "IIL generally extends credit of ~90 days to its domestic customers, whereas overseas customers usually take 270 days to make payments."
+   },
+   {
+    "company": "indofil",
+    "measure": "overseas_credit_days",
+    "label": "Time overseas customers usually take to pay (days)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 270,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+    "page": 3,
+    "quote": "IIL generally extends credit of ~90 days to its domestic customers, whereas overseas customers usually take 270 days to make payments."
+   },
+   {
+    "company": "tropical",
+    "measure": "biopesticide_share",
+    "label": "Bio-pesticide products as a share of revenue (about)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 14,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+    "page": null,
+    "quote": "TAIPL continues to generate ~85% and ~14% revenue from pesticide and bio-pesticide products, respectively"
+   },
+   {
+    "company": "tropical",
+    "measure": "registered_formulations",
+    "label": "Formulations registered with the Central Insecticide Board (over)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 320,
+    "unit": "formulations",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+    "page": null,
+    "quote": "It has 320+ formulations registered with Central Insecticide Board (CIB)"
+   },
+   {
+    "company": "fmcindia",
+    "measure": "products_in_development",
+    "label": "New products under development",
+    "period": "2026",
+    "period_end": "2026-05-20",
+    "value": 21,
+    "unit": "products",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CrystalCropProtectionLimited_May%2020_%202026_RR_396241.html",
+    "page": null,
+    "quote": "FMC India has a portfolio of over 300 SKUs with 21 new products under development"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 35,
+  "companies_100cr_plus": 26,
+  "total_value_cr": 132779,
+  "total_value_text": "1,32,779",
+  "top5_share_pct": 77.2,
+  "top10_share_pct": 89.3,
+  "median_pe": 20.9,
+  "median_pb": 1.9,
+  "median_roe": 8.9,
+  "median_roce": 13.7,
+  "median_operating_margin": 9.6,
+  "median_sales_cagr": 7.9,
+  "median_profit_cagr": 6.9,
+  "median_return_1y": -28.0,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 16.3,
+  "with_pe_ttm": 12,
+  "rose_1y": 2,
+  "fell_1y": 22,
+  "with_return_1y": 24,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 24,
+  "pe_stored_differs": [
+   {
+    "symbol": "DHANUKA",
+    "pe_stored": 20.93,
+    "pe_ttm": 12.21,
+    "differs_pct": 71.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 12,
+   "revenue": [
+    19809.1,
+    18265.0,
+    25480.3,
+    18397.3,
+    19393.4
+   ],
+   "net_profit": [
+    1491.0,
+    1010.7,
+    1843.4,
+    1066.6,
+    1099.0
+   ],
+   "revenue_text": [
+    "19,809",
+    "18,265",
+    "25,480",
+    "18,397",
+    "19,393"
+   ],
+   "net_profit_text": [
+    "1,491",
+    "1,011",
+    "1,843",
+    "1,067",
+    "1,099"
+   ],
+   "revenue_yoy_pct": -2.1,
+   "revenue_qoq_pct": 5.4,
+   "net_profit_yoy_pct": -26.3,
+   "net_profit_qoq_pct": 3.0,
+   "op_margin_pct": [
+    17.1,
+    17.4,
+    18.8,
+    16.1,
+    17.1
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 7,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "UPL",
+   "isin": "INE628A01036",
+   "name": "UPL Ltd",
+   "market_cap": 42385.74,
+   "pe": 22.45,
+   "pb": 1.22,
+   "roe": 5.42,
+   "roce": 12.01,
+   "dividend_yield": 1.19,
+   "debt_to_equity": 0.94,
+   "sales_cagr": 6.02,
+   "profit_cagr": -7.71,
+   "operating_margin": 12.76,
+   "return_1y": -32.55,
+   "ret_3m": -13.43,
+   "ret_6m": -17.8,
+   "pct_from_high": 38.16,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "42,386",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 1888.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.45,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 31.9
+  },
+  {
+   "symbol": "PIIND",
+   "isin": "INE603J01030",
+   "name": "Pi Industries Ltd",
+   "market_cap": 20290.78,
+   "pe": 23.51,
+   "pb": 1.8,
+   "roe": 7.66,
+   "roce": 10.0,
+   "dividend_yield": 1.12,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 7.96,
+   "profit_cagr": 12.34,
+   "operating_margin": 16.42,
+   "return_1y": -57.98,
+   "ret_3m": -39.53,
+   "ret_6m": -51.89,
+   "pct_from_high": 60.71,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "20,291",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 877.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.11,
+   "pe_stored_vs_ttm_pct": 1.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.3
+  },
+  {
+   "symbol": "SUMICHEM",
+   "isin": "INE258G01013",
+   "name": "Sumitomo Chemical India Ltd",
+   "market_cap": 18528.29,
+   "pe": 33.14,
+   "pb": 5.01,
+   "roe": 15.12,
+   "roce": 19.93,
+   "dividend_yield": 0.35,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.13,
+   "profit_cagr": 9.47,
+   "operating_margin": 22.01,
+   "return_1y": -16.99,
+   "ret_3m": -19.45,
+   "ret_6m": -17.94,
+   "pct_from_high": 35.17,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "18,528",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 558.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.15,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.0
+  },
+  {
+   "symbol": "BAYERCROP",
+   "isin": "INE462A01022",
+   "name": "Bayer Cropscience Ltd",
+   "market_cap": 15494.01,
+   "pe": 20.78,
+   "pb": 4.87,
+   "roe": 23.41,
+   "roce": 28.65,
+   "dividend_yield": 4.35,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 5.9,
+   "profit_cagr": 6.93,
+   "operating_margin": 17.45,
+   "return_1y": -19.63,
+   "ret_3m": -8.78,
+   "ret_6m": -19.24,
+   "pct_from_high": 31.8,
+   "sector": "Chemicals",
+   "market_cap_text": "15,494",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 745.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.78,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 11.7
+  },
+  {
+   "symbol": "SHARDACROP",
+   "isin": "INE221J01015",
+   "name": "Sharda Cropchem Ltd",
+   "market_cap": 5822.83,
+   "pe": 9.05,
+   "pb": 1.79,
+   "roe": 19.8,
+   "roce": 23.57,
+   "dividend_yield": 2.32,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.07,
+   "profit_cagr": 24.33,
+   "operating_margin": 14.82,
+   "return_1y": -27.21,
+   "ret_3m": -13.15,
+   "ret_6m": -28.94,
+   "pct_from_high": 50.27,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "5,823",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 643.59,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.05,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.4
+  },
+  {
+   "symbol": "DHANUKA",
+   "isin": "INE435G01025",
+   "name": "Dhanuka Agritech Ltd",
+   "market_cap": 3848.0,
+   "pe": 20.93,
+   "pb": 2.23,
+   "roe": 10.57,
+   "roce": 13.95,
+   "dividend_yield": 0.23,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 7.96,
+   "profit_cagr": 7.12,
+   "operating_margin": 22.39,
+   "return_1y": -26.9,
+   "ret_3m": -11.31,
+   "ret_6m": -19.41,
+   "pct_from_high": 30.81,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "3,848",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 315.26,
+   "ttm_quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Mar 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.21,
+   "pe_stored_vs_ttm_pct": 71.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.9
+  },
+  {
+   "symbol": "CRYSTALCP",
+   "isin": "INE101P01016",
+   "name": "Crystal Crop Protection Ltd",
+   "market_cap": 3690.55,
+   "pe": 25.47,
+   "pb": 2.02,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 7.89,
+   "profit_cagr": 23.68,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 19.09,
+   "sector": "Chemicals",
+   "market_cap_text": "3,691",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.8
+  },
+  {
+   "symbol": "RALLIS",
+   "isin": "INE613A01020",
+   "name": "Rallis India Ltd",
+   "market_cap": 3468.94,
+   "pe": 17.85,
+   "pb": 1.6,
+   "roe": 8.99,
+   "roce": 11.84,
+   "dividend_yield": 1.68,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 3.58,
+   "profit_cagr": -4.25,
+   "operating_margin": 9.63,
+   "return_1y": -31.79,
+   "ret_3m": -10.99,
+   "ret_6m": -21.41,
+   "pct_from_high": 40.16,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "3,469",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.6
+  },
+  {
+   "symbol": "NACLIND",
+   "isin": "INE295D01020",
+   "name": "NACL Industries Ltd",
+   "market_cap": 2707.88,
+   "pe": 332.5,
+   "pb": 3.99,
+   "roe": 1.2,
+   "roce": 6.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.51,
+   "sales_cagr": 5.87,
+   "profit_cagr": -38.27,
+   "operating_margin": 3.17,
+   "return_1y": -29.68,
+   "ret_3m": -20.58,
+   "ret_6m": -27.75,
+   "pct_from_high": 52.76,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "2,708",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "GSPCROP",
+   "isin": "INE713R01022",
+   "name": "GSP Crop Science Ltd",
+   "market_cap": 2321.53,
+   "pe": 35.39,
+   "pb": 2.75,
+   "roe": 7.78,
+   "roce": 16.01,
+   "dividend_yield": 0.2,
+   "debt_to_equity": 0.34,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 9.37,
+   "return_1y": null,
+   "ret_3m": 4.01,
+   "ret_6m": 7.6,
+   "pct_from_high": 25.07,
+   "sector": "Chemicals",
+   "market_cap_text": "2,322",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "BHAGCHEM",
+   "isin": "INE414D01027",
+   "name": "Bhagiradha Chemicals & Industries Ltd",
+   "market_cap": 2198.54,
+   "pe": 79.98,
+   "pb": 3.07,
+   "roe": 3.83,
+   "roce": 6.33,
+   "dividend_yield": 0.09,
+   "debt_to_equity": 0.51,
+   "sales_cagr": 11.01,
+   "profit_cagr": -4.86,
+   "operating_margin": 9.28,
+   "return_1y": -32.18,
+   "ret_3m": -31.62,
+   "ret_6m": -34.82,
+   "pct_from_high": 46.33,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "2,199",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 27.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 80.15,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "INSECTICID",
+   "isin": "INE070I01018",
+   "name": "Insecticides (India) Ltd",
+   "market_cap": 1526.18,
+   "pe": 12.49,
+   "pb": 1.16,
+   "roe": 9.26,
+   "roce": 13.65,
+   "dividend_yield": 1.33,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 8.55,
+   "profit_cagr": 8.22,
+   "operating_margin": 8.71,
+   "return_1y": -24.74,
+   "ret_3m": -13.39,
+   "ret_6m": -25.05,
+   "pct_from_high": 32.38,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "1,526",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 122.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.49,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "BHARATRAS",
+   "isin": "INE838B01021",
+   "name": "Bharat Rasayan Ltd",
+   "market_cap": 1329.85,
+   "pe": 10.02,
+   "pb": 1.03,
+   "roe": 10.26,
+   "roce": 13.68,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 2.61,
+   "profit_cagr": -2.32,
+   "operating_margin": 14.4,
+   "return_1y": -67.35,
+   "ret_3m": -27.29,
+   "ret_6m": -43.01,
+   "pct_from_high": 68.92,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "1,330",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "MOL",
+   "isin": "INE0CT101020",
+   "name": "Meghmani Organics Ltd",
+   "market_cap": 1283.52,
+   "pe": 14.84,
+   "pb": 0.79,
+   "roe": 5.32,
+   "roce": 10.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.41,
+   "sales_cagr": -3.42,
+   "profit_cagr": -44.57,
+   "operating_margin": 8.49,
+   "return_1y": -19.36,
+   "ret_3m": -19.95,
+   "ret_6m": 0.5,
+   "pct_from_high": 26.59,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "1,284",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 86.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.83,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "IPL",
+   "isin": "INE0D6701023",
+   "name": "India Pesticides Ltd",
+   "market_cap": 1280.2,
+   "pe": 13.81,
+   "pb": 1.25,
+   "roe": 9.06,
+   "roce": 12.48,
+   "dividend_yield": 0.67,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 10.23,
+   "profit_cagr": -6.68,
+   "operating_margin": 13.88,
+   "return_1y": -32.61,
+   "ret_3m": -14.82,
+   "ret_6m": -29.22,
+   "pct_from_high": 42.86,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "1,280",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "ASTEC",
+   "isin": "INE563J01010",
+   "name": "Astec LifeSciences Ltd",
+   "market_cap": 1121.94,
+   "pe": null,
+   "pb": 3.35,
+   "roe": -23.77,
+   "roce": -13.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.99,
+   "sales_cagr": -4.18,
+   "profit_cagr": null,
+   "operating_margin": -10.76,
+   "return_1y": -29.36,
+   "ret_3m": -30.85,
+   "ret_6m": -36.7,
+   "pct_from_high": 40.69,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "1,122",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": -79.59,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "DHARMAJ",
+   "isin": "INE00OQ01016",
+   "name": "Dharmaj Crop Guard Ltd",
+   "market_cap": 919.96,
+   "pe": 16.42,
+   "pb": 1.84,
+   "roe": 11.2,
+   "roce": 16.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.24,
+   "sales_cagr": 19.65,
+   "profit_cagr": 56.9,
+   "operating_margin": 7.87,
+   "return_1y": 11.99,
+   "ret_3m": -1.67,
+   "ret_6m": 2.5,
+   "pct_from_high": 11.22,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "920",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 56.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.41,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "PUNJABCHEM",
+   "isin": "INE277B01014",
+   "name": "Punjab Chemicals & Crop Protection Ltd",
+   "market_cap": 916.41,
+   "pe": 15.59,
+   "pb": 2.06,
+   "roe": 13.24,
+   "roce": 18.39,
+   "dividend_yield": 0.4,
+   "debt_to_equity": 0.65,
+   "sales_cagr": 8.71,
+   "profit_cagr": 5.44,
+   "operating_margin": 9.16,
+   "return_1y": -40.6,
+   "ret_3m": -29.25,
+   "ret_6m": -26.12,
+   "pct_from_high": 42.94,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "916",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "ADVANCE",
+   "isin": "INE1B0W01010",
+   "name": "Advance Agrolife Ltd",
+   "market_cap": 727.07,
+   "pe": 16.23,
+   "pb": 2.11,
+   "roe": 13.02,
+   "roce": 18.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.32,
+   "sales_cagr": 17.02,
+   "profit_cagr": 33.37,
+   "operating_margin": 7.91,
+   "return_1y": -3.59,
+   "ret_3m": 2.37,
+   "ret_6m": 16.89,
+   "pct_from_high": 31.31,
+   "sector": "Chemicals",
+   "market_cap_text": "727",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 44.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.23,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "HERANBA",
+   "isin": "INE694N01015",
+   "name": "Heranba Industries Ltd",
+   "market_cap": 532.19,
+   "pe": null,
+   "pb": 0.71,
+   "roe": -9.17,
+   "roce": -2.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.61,
+   "sales_cagr": 6.54,
+   "profit_cagr": null,
+   "operating_margin": -1.53,
+   "return_1y": -43.17,
+   "ret_3m": -20.17,
+   "ret_6m": -27.48,
+   "pct_from_high": 49.48,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "532",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "BESTAGRO",
+   "isin": "INE052T01021",
+   "name": "Best Agrolife Ltd",
+   "market_cap": 489.45,
+   "pe": 10.15,
+   "pb": 0.57,
+   "roe": 5.57,
+   "roce": 12.35,
+   "dividend_yield": 0.72,
+   "debt_to_equity": 0.53,
+   "sales_cagr": 6.78,
+   "profit_cagr": -24.88,
+   "operating_margin": 10.32,
+   "return_1y": -47.09,
+   "ret_3m": -25.28,
+   "ret_6m": -12.63,
+   "pct_from_high": 59.94,
+   "sector": "Chemicals",
+   "market_cap_text": "489",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": 48.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.17,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "544611",
+   "isin": "INE0U9D01019",
+   "name": "Mahamaya Lifesciences Ltd",
+   "market_cap": 423.63,
+   "pe": 21.5,
+   "pb": 3.47,
+   "roe": 13.55,
+   "roce": 25.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.74,
+   "sales_cagr": 33.77,
+   "profit_cagr": 63.93,
+   "operating_margin": 10.16,
+   "return_1y": -8.15,
+   "ret_3m": 3.27,
+   "ret_6m": 8.04,
+   "pct_from_high": 11.73,
+   "sector": "Chemicals",
+   "market_cap_text": "424",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "SHIVALIK",
+   "isin": "INE788J01021",
+   "name": "Shivalik Rasayan Ltd",
+   "market_cap": 409.75,
+   "pe": 30.27,
+   "pb": 0.69,
+   "roe": 2.3,
+   "roce": 5.28,
+   "dividend_yield": 0.19,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 13.25,
+   "profit_cagr": -13.32,
+   "operating_margin": 8.97,
+   "return_1y": -26.1,
+   "ret_3m": -29.61,
+   "ret_6m": 13.99,
+   "pct_from_high": 41.64,
+   "sector": "Pesticides & Agrochemicals",
+   "market_cap_text": "410",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "IGCL",
+   "isin": "INE05J901018",
+   "name": "Indogulf Cropsciences Ltd",
+   "market_cap": 374.41,
+   "pe": 8.84,
+   "pb": 0.79,
+   "roe": 8.94,
+   "roce": 15.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.43,
+   "sales_cagr": 8.47,
+   "profit_cagr": 21.32,
+   "operating_margin": 11.05,
+   "return_1y": -28.87,
+   "ret_3m": -17.36,
+   "ret_6m": 4.47,
+   "pct_from_high": 33.45,
+   "sector": "Chemicals",
+   "market_cap_text": "374",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "SIKKO",
+   "isin": "INE112X01025",
+   "name": "Sikko Industries Ltd",
+   "market_cap": 250.72,
+   "pe": 37.27,
+   "pb": 2.62,
+   "roe": 6.93,
+   "roce": 9.45,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 5.28,
+   "profit_cagr": 19.44,
+   "operating_margin": 13.02,
+   "return_1y": -7.91,
+   "ret_3m": 0.18,
+   "ret_6m": 40.45,
+   "pct_from_high": 14.33,
+   "sector": "Chemicals",
+   "market_cap_text": "251",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "CLSL",
+   "isin": "INE00NH01017",
+   "name": "Crop Life Science Ltd",
+   "market_cap": 147.4,
+   "pe": 23.11,
+   "pb": 2.01,
+   "roe": 8.69,
+   "roce": 16.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.68,
+   "sales_cagr": 2.13,
+   "profit_cagr": 3.91,
+   "operating_margin": 7.31,
+   "return_1y": 91.11,
+   "ret_3m": 20.2,
+   "ret_6m": 95.45,
+   "pct_from_high": 17.66,
+   "sector": "Chemicals",
+   "market_cap_text": "147",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ARISTO",
+   "isin": "INE082101010",
+   "name": "Aristo Bio-Tech & Lifescience Ltd",
+   "market_cap": 77.57,
+   "pe": 10.58,
+   "pb": 2.02,
+   "roe": 19.07,
+   "roce": 31.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.84,
+   "sales_cagr": 29.21,
+   "profit_cagr": 42.02,
+   "operating_margin": 5.04,
+   "return_1y": -0.44,
+   "ret_3m": 5.51,
+   "ret_6m": 25.22,
+   "pct_from_high": 11.32,
+   "sector": "Chemicals",
+   "market_cap_text": "78",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "DHANSA",
+   "isin": "INE0M3I01029",
+   "name": "Dhansa Labs Ltd",
+   "market_cap": 72.64,
+   "pe": 9.91,
+   "pb": 0.52,
+   "roe": 5.21,
+   "roce": 6.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 7.01,
+   "return_1y": -31.65,
+   "ret_3m": -10.6,
+   "ret_6m": 26.17,
+   "pct_from_high": 39.93,
+   "sector": "Chemicals",
+   "market_cap_text": "73",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "524534",
+   "isin": "INE972C01018",
+   "name": "Bhaskar Agrochemicals Ltd",
+   "market_cap": 53.73,
+   "pe": 11.5,
+   "pb": 2.17,
+   "roe": 18.87,
+   "roce": 25.43,
+   "dividend_yield": 0.97,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 13.82,
+   "profit_cagr": 40.7,
+   "operating_margin": 6.45,
+   "return_1y": -9.91,
+   "ret_3m": -8.13,
+   "ret_6m": -29.87,
+   "pct_from_high": 48.4,
+   "sector": "Chemicals",
+   "market_cap_text": "54",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "524288",
+   "isin": "INE008B01013",
+   "name": "Aimco Pesticides Ltd",
+   "market_cap": 31.47,
+   "pe": null,
+   "pb": 2.31,
+   "roe": -78.58,
+   "roce": -69.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.03,
+   "sales_cagr": -2.48,
+   "profit_cagr": null,
+   "operating_margin": -9.23,
+   "return_1y": -39.91,
+   "ret_3m": -29.06,
+   "ret_6m": -38.5,
+   "pct_from_high": 51.75,
+   "sector": "Chemicals",
+   "market_cap_text": "31",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544967",
+   "isin": "INE18CU01023",
+   "name": "Shivchem Agro Ltd",
+   "market_cap": 22.15,
+   "pe": 6.94,
+   "pb": 1.72,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 145.75,
+   "profit_cagr": 190.59,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 52.58,
+   "sector": "Chemicals",
+   "market_cap_text": "22",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526711",
+   "isin": "INE627D01016",
+   "name": "Adarsh Plant Project Ltd",
+   "market_cap": 18.76,
+   "pe": null,
+   "pb": 65.28,
+   "roe": -8.31,
+   "roce": 8.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 18.81,
+   "sales_cagr": -0.95,
+   "profit_cagr": null,
+   "operating_margin": 2.72,
+   "return_1y": -41.21,
+   "ret_3m": -29.89,
+   "ret_6m": -36.65,
+   "pct_from_high": 50.33,
+   "sector": "Chemicals",
+   "market_cap_text": "19",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "524808",
+   "isin": "INE037C01010",
+   "name": "Phyto Chem (India) Ltd",
+   "market_cap": 7.56,
+   "pe": null,
+   "pb": 1.65,
+   "roe": -39.45,
+   "roce": -7.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 4.48,
+   "sales_cagr": -27.24,
+   "profit_cagr": null,
+   "operating_margin": -3.4,
+   "return_1y": -39.25,
+   "ret_3m": 0.98,
+   "ret_6m": -21.69,
+   "pct_from_high": 47.99,
+   "sector": "Chemicals",
+   "market_cap_text": "8",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543207",
+   "isin": "INE06MM01016",
+   "name": "Natural Biocon (India) Ltd",
+   "market_cap": 5.33,
+   "pe": null,
+   "pb": 0.18,
+   "roe": -0.58,
+   "roce": -0.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 81.21,
+   "profit_cagr": null,
+   "operating_margin": -20.26,
+   "return_1y": -47.73,
+   "ret_3m": -38.48,
+   "ret_6m": -35.4,
+   "pct_from_high": 60.5,
+   "sector": "Chemicals",
+   "market_cap_text": "5",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "506580",
+   "isin": "INE615W01011",
+   "name": "Pb Global Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": -3.95,
+   "roce": -3.43,
+   "dividend_yield": null,
+   "debt_to_equity": 0.03,
+   "sales_cagr": -41.06,
+   "profit_cagr": null,
+   "operating_margin": -10.87,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Chemicals",
+   "market_cap_text": null,
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Fertilizers & Agrochemicals",
+   "nse_industry": "Fertilizers & Agrochemicals",
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "UPL",
+   "name": "UPL Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12019.0,
+    12269.0,
+    18335.0,
+    10181.0,
+    11860.0
+   ],
+   "operating_profit": [
+    2001.0,
+    2317.0,
+    3558.0,
+    1450.0,
+    2200.0
+   ],
+   "net_profit": [
+    553.0,
+    396.0,
+    1061.0,
+    10.0,
+    421.0
+   ],
+   "other_income": [
+    250.0,
+    92.0,
+    178.0,
+    217.0,
+    186.0
+   ],
+   "total_income": [
+    12269.0,
+    12361.0,
+    18513.0,
+    10398.0,
+    12046.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -1.3,
+   "revenue_qoq_pct": 16.5,
+   "net_profit_yoy_pct": -23.9,
+   "op_margin_pct": [
+    16.6,
+    18.9,
+    19.4,
+    14.2,
+    18.5
+   ],
+   "revenue_text": [
+    "12,019",
+    "12,269",
+    "18,335",
+    "10,181",
+    "11,860"
+   ],
+   "net_profit_text": [
+    "553",
+    "396",
+    "1,061",
+    "10",
+    "421"
+   ],
+   "other_income_text": [
+    "250",
+    "92",
+    "178",
+    "217",
+    "186"
+   ],
+   "total_income_text": [
+    "12,269",
+    "12,361",
+    "18,513",
+    "10,398",
+    "12,046"
+   ],
+   "total_income_yoy_pct": -1.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    46240,
+    53576,
+    43098,
+    46637,
+    51839
+   ],
+   "net_profit_yearly": [
+    3626,
+    3570,
+    -1200,
+    897,
+    1922
+   ],
+   "operating_profit_yearly": [
+    9529,
+    10196,
+    4539,
+    7600,
+    9272
+   ],
+   "op_margin_yearly_pct": [
+    20.6,
+    19.0,
+    10.5,
+    16.3,
+    17.9
+   ],
+   "revenue_cagr_4y_pct": 2.9,
+   "ttm_net_profit": 1888.0,
+   "pe_ttm": 22.45
+  },
+  {
+   "symbol": "PIIND",
+   "name": "Pi Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1872.3,
+    1375.7,
+    1565.2,
+    1702.3,
+    1701.8
+   ],
+   "operating_profit": [
+    541.3,
+    302.3,
+    336.9,
+    367.4,
+    232.7
+   ],
+   "net_profit": [
+    409.3,
+    311.3,
+    200.2,
+    244.2,
+    122.2
+   ],
+   "other_income": [
+    82.5,
+    66.7,
+    75.6,
+    64.1,
+    61.1
+   ],
+   "total_income": [
+    1954.8,
+    1442.4,
+    1640.8,
+    1766.4,
+    1762.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -9.1,
+   "revenue_qoq_pct": -0.0,
+   "net_profit_yoy_pct": -70.1,
+   "op_margin_pct": [
+    28.9,
+    22.0,
+    21.5,
+    21.6,
+    13.7
+   ],
+   "revenue_text": [
+    "1,872",
+    "1,376",
+    "1,565",
+    "1,702",
+    "1,702"
+   ],
+   "net_profit_text": [
+    "409",
+    "311",
+    "200",
+    "244",
+    "122"
+   ],
+   "other_income_text": [
+    "82",
+    "67",
+    "76",
+    "64",
+    "61"
+   ],
+   "total_income_text": [
+    "1,955",
+    "1,442",
+    "1,641",
+    "1,766",
+    "1,763"
+   ],
+   "total_income_yoy_pct": -9.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5300,
+    6492,
+    7666,
+    7978,
+    6714
+   ],
+   "net_profit_yearly": [
+    844,
+    1230,
+    1682,
+    1660,
+    1321
+   ],
+   "operating_profit_yearly": [
+    1142,
+    1542,
+    2015,
+    2179,
+    1700
+   ],
+   "op_margin_yearly_pct": [
+    21.6,
+    23.8,
+    26.3,
+    27.3,
+    25.3
+   ],
+   "revenue_cagr_4y_pct": 6.1,
+   "ttm_net_profit": 877.9,
+   "pe_ttm": 23.11
+  },
+  {
+   "symbol": "SUMICHEM",
+   "name": "Sumitomo Chemical India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    929.8,
+    568.0,
+    683.7,
+    1063.3,
+    907.3
+   ],
+   "operating_profit": [
+    218.0,
+    99.5,
+    134.2,
+    233.3,
+    185.8
+   ],
+   "net_profit": [
+    177.8,
+    75.6,
+    111.2,
+    214.8,
+    157.2
+   ],
+   "other_income": [
+    38.8,
+    37.0,
+    32.2,
+    47.3,
+    43.6
+   ],
+   "total_income": [
+    968.6,
+    604.9,
+    715.9,
+    1110.6,
+    950.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.4,
+   "revenue_qoq_pct": -14.7,
+   "net_profit_yoy_pct": -11.5,
+   "op_margin_pct": [
+    23.4,
+    17.5,
+    19.6,
+    21.9,
+    20.5
+   ],
+   "revenue_text": [
+    "930",
+    "568",
+    "684",
+    "1,063",
+    "907"
+   ],
+   "net_profit_text": [
+    "178",
+    "76",
+    "111",
+    "215",
+    "157"
+   ],
+   "other_income_text": [
+    "39",
+    "37",
+    "32",
+    "47",
+    "44"
+   ],
+   "total_income_text": [
+    "969",
+    "605",
+    "716",
+    "1,111",
+    "951"
+   ],
+   "total_income_yoy_pct": -1.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3065,
+    3511,
+    2844,
+    3149,
+    3238
+   ],
+   "net_profit_yearly": [
+    424,
+    502,
+    370,
+    506,
+    543
+   ],
+   "operating_profit_yearly": [
+    600,
+    667,
+    475,
+    632,
+    671
+   ],
+   "op_margin_yearly_pct": [
+    19.6,
+    19.0,
+    16.7,
+    20.1,
+    20.7
+   ],
+   "revenue_cagr_4y_pct": 1.4,
+   "ttm_net_profit": 558.93,
+   "pe_ttm": 33.15
+  },
+  {
+   "symbol": "BAYERCROP",
+   "name": "Bayer Cropscience Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1553.4,
+    1106.2,
+    1100.8,
+    1835.0,
+    1250.7
+   ],
+   "operating_profit": [
+    205.3,
+    117.1,
+    202.9,
+    367.6,
+    217.7
+   ],
+   "net_profit": [
+    152.7,
+    95.7,
+    162.1,
+    321.6,
+    166.2
+   ],
+   "other_income": [
+    13.8,
+    15.9,
+    46.6,
+    88.9,
+    13.4
+   ],
+   "total_income": [
+    1567.2,
+    1122.1,
+    1147.4,
+    1923.9,
+    1264.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -19.5,
+   "revenue_qoq_pct": -31.8,
+   "net_profit_yoy_pct": 8.8,
+   "op_margin_pct": [
+    13.2,
+    10.6,
+    18.4,
+    20.0,
+    17.4
+   ],
+   "revenue_text": [
+    "1,553",
+    "1,106",
+    "1,101",
+    "1,835",
+    "1,251"
+   ],
+   "net_profit_text": [
+    "153",
+    "96",
+    "162",
+    "322",
+    "166"
+   ],
+   "other_income_text": [
+    "14",
+    "16",
+    "47",
+    "89",
+    "13"
+   ],
+   "total_income_text": [
+    "1,567",
+    "1,122",
+    "1,147",
+    "1,924",
+    "1,264"
+   ],
+   "total_income_yoy_pct": -19.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4734,
+    5140,
+    5103,
+    5473,
+    5675
+   ],
+   "net_profit_yearly": [
+    645,
+    758,
+    740,
+    568,
+    689
+   ],
+   "operating_profit_yearly": [
+    811,
+    924,
+    954,
+    690,
+    874
+   ],
+   "op_margin_yearly_pct": [
+    17.1,
+    18.0,
+    18.7,
+    12.6,
+    15.4
+   ],
+   "revenue_cagr_4y_pct": 4.6,
+   "ttm_net_profit": 745.6,
+   "pe_ttm": 20.78
+  },
+  {
+   "symbol": "SHARDACROP",
+   "name": "Sharda Cropchem Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    929.1,
+    1288.8,
+    2064.9,
+    1073.8,
+    1051.7
+   ],
+   "operating_profit": [
+    132.9,
+    241.0,
+    487.1,
+    186.0,
+    164.1
+   ],
+   "net_profit": [
+    74.3,
+    145.1,
+    318.6,
+    88.0,
+    91.8
+   ],
+   "other_income": [
+    29.4,
+    21.2,
+    22.4,
+    34.5,
+    44.6
+   ],
+   "total_income": [
+    958.5,
+    1310.0,
+    2087.3,
+    1108.3,
+    1096.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.2,
+   "revenue_qoq_pct": -2.1,
+   "net_profit_yoy_pct": 23.5,
+   "op_margin_pct": [
+    14.3,
+    18.7,
+    23.6,
+    17.3,
+    15.6
+   ],
+   "revenue_text": [
+    "929",
+    "1,289",
+    "2,065",
+    "1,074",
+    "1,052"
+   ],
+   "net_profit_text": [
+    "74",
+    "145",
+    "319",
+    "88",
+    "92"
+   ],
+   "other_income_text": [
+    "29",
+    "21",
+    "22",
+    "35",
+    "45"
+   ],
+   "total_income_text": [
+    "958",
+    "1,310",
+    "2,087",
+    "1,108",
+    "1,096"
+   ],
+   "total_income_yoy_pct": 14.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3580,
+    4045,
+    3163,
+    4320,
+    5268
+   ],
+   "net_profit_yearly": [
+    349,
+    342,
+    32,
+    304,
+    681
+   ],
+   "operating_profit_yearly": [
+    683,
+    643,
+    283,
+    596,
+    1076
+   ],
+   "op_margin_yearly_pct": [
+    19.1,
+    15.9,
+    8.9,
+    13.8,
+    20.4
+   ],
+   "revenue_cagr_4y_pct": 10.1,
+   "ttm_net_profit": 643.59,
+   "pe_ttm": 9.05
+  },
+  {
+   "symbol": "DHANUKA",
+   "name": "Dhanuka Agritech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025",
+    "Mar 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    654.3,
+    445.3,
+    442.0,
+    442.0,
+    657.5
+   ],
+   "operating_profit": [
+    159.6,
+    75.6,
+    109.8,
+    109.8,
+    153.0
+   ],
+   "net_profit": [
+    117.5,
+    55.0,
+    75.5,
+    75.5,
+    109.2
+   ],
+   "other_income": [
+    10.8,
+    7.0,
+    11.2,
+    11.2,
+    9.2
+   ],
+   "total_income": [
+    665.1,
+    452.3,
+    453.2,
+    453.2,
+    666.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Sep 2024, Dec 2024, Mar 2025, Mar 2026, Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    24.4,
+    17.0,
+    24.8,
+    24.8,
+    23.3
+   ],
+   "revenue_text": [
+    "654",
+    "445",
+    "442",
+    "442",
+    "658"
+   ],
+   "net_profit_text": [
+    "118",
+    "55",
+    "76",
+    "76",
+    "109"
+   ],
+   "other_income_text": [
+    "11",
+    "7",
+    "11",
+    "11",
+    "9"
+   ],
+   "total_income_text": [
+    "665",
+    "452",
+    "453",
+    "453",
+    "667"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1478,
+    1700,
+    1759,
+    2035,
+    2035
+   ],
+   "net_profit_yearly": [
+    209,
+    234,
+    239,
+    297,
+    297
+   ],
+   "operating_profit_yearly": [
+    263,
+    279,
+    327,
+    417,
+    417
+   ],
+   "op_margin_yearly_pct": [
+    17.8,
+    16.4,
+    18.6,
+    20.5,
+    20.5
+   ],
+   "revenue_cagr_4y_pct": 8.3,
+   "ttm_net_profit": 315.26,
+   "pe_ttm": 12.21
+  },
+  {
+   "symbol": "CRYSTALCP",
+   "name": "Crystal Crop Protection Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    976.7
+   ],
+   "operating_profit": [
+    143.9
+   ],
+   "net_profit": [
+    56.4
+   ],
+   "other_income": [
+    9.8
+   ],
+   "total_income": [
+    986.6
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2533,
+    2272,
+    2732,
+    3181
+   ],
+   "net_profit_yearly": [
+    77,
+    87,
+    118,
+    145
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RALLIS",
+   "name": "Rallis India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NACLIND",
+   "name": "NACL Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GSPCROP",
+   "name": "GSP Crop Science Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BHAGCHEM",
+   "name": "Bhagiradha Chemicals & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    140.1,
+    114.0,
+    158.1,
+    195.0,
+    169.9
+   ],
+   "operating_profit": [
+    15.1,
+    13.7,
+    19.4,
+    30.5,
+    22.7
+   ],
+   "net_profit": [
+    5.5,
+    4.6,
+    4.1,
+    13.3,
+    5.4
+   ],
+   "other_income": [
+    0.5,
+    0.6,
+    0.7,
+    1.8,
+    0.5
+   ],
+   "total_income": [
+    140.6,
+    114.6,
+    158.8,
+    196.8,
+    170.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.3,
+   "revenue_qoq_pct": -12.9,
+   "net_profit_yoy_pct": -1.6,
+   "op_margin_pct": [
+    10.7,
+    12.0,
+    12.3,
+    15.7,
+    13.4
+   ],
+   "revenue_text": [
+    "140",
+    "114",
+    "158",
+    "195",
+    "170"
+   ],
+   "net_profit_text": [
+    "6",
+    "5",
+    "4",
+    "13",
+    "5"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "2",
+    "0"
+   ],
+   "total_income_text": [
+    "141",
+    "115",
+    "159",
+    "197",
+    "170"
+   ],
+   "total_income_yoy_pct": 21.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    436,
+    502,
+    408,
+    440,
+    536
+   ],
+   "net_profit_yearly": [
+    36,
+    45,
+    18,
+    14,
+    18
+   ],
+   "operating_profit_yearly": [
+    68,
+    77,
+    43,
+    37,
+    57
+   ],
+   "op_margin_yearly_pct": [
+    15.7,
+    15.4,
+    10.5,
+    8.4,
+    10.7
+   ],
+   "revenue_cagr_4y_pct": 5.3,
+   "ttm_net_profit": 27.43,
+   "pe_ttm": 80.15
+  },
+  {
+   "symbol": "INSECTICID",
+   "name": "Insecticides (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    637.7,
+    384.9,
+    426.3,
+    611.5,
+    686.3
+   ],
+   "operating_profit": [
+    89.5,
+    27.4,
+    25.6,
+    67.6,
+    92.4
+   ],
+   "net_profit": [
+    59.1,
+    10.5,
+    11.7,
+    43.9,
+    56.2
+   ],
+   "other_income": [
+    2.5,
+    0.8,
+    4.7,
+    5.3,
+    -0.8
+   ],
+   "total_income": [
+    640.2,
+    385.7,
+    431.0,
+    616.9,
+    685.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.6,
+   "revenue_qoq_pct": 12.2,
+   "net_profit_yoy_pct": -5.0,
+   "op_margin_pct": [
+    14.0,
+    7.1,
+    6.0,
+    11.1,
+    13.5
+   ],
+   "revenue_text": [
+    "638",
+    "385",
+    "426",
+    "612",
+    "686"
+   ],
+   "net_profit_text": [
+    "59",
+    "10",
+    "12",
+    "44",
+    "56"
+   ],
+   "other_income_text": [
+    "3",
+    "1",
+    "5",
+    "5",
+    "−1"
+   ],
+   "total_income_text": [
+    "640",
+    "386",
+    "431",
+    "617",
+    "685"
+   ],
+   "total_income_yoy_pct": 7.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1504,
+    1801,
+    1966,
+    2000,
+    2140
+   ],
+   "net_profit_yearly": [
+    107,
+    63,
+    102,
+    142,
+    139
+   ],
+   "operating_profit_yearly": [
+    170,
+    122,
+    163,
+    221,
+    227
+   ],
+   "op_margin_yearly_pct": [
+    11.3,
+    6.8,
+    8.3,
+    11.1,
+    10.6
+   ],
+   "revenue_cagr_4y_pct": 9.2,
+   "ttm_net_profit": 122.24,
+   "pe_ttm": 12.49
+  },
+  {
+   "symbol": "BHARATRAS",
+   "name": "Bharat Rasayan Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MOL",
+   "name": "Meghmani Organics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    577.3,
+    508.7,
+    474.3,
+    542.8,
+    666.9
+   ],
+   "operating_profit": [
+    52.1,
+    37.7,
+    19.7,
+    97.9,
+    73.1
+   ],
+   "net_profit": [
+    11.6,
+    -3.5,
+    8.0,
+    48.2,
+    33.9
+   ],
+   "other_income": [
+    27.8,
+    14.8,
+    37.2,
+    11.9,
+    20.1
+   ],
+   "total_income": [
+    605.0,
+    523.6,
+    511.6,
+    554.8,
+    687.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.5,
+   "revenue_qoq_pct": 22.9,
+   "net_profit_yoy_pct": 193.3,
+   "op_margin_pct": [
+    9.0,
+    7.4,
+    4.2,
+    18.0,
+    11.0
+   ],
+   "revenue_text": [
+    "577",
+    "509",
+    "474",
+    "543",
+    "667"
+   ],
+   "net_profit_text": [
+    "12",
+    "−4",
+    "8",
+    "48",
+    "34"
+   ],
+   "other_income_text": [
+    "28",
+    "15",
+    "37",
+    "12",
+    "20"
+   ],
+   "total_income_text": [
+    "605",
+    "524",
+    "512",
+    "555",
+    "687"
+   ],
+   "total_income_yoy_pct": 13.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2498,
+    2553,
+    1566,
+    2080,
+    2174
+   ],
+   "net_profit_yearly": [
+    304,
+    238,
+    -106,
+    -11,
+    29
+   ],
+   "operating_profit_yearly": [
+    379,
+    341,
+    -20,
+    143,
+    176
+   ],
+   "op_margin_yearly_pct": [
+    15.1,
+    13.4,
+    -1.3,
+    6.9,
+    8.1
+   ],
+   "revenue_cagr_4y_pct": -3.4,
+   "ttm_net_profit": 86.57,
+   "pe_ttm": 14.83
+  },
+  {
+   "symbol": "IPL",
+   "name": "India Pesticides Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ASTEC",
+   "name": "Astec LifeSciences Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    73.7,
+    124.7,
+    158.6,
+    83.6,
+    72.0
+   ],
+   "operating_profit": [
+    -6.7,
+    4.0,
+    9.2,
+    -0.7,
+    -19.8
+   ],
+   "net_profit": [
+    -24.4,
+    -15.7,
+    -7.8,
+    -18.7,
+    -37.4
+   ],
+   "other_income": [
+    1.1,
+    0.8,
+    2.6,
+    0.7,
+    0.6
+   ],
+   "total_income": [
+    74.8,
+    125.5,
+    161.3,
+    84.3,
+    72.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.3,
+   "revenue_qoq_pct": -13.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -9.1,
+    3.2,
+    5.8,
+    -0.8,
+    -27.5
+   ],
+   "revenue_text": [
+    "74",
+    "125",
+    "159",
+    "84",
+    "72"
+   ],
+   "net_profit_text": [
+    "−24",
+    "−16",
+    "−8",
+    "−19",
+    "−37"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "3",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "75",
+    "126",
+    "161",
+    "84",
+    "73"
+   ],
+   "total_income_yoy_pct": -2.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    677,
+    628,
+    458,
+    381,
+    448
+   ],
+   "net_profit_yearly": [
+    90,
+    26,
+    -47,
+    -135,
+    -81
+   ],
+   "operating_profit_yearly": [
+    154,
+    76,
+    -6,
+    -66,
+    -5
+   ],
+   "op_margin_yearly_pct": [
+    22.8,
+    12.1,
+    -1.3,
+    -17.4,
+    -1.0
+   ],
+   "revenue_cagr_4y_pct": -9.8,
+   "ttm_net_profit": -79.59,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DHARMAJ",
+   "name": "Dharmaj Crop Guard Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    347.3,
+    189.5,
+    233.8,
+    382.4,
+    332.6
+   ],
+   "operating_profit": [
+    31.8,
+    7.3,
+    10.6,
+    57.4,
+    24.2
+   ],
+   "net_profit": [
+    17.3,
+    0.8,
+    4.0,
+    38.1,
+    13.2
+   ],
+   "other_income": [
+    0.0,
+    3.2,
+    4.4,
+    1.1,
+    1.6
+   ],
+   "total_income": [
+    347.3,
+    192.7,
+    238.2,
+    383.5,
+    334.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -4.2,
+   "revenue_qoq_pct": -13.0,
+   "net_profit_yoy_pct": -23.8,
+   "op_margin_pct": [
+    9.2,
+    3.9,
+    4.5,
+    15.0,
+    7.3
+   ],
+   "revenue_text": [
+    "347",
+    "190",
+    "234",
+    "382",
+    "333"
+   ],
+   "net_profit_text": [
+    "17",
+    "1",
+    "4",
+    "38",
+    "13"
+   ],
+   "other_income_text": [
+    "0",
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "347",
+    "193",
+    "238",
+    "384",
+    "334"
+   ],
+   "total_income_yoy_pct": -3.8,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    951,
+    1138
+   ],
+   "net_profit_yearly": [
+    35,
+    55
+   ],
+   "operating_profit_yearly": [
+    75,
+    100
+   ],
+   "op_margin_yearly_pct": [
+    7.9,
+    8.8
+   ],
+   "ttm_net_profit": 56.05,
+   "pe_ttm": 16.41
+  },
+  {
+   "symbol": "PUNJABCHEM",
+   "name": "Punjab Chemicals & Crop Protection Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ADVANCE",
+   "name": "Advance Agrolife Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    212.6,
+    132.6,
+    123.9,
+    330.4,
+    287.1
+   ],
+   "operating_profit": [
+    25.8,
+    7.3,
+    13.4,
+    35.1,
+    21.8
+   ],
+   "net_profit": [
+    15.9,
+    3.0,
+    7.5,
+    22.6,
+    11.8
+   ],
+   "other_income": [
+    0.2,
+    1.2,
+    2.0,
+    0.2,
+    0.3
+   ],
+   "total_income": [
+    212.9,
+    133.8,
+    125.9,
+    330.6,
+    287.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.0,
+   "revenue_qoq_pct": -13.1,
+   "net_profit_yoy_pct": -25.8,
+   "op_margin_pct": [
+    12.1,
+    5.5,
+    10.8,
+    10.6,
+    7.6
+   ],
+   "revenue_text": [
+    "213",
+    "133",
+    "124",
+    "330",
+    "287"
+   ],
+   "net_profit_text": [
+    "16",
+    "3",
+    "7",
+    "23",
+    "12"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "2",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "213",
+    "134",
+    "126",
+    "331",
+    "287"
+   ],
+   "total_income_yoy_pct": 35.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    398,
+    457,
+    503,
+    638
+   ],
+   "net_profit_yearly": [
+    15,
+    25,
+    26,
+    35
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    64
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    10.0
+   ],
+   "ttm_net_profit": 44.81,
+   "pe_ttm": 16.23
+  },
+  {
+   "symbol": "HERANBA",
+   "name": "Heranba Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BESTAGRO",
+   "name": "Best Agrolife Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    516.8,
+    202.9,
+    155.7,
+    396.2,
+    407.1
+   ],
+   "operating_profit": [
+    77.5,
+    3.8,
+    -27.0,
+    77.7,
+    100.5
+   ],
+   "net_profit": [
+    38.9,
+    -12.7,
+    -37.2,
+    40.6,
+    57.5
+   ],
+   "other_income": [
+    -1.9,
+    1.3,
+    1.2,
+    1.8,
+    1.4
+   ],
+   "total_income": [
+    514.9,
+    204.2,
+    156.9,
+    398.0,
+    408.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -21.2,
+   "revenue_qoq_pct": 2.8,
+   "net_profit_yoy_pct": 47.6,
+   "op_margin_pct": [
+    15.0,
+    1.8,
+    -17.3,
+    19.6,
+    24.7
+   ],
+   "revenue_text": [
+    "517",
+    "203",
+    "156",
+    "396",
+    "407"
+   ],
+   "net_profit_text": [
+    "39",
+    "−13",
+    "−37",
+    "41",
+    "57"
+   ],
+   "other_income_text": [
+    "−2",
+    "1",
+    "1",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "515",
+    "204",
+    "157",
+    "398",
+    "409"
+   ],
+   "total_income_yoy_pct": -20.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1211,
+    1746,
+    1873,
+    1814,
+    1257
+   ],
+   "net_profit_yearly": [
+    105,
+    192,
+    106,
+    70,
+    9
+   ],
+   "operating_profit_yearly": [
+    166,
+    314,
+    226,
+    200,
+    100
+   ],
+   "op_margin_yearly_pct": [
+    13.7,
+    18.0,
+    12.0,
+    11.0,
+    8.0
+   ],
+   "revenue_cagr_4y_pct": 0.9,
+   "ttm_net_profit": 48.13,
+   "pe_ttm": 10.17
+  },
+  {
+   "symbol": "544611",
+   "name": "Mahamaya Lifesciences Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    137,
+    163,
+    267,
+    329
+   ],
+   "net_profit_yearly": [
+    4,
+    5,
+    13,
+    17
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    33
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    10.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SHIVALIK",
+   "name": "Shivalik Rasayan Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "IGCL",
+   "name": "Indogulf Cropsciences Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SIKKO",
+   "name": "Sikko Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "33 listed companies; FinLit covers 3, worth ₹0.85 lakh Cr. Revenue fell 2% and profit 39% in Jul–Sep 2026; weak exports cut PI Industries' profit 70%. The median stock trades at 28.4× earnings and is down 24% in a year.",
+     "text": "Companies 33 3 with full data Total market value ₹85,158 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −38.6% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 28.4× Companies with a profit Median 1-year move −23.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit fell 39%: PI Industries' export work slumped and UPL's global crop-protection sales fell 8%, while seeds and specialty chemicals grew.",
+     "text": "30 Sep The monsoon ended at 87% of normal rainfall, a deficient season. IMD 26 Oct Sumitomo Chemical India : revenue ₹907 Cr (−2%); profit ₹157 Cr (−12%). 2 Nov UPL : revenue ₹11,860 Cr (−1%); EBITDA ₹2,312 Cr (+5%); global crop protection −8%, SUPERFORM specialty chemicals +28%. 4 Nov PI Industries : revenue ₹1,702 Cr (−9%); profit ₹122 Cr (−70%); EBITDA margin 14%; exports fell while domestic sales grew."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of insecticides, herbicides and fungicides for Indian farmers and global crop-protection companies.",
+     "text": "UPL sells crop protection in over 130 countries, plus seeds (Advanta) and specialty chemicals (SUPERFORM). PI Industries mainly makes patented molecules for global agrochemical companies under custom synthesis i and also sells brands in India. Sumitomo Chemical India sells crop protection and environmental health products in India. Demand follows the monsoon in India and channel stocks abroad. Who does what Company What it does UPL Global crop protection, Advanta seeds, SUPERFORM Pi Industries Custom synthesis and Indian brands Sumitomo Chemical India Crop protection in India (Sumitomo group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Global crop protection UPL ₹0.46 lakh Cr −1.3% ₹421 Cr −23.9% Custom synthesis and exports Pi Industries ₹0.21 lakh Cr −9.1% ₹122 Cr −70.1% Domestic brands Sumitomo Chemical India ₹0.18 lakh Cr −2.4% ₹157 Cr −11.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported UPL ₹11,860 Cr, −1% ₹421 Cr to shareholders, −23.9% (FinLit) EBITDA +5%; margin 19.5%; seeds and specialty chemicals up 2 Nov PI Industries ₹1,702 Cr, −9% ₹122 Cr, −70% Exports down; EBITDA margin 14% 4 Nov Sumitomo Chemical India ₹907 Cr, −2% ₹157 Cr, −12% Gross margin 40.7% 26 Oct Bayer CropScience −19.5% (FinLit) ₹166 Cr, +8.8% (FinLit) Crop protection and seeds; no sub-industry in FinLit FinLit Sharda Cropchem +13.2% (FinLit) ₹92 Cr, +23.5% (FinLit) Off-patent agrochemicals for export; no sub-industry in FinLit FinLit Dhanuka Agritech +0.5% (FinLit) ₹109 Cr, −7.1% (FinLit) Branded crop protection; no sub-industry in FinLit FinLit Rallis India −0.3% (FinLit) ₹85 Cr, −16.7% (FinLit) Crop protection and seeds (Tata); no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists makers FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "The 2026 monsoon brought 87% of normal rain, and UPL's global crop-protection sales fell 8% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Monsoon rainfall 87% of normal Jun–Sep 2026 Deficient; fewer pest sprays UPL global crop protection ₹7,972 Cr (−8%) Jul–Sep 2026 Global demand UPL SUPERFORM specialty chemicals ₹3,579 Cr (+28%) Jul–Sep 2026 Non-farm chemicals PI Industries revenue ₹1,702 Cr (−9%) Jul–Sep 2026 Custom synthesis demand i Sumitomo gross margin 40.7% Jul–Sep 2026 Domestic pricing Sources: IMD ; UPL, 2 Nov 2026; PI Industries, 4 Nov 2026; Sumitomo Chemical India, 26 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Agrochemical makers earn on branded products in India, generic chemicals abroad and contract manufacturing; weather and channel stocks decide volumes. Operating margin was 18.1% against 18.6%.",
+     "text": "Brands. Patented and branded products in India earn more than generics. Exports. Generic chemicals compete on price, which follows Chinese supply. Custom synthesis i . Contract work for global companies follows their stock cycles. Working capital. Credit to dealers is high, so collections matter."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an agrochemical company",
+     "lead": "Read volumes, gross margin and receivables first; weather and dealer stocks swing a single quarter.",
+     "text": "Check What it tells you Volume growth Demand Gross margin Pricing and mix Receivable days Dealer credit Export share Global cycle New launches Future growth Median P/E here is 28.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 3 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 38.1% below its high and moved −25.9% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 3 11 Dec 2026 Within 10% of 52-week high 0 of 3 11 Dec 2026 Median from 52-week high −38.1% Latest price Median 3-month move −25.9% Weekly closes Value-weighted 3 months −14.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Has the global agrochemical downturn ended? UPL's global crop-protection sales fell 8% and PI's profit fell 70% in Jul–Sep 2026.",
+     "text": "Supporting Pressuring UPL EBITDA +5% for an eighth straight rise Deficient monsoon (87% of normal) UPL keeps FY27 guidance PI exports down New products in India Chinese generic prices What would answer it: export volumes and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue fell 2.4% and net profit fell 38.6%. Profit grew at 0 of 3; the median company's sales grew -2.4%.",
+     "text": "Companies reported 3 of 3 Jul–Sep 2026 Revenue −2.4% ₹14,469 Cr combined Operating profit −5.1% Margin 18.1% (was 18.6%) Net profit −38.6% ₹700 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY UPL ₹11,860 Cr −1.3% +9.9% 18.6% ₹421 Cr −23.9% Pi Industries ₹1,702 Cr −9.1% −57.0% 13.7% ₹122 Cr −70.1% Sumitomo Chemical India ₹907 Cr −2.4% −14.8% 20.5% ₹157 Cr −11.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "UPL is the largest at ₹46,071 Cr, 54% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year UPL Global crop protection, Advanta seeds, SUPERFORM 46,071 25.0× 5.4% −1.3% −23.7% Pi Industries Custom synthesis and Indian brands 21,392 28.4× 7.7% −9.1% −51.2% Sumitomo Chemical India Crop protection in India (Sumitomo group) 17,695 31.2× 15.1% −2.4% −22.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 27.9% (+1.48 pts in a year) and domestic institutions 17.7% (−1.01 pts); promoters hold 45.3%.",
+     "text": "Foreign institutions 27.9% +1.48 pts in a year Domestic institutions 17.7% −1.01 pts in a year Promoters 45.3% +0.01 pts in a year Over the year, foreign investors added most at UPL (+3.79 pts); cut most at Pi Industries (−1.64 pts); domestic institutions added most at Sumitomo Chemical India (+1.22 pts). Company Promoter Change Foreign Change Domestic Change UPL 33.52% +0.02 pts 43.67% +3.79 pts 14.31% −2.85 pts Pi Industries 46.09% 0.00 pts 14.78% −1.64 pts 31.52% +1.12 pts Sumitomo Chemical India 75.00% 0.00 pts 2.89% −0.76 pts 9.69% +1.22 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Every product needs registration in India; trade remedies and the monsoon shape demand.",
+     "text": "Rule What it does Source Registration Pesticides must be registered before sale. CIB&RC (Plant Protection) Trade remedies Duties on dumped imports. DGTR Farm policy Crop and farmer support schemes. Ministry of Agriculture Weather Monsoon data. IMD"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak weather, Chinese prices and unpaid dealer credit would show first.",
+     "text": "Risk The number that would show it early Monsoon Domestic volumes Chinese generic prices Export margins Dealer credit Cash flow Customer destocking Custom synthesis"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 33 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did agrochemical makers do in Jul–Sep 2026? Revenue −2.4%, profit −39% (FinLit); PI Industries −70%, UPL −24%, Sumitomo −12%. Why did PI Industries' profit fall? Its export and custom synthesis work weakened; its EBITDA margin fell to 14%. What did UPL guide for FY27? Revenue growth of 7–11% and EBITDA growth of 10–14%, unchanged."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "IMD : 2026 monsoon CIB&RC (Plant Protection) DGTR Company results for Jul–Sep 2026: UPL, PI Industries, Sumitomo Chemical India FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue −2.4%, profit −38.6%. Source: FinLit. PI Industries. Profit −70%. Source: PI Industries. UPL. EBITDA +5% on revenue −1%. Source: UPL. Monsoon. 87% of normal. Source: IMD. Valuation. Median P/E 28.4×; median one-year return −23.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue −2.4%, operating profit −5.1%, net profit −38.6% on a year earlier, across 3 companies; operating margin 18.1% against 18.6%.",
+     "text": "Revenue ₹14,469 Cr −2.4% YoY Operating profit ₹2,618 Cr −5.1% YoY Operating margin 18.1% was 18.6% Net profit ₹700 Cr −38.6% YoY Profit grew at 0 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +11.8% and operating profit +27.7%. FinLit quarterly results data. Figures cover 3 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 5.4% to 15.1%, median 7.7%; median P/E 28.4×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year UPL 46,071 25.0× 1.36× 6.1× 5.4% 12.0% 0.94 17.9% 6.0% −23.7% Pi Industries 21,392 28.4× 2.18× 13.3× 7.7% 10.0% 0.02 25.3% 8.0% −51.2% Sumitomo Chemical India 17,695 31.2× 4.71× 21.4× 15.1% 19.9% 0.00 20.7% 4.1% −22.4% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 3 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹61,791 Cr of annual revenue. UPL sells the most (84%).",
+     "text": "UPL, PI Industries, Sumitomo, Bayer CropScience, Rallis and Dhanuka compete in India with multinationals such as Syngenta and FMC; exporters compete with Chinese makers on price. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr UPL 51,839 83.9% 1,922 3.7% 12.0% 6.0% Pi Industries 6,714 10.9% 1,321 19.7% 10.0% 8.0% Sumitomo Chemical India 3,238 5.2% 543 16.8% 19.9% 4.1% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 3 companies with a figure hold more cash than debt; median debt is 0.02× equity. Most stretched: UPL, with net debt 1.7× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE UPL 0.94× 1.7× 12.0% 5.4% Pi Industries 0.02× Net cash 10.0% 7.7% Sumitomo Chemical India 0.00× Net cash 19.9% 15.1% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 3 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit fell 39%: weather, exports, custom synthesis and new products drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Weather Monsoon 87% of normal Exports Global prices UPL crop protection −8% Custom synthesis i Global customers PI revenue −9% Seeds and specialty Advanta, SUPERFORM SUPERFORM +28%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "UPL kept its FY27 guidance of 7–11% revenue growth and 10–14% EBITDA growth.",
+     "text": "Company What management said When UPL FY27 revenue growth of 7–11% and EBITDA growth of 10–14%, unchanged. Results, 2 Nov 2026 PI Industries Commercialised three new custom synthesis molecules; no numeric guidance. Results call, Nov 2026 Sumitomo Chemical India Launched new products including Topgrain (biostimulant) and Helibex (insecticide). Results, 26 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 28.4×, median P/B 2.18×, median EV/EBITDA 13.3×. Lowest P/B: UPL (1.36×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield UPL 25.0× 1.36× 6.1× 1.10% Pi Industries 28.4× 2.18× 13.3× 1.06% Sumitomo Chemical India 31.2× 4.71× 21.4× 0.37% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 27.9% (+1.48 pts in a year) and domestic institutions 17.7% (−1.01 pts); promoters hold 45.3%.",
+     "text": "Over the year, foreign investors added most at UPL (+3.79 pts); cut most at Pi Industries (−1.64 pts); domestic institutions added most at Sumitomo Chemical India (+1.22 pts). Company Promoter Change Foreign Change Domestic Change UPL 33.52% +0.02 pts 43.67% +3.79 pts 14.31% −2.85 pts Pi Industries 46.09% 0.00 pts 14.78% −1.64 pts 31.52% +1.12 pts Sumitomo Chemical India 75.00% 0.00 pts 2.89% −0.76 pts 9.69% +1.22 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; UPL holds 54% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year UPL 46,071 54.1% ₹51,839 Cr Pi Industries 21,392 25.1% ₹6,714 Cr Sumitomo Chemical India 17,695 20.8% ₹3,238 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −25.9%; over a year −23.7%, against −30.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high UPL +5.8% −2.1% −23.7% −32.8% Pi Industries −24.6% −32.0% −51.2% −58.9% Sumitomo Chemical India +1.2% −25.9% −22.4% −38.1% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "UPL ₹46,071 Cr Global crop protection, Advanta seeds, SUPERFORM Jul–Sep 2026: revenue ₹11,860 Cr ( −1.3% ), operating profit ₹2,200 Cr ( +9.9% ), net profit ₹421 Cr ( −23.9% ). P/E 25.0×, ROE 5.4%, debt/equity 0.94, 1 year −23.7% . Open the company report Pi Industries ₹21,392 Cr Custom synthesis and Indian brands Jul–Sep 2026: revenue ₹1,702 Cr ( −9.1% ), operating profit ₹233 Cr ( −57.0% ), net profit ₹122 Cr ( −70.1% ). P/E 28.4×, ROE 7.7%, debt/equity 0.02, 1 year −51.2% . Open the company report Sumitomo Chemical India ₹17,695 Cr Crop protection in India (Sumitomo group) Jul–Sep 2026: revenue ₹907 Cr ( −2.4% ), operating profit ₹186 Cr ( −14.8% ), net profit ₹157 Cr ( −11.5% ). P/E 31.2×, ROE 15.1%, debt/equity 0.00, 1 year −22.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weak weather, Chinese prices and unpaid dealer credit would show first.",
+     "text": "Risk Most exposed Why Monsoon Companies here Domestic volumes Chinese generic prices Companies here Export margins Dealer credit Companies here Cash flow Customer destocking Companies here Custom synthesis"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Domestic demand waits on the Rabi season; exports wait on global destocking to end.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Domestic Rabi crops Weak monsoon Volumes Exports Global restocking Chinese prices Margins Custom synthesis i New molecules Customer stocks Order flow Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did agrochemical makers do in Jul–Sep 2026? Revenue −2.4%, profit −39% (FinLit); PI Industries −70%, UPL −24%, Sumitomo −12%. Why did PI Industries' profit fall? Its export and custom synthesis work weakened; its EBITDA margin fell to 14%. What did UPL guide for FY27? Revenue growth of 7–11% and EBITDA growth of 10–14%, unchanged."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Custom synthesis (CSM) Making a patented chemical for a global company under contract, instead of selling your own brand."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources IMD : 2026 monsoon CIB&RC (Plant Protection) DGTR Company results for Jul–Sep 2026: UPL, PI Industries, Sumitomo Chemical India FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

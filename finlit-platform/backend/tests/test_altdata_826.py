@@ -144,6 +144,7 @@ async def test_the_job_stores_each_month_once_and_records_every_family(pgstore, 
 
     monkeypatch.setattr(job, "_allowed", allowed)
     monkeypatch.setattr(job, "pdf_pages", pages)
+    monkeypatch.setattr(job, "CEA_PAUSE_S", 0)            # task #894: the run now includes the CEA family; its pause between requests is not needed here
     async with pgstore.pool.acquire() as conn:
         await conn.execute("TRUNCATE alt_point, alt_source")
     out = await job.run(pgstore, http=_Http())

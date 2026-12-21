@@ -322,3 +322,8 @@ def test_a_listing_that_no_longer_trades_is_not_a_company_of_its_group():
     g = figures.group_of(rows)
     assert g["companies"] == 2 and g["total_value_cr"] == 50000 and g["median_pe_ttm"] == 40.0
     assert "ISEC" not in figures.companies_of(measures.once(rows))
+
+
+def test_the_waaree_subsidiaries_are_inside_waaree_energies():
+    left = {e["leave_out"] for e in measures.left_out(["WAAREEENER", "WAAREERTL", "WAAREEINDO", "ABB"])}
+    assert left == {"WAAREERTL", "WAAREEINDO"}
