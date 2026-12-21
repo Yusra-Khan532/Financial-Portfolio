@@ -17,12 +17,14 @@ import re
 import time
 from typing import Any, Dict, Optional
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 
 from .. import jsonx
+from ..auth.routes import Ctx, admin_ctx
 from . import job, switch
 
 router = APIRouter()
+admin = APIRouter(prefix="/api/admin/ownership")   # the first-run check while MF_HOLDINGS_SERVE is off (administrators only)
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 CACHE = "public, max-age=300, stale-while-revalidate=1800"
 LABEL = "Mutual funds (shareholding pattern Table III: Institutions (Domestic) > Mutual Funds)"
@@ -113,3 +115,22 @@ async def mutual_funds(request: Request, symbol: str) -> Response:
         return Response(status_code=304, headers={"ETag": etag, "Cache-Control": CACHE})
     return Response(content=body, media_type="application/json",
                     headers={"Cache-Control": CACHE, "ETag": etag, "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"})
+
+
+@admin.get("/mutual-funds/check")
+async def admin_check(request: Request, limit: int = Query(60, ge=1, le=500), ctx: Ctx = Depends(admin_ctx)) -> Response:
+    """The first-run check (task #892): every stored Mutual Funds figure, newest read first, with the filing it came from, so the team compares
+    each with its filing by hand before turning MF_HOLDINGS_SERVE on. Shown whatever the switch says; never cached."""
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT series, month, value, link, published, checked, read_at FROM alt_point WHERE series LIKE $1 "
+                                "AND superseded_at IS NULL ORDER BY read_at DESC, series LIMIT $2", job.SERIES_PREFIX + "%", limit)
+        total = await conn.fetchval("SELECT count(*) FROM alt_point WHERE series LIKE $1 AND superseded_at IS NULL", job.SERIES_PREFIX + "%")
+        state = await job.source_state(conn)
+    items = [{"symbol": r["series"][len(job.SERIES_PREFIX):], "quarter": job.quarter_label(r["month"]),
+              "periodEnd": job.quarter_end_of(r["month"]).isoformat(), "value": round(float(r["value"]), 2), "link": r["link"],
+              "filed": r["published"].isoformat() if r["published"] else None, "readAt": r["read_at"].isoformat(timespec="seconds"),
+              "checked": r["checked"]} for r in rows]
+    out = {"serving": switch.serving(), "switch": switch.ENV, "reader": state, "stored": total, "shown": len(items), "items": items,
+           "how": ("Open each link, find Table III (Institutions (Domestic) > Mutual Funds) and compare its % of (A+B+C2) with value. Turn "
+                   f"{switch.ENV}=on in the server's .env.aws only when every figure checked matches its filing.")}
+    return Response(content=jsonx.dumps(out), media_type="application/json", headers={"Cache-Control": "no-store"})

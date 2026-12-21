@@ -544,3 +544,39 @@ async def test_with_the_switch_off_the_stored_figures_are_not_yet_checked_and_di
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTYIT'")
         await _clean(conn)
+
+
+# ---------------------------------------------------------------------------- the first-run check by hand, while the switch is off
+from test_auth import anon, app, make_admin  # noqa: E402,F401  (fixtures)
+from test_integration import ingested  # noqa: E402,F401  (fixture)
+
+
+@pytest.mark.integration
+async def test_administrators_see_every_stored_figure_with_its_filing_while_the_switch_is_off(app, anon, monkeypatch):  # noqa: F811
+    import time
+    from finlit.auth import crypto
+    from finlit.mfholdings import switch
+    monkeypatch.delenv("MF_HOLDINGS_SERVE", raising=False)
+    st = app.state.store
+    async with st.pool.acquire() as conn:
+        await _clean(conn)
+        await job.put(conn, "EXAMPLECO", date(2026, 9, 30), 8.3, LINKS["EXAMPLECO"], date(2026, 10, 15), "mf-holdings reader v1: row sum")
+        await job.put(conn, "SAMPLECO", date(2026, 9, 30), 7.5, "https://www.bseindia.com/xml-data/corpfiling/AttachLive/sample.pdf", None, "c")
+    try:
+        assert (await anon.get("/api/admin/ownership/mutual-funds/check")).status_code in (401, 403)
+        a = await make_admin(app, "mfcheck892@example.com")
+        secret = (await a.post("/api/me/mfa/setup")).json()["secret"]
+        assert (await a.post("/api/me/mfa/enable", json={"code": crypto.totp_code(secret, int(time.time()) // 30)})).status_code == 200
+        r = await a.get("/api/admin/ownership/mutual-funds/check")
+        assert r.status_code == 200 and r.headers["cache-control"] == "no-store"
+        d = r.json()
+        assert d["serving"] is False and d["switch"] == switch.ENV and d["stored"] == 2 and d["shown"] == 2
+        ex = next(x for x in d["items"] if x["symbol"] == "EXAMPLECO")
+        assert (ex["quarter"], ex["periodEnd"], ex["value"], ex["link"], ex["filed"]) == ("Sep 2026", "2026-09-30", 8.3, LINKS["EXAMPLECO"], "2026-10-15")
+        assert "Table III" in d["how"] and "MF_HOLDINGS_SERVE=on" in d["how"]
+        assert (await a.get("/api/admin/ownership/mutual-funds/check", params={"limit": 1})).json()["shown"] == 1
+        pub = (await anon.get("/api/ownership/mutual-funds/EXAMPLECO")).json()     # members still see nothing while the switch is off
+        assert pub["quarters"] == [] and pub["serving"] is False
+    finally:
+        async with st.pool.acquire() as conn:
+            await _clean(conn)

@@ -60,6 +60,19 @@ filing-text), so the switch is turned on (`MF_HOLDINGS_SERVE=on` in the server's
 compared by hand with the filings they link to. If the exchanges refuse the server too, the job records `refused` with the reason and asks again
 on a later night; a refusal is never worked around.
 
+**The first-run check, step by step (an administrator, after the first quiet-gap run):**
+1. `GET /api/jobs/status`: the `mf-holdings` job ran in the quiet gap (21:30 to 23:00 IST) and ended `ok` or `partial`. A `partial` run gives its
+   reason, for example an exchange refusing FinLit's reader.
+2. `GET /api/admin/ownership/mutual-funds/check` (administrators, never cached; `?limit=` up to 500): `reader` is the source's state, `stored` is
+   how many figures are kept, and `items` lists each figure (symbol, quarter, value as % of (A+B+C2), the filing's link, filed and read dates, and
+   the checks it passed), newest read first. The route shows them whatever the switch says.
+3. Open at least 10 links from different companies (both the 2022 and the older filing format, if both appear), find Table III > Institutions
+   (Domestic) > Mutual Funds, and compare its % of (A+B+C2) with `value`.
+4. Only when every figure checked matches its filing: set `MF_HOLDINGS_SERVE=on` in the server's `.env.aws` (in the quiet gap, one step) and
+   check `GET /api/ownership/mutual-funds/<SYMBOL>` shows `serving: true` with quarters. One mismatch: keep the switch off and record the filing
+   link, the stored value and the filing's value on task #892.
+5. If `reader.state` is `refused`: nothing is stored, the switch stays off, and the reason is recorded on task #892. Never go round a refusal.
+
 - **What is stored**: the Mutual Funds line of each company's quarterly shareholding pattern (SEBI LODR Regulation 31, Table III "shareholding
   pattern of the Public shareholder", (B)(1) Institutions (Domestic) > (a) Mutual Funds; before SEBI's 2022 format "(a) Mutual Funds/ UTI" under
   (B)(1) Institutions), as the % of (A+B+C2) the filing gives (column VIII). Kept in `alt_point` (migration 308, no new table): series
