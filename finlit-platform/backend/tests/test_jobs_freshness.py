@@ -48,6 +48,25 @@ def test_quotes_during_market_hours_are_judged_in_minutes_and_after_it_by_the_cl
     assert fr.judge_quotes(None, t(12, 0), None, FRI).status == "unknown"
 
 
+def test_in_market_hours_a_stalled_quotes_job_makes_quotes_stale_whatever_the_listing_table_says():
+    """For #881 (21 Dec 2026, Monday 11:22 IST): the listing table was 26 minutes old (fresh), but the quotes job had not run since Sunday and the
+    company pages showed Friday's close. Fails on the old rule, which read the listing table only."""
+    mon = lambda *a: ist(2026, 11, 2, *a)    # noqa: E731
+    friday_close = ist(2026, 10, 30, 15, 59)
+    q = fr.judge_quotes(mon(10, 56), mon(11, 22), None, FRI, summaries=friday_close)
+    assert q.status == "stale" and "before today's open" in q.detail and q.actual == fr.fmt_ist(friday_close)
+    assert fr.judge_quotes(mon(10, 56), mon(11, 22), None, FRI, summaries=mon(11, 15)).status == "fresh"        # the job ran 7 minutes ago
+    assert fr.judge_quotes(mon(10, 56), mon(11, 22), None, FRI, summaries=mon(11, 0)).status == "late"          # older than its 15-minute rhythm
+    assert fr.judge_quotes(mon(10, 56), mon(12, 30), None, FRI, summaries=mon(11, 15)).status == "stale"        # more than an hour
+    assert fr.judge_quotes(mon(10, 56), mon(11, 22), None, FRI).status == "fresh"                               # not read: the listing table alone, as before
+    assert fr.judge_quotes(mon(8, 0), mon(11, 22), None, FRI, summaries=mon(11, 15)).status == "stale"          # the worse of the two counts
+    # outside market hours nothing changes: Saturday morning, Friday's close is what must be there
+    assert fr.judge_quotes(ist(2026, 10, 30, 16, 0), ist(2026, 10, 31, 9, 0), None, FRI, summaries=friday_close).status == "fresh"
+    facts = {"listing_newest": mon(10, 56), "quotes_job_ok": friday_close}
+    ds = {d["key"]: d for d in fr.evaluate_facts(facts, mon(11, 22))["datasets"]}
+    assert ds["quotes"]["status"] == "stale"
+
+
 def test_technical_views_are_judged_by_the_share_of_reports_behind_the_expected_session():
     now = ist(2026, 10, 30, 21, 0)
     assert fr.judge_technicals(500, 5, "2026-10-30", FRI, now).status == "fresh"                    # 1%: a few companies Dhan has no candles for
