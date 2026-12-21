@@ -545,6 +545,35 @@ COMPETITORS = ("multibagg.ai", "multibagg.com", "screener.in", "trendlyne.com", 
 _DATED = re.compile(r"\b(?:19|20)\d\d\b|\bFY\s?\d\d|\b" + MONTH + r"\b|\bQ[1-4]\b", re.I)
 
 
+# template text a writer left unrendered (A3-even-2 found `{pe("SIGNPOST")}` in a written report; the coordinator, 21 Dec 2026): a code
+# placeholder `{name(` or `{name}`, a handle's braces `{{ }}`, a writer's note (TODO, XXX) or a placeholder tag. Words are matched as written
+# (upper case) and a symbol alone is never one: SIGNPOST is Signpost India's NSE symbol, so only the placeholder around it is caught.
+LEFTOVER = re.compile(r"\{[A-Za-z_][\w.]*\s*[(}]|\{\{|\}\}|\bTODO\b|\bXXX\b|(?:<|&lt;)placeholder", re.I)
+_LEFTOVER_WORDS = {"todo", "xxx"}
+
+
+def leftovers(doc: Any) -> List[str]:
+    """Every piece of unrendered template text anywhere in the report (every section's lead, body, quick view, FAQ and title), one error each,
+    with where it is and the text around it."""
+    out: List[str] = []
+
+    def walk(o: Any, where: str) -> None:
+        if isinstance(o, str):
+            for m in LEFTOVER.finditer(o):
+                if m.group(0).lower() in _LEFTOVER_WORDS and m.group(0) != m.group(0).upper():
+                    continue                     # "todo" or "Xxx" in a name or a word is not a writer's note
+                near = re.sub(r"\s+", " ", text_of(o[max(0, m.start() - 50):m.end() + 50]))
+                out.append(f"error: unrendered template text {m.group(0)!r} in {where}: ...{near}...")
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, f"{where}.{k}" if where else str(k))
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, where)
+    walk(doc, "")
+    return out
+
+
 def _num(t: str) -> float:
     return float(t.replace(",", ""))
 
@@ -672,6 +701,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
     errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + unlisted_rules(doc, facts) + frozen_twins(doc, facts) + missing_figures(doc)
+    errors += leftovers(doc)
     warns += depth_warnings(doc, facts)
     f_errors, f_warns = faults(doc, facts)        # task #872
     errors += f_errors
