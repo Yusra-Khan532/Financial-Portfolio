@@ -49,6 +49,7 @@ from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
 from .gateway import MemberGateway
+from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
@@ -424,6 +425,23 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                **({"check": {"style": "v2" if v2 else "v1", "engine": "refusal", "model": None, "kind": None, "stop": "refusal",
                                              "usage": {}, "rule": rule, "bank": qbank.classify(question).as_dict()}} if checking else {})})
         return StreamingResponse(refused(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+    # 21 Dec 2026 (B3, the launch, Iris EST-03 / EST-17): FinLit keeps no analysts' estimates. A question about them (coverage, the range or the
+    # consensus of estimates, how it moved) gets the fixed, honest reply at once, without the model (ask/nodata.py): not counted, not cached.
+    if kind == "question" and nodata.asks_estimates(question):
+        n_e = await used_safe(store.pool, ctx.user_id, month, kind)
+        sym = await advice_company(request, st, ctx, question, body.symbol)
+        nd = nodata.reply_for(sym)
+        await served(store, "refusal", checking)
+
+        async def no_estimates() -> AsyncIterator[bytes]:
+            yield sse("meta", {**quota.status(cap, n_e, month), "cached": False})
+            yield sse("text", {"text": nd["text"]})
+            yield sse("done", {"disclaimer": service.disclaimer_for("company" if sym else None), "sources": [], "pages": nd["pages"], "engine": "fixed",
+                               "note": nd["note"], "fixed": nd["fixed"], "counted": False,
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": "fixed", "model": None, "kind": None, "stop": "fixed",
+                                             "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
+        return StreamingResponse(no_estimates(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
     # Task #349 PR 3: "since you last asked". A member with a question kept between 1 hour and 30 days ago: the question's subject is worked out
     # now, and the newest earlier answer on it is looked for. Anyone else is answered exactly as before (nothing more is read).
