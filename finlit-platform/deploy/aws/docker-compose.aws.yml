@@ -144,6 +144,13 @@ services:
       - work_mem=${PG_WORK_MEM:-8MB}
       - -c
       - maintenance_work_mem=${PG_MAINTENANCE_WORK_MEM:-64MB}
+      # 21 Dec 2026: each autovacuum worker took up to maintenance_work_mem (64 MB), three workers by default, so a 192 MB peak on top of
+      # everything else; now at most 2 x 32 MB. A manual VACUUM or CREATE INDEX keeps maintenance_work_mem. This flag changes the db command,
+      # so the deploy that brings it restarts the database: merged only inside the quiet gap (deploy/aws/README.md, "Memory settings").
+      - -c
+      - autovacuum_work_mem=${PG_AUTOVACUUM_WORK_MEM:-32MB}
+      - -c
+      - autovacuum_max_workers=${PG_AUTOVACUUM_MAX_WORKERS:-2}
       - -c
       - max_connections=${PG_MAX_CONNECTIONS:-60}
       - -c

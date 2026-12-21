@@ -60,12 +60,16 @@ Postgres's and Redis's memory settings are read from `/opt/finlit/.env.aws`, and
 | `PG_EFFECTIVE_CACHE_SIZE` | `768MB` | only a hint to the query planner; no memory |
 | `PG_WORK_MEM` | `8MB` | per sort or hash step of a query, only while it runs |
 | `PG_MAINTENANCE_WORK_MEM` | `64MB` | VACUUM, CREATE INDEX, and each autovacuum worker |
+| `PG_AUTOVACUUM_WORK_MEM` | `32MB` (before: unset, so `maintenance_work_mem`, 64MB) | each autovacuum worker |
+| `PG_AUTOVACUUM_MAX_WORKERS` | `2` (before: Postgres's 3) | autovacuum workers at once: the peak is now 2 x 32 MB instead of 3 x 64 MB |
 | `PG_MAX_CONNECTIONS` | `60` | connection slots (each slot is a little shared memory; each open connection is one process) |
 | `REDIS_MAXMEMORY` | `256mb` | Redis's ceiling (a cache: the oldest keys go first); it frees nothing below what Redis uses |
 
 **Why the env file and not the compose file:** `deploy.sh` runs `up -d db redis caddy backup` on every deploy, so a value changed in the compose file would
 restart the database at the next automatic deploy, whenever that falls. Merging this change restarts nothing: the resolved configuration is identical
 (`backend/tests/test_memory_headroom.py`, and `docker compose config --hash db,redis` gives the same hashes before and after).
+
+**The autovacuum caps changed the db command itself** (the PR after #2028), so the deploy that brought them restarted the database: that PR is merged only inside the quiet gap, early enough for its deploy (CI, then up to 15 minutes for the deploy slot) to finish before 23:00 IST. A `PG_SHARED_BUFFERS` line added to `.env.aws` before that merge is applied by the same restart.
 
 **Apply** (the server window, `ubuntu@ip-...`; only in the quiet gap 21:30 to 23:00 IST, after `/api/jobs/status` shows no long job running; one step at a time):
 ```bash
