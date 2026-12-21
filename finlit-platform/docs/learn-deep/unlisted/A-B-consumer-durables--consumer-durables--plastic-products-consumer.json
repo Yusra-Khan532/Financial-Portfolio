@@ -1,0 +1,223 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--plastic-products-consumer",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "rcplasto",
+   "name": "R C Plasto Tanks and Pipes Private Limited",
+   "cin": null,
+   "basic_industry": "Plastic Products - Consumer",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes roto-moulded and blow-moulded water tanks, PVC and HDPE pipes and fittings and drip irrigation systems at Nagpur, sold under the Plasto brand (CRISIL rating rationale, 18 Oct 2022).",
+   "aliases": [
+    "R C Plasto",
+    "RC Plasto",
+    "Plasto"
+   ],
+   "site": null
+  },
+  {
+   "key": "nationalplasto",
+   "name": "National Plasto Products Private Limited",
+   "cin": null,
+   "basic_industry": "Plastic Products - Consumer",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "With National Plasto Moulding forms the National group, which makes moulded plastic furniture such as tables, chairs and stools, with an established brand in East India (CRISIL rating rationale, 3 Mar 2021).",
+   "aliases": [
+    "National Plasto",
+    "National group"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "rcplasto",
+   "measure": "revenue",
+   "label": "Operating income (standalone)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 884.34,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "Operating income Rs crore 884.34 784.22 Reported profit after tax (PAT) Rs crore 62.29 76.41"
+  },
+  {
+   "company": "rcplasto",
+   "measure": "revenue",
+   "label": "Operating income (standalone)",
+   "period": "FY21",
+   "period_end": "2021-03-31",
+   "value": 784.22,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "Operating income Rs crore 884.34 784.22 Reported profit after tax (PAT) Rs crore 62.29 76.41"
+  },
+  {
+   "company": "rcplasto",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (standalone)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 62.29,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "Operating income Rs crore 884.34 784.22 Reported profit after tax (PAT) Rs crore 62.29 76.41"
+  },
+  {
+   "company": "rcplasto",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (standalone)",
+   "period": "FY21",
+   "period_end": "2021-03-31",
+   "value": 76.41,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "Operating income Rs crore 884.34 784.22 Reported profit after tax (PAT) Rs crore 62.29 76.41"
+  },
+  {
+   "company": "rcplasto",
+   "measure": "operating_margin",
+   "label": "Operating profitability margin",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 11.6,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "RCPL recorded total operating income and operating profitability margin of Rs.884 crore and 11.6% in fiscal 2022 vis-à-vis Rs.784 crore and 14.6%."
+  },
+  {
+   "company": "rcplasto",
+   "measure": "operating_margin",
+   "label": "Operating profitability margin",
+   "period": "FY21",
+   "period_end": "2021-03-31",
+   "value": 14.6,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "RCPL recorded total operating income and operating profitability margin of Rs.884 crore and 11.6% in fiscal 2022 vis-à-vis Rs.784 crore and 14.6%."
+  },
+  {
+   "company": "rcplasto",
+   "measure": "distributors",
+   "label": "Distributors",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 1500,
+   "unit": "distributors",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "The company has a wide network of over 1,500 distributors"
+  },
+  {
+   "company": "rcplasto",
+   "measure": "net_worth",
+   "label": "Net worth",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 292.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "Networth and gearing were Rs 292.0 crore and 0.1 time, respectively, as on March 31, 2022."
+  },
+  {
+   "company": "rcplasto",
+   "measure": "capex",
+   "label": "Capital spending over two fiscals",
+   "period": "FY21-FY22",
+   "period_end": "2022-03-31",
+   "value": 100,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+   "page": null,
+   "quote": "Capex of Rs 100 crore was undertaken during the last two fiscals"
+  },
+  {
+   "company": "nationalplasto",
+   "measure": "revenue",
+   "label": "Operating income (National group, combined)",
+   "period": "FY20",
+   "period_end": "2020-03-31",
+   "value": 145.28,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+   "page": null,
+   "quote": "Operating income Rs crore 145.28 134.66 Reported profit after tax Rs crore 1.25 1.35"
+  },
+  {
+   "company": "nationalplasto",
+   "measure": "revenue",
+   "label": "Operating income (National group, combined)",
+   "period": "FY19",
+   "period_end": "2019-03-31",
+   "value": 134.66,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+   "page": null,
+   "quote": "Operating income Rs crore 145.28 134.66 Reported profit after tax Rs crore 1.25 1.35"
+  },
+  {
+   "company": "nationalplasto",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (National group, combined)",
+   "period": "FY20",
+   "period_end": "2020-03-31",
+   "value": 1.25,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+   "page": null,
+   "quote": "Operating income Rs crore 145.28 134.66 Reported profit after tax Rs crore 1.25 1.35"
+  },
+  {
+   "company": "nationalplasto",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (National group, combined)",
+   "period": "FY19",
+   "period_end": "2019-03-31",
+   "value": 1.35,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+   "page": null,
+   "quote": "Operating income Rs crore 145.28 134.66 Reported profit after tax Rs crore 1.25 1.35"
+  },
+  {
+   "company": "nationalplasto",
+   "measure": "raw_material_share",
+   "label": "Raw material cost as a share of operating income",
+   "period": "FY20",
+   "period_end": "2020-03-31",
+   "value": 70,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+   "page": null,
+   "quote": "Raw material cost accounts for 70% of the operating income"
+  }
+ ]
+}

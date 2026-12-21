@@ -1,0 +1,2212 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-exploration-production",
+ "industry": "Oil",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T09:27:35+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Oil Exploration & Production",
+  "column": "basic_industry",
+  "value": "Oil Exploration & Production",
+  "industry": "Oil",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-exploration-production",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "eogepl",
+    "name": "Essar Oil and Gas Exploration and Production Limited",
+    "cin": null,
+    "basic_industry": "Oil Exploration & Production",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Essar Exploration & Production Limited, Mauritius (wholly owned), the holding company of the E&P assets owned by Essar Global Fund Limited",
+    "what": "Produces coal bed methane (CBM) from its Raniganj block in West Bengal, which brings 99% of its revenue, and also holds the Mehsana block; it sells gas to GAIL under a long-term agreement and is linked to GAIL's Urja Ganga pipeline; incorporated on 10 May 2016.",
+    "aliases": [
+     "EOGEPL",
+     "Essar Oil and Gas",
+     "Essar Oil and Gas Exploration"
+    ],
+    "site": null
+   },
+   {
+    "key": "ovl",
+    "name": "ONGC Videsh Limited",
+    "cin": null,
+    "basic_industry": "Oil Exploration & Production",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Oil and Natural Gas Corporation Limited (listed), 100%, fully consolidated; its results are inside ONGC's consolidated results",
+    "what": "ONGC's fully owned overseas exploration and production arm, with equity stakes in 30 projects across 14 countries.",
+    "aliases": [
+     "OVL",
+     "ONGC Videsh"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "eogepl",
+    "measure": "revenue",
+    "label": "Operating income, standalone, audited (Key financial indicators) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 878.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 5,
+    "quote": "Operating income 851.7 878.4 398.3"
+   },
+   {
+    "company": "eogepl",
+    "measure": "revenue_prev",
+    "label": "Operating income, standalone, audited, a year earlier (read 21 Dec 2026 14:45 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 851.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 5,
+    "quote": "Operating income 851.7 878.4 398.3"
+   },
+   {
+    "company": "eogepl",
+    "measure": "revenue_h1",
+    "label": "Operating income, standalone, provisional, first half of FY26 (read 21 Dec 2026 14:45 IST)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 398.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 5,
+    "quote": "Operating income 851.7 878.4 398.3"
+   },
+   {
+    "company": "eogepl",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, audited (read 21 Dec 2026 14:45 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 245.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 5,
+    "quote": "PAT 315.2 245.2 137.8"
+   },
+   {
+    "company": "eogepl",
+    "measure": "net_profit_prev",
+    "label": "Profit after tax, standalone, audited, a year earlier (read 21 Dec 2026 14:45 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 315.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 5,
+    "quote": "PAT 315.2 245.2 137.8"
+   },
+   {
+    "company": "eogepl",
+    "measure": "net_profit_h1",
+    "label": "Profit after tax, standalone, provisional, first half of FY26 (read 21 Dec 2026 14:45 IST)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 137.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 5,
+    "quote": "PAT 315.2 245.2 137.8"
+   },
+   {
+    "company": "eogepl",
+    "measure": "op_margin",
+    "label": "Operating profit (OPBDIT) as a share of operating income (read 21 Dec 2026 14:45 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 68.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 5,
+    "quote": "OPBDIT/OI 69.5% 68.4% 64.4%"
+   },
+   {
+    "company": "eogepl",
+    "measure": "op_margin_h1",
+    "label": "Operating profit (OPBDIT) as a share of operating income, first half of FY26 (read 21 Dec 2026 14:45 IST)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 64.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 5,
+    "quote": "OPBDIT/OI 69.5% 68.4% 64.4%"
+   },
+   {
+    "company": "eogepl",
+    "measure": "gas_production",
+    "label": "Average gas production (read 21 Dec 2026 14:45 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 0.93,
+    "unit": "million standard cubic metres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 1,
+    "quote": "the company’s average gas production improved to 0.93 mmscmd (Million Metric Standard Cubic Meters per Day) in FY2025 from 0.86 mmscmd in FY2024 and stood at 0.95 mmscmd in H1 FY2026"
+   },
+   {
+    "company": "eogepl",
+    "measure": "gas_production_prev",
+    "label": "Average gas production, a year earlier (read 21 Dec 2026 14:45 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 0.86,
+    "unit": "million standard cubic metres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 1,
+    "quote": "the company’s average gas production improved to 0.93 mmscmd (Million Metric Standard Cubic Meters per Day) in FY2025 from 0.86 mmscmd in FY2024 and stood at 0.95 mmscmd in H1 FY2026"
+   },
+   {
+    "company": "eogepl",
+    "measure": "gas_production_h1",
+    "label": "Average gas production, first half of FY26 (read 21 Dec 2026 14:45 IST)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 0.95,
+    "unit": "million standard cubic metres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 1,
+    "quote": "the company’s average gas production improved to 0.93 mmscmd (Million Metric Standard Cubic Meters per Day) in FY2025 from 0.86 mmscmd in FY2024 and stood at 0.95 mmscmd in H1 FY2026"
+   },
+   {
+    "company": "eogepl",
+    "measure": "gas_production_fy21",
+    "label": "Average gas production, FY21 (read 21 Dec 2026 14:45 IST)",
+    "period": "FY21",
+    "period_end": "2021-03-31",
+    "value": 0.54,
+    "unit": "million standard cubic metres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 3,
+    "quote": "EOGEPL ramp up its average production to 0.93 mmscmd in FY2025 from 0.54 mmscmd in FY2021"
+   },
+   {
+    "company": "eogepl",
+    "measure": "wells_phase1",
+    "label": "Wells commissioned under phase I, till FY2018 (read 21 Dec 2026 14:45 IST)",
+    "period": "FY18",
+    "period_end": "2018-03-31",
+    "value": 348,
+    "unit": "wells",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 3,
+    "quote": "The company had commissioned 348 wells (under phase-I) till FY2018"
+   },
+   {
+    "company": "eogepl",
+    "measure": "wells_new",
+    "label": "Wells commissioned in the ongoing campaign (read 21 Dec 2026 14:45 IST)",
+    "period": "As on 12 Feb 2026",
+    "period_end": "2026-02-12",
+    "value": 106,
+    "unit": "wells",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 3,
+    "quote": "An additional 106 wells have been commissioned as on date as part of its ongoing plan"
+   },
+   {
+    "company": "eogepl",
+    "measure": "wells_planned",
+    "label": "Vertically deviated wells targeted by the end of FY27 (read 21 Dec 2026 14:45 IST)",
+    "period": "FY27",
+    "period_end": "2027-03-31",
+    "value": 94,
+    "unit": "wells",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 2,
+    "quote": "EOGEPL is targeting 94 vertically deviated wells by FY2027-end with an estimated outlay of Rs. 578 crore"
+   },
+   {
+    "company": "eogepl",
+    "measure": "capex_planned",
+    "label": "Estimated outlay on the 94 wells (read 21 Dec 2026 14:45 IST)",
+    "period": "To FY27",
+    "period_end": "2027-03-31",
+    "value": 578,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 2,
+    "quote": "EOGEPL is targeting 94 vertically deviated wells by FY2027-end with an estimated outlay of Rs. 578 crore"
+   },
+   {
+    "company": "eogepl",
+    "measure": "raniganj_share",
+    "label": "Share of revenue from the Raniganj CBM block (read 21 Dec 2026 14:45 IST)",
+    "period": "As on 12 Feb 2026",
+    "period_end": "2026-02-12",
+    "value": 99,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 4,
+    "quote": "At present, 99% of EOGEPL’s revenue is being generated by the Raniganj CBM Block."
+   },
+   {
+    "company": "eogepl",
+    "measure": "cash",
+    "label": "Cash balance (read 21 Dec 2026 14:45 IST)",
+    "period": "As on 30 Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 149.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 2,
+    "quote": "As on November 30, 2025, the company had a cash balance of Rs. 149.5 crore"
+   },
+   {
+    "company": "eogepl",
+    "measure": "gas_target",
+    "label": "Gas output the management expects from Raniganj within 12-15 months (about) (read 21 Dec 2026 14:45 IST)",
+    "period": "As on 12 Feb 2026",
+    "period_end": "2026-02-12",
+    "value": 1.5,
+    "unit": "million standard cubic metres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 1,
+    "quote": "natural gas production from the Raniganj block is expected to rise to ~1.5 mmscmd over the next 12-15 months"
+   },
+   {
+    "company": "eogepl",
+    "measure": "non_gail_premium",
+    "label": "Average premium over the GAIL contract rate on short-term sales (lower end of $3-4) (read 21 Dec 2026 14:45 IST)",
+    "period": "As on 12 Feb 2026",
+    "period_end": "2026-02-12",
+    "value": 3,
+    "unit": "US dollars per mmBtu",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140860",
+    "page": 2,
+    "quote": "the company is able to charge an average $3-4/mmbtu premium over GAIL prices"
+   },
+   {
+    "company": "ovl",
+    "measure": "production",
+    "label": "Oil and gas production (about) (read 21 Dec 2026 14:47 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 10,
+    "unit": "million tonnes of oil equivalent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699",
+    "page": 2,
+    "quote": "OVL’s production has remained broadly stable at ~10 MMTOE in FY2025 and ~7 MMTOE in 9M FY2026"
+   },
+   {
+    "company": "ovl",
+    "measure": "production_9m",
+    "label": "Oil and gas production (about), Apr-Dec 2025 (read 21 Dec 2026 14:47 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 7,
+    "unit": "million tonnes of oil equivalent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699",
+    "page": 2,
+    "quote": "OVL’s production has remained broadly stable at ~10 MMTOE in FY2025 and ~7 MMTOE in 9M FY2026"
+   },
+   {
+    "company": "ovl",
+    "measure": "projects",
+    "label": "Projects in which it holds equity stakes (read 21 Dec 2026 14:47 IST)",
+    "period": "As on 19 Mar 2026",
+    "period_end": "2026-03-19",
+    "value": 30,
+    "unit": "projects",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699",
+    "page": 4,
+    "quote": "Today, OVL has equity stakes in 30 projects across 14 countries"
+   },
+   {
+    "company": "ovl",
+    "measure": "countries",
+    "label": "Countries in which it holds projects (read 21 Dec 2026 14:47 IST)",
+    "period": "As on 19 Mar 2026",
+    "period_end": "2026-03-19",
+    "value": 14,
+    "unit": "countries",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699",
+    "page": 4,
+    "quote": "Today, OVL has equity stakes in 30 projects across 14 countries"
+   },
+   {
+    "company": "ovl",
+    "measure": "parent_stake",
+    "label": "ONGC's holding, fully consolidated (read 21 Dec 2026 14:47 IST)",
+    "period": "As on 19 Mar 2026",
+    "period_end": "2026-03-19",
+    "value": 100,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699",
+    "page": 7,
+    "quote": "ONGC Videsh Limited 100.00% Full consolidation"
+   },
+   {
+    "company": "ovl",
+    "measure": "capex",
+    "label": "Capital expenditure, including investment in joint ventures and subsidiaries (PPAC, provisional) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 5387,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "ONGC Videsh Ltd (OVL) 3,262 5,023 5,387 7,265 5,775"
+   },
+   {
+    "company": "ovl",
+    "measure": "capex_target",
+    "label": "Capital expenditure target (PPAC) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY27",
+    "period_end": "2027-03-31",
+    "value": 7265,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "ONGC Videsh Ltd (OVL) 3,262 5,023 5,387 7,265 5,775"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "crude_production",
+    "label": "Crude oil and condensate produced in India (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 28.0,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Crude oil production in India MMT 28.7 28.0 2.3 2.3 16.5 15.9"
+   },
+   {
+    "measure": "crude_production_prev",
+    "label": "Crude oil and condensate produced in India, a year earlier (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 28.7,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Crude oil production in India MMT 28.7 28.0 2.3 2.3 16.5 15.9"
+   },
+   {
+    "measure": "crude_production_ytd",
+    "label": "Crude oil and condensate produced in India, Apr-Oct 2026 (provisional) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 15.9,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Crude oil production in India MMT 28.7 28.0 2.3 2.3 16.5 15.9"
+   },
+   {
+    "measure": "crude_production_ytd_prev",
+    "label": "Crude oil and condensate produced in India, Apr-Oct 2025 (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 16.5,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Crude oil production in India MMT 28.7 28.0 2.3 2.3 16.5 15.9"
+   },
+   {
+    "measure": "crude_only",
+    "label": "Of which crude oil (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 26.0,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 12,
+    "quote": "Out of Which:,Crude Oil 26.5 26.0 2.2 2.1 15.4 14.9"
+   },
+   {
+    "measure": "condensate",
+    "label": "Of which condensate (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2.0,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 12,
+    "quote": "Condensate 2.2 2.0 0.2 0.1 1.2 1.0"
+   },
+   {
+    "measure": "nomination_production",
+    "label": "Crude and condensate from nomination fields (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 21.2,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 12,
+    "quote": "Nomination 21.9 21.2 1.8 1.8 12.5 12.5"
+   },
+   {
+    "measure": "nelp_production",
+    "label": "Crude and condensate from NELP blocks (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2.94,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 12,
+    "quote": "NELP 2.54 2.94 0.241 0.21 1.79 1.53"
+   },
+   {
+    "measure": "prenelp_production",
+    "label": "Crude and condensate from pre-NELP blocks (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3.7,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 12,
+    "quote": "PRE-NELP 4.2 3.7 0.3 0.3 2.3 1.9"
+   },
+   {
+    "measure": "nomination_share",
+    "label": "Share of October 2026 output from nomination fields (read 21 Dec 2026 14:46 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 78.7,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 5,
+    "quote": "approximately 78.7% of production came from Nomination Fields, 11.8% from Pre-NELP Fields and 9.3% from NELP Fields"
+   },
+   {
+    "measure": "prenelp_share",
+    "label": "Share of October 2026 output from pre-NELP fields (read 21 Dec 2026 14:46 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 11.8,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 5,
+    "quote": "approximately 78.7% of production came from Nomination Fields, 11.8% from Pre-NELP Fields and 9.3% from NELP Fields"
+   },
+   {
+    "measure": "nelp_share",
+    "label": "Share of October 2026 output from NELP fields (read 21 Dec 2026 14:46 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 9.3,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 5,
+    "quote": "approximately 78.7% of production came from Nomination Fields, 11.8% from Pre-NELP Fields and 9.3% from NELP Fields"
+   },
+   {
+    "measure": "gas_production",
+    "label": "Gross natural gas produced in India (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 34776,
+    "unit": "million standard cubic metres",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Gross natural gas production MMSCM 36,113 34,776 2,954 2,738 20,539 19,542"
+   },
+   {
+    "measure": "gas_production_prev",
+    "label": "Gross natural gas produced in India, a year earlier (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 36113,
+    "unit": "million standard cubic metres",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Gross natural gas production MMSCM 36,113 34,776 2,954 2,738 20,539 19,542"
+   },
+   {
+    "measure": "gas_production_ytd",
+    "label": "Gross natural gas produced, Apr-Oct 2026 (provisional) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 19542,
+    "unit": "million standard cubic metres",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Gross natural gas production MMSCM 36,113 34,776 2,954 2,738 20,539 19,542"
+   },
+   {
+    "measure": "gas_production_ytd_prev",
+    "label": "Gross natural gas produced, Apr-Oct 2025 (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 20539,
+    "unit": "million standard cubic metres",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Gross natural gas production MMSCM 36,113 34,776 2,954 2,738 20,539 19,542"
+   },
+   {
+    "measure": "oeg_production",
+    "label": "Oil and oil-equivalent gas produced in India (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 62.7,
+    "unit": "million tonnes of oil equivalent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Oil & Oil Equivalent Gas Production MTOE 64.8 62.7 5.3 5.0 37.1 35.5"
+   },
+   {
+    "measure": "oeg_production_prev",
+    "label": "Oil and oil-equivalent gas produced in India, a year earlier (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 64.8,
+    "unit": "million tonnes of oil equivalent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Oil & Oil Equivalent Gas Production MTOE 64.8 62.7 5.3 5.0 37.1 35.5"
+   },
+   {
+    "measure": "overseas_production",
+    "label": "Oil and gas produced abroad by Indian companies (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 19.2,
+    "unit": "million tonnes of oil equivalent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 12,
+    "quote": "Overseas production (MMTOE) 20.2 19.2 1.6 1.6 11.3 11.1"
+   },
+   {
+    "measure": "import_dependency",
+    "label": "Import dependency of crude oil, consumption basis (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 88.6,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "(on consumption basis) % 88.3 88.6 89.1 88.7 88.4 88.1"
+   },
+   {
+    "measure": "import_dependency_oct",
+    "label": "Import dependency of crude oil, consumption basis (read 21 Dec 2026 14:46 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 88.7,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "(on consumption basis) % 88.3 88.6 89.1 88.7 88.4 88.1"
+   },
+   {
+    "measure": "crude_imports",
+    "label": "Crude oil imports (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 246.6,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Crude oil imports MMT 243.2 246.6 21.0 23.3 142.8 146.6"
+   },
+   {
+    "measure": "brent_oct",
+    "label": "Average Brent crude price (read 21 Dec 2026 14:46 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 124.77,
+    "unit": "US dollars a barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 5,
+    "quote": "The average Brent crude oil price stood at USD 124.77/bbl during October 2026, compared to USD 116.77/bbl in September 2026 and USD 64.75/bbl in October 2025."
+   },
+   {
+    "measure": "brent_oct_prev",
+    "label": "Average Brent crude price, a year earlier (read 21 Dec 2026 14:46 IST)",
+    "period": "Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 64.75,
+    "unit": "US dollars a barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 5,
+    "quote": "The average Brent crude oil price stood at USD 124.77/bbl during October 2026, compared to USD 116.77/bbl in September 2026 and USD 64.75/bbl in October 2025."
+   },
+   {
+    "measure": "basket_fy26",
+    "label": "Indian basket crude price, average (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 70.99,
+    "unit": "US dollars a barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Crude oil (Indian Basket) 78.56 70.99 119.91"
+   },
+   {
+    "measure": "basket_fy25",
+    "label": "Indian basket crude price, average (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 78.56,
+    "unit": "US dollars a barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Crude oil (Indian Basket) 78.56 70.99 119.91"
+   },
+   {
+    "measure": "gas_calc_nov",
+    "label": "Domestic gas calculated price (GCV basis) (read 21 Dec 2026 14:46 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 12.0,
+    "unit": "US dollars per mmBtu",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 36,
+    "quote": "1 Nov 2026- 30 Nov 2026 12.00 7.00"
+   },
+   {
+    "measure": "gas_ceiling_nov",
+    "label": "Domestic gas ceiling price for ONGC and OIL (GCV basis) (read 21 Dec 2026 14:46 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 7.0,
+    "unit": "US dollars per mmBtu",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 36,
+    "quote": "1 Nov 2026- 30 Nov 2026 12.00 7.00"
+   },
+   {
+    "measure": "gas_ceiling_mar26",
+    "label": "Domestic gas ceiling price for ONGC and OIL, March 2026 (read 21 Dec 2026 14:46 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 6.75,
+    "unit": "US dollars per mmBtu",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 36,
+    "quote": "1 Mar 2026- 31 Mar 2026 6.81 6.75"
+   },
+   {
+    "measure": "gas_calc_apr26",
+    "label": "Domestic gas calculated price, April 2026 (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr 2026",
+    "period_end": "2026-04-30",
+    "value": 10.76,
+    "unit": "US dollars per mmBtu",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 36,
+    "quote": "1 Apr 2026- 30 Apr 2026 10.76 7.00"
+   },
+   {
+    "measure": "hpht_ceiling",
+    "label": "HP-HT gas price ceiling, Oct 2026 to Mar 2027 (read 21 Dec 2026 14:46 IST)",
+    "period": "Oct 2026-Mar 2027",
+    "period_end": "2027-03-31",
+    "value": 9.89,
+    "unit": "US dollars per mmBtu",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 36,
+    "quote": "October 2026 - March 2027 9.89"
+   },
+   {
+    "measure": "exchange_fy26",
+    "label": "Rupees to the US dollar, average (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 88.31,
+    "unit": "rupees per US dollar",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Exchange (Rs./$) 84.57 88.31 95.51"
+   },
+   {
+    "measure": "exchange_oct26",
+    "label": "Rupees to the US dollar (read 21 Dec 2026 14:46 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 95.51,
+    "unit": "rupees per US dollar",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Exchange (Rs./$) 84.57 88.31 95.51"
+   },
+   {
+    "measure": "crude_cess",
+    "label": "Cess on crude oil (excise), as PPAC lists it (read 21 Dec 2026 14:46 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 20,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Cess@20%"
+   },
+   {
+    "measure": "pi_share_ongc",
+    "label": "Share of crude and condensate output by participating interest: ONGC (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 71.6,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "ONGC, 71.6"
+   },
+   {
+    "measure": "pi_share_oil",
+    "label": "Share by participating interest: OIL (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 14.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "OIL, 14.5"
+   },
+   {
+    "measure": "pi_share_vedanta",
+    "label": "Share by participating interest: VEDANTA (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 3.8,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "VEDANTA, 3.8"
+   },
+   {
+    "measure": "pi_share_cehl",
+    "label": "Share by participating interest: CEHL (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 3.2,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "CEHL, 3.2"
+   },
+   {
+    "measure": "pi_share_ril",
+    "label": "Share by participating interest: RIL (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 2.4,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "RIL, 2.4"
+   },
+   {
+    "measure": "pi_share_sun",
+    "label": "Share by participating interest: SUN (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 1.8,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "SUN, 1.8"
+   },
+   {
+    "measure": "pi_share_other",
+    "label": "Share by participating interest: Other (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 2.6,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "Other, 2.6"
+   },
+   {
+    "measure": "pi_share_ongc_prev",
+    "label": "Share by participating interest: ONGC, a year earlier (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 73.3,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "ONGC, 73.3"
+   },
+   {
+    "measure": "pi_share_oil_prev",
+    "label": "Share by participating interest: OIL, a year earlier (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 12.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "OIL, 12.0"
+   },
+   {
+    "measure": "pi_share_vedanta_prev",
+    "label": "Share by participating interest: VEDANTA, a year earlier (PNGRB) (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 4.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 13,
+    "quote": "VEDANTA, 4.5"
+   },
+   {
+    "measure": "capex_ongc",
+    "label": "ONGC's capital expenditure (PPAC, provisional) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 34939,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+   },
+   {
+    "measure": "capex_ongc_prev",
+    "label": "ONGC's capital expenditure, a year earlier (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 61110,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+   },
+   {
+    "measure": "capex_ongc_target",
+    "label": "ONGC's capital expenditure target (read 21 Dec 2026 14:46 IST)",
+    "period": "FY27",
+    "period_end": "2027-03-31",
+    "value": 30000,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+   },
+   {
+    "measure": "capex_ongc_ytd",
+    "label": "ONGC's capital expenditure, Apr-Oct 2026 (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 18120,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+   },
+   {
+    "measure": "capex_oil",
+    "label": "Oil India's capital expenditure (PPAC, provisional) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 11623,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "Oil India Ltd (OIL) 5,390 7,624 11,623 8,653 6,718"
+   },
+   {
+    "measure": "capex_oil_prev",
+    "label": "Oil India's capital expenditure, a year earlier (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7624,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "Oil India Ltd (OIL) 5,390 7,624 11,623 8,653 6,718"
+   },
+   {
+    "measure": "capex_oil_target",
+    "label": "Oil India's capital expenditure target (read 21 Dec 2026 14:46 IST)",
+    "period": "FY27",
+    "period_end": "2027-03-31",
+    "value": 8653,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "Oil India Ltd (OIL) 5,390 7,624 11,623 8,653 6,718"
+   },
+   {
+    "measure": "capex_oil_ytd",
+    "label": "Oil India's capital expenditure, Apr-Oct 2026 (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 6718,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 41,
+    "quote": "Oil India Ltd (OIL) 5,390 7,624 11,623 8,653 6,718"
+   },
+   {
+    "measure": "upstream_turnover",
+    "label": "Turnover of PSU upstream and midstream companies (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 290757,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 39,
+    "quote": "Upstream/midstream Companies (PSU) 2,90,757 44,318 93,099 24,196"
+   },
+   {
+    "measure": "upstream_pat",
+    "label": "Profit after tax of PSU upstream and midstream companies (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 44318,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 39,
+    "quote": "Upstream/midstream Companies (PSU) 2,90,757 44,318 93,099 24,196"
+   },
+   {
+    "measure": "upstream_turnover_q1",
+    "label": "Turnover of PSU upstream and midstream companies, Apr-Jun 2026 (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 93099,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 39,
+    "quote": "Upstream/midstream Companies (PSU) 2,90,757 44,318 93,099 24,196"
+   },
+   {
+    "measure": "upstream_pat_q1",
+    "label": "Profit after tax of PSU upstream and midstream companies, Apr-Jun 2026 (read 21 Dec 2026 14:46 IST)",
+    "period": "Apr-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 24196,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 39,
+    "quote": "Upstream/midstream Companies (PSU) 2,90,757 44,318 93,099 24,196"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 6,
+  "companies_100cr_plus": 6,
+  "total_value_cr": 360189,
+  "total_value_text": "3,60,189",
+  "top5_share_pct": 99.3,
+  "top10_share_pct": 100.0,
+  "median_pe": 14.5,
+  "median_pb": 2.0,
+  "median_roe": 12.3,
+  "median_roce": 7.2,
+  "median_operating_margin": 27.3,
+  "median_sales_cagr": 18.2,
+  "median_profit_cagr": 17.0,
+  "median_return_1y": 7.5,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 11.2,
+  "with_pe_ttm": 4,
+  "rose_1y": 3,
+  "fell_1y": 2,
+  "with_return_1y": 5,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 5,
+  "pe_stored_differs": [
+   {
+    "symbol": "ANTELOPUS",
+    "pe_stored": 14.54,
+    "pe_ttm": 14.89,
+    "differs_pct": -2.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 4,
+   "revenue": [
+    167456.6,
+    176680.8,
+    183714.1,
+    218118.9,
+    210421.4
+   ],
+   "net_profit": [
+    12228.3,
+    11247.7,
+    12965.1,
+    15589.2,
+    19128.7
+   ],
+   "revenue_text": [
+    "1,67,457",
+    "1,76,681",
+    "1,83,714",
+    "2,18,119",
+    "2,10,421"
+   ],
+   "net_profit_text": [
+    "12,228",
+    "11,248",
+    "12,965",
+    "15,589",
+    "19,129"
+   ],
+   "revenue_yoy_pct": 25.7,
+   "revenue_qoq_pct": -3.5,
+   "net_profit_yoy_pct": 56.4,
+   "net_profit_qoq_pct": 22.7,
+   "op_margin_pct": [
+    17.2,
+    15.8,
+    15.6,
+    9.8,
+    19.6
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ONGC",
+   "isin": "INE213A01029",
+   "name": "Oil & Natural Gas Corporation Ltd",
+   "market_cap": 273218.51,
+   "pe": 5.53,
+   "pb": 0.68,
+   "roe": 12.35,
+   "roce": 11.72,
+   "dividend_yield": 7.02,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 12.93,
+   "profit_cagr": 20.58,
+   "operating_margin": 10.04,
+   "return_1y": -6.34,
+   "ret_3m": -6.66,
+   "ret_6m": -11.41,
+   "pct_from_high": 29.37,
+   "sector": "Oil Exploration & Production",
+   "market_cap_text": "2,73,219",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Exploration & Production",
+   "ttm_net_profit": 49477.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.52,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 75.9
+  },
+  {
+   "symbol": "OIL",
+   "isin": "INE274J01014",
+   "name": "Oil India Ltd",
+   "market_cap": 69277.22,
+   "pe": 7.57,
+   "pb": 1.09,
+   "roe": 14.43,
+   "roce": 12.89,
+   "dividend_yield": 3.52,
+   "debt_to_equity": 0.63,
+   "sales_cagr": 10.49,
+   "profit_cagr": 13.41,
+   "operating_margin": 31.82,
+   "return_1y": 7.53,
+   "ret_3m": -9.62,
+   "ret_6m": 2.22,
+   "pct_from_high": 19.79,
+   "sector": "Oil Exploration & Production",
+   "market_cap_text": "69,277",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Exploration & Production",
+   "ttm_net_profit": 9233.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.5,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 19.2
+  },
+  {
+   "symbol": "VOGL",
+   "isin": "INE704J01044",
+   "name": "Vedanta Oil & Gas Ltd",
+   "market_cap": 9775.97,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -0.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -35.26,
+   "return_1y": null,
+   "ret_3m": -25.89,
+   "ret_6m": -23.64,
+   "pct_from_high": 47.56,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "9,776",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Exploration & Production",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "HINDOILEXP",
+   "isin": "INE345A01011",
+   "name": "Hindustan Oil Exploration Company Ltd",
+   "market_cap": 2766.53,
+   "pe": 67.85,
+   "pb": 1.98,
+   "roe": 2.92,
+   "roce": 2.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 18.24,
+   "profit_cagr": 3.27,
+   "operating_margin": 33.21,
+   "return_1y": 37.03,
+   "ret_3m": 17.02,
+   "ret_6m": 32.17,
+   "pct_from_high": 13.87,
+   "sector": "Oil Exploration & Production",
+   "market_cap_text": "2,767",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Exploration & Production",
+   "ttm_net_profit": 41.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 67.23,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "ANTELOPUS",
+   "isin": "INE818A01017",
+   "name": "Antelopus Selan Energy Ltd",
+   "market_cap": 2652.58,
+   "pe": 14.54,
+   "pb": 3.37,
+   "roe": 23.21,
+   "roce": 26.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 41.7,
+   "profit_cagr": 70.39,
+   "operating_margin": 57.01,
+   "return_1y": 82.97,
+   "ret_3m": -33.39,
+   "ret_6m": -5.0,
+   "pct_from_high": 41.64,
+   "sector": "Oil Exploration & Production",
+   "market_cap_text": "2,653",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Exploration & Production",
+   "ttm_net_profit": 178.19,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.89,
+   "pe_stored_vs_ttm_pct": -2.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "PRABHA",
+   "isin": "INE0I0M01023",
+   "name": "Prabha Energy Ltd",
+   "market_cap": 2498.33,
+   "pe": 1704.5,
+   "pb": 5.53,
+   "roe": 0.28,
+   "roce": 0.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 54.68,
+   "profit_cagr": null,
+   "operating_margin": 22.86,
+   "return_1y": -3.74,
+   "ret_3m": -26.17,
+   "ret_6m": 9.2,
+   "pct_from_high": 34.89,
+   "sector": "Oil Exploration & Production",
+   "market_cap_text": "2,498",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Exploration & Production",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ONGC",
+   "name": "Oil & Natural Gas Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    157911.1,
+    167422.9,
+    173805.2,
+    204987.4,
+    198263.3
+   ],
+   "operating_profit": [
+    26521.2,
+    25335.3,
+    25356.1,
+    15485.4,
+    37130.2
+   ],
+   "net_profit": [
+    10784.9,
+    10015.8,
+    10819.6,
+    11898.9,
+    16743.5
+   ],
+   "other_income": [
+    3108.0,
+    3307.5,
+    3367.8,
+    2788.6,
+    3195.1
+   ],
+   "total_income": [
+    161019.1,
+    170730.4,
+    177173.0,
+    207775.9,
+    201458.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.6,
+   "revenue_qoq_pct": -3.3,
+   "net_profit_yoy_pct": 55.3,
+   "op_margin_pct": [
+    16.8,
+    15.1,
+    14.6,
+    7.6,
+    18.7
+   ],
+   "revenue_text": [
+    "1,57,911",
+    "1,67,423",
+    "1,73,805",
+    "2,04,987",
+    "1,98,263"
+   ],
+   "net_profit_text": [
+    "10,785",
+    "10,016",
+    "10,820",
+    "11,899",
+    "16,744"
+   ],
+   "other_income_text": [
+    "3,108",
+    "3,308",
+    "3,368",
+    "2,789",
+    "3,195"
+   ],
+   "total_income_text": [
+    "1,61,019",
+    "1,70,730",
+    "1,77,173",
+    "2,07,776",
+    "2,01,458"
+   ],
+   "total_income_yoy_pct": 25.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    531762,
+    684829,
+    643037,
+    663262,
+    662247
+   ],
+   "net_profit_yearly": [
+    45522,
+    35440,
+    49221,
+    36226,
+    41424
+   ],
+   "operating_profit_yearly": [
+    79874,
+    75527,
+    102835,
+    88861,
+    103120
+   ],
+   "op_margin_yearly_pct": [
+    15.0,
+    11.0,
+    16.0,
+    13.4,
+    15.6
+   ],
+   "revenue_cagr_4y_pct": 5.6,
+   "ttm_net_profit": 49477.9,
+   "pe_ttm": 5.52
+  },
+  {
+   "symbol": "OIL",
+   "name": "Oil India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9175.4,
+    9111.4,
+    10012.8,
+    12886.3,
+    11914.8
+   ],
+   "operating_profit": [
+    2303.5,
+    2510.2,
+    3280.9,
+    5792.8,
+    3970.9
+   ],
+   "net_profit": [
+    1428.8,
+    1195.1,
+    2099.6,
+    3629.8,
+    2309.0
+   ],
+   "other_income": [
+    517.2,
+    656.5,
+    501.8,
+    349.8,
+    388.9
+   ],
+   "total_income": [
+    9692.6,
+    9768.0,
+    10514.5,
+    13236.1,
+    12303.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.9,
+   "revenue_qoq_pct": -7.5,
+   "net_profit_yoy_pct": 61.6,
+   "op_margin_pct": [
+    25.1,
+    27.5,
+    32.8,
+    45.0,
+    33.3
+   ],
+   "revenue_text": [
+    "9,175",
+    "9,111",
+    "10,013",
+    "12,886",
+    "11,915"
+   ],
+   "net_profit_text": [
+    "1,429",
+    "1,195",
+    "2,100",
+    "3,630",
+    "2,309"
+   ],
+   "other_income_text": [
+    "517",
+    "657",
+    "502",
+    "350",
+    "389"
+   ],
+   "total_income_text": [
+    "9,693",
+    "9,768",
+    "10,515",
+    "13,236",
+    "12,304"
+   ],
+   "total_income_yoy_pct": 26.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30011,
+    41039,
+    36304,
+    36164,
+    37050
+   ],
+   "net_profit_yearly": [
+    5622,
+    8729,
+    6335,
+    6551,
+    6620
+   ],
+   "operating_profit_yearly": [
+    10500,
+    15268,
+    12504,
+    11216,
+    10446
+   ],
+   "op_margin_yearly_pct": [
+    35.0,
+    37.2,
+    34.4,
+    31.0,
+    28.2
+   ],
+   "revenue_cagr_4y_pct": 5.4,
+   "ttm_net_profit": 9233.51,
+   "pe_ttm": 7.5
+  },
+  {
+   "symbol": "VOGL",
+   "name": "Vedanta Oil & Gas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    67.7,
+    1447.0,
+    1433.0
+   ],
+   "operating_profit": [
+    -31.5,
+    265.0,
+    737.0
+   ],
+   "net_profit": [
+    -49.9,
+    695.0,
+    515.0
+   ],
+   "other_income": [
+    2.9,
+    57.0,
+    55.0
+   ],
+   "total_income": [
+    70.6,
+    1504.0,
+    1488.0
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    366
+   ],
+   "net_profit_yearly": [
+    -191
+   ],
+   "operating_profit_yearly": [
+    -102
+   ],
+   "op_margin_yearly_pct": [
+    -28.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HINDOILEXP",
+   "name": "Hindustan Oil Exploration Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    315.0,
+    75.4,
+    -205.9,
+    114.2,
+    124.2
+   ],
+   "operating_profit": [
+    19.9,
+    24.4,
+    23.7,
+    3.2,
+    30.0
+   ],
+   "net_profit": [
+    2.8,
+    8.3,
+    7.8,
+    6.2,
+    18.9
+   ],
+   "other_income": [
+    2.4,
+    3.7,
+    6.7,
+    20.2,
+    5.2
+   ],
+   "total_income": [
+    317.4,
+    79.1,
+    -199.2,
+    134.3,
+    129.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -60.6,
+   "revenue_qoq_pct": 8.8,
+   "net_profit_yoy_pct": 566.4,
+   "op_margin_pct": [
+    6.3,
+    32.4,
+    -11.5,
+    2.8,
+    24.1
+   ],
+   "revenue_text": [
+    "315",
+    "75",
+    "−206",
+    "114",
+    "124"
+   ],
+   "net_profit_text": [
+    "3",
+    "8",
+    "8",
+    "6",
+    "19"
+   ],
+   "other_income_text": [
+    "2",
+    "4",
+    "7",
+    "20",
+    "5"
+   ],
+   "total_income_text": [
+    "317",
+    "79",
+    "−199",
+    "134",
+    "129"
+   ],
+   "total_income_yoy_pct": -59.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    156,
+    559,
+    749,
+    421,
+    263
+   ],
+   "net_profit_yearly": [
+    20,
+    194,
+    226,
+    147,
+    63
+   ],
+   "operating_profit_yearly": [
+    79,
+    304,
+    299,
+    162,
+    97
+   ],
+   "op_margin_yearly_pct": [
+    50.7,
+    54.5,
+    40.0,
+    38.5,
+    37.0
+   ],
+   "revenue_cagr_4y_pct": 14.0,
+   "ttm_net_profit": 41.15,
+   "pe_ttm": 67.23
+  },
+  {
+   "symbol": "ANTELOPUS",
+   "name": "Antelopus Selan Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    55.1,
+    71.1,
+    102.0,
+    131.0,
+    119.1
+   ],
+   "operating_profit": [
+    29.4,
+    44.7,
+    57.6,
+    92.0,
+    81.9
+   ],
+   "net_profit": [
+    11.8,
+    28.5,
+    38.1,
+    54.3,
+    57.3
+   ],
+   "other_income": [
+    2.3,
+    1.9,
+    1.7,
+    1.2,
+    8.1
+   ],
+   "total_income": [
+    57.5,
+    73.0,
+    103.7,
+    132.2,
+    127.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 116.0,
+   "revenue_qoq_pct": -9.1,
+   "net_profit_yoy_pct": 385.1,
+   "op_margin_pct": [
+    53.4,
+    62.9,
+    56.5,
+    70.2,
+    68.8
+   ],
+   "revenue_text": [
+    "55",
+    "71",
+    "102",
+    "131",
+    "119"
+   ],
+   "net_profit_text": [
+    "12",
+    "28",
+    "38",
+    "54",
+    "57"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "2",
+    "1",
+    "8"
+   ],
+   "total_income_text": [
+    "57",
+    "73",
+    "104",
+    "132",
+    "127"
+   ],
+   "total_income_yoy_pct": 121.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    77,
+    118,
+    166,
+    258,
+    279
+   ],
+   "net_profit_yearly": [
+    10,
+    31,
+    33,
+    74,
+    90
+   ],
+   "operating_profit_yearly": [
+    7,
+    32,
+    39,
+    89,
+    159
+   ],
+   "op_margin_yearly_pct": [
+    9.6,
+    26.7,
+    23.3,
+    34.3,
+    56.9
+   ],
+   "revenue_cagr_4y_pct": 37.8,
+   "ttm_net_profit": 178.19,
+   "pe_ttm": 14.89
+  },
+  {
+   "symbol": "PRABHA",
+   "name": "Prabha Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "6 listed companies, worth ₹3.47 lakh Cr. Revenue rose 26% in Jul–Sep 2026 and profit +56.0%; the median stock trades at 6.7× earnings and is up 0% in a year.",
+     "text": "Companies 6 2 with full data Total market value ₹3.47 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +56.0% 2 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 6.7× Companies with a profit Median 1-year move +0.1% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "High crude prices lifted producers' profits by more than half; Oil India raised output 20% while ONGC's fell 4%.",
+     "text": "5 Nov ONGC : standalone profit ₹15,489 Cr (+57%) on crude realisation i of $92.33 a barrel (+37%); crude output −4%. 12 Nov Oil India : standalone profit ₹2,259 Cr (+116%); crude output 1.021 million tonnes (+20%); realisation $92.24 a barrel. Nov Imports met 88.7% of India's crude needs in October; domestic crude and condensate output was 2.3 million tonnes. PPAC Nov The ceiling on APM gas i stayed at $7.00 per mmBtu, below the formula price of $12.00. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that find and produce crude oil and natural gas in India and abroad.",
+     "text": "ONGC produces about two-thirds of India's crude and much of its gas, and owns refiners HPCL and MRPL, which is why its consolidated revenue is far larger than its own. Oil India produces mainly in Assam and Rajasthan and owns most of Numaligarh Refinery. Both sell crude at world-linked prices but most of their gas at a government-capped price. Who does what Company What it does Oil & Natural Gas Corporation Largest oil and gas producer; owns HPCL and MRPL Oil India Oil and gas producer; owns Numaligarh Refinery"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By owner Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth State producers Oil & Natural Gas Corporation , Oil India ₹3.47 lakh Cr +25.8% ₹19,053 Cr +56.0% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Producer by producer Company Profit, Jul–Sep 2026 Crude output Realisation Reported ONGC ₹15,489 Cr, +57% (standalone) −4% $92.33 a barrel, +37% 5 Nov Oil India ₹2,259 Cr, +116% (standalone); ₹2,521 Cr, +53% (consolidated) 1.021 million tonnes, +20% $92.24 a barrel (from $68.19) 12 Nov Sources: company results, Jul–Sep 2026, on NSE . FinLit's totals use consolidated figures, which include ONGC's refiners."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Imports met 88.7% of India's crude needs in October 2026; domestic output was 2.3 million tonnes.",
+     "text": "Measure Latest Period What it tells you Indian crude basket $119.91 a barrel Oct 2026 average $65.08 a year earlier Crude import dependence 88.7% Oct 2026 Domestic output is small Domestic crude and condensate 2.3 million tonnes Oct 2026 Monthly output APM gas price i $7.00 cap; $12.00 formula Nov 2026 Per mmBtu Gas import dependence 52.8% Oct 2026 LNG share of supply Source: PPAC (Ministry of Petroleum and Natural Gas), data released Nov 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Producers earn the gap between their selling price and production costs; crude is priced at world rates, most gas at a capped price. Operating margin was 19.6% against 17.3%.",
+     "text": "Crude. Realisation i follows world prices, with a discount. Gas. APM gas i is capped at $7.00; gas from new and deep-water fields earns more. Volumes. Old fields decline; new wells and enhanced recovery offset it. Subsidiaries. ONGC's refiners and Oil India's Numaligarh add refining earnings."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an oil producer",
+     "lead": "Realisation and volumes drive profit; read standalone figures to separate production from refining.",
+     "text": "Check What it tells you Realisation i Price received per barrel Crude and gas output Volumes Gas price cap Limit on gas earnings Exploration spending Future output Standalone against consolidated Production versus refining Median P/E here is 6.7×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 2 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 24.1% below its high and moved −8.7% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 0 of 2 11 Dec 2026 Within 10% of 52-week high 0 of 2 11 Dec 2026 Median from 52-week high −24.1% Latest price Median 3-month move −8.7% Weekly closes Value-weighted 3 months −6.7% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can producers keep profits up if crude falls? Profit rose 56% on prices near $120 a barrel in October.",
+     "text": "Supporting Pressuring Crude near $120 ONGC output down 4% Oil India output +20% Gas capped at $7.00 Refining subsidiaries Import dependence above 88% What would answer it: realisations and output in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 25.8% and net profit rose 56.0%. Profit grew at 2 of 2; the median company's sales grew 27.7%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +25.8% ₹2,10,178 Cr combined Operating profit +42.6% Margin 19.6% (was 17.3%) Net profit +56.0% ₹19,053 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Oil & Natural Gas Corporation ₹1,98,263 Cr +25.6% +40.0% 18.7% ₹16,744 Cr +55.2% Oil India ₹11,915 Cr +29.9% +72.4% 33.3% ₹2,309 Cr +61.6% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Oil & Natural Gas Corporation is the largest at ₹2.77 lakh Cr, 80% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Oil & Natural Gas Corporation Largest oil and gas producer 2,77,307 5.6× 12.3% +25.6% −7.6% Oil India Oil and gas producer 69,253 7.7× 14.4% +29.9% +7.8% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 8.3% (+1.18 pts in a year) and domestic institutions 19.1% (−0.75 pts); promoters hold 58.4%.",
+     "text": "Foreign institutions 8.3% +1.18 pts in a year Domestic institutions 19.1% −0.75 pts in a year Promoters 58.4% 0.00 pts in a year Over the year, foreign investors added most at Oil & Natural Gas Corporation (+1.58 pts); domestic institutions added most at Oil India (+1.44 pts). Company Promoter Change Foreign Change Domestic Change Oil & Natural Gas Corporation 58.89% 0.00 pts 8.56% +1.58 pts 18.66% −1.30 pts Oil India 56.66% 0.00 pts 7.14% −0.42 pts 20.67% +1.44 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The government sets the gas price formula and cap and awards exploration blocks.",
+     "text": "Rule What it does Source APM gas price Formula price with a $7.00 ceiling. PPAC Exploration licensing Open acreage bidding rounds. DGH Oil and gas policy Ministry of Petroleum and Natural Gas. MoPNG"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A fall in crude, declining old fields and the gas cap would show first.",
+     "text": "Risk The number that would show it early Crude prices Realisation Field decline Output Gas price cap Gas earnings Windfall taxes Government notifications"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 6 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did ONGC's profit jump? Crude realisation rose 37% to $92.33 a barrel, though its output fell 4%. How dependent is India on imported crude? Imports met 88.7% of needs in October 2026 (PPAC). Why is gas less profitable? Most of it is sold at a government cap of $7.00 per mmBtu."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC : crude, gas and price data, Nov 2026 DGH Company results for Jul–Sep 2026: ONGC, Oil India FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +25.8%, profit +56.0%. Source: FinLit. Prices. ONGC realisation +37%. Source: ONGC. Output. Oil India +20%. Source: Oil India. Imports. 88.7% of crude. Source: PPAC. Valuation. Median P/E 6.7×; median one-year return +0.1%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +25.8%, operating profit +42.6%, net profit +56.0% on a year earlier, across 2 companies; operating margin 19.6% against 17.3%.",
+     "text": "Revenue ₹2,10,178 Cr +25.8% YoY Operating profit ₹41,101 Cr +42.6% YoY Operating margin 19.6% was 17.3% Net profit ₹19,053 Cr +56.0% YoY Profit grew at 2 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −3.5% and operating profit +93.2%. FinLit quarterly results data. Figures cover 2 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 12.3% to 14.4%, median 13.4%; median P/E 6.7×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Oil & Natural Gas Corporation 2,77,307 5.6× 0.70× 3.6× 12.3% 11.7% 0.38 15.6% 12.9% −7.6% Oil India 69,253 7.7× 1.11× 6.0× 14.4% 12.9% 0.63 28.2% 10.5% +7.8% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹6.99 lakh Cr of annual revenue. Oil & Natural Gas Corporation sells the most (95%).",
+     "text": "ONGC is by far the largest producer; Oil India is second; private producers such as Vedanta Oil and Gas and Reliance operate a few large fields. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Oil & Natural Gas Corporation 6,62,247 94.7% 41,424 6.3% 11.7% 12.9% Oil India 37,050 5.3% 6,620 17.9% 12.9% 10.5% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 2 companies with a figure hold more cash than debt; median debt is 0.51× equity. Most stretched: Oil India, with net debt 3.3× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Oil & Natural Gas Corporation 0.38× 1.4× 11.7% 12.3% Oil India 0.63× 3.3× 12.9% 14.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Crude averaged $119.91 in October: prices, output and the gas cap drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Crude prices Realisation $92 a barrel in Jul–Sep Output New wells Oil India +20% Gas pricing Capped earnings $7.00 cap"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Oil India reported a decade-high daily output; ONGC's crude output fell 4%.",
+     "text": "Company What management said When Oil India Highest daily crude output in a decade, 11,300 tonnes on 29 Sep 2026; 42 wells drilled in Apr–Sep. Results, 12 Nov 2026 ONGC Standalone profit ₹15,489 Cr on realisation of $92.33 a barrel. Results, 5 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 6.7×, median P/B 0.91×, median EV/EBITDA 4.8×. Lowest P/B: Oil & Natural Gas Corporation (0.70×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Oil & Natural Gas Corporation 5.6× 0.70× 3.6× 6.92% Oil India 7.7× 1.11× 6.0× 3.53% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 8.3% (+1.18 pts in a year) and domestic institutions 19.1% (−0.75 pts); promoters hold 58.4%.",
+     "text": "Over the year, foreign investors added most at Oil & Natural Gas Corporation (+1.58 pts); domestic institutions added most at Oil India (+1.44 pts). Company Promoter Change Foreign Change Domestic Change Oil & Natural Gas Corporation 58.89% 0.00 pts 8.56% +1.58 pts 18.66% −1.30 pts Oil India 56.66% 0.00 pts 7.14% −0.42 pts 20.67% +1.44 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Oil & Natural Gas Corporation holds 80% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Oil & Natural Gas Corporation 2,77,307 80.0% ₹6,62,247 Cr Oil India 69,253 20.0% ₹37,050 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −8.7%; over a year +0.1%, against −4.5% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Oil & Natural Gas Corporation −5.1% −5.3% −7.6% −28.3% Oil India −2.0% −12.1% +7.8% −19.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Oil & Natural Gas Corporation ₹2,77,307 Cr Largest oil and gas producer; owns HPCL and MRPL Jul–Sep 2026: revenue ₹1,98,263 Cr ( +25.6% ), operating profit ₹37,130 Cr ( +40.0% ), net profit ₹16,744 Cr ( +55.2% ). P/E 5.6×, ROE 12.3%, debt/equity 0.38, 1 year −7.6% . Open the company report Oil India ₹69,253 Cr Oil and gas producer; owns Numaligarh Refinery Jul–Sep 2026: revenue ₹11,915 Cr ( +29.9% ), operating profit ₹3,971 Cr ( +72.4% ), net profit ₹2,309 Cr ( +61.6% ). P/E 7.7×, ROE 14.4%, debt/equity 0.63, 1 year +7.8% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A fall in crude, declining old fields and the gas cap would show first.",
+     "text": "Risk Most exposed Why Crude prices Companies here Realisation Field decline Companies here Output Gas price cap Companies here Gas earnings Windfall taxes Companies here Government notifications"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Crude prices decide earnings; volumes depend on new wells.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Crude High world prices A fall in prices Realisation Gas Demand Price cap Gas output Volumes New wells Old-field decline Monthly output Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: PPAC monthly data; Oct–Dec results by 14 Feb 2027.",
+     "text": "Late Dec 2026 November crude output · PPAC Volumes. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did ONGC's profit jump? Crude realisation rose 37% to $92.33 a barrel, though its output fell 4%. How dependent is India on imported crude? Imports met 88.7% of needs in October 2026 (PPAC). Why is gas less profitable? Most of it is sold at a government cap of $7.00 per mmBtu."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Realisation The price a producer actually gets for each barrel of crude it sells, after discounts. APM gas Domestic gas from older fields, priced by a government formula with a ceiling, and allotted first to households and city gas companies."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources PPAC : crude, gas and price data, Nov 2026 DGH Company results for Jul–Sep 2026: ONGC, Oil India FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

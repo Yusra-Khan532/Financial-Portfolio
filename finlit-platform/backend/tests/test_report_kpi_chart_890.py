@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from finlit.auth.service import Ctx
-from finlit.kpireg import registry as KR
+from finlit.kpireg import registry as KR, service as KS
 from finlit.learn import api as learn_api, charts, figures, loader, tree
 
 PDF = "https://www.bseindia.com/xml-data/corpfiling/AttachLive/{}.pdf"
@@ -95,6 +95,13 @@ async def test_the_bank_report_carries_the_gross_npa_trend_with_its_filing_links
                                        sym, f"Q{2 - i} FY27", end, 1.0 + i / 10, PDF.format(sym + str(i)), date(2026, 10, 18))
             gold = await learn_api.doc_payload(conn, tree.by_id()[BANKS], "full", Ctx(user_id=str(uuid.uuid4()), plan="gold", plan_key="gold"),
                                                record=False)
+            # what the chart code saw, read while the rows are there: a failure then says why the chart is missing instead of "StopIteration"
+            ind, level, nse = KR.find("Banks")
+            table = await KS.industry_table(conn, ind, level, nse, symbols=top)
+            seen = {"quarters": [q["periodEnd"] for q in table.get("quarters") or []],
+                    "cells": {r["symbol"]: [(c["periodEnd"], c.get("value")) for c in (r.get("kpis") or {}).get("gnpa", [])]
+                              for r in table.get("companies") or []},
+                    "direct": await charts.for_doc(conn, None, tree.by_id()[BANKS])}
         finally:        # other tests count the KPI rows and the banks: leave the tables as they were
             await conn.execute("DELETE FROM kpi_rule_values WHERE reader = 'test-a14-890'")
             await conn.execute("DELETE FROM company_classification WHERE symbol = ANY($1::text[])", top)
@@ -103,8 +110,11 @@ async def test_the_bank_report_carries_the_gross_npa_trend_with_its_filing_links
                 await conn.execute(f"INSERT INTO company_classification ({', '.join(cols)}) "   # nosec B608 - the table's own column names
                                    f"VALUES ({', '.join(f'${i + 1}' for i in range(len(cols)))})", *row.values())
             await conn.execute("DELETE FROM doc_figures WHERE doc_id = $1", BANKS)
-    bs = next(s for s in gold["sections"] if s["key"] == "bs")
-    kc = next(c for c in bs.get("charts") or [] if c["id"] == "kpi")
+    bs = next((s for s in gold["sections"] if s["key"] == "bs"), None)
+    assert bs, f"the bank report has no balance-sheet section: {[s['key'] for s in gold['sections']]}"
+    kc = next((c for c in bs.get("charts") or [] if c["id"] == "kpi"), None)
+    assert kc, (f"no KPI chart: section {({k: bs.get(k) for k in ('locked', 'writing', 'held')})}, charts {[c['id'] for c in bs.get('charts') or []]}, "
+                f"notes {bs.get('chart_notes')}, top {top}, registry {seen}")
     assert kc["title"] == "Gross NPA, five quarters" and len(kc["series"]) == len(top)
     assert all(l["href"].endswith("#page=9") for l in kc["links"]) and len(kc["links"]) == len(top)
 
