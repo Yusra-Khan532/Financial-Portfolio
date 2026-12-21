@@ -1613,3 +1613,6 @@ and `shape.competitors` takes a competitor's credit ("via Multibagg", "(Multibag
 keeping the source the competitor named ("UltraTech presentation"). To keep another competitor out, add its domain to `COMPETITOR_DOMAINS` and its
 name to `shape.COMPETITOR_NAMES`. Tests: `backend/tests/test_ask_sources_867.py`.
 
+- One "Sources:" line (the owner's signed-in check, 21 Dec 2026: an answer on TCS's dividends ended with two). `shape.one_sources` merges every
+  "Sources:" line, inline or a list under a bare "Sources:", into one line where the last one stood, each source once and in the order written
+  (split on ";" only, as a source's name can hold commas). Same pass as `clean_links`. Tests: `backend/tests/test_ask_one_sources_867.py`.
