@@ -64,23 +64,6 @@
      "OPaL"
     ],
     "site": null
-   },
-   {
-    "key": "bcpl",
-    "name": "Brahmaputra Cracker and Polymer Limited",
-    "cin": null,
-    "basic_industry": "Petrochemicals",
-    "ownership": [
-     "government",
-     "subsidiary_of_listed_group"
-    ],
-    "parent": "GAIL (India) Limited (70.00%), with Oil India, Numaligarh Refinery and the Government of Assam",
-    "what": "Makes HDPE, LLDPE and polypropylene at a cracker complex in Assam, all of it sold through GAIL under a marketing agreement.",
-    "aliases": [
-     "Brahmaputra Cracker and Polymer",
-     "BCPL"
-    ],
-    "site": null
    }
   ],
   "figures": [
@@ -356,110 +339,6 @@
     "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146473",
     "page": 4,
     "quote": "The capacity utilisation moderated in FY2026 to 84%"
-   },
-   {
-    "company": "bcpl",
-    "measure": "revenue",
-    "label": "Operating income, FY2025 (₹3,579.93 Cr)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 3579.93,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.acuite.in/documents/ratings/revised/27196-RR-20250618.pdf",
-    "page": 6,
-    "quote": "Operating Income Rs. Cr. 3579.93 2979.24"
-   },
-   {
-    "company": "bcpl",
-    "measure": "revenue_prev",
-    "label": "Operating income, FY2024 (₹2,979.24 Cr)",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 2979.24,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.acuite.in/documents/ratings/revised/27196-RR-20250618.pdf",
-    "page": 6,
-    "quote": "Operating Income Rs. Cr. 3579.93 2979.24"
-   },
-   {
-    "company": "bcpl",
-    "measure": "net_profit",
-    "label": "Profit after tax, FY2025 (₹15.64 Cr)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 15.64,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.acuite.in/documents/ratings/revised/27196-RR-20250618.pdf",
-    "page": 6,
-    "quote": "PAT Rs. Cr. 15.64 (160.22)"
-   },
-   {
-    "company": "bcpl",
-    "measure": "net_profit_prev",
-    "label": "Profit after tax, FY2024 (a loss of ₹160.22 Cr)",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": -160.22,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.acuite.in/documents/ratings/revised/27196-RR-20250618.pdf",
-    "page": 6,
-    "quote": "PAT Rs. Cr. 15.64 (160.22)"
-   },
-   {
-    "company": "bcpl",
-    "measure": "ebitda_margin",
-    "label": "EBITDA margin, FY2025 (6.05%)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 6.05,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.acuite.in/documents/ratings/revised/27196-RR-20250618.pdf",
-    "page": 1,
-    "quote": "company which stood at 6.05% in FY25 as against -0.12% in FY24."
-   },
-   {
-    "company": "bcpl",
-    "measure": "capacity_pe",
-    "label": "HDPE and LLDPE capacity (2,20,000 tonnes a year)",
-    "period": "18 Jun 2025",
-    "period_end": "2025-06-18",
-    "value": 220000,
-    "unit": "tonnes a year",
-    "source_kind": "rating_rationale",
-    "link": "https://www.acuite.in/documents/ratings/revised/27196-RR-20250618.pdf",
-    "page": 1,
-    "quote": "Polyethylene (HDPE) and Linear Low Density Polyethylene (LLDPE) with a capacity of 220,000 tonnes per"
-   },
-   {
-    "company": "bcpl",
-    "measure": "capacity_pp",
-    "label": "Polypropylene capacity (60,000 tonnes a year)",
-    "period": "18 Jun 2025",
-    "period_end": "2025-06-18",
-    "value": 60000,
-    "unit": "tonnes a year",
-    "source_kind": "rating_rationale",
-    "link": "https://www.acuite.in/documents/ratings/revised/27196-RR-20250618.pdf",
-    "page": 1,
-    "quote": "annum (TPA) and Poly-Propylene (PP) with a capacity of 60,000 TPA."
-   },
-   {
-    "company": "bcpl",
-    "measure": "gail_stake",
-    "label": "GAIL's shareholding (70.00%)",
-    "period": "18 Jun 2025",
-    "period_end": "2025-06-18",
-    "value": 70.0,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.acuite.in/documents/ratings/revised/27196-RR-20250618.pdf",
-    "page": 1,
-    "quote": "(GoA) with GAIL holding majority stake of 70.00 percent."
    }
   ],
   "status": "ok",
