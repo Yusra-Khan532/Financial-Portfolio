@@ -38,4 +38,7 @@ fi
 # 3. The scheduler, in the foreground: its lines reach `docker compose logs jobs` and /tmp/scheduler.log; the job logs stay in /tmp/job-<name>.log here.
 log "starting the job supervisor, the on-demand report lane and the commodity loop"
 export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
+# Memory headroom (21 Dec 2026): a fixed 128 KB mmap threshold for the supervisor and, through its environment, every job process it starts
+# (finlit/jobs/runner.py passes os.environ on), so a freed large block goes back to the kernel at once (see start.sh for the measurement).
+export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
 exec bash -c "./scheduler.sh 2>&1 | tee -a /tmp/scheduler.log"
