@@ -30,6 +30,17 @@ from test_auth import anon, app, make_admin, signed_in  # noqa: F401
 from test_integration import ingested, store  # noqa: F401
 from test_ask_sectors import TOOLS_SHA256
 
+
+@pytest.fixture(autouse=True)
+def _mcp_admin_gate_open(monkeypatch):
+    """21 Dec 2026: POST /mcp answers administrators only (finlit/mcp/server.py admin_allowed). These tests check the protocol and the tools,
+    so their anonymous test client is let through; the gate itself is tested in test_mcp_admin_only.py."""
+    from finlit.mcp import server as _srv
+
+    async def _yes(request):
+        return True
+    monkeypatch.setattr(_srv, "admin_allowed", _yes)
+
 pg = pytest.mark.integration
 BACKEND = Path(__file__).resolve().parents[1]
 
