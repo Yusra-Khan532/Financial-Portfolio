@@ -103,7 +103,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 97 | odd | `A-I-fast-moving-consumer-goods--personal-products` | Personal Products | industry | 23 | 3,54,978 | deep |
 | 98 | even | `A-I-oil-gas-consumable-fuels--gas` | Gas | industry | 13 | 3,53,311 | deep |
 | 99 | odd | `A-I-metals-mining--metals-minerals-trading` | Metals & Minerals Trading | industry | 14 | 3,50,634 | deep |
-| 100 | even | `A-B-capital-goods--industrial-products--iron-steel-products` | Iron & Steel Products | sub | 155 | 3,48,930 |  |
+| 100 | even | `A-B-capital-goods--industrial-products--iron-steel-products` | Iron & Steel Products | sub | 155 | 3,48,930 | deep |
 | 101 | odd | `A-B-consumer-durables--consumer-durables--paints` | Paints | sub | 10 | 3,30,360 | deep |
 | 102 | even | `A-B-metals-mining--metals-minerals-trading--trading-minerals` | Trading - Minerals | sub | 4 | 3,29,019 |  |
 | 103 | odd | `A-I-capital-goods--agricultural-commercial-construction-vehicles` | Agricultural, Commercial & Construction Vehicles | industry | 16 | 3,27,059 | deep |
