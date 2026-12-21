@@ -105,6 +105,21 @@ def test_no_reads_nothing_found_and_a_large_read_is_bounded():
     assert big.count <= figcheck.MAX_SOURCE_CHARS // 4 + 1 and big.find(1.5, 1) == 0
 
 
+
+def test_a_date_or_a_clock_time_in_a_read_is_never_where_a_figure_is_found():
+    # 21 Dec 2026: the company card stamps the time it was read ("2026-12-21T17:13:08.987918+00:00"); when the seconds read 37.5, the answer's
+    # "37.5%" was "found" in the stamp and its point was not cut (test_with_the_switch_on... failed now and then in CI, by the clock)
+    for stamp in ("2026-12-21T16:37:37.512+00:00", "2026-12-21 16:37:37.5", "16:37:37.51", "11:37:37.5+05:30", "2026-12-21T09:15:00.375Z"):
+        src = figcheck.Sources([("get_company_card", {"symbol": "RELIANCE"}, json.dumps({"asOf": stamp, "pe": 24.6}))])
+        assert src.find(37.5, 1, figcheck.SCALES["%"]) is None, stamp
+        assert src.find(24.6, 1) == 0, stamp                        # the figures beside the stamp are read as before
+    r = figcheck.check(LEAD + POINTS, [("get_company_card", {"symbol": "RELIANCE"},
+                                        json.dumps({"score": 85.4, "parts": {"quality": 90, "risk": 84}, "at": "2026-12-21T17:13:37.5+00:00"}))])
+    assert r["found"] == 3 and r["lines"] == [2]
+    # a figure written beside a date or a ratio is still read ("12.5% on 2026-12-21", "37.5 at 10:15")
+    src = figcheck.Sources([("x", {}, "growth 12.5% on 2026-12-21, price 37.5 at 10:15")])
+    assert src.find(12.5, 1) == 0 and src.find(37.5, 1) == 0
+
 # ------------------------------------------------------------------------------------------------------------------ the check, the cut and the line
 
 ANSWER = ("TCS reads as steady: ROE 41.2% and P/E 18.3x.\n"
