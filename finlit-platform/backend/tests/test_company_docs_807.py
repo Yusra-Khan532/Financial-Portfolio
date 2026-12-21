@@ -30,7 +30,7 @@ async def test_a_run_builds_each_companys_document_as_a_visitor_and_serves_it_pu
     r = await anon.get("/api/company-docs/reliance")
     assert r.status_code == 200 and r.headers["cache-control"] == "public, max-age=3600"
     doc = r.json()
-    assert doc["title"] == "Reliance Industries Ltd" and "## Overview" in doc["text"] and "(RELIANCE)" in doc["text"]   # read as a visitor
+    assert doc["title"] == "Reliance Industries Ltd" and "1. Overview" in doc["text"] and "## " not in doc["text"] and "(RELIANCE)" in doc["text"]   # read as a visitor
     assert doc["audit"]["found"] == doc["audit"]["figures"] and "not investment advice" in doc["disclaimer"]
     assert (await anon.get("/api/company-docs/NODATA1")).status_code == 404                     # no company page: nothing kept, said plainly
     cov = (await anon.get("/api/company-docs")).json()
