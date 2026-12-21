@@ -3,9 +3,9 @@
  "industry": "Chemicals & Petrochemicals",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T13:09:26+00:00",
+ "fetched_at": "2026-12-21T15:38:39+00:00",
  "source": "https://finlitventures.com",
- "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
   "level": "sub",
   "word": "sub-industry",
@@ -28,6 +28,71 @@
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Commodity%20Chemicals answered 404"
+ },
+ "results_not_stored": [
+  {
+   "symbol": "500012",
+   "name": "Andhra Petrochemicals Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "500449",
+   "name": "Hindustan Organic Chemicals Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "506373",
+   "name": "Citurgia Biochemicals Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "524640",
+   "name": "Archit Organosys Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "526231",
+   "name": "Standard Surfactants Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "530477",
+   "name": "Vikram Thermo (India) Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "MANORG",
+   "name": "Mangalam Organics Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "OCCL",
+   "name": "Oriental Carbon & Chemicals Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "OCCLLTD",
+   "name": "OCCL Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "POEL",
+   "name": "Pocl Enterprises Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "TGVSL",
+   "name": "TGV Sraac Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "TUTIALKA",
+   "name": "Tuticorin Alkali Chemicals & Fertilizers Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
  "unlisted": {
   "doc_id": "A-B-chemicals--chemicals-petrochemicals--commodity-chemicals",
   "checked_on": "2026-12-21",
@@ -5043,7 +5108,22 @@
   },
   {
    "symbol": "506373",
-   "error": "HTTPError"
+   "name": "Citurgia Biochemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "TIRUMALCHM",
@@ -5173,7 +5253,22 @@
   },
   {
    "symbol": "TGVSL",
-   "error": "HTTPError"
+   "name": "TGV Sraac Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "ANDHRSUGAR",
@@ -5297,7 +5392,22 @@
   },
   {
    "symbol": "530477",
-   "error": "HTTPError"
+   "name": "Vikram Thermo (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "SRHHYPOLTD",
@@ -5679,7 +5789,22 @@
   },
   {
    "symbol": "OCCLLTD",
-   "error": "HTTPError"
+   "name": "OCCL Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "SADHNANIQ",
@@ -5809,7 +5934,22 @@
   },
   {
    "symbol": "TUTIALKA",
-   "error": "HTTPError"
+   "name": "Tuticorin Alkali Chemicals & Fertilizers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "ALUFLUOR",
