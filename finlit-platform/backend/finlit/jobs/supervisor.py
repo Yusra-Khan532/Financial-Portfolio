@@ -69,6 +69,13 @@ NO_PROMISE_DUE_H = 48.0
 # 21 Dec 2026 (for #881; D16 and the coordinator): inside market hours (schedule.market_open: weekdays 09:15 to 15:30 IST) what members see live,
 # scores-live first of all, never waits on a long job with no promise. There an overdue job (above) still steps aside for a run-alone job, does not
 # take the run-alone turn itself and gives way to a late job, as before; it keeps its starved place, so it takes the next turn once that job has run.
+# 21 Dec 2026 (for #881, the coordinator, from the live /api/jobs/status): quotes (live prices, every minute with a visitor, every 15 minutes
+# for member alerts) did not run from the 09:15 open until past 10:50 IST. At 190 MB it is heavier than the container had free with no job
+# running (168 MB), so it runs alone, and every starved job (own-embed, the world jobs, ath, scores-live) took the run-alone turn before it,
+# one after another; a deploy's move at 10:00 cut its one attempt. Inside market hours (schedule.market_open) a live-price job (interval_market
+# with a slower interval_idle_min: quotes) whose last success is older than that slower interval goes first, before the claim and the starved
+# jobs, and a resumable long job with no promise steps aside for it as for any run-alone job. Once it has run it takes its place by the old
+# rules again, so the other jobs keep their turns between its runs; outside market hours nothing changes.
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -393,6 +400,18 @@ class Supervisor:
         return waited if waited > cls.period_min(job) / 60 + STARVE_GRACE_H else None
 
     @staticmethod
+    def market_stale_min(job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
+        """Minutes since a live-price job (interval_market with an interval_idle_min: quotes) last succeeded, inside market hours, when that is more
+        than its interval_idle_min (no success at all counts as stale); None otherwise, and always None outside market hours. Pure: tested."""
+        if not (job.interval_market and job.interval_idle_min) or not market_open(now):
+            return None
+        since = st.last_success_at if st is not None else None
+        if since is None:
+            return float("inf")
+        waited = (now - since).total_seconds() / 60
+        return waited if waited > job.interval_idle_min else None
+
+    @staticmethod
     def no_promise_overdue(job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
         """Hours since a job that gives way (yields_to_move: no time promise, resumable, long) last completed, when that is more than
         NO_PROMISE_DUE_H (since it was first seen, when it never completed); None otherwise. Counted from the last success, so a run that was
@@ -573,7 +592,9 @@ class Supervisor:
             if w is not None and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites):
                 starved[n] = max(starved.get(n, 0.0), w)
         plan.starved = sorted(starved, key=lambda n: -starved[n])
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+        # for #881: inside market hours a live-price job past its slower interval goes before the claim and the starved jobs (see the note at the top)
+        live = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self.market_stale_min(j, states.get(n), now) is not None}
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
