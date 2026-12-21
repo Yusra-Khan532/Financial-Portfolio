@@ -1,0 +1,535 @@
+{
+ "doc_id": "A-S-diversified",
+ "path": "/learn/sectors/diversified",
+ "title": "Diversified",
+ "level": "sector",
+ "view": "full",
+ "eb": "Sector · Deep report",
+ "sub": "Where India's listed conglomerates and holding companies sit in the market and the economy: the sector's one industry, its Jul–Sep 2026 results, valuation, breadth and owners, and the unlisted holding companies beside it.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-S-diversified.json",
+ "type": "full",
+ "questions": [
+  "Why does the Diversified sector hold only one industry, and what does that mean for its figures?",
+  "Are foreign investors buying or selling the Diversified sector?",
+  "How big are unlisted holding companies such as Tata Sons beside the listed sector?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Godrej Industries is the Godrej group's holding company and a chemicals maker"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "operating businesses earn, subsidiaries pay dividends up to holding companies"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "NSE's basic industry names 16 companies Diversified"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No official count or market total exists for a diversified market (no regulator or industry body publishes one), so the listed and organised share cannot be given"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Value sits in very few hands"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Capital goods output is the closest official figure to demand"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official body publishes a market size for a diversified sector, and FinLit holds no official series for each of its markets; the companies' own sales are shown instead"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit holds no official export or import figures for the sector's many products in this report's data; the commerce ministry's trade data are not yet collected for it"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the sector shows no reliable seasonal pattern"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "FY24 was the sector's last downturn"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit holds no capacity or utilisation figures for the sector's plants, and no official body publishes them for a diversified sector"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Wholesale prices, the official all-commodities measure, were 12.29% higher"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data do not split costs into staff, power and freight for the sector's companies, so these costs cannot be shown; the cost lines come with the companies' filings (plan A2)"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "3M India grew revenue from ₹3,078 Cr to ₹5,090 Cr between FY22 and FY26 while its margin rose"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its operating profit (revenue less operating costs, before interest, depreciation, other income and tax, often called EBITDA) was ₹291.4 Cr"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "Per-unit figures need each business's volumes, which FinLit does not hold for the sector, and the report works out none itself"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "3M India (rising from 12.4% in FY22 to 19.4% in FY26)"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit holds no cash-flow statements for the sector's companies, so cash conversion cannot be shown; the cash-flow lines come with the companies' filings (plan A2)"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit holds no cash-flow statements or announced capital spending for the sector's companies, so capital spending cannot be shown; it comes with the companies' filings (plan A2)"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The median debt to equity across the 10 companies worth ₹100 Cr or more is 0.3"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In Jul–Sep 2026 they took in ₹19,228 Cr of revenue"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "On operating margin, Balmer Lawrie widened most over the year"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit rose on a year earlier at 7 of the 12"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "ICRA's rationale of 19 Feb 2026 on unlisted Bahadur Chand Investments records"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "3M India has no debt, an ROE of 34.3%"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its five-year sales growth of 79.2% a year is the sector's fastest"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "grew faster than the 12 companies together (+31.9%) in Jul–Sep 2026"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "in FY2023-24 it applied to the RBI to surrender its registration as a core investment company"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 71.2% of the sector's shares at 30 Sep 2026"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Bahadur Chand Investments' standalone profit after tax nearly doubled"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition disclosures for the sector's companies; they come with plan A10"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Bahadur Chand Investments converted to a core investment company in October 2016"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "No central scheme page for the sector's businesses was read for this report, and FinLit's pack text names none, so no scheme or amount is given"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "GST and duties differ by product across the sector and no GST schedule was read for this report, so no rate is given"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit holds no global price, demand or peer series for the sector's businesses in this report's data"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit holds no figures on the sector's foreign-currency or interest-rate exposure, and no RBI or FBIL series was read for this report"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "gave a median EV/EBITDA (enterprise value over operating profit) of 8.3×"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median stock was 25.6% below its high"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Over the year promoters added 1.27 points, foreign institutions sold 0.16 points"
+  },
+  "technology": {
+   "status": "no_data",
+   "reason": "The filings and FinLit pack text read for this report describe no change in how the sector's businesses work, so no technology change is reported"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR filings for the sector, and SEBI's BRSR rule page was not read for this report"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "hold more than two-thirds of the sector's value"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "Whether the 12 companies' margin recovers from 10.8%"
+  },
+  "industry_compare": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The sector has one industry, Diversified, which holds all 19 companies"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "of which 10 are worth ₹100 Cr or more"
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Together these four are worth about ₹30 Cr"
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The Diversified sector is one industry of <span class=\"lv\" data-lv=\"a:companies:0\">19</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">96,325</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; its median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.6</span>× and promoters hold 71.2% of its shares, weighted by value.",
+   "body_html": "<div class=\"kd-hl\"><h4>Key highlights</h4><ol class=\"kd-kf\"><li><b>One industry.</b> <span>The sector holds a single industry, Diversified: <span class=\"lv\" data-lv=\"a:companies:0\">19</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">96,325</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, of which 10 are worth ₹100 Cr or more. Source: FinLit data.</span></li><li><b>Concentrated.</b> <span>The five largest companies hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">94.4</span>% of the sector's value and the ten largest <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">99.8</span>%. Source: FinLit data.</span></li><li><b>Results.</b> <span>In Jul–Sep 2026 the 12 companies with five quarters of results raised revenue 31.9% to ₹19,228 Cr and net profit attributable to shareholders 57.6% to ₹1,410 Cr, at an operating margin of 10.8%. Source: FinLit results data.</span></li><li><b>Valuation.</b> <span>The median P/E across the 9 companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.6</span>× and the median P/B 1.4 on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Source: FinLit data.</span></li><li><b>Breadth.</b> <span>Of the 9 companies worth ₹100 Cr or more with a year's price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">5</span> rose over the year and <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> fell; the median move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+1.9</span>%. Source: FinLit data.</span></li><li><b>Owners.</b> <span>Promoters held 71.2% of the shares at 30 Sep 2026, foreign institutions 3.7% and domestic institutions 5.4%, weighted by value. Source: FinLit shareholding data.</span></li><li><b>The unlisted giant.</b> <span>Unlisted Tata Sons reported consolidated revenue of ₹5,92,673.56 Cr in FY2025, several times the listed sector's yearly revenue. Source: Tata Sons, management discussion and analysis for FY2025.</span></li></ol></div><p>Each fact carries its period. Market values, P/E, P/B and returns are refreshed from FinLit's nightly figures; results and the unlisted figures change only when new filings appear.</p>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 243
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sector today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Diversified is a sector of one industry: <span class=\"lv\" data-lv=\"a:companies:0\">19</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">96,325</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, two of which, Godrej Industries and 3M India, hold <span class=\"lv\" data-lv=\"c:GODREJIND:share_of_value_pct:1\">37.1</span>% and <span class=\"lv\" data-lv=\"c:3MINDIA:share_of_value_pct:1\">32.6</span>% of the value.",
+   "body_html": "<p><b>Where the sector sits.</b> FinLit's description of the sector is companies with several unrelated businesses, or holding companies. Business by business, its companies' activities sit beside other sectors. DCM Shriram's chemicals belong with the <a href=\"/learn/sectors/chemicals\">Chemicals</a> sector and its sugar and fertilisers with farm products; 3M India's industrial and safety products sit beside the <a href=\"/learn/sectors/capital-goods\">Capital Goods</a> sector; TTK Healthcare's health and consumer products beside <a href=\"/learn/sectors/healthcare\">Healthcare</a> and <a href=\"/learn/sectors/fast-moving-consumer-goods\">FMCG</a>; Balmer Lawrie's logistics beside <a href=\"/learn/sectors/services\">Services</a> and Godrej Industries' property beside <a href=\"/learn/sectors/realty\">Realty</a>. Those sector reports carry the focused companies' figures; this report shows how the conglomerates that combine them stand together.</p><p><b>The industries compared.</b> The sector has one industry, Diversified, which holds all <span class=\"lv\" data-lv=\"a:companies:0\">19</span> companies and the whole ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">96,325</span> Cr of value, so the comparison between industries that a sector report usually makes is, here, the comparison of the sector with itself. Every sum, median and share in this report is therefore also the industry's; the industry report goes further into each company's segments, quarter detail and balance sheet, and this report keeps to the sector's place in the market and the economy, its valuation, breadth, ownership and flows.</p><p><b>Shape and concentration.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">19</span> listed companies in the sector, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">96,325</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Ten are worth ₹100 Cr or more and nine less. Value sits in very few hands: Godrej Industries holds 37.1%, 3M India 32.6%, DCM Shriram 13.0%, Kama Holdings 7.7% and Aimtron Electronics 4.0%, so the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">94.4</span>% and the largest ten <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">99.8</span>% (prices of 21 Dec 2026). Below ₹100 Cr the companies are tiny: the nine together hold less than 1% of the value (prices of 21 Dec 2026).</p><p><b>Parts and their weights.</b> Inside the one industry, NSE's basic industry names 16 companies Diversified; three (Kama Holdings, Gillanders Arbuthnot and Aspinwall) carry no basic industry in FinLit's table. FinLit's split by the next level down therefore has one row holding every company.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sector's one industry (FinLit data; prices of 21 Dec 2026; results Jul–Sep 2026)</caption><thead><tr><th>Industry</th><th>Companies</th><th>Value (₹ Cr)</th><th>Revenue change, 12 with five quarters</th><th>Profit change</th><th>Median P/E</th></tr></thead><tbody><tr><td>Diversified</td><td class=\"kd-r\">19</td><td class=\"kd-r\">96,325</td><td class=\"kd-r\">+31.9%</td><td class=\"kd-r\">+57.6%</td><td class=\"kd-r\">9.6×</td></tr><tr><td><b>Total</b></td><td class=\"kd-r\"><b>19</b></td><td class=\"kd-r\"><b>96,325</b></td><td class=\"kd-r\"><b>+31.9%</b></td><td class=\"kd-r\"><b>+57.6%</b></td><td class=\"kd-r\"><b>9.6×</b></td></tr></tbody></table></div><p><b>What the businesses do.</b> FinLit's descriptions of 11 Dec 2026: Godrej Industries is the Godrej group's holding company and a chemicals maker; 3M India sells industrial, safety and health products; DCM Shriram makes chlor-alkali, sugar and fertilisers; Kama Holdings is the holding company of SRF; Balmer Lawrie runs logistics, packaging and travel and is state-owned; TTK Healthcare sells health and consumer products. The other companies are much smaller, and for several of them FinLit holds only figures.</p><p><b>Value chain.</b> At the level of the sector, the chain that matters is the money's: operating businesses earn, subsidiaries pay dividends up to holding companies, and holding companies pay their own shareholders or put fresh equity into the group's newer businesses. Tata Sons, the largest unlisted holding company, describes its own place in that chain: more than 90% of its net assets are investments in and loans to Tata companies, and dividends from them are its main inflow.</p><p><b>Organised and unorganised.</b> No official count or market total exists for a diversified market, so the listed share cannot be given. What can be shown is scale: Tata Sons' FY2025 consolidated revenue of ₹5,92,673.56 Cr and Bahadur Chand Investments, a holding company of the Hero group, are unlisted, and both are larger in their groups' terms than most of the listed sector.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sector in the market and the economy</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means here</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">19</td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">One industry</td></tr><tr><td>Market value</td><td class=\"kd-r\">₹96,325 Cr</td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">Two companies hold over two-thirds</td></tr><tr><td>Median P/E (9 companies)</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td class=\"kd-r\">Among the 10 worth ₹100 Cr or more</td></tr><tr><td>Median P/E in FinLit's 11 Dec report</td><td class=\"kd-r\">10.1×</td><td class=\"kd-r\">11 Dec 2026</td><td class=\"kd-r\">Described then as among the lowest in the market</td></tr><tr><td>Manufacturing output (IIP)</td><td class=\"kd-r\">+14.3%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">Factory demand, MoSPI</td></tr><tr><td>Capital goods output</td><td class=\"kd-r\">+22.5%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">Investment demand, MoSPI</td></tr><tr><td>Consumer prices (CPI)</td><td class=\"kd-r\">6.09%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">Household budgets, MoSPI</td></tr><tr><td>Wholesale prices (WPI)</td><td class=\"kd-r\">12.29%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">Input costs, Office of the Economic Adviser</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 542
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Capital goods output rose 22.5% and manufacturing 14.3% in October 2026, while wholesale prices were 12.29% higher; the sector's nine largest companies sold ₹62,674 Cr in FY26.",
+   "body_html": "<p><b>The economy behind the sector.</b> Because the sector's companies sell into so many markets, the economy-wide figures are its best demand gauges. The official figures in FinLit's 11 Dec 2026 report, all for October 2026, point the same way: manufacturing output up 14.3% on a year earlier and capital goods output up 22.5% (MoSPI's index of industrial production), with consumer prices up 6.09% and wholesale prices up 12.29% (MoSPI; Office of the Economic Adviser).</p><p><b>Reading them by business.</b> Capital goods output is the closest official figure to demand for 3M India's industrial products; manufacturing output to DCM Shriram's chemicals and Balmer Lawrie's packaging; consumer prices to TTK Healthcare's health and consumer products and the Godrej group's consumer goods. Wholesale prices cut both ways: they are a cost for every company that buys inputs and a selling price for the commodity businesses. FinLit holds no official series for each segment, so these indicators describe the climate, not a market's size.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Official indicators and the businesses they reach (October 2026)</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Businesses it reaches</th></tr></thead><tbody><tr><td>Manufacturing output (IIP)</td><td class=\"kd-r\">+14.3%</td><td class=\"kd-r\">Chemicals, packaging, industrial products</td></tr><tr><td>Capital goods output (IIP)</td><td class=\"kd-r\">+22.5%</td><td class=\"kd-r\">Industrial and engineering products</td></tr><tr><td>Consumer prices (CPI)</td><td class=\"kd-r\">6.09%</td><td class=\"kd-r\">Household goods, foods, health products</td></tr><tr><td>Wholesale prices (WPI)</td><td class=\"kd-r\">12.29%</td><td class=\"kd-r\">Input costs everywhere; prices of commodity products</td></tr></tbody></table></div><p><b>Market size and growth.</b> There is no official market size for a diversified sector. The sector's own sales are the measure: the nine companies worth ₹100 Cr or more (FinLit's report of 11 Dec 2026) sold ₹62,674 Cr in FY26, and the five largest by sales made 96% of it. Their growth in FinLit's yearly results was steady rather than fast: over the four years to FY26, revenue grew 12.0% a year at Godrej Industries, 13.4% at 3M India, 9.7% at DCM Shriram and 6.2% at Kama Holdings. The median five-year sales growth across the 10 companies worth ₹100 Cr or more is 11.8% a year and the median five-year profit growth 18.1%.</p><p><b>End markets in the latest quarter.</b> The 12 companies with five quarters of results sold 31.9% more in Jul–Sep 2026 than a year earlier. Revenue rose at ten of them; the two that sold less were Gillanders Arbuthnot (−6.3%) and Galactico Corporate Services (−19.5%). The rise was widest at the two holding companies with large consolidated businesses, Godrej Industries (+45.1%) and Kama Holdings (+34.6%).</p><p><b>Five years of sales.</b> The four largest companies by sales have grown at different speeds since FY22. Godrej Industries' revenue rose from ₹14,130 Cr in FY22 to ₹22,237 Cr in FY26, with a dip in FY24; Kama Holdings' from ₹12,502 Cr to ₹15,930 Cr, also with a dip in FY24 (₹13,440 Cr); DCM Shriram's from ₹9,849 Cr to ₹14,264 Cr; and 3M India's from ₹3,078 Cr to ₹5,090 Cr without a down year. Balmer Lawrie's rose from ₹2,055 Cr to ₹2,717 Cr. The sector's sales, in other words, grew through the FY24 downturn at the industrial-products company and paused at the commodity and holding companies.</p><p><b>Capacity.</b> FinLit holds no capacity or utilisation figures for the sector's plants, and no official body publishes them for a diversified sector; the industry report says what the filings read show.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 472
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "DCM Shriram turned ₹4,151 Cr of Jul–Sep 2026 revenue into ₹291.4 Cr of operating profit, a 7.0% margin, and ₹105 Cr of net profit attributable to shareholders; holding companies earn instead from their stakes.",
+   "body_html": "<p><b>Two models in one sector.</b> The sector's companies make money in one of two ways, and most do both. An operating conglomerate earns from its own plants and brands, business by business. A holding company earns from what its companies pay it and from the gains on its stakes. In consolidated accounts the first shows up as operating profit, the second partly as other income and partly as the profits of subsidiaries, less the share that belongs to minority shareholders.</p><h3>Worked example: DCM Shriram, an operating conglomerate</h3><p>In Jul–Sep 2026 DCM Shriram's revenue from operations was ₹4,151 Cr, 20.9% more than a year earlier and 9.7% more than in Apr–Jun 2026. Its operating profit (revenue less operating costs, before interest, depreciation, other income and tax, often called EBITDA) was ₹291.4 Cr, a margin of 7.0%, down from 9.0% a year earlier. Other income added only ₹27 Cr, so almost everything came from operations. After interest, depreciation and tax, net profit attributable to shareholders was ₹105 Cr, 33.7% less than a year earlier's ₹158 Cr: revenue rose by a fifth while profit fell by a third.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>DCM Shriram, five quarters (FinLit results data, ₹ Cr)</caption><thead><tr><th>Quarter</th><th>Revenue</th><th>Operating profit</th><th>Operating margin</th><th>Other income</th><th>Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">3,432</td><td class=\"kd-r\">309.1</td><td class=\"kd-r\">9.0%</td><td class=\"kd-r\">99</td><td class=\"kd-r\">158</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">4,003</td><td class=\"kd-r\">531.6</td><td class=\"kd-r\">13.3%</td><td class=\"kd-r\">29</td><td class=\"kd-r\">212</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">3,373</td><td class=\"kd-r\">353.1</td><td class=\"kd-r\">10.5%</td><td class=\"kd-r\">47</td><td class=\"kd-r\">370</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">3,785</td><td class=\"kd-r\">336.6</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">28</td><td class=\"kd-r\">693</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">4,151</td><td class=\"kd-r\">291.4</td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">27</td><td class=\"kd-r\">105</td></tr></tbody></table></div><h3>The holding model: Tata Sons and Kama Holdings</h3><p>Tata Sons, unlisted, is the plainest description of the holding model: its management discussion for FY2025 says more than 90% of its net assets are investments in and loans to Tata companies, that its main inflow is dividends from them, occasionally added to by sales of investments, and that it owns the Tata brand, which group companies use under a brand agreement. With 323 subsidiaries at 31 Mar 2025, its consolidated revenue was ₹5,92,673.56 Cr and consolidated profit after tax ₹40,985.19 Cr in FY2025. Among listed companies, Kama Holdings is the holding company of SRF; its consolidated revenue of ₹4,942 Cr in Jul–Sep 2026 is SRF's business, and its net profit attributable to shareholders was ₹251 Cr.</p><p><b>Other income as a share of earnings.</b> The two models show in one line of the results. Godrej Industries' other income was ₹1,084 Cr in Jul–Sep 2026 against operating profit of ₹428.5 Cr; at DCM Shriram it was ₹27 Cr against ₹291.4 Cr, and at 3M India ₹11 Cr against ₹223.0 Cr. FinLit's data do not split other income into dividends, interest and gains.</p><p><b>Unit economics.</b> Per-unit figures need each business's volumes, which FinLit does not hold for the sector; the report works out none.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 395
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the sector's 12 companies with five quarters of results earned ₹19,228 Cr of revenue (+31.9%) and ₹1,410 Cr of net profit attributable to shareholders (+57.6%); against Apr–Jun 2026 profit fell 17.4%.",
+   "body_html": "<p><b>The sums.</b> FinLit adds the results of the 12 companies whose five quarters to Jul–Sep 2026 are all in its stored data. In Jul–Sep 2026 they took in ₹19,228 Cr of revenue, against ₹14,580 Cr a year earlier (+31.9%) and ₹17,032 Cr in Apr–Jun 2026 (+12.9%). Their net profit attributable to shareholders was ₹1,410 Cr, against ₹894 Cr a year earlier (+57.6%) and ₹1,706 Cr in Apr–Jun 2026 (−17.4%). The combined operating margin was 10.8%, the lowest of the five quarters.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Sector sums, five quarters (12 companies; FinLit results data)</caption><thead><tr><th>Quarter</th><th>Revenue (₹ Cr)</th><th>Net profit (₹ Cr)</th><th>Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">14,580</td><td class=\"kd-r\">894</td><td class=\"kd-r\">11.0%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">15,213</td><td class=\"kd-r\">667</td><td class=\"kd-r\">14.6%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">18,418</td><td class=\"kd-r\">1,448</td><td class=\"kd-r\">16.2%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">17,032</td><td class=\"kd-r\">1,706</td><td class=\"kd-r\">15.0%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">19,228</td><td class=\"kd-r\">1,410</td><td class=\"kd-r\">10.8%</td></tr></tbody></table></div><p><b>Year on year and quarter on quarter.</b> The year-on-year comparison flatters the quarter: Jul–Sep 2025 was the weakest of the five quarters for both revenue and profit. Against the quarter just before, revenue still rose but profit fell, and the margin dropped from 15.0% to 10.8%. The year-on-year rise in profit rested on a few companies: Godrej Industries' net profit rose from ₹242 Cr to ₹560 Cr and TTK Healthcare's from ₹20 Cr to ₹223 Cr, while DCM Shriram's fell from ₹158 Cr to ₹105 Cr and 3M India's from ₹191 Cr to ₹158 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2025 and Jul–Sep 2026, company by company (FinLit results data, ₹ Cr)</caption><thead><tr><th>Company</th><th>Revenue Jul–Sep 2025</th><th>Revenue Jul–Sep 2026</th><th>Change</th><th>Net profit Jul–Sep 2025</th><th>Net profit Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Godrej Industries</a></td><td class=\"kd-r\">5,032</td><td class=\"kd-r\">7,303</td><td class=\"kd-r\"><span class=\"kd-up\">+45.1%</span></td><td class=\"kd-r\">242</td><td class=\"kd-r\">560</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">3M India</a></td><td class=\"kd-r\">1,266</td><td class=\"kd-r\">1,452</td><td class=\"kd-r\"><span class=\"kd-up\">+14.7%</span></td><td class=\"kd-r\">191</td><td class=\"kd-r\">158</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">DCM Shriram</a></td><td class=\"kd-r\">3,432</td><td class=\"kd-r\">4,151</td><td class=\"kd-r\"><span class=\"kd-up\">+20.9%</span></td><td class=\"kd-r\">158</td><td class=\"kd-r\">105</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Kama Holdings</a></td><td class=\"kd-r\">3,672</td><td class=\"kd-r\">4,942</td><td class=\"kd-r\"><span class=\"kd-up\">+34.6%</span></td><td class=\"kd-r\">197</td><td class=\"kd-r\">251</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Balmer Lawrie &amp; Company</a></td><td class=\"kd-r\">635</td><td class=\"kd-r\">801</td><td class=\"kd-r\"><span class=\"kd-up\">+26.0%</span></td><td class=\"kd-r\">57</td><td class=\"kd-r\">79</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TTKHLTCARE\">TTK Healthcare</a></td><td class=\"kd-r\">204</td><td class=\"kd-r\">233</td><td class=\"kd-r\"><span class=\"kd-up\">+14.6%</span></td><td class=\"kd-r\">20</td><td class=\"kd-r\">223</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/EMPIND\">Empire Industries</a></td><td class=\"kd-r\">180</td><td class=\"kd-r\">194</td><td class=\"kd-r\"><span class=\"kd-up\">+7.4%</span></td><td class=\"kd-r\">12</td><td class=\"kd-r\">18</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GILLANDERS\">Gillanders Arbuthnot &amp; Company</a></td><td class=\"kd-r\">132</td><td class=\"kd-r\">124</td><td class=\"kd-r\"><span class=\"kd-dn\">−6.3%</span></td><td class=\"kd-r\">14</td><td class=\"kd-r\">13</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/523550\">Krypton Industries</a></td><td class=\"kd-r\">12</td><td class=\"kd-r\">15</td><td class=\"kd-r\"><span class=\"kd-up\">+25.3%</span></td><td class=\"kd-r\">1</td><td class=\"kd-r\">1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/542802\">Galactico Corporate Services</a></td><td class=\"kd-r\">9</td><td class=\"kd-r\">7</td><td class=\"kd-r\"><span class=\"kd-dn\">−19.5%</span></td><td class=\"kd-r\">0</td><td class=\"kd-r\">0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/512257\">Swasti Vinayaka Art &amp; Heritage Corporation</a></td><td class=\"kd-r\">4</td><td class=\"kd-r\">5</td><td class=\"kd-r\"><span class=\"kd-up\">+34.1%</span></td><td class=\"kd-r\">1</td><td class=\"kd-r\">1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539224\">Hckk Ventures</a></td><td class=\"kd-r\">0</td><td class=\"kd-r\">0</td><td class=\"kd-r\"><span class=\"kd-dn\">−16.7%</span></td><td class=\"kd-r\">−0</td><td class=\"kd-r\">−0</td></tr></tbody></table></div><p><b>Spread.</b> Net profit rose on a year earlier at 7 of the 12 and fell at 4 by FinLit's count; none reported a loss for the quarter. Revenue rose at ten. Among the companies outside the sums, Aspinwall's latest quarter (Apr–Jun 2026) brought revenue up 25.8% and a ₹1 Cr loss, and Panth Infinity reported ₹211 Cr of revenue in Jul–Sep 2026 against ₹59 Cr in Apr–Jun 2026.</p><p><b>Seasonality.</b> With five quarters and several businesses, the sector shows no reliable seasonal pattern: combined revenue was highest in Jul–Sep 2026 and lowest in Jul–Sep 2025, and the margin peaked in Jan–Mar 2026 at 16.2%. Patterns within single businesses are left to the industry report.</p><p><b>Management's words.</b> FinLit's 11 Dec 2026 report records results but no dated management statements for the sector's companies. ICRA's rationale of 19 Feb 2026 on unlisted Bahadur Chand Investments records that Hero MotoCorp's dividend per share has risen since FY2022, the flow its holding companies live on: the holding model seen from outside the listed sector.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 345
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Godrej Industries (₹35,706 Cr) and 3M India (₹<span class=\"lv\" data-lv=\"c:3MINDIA:market_cap:0g\">31,435</span> Cr) are the sector's leaders by value, ahead of DCM Shriram (₹<span class=\"lv\" data-lv=\"c:DCMSHRIRAM:market_cap:0g\">12,507</span> Cr) and Kama Holdings (₹7,446 Cr), prices of 21 Dec 2026.",
+   "body_html": "<p><b>The ten companies worth ₹100 Cr or more.</b> They hold 99.8% of the sector's value, and the table sets out what an investor sees in the market: size, share of the sector, P/E on the last four quarters' profit attributable to shareholders, dividend yield, debt, and the price moves over three months, six months and a year, with the distance below each stock's 52-week high.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The ten companies worth ₹100 Cr or more (FinLit data; prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th>Value (₹ Cr)</th><th>Share of value</th><th>P/E</th><th>Dividend yield</th><th>Debt / equity</th><th>3 months</th><th>6 months</th><th>Below 52-week high</th><th>1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Godrej Industries</a></td><td class=\"kd-r\">35,706</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODREJIND:share_of_value_pct:1\">37.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODREJIND:pe_ttm:1\">23.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODREJIND:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">5.00</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GODREJIND:ret_3m:1s\">−3.5</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GODREJIND:ret_6m:1s\">−4.4</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GODREJIND:pct_from_high:1\">26.6</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:GODREJIND:return_1y:1s\">+7.1</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">3M India</a></td><td class=\"kd-r\">31,435</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:3MINDIA:share_of_value_pct:1\">32.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:3MINDIA:pe_ttm:1\">57.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:3MINDIA:dividend_yield:2\">1.82</span>%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:3MINDIA:ret_3m:1s\">−17.5</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:3MINDIA:ret_6m:1s\">−15.4</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:3MINDIA:pct_from_high:1\">27.1</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:3MINDIA:return_1y:1s\">−19.6</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">DCM Shriram</a></td><td class=\"kd-r\">12,507</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DCMSHRIRAM:share_of_value_pct:1\">13.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DCMSHRIRAM:pe_ttm:1\">9.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DCMSHRIRAM:dividend_yield:2\">1.44</span>%</td><td class=\"kd-r\">0.22</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:DCMSHRIRAM:ret_3m:1s\">−15.5</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:DCMSHRIRAM:ret_6m:1s\">−19.1</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DCMSHRIRAM:pct_from_high:1\">39.6</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:DCMSHRIRAM:return_1y:1s\">−30.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Kama Holdings</a></td><td class=\"kd-r\">7,446</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KAMAHOLD:share_of_value_pct:1\">7.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KAMAHOLD:pe_ttm:1\">6.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KAMAHOLD:dividend_yield:2\">1.96</span>%</td><td class=\"kd-r\">0.61</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:KAMAHOLD:ret_3m:1s\">+4.2</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:KAMAHOLD:ret_6m:1s\">−9.9</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KAMAHOLD:pct_from_high:1\">23.9</span>%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AIMTRON\">Aimtron Electronics</a></td><td class=\"kd-r\">3,846</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AIMTRON:share_of_value_pct:1\">4.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AIMTRON:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">0.24</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:AIMTRON:ret_3m:1s\">+8.9</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:AIMTRON:ret_6m:1s\">+44.3</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AIMTRON:pct_from_high:1\">11.3</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:AIMTRON:return_1y:1s\">+127.4</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Balmer Lawrie &amp; Company</a></td><td class=\"kd-r\">2,761</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BALMLAWRIE:share_of_value_pct:1\">2.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BALMLAWRIE:pe_ttm:1\">9.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BALMLAWRIE:dividend_yield:2\">5.26</span>%</td><td class=\"kd-r\">0.09</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BALMLAWRIE:ret_3m:1s\">−2.7</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BALMLAWRIE:ret_6m:1s\">−11.2</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BALMLAWRIE:pct_from_high:1\">19.1</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BALMLAWRIE:return_1y:1s\">−5.1</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TTKHLTCARE\">TTK Healthcare</a></td><td class=\"kd-r\">1,464</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TTKHLTCARE:share_of_value_pct:1\">1.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TTKHLTCARE:pe_ttm:1\">5.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TTKHLTCARE:dividend_yield:2\">0.97</span>%</td><td class=\"kd-r\">0.02</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:TTKHLTCARE:ret_3m:1s\">+0.8</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:TTKHLTCARE:ret_6m:1s\">+19.8</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TTKHLTCARE:pct_from_high:1\">17.1</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:TTKHLTCARE:return_1y:1s\">+1.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/EMPIND\">Empire Industries</a></td><td class=\"kd-r\">589</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:EMPIND:share_of_value_pct:1\">0.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:EMPIND:pe_ttm:1\">9.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:EMPIND:dividend_yield:2\">2.54</span>%</td><td class=\"kd-r\">0.48</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:EMPIND:ret_3m:1s\">−6.8</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:EMPIND:ret_6m:1s\">−5.5</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:EMPIND:pct_from_high:1\">20.5</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:EMPIND:return_1y:1s\">+2.4</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GILLANDERS\">Gillanders Arbuthnot &amp; Company</a></td><td class=\"kd-r\">184</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GILLANDERS:share_of_value_pct:1\">0.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GILLANDERS:pe_ttm:1\">11.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GILLANDERS:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">0.59</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GILLANDERS:ret_3m:1s\">−16.4</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GILLANDERS:ret_6m:1s\">−3.0</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GILLANDERS:pct_from_high:1\">33.7</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GILLANDERS:return_1y:1s\">−13.6</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASPINWALL\">Aspinwall &amp; Company</a></td><td class=\"kd-r\">175</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASPINWALL:share_of_value_pct:1\">0.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASPINWALL:pe_ttm:1\">11.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASPINWALL:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">0.38</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ASPINWALL:ret_3m:1s\">−10.9</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ASPINWALL:ret_6m:1s\">−10.9</span>%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASPINWALL:pct_from_high:1\">25.4</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ASPINWALL:return_1y:1s\">+2.5</span>%</span></td></tr></tbody></table></div><p><b>What the leaders have in common, and what not.</b> The two leaders are opposites. 3M India has no debt, an ROE of 34.3% and a P/E of <span class=\"lv\" data-lv=\"c:3MINDIA:pe_ttm:1\">57.7</span>×; Godrej Industries carries debt of 5.0 times equity, an ROE of 12.4% and a P/E of <span class=\"lv\" data-lv=\"c:GODREJIND:pe_ttm:1\">23.9</span>×. Below them, DCM Shriram (9.1×), Balmer Lawrie (9.1×), Kama Holdings (6.5×) and TTK Healthcare (5.3×) trade at a fraction of those multiples (prices of 21 Dec 2026). Balmer Lawrie pays the highest dividend yield, 5.26%; Godrej Industries pays none in FinLit's data.</p><p><b>Market-share moves in value.</b> Over the year Aimtron Electronics' shares <span class=\"lv\" data-lv=\"w:c:AIMTRON:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AIMTRON:return_1y:1\">127.4</span>% and it now holds <span class=\"lv\" data-lv=\"c:AIMTRON:share_of_value_pct:1\">4.0</span>% of the sector's value, the fifth-largest share; DCM Shriram's fell 30.9% and 3M India's 19.7%, losing share, while Godrej Industries' <span class=\"lv\" data-lv=\"w:c:GODREJIND:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:GODREJIND:return_1y:1\">7.1</span>% (prices of 21 Dec 2026). In revenue, Godrej Industries (+45.1%) and Kama Holdings (+34.6%) grew faster than the 12 companies together (+31.9%) in Jul–Sep 2026 and took a larger share of the sector's sales.</p><p><b>The unlisted holding companies.</b> The two largest unlisted players with published figures are holding companies of groups whose listed companies sit in other sectors. They have no market value or P/E, and they are never added to the listed sums.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted holding companies (reported figures, ₹ Cr; sources in the method)</caption><thead><tr><th>Company</th><th>Measure</th><th>Period</th><th>Value</th><th>Source</th></tr></thead><tbody><tr><td>Tata Sons</td><td class=\"kd-r\">Total revenue (consolidated)</td><td class=\"kd-r\">FY2025</td><td class=\"kd-r\">5,92,673.56</td><td class=\"kd-r\">Management discussion and analysis, FY2025</td></tr><tr><td>Tata Sons</td><td class=\"kd-r\">Profit after tax (consolidated)</td><td class=\"kd-r\">FY2025</td><td class=\"kd-r\">40,985.19</td><td class=\"kd-r\">Same</td></tr><tr><td>Tata Sons</td><td class=\"kd-r\">Net worth (consolidated)</td><td class=\"kd-r\">31 Mar 2025</td><td class=\"kd-r\">3,17,881.24</td><td class=\"kd-r\">Same</td></tr><tr><td>Tata Sons</td><td class=\"kd-r\">Gross debt (consolidated)</td><td class=\"kd-r\">31 Mar 2025</td><td class=\"kd-r\">3,46,230.41</td><td class=\"kd-r\">Same</td></tr><tr><td>Bahadur Chand Investments</td><td class=\"kd-r\">Operating income (standalone)</td><td class=\"kd-r\">FY2025</td><td class=\"kd-r\">600.8</td><td class=\"kd-r\">ICRA, 19 Feb 2026</td></tr><tr><td>Bahadur Chand Investments</td><td class=\"kd-r\">Profit after tax (standalone)</td><td class=\"kd-r\">FY2025</td><td class=\"kd-r\">199.5</td><td class=\"kd-r\">ICRA, 19 Feb 2026</td></tr></tbody></table></div><p>Tata Sons' consolidated profit after tax fell from ₹49,000.66 Cr in FY2024 to ₹40,985.19 Cr in FY2025, while its revenue rose 24%. Bahadur Chand Investments' standalone profit after tax nearly doubled, from ₹103.4 Cr in FY2024 to ₹199.5 Cr in FY2025, on operating income of ₹600.8 Cr; with its parent it holds about 34% of Hero MotoCorp, ICRA says.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 329
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The sector's combined operating margin moved between 10.8% and 16.2% over five quarters; across five years Kama Holdings' yearly margin stayed between 18.8% and 25.7% while DCM Shriram's fell from 18.2% to 8.7%.",
+   "body_html": "<p><b>Five quarters of profit.</b> The leaders' net profit attributable to shareholders moved in different directions over the five quarters to Jul–Sep 2026, which is why the sector's sum swings: ₹894 Cr, ₹667 Cr, ₹1,448 Cr, ₹1,706 Cr and ₹1,410 Cr for the 12 companies together.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Net profit of the five largest with quarterly results, five quarters (FinLit results data, ₹ Cr)</caption><thead><tr><th>Company</th><th>Jul–Sep 2025</th><th>Oct–Dec 2025</th><th>Jan–Mar 2026</th><th>Apr–Jun 2026</th><th>Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Godrej Industries</a></td><td class=\"kd-r\">242</td><td class=\"kd-r\">205</td><td class=\"kd-r\">444</td><td class=\"kd-r\">284</td><td class=\"kd-r\">560</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">3M India</a></td><td class=\"kd-r\">191</td><td class=\"kd-r\">−62</td><td class=\"kd-r\">215</td><td class=\"kd-r\">233</td><td class=\"kd-r\">158</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">DCM Shriram</a></td><td class=\"kd-r\">158</td><td class=\"kd-r\">212</td><td class=\"kd-r\">370</td><td class=\"kd-r\">693</td><td class=\"kd-r\">105</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Kama Holdings</a></td><td class=\"kd-r\">197</td><td class=\"kd-r\">218</td><td class=\"kd-r\">294</td><td class=\"kd-r\">384</td><td class=\"kd-r\">251</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Balmer Lawrie &amp; Company</a></td><td class=\"kd-r\">57</td><td class=\"kd-r\">67</td><td class=\"kd-r\">85</td><td class=\"kd-r\">71</td><td class=\"kd-r\">79</td></tr></tbody></table></div><p><b>Who widened and who narrowed.</b> On operating margin, Balmer Lawrie widened most over the year, to 13.2% from 10.6%, and Godrej Industries to 5.9% from 2.7%; 3M India narrowed to 15.4% from 20.2%, DCM Shriram to 7.0% from 9.0% and Kama Holdings to 19.6% from 21.6%. The companies' filings give segment figures but no stated reason for these moves, so none is offered here.</p><h3>Five years of profit</h3><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly net profit attributable to shareholders (FinLit results data, ₹ Cr)</caption><thead><tr><th>Company</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Godrej Industries</a></td><td class=\"kd-r\">654</td><td class=\"kd-r\">975</td><td class=\"kd-r\">60</td><td class=\"kd-r\">981</td><td class=\"kd-r\">1,241</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">3M India</a></td><td class=\"kd-r\">266</td><td class=\"kd-r\">416</td><td class=\"kd-r\">536</td><td class=\"kd-r\">476</td><td class=\"kd-r\">522</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">DCM Shriram</a></td><td class=\"kd-r\">1,067</td><td class=\"kd-r\">911</td><td class=\"kd-r\">447</td><td class=\"kd-r\">604</td><td class=\"kd-r\">853</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Kama Holdings</a></td><td class=\"kd-r\">957</td><td class=\"kd-r\">1,254</td><td class=\"kd-r\">1,539</td><td class=\"kd-r\">632</td><td class=\"kd-r\">931</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Balmer Lawrie &amp; Company</a></td><td class=\"kd-r\">138</td><td class=\"kd-r\">172</td><td class=\"kd-r\">262</td><td class=\"kd-r\">266</td><td class=\"kd-r\">277</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TTKHLTCARE\">TTK Healthcare</a></td><td class=\"kd-r\">42</td><td class=\"kd-r\">640</td><td class=\"kd-r\">63</td><td class=\"kd-r\">82</td><td class=\"kd-r\">66</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/EMPIND\">Empire Industries</a></td><td class=\"kd-r\">24</td><td class=\"kd-r\">36</td><td class=\"kd-r\">37</td><td class=\"kd-r\">34</td><td class=\"kd-r\">52</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GILLANDERS\">Gillanders Arbuthnot &amp; Company</a></td><td class=\"kd-r\">16</td><td class=\"kd-r\">15</td><td class=\"kd-r\">-49</td><td class=\"kd-r\">27</td><td class=\"kd-r\">9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASPINWALL\">Aspinwall &amp; Company</a></td><td class=\"kd-r\">15</td><td class=\"kd-r\">29</td><td class=\"kd-r\">11</td><td class=\"kd-r\">15</td><td class=\"kd-r\">13</td></tr></tbody></table></div><p><b>Margins across five years.</b> On FinLit's yearly results, the sector's leaders fall into three groups. Steady high margins: Kama Holdings (operating margin between 18.8% and 25.7%) and 3M India (rising from 12.4% in FY22 to 19.4% in FY26). Middle and improving: Balmer Lawrie (8.2% to 12.9%), Empire Industries (10.3% to 11.9%). Low or falling: Godrej Industries (between 7.4% and 10.7%), DCM Shriram (18.2% in FY22, 8.7% in FY24, 10.5% in FY26), TTK Healthcare (3.1% to 5.0%), Gillanders and Aspinwall. The median operating margin across the 10 companies worth ₹100 Cr or more is 12.8%.</p><p><b>Input costs.</b> Wholesale prices, the official all-commodities measure, were 12.29% higher in October 2026 than a year earlier (Office of the Economic Adviser). The sector's combined margin was 10.8% in Jul–Sep 2026 against 15.0% in Apr–Jun 2026. FinLit holds no input price series by business, so no single cost is set against the margin here.</p><p><b>Pricing power, as history.</b> The sector's record shows where prices held. 3M India grew revenue from ₹3,078 Cr to ₹5,090 Cr between FY22 and FY26 while its margin rose; DCM Shriram's revenue rose from ₹9,849 Cr to ₹14,264 Cr while its margin fell by almost half at the low point. A conglomerate's pricing power is its businesses' pricing power, and the sector's average hides both.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 327
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median debt to equity across the 10 companies worth ₹100 Cr or more is 0.3; Godrej Industries' 5.0 stands alone, and unlisted Tata Sons' consolidated gross debt was ₹3,46,230.41 Cr on 31 Mar 2025.",
+   "body_html": "<p><b>Debt across the sector.</b> The median debt to equity across the 10 companies worth ₹100 Cr or more is 0.3, and nine of the ten are at 0.61 or below. One company is the exception: Godrej Industries at 5.0, which FinLit's 11 Dec 2026 report put at net debt of 21.4 times a year's operating profit. 3M India has no debt and holds net cash; Balmer Lawrie (0.09) and TTK Healthcare (0.02) are close to none.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance-sheet measures of the ten companies worth ₹100 Cr or more (FinLit data; prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th>Debt / equity</th><th>ROE</th><th>ROCE</th><th>P/B</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Godrej Industries</a></td><td class=\"kd-r\">5.00</td><td class=\"kd-r\">12.4%</td><td class=\"kd-r\">10.3%</td><td class=\"kd-r\">2.99</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">3M India</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">34.3%</td><td class=\"kd-r\">53.2%</td><td class=\"kd-r\">19.96</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">DCM Shriram</a></td><td class=\"kd-r\">0.22</td><td class=\"kd-r\">16.3%</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\">1.55</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Kama Holdings</a></td><td class=\"kd-r\">0.61</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">0.86</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AIMTRON\">Aimtron Electronics</a></td><td class=\"kd-r\">0.24</td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\">29.0%</td><td class=\"kd-r\">15.46</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Balmer Lawrie &amp; Company</a></td><td class=\"kd-r\">0.09</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">14.0%</td><td class=\"kd-r\">1.31</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TTKHLTCARE\">TTK Healthcare</a></td><td class=\"kd-r\">0.02</td><td class=\"kd-r\">20.5%</td><td class=\"kd-r\">25.3%</td><td class=\"kd-r\">1.11</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/EMPIND\">Empire Industries</a></td><td class=\"kd-r\">0.48</td><td class=\"kd-r\">17.4%</td><td class=\"kd-r\">17.8%</td><td class=\"kd-r\">1.68</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GILLANDERS\">Gillanders Arbuthnot &amp; Company</a></td><td class=\"kd-r\">0.59</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">0.68</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASPINWALL\">Aspinwall &amp; Company</a></td><td class=\"kd-r\">0.38</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">0.88</td></tr></tbody></table></div><p><b>Returns on capital.</b> The median ROE across the companies worth ₹100 Cr or more is 15.2% and the median ROCE (operating profit before interest and tax over the capital used) 13.5%. Only 3M India (53.2%), Aimtron Electronics (29.0%), TTK Healthcare (25.3%) and Empire Industries (17.8%) earn a ROCE above 15%; Godrej Industries (10.3%), Aspinwall (10.6%) and Gillanders (9.2%) earn the least among the larger companies.</p><p><b>The unlisted holding companies' balance sheets.</b> Tata Sons' consolidated net worth was ₹3,17,881.24 Cr and its gross debt ₹3,46,230.41 Cr on 31 Mar 2025, its management discussion says; the debt is its group's, including its listed subsidiaries. Bahadur Chand Investments and its parent had net external debt of ₹3,923 Cr on 31 Dec 2025, ICRA's rationale of 19 Feb 2026 says, against a combined stake of about 34% in Hero MotoCorp. ICRA's rationale says a stable dividend stream from Hero MotoCorp aids the holding entities in meeting their debt servicing.</p><p><b>Working capital and capital spending.</b> FinLit holds no cash-flow statements for the sector's companies, so cash conversion and capital spending are not shown at the sector level. The industry's own measure, revenue by business, is read company by company in the industry report.</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 274
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Factory demand (capital goods output +22.5% in October 2026), the two leaders' results, holding-company dividends and group restructuring move the sector; in FY24, its last downturn, Godrej Industries' profit fell to ₹60 Cr.",
+   "body_html": "<h3>The economy's investment cycle</h3><p>Capital goods output rose 22.5% and manufacturing output 14.3% in October 2026 (MoSPI). 3M India's revenue rose from ₹1,266 Cr to ₹1,452 Cr over the last five quarters, and DCM Shriram's rose 20.9% in Jul–Sep 2026. In FY24, DCM Shriram's revenue fell from ₹12,080 Cr to ₹11,431 Cr and its net profit from ₹911 Cr to ₹447 Cr.</p><h3>Two companies set the sector's numbers</h3><p>With 37.1% and 32.6% of the sector's value, Godrej Industries and 3M India decide most of what the sector's value does (prices of 21 Dec 2026). Their results also dominate its sums: Godrej Industries' Jul–Sep 2026 revenue of ₹7,303 Cr was more than a third of the 12 companies' ₹19,228 Cr. A sector this concentrated moves with its leaders, and its medians, taken across only 9 or 10 companies, say little about the market value.</p><h3>Holding companies and dividends</h3><p>For the holding companies, the driver is what their companies pay. Tata Sons says dividends from Tata companies are its primary inflow; ICRA's rationale on Bahadur Chand Investments says Hero MotoCorp accounts for almost all of the holding companies' dividend income. Among listed companies, Kama Holdings' results are SRF's, and its value follows SRF's business: its shares trade at <span class=\"lv\" data-lv=\"c:KAMAHOLD:pb:2\">0.86</span> times book value and <span class=\"lv\" data-lv=\"c:KAMAHOLD:pe_ttm:1\">6.5</span> times profit (prices of 21 Dec 2026), and its revenue rose 34.6% in Jul–Sep 2026.</p><h3>Group restructuring and deals</h3><p>The holding structures change. Tata Sons' management discussion records that in FY2023-24 it applied to the RBI to surrender its registration as a core investment company and continue as an unregistered one, and that the application is under examination. ICRA's rationale of 19 Feb 2026 records that Bahadur Chand Investments became a core investment company in October 2016; in that rationale ICRA upgraded the company's long-term rating. Among the listed companies, FinLit's shareholding data show Godrej Industries' promoters adding 3.32 points over the year to 30 Sep 2026.</p><h3>Conglomerates against focused companies</h3><p>A focused company rises and falls with one market; a conglomerate averages several. The sector's own record shows both the cushion and its cost. In FY24 3M India's net profit rose while DCM Shriram's halved, and Godrej Industries' fell to ₹60 Cr while its revenue barely moved (₹16,740 Cr to ₹16,601 Cr). Over the five years to FY26 the median five-year sales growth of the 10 companies worth ₹100 Cr or more was 11.8% a year. The comparison with each focused sector, its growth, margins and multiples, sits in that sector's own report: chemicals for DCM Shriram's and Godrej's chemicals, capital goods for 3M India's industrial products, healthcare and FMCG for TTK Healthcare's lines, services for Balmer Lawrie's logistics. FinLit does not hold those sectors' figures in this report's data, so this report sets none of them against the conglomerates' own.</p><h3>Past cycles, as history</h3><p>FY24 was the sector's last downturn in FinLit's five years of results. Godrej Industries' net profit fell from ₹975 Cr to ₹60 Cr, DCM Shriram's from ₹911 Cr to ₹447 Cr, and Gillanders lost ₹49 Cr; 3M India's rose from ₹416 Cr to ₹536 Cr. By FY26 the three that fell were back in profit (₹1,241 Cr, ₹853 Cr and ₹9 Cr). In FinLit's figures the falls came at three companies while 3M India's profit rose.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 544
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Tata Sons applied to the RBI in FY2023-24 to give up its core investment company registration, and the application is under examination; the Union Budget on 1 Feb 2027 and Oct–Dec results by 14 Feb 2027 are the next dated events.",
+   "body_html": "<p><b>The sector's own rules.</b> Most rules that touch the sector are its businesses' rules, and the industry report lists those read for it. At the level of the sector, the sources read for this report record two: the RBI's registration of core investment companies, and FinLit's results calendar for every listed company here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dated rules and events for the sector</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th><th>Source</th></tr></thead><tbody><tr><td>RBI registration of core investment companies: Tata Sons' application to surrender its registration</td><td class=\"kd-r\">Applied in FY2023-24; under examination at 31 Mar 2025</td><td class=\"kd-r\">Tata Sons, the largest unlisted holding company</td><td class=\"kd-r\">Tata Sons, management discussion and analysis, FY2025</td></tr><tr><td>Bahadur Chand Investments converted to a core investment company</td><td class=\"kd-r\">October 2016</td><td class=\"kd-r\">The Hero group's holding company</td><td class=\"kd-r\">ICRA rationale, 19 Feb 2026</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">1 Feb 2027</td><td class=\"kd-r\">Taxes and spending for every business in the sector</td><td class=\"kd-r\">FinLit report of 11 Dec 2026</td></tr><tr><td>Quarterly results for Oct–Dec 2026</td><td class=\"kd-r\">By 14 Feb 2027</td><td class=\"kd-r\">Every listed company in the sector</td><td class=\"kd-r\">FinLit results calendar</td></tr></tbody></table></div><p><b>Core investment companies.</b> Tata Sons' management discussion for FY2025 says it is registered with the RBI as one, and that in FY2023-24 it applied to surrender the registration and continue as an unregistered core investment company \"in accordance with the prescribed procedure\"; the application was under examination by the RBI. ICRA's rationale says Bahadur Chand Investments converted to a core investment company in October 2016. No listed company in the sector is described as one in the data read for this report.</p><p><b>Listing rules and state ownership.</b> FinLit's results calendar puts the results for Oct–Dec 2026 due by 14 Feb 2027. Balmer Lawrie is state-owned, FinLit's description says.</p><p><b>Taxes and schemes.</b> GST and duties differ by product across the sector's businesses, and FinLit's 11 Dec 2026 report names the GST Council as the source without a rate; no GST schedule or central scheme page was read for this report, so no rate or amount is given.</p><p><b>Disclosure.</b> FinLit does not yet hold the companies' sustainability (BRSR) filings, so no ESG figure appears here.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 226
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation, breadth and flows",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "On <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.6</span>× across the 9 companies worth ₹100 Cr or more with four quarters of profit and the median P/B 1.4; foreign institutions own 3.7% of the sector, weighted by value.",
+   "body_html": "<p><b>The sector's multiples.</b> On <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> the median P/E across the 9 companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.6</span>×; across the 10 companies worth ₹100 Cr or more the median P/B is 1.4 and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.2</span>%. FinLit's 11 Dec 2026 report, on that day's prices, gave a median EV/EBITDA (enterprise value over operating profit) of 8.3× and described the sector's median P/E, then 10.1×, as among the lowest in the market.</p><p><b>The range behind the median.</b> The median hides a wide range. 3M India trades at <span class=\"lv\" data-lv=\"c:3MINDIA:pe_ttm:1\">57.7</span> times its last four quarters' profit and Godrej Industries at <span class=\"lv\" data-lv=\"c:GODREJIND:pe_ttm:1\">23.9</span> times; every other company worth ₹100 Cr or more with a P/E is between <span class=\"lv\" data-lv=\"c:TTKHLTCARE:pe_ttm:1\">5.3</span> times (TTK Healthcare) and 11.1 times (Gillanders, Aspinwall). Three of those ten trade below book value: Gillanders (P/B 0.68), Kama Holdings (0.86) and Aspinwall (0.88) (prices of 21 Dec 2026). FinLit's 11 Dec report asked whether conglomerates are given a discount for their complexity; the figures above describe the multiples and work out no value for the companies' parts.</p><p><b>Valuation against growth.</b> The median five-year sales growth is 11.8% a year and the median five-year profit growth 18.1% across the companies worth ₹100 Cr or more. 3M India's 57.7× sits on 16.0% sales growth and an ROE of 34.3%; Kama Holdings' 6.5× on 13.5% and 13.1%.</p><p><b>Breadth.</b> Of the 9 companies worth ₹100 Cr or more with a year's price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">5</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> fell over the year, and the median move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+1.9</span>%. Over three months the picture in FinLit's 11 Dec report was weaker: 3 of 9 stocks were above their 50-day average, none traded within 10% of its 52-week high, the median stock was 25.6% below its high and had moved −11.8% in three months, and the value-weighted move was −10.9%.</p><p><b>What the market pays for each kind of company.</b> Set side by side, the multiples follow the business model more than the sector label. The operating conglomerate with the highest returns, 3M India, carries the highest P/E and P/B; the holding company whose results are another company's, Kama Holdings, one of the lowest P/E and a P/B below one; the state-owned Balmer Lawrie a P/E of 9.1× with the highest dividend yield of the larger companies (prices of 21 Dec 2026). The sector median sits among these very different businesses and belongs to none of them.</p><p><b>Ownership and fund flows.</b> Weighted by value across eight companies, promoters held 71.2% of the sector's shares at 30 Sep 2026, foreign institutions 3.7% and domestic institutions 5.4%. Over the year promoters added 1.27 points, foreign institutions sold 0.16 points and domestic institutions bought 0.30 points. The flows were concentrated: at Godrej Industries foreign institutions cut 0.64 points and domestic institutions added 0.92; at TTK Healthcare domestic institutions cut 1.06 points. FinLit holds no NSDL or AMFI flow series for the sector, so the shareholding record is the measure of flows here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shareholding of the six largest with data, 30 Sep 2026 (change in a year, points; FinLit shareholding data)</caption><thead><tr><th>Company</th><th>Promoters</th><th>Change</th><th>Foreign inst.</th><th>Change</th><th>Domestic inst.</th><th>Change</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Godrej Industries</a></td><td class=\"kd-r\">74.63%</td><td class=\"kd-r\">+3.32</td><td class=\"kd-r\">4.48%</td><td class=\"kd-r\">−0.64</td><td class=\"kd-r\">3.69%</td><td class=\"kd-r\">+0.92</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">3M India</a></td><td class=\"kd-r\">75.00%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">3.69%</td><td class=\"kd-r\">+0.26</td><td class=\"kd-r\">7.99%</td><td class=\"kd-r\">−0.13</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">DCM Shriram</a></td><td class=\"kd-r\">66.52%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">3.98%</td><td class=\"kd-r\">+0.01</td><td class=\"kd-r\">8.32%</td><td class=\"kd-r\">+0.07</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Kama Holdings</a></td><td class=\"kd-r\">75.00%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">0.24%</td><td class=\"kd-r\">−0.05</td><td class=\"kd-r\">0.03%</td><td class=\"kd-r\">−0.01</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Balmer Lawrie &amp; Company</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">2.38%</td><td class=\"kd-r\">+0.13</td><td class=\"kd-r\">1.79%</td><td class=\"kd-r\">0.00</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TTKHLTCARE\">TTK Healthcare</a></td><td class=\"kd-r\">74.56%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">1.95%</td><td class=\"kd-r\">+0.05</td><td class=\"kd-r\">0.12%</td><td class=\"kd-r\">−1.06</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 499
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Two companies hold more than two-thirds of the sector's value; the holding structure, Godrej Industries' debt of 5.0 times equity, a 10.8% margin and thin trading in the smallest listings are the risks that follow.",
+   "body_html": "<h3>Concentration in two names</h3><p>Godrej Industries (37.1%) and 3M India (32.6%) hold more than two-thirds of the sector's value (prices of 21 Dec 2026). Any index or fund that tracks the sector tracks those two. 3M India's 19.7% fall over the year shows the effect: the sector's value moved with it while the median company rose. Most exposed: anyone reading the sector's total as a measure of its many small companies.</p><h3>The holding structure</h3><p>A holding company's shareholders own a share of a share. Kama Holdings' revenue is SRF's and trades at <span class=\"lv\" data-lv=\"c:KAMAHOLD:pb:2\">0.86</span> times book (prices of 21 Dec 2026); Godrej Industries' profit depends on its group companies and on other income of ₹1,084 Cr in Jul–Sep 2026 against operating profit of ₹428.5 Cr. The unlisted holding companies show the same dependence from outside: Tata Sons' main inflow is dividends, and ICRA says Hero MotoCorp provides almost all of Bahadur Chand Investments' dividend income. Most exposed: Kama Holdings and Godrej Industries.</p><h3>Debt</h3><p>Godrej Industries' debt of 5.0 times equity, and net debt of 21.4 times a year's operating profit in FinLit's 11 Dec 2026 report, is far from the sector median of 0.3. Bahadur Chand Investments' net external debt of ₹3,923 Cr on 31 Dec 2025 is serviced with the help of Hero MotoCorp's dividends, ICRA's rationale says. Most exposed: Godrej Industries, then Gillanders and Aspinwall, whose net debt was 6.2 and 3.8 times operating profit in the 11 Dec report.</p><h3>Margins and costs</h3><p>The sector's combined operating margin fell to 10.8% in Jul–Sep 2026 from 16.2% in Jan–Mar 2026, with wholesale prices 12.29% higher in October 2026 than a year earlier. Most exposed: DCM Shriram (margin 7.0%, net profit −33.7%), 3M India (margin down in every quarter since Jul–Sep 2025, to 15.4%) and the smaller commodity businesses.</p><h3>Small listings and data gaps</h3><p>Nine of the sector's companies are worth less than ₹100 Cr and together hold less than 1% of its value (prices of 21 Dec 2026). FinLit's price store shows no close for Janus Corporation since 15 Apr 2025, and Majestic Research Services has no price or market value at all. FinLit holds no figures on the sector's exposure to the rupee or interest rates. Most exposed: readers of medians, which are taken only over the companies worth ₹100 Cr or more for this reason.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 387
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Oct–Dec 2026 results by 14 Feb 2027 will show whether the sector's 10.8% margin recovers; the Union Budget on 1 Feb 2027 and October's 22.5% rise in capital goods output get their next readings.",
+   "body_html": "<p>The dates and indicators below will show where the sector stands next. None is a forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch for the sector</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td class=\"kd-r\">Whether the 12 companies' margin recovers from 10.8% and profit from ₹1,410 Cr</td><td class=\"kd-r\">By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">Taxes and spending across chemicals, farm inputs, consumer goods and finance</td><td class=\"kd-r\">1 Feb 2027</td></tr><tr><td>Index of industrial production</td><td class=\"kd-r\">After capital goods +22.5% and manufacturing +14.3% in October 2026</td><td class=\"kd-r\">MoSPI's monthly release</td></tr><tr><td>Wholesale price index</td><td class=\"kd-r\">After 12.29% in October 2026</td><td class=\"kd-r\">Office of the Economic Adviser's monthly release</td></tr><tr><td>Shareholding at 31 Dec 2026</td><td class=\"kd-r\">Whether foreign institutions keep selling (−0.16 points over the year) and domestic institutions buying</td><td class=\"kd-r\">With the companies' December filings</td></tr><tr><td>Tata Sons' core investment company status</td><td class=\"kd-r\">The RBI's decision on its application</td><td class=\"kd-r\">When the RBI decides</td></tr><tr><td>Tata Sons' next annual report</td><td class=\"kd-r\">Its consolidated revenue after ₹5,92,673.56 Cr in FY2025</td><td class=\"kd-r\">When published on its site</td></tr></tbody></table></div><p><b>How to read them together.</b> The sector's value turns on two companies, so their Oct–Dec 2026 results matter more than the sums: 3M India's margin, which has fallen in every quarter since Jul–Sep 2025, and Godrej Industries' other income, which was ₹1,084 Cr in Jul–Sep 2026. The economy-wide figures set the background for the factory businesses. The shareholding filings show whether the flows of the last year continue. For the unlisted holding companies, new figures arrive only with their annual reports and rating rationales, not each quarter: Tata Sons' figures in this report are for FY2025 and Bahadur Chand Investments' for FY2025 and 31 Dec 2025. A reader comparing the listed sector with them should keep the periods apart, as this report does. Insider trades are the other gap: insider and substantial-acquisition disclosures are not yet held by FinLit for the sector.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 158
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Godrej Industries (₹<span class=\"lv\" data-lv=\"c:GODREJIND:market_cap:0g\">35,706</span> Cr) heads the sector's 15 profiled listed companies (prices of 21 Dec 2026); unlisted Tata Sons reported consolidated revenue of ₹5,92,673.56 Cr in FY2025.",
+   "body_html": "<p>The sector's 15 largest listed companies by value (prices of 21 Dec 2026), the four after them, and two unlisted holding companies. Each snapshot reads the company as the market sees it: its weight in the sector, its multiples, its returns and its owners, with its latest quarter. The industry report holds the business-by-business detail.</p><h3>Godrej Industries</h3><p>The sector's largest company at ₹<span class=\"lv\" data-lv=\"c:GODREJIND:market_cap:0g\">35,706</span> Cr and <span class=\"lv\" data-lv=\"c:GODREJIND:share_of_value_pct:1\">37.1</span>% of its value (prices of 21 Dec 2026). Described by FinLit as the Godrej group's holding company and a chemicals maker. P/E <span class=\"lv\" data-lv=\"c:GODREJIND:pe_ttm:1\">23.9</span>×, P/B 2.99, no dividend in FinLit's data; <span class=\"lv\" data-lv=\"w:c:GODREJIND:return_1y:up/down\">up</span> <span class=\"lv\" data-lv=\"c:GODREJIND:return_1y:1\">7.1</span>% over the year but <span class=\"lv\" data-lv=\"c:GODREJIND:pct_from_high:1\">26.6</span>% below its 52-week high. Promoters hold 74.63% and added 3.32 points in the year to 30 Sep 2026; foreign institutions cut 0.64 points. Jul–Sep 2026: revenue ₹7,303 Cr (+45.1%), net profit attributable to shareholders ₹560 Cr (+130.8%). Debt to equity 5.0, the sector's highest. <a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Open the company report</a>.</p><h3>3M India</h3><p>Second at ₹<span class=\"lv\" data-lv=\"c:3MINDIA:market_cap:0g\">31,435</span> Cr, 32.6% of the sector (prices of 21 Dec 2026). Described by FinLit as a seller of industrial, safety and health products. P/E 57.7× and P/B 19.96, the sector's highest; dividend yield 1.82%; down 19.7% over the year and 17.5% over three months (prices of 21 Dec 2026). Promoters hold 75.00%, domestic institutions 7.99%. Jul–Sep 2026: revenue ₹1,452 Cr (+14.7%), net profit ₹158 Cr (−17.2%), operating margin 15.4%. No debt; ROCE 53.2%. <a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">Open the company report</a>.</p><h3>DCM Shriram</h3><p>Third at ₹<span class=\"lv\" data-lv=\"c:DCMSHRIRAM:market_cap:0g\">12,507</span> Cr, 13.0% of the sector (prices of 21 Dec 2026). Described by FinLit as a maker of chlor-alkali, sugar and fertilisers. P/E 9.1×, P/B 1.55, dividend yield 1.44%; down 30.9% over the year, the largest fall among the larger companies, and 39.6% below its 52-week high (prices of 21 Dec 2026). Promoters 66.52%, domestic institutions 8.32%, the largest institutional stake here. Jul–Sep 2026: revenue ₹4,151 Cr (+20.9%), net profit ₹105 Cr (−33.7%). <a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">Open the company report</a>.</p><h3>Kama Holdings</h3><p>Fourth at ₹<span class=\"lv\" data-lv=\"c:KAMAHOLD:market_cap:0g\">7,446</span> Cr, 7.7% of the sector. FinLit describes it as the holding company of SRF, so its consolidated results are SRF's. P/E <span class=\"lv\" data-lv=\"c:KAMAHOLD:pe_ttm:1\">6.5</span>×, P/B 0.86, dividend yield <span class=\"lv\" data-lv=\"c:KAMAHOLD:dividend_yield:2\">1.96</span>%; FinLit holds no one-year price move for it, and it is <span class=\"lv\" data-lv=\"c:KAMAHOLD:pct_from_high:1\">23.9</span>% below its 52-week high. Promoters 75.00%; institutions hold under 0.3%. Jul–Sep 2026: revenue ₹4,942 Cr (+34.6%), net profit attributable to shareholders ₹251 Cr (+27.3%). <a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Open the company report</a>.</p><h3>Aimtron Electronics</h3><p>Fifth at ₹<span class=\"lv\" data-lv=\"c:AIMTRON:market_cap:0g\">3,846</span> Cr, 4.0% of the sector (prices of 21 Dec 2026). Its shares <span class=\"lv\" data-lv=\"w:c:AIMTRON:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AIMTRON:return_1y:1\">127.4</span>% over the year and <span class=\"lv\" data-lv=\"c:AIMTRON:ret_6m:1\">44.3</span>% over six months, and it is <span class=\"lv\" data-lv=\"c:AIMTRON:pct_from_high:1\">11.3</span>% below its 52-week high. FinLit holds only its yearly results (revenue ₹301 Cr and net profit ₹46 Cr in FY26), so it has no four-quarter P/E; P/B 15.46, ROE 25.8%. Its five-year sales growth of 79.2% a year is the sector's fastest. FinLit's descriptions do not say what it makes. <a class=\"kd-lk2\" href=\"/stocks/AIMTRON\">Open the company report</a>.</p><h3>Balmer Lawrie &amp; Company</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:BALMLAWRIE:market_cap:0g\">2,761</span> Cr, <span class=\"lv\" data-lv=\"c:BALMLAWRIE:share_of_value_pct:1\">2.9</span>% of the sector. Described by FinLit as a state-owned logistics, packaging and travel company. P/E 9.1×, P/B 1.31, dividend yield 5.26%, the highest of the larger companies; down 5.1% over the year (prices of 21 Dec 2026). FinLit's shareholding data hold no promoter figure for it; foreign institutions own 2.38%. Jul–Sep 2026: revenue ₹801 Cr (+26.0%), net profit ₹79 Cr (+40.5%), operating margin 13.2%. <a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Open the company report</a>.</p><h3>TTK Healthcare</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:TTKHLTCARE:market_cap:0g\">1,464</span> Cr, <span class=\"lv\" data-lv=\"c:TTKHLTCARE:share_of_value_pct:1\">1.5</span>% of the sector. Described by FinLit as a maker of health and consumer products. P/E 5.3×, the lowest of the larger companies, on a trailing profit that includes ₹223 Cr earned in Jul–Sep 2026 against ₹3.8 Cr of operating profit (prices of 21 Dec 2026). P/B 1.11, ROE 20.5%; <span class=\"lv\" data-lv=\"w:c:TTKHLTCARE:ret_6m:up/down\">up</span> 2.0% over the year and <span class=\"lv\" data-lv=\"c:TTKHLTCARE:ret_6m:1\">19.8</span>% over six months. Promoters 74.56%; domestic institutions cut 1.06 points in the year. <a class=\"kd-lk2\" href=\"/stocks/TTKHLTCARE\">Open the company report</a>.</p><h3>Empire Industries</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:EMPIND:market_cap:0\">589</span> Cr, <span class=\"lv\" data-lv=\"c:EMPIND:share_of_value_pct:1\">0.6</span>% of the sector. FinLit's description names it only as a diversified company. P/E <span class=\"lv\" data-lv=\"c:EMPIND:pe_ttm:1\">9.6</span>×, P/B 1.68, dividend yield <span class=\"lv\" data-lv=\"c:EMPIND:dividend_yield:2\">2.54</span>%; <span class=\"lv\" data-lv=\"w:c:EMPIND:return_1y:up/down\">up</span> <span class=\"lv\" data-lv=\"c:EMPIND:return_1y:1\">2.4</span>% over the year. Five-year profit growth of 31.3% a year is among the sector's fastest. Jul–Sep 2026: revenue ₹194 Cr (+7.4%), net profit ₹18 Cr (+42.8%). <a class=\"kd-lk2\" href=\"/stocks/EMPIND\">Open the company report</a>.</p><h3>Gillanders Arbuthnot &amp; Company</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:GILLANDERS:market_cap:0\">184</span> Cr. P/E 11.1×, P/B 0.68, the lowest of the companies worth ₹100 Cr or more; down 13.6% over the year and 33.7% below its 52-week high (prices of 21 Dec 2026). Promoters 69.05% and no foreign institutions. Jul–Sep 2026: revenue ₹124 Cr (−6.3%), net profit ₹13 Cr (−6.0%). Its five-year sales growth is close to zero. <a class=\"kd-lk2\" href=\"/stocks/GILLANDERS\">Open the company report</a>.</p><h3>Aspinwall &amp; Company</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:ASPINWALL:market_cap:0\">175</span> Cr. P/E <span class=\"lv\" data-lv=\"c:ASPINWALL:pe_ttm:1\">11.1</span>×, P/B 0.88; <span class=\"lv\" data-lv=\"w:c:ASPINWALL:return_1y:up/down\">up</span> <span class=\"lv\" data-lv=\"c:ASPINWALL:return_1y:1\">2.5</span>% over the year. Promoters hold 64.46% and institutions none. Its latest quarter in FinLit's data, Apr–Jun 2026, brought revenue of ₹113 Cr (+25.8%) and a ₹1 Cr loss. The screener's stored P/E differs from the four-quarter P/E by 20.8%, the largest gap in the sector; this report uses only the four-quarter figure. <a class=\"kd-lk2\" href=\"/stocks/ASPINWALL\">Open the company report</a>.</p><h3>Panth Infinity</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:539143:market_cap:0\">67</span> Cr. Its four-quarter profit of ₹161.6 Cr, lifted by ₹120 Cr in Jul–Sep 2026, gives it a P/E of <span class=\"lv\" data-lv=\"c:539143:pe_ttm:1\">0.4</span>× and an ROE of 127.0%, figures far outside the rest of the sector (prices of 21 Dec 2026). Its shares <span class=\"lv\" data-lv=\"w:c:539143:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:539143:return_1y:1\">47.0</span>% over the year and <span class=\"lv\" data-lv=\"c:539143:ret_3m:1\">29.1</span>% over three months. <a class=\"kd-lk2\" href=\"/stocks/539143\">Open the company report</a>.</p><h3>Krypton Industries</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:523550:market_cap:0\">45</span> Cr. P/E <span class=\"lv\" data-lv=\"c:523550:pe_ttm:1\">14.5</span>×, P/B 1.37; <span class=\"lv\" data-lv=\"w:c:523550:return_1y:up/down\">down</span> <span class=\"lv\" data-lv=\"c:523550:return_1y:1\">18.5</span>% over the year. Revenue of ₹15 Cr in Jul–Sep 2026 (+25.3%), with net profit of about ₹1 Cr a quarter for five quarters. <a class=\"kd-lk2\" href=\"/stocks/523550\">Open the company report</a>.</p><h3>Galactico Corporate Services</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:542802:market_cap:0\">32</span> Cr. P/E <span class=\"lv\" data-lv=\"c:542802:pe_ttm:1\">13.9</span>×, P/B 0.82; <span class=\"lv\" data-lv=\"w:c:542802:return_1y:up/down\">down</span> <span class=\"lv\" data-lv=\"c:542802:return_1y:1\">17.1</span>% over the year and <span class=\"lv\" data-lv=\"c:542802:pct_from_high:1\">34.5</span>% below its 52-week high. Revenue of ₹7 Cr in Jul–Sep 2026 (−19.5%). <a class=\"kd-lk2\" href=\"/stocks/542802\">Open the company report</a>.</p><h3>Swasti Vinayaka Art &amp; Heritage Corporation</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:512257:market_cap:0\">26</span> Cr. P/E <span class=\"lv\" data-lv=\"c:512257:pe_ttm:1\">5.0</span>×, P/B 0.80; <span class=\"lv\" data-lv=\"w:c:512257:return_1y:up/down\">down</span> <span class=\"lv\" data-lv=\"c:512257:return_1y:1\">19.5</span>% over the year. Revenue of ₹5 Cr in Jul–Sep 2026 (+34.1%) at a 23.6% operating margin; yearly revenue grew 33.3% a year over four years. <a class=\"kd-lk2\" href=\"/stocks/512257\">Open the company report</a>.</p><h3>Billwin Industries</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:543209:market_cap:0\">13</span> Cr. Only yearly results in FinLit's data (revenue ₹8 Cr in FY26), so no four-quarter P/E; P/B 0.90. Its shares <span class=\"lv\" data-lv=\"w:c:543209:ret_3m:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:543209:ret_3m:1\">54.4</span>% over three months yet stand <span class=\"lv\" data-lv=\"c:543209:pct_from_high:1\">44.9</span>% below their 52-week high. <a class=\"kd-lk2\" href=\"/stocks/543209\">Open the company report</a>.</p><h3>The four after the 15 largest</h3><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Companies after the 15 largest (FinLit data; prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th>Value (₹ Cr)</th><th>P/B</th><th>1 year</th><th>Note</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/542924\">Janus Corporation</a></td><td class=\"kd-r\">12</td><td class=\"kd-r\">0.41</td><td class=\"kd-r\">–</td><td class=\"kd-r\">No close in FinLit's price store since 15 Apr 2025</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539224\">Hckk Ventures</a></td><td class=\"kd-r\">11</td><td class=\"kd-r\">3.36</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:539224:return_1y:1s\">−5.6</span>%</span></td><td class=\"kd-r\">Losses in each of the last five quarters</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/511463\">Alexander Stamps &amp; Coin</a></td><td class=\"kd-r\">7</td><td class=\"kd-r\">0.41</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:511463:return_1y:1s\">−33.4</span>%</span></td><td class=\"kd-r\">Revenue below ₹1 Cr a quarter</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539229\">Majestic Research Services &amp; Solutions</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">No price, market value or results</td></tr></tbody></table></div><p>Together these four are worth about ₹30 Cr. Janus Corporation's last close in FinLit's price store was on 15 Apr 2025 and its results stop at Jan–Mar 2024; Majestic Research Services &amp; Solutions has no price at all. Hckk Ventures trades at <span class=\"lv\" data-lv=\"c:539224:pb:2\">3.36</span> times book despite losses, and Alexander Stamps &amp; Coin <span class=\"lv\" data-lv=\"w:c:511463:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:511463:return_1y:1\">33.4</span>% over the year. They stay in the sector's count of companies until a filing shows they have left the market.</p><h3>Tata Sons (unlisted)</h3><p>The principal investment holding company and promoter of the Tata companies, owner of the Tata brand and registered with the RBI as a core investment company. At 31 Mar 2025 it had 323 subsidiaries; its consolidated revenue was ₹5,92,673.56 Cr in FY2025, up 24%, and its consolidated profit after tax ₹40,985.19 Cr against ₹49,000.66 Cr in FY2024. Consolidated net worth was ₹3,17,881.24 Cr and gross debt ₹3,46,230.41 Cr on 31 Mar 2025. Its listed companies are in other sectors, so none of this is in the sector's sums. <a href=\"https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf\">Tata Sons, management discussion and analysis for FY2025</a>.</p><h3>Bahadur Chand Investments (unlisted)</h3><p>A core investment company and one of the holding companies of the Munjal family's Hero group, about 100% owned by the partnership Brijmohan Lal Om Parkash; together they hold about 34% of Hero MotoCorp and stakes in Hero FinCorp, Hero Future Energies and other group companies. Standalone operating income was ₹600.8 Cr in FY2025 against ₹582.7 Cr, and profit after tax ₹199.5 Cr against ₹103.4 Cr; the holding entities' net external debt was ₹3,923 Cr on 31 Dec 2025. <a href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/141048\">ICRA rationale, 19 Feb 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1360
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "8 answers: the sector's <span class=\"lv\" data-lv=\"a:companies:0\">19</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">96,325</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, its median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.6</span>×, and foreign institutions own 3.7% of it.",
+   "body_html": "<details><summary>What is the Diversified sector?</summary><p>FinLit describes it as companies with several unrelated businesses, or holding companies; it has a single industry, also called Diversified, with <span class=\"lv\" data-lv=\"a:companies:0\">19</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">96,325</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p></details><details><summary>How concentrated is it?</summary><p>Very: Godrej Industries holds 37.1% of the value and 3M India 32.6%, and the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">94.4</span>% (prices of 21 Dec 2026). The nine companies worth under ₹100 Cr hold less than 1% (prices of 21 Dec 2026).</p></details><details><summary>How did the sector's results look in Jul–Sep 2026?</summary><p>The 12 companies with five quarters of results grew revenue 31.9% to ₹19,228 Cr and net profit attributable to shareholders 57.6% to ₹1,410 Cr on a year earlier, but profit fell 17.4% on Apr–Jun 2026 and the margin dropped to 10.8%.</p></details><details><summary>What P/E does the sector trade at?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.6</span>× across the 9 companies worth ₹100 Cr or more with four quarters of profit, and the median P/B 1.4 (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). 3M India's 57.7× and Godrej Industries' 23.9× sit far above the rest (prices of 21 Dec 2026).</p></details><details><summary>Are foreign investors buying the sector?</summary><p>Weighted by value, foreign institutions held 3.7% at 30 Sep 2026, 0.16 points less than a year earlier, while domestic institutions held 5.4% (+0.30 points) and promoters 71.2% (+1.27 points).</p></details><details><summary>How many of the sector's stocks rose this year?</summary><p>Of the 9 companies worth ₹100 Cr or more with a year's price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">5</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> fell; the median move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+1.9</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Aimtron Electronics rose 127.4% and DCM Shriram fell 30.9% (prices of 21 Dec 2026).</p></details><details><summary>Which large diversified companies are not listed?</summary><p>Tata Sons, the Tata group's holding company, reported consolidated revenue of ₹5,92,673.56 Cr in FY2025; Bahadur Chand Investments, a Hero group holding company, reported standalone operating income of ₹600.8 Cr. Neither has a share price.</p></details><details><summary>Where do I find figures for the businesses inside these companies?</summary><p>In the Diversified industry report, which reads each company's segments, and in the focused sector reports such as Chemicals, Capital Goods and Healthcare. FinLit does not work out a sum-of-the-parts value.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 359
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms used in this report, from sector and core investment company to breadth and sum of the parts.",
+   "body_html": "<dl><dt>Sector</dt><dd>NSE's group of related industries; Diversified holds a single industry.</dd><dt>Conglomerate</dt><dd>A company with several unrelated businesses under one owner.</dd><dt>Holding company</dt><dd>A company whose value comes mainly from stakes in other companies.</dd><dt>Core investment company (CIC)</dt><dd>A holding company of its group's investments; Tata Sons says it is registered with the RBI as one, and ICRA says Bahadur Chand Investments became one in October 2016.</dd><dt>Promoter</dt><dd>The founder or controlling group that owns and runs a company.</dd><dt>Market value</dt><dd>Share price times shares outstanding, in ₹ crore.</dd><dt>Price to earnings (P/E)</dt><dd>Market value over the last four quarters' net profit attributable to shareholders.</dd><dt>Price to book (P/B)</dt><dd>Market value over shareholders' funds in the balance sheet.</dd><dt>Dividend yield</dt><dd>A year's dividends as a share of the share price.</dd><dt>Breadth</dt><dd>How many stocks in a group rose or fell over a period.</dd><dt>Enterprise value to EBITDA (EV/EBITDA)</dt><dd>Market value plus net debt, over a year's operating profit.</dd><dt>Sum of the parts</dt><dd>A holding company's value set against the value of the stakes it owns; FinLit works none out.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 179
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit data for the sector's <span class=\"lv\" data-lv=\"a:companies:0\">19</span> companies to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; official figures from MoSPI and the Office of the Economic Adviser; the unlisted holding companies from Tata Sons' own report and an ICRA rationale.",
+   "body_html": "<p><b>What the figures cover.</b> The sector is the <span class=\"lv\" data-lv=\"a:companies:0\">19</span> listed companies FinLit's classification table places in Diversified (NSE Indices' classification of July 2023). It has one industry, also Diversified, with the same companies; the industry report reads their businesses one by one, and the macro sector report above holds them too. Market values, ratios and price moves are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Medians and the counts of stocks that rose or fell cover the 10 companies worth ₹100 Cr or more, each over those with the figure.</p><p><b>P/E.</b> Every P/E here is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026; from continuing operations where a quarter had a material gain or loss from discontinued operations). The median P/E of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.6</span>× is over the 9 companies worth ₹100 Cr or more with four quarters of profit in FinLit's stored results; the screener's stored P/E is not used.</p><p><b>Results.</b> Quarterly and yearly results are FinLit results data, consolidated where the company reports consolidated figures. Revenue is revenue from operations; other income is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax. <b>Net profit</b> is the consolidated net profit attributable to shareholders, after minority interests: the basis EPS is quoted on. The quarterly sums cover the 12 companies with five quarters to Jul–Sep 2026. No company in the sector is inside another's results (Kama Holdings is the holding company of SRF, and SRF is not in this sector), so nothing is left out of the sums.</p><p><b>Figures from FinLit's report of 11 Dec 2026.</b> FY26 revenue shares, net debt to EBITDA, EV/EBITDA, the three-month breadth figures, shareholding at 30 Sep 2026, the company descriptions and the official figures for October 2026 come from FinLit's analyst-written report of that date, on that day's prices.</p><p><b>Listings that may no longer trade.</b> FinLit's price store shows Janus Corporation (542924) with no close since 15 Apr 2025; Majestic Research Services &amp; Solutions (539229) has no price, market value or results. No filing read shows either leaving the market, so both stay in the count.</p><h4>Sources</h4><ul><li>Official figures for October 2026 (industrial production, consumer prices): <a href=\"https://www.mospi.gov.in/\">MoSPI</a>, as given in FinLit's report of 11 Dec 2026; wholesale prices: the Office of the Economic Adviser, same report.</li><li>Tata Sons: <a href=\"https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf\">management discussion and analysis for FY2025</a>, on its own site (figures for FY2025 and 31 Mar 2025, page read 21 Dec 2026).</li><li>Bahadur Chand Investments: <a href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/141048\">ICRA rating rationale, 19 Feb 2026</a> (FY2025 figures, read 21 Dec 2026).</li><li>Company results: filings on <a href=\"https://www.nseindia.com/\">NSE</a>, through FinLit results data to Jul–Sep 2026.</li></ul><p><b>Unlisted companies.</b> The two unlisted holding companies and their figures come from FinLit's checked, source-cited file of unlisted players (checked on 21 Dec 2026). They are reported figures with their period, never estimates and never live; listed-only sums, shares of value and medians leave them out. Tata Sons' consolidated figures include listed companies of other sectors, which is one more reason they are never added to this sector's figures.</p><p><b>KPIs.</b> The sector does not carry its family's measures (revenue by business); they are read per industry, in the Diversified industry report. FinLit describes the sector and makes no forecast and no recommendation.</p><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No official count or market total exists for a diversified market (no regulator or industry body publishes one), so the listed and organised share cannot be given</li><li><b>Market size and growth</b>: No official body publishes a market size for a diversified sector, and FinLit holds no official series for each of its markets; the companies' own sales are shown instead</li><li><b>Exports and imports</b>: FinLit holds no official export or import figures for the sector's many products in this report's data; the commerce ministry's trade data are not yet collected for it</li><li><b>Capacity and its use</b>: FinLit holds no capacity or utilisation figures for the sector's plants, and no official body publishes them for a diversified sector</li><li><b>Energy, labour and logistics</b>: FinLit's results data do not split costs into staff, power and freight for the sector's companies, so these costs cannot be shown; the cost lines come with the companies' filings (plan A2)</li><li><b>Unit economics</b>: Per-unit figures need each business's volumes, which FinLit does not hold for the sector, and the report works out none itself</li><li><b>Working capital and cash conversion</b>: FinLit holds no cash-flow statements for the sector's companies, so cash conversion cannot be shown; the cash-flow lines come with the companies' filings (plan A2)</li><li><b>Capital spending</b>: FinLit holds no cash-flow statements or announced capital spending for the sector's companies, so capital spending cannot be shown; it comes with the companies' filings (plan A2)</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition disclosures for the sector's companies; they come with plan A10</li><li><b>Government schemes</b>: No central scheme page for the sector's businesses was read for this report, and FinLit's pack text names none, so no scheme or amount is given</li><li><b>Taxes and duties</b>: GST and duties differ by product across the sector and no GST schedule was read for this report, so no rate is given</li><li><b>The world</b>: FinLit holds no global price, demand or peer series for the sector's businesses in this report's data</li><li><b>Currency and interest rates</b>: FinLit holds no figures on the sector's foreign-currency or interest-rate exposure, and no RBI or FBIL series was read for this report</li><li><b>Technology and disruption</b>: The filings and FinLit pack text read for this report describe no change in how the sector's businesses work, so no technology change is reported</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR filings for the sector, and SEBI's BRSR rule page was not read for this report</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1002
+  }
+ ]
+}

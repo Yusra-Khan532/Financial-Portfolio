@@ -1,0 +1,320 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "qube",
+   "name": "Qube Cinema Technologies Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ownership": [
+    "private"
+   ],
+   "parent": "S.S. Theatres LLP (Kiran Reddy), which acquired the major stake in March 2021 (CareEdge)",
+   "what": "A Chennai-based provider of digital cinema technology to film distributors and cinemas: it masters films into digital cinema packages, delivers them to screens, installs projection equipment and sells on-screen advertising time.",
+   "aliases": [
+    "Qube Cinema",
+    "Qube",
+    "Real Image Media Technologies"
+   ],
+   "site": null
+  },
+  {
+   "key": "miraj",
+   "name": "Miraj Entertainment Ltd",
+   "cin": null,
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Miraj Group (promoter Madanlal Paliwal)",
+   "what": "The Miraj group's cinema chain, run under the Miraj Cinemas brand since 2012 in 15 states.",
+   "aliases": [
+    "Miraj Cinemas",
+    "Miraj Entertainment"
+   ],
+   "site": null
+  },
+  {
+   "key": "prasad",
+   "name": "Prasad Corporation Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A film services company in visual effects, digital intermediate, digital film restoration and digitisation, with subsidiaries in the USA, Germany and Japan.",
+   "aliases": [
+    "Prasad Corporation",
+    "PCPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "rockline",
+   "name": "Rockline Entertainments Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Film Production, Distribution & Exhibition",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Bengaluru film production and distribution company that has produced films in Kannada, Telugu, Tamil, Hindi and Malayalam and runs Rockline mall and cinemas.",
+   "aliases": [
+    "Rockline Entertainments",
+    "REPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "qube",
+   "measure": "total_income",
+   "label": "Total operating income (consolidated, provisional)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 508.92,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411131131_Qube_Cinema_Technologies_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore)(consolidated) March 31, 2023 (A) March 31, 2024 (P) H1FY24 (P) Total operating income 464.22 508.92 279.15"
+  },
+  {
+   "company": "qube",
+   "measure": "total_income",
+   "label": "Total operating income (consolidated, audited)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 464.22,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411131131_Qube_Cinema_Technologies_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore)(consolidated) March 31, 2023 (A) March 31, 2024 (P) H1FY24 (P) Total operating income 464.22 508.92 279.15"
+  },
+  {
+   "company": "qube",
+   "measure": "ebitda",
+   "label": "PBILDT (operating profit, consolidated, provisional)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 63.03,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411131131_Qube_Cinema_Technologies_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore)(consolidated) March 31, 2023 (A) March 31, 2024 (P) H1FY24 (P) PBILDT 68.62 63.03 40.99"
+  },
+  {
+   "company": "qube",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated, provisional)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 10.98,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411131131_Qube_Cinema_Technologies_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore)(consolidated) March 31, 2023 (A) March 31, 2024 (P) H1FY24 (P) PAT (After def Tax) 13.26 10.98 NA"
+  },
+  {
+   "company": "qube",
+   "measure": "screens",
+   "label": "Screens in its network",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 6287,
+   "unit": "screens",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411131131_Qube_Cinema_Technologies_Private_Limited.pdf",
+   "page": 1,
+   "quote": "It has a network of 6287 screens as on March 31, 2024"
+  },
+  {
+   "company": "qube",
+   "measure": "gearing",
+   "label": "Overall gearing",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 1.83,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411131131_Qube_Cinema_Technologies_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore)(consolidated) March 31, 2023 (A) March 31, 2024 (P) H1FY24 (P) Overall gearing ratio (times) 1.95 1.83 NA"
+  },
+  {
+   "company": "miraj",
+   "measure": "total_income",
+   "label": "Total operating income (standalone, provisional)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 375.55,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-Miraj-Entertainment-3oct24.pdf",
+   "page": 5,
+   "quote": "Financials (Standalone): (Rs. crore) For the year ended/ As on* 31-03-2023 31-03-2024 Audited Provisional Total Operating Income 304.38 375.55"
+  },
+  {
+   "company": "miraj",
+   "measure": "total_income",
+   "label": "Total operating income (standalone, audited)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 304.38,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-Miraj-Entertainment-3oct24.pdf",
+   "page": 5,
+   "quote": "Financials (Standalone): (Rs. crore) For the year ended/ As on* 31-03-2023 31-03-2024 Audited Provisional Total Operating Income 304.38 375.55"
+  },
+  {
+   "company": "miraj",
+   "measure": "ebitda",
+   "label": "EBITDA (standalone, provisional)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 22.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-Miraj-Entertainment-3oct24.pdf",
+   "page": 5,
+   "quote": "Financials (Standalone): (Rs. crore) For the year ended/ As on* 31-03-2023 31-03-2024 Audited Provisional EBITDA 3.70 22.30"
+  },
+  {
+   "company": "miraj",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone, provisional)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": -10.33,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-Miraj-Entertainment-3oct24.pdf",
+   "page": 5,
+   "quote": "Financials (Standalone): (Rs. crore) For the year ended/ As on* 31-03-2023 31-03-2024 Audited Provisional PAT -25.05 -10.33"
+  },
+  {
+   "company": "miraj",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone, audited)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": -25.05,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-Miraj-Entertainment-3oct24.pdf",
+   "page": 5,
+   "quote": "Financials (Standalone): (Rs. crore) For the year ended/ As on* 31-03-2023 31-03-2024 Audited Provisional PAT -25.05 -10.33"
+  },
+  {
+   "company": "miraj",
+   "measure": "atp",
+   "label": "Average ticket (ATP), rupees per admission",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 207,
+   "unit": "rupees",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-Miraj-Entertainment-3oct24.pdf",
+   "page": 3,
+   "quote": "Operating parameters such as average ticket price (ATP) and spend per head (SPH) on food and beverages for the company rose to Rs. 207 and Rs. 71, respectively during FY24"
+  },
+  {
+   "company": "miraj",
+   "measure": "sph",
+   "label": "Food and beverage spend per head (SPH)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 71,
+   "unit": "rupees",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-Miraj-Entertainment-3oct24.pdf",
+   "page": 3,
+   "quote": "spend per head (SPH) on food and beverages for the company rose to Rs. 207 and Rs. 71, respectively during FY24"
+  },
+  {
+   "company": "prasad",
+   "measure": "total_income",
+   "label": "Total operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 78.41,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120311_Prasad_Corporation_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (₹ Crore) March 31, 2023 (A) March 31, 2024 (A) 9MFY24 (UA) Total operating income 32.44 78.41 61.34"
+  },
+  {
+   "company": "prasad",
+   "measure": "ebitda",
+   "label": "PBILDT (operating profit)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 26.94,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120311_Prasad_Corporation_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (₹ Crore) March 31, 2023 (A) March 31, 2024 (A) 9MFY24 (UA) PBILDT 4.64 26.94 24.36"
+  },
+  {
+   "company": "prasad",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 13.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120311_Prasad_Corporation_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (₹ Crore) March 31, 2023 (A) March 31, 2024 (A) 9MFY24 (UA) PAT (After def Tax) 1.51 13.80 11.20"
+  },
+  {
+   "company": "rockline",
+   "measure": "total_income",
+   "label": "Total operating income (standalone)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 56.39,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-rockline-entertainments-4july25.pdf",
+   "page": 5,
+   "quote": "Financials (Standalone): (Rs. crore) 31-03-2023 31-03-2024 For the year ended / As On* (Audited) (Audited) Total Operating Income 6.11 56.39"
+  },
+  {
+   "company": "rockline",
+   "measure": "ebitda",
+   "label": "EBITDA (standalone)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3.45,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-rockline-entertainments-4july25.pdf",
+   "page": 5,
+   "quote": "Financials (Standalone): (Rs. crore) 31-03-2023 31-03-2024 For the year ended / As On* (Audited) (Audited) EBITDA 3.54 3.45"
+  },
+  {
+   "company": "rockline",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1.46,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-rockline-entertainments-4july25.pdf",
+   "page": 5,
+   "quote": "Financials (Standalone): (Rs. crore) 31-03-2023 31-03-2024 For the year ended / As On* (Audited) (Audited) PAT 2.56 1.46"
+  }
+ ]
+}

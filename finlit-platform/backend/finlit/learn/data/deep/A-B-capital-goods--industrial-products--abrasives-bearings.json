@@ -1,0 +1,561 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--abrasives-bearings",
+ "path": "/learn/sectors/capital-goods/industrial-products/abrasives-bearings",
+ "title": "Abrasives & Bearings",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed bearing and abrasive makers, and the largest unlisted one, earn from factories, railways and vehicles: Timken India's 29.3% of the value, the Jul–Sep 2026 results, five years of margins, and debt.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-capital-goods--industrial-products--abrasives-bearings.json",
+ "type": "full",
+ "questions": [
+  "Why did Carborundum Universal's profit fall 83.3% in Jul–Sep 2026 when its revenue rose 13.2%?",
+  "Why does FinLit's data show Timken India shrinking when it reported revenue up 25.4%?",
+  "Which large bearing makers are not listed, and how big are they?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "8 listed bearing and abrasive makers are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">78,457</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.1</span>% of that, and Grindwell Norton's Jul–Sep 2026 net profit rose 24.2% while Carborundum Universal's fell 83.3% after a closure charge.",
+   "body_html": "<ul><li><b>A small, concentrated group.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies in the Abrasives &amp; Bearings sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">78,457</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a> is the largest at ₹23,019 Cr (29.3% of the value); the five largest hold 99.1% (prices of 21 Dec 2026).</li>\n<li><b>Two abrasive makers moved apart in Jul–Sep 2026.</b> <a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a>'s revenue rose 14.1% to ₹884 Cr and its net profit attributable to shareholders 24.2% to ₹133 Cr; <a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a>'s revenue rose 13.2% to ₹1,469 Cr but its profit fell 83.3% to ₹12 Cr after an ₹80 Cr exceptional charge to close a German unit (its results of 2 Nov 2026).</li>\n<li><b>Timken grew as reported.</b> Timken India reported Jul–Sep 2026 revenue of ₹986 Cr against ₹786 Cr a year earlier (+25.4%) and profit of ₹121 Cr against ₹94 Cr (+29.2%) on 29 Oct 2026.</li>\n<li><b>Factory demand was strong.</b> Capital goods output in the index of industrial production (IIP) rose 22.5% in October 2026 (MoSPI).</li>\n<li><b>Margins have narrowed over five years at most of the group.</b> Carborundum Universal's operating margin fell from 16.1% in FY22 to 11.1% in FY26; Grindwell Norton's held between 18.3% and 19.9% in those years.</li>\n<li><b>High multiples.</b> The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">56.6</span>× across the 6 companies worth ₹100 Cr or more with four quarters of profit; the median one-year return across the 7 companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_return_1y:1\">10.1</span>% (prices of 21 Dec 2026).</li>\n<li><b>The largest unlisted bearing maker is as large as the listed leaders.</b> National Engineering Industries (NBC Bearings) reported consolidated total operating income of ₹3,848.44 Cr and profit after tax of ₹364.82 Cr in FY25 (CareEdge, 14 Jan 2026).</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 277
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "8 listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">78,457</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> make bearings, grinding wheels, abrasives and industrial ceramics; Timken India is 29.3% of the value and the top five <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.1</span>%.",
+   "body_html": "<p>Companies in this sub-industry make two kinds of precision parts that every factory, vehicle and train depends on. Bearings let shafts and wheels turn with little friction: tapered roller bearings for railway wagons and trucks, ball bearings for motors, pumps and cars, large bearings for wind turbines and heavy machinery. Abrasives grind, cut and polish metal, stone and glass: grinding wheels, coated abrasives such as sandpaper, and super-abrasives made with diamond or cubic boron nitride. Some of the same makers also sell industrial ceramics (wear-resistant linings, refractories) and electrominerals, the abrasive grains themselves. The customers are vehicle makers and their suppliers, the railways, makers of machinery and wind turbines, steel, cement and power plants that replace worn parts, and a large replacement market of workshops and dealers.</p>\n<p>The value chain starts with steel and minerals. Bearing makers buy bearing-grade steel bars and tubes, forge or turn them into rings, heat-treat and grind them to fine tolerances and assemble them with rolling elements and cages. Abrasive makers buy or make grains (aluminium oxide, silicon carbide), bond them with resin or vitrified clay and fire them into wheels, or coat them onto paper and cloth. Finished products go either straight to original equipment makers (OEMs) under long supply contracts, to the railways through tenders, or to distributors who sell to the replacement market. Several of the listed companies are Indian arms of global groups that also buy their products for export.</p>\n<p><b>Where this sub-industry sits.</b> Abrasives &amp; Bearings is one of the basic industries NSE uses inside the Industrial Products industry, beside pumps and compressors, castings and forgings, cables and other industrial products. It holds the 8 companies in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">78,457</span> Cr. The <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/industrial-products\">Industrial Products industry report</a> covers the industry as a whole; this report goes deeper into bearings and abrasives (their demand, margins, balance sheets and each listed and large unlisted maker) and does not repeat that report.</p>\n<p><b>Shape.</b> FinLit counts 8 listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">78,457</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; 7 of them are worth ₹100 Cr or more. Four are large: <a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a> (₹<span class=\"lv\" data-lv=\"c:TIMKEN:market_cap:0g\">23,019</span> Cr, 29.3% of the value), <a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a> (₹<span class=\"lv\" data-lv=\"c:CARBORUNIV:market_cap:0g\">20,293</span> Cr, 25.9%), <a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a> (₹<span class=\"lv\" data-lv=\"c:GRINDWELL:market_cap:0g\">19,314</span> Cr, 24.6%) and <a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a> (₹<span class=\"lv\" data-lv=\"c:SKFINDUS:market_cap:0g\">13,766</span> Cr, 17.5%). Then the group drops sharply: <a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a> is worth ₹<span class=\"lv\" data-lv=\"c:WENDT:market_cap:0g\">1,327</span> Cr (1.7%), <a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a> ₹<span class=\"lv\" data-lv=\"c:526073:market_cap:0\">401</span> Cr, <a class=\"kd-lk2\" href=\"/stocks/SKP\">SKP Bearing Industries</a> ₹266 Cr and <a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a> ₹72 Cr. The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.1</span>% of the value and the ten largest, which here means all of them, <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%. Every median and count below is across the 7 companies worth ₹100 Cr or more, each median over those with the figure. No company here is inside another's results on FinLit's overlap list and none is listed twice, so every sum counts each company once.</p>\n<p><b>Parts and their weights.</b> NSE places all of these companies in one basic industry, so there is no official split below this sub-industry. By what they make, the group has 5 bearing makers (Timken India, SKF India (Industrial), Galaxy Bearings, SKP Bearing Industries and NRB Industrial Bearings) and 3 abrasive makers (Carborundum Universal, Grindwell Norton and Wendt (India)). The team's notes of 11 Dec 2026 put the bearings part, Timken India alone among the confirmed companies, at ₹0.22 lakh Cr and the abrasives-and-ceramics part, Carborundum Universal and Grindwell Norton, at ₹0.40 lakh Cr; the snapshot table in \"Company snapshots\" gives every company's value of 21 Dec 2026.</p>\n<p><b>Product split.</b> No official body publishes the split of India's bearing sales by type. The largest unlisted maker gives one view of the mix: at National Engineering Industries, ball bearings were 42% of standalone sales in FY25, the rest roller bearings, large-diameter bearings and axle boxes, and 61% of its standalone sales went to OEMs (CareEdge, 14 Jan 2026).</p>\n<p><b>Organised and unorganised.</b> The Indian bearing industry has organised domestic makers, unorganised makers and imports, its rating agency wrote in January 2026, without a figure for each part; National Engineering Industries, with total operating income of ₹3,848.44 Cr in FY25, is among the leading domestic makers competing with the multinationals' Indian arms. FinLit holds no official count of all makers, so the listed and unlisted players named here are the organised part.</p>\n<p><b>Operating environment.</b> The year to December 2026 brought strong factory output and high costs: capital goods output rose 22.5% in October 2026, consumer inflation (CPI) was 6.09% and wholesale inflation (WPI) 12.29% in the same month (MoSPI and the Office of the Economic Adviser). Of the 7 companies worth ₹100 Cr or more with a one-year return, 5 were up over the year and 2 were down; the median return was <span class=\"lv\" data-lv=\"a:median_return_1y:1\">10.1</span>%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">8</td><td>21 Dec 2026</td><td>FinLit's classification table, NSE basic industry Abrasives &amp; Bearings</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">78,457</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>listed companies only; Timken India 29.3%</td></tr><tr><td>Top-5 share of value</td><td class=\"kd-r\">99.1%</td><td>21 Dec 2026</td><td>four large companies and Wendt (India)</td></tr><tr><td>Capital goods output (IIP)</td><td class=\"kd-r\">+22.5%</td><td>Oct 2026</td><td>machinery demand (MoSPI)</td></tr><tr><td>Wholesale inflation (WPI)</td><td class=\"kd-r\">12.29%</td><td>Oct 2026</td><td>input costs (Office of the Economic Adviser)</td></tr><tr><td>Median P/E</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">56.6</span>×</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>6 companies worth ₹100 Cr or more with four quarters of profit</td></tr><tr><td>Largest unlisted maker's revenue</td><td class=\"kd-r\">₹3,848.44 Cr</td><td>FY25</td><td>National Engineering Industries (CareEdge)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 777
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Capital goods output rose 22.5% in October 2026, and Carborundum Universal's standalone sales rose 28% to a record ₹921 Cr in Jul–Sep 2026; Grindwell Norton's revenue rose 14.1%.",
+   "body_html": "<p><b>Where demand comes from.</b> Bearings and abrasives are bought by almost every part of industry, so their demand follows factory output, vehicle production and railway spending. The team's notes name four end markets: vehicles (trucks, cars, two-wheelers and tractors), railways (wagons, coaches and locomotives), wind turbines and factory machinery. Abrasives add metal fabrication, foundries, steel and stone. A large share is replacement: a grinding wheel is used up and bought again, and bearings in plants and vehicles are replaced on schedules, which steadies demand when new equipment orders slow.</p>\n<p><b>Segments, as the companies report them.</b> At National Engineering Industries, the largest unlisted bearing maker, 61% of standalone sales went to OEMs in FY25 and the rest to the railways and the replacement market (thermal power, cement and the automotive aftermarket), and its standalone sales grew in Apr–Sep 2025 on higher sales to the railways, CareEdge wrote. Its sales to its top 10 customers were 29% of standalone sales in FY25. Among the listed makers, Timken India sells tapered roller bearings to railways, trucks and industry; Carborundum Universal sells abrasives, ceramics and electrominerals in India and through plants abroad; Grindwell Norton sells abrasives and performance ceramics; SKF India (Industrial) sells industrial bearings.</p>\n<p><b>The latest demand signals.</b> Capital goods output in the IIP rose 22.5% in October 2026 (MoSPI), the broadest official measure of machinery demand FinLit holds. The companies' own Jul–Sep 2026 sales point the same way: Timken India reported revenue up 25.4%, Carborundum Universal's standalone (India) sales rose 28% to a record ₹921 Cr, and Grindwell Norton's revenue rose 14.1% to ₹884 Cr. Among the smaller makers, Wendt (India)'s revenue rose 28.2%, Galaxy Bearings' 52.9% and NRB Industrial Bearings' 19.9%, all on FinLit's figures.</p>\n<p><b>Market size.</b> No official body publishes the size of India's bearing or abrasive market, so this report gives none. The listed and unlisted makers' own revenue is the nearest measure: the four largest listed companies sold ₹15,198 Cr in FY26 (FinLit; the team's notes of 11 Dec 2026), and National Engineering Industries ₹3,848.44 Cr in FY25.</p>\n<p><b>Exports and imports.</b> FinLit does not yet hold official trade data for bearings or abrasives. The companies' filings show both directions: National Engineering Industries' exports were 29% of its total operating income in FY25, down from 34% in FY24 (CareEdge); Timken India and Grindwell Norton export through their global parents (the team's notes). Imports compete at the low end, and the rating agency noted that quality-conscious OEM and railway buyers limit the effect of low-quality imports on the larger makers.</p>\n<p><b>Capacity.</b> FinLit's data holds no installed capacity for the listed companies. National Engineering Industries can make 201 million ball and roller bearings a year and 50,000 axle boxes at its plants, and its new plant at Bagru in Rajasthan, estimated to cost ₹1,000 Cr, is being built over four to five years (CareEdge, 14 Jan 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand signals, latest</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>What it tells you</th></tr></thead><tbody><tr><td>Capital goods output (IIP)</td><td class=\"kd-r\">+22.5%</td><td>Oct 2026</td><td>machinery demand (MoSPI)</td></tr><tr><td>Timken India revenue, as reported</td><td class=\"kd-r\">₹986 Cr, +25.4%</td><td>Jul–Sep 2026</td><td>bearings for rail, trucks and industry</td></tr><tr><td>Carborundum Universal standalone sales</td><td class=\"kd-r\">₹921 Cr, +28%</td><td>Jul–Sep 2026</td><td>abrasives and ceramics in India</td></tr><tr><td>Grindwell Norton revenue</td><td class=\"kd-r\">₹884 Cr, +14.1%</td><td>Jul–Sep 2026</td><td>abrasives demand</td></tr><tr><td>Wendt (India) revenue</td><td class=\"kd-r\">₹73 Cr, +28.2%</td><td>Jul–Sep 2026</td><td>super-abrasives</td></tr><tr><td>National Engineering Industries: sales to OEMs</td><td class=\"kd-r\">61% of standalone sales</td><td>FY25</td><td>the OEM share of a large bearing maker (CareEdge)</td></tr><tr><td>National Engineering Industries: exports</td><td class=\"kd-r\">29% of total operating income</td><td>FY25</td><td>34% in FY24 (CareEdge)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 476
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Grindwell Norton turned ₹884 Cr of Jul–Sep 2026 revenue into ₹166 Cr of operating profit (an 18.8% margin) and ₹133 Cr of net profit attributable to shareholders.",
+   "body_html": "<p><b>The business model.</b> A bearing or abrasive maker earns the difference between what a precision part sells for and what its steel, minerals, energy and labour cost. Three things decide how much is left. First, precision: engineered bearings and ceramics for railways, wind turbines and heavy industry earn more than standard ball bearings, where imports and small makers compete. Second, the parent group: Timken India, Grindwell Norton (Saint-Gobain group) and SKF India (Industrial) belong to global groups that lend designs and brands and buy for export, and Carborundum Universal (Murugappa group) has plants abroad. Third, replacement: abrasives are consumed and bought again, which steadies volumes. Revenue follows factory and vehicle output; margins follow steel and mineral costs and how much of them the maker can pass on.</p>\n<p><b>A worked example: Grindwell Norton, Jul–Sep 2026.</b> <a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a>'s revenue from operations was ₹884 Cr (₹883.7 Cr), 14.1% more than a year earlier and 10.0% more than in Apr–Jun 2026. After raw materials, staff, power and other operating costs it kept an operating profit of ₹166 Cr (₹166.4 Cr), an operating margin of 18.8%. On top of that it earned other income of ₹39.5 Cr, mostly outside the main business (interest on cash, for a company that holds more cash than debt), so its total income was ₹923 Cr. After depreciation, interest and tax, its net profit attributable to shareholders was ₹133 Cr (₹132.7 Cr), 24.2% more than a year earlier; its profit before tax rose 24% to ₹178 Cr, the team's notes record.</p>\n<p><b>The same quarter at a heavier, more global maker.</b> <a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a>'s revenue was ₹1,469 Cr, 13.2% more than a year earlier, and its operating profit ₹184 Cr, a margin of 12.5%. Its net profit attributable to shareholders was only ₹12 Cr, 83.3% lower, because it booked an exceptional charge of ₹80 Cr to close a German unit; its standalone profit, without the overseas units, rose 12.4% (its results of 2 Nov 2026). An exceptional item like this sits below operating profit, so the operating margin shows the business and the net profit shows the one-off.</p>\n<p><b>A bearing maker's quarter.</b> <a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a> reported revenue of ₹986 Cr and profit of ₹121 Cr for Jul–Sep 2026; FinLit's figures give operating profit of ₹184 Cr, an 18.7% margin, and other income of only ₹8.6 Cr.</p>\n<p><b>Unit economics.</b> FinLit's data holds no volumes for the listed companies, so revenue or profit per bearing or per tonne of abrasive cannot be shown for them. The one maker that discloses a unit measure in what FinLit holds is National Engineering Industries, with capacity of 201 million bearings a year and FY25 consolidated revenue of ₹3,848.44 Cr, but FinLit does not hold its volumes sold either.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Worked example: Grindwell Norton, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">883.7</td><td class=\"kd-r\">774.7</td><td class=\"kd-r\"><span class=\"kd-up\">+14.1%</span></td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">166.4</td><td class=\"kd-r\">140.7</td><td class=\"kd-r\"><span class=\"kd-up\">+18.3%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">18.8%</td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\">–</td></tr><tr><td>Other income</td><td class=\"kd-r\">39.5</td><td class=\"kd-r\">31.0</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">923.1</td><td class=\"kd-r\">805.7</td><td class=\"kd-r\"><span class=\"kd-up\">+14.6%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">132.7</td><td class=\"kd-r\">106.9</td><td class=\"kd-r\"><span class=\"kd-up\">+24.2%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 452
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 revenue rose at all five companies with both quarters in FinLit's data, from 13.2% at Carborundum Universal to 52.9% at Galaxy Bearings; Timken India reported +25.4%.",
+   "body_html": "<p><b>The sums, and why this report reads each company instead.</b> FinLit's quarter sums for this sub-industry cover only 1 company, Timken India, and its stored quarters are not consecutive (Mar 2025, Dec 2025, Mar 2026, Jun 2026 and Sep 2026). The stored year-on-year change of −9.5% in revenue and −23.6% in profit therefore compares Jul–Sep 2026 with a stored quarter that is not Jul–Sep 2025. Timken India itself reported revenue of ₹986 Cr against ₹786 Cr (+25.4%) and profit of ₹121 Cr against ₹94 Cr (+29.2%). The team's notes of 11 Dec 2026 summed three confirmed companies: revenue of ₹3,339 Cr (+5.6%), operating profit of ₹351 Cr (+18.0%), an operating margin of 14.9% against 14.3%, and net profit of ₹266 Cr (−21.7%), with Timken's stored figures inside. Because one company's year-ago figure is wrong in the stored data, this report reads the quarter company by company and quotes no sum of its own.</p>\n<p><b>Who grew and who fell.</b> Revenue rose in Jul–Sep 2026 at each of the five companies with both quarters in FinLit's data: Carborundum Universal by 13.2%, Grindwell Norton by 14.1%, NRB Industrial Bearings by 19.9%, Wendt (India) by 28.2% and Galaxy Bearings by 52.9%. Net profit attributable to shareholders grew at two of them, Grindwell Norton (+24.2%) and Wendt (India) (+103.3%), and fell at one, Carborundum Universal (−83.3%, after the closure charge). Galaxy Bearings moved from a loss of ₹2.1 Cr to a profit of ₹1.5 Cr, and NRB Industrial Bearings lost ₹6.5 Cr against ₹6.7 Cr a year earlier. SKF India (Industrial), listed after its demerger from SKF India, has no Jul–Sep 2025 quarter in FinLit's data: its revenue was ₹1,043 Cr (₹1,042.9 Cr) and its net profit ₹103.5 Cr, against ₹970.8 Cr and ₹61.9 Cr in Apr–Jun 2026. SKP Bearing Industries' latest stored period ends in Jun 2026, so it has no Jul–Sep figure.</p>\n<p><b>What explains the spread.</b> The companies' own statements explain two of the gaps. Carborundum Universal's fall is the ₹80 Cr exceptional charge to close a German unit; its operating profit rose to ₹184 Cr from ₹156 Cr and its India business grew faster than the group, with standalone sales up 28% and standalone profit up 12.4%. Grindwell Norton's profit grew faster than its revenue because its operating margin rose to 18.8% from 18.2% and its other income rose to ₹39.5 Cr from ₹31.0 Cr. Wendt (India)'s operating margin rose to 14.6% from 11.8%, which doubled its profit on 28.2% more revenue. FinLit's data does not say why the smaller bearing makers' revenue grew as fast as it did.</p>\n<p><b>On the quarter before.</b> Against Apr–Jun 2026, revenue rose 3.0% at Carborundum Universal, 4.5% at Timken India, 10.0% at Grindwell Norton, 1.7% at Wendt (India), 13.3% at NRB Industrial Bearings and 44.8% at Galaxy Bearings.</p>\n<p><b>Seasonality.</b> FinLit holds five quarters for most of these companies, too short to call a season, so this is the pattern in those quarters only. Jan–Mar 2026 was the strongest quarter for Timken India (revenue ₹1,090 Cr, margin 22.2%) and Oct–Dec 2025 the weakest (₹780 Cr, 12.9%); Grindwell Norton's revenue was lowest in Oct–Dec 2025 (₹753 Cr) and its margin highest in Jan–Mar and Apr–Jun 2026 (19.5%). Carborundum Universal's revenue rose in each quarter from Oct–Dec 2025 (₹1,291 Cr) to Jul–Sep 2026 (₹1,469 Cr).</p>\n<p><b>What management said.</b> Carborundum Universal said on 2 Nov 2026 that it was closing a German unit (the ₹80 Cr charge) and that its standalone sales were a record ₹921 Cr. Timken India's results of 29 Oct 2026 gave revenue up 25.4% and profit up 29.2%, with no numeric guidance. Grindwell Norton reported profit before tax up 24% (the team's notes). FinLit reports these statements and makes no forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026, company by company (₹ Cr; FinLit data unless marked)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a> (as reported)</td><td class=\"kd-r\">986</td><td class=\"kd-r\"><span class=\"kd-up\">+25.4%</span></td><td class=\"kd-r\">18.7%</td><td class=\"kd-r\">121</td><td class=\"kd-r\"><span class=\"kd-up\">+29.2%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\">1,469</td><td class=\"kd-r\"><span class=\"kd-up\">+13.2%</span></td><td class=\"kd-r\">12.5%</td><td class=\"kd-r\">12</td><td class=\"kd-r\"><span class=\"kd-dn\">−83.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\">884</td><td class=\"kd-r\"><span class=\"kd-up\">+14.1%</span></td><td class=\"kd-r\">18.8%</td><td class=\"kd-r\">133</td><td class=\"kd-r\"><span class=\"kd-up\">+24.2%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a></td><td class=\"kd-r\">1,043</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">103.5</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a></td><td class=\"kd-r\">73</td><td class=\"kd-r\"><span class=\"kd-up\">+28.2%</span></td><td class=\"kd-r\">14.6%</td><td class=\"kd-r\">5.5</td><td class=\"kd-r\"><span class=\"kd-up\">+103.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a></td><td class=\"kd-r\">23</td><td class=\"kd-r\"><span class=\"kd-up\">+52.9%</span></td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">1.5</td><td class=\"kd-r\">loss a year earlier</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a></td><td class=\"kd-r\">21</td><td class=\"kd-r\"><span class=\"kd-up\">+19.9%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−7.7%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−6.5</span></td><td class=\"kd-r\">loss both years</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 615
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Timken India is worth ₹<span class=\"lv\" data-lv=\"c:TIMKEN:market_cap:0g\">23,019</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, 29.3% of the sub-industry; the unlisted National Engineering Industries' FY25 revenue of ₹3,848.44 Cr is larger than Timken India's ₹3,478 Cr in FY26.",
+   "body_html": "<p>The peer table shows all 8 companies in FinLit's data of 21 Dec 2026 in order of market value. The four leaders differ more in returns on capital than in size. <a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a> earns the highest returns of the four, a return on equity (ROE) of 17.8% and a return on capital employed (ROCE) of 22.7%, and trades at 41.8 times its last four quarters' earnings (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a> earns an ROE of 14.5% and ROCE of 18.9% at <span class=\"lv\" data-lv=\"c:TIMKEN:pe_ttm:1\">50.8</span> times earnings. <a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a> earns 14.7% and 14.9% at <span class=\"lv\" data-lv=\"c:SKFINDUS:pe_ttm:1\">58.8</span> times. <a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a> has the lowest returns of the four, an ROE of 3.7% and ROCE of 5.9%, after a year of overseas losses and the closure charge, and so the highest P/E, 137.9 times its four quarters' profit of ₹147.2 Cr (prices of 21 Dec 2026).</p>\n<p><b>Share of revenue.</b> By FY26 revenue the order is different from the order by value. The team's notes of 11 Dec 2026 put Carborundum Universal at 34.3% of the four leaders' ₹15,198 Cr of FY26 revenue (₹5,206 Cr), Timken India at 22.9% (₹3,478 Cr), SKF India (Industrial) at 22.6% (₹3,440 Cr) and Grindwell Norton at 20.2% (₹3,073 Cr). Over four years Carborundum Universal grew revenue 11.9% a year and Grindwell Norton 11.2%, so their shares of the pair barely moved; Timken India's revenue rose to ₹3,478 Cr in FY26 from ₹3,197 Cr in FY25. Among the small makers, Galaxy Bearings' revenue fell to ₹68 Cr in FY26 from ₹127 Cr in FY24, while SKP Bearing Industries' rose to ₹103 Cr from ₹52 Cr.</p>\n<p><b>The unlisted players.</b> Two large bearing makers have no share price. National Engineering Industries, the C. K. Birla group's maker of NBC Bearings in Jaipur, reported consolidated total operating income of ₹3,848.44 Cr in FY25 (₹3,980.87 Cr in FY24), operating profit before depreciation (PBILDT) of ₹523.74 Cr, a 13.61% margin, and profit after tax of ₹364.82 Cr; its standalone income was ₹1,794.63 Cr in Apr–Sep 2025. That makes it about as large as Timken India or SKF India (Industrial) by revenue. Delux Bearings, a Gujarat maker of automotive bearings owned mostly by Spain's Fersa Group, earned operating income of ₹334.0 Cr in FY26 (₹308.7 Cr in FY25) and profit after tax of ₹27.9 Cr, with an operating margin of 15.2%. Both are reported figures from their rating rationales; neither has a market value.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table: every listed company (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Debt/equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a></td><td class=\"kd-r\">23,019</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIMKEN:share_of_value_pct:1\">29.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIMKEN:pe_ttm:1\">50.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIMKEN:pb:1\">7.3</span>×</td><td class=\"kd-r\">14.5%</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:TIMKEN:return_1y:1s\">+0.8</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\">20,293</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:share_of_value_pct:1\">25.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:pe_ttm:1\">137.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:pb:2\">5.26</span>×</td><td class=\"kd-r\">3.7%</td><td class=\"kd-r\">5.9%</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">0.09</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:return_1y:1s\">+28.2</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\">19,314</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRINDWELL:share_of_value_pct:1\">24.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRINDWELL:pe_ttm:1\">41.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRINDWELL:pb:2\">7.41</span>×</td><td class=\"kd-r\">17.8%</td><td class=\"kd-r\">22.7%</td><td class=\"kd-r\">18.4%</td><td class=\"kd-r\">0.02</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:GRINDWELL:return_1y:1s\">+10.1</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a></td><td class=\"kd-r\">13,766</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKFINDUS:share_of_value_pct:1\">17.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKFINDUS:pe_ttm:1\">58.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKFINDUS:pb:2\">9.18</span>×</td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SKFINDUS:return_1y:1s\">+15.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a></td><td class=\"kd-r\">1,327</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WENDT:share_of_value_pct:1\">1.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WENDT:pe_ttm:1\">67.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WENDT:pb:2\">5.05</span>×</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:WENDT:return_1y:1s\">−16.8</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a></td><td class=\"kd-r\">401</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526073:share_of_value_pct:1\">0.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526073:pe_ttm:1\">54.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526073:pb:2\">3.45</span>×</td><td class=\"kd-r\">6.4%</td><td class=\"kd-r\">9.9%</td><td class=\"kd-r\">15.0%</td><td class=\"kd-r\">0.18</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:526073:return_1y:1s\">+105.4</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKP\">SKP Bearing Industries</a></td><td class=\"kd-r\">266</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKP:share_of_value_pct:1\">0.3</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKP:pb:2\">6.42</span>×</td><td class=\"kd-r\"><span class=\"kd-dn\">−6.5%</span></td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">0.88</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:SKP:return_1y:1s\">−5.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a></td><td class=\"kd-r\">72</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NIBL:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-dn\">−49.3%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−18.9%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:NIBL:return_1y:1s\">+1.2</span>%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted players: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>National Engineering Industries (consolidated)</td><td>C. K. Birla group</td><td class=\"kd-r\">3,848.44</td><td class=\"kd-r\">13.61%</td><td class=\"kd-r\">364.82</td><td>FY25</td><td>CareEdge, 14 Jan 2026</td></tr><tr><td>Delux Bearings (standalone)</td><td>Fersa Group, Spain (majority)</td><td class=\"kd-r\">334.0</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">27.9</td><td>FY26</td><td>ICRA, 4 Sep 2026</td></tr></tbody></table></div><p><small>Revenue is each source's own line: total operating income (CareEdge) and operating income (ICRA). The operating margin is profit before interest, depreciation and tax over that income. Unlisted companies have no share price, so no market value, P/E or return; they are left out of every listed-only sum, share and median.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 444
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Grindwell Norton's operating margin held between 18.2% and 19.5% over the last five quarters, while Carborundum Universal's ran from 9.5% to 12.5% and its yearly margin fell from 16.1% in FY22 to 11.1% in FY26.",
+   "body_html": "<p><b>Five quarters of the leaders.</b> The table below gives the operating margin, operating profit as a share of revenue, of each company with five quarters in FinLit's data. <a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a> is the steadiest: 18.2% in Jul–Sep 2025, 18.5% in Oct–Dec 2025, 19.5% in both Jan–Mar and Apr–Jun 2026, and 18.8% in Jul–Sep 2026, while its net profit attributable to shareholders moved between ₹95 Cr and ₹133 Cr. <a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a>'s margin slipped from 12.0% and 12.2% to 10.3% in Jan–Mar 2026 and 9.5% in Apr–Jun 2026, then recovered to 12.5% in Jul–Sep 2026; its net profit swung from ₹76 Cr in Oct–Dec 2025 to a loss of ₹18 Cr in Jan–Mar 2026, back to ₹76 Cr and then down to ₹12 Cr. <a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a>'s margin rose from 11.8% to between 14.6% and 16.1% in the last three quarters. <a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a>'s stored margin moved from 12.9% in Oct–Dec 2025 to 22.2% in Jan–Mar 2026 and about 18.7% to 18.8% since. <a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a> lost money at the operating level in every quarter, though its operating loss narrowed from 23.6% of revenue in Oct–Dec 2025 to 7.7% in Jul–Sep 2026.</p>\n<p><b>Five years.</b> Over FY22 to FY26 most of the group's margins narrowed. Carborundum Universal's yearly operating margin was 16.1% in FY22, 14.0% in FY23, 15.7% in FY24, 14.5% in FY25 and 11.1% in FY26; its net profit fell to ₹195 Cr in FY26 from a peak of ₹461 Cr in FY24, although revenue rose every year, to ₹5,206 Cr. Grindwell Norton's margin eased from 19.9% to 18.3% in FY25 and recovered to 18.7% in FY26, and its net profit reached ₹416 Cr in FY26, its highest. Wendt (India)'s margin fell from 26.7% in FY23 to 13.6% in FY26 and its profit from ₹40 Cr to ₹15 Cr. Galaxy Bearings' margin fell to 9.5% in FY26 from 18.4% in FY25 as its revenue fell to ₹68 Cr. Timken India, with two years in FinLit's data, earned 19.1% in FY25 and 18.2% in FY26, and SKF India (Industrial) 11.3% in FY26, its first full year.</p>\n<p><b>Raw materials and input costs.</b> Steel is the main input for bearings and abrasive grains for abrasives. At National Engineering Industries raw materials were 62% of the cost of sales in FY25, mostly bearing-grade steel bars and tubes whose prices are volatile, CareEdge wrote. FinLit holds no official price series for bearing steel or abrasive grains; the broadest official measure it holds is wholesale inflation, 12.29% in October 2026 (Office of the Economic Adviser).</p>\n<p><b>Pricing power, as history.</b> When costs moved in the years FinLit holds, the margins show who held their prices. Grindwell Norton's operating margin stayed between 18.3% and 19.9% in each year from FY22 to FY26 while its revenue grew 11.2% a year; Carborundum Universal's fell from 16.1% to 11.1% over the same years while its revenue grew 11.9% a year. National Engineering Industries' consolidated margin rose to 13.61% in FY25 from 12.73% in FY24 even as its revenue fell, CareEdge reported. The data does not say how much of each change came from prices and how much from costs or mix.</p>\n<p><b>Entry barriers.</b> Bearings are precision products that need costly machinery, skilled staff and steady investment in design, and buyers such as vehicle makers and the railways approve each supplier before they buy, CareEdge wrote of the industry in January 2026. The capital needed shows in National Engineering Industries' new plant at Bagru, estimated at ₹1,000 Cr for an annual capacity of 13 lakh units, to be completed over four to five years. Global brands are a second barrier: four of the five largest listed makers belong to global groups or the Murugappa group, and together the top five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.1</span>% of the listed value.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter (FinLit data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">12.2%</td><td class=\"kd-r\">10.3%</td><td class=\"kd-r\">9.5%</td><td class=\"kd-r\">12.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\">18.5%</td><td class=\"kd-r\">19.5%</td><td class=\"kd-r\">19.5%</td><td class=\"kd-r\">18.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">22.2%</td><td class=\"kd-r\">18.8%</td><td class=\"kd-r\">18.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a></td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">16.1%</td><td class=\"kd-r\">15.4%</td><td class=\"kd-r\">14.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a></td><td class=\"kd-r\"><span class=\"kd-dn\">−9.5%</span></td><td class=\"kd-r\">10.3%</td><td class=\"kd-r\">21.1%</td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">11.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a></td><td class=\"kd-r\"><span class=\"kd-dn\">−14.7%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−23.6%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−9.5%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−8.5%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−7.7%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Net profit attributable to shareholders by quarter (₹ Cr, FinLit data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\">75</td><td class=\"kd-r\">76</td><td class=\"kd-r\"><span class=\"kd-dn\">−18</span></td><td class=\"kd-r\">76</td><td class=\"kd-r\">12</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\">107</td><td class=\"kd-r\">95</td><td class=\"kd-r\">119</td><td class=\"kd-r\">116</td><td class=\"kd-r\">133</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">55</td><td class=\"kd-r\">158</td><td class=\"kd-r\">120</td><td class=\"kd-r\">121</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-dn\">−50.1</span></td><td class=\"kd-r\">119.0</td><td class=\"kd-r\">61.9</td><td class=\"kd-r\">103.5</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a></td><td class=\"kd-r\">2.7</td><td class=\"kd-r\">3.0</td><td class=\"kd-r\">5.1</td><td class=\"kd-r\">6.2</td><td class=\"kd-r\">5.5</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by year (FinLit data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\">16.1%</td><td class=\"kd-r\">14.0%</td><td class=\"kd-r\">15.7%</td><td class=\"kd-r\">14.5%</td><td class=\"kd-r\">11.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\">19.9%</td><td class=\"kd-r\">19.7%</td><td class=\"kd-r\">19.3%</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\">18.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">19.1%</td><td class=\"kd-r\">18.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a></td><td class=\"kd-r\">23.3%</td><td class=\"kd-r\">26.7%</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">22.5%</td><td class=\"kd-r\">13.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a></td><td class=\"kd-r\">17.6%</td><td class=\"kd-r\">17.7%</td><td class=\"kd-r\">16.4%</td><td class=\"kd-r\">18.4%</td><td class=\"kd-r\">9.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a></td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\"><span class=\"kd-dn\">−11.6%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−14.9%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−13.5%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 622
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four of the five largest companies carry almost no debt (debt-to-equity 0.00 to 0.09); the median across the 7 companies worth ₹100 Cr or more is 0.0, and NRB Industrial Bearings' return on capital is −49.3%.",
+   "body_html": "<p><b>Debt.</b> The large makers fund themselves from profit. <a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a> and <a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a> report debt-to-equity of 0.00, <a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a> 0.02 and <a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a> 0.09; the team's notes of 11 Dec 2026 found all four holding more cash than debt. <a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a> reports 0.00. The small bearing makers borrow more: <a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a> 0.18 and <a class=\"kd-lk2\" href=\"/stocks/SKP\">SKP Bearing Industries</a> 0.88. FinLit holds no debt-to-equity figure for <a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a>, whose return on capital employed is −49.3%. The median debt-to-equity across the 7 companies worth ₹100 Cr or more is 0.0. The unlisted National Engineering Industries had overall gearing that improved in FY25, CareEdge wrote, and plans to borrow about ₹300 Cr of the cost of its new plant.</p>\n<p><b>Quality of returns.</b> Returns on capital split the group. Grindwell Norton earns an ROCE of 22.7% and Timken India 18.9%, both with almost no debt, so their returns come from the business itself. SKF India (Industrial) earns 14.9%. Carborundum Universal earns 5.9%, its ROE 3.7%, after a year of overseas losses. The median ROCE across the 7 companies worth ₹100 Cr or more is 11.2% and the median ROE 7.5%; the median operating margin is 11.9%.</p>\n<p><b>Working capital and cash conversion.</b> FinLit does not yet hold the listed companies' cash-flow statements, so how much of their profit turned into cash is not shown for them. The one figure FinLit holds is for the unlisted National Engineering Industries: cash flow from operations of ₹318 Cr in FY25 against profit after tax of ₹364.82 Cr, with a working capital cycle of 114 days (CareEdge, 14 Jan 2026). A cycle that long, typical of makers that hold steel and finished parts in stock and give OEMs credit, ties up cash as sales grow.</p>\n<p><b>Capital spending.</b> FinLit's data holds no capital spending for the listed companies. National Engineering Industries is building a plant at Bagru in Rajasthan estimated to cost ₹1,000 Cr, of which its first phase is running; it plans to fund about ₹300 Cr with debt and the rest from its own cash, CareEdge wrote.</p>\n<p><b>The sub-industry's own measures.</b> The measures that judge capital-goods makers (order inflow, order book, book-to-bill and execution) are rarely disclosed by bearing and abrasive makers, which sell from stock and on supply contracts, and FinLit's KPI list does not yet cover this sub-industry. The measures FinLit holds come from National Engineering Industries' rationale: capacity of 201 million bearings a year, exports of 29% of revenue and OEM sales of 61% (FY25).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns (FinLit data as of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt/equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth, 5-yr a year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">14.5%</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\">8.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\">0.09</td><td class=\"kd-r\">5.9%</td><td class=\"kd-r\">3.7%</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">14.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\">0.02</td><td class=\"kd-r\">22.7%</td><td class=\"kd-r\">17.8%</td><td class=\"kd-r\">18.4%</td><td class=\"kd-r\">13.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\">11.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a></td><td class=\"kd-r\">0.18</td><td class=\"kd-r\">9.9%</td><td class=\"kd-r\">6.4%</td><td class=\"kd-r\">15.0%</td><td class=\"kd-r\">1.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKP\">SKP Bearing Industries</a></td><td class=\"kd-r\">0.88</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\"><span class=\"kd-dn\">−6.5%</span></td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">40.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-dn\">−49.3%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-dn\">−18.9%</span></td><td class=\"kd-r\">6.0%</td></tr><tr><td><b>Median, 7 companies worth ₹100 Cr or more</b></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">13.4%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 411
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Capital goods output rose 22.5% in October 2026 and Timken India's revenue 25.4% in Jul–Sep 2026; factories, railways, vehicles and the global parents drive this sub-industry, and one-off charges abroad swing its profit.",
+   "body_html": "<h3>Factory and machinery output</h3><p>Bearings and abrasives are consumed wherever metal is cut, shaped or turned, so factory output is the first driver. Capital goods output in the IIP rose 22.5% in October 2026 (MoSPI), and the companies' Jul–Sep 2026 sales followed: Carborundum Universal's standalone sales rose 28% to a record ₹921 Cr and Grindwell Norton's revenue rose 14.1%. Replacement demand from steel, cement and power plants adds a steady base under new-machinery orders. The evidence so far is one strong quarter and one strong month of output; FinLit's five quarters show revenue rising at every large company from Oct–Dec 2025 to Jul–Sep 2026.</p>\n<h3>Railways and vehicles</h3><p>Tapered roller bearings go into railway wagons, coaches and locomotives, and ball and roller bearings into trucks, cars, two-wheelers and tractors. Timken India, the largest listed maker, sells to railways, trucks and industry, and its revenue rose 25.4% in Jul–Sep 2026 as reported. At National Engineering Industries, sales to the railways lifted standalone income in Apr–Sep 2025, and OEMs bought 61% of its standalone output in FY25. Vehicle makers and the railways buy only from approved suppliers, which keeps their business with the established makers once won.</p>\n<h3>Global parents and exports</h3><p>Timken India, Grindwell Norton (Saint-Gobain) and SKF India (Industrial) are Indian arms of global groups, and Timken and Grindwell export through their parents, the team's notes record. Carborundum Universal (Murugappa group) owns plants abroad, which add revenue but also risk: its ₹80 Cr charge in Jul–Sep 2026 was for closing a German unit. National Engineering Industries' exports were 29% of its revenue in FY25 and 34% in FY24, and it bought the European bearing makers Kinex Bearings and Global Supply in January 2020. Global demand and the parents' sourcing choices therefore move these companies' sales as much as Indian demand does.</p>\n<h3>Cycles, as history</h3><p>FinLit's yearly results show how the group moved over five years. Carborundum Universal's revenue jumped to ₹4,654 Cr in FY23 from ₹3,325 Cr in FY22 and Grindwell Norton's to ₹2,541 Cr from ₹2,013 Cr, as industry recovered; both then grew more slowly, to ₹5,206 Cr and ₹3,073 Cr by FY26. Profit did not follow revenue at Carborundum Universal, which earned ₹461 Cr in FY24 and ₹195 Cr in FY26, while Grindwell Norton's rose to ₹416 Cr. Galaxy Bearings' revenue fell to ₹68 Cr in FY26 from ₹127 Cr in FY24 and NRB Industrial Bearings lost money in four of the five years. The cycle shows first in the small makers' revenue and in the global makers' overseas units.</p>\n<h3>Deals and listings</h3><p>The group changed shape through a demerger: SKF India (Industrial), a recent listing, holds SKF's industrial bearing business, and its FY26 revenue of ₹3,440 Cr is its first full year in FinLit's data (₹733 Cr in FY25). Carborundum Universal's closure of a German unit (₹80 Cr, Jul–Sep 2026) is the latest change abroad.</p>\n<h3>Technology</h3><p>The bearing industry changes with the machines it serves. As vehicle makers move to new-generation and electric vehicles, bearing makers must keep investing in research and new machinery, CareEdge wrote of National Engineering Industries, which has technical tie-ups with NTN Corporation of Japan and Amsted Rail and ConMet of the United States. Abrasive makers are moving toward super-abrasives and engineered ceramics: Wendt (India) makes super-abrasives, and Grindwell Norton and Carborundum Universal sell performance ceramics.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 551
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Industrial output (MoSPI, monthly), railway wagon and coach orders, and import duties and anti-dumping measures set by the Ministry of Commerce shape demand; the next Union Budget, on 1 Feb 2027, can change customs duties.",
+   "body_html": "<p>No rule is written for bearings or abrasives alone, but four sets of official decisions shape the sub-industry, as the team's notes of 11 Dec 2026 list them.</p>\n<p><b>Industrial output.</b> MoSPI's monthly index of industrial production is the official measure of factory activity; capital goods output rose 22.5% in October 2026, and the November figure is due around 28 Dec 2026. It is not a rule, but it is the figure that tracks the sub-industry's demand.</p>\n<p><b>Railways.</b> Indian Railways' wagon and coach orders decide a large part of tapered roller bearing demand; Timken India and National Engineering Industries both sell to the railways, and the latter's standalone income rose in Apr–Sep 2025 on railway sales.</p>\n<p><b>Trade.</b> Import duties and anti-dumping duties, set through the Ministry of Commerce and the Union Budget, decide how much cheaper imported bearings and abrasives can be. The rating agency noted that quality-conscious OEM and railway buyers limit the effect of low-quality imports on the large makers. The next Union Budget is on 1 Feb 2027 (Ministry of Finance).</p>\n<p><b>Prices.</b> MoSPI's consumer price index (6.09% in October 2026) and the wholesale price index (12.29%) set the cost background; steel prices feed straight into bearing costs.</p>\n<p><b>Government schemes and taxes.</b> FinLit's data holds no central scheme written for bearings or abrasives and no official rate sheet for the taxes on them, so this report gives no figure for either.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">Who it affects</th></tr></thead><tbody><tr><td>Index of industrial production (MoSPI): capital goods +22.5%</td><td class=\"kd-r\">Oct 2026; November due around 28 Dec 2026</td><td class=\"kd-r\">all makers: machinery demand</td></tr><tr><td>Indian Railways wagon and coach orders</td><td class=\"kd-r\">ongoing</td><td class=\"kd-r\">tapered roller bearing makers: Timken India, National Engineering Industries</td></tr><tr><td>Import duties and anti-dumping (Ministry of Commerce, Union Budget)</td><td class=\"kd-r\">next Budget 1 Feb 2027</td><td class=\"kd-r\">makers facing imports, mostly standard bearings and abrasives</td></tr><tr><td>Consumer and wholesale price indices: CPI 6.09%, WPI 12.29%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">all makers: input costs and wages</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 232
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">56.6</span>× across the 6 companies worth ₹100 Cr or more with four quarters of profit, and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">6.4</span>×; Grindwell Norton trades at <span class=\"lv\" data-lv=\"c:GRINDWELL:pe_ttm:1\">41.8</span>× and Carborundum Universal at <span class=\"lv\" data-lv=\"c:CARBORUNIV:pe_ttm:1\">137.9</span>× (prices of 21 Dec 2026).",
+   "body_html": "<p><b>Multiples.</b> P/E here is the market value over the last four quarters' profit attributable to shareholders. The median is 56.6× across the 6 companies worth ₹100 Cr or more with four quarters of profit in FinLit's data, and the median price-to-book (P/B) <span class=\"lv\" data-lv=\"a:median_pb:1\">6.4</span>× across the 7 companies worth ₹100 Cr or more. The range is wide, and it follows profit more than price (prices of 21 Dec 2026): Grindwell Norton trades at 41.8× with the highest ROE of the four leaders (17.8%) (prices of 21 Dec 2026); Timken India at <span class=\"lv\" data-lv=\"c:TIMKEN:pe_ttm:1\">50.8</span>× with an ROE of 14.5%; SKF India (Industrial) at <span class=\"lv\" data-lv=\"c:SKFINDUS:pe_ttm:1\">58.8</span>× with 14.7%; and Carborundum Universal at <span class=\"lv\" data-lv=\"c:CARBORUNIV:pe_ttm:1\">137.9</span>×, because its last four quarters' profit, ₹147.2 Cr, includes the loss of Jan–Mar 2026 and the closure charge. Wendt (India) trades at <span class=\"lv\" data-lv=\"c:WENDT:pe_ttm:1\">67.2</span>× and Galaxy Bearings at <span class=\"lv\" data-lv=\"c:526073:pe_ttm:1\">54.5</span>×. SKP Bearing Industries and NRB Industrial Bearings have no P/E: FinLit holds no four quarters of profit for the first, and the second lost ₹30.7 Cr over the four quarters.</p>\n<p><b>Against their own growth.</b> The four leaders' sales grew 8.8% (Timken India), 13.4% (Grindwell Norton) and 14.6% (Carborundum Universal) a year on average over five years; their profit grew 11.7% a year at Grindwell Norton and shrank 10.2% a year at Timken India and 7.3% at Carborundum Universal. The median five-year profit change across the 7 companies worth ₹100 Cr or more is −7.3% a year and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.4</span>%.</p>\n<p><b>Returns.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, 5 of the 7 companies worth ₹100 Cr or more with a one-year return were <span class=\"lv\" data-lv=\"w:a:median_return_1y:up/down\">up</span> and 2 were down; the median return was <span class=\"lv\" data-lv=\"a:median_return_1y:1\">10.1</span>%. Galaxy Bearings rose 105.4% and Carborundum Universal 28.2%; Wendt (India) fell 16.8% (prices of 21 Dec 2026). Over six months Grindwell Norton <span class=\"lv\" data-lv=\"w:c:TIMKEN:ret_6m:rose/fell\">fell</span> 17.3%, Timken India <span class=\"lv\" data-lv=\"c:TIMKEN:ret_6m:1\">14.9</span>% and Carborundum Universal 8.6%, and the four leaders stand 13.3% to <span class=\"lv\" data-lv=\"c:GRINDWELL:pct_from_high:1\">29.2</span>% below their 52-week highs (prices of 21 Dec 2026).</p>\n<p><b>Ownership.</b> Promoters hold most of each large company, FinLit's shareholding data of 30 Sep 2026 shows: 58.04% of Grindwell Norton, 52.58% of SKF India (Industrial), 51.05% of Timken India and 38.84% of Carborundum Universal. Weighted by value across three of them, foreign institutions own 7.8% (0.42 points less than a year earlier), domestic institutions 26.7% (0.40 points more) and promoters 49.1%. Over the year foreign institutions cut most at Grindwell Norton (−1.05 points) and domestic institutions added most there (+1.30 points). FinLit does not yet hold monthly fund flows by sector; the ownership changes are the flows it can show.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIMKEN:pe_ttm:1\">50.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIMKEN:pb:1\">7.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIMKEN:dividend_yield:2\">0.08</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:TIMKEN:return_1y:1s\">+0.8</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:TIMKEN:ret_6m:1s\">−14.9</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−22.0%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:pe_ttm:1\">137.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:pb:2\">5.26</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:dividend_yield:2\">0.38</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:return_1y:1s\">+28.2</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:ret_6m:1s\">−8.6</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−22.2%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRINDWELL:pe_ttm:1\">41.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRINDWELL:pb:2\">7.41</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRINDWELL:dividend_yield:2\">1.09</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:GRINDWELL:return_1y:1s\">+10.1</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−17.3%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−29.2%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKFINDUS:pe_ttm:1\">58.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKFINDUS:pb:2\">9.18</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKFINDUS:dividend_yield:2\">1.08</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SKFINDUS:return_1y:1s\">+15.0</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SKFINDUS:ret_6m:1s\">+11.1</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−13.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WENDT:pe_ttm:1\">67.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WENDT:pb:2\">5.05</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WENDT:dividend_yield:2\">0.45</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:WENDT:return_1y:1s\">−16.8</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:WENDT:ret_6m:1s\">−15.2</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−27.1%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526073:pe_ttm:1\">54.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526073:pb:2\">3.45</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526073:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:526073:return_1y:1s\">+105.4</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:526073:ret_6m:1s\">+110.5</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−8.9%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKP\">SKP Bearing Industries</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKP:pb:2\">6.42</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKP:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:SKP:return_1y:1s\">−5.0</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SKP:ret_6m:1s\">+7.2</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−24.9%</span></td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">56.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">6.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1\">10.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shareholding at 30 Sep 2026 (change on 30 Sep 2025)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Domestic institutions</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a></td><td class=\"kd-r\">51.05% (0.00 pts)</td><td class=\"kd-r\">6.90% (−0.48 pts)</td><td class=\"kd-r\">30.74% (+1.01 pts)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\">38.84% (−0.13 pts)</td><td class=\"kd-r\">11.10% (+0.22 pts)</td><td class=\"kd-r\">28.76% (−1.06 pts)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\">58.04% (0.00 pts)</td><td class=\"kd-r\">5.34% (−1.05 pts)</td><td class=\"kd-r\">19.67% (+1.30 pts)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a></td><td class=\"kd-r\">52.58%</td><td class=\"kd-r\">7.42%</td><td class=\"kd-r\">26.74%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 414
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Steel and mineral costs, weak factory output, losses at overseas units and imports would show first; Carborundum Universal took an ₹80 Cr charge abroad in Jul–Sep 2026, and NRB Industrial Bearings lost ₹30.7 Cr over four quarters.",
+   "body_html": "<h3>Steel and input costs</h3><p>Raw materials, mostly bearing-grade steel, were 62% of National Engineering Industries' cost of sales in FY25, and wholesale inflation was 12.29% in October 2026. A cost rise that cannot be passed on narrows margins, as Carborundum Universal's fall from 16.1% to 11.1% between FY22 and FY26 shows. Most exposed on the data: the makers with the thinnest margins, SKP Bearing Industries (5.6%), Carborundum Universal (8.2%) and NRB Industrial Bearings, which already loses money at the operating level.</p>\n<h3>A slowdown in factory and vehicle output</h3><p>Demand follows capital goods output, up 22.5% in October 2026; a fall would show first in volumes. The small makers' revenue has moved most in the past: Galaxy Bearings' fell to ₹68 Cr in FY26 from ₹127 Cr in FY24. Most exposed: the makers that sell most to vehicle OEMs and that carry debt, Galaxy Bearings (debt-to-equity 0.18) and SKP Bearing Industries (0.88), and Timken India for its weight in truck and rail demand.</p>\n<h3>Overseas units</h3><p>Plants abroad add one-off charges: Carborundum Universal booked ₹80 Cr in Jul–Sep 2026 to close a German unit, and its four-quarter profit of ₹147.2 Cr is behind its P/E of <span class=\"lv\" data-lv=\"c:CARBORUNIV:pe_ttm:1\">137.9</span>×. National Engineering Industries' two major subsidiaries reported weaker results in FY25 and its consolidated revenue fell to ₹3,848.44 Cr from ₹3,980.87 Cr, CareEdge wrote. Most exposed: Carborundum Universal, with the group's largest overseas business.</p>\n<h3>Imports and the rupee</h3><p>Cheaper imports compete in standard bearings and abrasives, and the rupee moves both export earnings and imported material costs. National Engineering Industries earns 29% of its revenue from exports and buys some raw materials abroad, which hedges part of its exposure, CareEdge wrote; FinLit holds no rupee or interest rate series for this sub-industry. Most exposed to imports: the smaller makers of standard products; to the rupee: the exporters, Timken India and Grindwell Norton through their parents, and National Engineering Industries.</p>\n<h3>Losses at the smallest makers, and disclosure</h3><p>NRB Industrial Bearings lost ₹30.7 Cr over the last four quarters and ₹29 Cr in FY26, with a return on capital of −49.3%; SKP Bearing Industries' latest stored period ends in Jun 2026. On sustainability, listed companies file business responsibility and sustainability reports (BRSR) under SEBI's rules, but FinLit does not yet hold the companies' BRSR measures, so this report gives no emissions or energy figures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 387
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: the IIP for November around 28 Dec 2026, the Union Budget on 1 Feb 2027 and Oct–Dec 2026 results by 14 Feb 2027.",
+   "body_html": "<p>The figures that will show where the sub-industry is heading are the official output data and the next results. Capital goods output will say whether October's 22.5% rise held. The Oct–Dec 2026 results will show whether Carborundum Universal's margin stays near the 12.5% of Jul–Sep 2026 without one-off charges, whether Grindwell Norton holds its 18.8%, and the first year-on-year comparison for SKF India (Industrial). The Budget will show any change in customs duties. FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition disclosures, so promoter buying and selling is not tracked here.</p><p><b>What each date can show.</b> The IIP will show whether machinery and capital goods output kept growing after October's 22.5%; for bearing makers the vehicle and railway figures inside it matter most, and for abrasive makers the metal-working and fabrication figures. The Oct–Dec results are the second quarter for which SKF India (Industrial) and Timken India can be read in full, and they will show whether Galaxy Bearings' revenue growth of 52.9% and NRB Industrial Bearings' narrowing loss continued. For the unlisted makers, the next figures come when their rating agencies publish again, usually once a year; National Engineering Industries' FY26 figures and Delux Bearings' FY27 figures are the ones to look for.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dates ahead</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Why it matters</th><th class=\"kd-r\">When</th></tr></thead><tbody><tr><td>IIP for November 2026 (MoSPI)</td><td class=\"kd-r\">factory and capital goods output</td><td class=\"kd-r\">around 28 Dec 2026</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td class=\"kd-r\">customs duties, spending on railways and infrastructure</td><td class=\"kd-r\">1 Feb 2027</td></tr><tr><td>Oct–Dec 2026 results</td><td class=\"kd-r\">growth and margins without one-offs</td><td class=\"kd-r\">by 14 Feb 2027</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 206
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Snapshots of all <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies and the two largest unlisted bearing makers: Grindwell Norton's Jul–Sep 2026 net profit rose 24.2%, Carborundum Universal's fell 83.3% and NRB Industrial Bearings lost ₹6.5 Cr.",
+   "body_html": "<p>Every listed company of the sub-industry has a snapshot, in order of market value of 21 Dec 2026, followed by the two largest unlisted makers. What each company makes comes from the team's notes and the companies' filings; where neither says, only the figures are described. Because the sub-industry has only 8 listed companies in FinLit's data of 21 Dec 2026, the smaller ones, Wendt (India), Galaxy Bearings, SKP Bearing Industries and NRB Industrial Bearings, are the mid-size and small names; the newest listing is SKF India (Industrial).</p><h3>Timken India</h3><p>Timken India, part of the Timken group, makes tapered roller bearings for railways, trucks and industry, and is worth ₹<span class=\"lv\" data-lv=\"c:TIMKEN:market_cap:0g\">23,019</span> Cr (29.3% of the sub-industry). It reported Jul–Sep 2026 revenue of ₹986 Cr (+25.4%) and profit of ₹121 Cr (+29.2%) on 29 Oct 2026; FinLit's stored year-ago quarter does not match that report, so FinLit's own year-on-year change is not used here. Its operating margin was 18.7%, and 18.2% for FY26 on revenue of ₹3,478 Cr. It carries no debt, earns an ROE of 14.5% and ROCE of 18.9%, and trades at <span class=\"lv\" data-lv=\"c:TIMKEN:pe_ttm:1\">50.8</span>× its four quarters' profit of ₹453.4 Cr. Its shares <span class=\"lv\" data-lv=\"w:c:TIMKEN:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:TIMKEN:return_1y:1\">0.8</span>% over the year (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Open the Timken India company report</a></p><h3>Carborundum Universal</h3><p>Carborundum Universal, of the Murugappa group, makes abrasives, industrial ceramics and electrominerals, with plants abroad; it is worth ₹<span class=\"lv\" data-lv=\"c:CARBORUNIV:market_cap:0g\">20,293</span> Cr (25.9%) and has the largest revenue in the group, ₹5,206 Cr in FY26. In Jul–Sep 2026 its revenue rose 13.2% to ₹1,469 Cr and operating profit to ₹184 Cr (12.5% margin), but net profit attributable to shareholders fell 83.3% to ₹12 Cr after an ₹80 Cr charge to close a German unit; standalone sales rose 28% to a record ₹921 Cr. Its yearly margin has fallen from 16.1% in FY22 to 11.1% in FY26. ROE 3.7%, debt-to-equity 0.09, P/E <span class=\"lv\" data-lv=\"c:CARBORUNIV:pe_ttm:1\">137.9</span>×; its shares <span class=\"lv\" data-lv=\"w:c:CARBORUNIV:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:CARBORUNIV:return_1y:1\">28.2</span>% over the year (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Open the Carborundum Universal company report</a></p><h3>Grindwell Norton</h3><p>Grindwell Norton, of the Saint-Gobain group, makes abrasives and performance ceramics; it is worth ₹<span class=\"lv\" data-lv=\"c:GRINDWELL:market_cap:0g\">19,314</span> Cr (24.6%). Jul–Sep 2026 revenue rose 14.1% to ₹884 Cr, operating profit to ₹166 Cr (18.8% margin) and net profit attributable to shareholders 24.2% to ₹133 Cr, helped by other income of ₹39.5 Cr. Its margin has stayed between 18.3% and 19.9% in each of the last five years, and its FY26 net profit of ₹416 Cr was its highest. It has the best returns of the leaders, an ROE of 17.8% and ROCE of 22.7%, with debt-to-equity of 0.02, a dividend yield of <span class=\"lv\" data-lv=\"c:GRINDWELL:dividend_yield:2\">1.09</span>% and a P/E of <span class=\"lv\" data-lv=\"c:GRINDWELL:pe_ttm:1\">41.8</span>× (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Open the Grindwell Norton company report</a></p><h3>SKF India (Industrial)</h3><p>SKF India (Industrial), of the SKF group, makes industrial bearings and is the sub-industry's newest listing, after its demerger from SKF India; it is worth ₹<span class=\"lv\" data-lv=\"c:SKFINDUS:market_cap:0g\">13,766</span> Cr (17.5%). FY26, its first full year in FinLit's data, brought revenue of ₹3,440 Cr, operating profit of ₹390 Cr (11.3%) and net profit of ₹218 Cr. In Jul–Sep 2026 revenue was ₹1,043 Cr and net profit attributable to shareholders ₹103.5 Cr, after a loss of ₹50.1 Cr in Oct–Dec 2025; other income was ₹45.1 Cr. No debt, ROE 14.7%, ROCE 14.9%, dividend yield <span class=\"lv\" data-lv=\"c:SKFINDUS:dividend_yield:2\">1.08</span>%, P/E <span class=\"lv\" data-lv=\"c:SKFINDUS:pe_ttm:1\">58.8</span>×; its shares <span class=\"lv\" data-lv=\"w:c:SKFINDUS:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:SKFINDUS:return_1y:1\">15.0</span>% over the year (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">Open the SKF India (Industrial) company report</a></p><h3>Wendt (India)</h3><p>Wendt (India) makes super-abrasives, the team's notes record; it is worth ₹<span class=\"lv\" data-lv=\"c:WENDT:market_cap:0g\">1,327</span> Cr (1.7%). Its Jul–Sep 2026 revenue rose 28.2% to ₹73 Cr and its net profit attributable to shareholders 103.3% to ₹5.5 Cr, as its operating margin rose to 14.6% from 11.8%. Over five years its margin fell from 26.7% in FY23 to 13.6% in FY26 and its yearly profit to ₹15 Cr from ₹40 Cr, so the recent quarters are a recovery from a low base. No debt, ROE 7.5%, ROCE 11.2%, P/E <span class=\"lv\" data-lv=\"c:WENDT:pe_ttm:1\">67.2</span>×; its shares <span class=\"lv\" data-lv=\"w:c:WENDT:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:WENDT:return_1y:1\">16.8</span>% over the year (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/WENDT\">Open the Wendt (India) company report</a></p><h3>Galaxy Bearings</h3><p>Galaxy Bearings is a small bearing maker worth ₹<span class=\"lv\" data-lv=\"c:526073:market_cap:0\">401</span> Cr (0.5%). Its Jul–Sep 2026 revenue rose 52.9% to ₹23 Cr and it earned ₹1.5 Cr against a loss of ₹2.1 Cr a year earlier, with an operating margin of 11.3%. Its yearly revenue fell from ₹127 Cr in FY24 to ₹104 Cr in FY25 and ₹68 Cr in FY26, and its margin to 9.5%, so the recent quarters come after a sharp fall. Debt-to-equity 0.18, ROE 6.4%, P/E <span class=\"lv\" data-lv=\"c:526073:pe_ttm:1\">54.5</span>×; its shares <span class=\"lv\" data-lv=\"w:c:526073:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:526073:return_1y:1\">105.4</span>% over the year (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/526073\">Open the Galaxy Bearings company report</a></p><h3>SKP Bearing Industries</h3><p>SKP Bearing Industries is worth ₹<span class=\"lv\" data-lv=\"c:SKP:market_cap:0\">266</span> Cr (0.3%). FinLit stores its results for periods ending Jun 2025, Dec 2025 and Jun 2026, with revenue of ₹22.1 Cr, ₹24.8 Cr and ₹22.1 Cr and net profit of ₹0.4 Cr, a loss of ₹1.5 Cr and nil; its yearly revenue rose from ₹52 Cr in FY24 to ₹103 Cr in FY26 while its net profit fell from ₹11 Cr to ₹1 Cr. Its debt-to-equity of 0.88 is the highest in the group and its ROE −6.5%; it has no P/E because FinLit holds no four quarters of profit. One-year return <span class=\"lv\" data-lv=\"c:SKP:return_1y:1s\">−5.0</span>% (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/SKP\">Open the SKP Bearing Industries company report</a></p><h3>NRB Industrial Bearings</h3><p>NRB Industrial Bearings is worth ₹<span class=\"lv\" data-lv=\"c:NIBL:market_cap:0\">72</span> Cr (0.1%). Its Jul–Sep 2026 revenue rose 19.9% to ₹21 Cr, but it lost ₹6.5 Cr, its fifth loss in five stored quarters, and its operating margin was −7.7%. It lost ₹29 Cr in FY26 and ₹30.7 Cr over the last four quarters, and lost money in four of the last five years; its return on capital employed is −49.3%. It has no P/E or P/B in FinLit's data; its shares <span class=\"lv\" data-lv=\"w:c:NIBL:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:NIBL:return_1y:1\">1.2</span>% over the year (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/NIBL\">Open the NRB Industrial Bearings company report</a></p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Snapshot table: every listed company (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">Revenue, Jul–Sep 2026 ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIMKEN\">Timken India</a></td><td class=\"kd-r\">23,019</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIMKEN:pe_ttm:1\">50.8</span>×</td><td class=\"kd-r\">986</td><td class=\"kd-r\">+25.4% (as reported)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CARBORUNIV\">Carborundum Universal</a></td><td class=\"kd-r\">20,293</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CARBORUNIV:pe_ttm:1\">137.9</span>×</td><td class=\"kd-r\">1,469</td><td class=\"kd-r\">+13.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRINDWELL\">Grindwell Norton</a></td><td class=\"kd-r\">19,314</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRINDWELL:pe_ttm:1\">41.8</span>×</td><td class=\"kd-r\">884</td><td class=\"kd-r\">+14.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKFINDUS\">SKF India (Industrial)</a></td><td class=\"kd-r\">13,766</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SKFINDUS:pe_ttm:1\">58.8</span>×</td><td class=\"kd-r\">1,043</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WENDT\">Wendt (India)</a></td><td class=\"kd-r\">1,327</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WENDT:pe_ttm:1\">67.2</span>×</td><td class=\"kd-r\">73</td><td class=\"kd-r\">+28.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526073\">Galaxy Bearings</a></td><td class=\"kd-r\">401</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526073:pe_ttm:1\">54.5</span>×</td><td class=\"kd-r\">23</td><td class=\"kd-r\">+52.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SKP\">SKP Bearing Industries</a></td><td class=\"kd-r\">266</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NIBL\">NRB Industrial Bearings</a></td><td class=\"kd-r\">72</td><td class=\"kd-r\">–</td><td class=\"kd-r\">21</td><td class=\"kd-r\">+19.9%</td></tr></tbody></table></div><h3>National Engineering Industries (unlisted)</h3><p>National Engineering Industries makes ball and roller bearings and railway axle boxes in Jaipur under the NBC Bearings brand and is part of the C. K. Birla group; it has no share price. It reported consolidated total operating income of ₹3,848.44 Cr in FY25 (₹3,980.87 Cr in FY24), PBILDT of ₹523.74 Cr (a 13.61% margin) and profit after tax of ₹364.82 Cr. OEMs took 61% of its standalone sales and exports were 29% of revenue; it can make 201 million bearings a year and is building a ₹1,000 Cr plant at Bagru. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf\">Source: CareEdge rating rationale, 14 Jan 2026</a></p><h3>Delux Bearings (unlisted)</h3><p>Delux Bearings makes ball bearings, taper roller bearings and clutch actuators for commercial vehicles, light passenger vehicles and two-wheelers at Surendranagar and Rajkot in Gujarat; Spain's Fersa Group holds the majority of its shares. It earned operating income of ₹334.0 Cr in FY26, against ₹308.7 Cr in FY25, and profit after tax of ₹27.9 Cr, with an operating margin of 15.2% against 10.0%. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=145445\">Source: ICRA rating rationale, 4 Sep 2026</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1176
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The 8 companies in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">78,457</span> Cr together; Carborundum Universal's profit fell 83.3% in Jul–Sep 2026 because of an ₹80 Cr closure charge.",
+   "body_html": "<details><summary>Who are the biggest bearing and abrasive companies, and how concentrated is the group?</summary><p>Timken India (₹23,019 Cr), Carborundum Universal (₹<span class=\"lv\" data-lv=\"c:CARBORUNIV:market_cap:0g\">20,293</span> Cr), Grindwell Norton (₹<span class=\"lv\" data-lv=\"c:GRINDWELL:market_cap:0g\">19,314</span> Cr) and SKF India (Industrial) (₹<span class=\"lv\" data-lv=\"c:SKFINDUS:market_cap:0g\">13,766</span> Cr) lead the 8 listed companies (prices of 21 Dec 2026); together the group is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">78,457</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.1</span>% of the value. The unlisted National Engineering Industries (NBC Bearings) earned ₹3,848.44 Cr in FY25, as much as the listed leaders.</p></details><details><summary>Why does FinLit's data show Timken India shrinking?</summary><p>FinLit's stored quarters for Timken India are not consecutive, so its stored year-on-year change (−9.5% revenue, −23.6% profit) compares with a quarter that is not Jul–Sep 2025. Timken India reported revenue of ₹986 Cr against ₹786 Cr (+25.4%) and profit of ₹121 Cr against ₹94 Cr (+29.2%).</p></details><details><summary>Why did Carborundum Universal's profit fall, and what did management say?</summary><p>It booked an ₹80 Cr exceptional charge to close a German unit, so its Jul–Sep 2026 net profit attributable to shareholders fell 83.3% to ₹12 Cr. On 2 Nov 2026 it said its standalone sales were a record ₹921 Cr (+28%) and its standalone profit rose 12.4%.</p></details><details><summary>What drives demand for bearings and abrasives?</summary><p>Vehicles, railways, wind turbines and factory machinery, plus replacement in plants and workshops. Capital goods output rose 22.5% in October 2026 (MoSPI); at National Engineering Industries 61% of standalone sales went to vehicle and other OEMs in FY25.</p></details><details><summary>How do raw material costs affect these companies?</summary><p>Steel is the main input for bearings: raw materials were 62% of National Engineering Industries' cost of sales in FY25. Carborundum Universal's operating margin fell from 16.1% in FY22 to 11.1% in FY26, while Grindwell Norton's held between 18.3% and 19.9%; wholesale inflation was 12.29% in October 2026.</p></details><details><summary>What is the sub-industry's P/E, and how much debt do the companies carry?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">56.6</span>× across the 6 companies worth ₹100 Cr or more with four quarters of profit (prices of 21 Dec 2026). Debt is low: the median debt-to-equity across the 7 companies worth ₹100 Cr or more is 0.0, and the four leaders' range is 0.00 to 0.09.</p></details><details><summary>Were there demergers or new listings, and what should I track next?</summary><p>SKF India (Industrial) is a recent listing, holding SKF's industrial bearings after its demerger; its FY26 revenue was ₹3,440 Cr. Next come the IIP for November around 28 Dec 2026, the Union Budget on 1 Feb 2027 and Oct–Dec results by 14 Feb 2027.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 413
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms used in this report, from bearing and abrasive to P/E and ROCE, explained in plain words.",
+   "body_html": "<dl><dt>Bearing</dt><dd>A part that lets a shaft or wheel turn with little friction; ball bearings use balls, roller bearings use cylinders or tapered rollers.</dd>\n<dt>Abrasive</dt><dd>A hard material used to grind, cut or polish; made into grinding wheels, coated abrasives (sandpaper) and super-abrasives.</dd>\n<dt>Original equipment maker (OEM)</dt><dd>A company that builds the vehicle or machine a part goes into, as against the replacement market.</dd>\n<dt>Revenue</dt><dd>Revenue from operations (sales); other income, such as interest on cash, is not in it.</dd>\n<dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd>\n<dt>Operating margin</dt><dd>Operating profit as a share of revenue.</dd>\n<dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests: the basis earnings per share is quoted on.</dd>\n<dt>Exceptional item</dt><dd>A one-off gain or charge, such as closing a plant, shown separately so it can be left out when judging the business.</dd>\n<dt>Price-to-earnings ratio (P/E)</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd>\n<dt>Price-to-book ratio (P/B)</dt><dd>Market value divided by the book value of shareholders' equity.</dd>\n<dt>Return on capital employed (ROCE)</dt><dd>Operating profit before interest and tax as a share of the debt and equity a company uses.</dd>\n<dt>PBILDT</dt><dd>A rating agency's name for profit before interest, lease rentals, depreciation and tax, close to operating profit.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 216
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; official figures from MoSPI and the Office of the Economic Adviser; unlisted makers from CareEdge and ICRA rating rationales.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 8 listed companies in FinLit's data of 21 Dec 2026 FinLit's classification table (NSE Indices, July 2023) places in the Abrasives &amp; Bearings sub-industry of the Industrial Products industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the 7 companies worth ₹100 Cr or more, each median over those with the figure.</li>\n<li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li>\n<li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. A company's own release may give another figure: Timken India reported Jul–Sep 2026 profit of ₹121 Cr against ₹94 Cr a year earlier; Carborundum Universal's standalone profit is quoted only with its basis.</li>\n<li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, from continuing operations where a quarter had a material gain or loss from discontinued operations, for every company and for the median (across the 6 companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). A dash means FinLit holds no figure or the company lost money over the four quarters. The screener's stored P/E for Carborundum Universal differs from this basis by 2.3%; this report uses the basis above throughout.</li>\n<li><b>Quarter sums.</b> FinLit's stored quarter sums for this sub-industry cover 1 company, Timken India, whose stored quarters are not consecutive; this report therefore quotes them only to explain why it reads the quarter company by company, and uses Timken India's reported Jul–Sep 2025 figures from its results of 29 Oct 2026. SKF India (Industrial) has four stored quarters (from Oct–Dec 2025) and SKP Bearing Industries stored periods ending Jun 2025, Dec 2025 and Jun 2026.</li>\n<li>No company here is inside another's results on FinLit's overlap list, and no company is listed twice, so nothing is left out of the sums.</li>\n<li>The sub-industry has no official split below it (NSE uses one basic industry for all of its companies); the bearings and abrasives groups in the text are by what each company makes.</li>\n<li>Timken India's, Carborundum Universal's and Grindwell Norton's reported results and statements, the team's three-company sums, the shareholding and the IIP, CPI and WPI figures are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named.</li>\n<li><b>Unlisted players</b>: figures from their published credit rating rationales (CareEdge and ICRA, SEBI-registered rating agencies), each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; they have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share and median. Revenue lines differ by source (total operating income, operating income) and are named where used.</li>\n<li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li>\n<li>For the Industrial Products industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/industrial-products\">Industrial Products industry report</a>.</li>\n<li>FinLit describes; it makes no forecast and no recommendation.</li></ul>\n<h3>Sources</h3><ol class=\"kd-src\">\n<li><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf\">CareEdge rating rationale on National Engineering Industries</a>, 14 Jan 2026</li>\n<li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=145445\">ICRA rating rationale on Delux Bearings</a>, 4 Sep 2026</li>\n<li>Timken India's results for Jul–Sep 2026 (29 Oct 2026), Carborundum Universal's (2 Nov 2026) and Grindwell Norton's (October 2026), and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li>\n<li><a class=\"kd-lk2\" href=\"https://www.mospi.gov.in\">MoSPI</a>: index of industrial production and consumer price index for October 2026, through the team's notes of 11 Dec 2026</li>\n<li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: wholesale price index for October 2026, through the team's notes of 11 Dec 2026</li>\n<li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Market size and growth</b>: No official body publishes the size of India's bearing or abrasive market, and FinLit holds no official market-size series for it; the makers' own revenue is given in its place.</li><li><b>Energy, labour and logistics</b>: FinLit's fact file holds no power, fuel, freight or staff costs for these companies, and no official series for them; they come when cost lines from the companies' filings are added to FinLit's data.</li><li><b>Unit economics</b>: FinLit's data holds no volumes sold for these companies, so revenue or profit per bearing or per tonne of abrasive cannot be shown; it waits for the companies' operating figures (task #763).</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit's data holds no central government scheme written for bearings or abrasives (no PLI or other scheme figures for this sub-industry); it waits for PIB, ministry and Budget data.</li><li><b>Taxes and duties</b>: FinLit's file holds no official GST or customs duty figures for bearings and abrasives; they wait for GST Council, CBIC and Budget data.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of order inflow, order book and execution for five quarters cannot be shown; FinLit's KPI list does not yet cover this sub-industry.</li><li><b>Named mid-size companies</b>: The sub-industry has only 8 listed companies in FinLit's data of 21 Dec 2026, all with full snapshots; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1024
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Companies in this sub-industry make two kinds of precision parts"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain starts with steel and minerals"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the group has 5 bearing makers"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is among the leading domestic makers competing with the multinationals"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "61% of standalone sales went to OEMs in FY25"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official body publishes the size of India's bearing or abrasive market, and FinLit holds no official market-size series for it; the makers' own revenue is given in its place."
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "exports were 29% of its total operating income in FY25"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jan–Mar 2026 was the strongest quarter for Timken India"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Carborundum Universal's revenue jumped to"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "can make 201 million ball and roller bearings a year"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "raw materials were 62% of the cost of sales in FY25"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no power, fuel, freight or staff costs for these companies, and no official series for them; they come when cost lines from the companies' filings are added to FinLit's data."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "operating margin stayed between 18.3% and 19.9% in each year from FY22 to FY26"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "revenue from operations was ₹884 Cr"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's data holds no volumes sold for these companies, so revenue or profit per bearing or per tonne of abrasive cannot be shown; it waits for the companies' operating figures (task #763)."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Carborundum Universal's yearly operating margin was 16.1% in FY22"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "cash flow from operations of ₹318 Cr in FY25"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "estimated to cost ₹1,000 Cr"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The median debt-to-equity across the 7 companies worth ₹100 Cr or more is 0.0"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue rose in Jul–Sep 2026 at each of the five companies"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "18.2% in Jul–Sep 2025, 18.5% in Oct–Dec 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit attributable to shareholders grew at two of them"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Carborundum Universal said on 2 Nov 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "earns the highest returns of the four"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "the newest listing is SKF India (Industrial)"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Over four years Carborundum Universal grew revenue 11.9% a year"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "its FY26 revenue of ₹3,440 Cr is its first full year"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Promoters hold most of each large company"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "reported consolidated total operating income of ₹3,848.44 Cr in FY25"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The next Union Budget is on 1 Feb 2027"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's data holds no central government scheme written for bearings or abrasives (no PLI or other scheme figures for this sub-industry); it waits for PIB, ministry and Budget data."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official GST or customs duty figures for bearings and abrasives; they wait for GST Council, CBIC and Budget data."
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "its ₹80 Cr charge in Jul–Sep 2026 was for closing a German unit"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "earns 29% of its revenue from exports"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "The median is 56.6×"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "5 of the 7 companies worth ₹100 Cr or more with a one-year return were up"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions own 7.8%"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "bearing makers must keep investing in research and new machinery"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the makers with the thinnest margins"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "the IIP for November around 28 Dec 2026"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "capacity of 201 million bearings a year, exports of 29% of revenue"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "It holds the"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "ball bearings were 42% of standalone sales in FY25"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "estimated at ₹1,000 Cr for an annual capacity of 13 lakh units"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of order inflow, order book and execution for five quarters cannot be shown; FinLit's KPI list does not yet cover this sub-industry."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "is the largest at ₹23,019 Cr"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 8 listed companies in FinLit's data of 21 Dec 2026, all with full snapshots; there are no companies beyond the top 15 to name."
+  }
+ }
+}
