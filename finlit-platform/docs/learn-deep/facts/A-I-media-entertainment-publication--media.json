@@ -1,0 +1,4455 @@
+{
+ "doc_id": "A-I-media-entertainment-publication--media",
+ "industry": "Media",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:58:41+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Media",
+  "column": "industry",
+  "value": "Media",
+  "industry": null,
+  "split_by": "basic_industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-media-entertainment-publication--media",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "bccl",
+    "name": "Bennett, Coleman and Company Limited",
+    "cin": null,
+    "basic_industry": "Print Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Times group",
+    "what": "The flagship of the Times group: publisher of The Times of India and The Economic Times, with radio (through the listed ENIL), television and internet businesses held through subsidiaries.",
+    "aliases": [
+     "BCCL",
+     "Times group",
+     "Times of India"
+    ],
+    "site": null
+   },
+   {
+    "key": "abp",
+    "name": "ABP Private Limited",
+    "cin": null,
+    "basic_industry": "Print Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Kolkata publisher of the Bengali daily Ananda Bazar Patrika and other papers, which runs the ABP News channels through its subsidiary ABP Network.",
+    "aliases": [
+     "ABP",
+     "Ananda Bazar Patrika",
+     "ABP Network"
+    ],
+    "site": null
+   },
+   {
+    "key": "lokmat",
+    "name": "Lokmat Media Private Limited",
+    "cin": null,
+    "basic_industry": "Print Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Maharashtra publisher of the Marathi daily Lokmat, the Hindi Lokmat Samachar and the English Lokmat Times.",
+    "aliases": [
+     "Lokmat",
+     "LMPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "mmcpl",
+    "name": "The Malayala Manorama Company Private Limited",
+    "cin": null,
+    "basic_industry": "Print Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Kottayam publisher of the Malayalam daily Malayala Manorama, The Week and over 45 magazines, periodicals and books, which also runs Radio Mango FM stations in Kerala and digital businesses (CareEdge Ratings, 8 Jan 2026).",
+    "aliases": [
+     "Malayala Manorama",
+     "TMMC",
+     "MMCPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "bccl",
+    "measure": "total_income",
+    "label": "Standalone operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5739,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 5739 | 5,898"
+   },
+   {
+    "company": "bccl",
+    "measure": "total_income",
+    "label": "Standalone operating income",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 5898,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 5739 | 5,898"
+   },
+   {
+    "company": "bccl",
+    "measure": "net_profit",
+    "label": "Standalone profit after tax (includes exceptional gains of ₹913 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1834,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+    "page": null,
+    "quote": "Profit after tax (PAT)* | Rs crore | 1834 | 1050"
+   },
+   {
+    "company": "bccl",
+    "measure": "exceptional_gain",
+    "label": "Exceptional gains included in profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 913,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_March%2018_%202026_RR_391206.html",
+    "page": null,
+    "quote": "* FY25 PAT includes exceptional gains of Rs 913 crore"
+   },
+   {
+    "company": "abp",
+    "measure": "total_income",
+    "label": "Consolidated total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1036.89,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 1,056.53 1,036.89 688.10"
+   },
+   {
+    "company": "abp",
+    "measure": "total_income",
+    "label": "Consolidated total operating income (unaudited)",
+    "period": "9M FY26 (Apr-Dec 2025)",
+    "period_end": "2025-12-31",
+    "value": 688.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 1,056.53 1,036.89 688.10"
+   },
+   {
+    "company": "abp",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -26.05,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) -62.34 -26.05 NA"
+   },
+   {
+    "company": "abp",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -62.34,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) -62.34 -26.05 NA"
+   },
+   {
+    "company": "abp",
+    "measure": "circulation",
+    "label": "Daily circulation of Ananda Bazar Patrika",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7.18,
+    "unit": "lakh copies",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160414_ABP_Private_Limited.pdf",
+    "page": 2,
+    "quote": "‘Ananda Bazar Patrika’, is the leading Bengali daily in West Bengal having a daily circulation of 7.18 lakh copies in FY25 (7.54 lakh copies in FY24)"
+   },
+   {
+    "company": "lokmat",
+    "measure": "total_income",
+    "label": "Operating income (provisional, Crisil Ratings adjusted)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 671,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/LokmatMediaPrivateLimited_November%2026_%202025_RR_384181.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 671 | 649"
+   },
+   {
+    "company": "lokmat",
+    "measure": "net_profit",
+    "label": "Profit after tax (provisional, Crisil Ratings adjusted)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 141,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/LokmatMediaPrivateLimited_November%2026_%202025_RR_384181.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) | Rs crore | 141 | 132"
+   },
+   {
+    "company": "lokmat",
+    "measure": "ad_revenue_growth",
+    "label": "Advertising revenue growth on the year",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/LokmatMediaPrivateLimited_November%2026_%202025_RR_384181.html",
+    "page": null,
+    "quote": "Advertising (ad) revenue growth of 6% on-year in fiscal 2025, supported by additional ad revenue from the Maharashtra state elections"
+   },
+   {
+    "company": "lokmat",
+    "measure": "cash",
+    "label": "Net cash",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 490,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/LokmatMediaPrivateLimited_November%2026_%202025_RR_384181.html",
+    "page": null,
+    "quote": "The financial risk profile was robust driven by net cash position of Rs 490 crore as on March 31, 2025."
+   },
+   {
+    "company": "mmcpl",
+    "measure": "total_income",
+    "label": "Consolidated total operating income (read 21 Dec 2026 19:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1154.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1,206.07 1,154.20 576.91"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "total_income",
+    "label": "Consolidated total operating income (read 21 Dec 2026 19:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1206.07,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1,206.07 1,154.20 576.91"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "total_income",
+    "label": "Consolidated total operating income (provisional) (read 21 Dec 2026 19:01 IST)",
+    "period": "H1 FY26 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 576.91,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1,206.07 1,154.20 576.91"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "operating_profit",
+    "label": "Consolidated PBILDT (profit before interest, lease rentals, depreciation and tax) (read 21 Dec 2026 19:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 109.83,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 122.37 109.83 70.04"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "operating_profit",
+    "label": "Consolidated PBILDT (read 21 Dec 2026 19:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 122.37,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 122.37 109.83 70.04"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "operating_profit",
+    "label": "Consolidated PBILDT (provisional) (read 21 Dec 2026 19:01 IST)",
+    "period": "H1 FY26 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 70.04,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 122.37 109.83 70.04"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax (read 21 Dec 2026 19:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -3.77,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 5.91 (3.77) 6.32"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax (read 21 Dec 2026 19:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 5.91,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 5.91 (3.77) 6.32"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax (provisional) (read 21 Dec 2026 19:01 IST)",
+    "period": "H1 FY26 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 6.32,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 5.91 (3.77) 6.32"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "ad_share",
+    "label": "Advertisement income in the advertisement-to-circulation revenue mix of 65:35 (read 21 Dec 2026 19:01 IST)",
+    "period": "latest (press release of 8 Jan 2026)",
+    "period_end": "2026-01-08",
+    "value": 65,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 2,
+    "quote": "a mix of advertisement and circulation income with a ratio of 65:35",
+    "brackets": "share"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "net_worth",
+    "label": "Net worth (read 21 Dec 2026 19:01 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 1182.99,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 2,
+    "quote": "a healthy net worth base of ₹1,182.99 crore"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "cash",
+    "label": "Consolidated cash and liquid balances (net debt-free) (read 21 Dec 2026 19:01 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 576.06,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 2,
+    "quote": "MMCPL has cash and liquid balances of ₹576.06 crore and remains a net debt-free company"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "circulation",
+    "label": "Average copies circulated a day (about 16.91 lakh) (read 21 Dec 2026 19:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1691000,
+    "unit": "copies",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, average copies circulated were ~16,91,000"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "circulation",
+    "label": "Average copies circulated a day (about 15.66 lakh) (read 21 Dec 2026 19:01 IST)",
+    "period": "H1 FY26 (to 30 Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 1566000,
+    "unit": "copies",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 2,
+    "quote": "the same declined in H1FY26 to ~15,66,000"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "newsprint_cost",
+    "label": "Total newsprint cost (FY22 223, FY23 362, FY24 337) (read 21 Dec 2026 19:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 245,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Total newsprint cost (in ₹ crore) 223 362 337 245 123 114.03"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "newsprint_rate",
+    "label": "Imported newsprint rate, about US$ per metric tonne (US$600 in FY23, about US$500 in Q1 FY26; indigenous newsprint about ₹54 per kg) (read 21 Dec 2026 19:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 540,
+    "unit": "US$ per tonne",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Imported newsprint prices declined to ~US$540 per metric tonne in FY25 from US$600 per metric tonne in FY23"
+   },
+   {
+    "company": "mmcpl",
+    "measure": "capex",
+    "label": "Planned capital expenditure (the ₹400 crore flexi-packaging project in its subsidiary Encoverplus Packaging is phased, Phase I ₹90 crore) (read 21 Dec 2026 19:01 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 83,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 3,
+    "quote": "The company plans capital expenditure of ₹83 crore in FY26."
+   },
+   {
+    "company": "mmcpl",
+    "measure": "circulation_lead",
+    "label": "Malayala Manorama's circulation in Kerala as a multiple of its closest regional competitor, Mathrubhumi (read 21 Dec 2026 19:01 IST)",
+    "period": "Jul-Dec 2024",
+    "period_end": "2024-12-31",
+    "value": 1.77,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601140125_The_Malayala_Manorama_Company_Private_Limited.pdf",
+    "page": 2,
+    "quote": "MM's circulation in Kerala was ~1.77x that of its closest regional competitor, Mathrubhumi"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "periodicals_registered",
+    "label": "Periodicals registered with the Press Registrar General of India (PRGI), all owners, listed and unlisted; Ministry of Information and Broadcasting, Annual Report 2025-26 (read 21 Dec 2026 18:23 IST)",
+    "period": "31 Dec 2025",
+    "value": 160315,
+    "unit": "periodicals",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 43,
+    "quote": "As of December 31, 2025, a total of 1,60,315 periodicals are registered with PRGI."
+   },
+   {
+    "measure": "periodicals_new",
+    "label": "New periodicals registered with PRGI during the year (read 21 Dec 2026 18:23 IST)",
+    "period": "calendar 2025",
+    "value": 6013,
+    "unit": "periodicals",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 43,
+    "quote": "During the year 2025 itself, 6,013 new periodicals were registered."
+   },
+   {
+    "measure": "titles_cancelled",
+    "label": "Defunct titles cancelled by PRGI for not filing annual statements for ten or more consecutive years (read 21 Dec 2026 18:23 IST)",
+    "period": "as on the report's date (Annual Report 2025-26)",
+    "value": 88316,
+    "unit": "titles",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 43,
+    "quote": "this office has completed the cancellation of 88,316 titles"
+   },
+   {
+    "measure": "annual_statements",
+    "label": "Periodicals that filed annual statements with PRGI for FY2024-25 (read 21 Dec 2026 18:23 IST)",
+    "period": "FY2024-25 (filed during 2025)",
+    "value": 39345,
+    "unit": "periodicals",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 43,
+    "quote": "During the year, 39,345 periodicals filed Annual Statements for the financial year 2024–25."
+   },
+   {
+    "measure": "empanelled_publications",
+    "label": "Publications empanelled with the Central Bureau of Communication for government advertisements (big 340, medium 401, small 6691) (read 21 Dec 2026 18:23 IST)",
+    "period": "at present (Annual Report 2025-26)",
+    "value": 7432,
+    "unit": "publications",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 40,
+    "quote": "No. of Publication 340 401 6691 7432"
+   },
+   {
+    "measure": "empanelled_big",
+    "label": "Big publications (circulation above 75,000 copies per publishing day) empanelled with the Central Bureau of Communication (read 21 Dec 2026 18:23 IST)",
+    "period": "at present (Annual Report 2025-26)",
+    "value": 340,
+    "unit": "publications",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 40,
+    "quote": "No. of Publication 340 401 6691 7432"
+   },
+   {
+    "measure": "tv_channels_permitted",
+    "label": "Private satellite TV channels permitted by the Ministry of Information and Broadcasting (read 21 Dec 2026 18:23 IST)",
+    "period": "31 Dec 2025",
+    "value": 920,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 64,
+    "quote": "Currently, there are 920 permitted TV"
+   },
+   {
+    "measure": "tv_news_channels",
+    "label": "News and current affairs TV channels among those permitted (505 non-news) (read 21 Dec 2026 18:23 IST)",
+    "period": "31 Dec 2025",
+    "value": 415,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 65,
+    "quote": "the share of News and Non-News channels is 415 and 505 respectively."
+   },
+   {
+    "measure": "digital_publishers",
+    "label": "Digital publishers that furnished information under the IT Rules, 2021 (66 OTT platforms, 3578 digital news publishers, 618 digital arms of newspapers, 97 digital arms of TV channels) (read 21 Dec 2026 18:23 IST)",
+    "period": "as reported in Annual Report 2025-26",
+    "value": 4359,
+    "unit": "publishers",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 57,
+    "quote": "Digital arms of Newspapers 618 Digital arms of TV Channels 97 TOTAL 4359"
+   },
+   {
+    "measure": "digital_news_publishers",
+    "label": "Standalone digital news publishers and news publishers on YouTube that furnished information under the IT Rules, 2021 (read 21 Dec 2026 18:23 IST)",
+    "period": "as reported in Annual Report 2025-26",
+    "value": 3578,
+    "unit": "publishers",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 57,
+    "quote": "Digital News Publishers (Standalone) and on YouTube 3578"
+   },
+   {
+    "measure": "digital_arms_newspapers",
+    "label": "Digital arms of newspapers that furnished information under the IT Rules, 2021 (read 21 Dec 2026 18:23 IST)",
+    "period": "as reported in Annual Report 2025-26",
+    "value": 618,
+    "unit": "publishers",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 57,
+    "quote": "Digital arms of Newspapers 618"
+   },
+   {
+    "measure": "empanelled_by_certifier",
+    "label": "Empanelled publications by who certified their circulation: chartered accountants 6591, PRGI 467, Audit Bureau of Circulations 374; government print advertisements are released 50:35:15 among big, medium and small publications under the Print Media Advertisement Policy, 2020 (read 21 Dec 2026 18:23 IST)",
+    "period": "at present (Annual Report 2025-26)",
+    "value": 7432,
+    "unit": "publications",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 40,
+    "quote": "Category CA PRGI ABC Total 6591 467 374 7432"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [
+   {
+    "left_out": "543831",
+    "kept": "BRIGHTOUTD",
+    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
+   }
+  ],
+  "companies": 43,
+  "companies_100cr_plus": 21,
+  "total_value_cr": 12029,
+  "total_value_text": "12,029",
+  "top5_share_pct": 54.2,
+  "top10_share_pct": 78.5,
+  "total_value_cr_with_overlap": 12773,
+  "total_value_text_with_overlap": "12,773",
+  "overlap": [
+   {
+    "leave_out": "HMVL",
+    "inside": "HTMEDIA",
+    "why": "Hindustan Media Ventures is a subsidiary of HT Media (74.40%, fully consolidated): HT Media's consolidated results and its market value include HMVL's.",
+    "source": "ICRA's rationale on Hindustan Media Ventures of 27 Oct 2026 ('HMVL is a 74.4% subsidiary of HTML'; Annexure II: 'Hindustan Media Ventures Limited (HMVL) 74.40% Full consolidation'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=146551 (read 20 Dec 2026); found by A3 batch 7 (task #855)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 15.2,
+  "median_pb": 1.4,
+  "median_roe": 9.0,
+  "median_roce": 14.1,
+  "median_operating_margin": 12.8,
+  "median_sales_cagr": 10.2,
+  "median_profit_cagr": 36.5,
+  "median_return_1y": -28.2,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 8.0,
+  "with_pe_ttm": 7,
+  "rose_1y": 2,
+  "fell_1y": 12,
+  "with_return_1y": 14,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 17,
+  "pe_stored_differs": [
+   {
+    "symbol": "HMVL",
+    "pe_stored": 4.28,
+    "pe_ttm": 4.48,
+    "differs_pct": -4.5
+   },
+   {
+    "symbol": "HTMEDIA",
+    "pe_stored": 9.97,
+    "pe_ttm": 11.6,
+    "differs_pct": -14.1
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (FinLit's classification table)",
+   "total": 43,
+   "rows": [
+    {
+     "label": "Print Media",
+     "companies": 7,
+     "value_cr": 5172,
+     "value_text": "5,172",
+     "share_of_value_pct": 43.0,
+     "median_pe_ttm": 7.6,
+     "with_pe_ttm": 5,
+     "symbols": [
+      "DBCORP",
+      "JAGRAN",
+      "HMVL",
+      "SANDESH",
+      "HTMEDIA",
+      "MPTODAY",
+      "530733"
+     ],
+     "left_out_of_value": [
+      "HMVL"
+     ]
+    },
+    {
+     "label": "Advertising & Media Agencies",
+     "companies": 28,
+     "value_cr": 4532,
+     "value_text": "4,532",
+     "share_of_value_pct": 37.7,
+     "median_pe_ttm": 15.1,
+     "with_pe_ttm": 2,
+     "symbols": [
+      "SIGNPOST",
+      "BRIGHTOUTD",
+      "SIMCA",
+      "543624",
+      "RKSWAMY",
+      "YAAP",
+      "CUDML",
+      "VALUE360",
+      "PRAMARA",
+      "DGCONTENT",
+      "CRAYONS",
+      "544946",
+      "544546",
+      "531259",
+      "GRAPHISAD",
+      "544928",
+      "541799",
+      "544303",
+      "543341",
+      "539310",
+      "531337",
+      "CMRSL",
+      "543651",
+      "543439",
+      "543905",
+      "VERITAAS",
+      "PPSL",
+      "526441"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Web based media and service",
+     "companies": 4,
+     "value_cr": 1342,
+     "value_text": "1,342",
+     "share_of_value_pct": 11.2,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "ONMOBILE",
+      "PELATRO",
+      "544735",
+      "544435"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Electronic Media",
+     "companies": 4,
+     "value_cr": 984,
+     "value_text": "984",
+     "share_of_value_pct": 8.2,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "QUINT",
+      "SAMBHAAV",
+      "CYBERMEDIA",
+      "DNAMEDIA"
+     ],
+     "left_out_of_value": []
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "basic_industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 10,
+   "revenue": [
+    2089.6,
+    2162.3,
+    2292.4,
+    2490.7,
+    2150.6
+   ],
+   "net_profit": [
+    183.1,
+    181.6,
+    34.7,
+    278.7,
+    141.1
+   ],
+   "revenue_text": [
+    "2,090",
+    "2,162",
+    "2,292",
+    "2,491",
+    "2,151"
+   ],
+   "net_profit_text": [
+    "183",
+    "182",
+    "35",
+    "279",
+    "141"
+   ],
+   "revenue_yoy_pct": 2.9,
+   "revenue_qoq_pct": -13.7,
+   "net_profit_yoy_pct": -22.9,
+   "net_profit_qoq_pct": -49.4,
+   "op_margin_pct": [
+    13.0,
+    14.2,
+    10.0,
+    12.1,
+    10.3
+   ],
+   "left_out": [
+    "HMVL"
+   ],
+   "with_overlap": {
+    "companies": 11,
+    "revenue_text": [
+     "2,286",
+     "2,374",
+     "2,508",
+     "2,688",
+     "2,347"
+    ],
+    "net_profit_text": [
+     "193",
+     "182",
+     "62",
+     "330",
+     "193"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 5,
+  "quarter_in_loss": 4
+ },
+ "companies": [
+  {
+   "symbol": "DBCORP",
+   "isin": "INE950I01011",
+   "name": "DBCorp Ltd",
+   "market_cap": 2477.75,
+   "pe": 7.63,
+   "pb": 0.99,
+   "roe": 13.04,
+   "roce": 16.46,
+   "dividend_yield": 5.04,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.33,
+   "profit_cagr": 18.61,
+   "operating_margin": 18.89,
+   "return_1y": -46.18,
+   "ret_3m": -23.86,
+   "ret_6m": -31.76,
+   "pct_from_high": 48.29,
+   "sector": "Print Media",
+   "market_cap_text": "2,478",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Print Media",
+   "ttm_net_profit": 327.04,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.58,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 20.6
+  },
+  {
+   "symbol": "JAGRAN",
+   "isin": "INE199G01027",
+   "name": "Jagran Prakashan Ltd",
+   "market_cap": 1372.1,
+   "pe": 8.06,
+   "pb": 0.73,
+   "roe": 9.01,
+   "roce": 12.03,
+   "dividend_yield": 15.86,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 7.79,
+   "profit_cagr": 17.25,
+   "operating_margin": 12.82,
+   "return_1y": -9.12,
+   "ret_3m": 1.09,
+   "ret_6m": -4.56,
+   "pct_from_high": 20.88,
+   "sector": "Print Media",
+   "market_cap_text": "1,372",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Print Media",
+   "ttm_net_profit": 171.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.02,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 11.4
+  },
+  {
+   "symbol": "SIGNPOST",
+   "isin": "INE0KGZ01021",
+   "name": "Signpost India Ltd",
+   "market_cap": 1110.15,
+   "pe": 15.16,
+   "pb": 3.47,
+   "roe": 22.89,
+   "roce": 28.55,
+   "dividend_yield": 0.24,
+   "debt_to_equity": 0.61,
+   "sales_cagr": 18.98,
+   "profit_cagr": 25.76,
+   "operating_margin": 19.29,
+   "return_1y": -5.78,
+   "ret_3m": -23.5,
+   "ret_6m": -15.59,
+   "pct_from_high": 41.66,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "1,110",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": 73.65,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.07,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.2
+  },
+  {
+   "symbol": "QUINT",
+   "isin": "INE641R01017",
+   "name": "Quint Digital Ltd",
+   "market_cap": 821.42,
+   "pe": 30.31,
+   "pb": 2.47,
+   "roe": 8.15,
+   "roce": 7.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 9.75,
+   "profit_cagr": null,
+   "operating_margin": -2.11,
+   "return_1y": null,
+   "ret_3m": 24.48,
+   "ret_6m": 101.53,
+   "pct_from_high": 6.43,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "821",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Electronic Media",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.8
+  },
+  {
+   "symbol": "HMVL",
+   "isin": "INE871K01015",
+   "name": "Hindustan Media Ventures Ltd",
+   "market_cap": 744.08,
+   "pe": 4.28,
+   "pb": 0.44,
+   "roe": 8.89,
+   "roce": 12.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 6.28,
+   "profit_cagr": -6.85,
+   "operating_margin": 24.66,
+   "return_1y": 38.88,
+   "ret_3m": 24.65,
+   "ret_6m": 19.16,
+   "pct_from_high": 6.13,
+   "sector": "Print Media",
+   "market_cap_text": "744",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Print Media",
+   "ttm_net_profit": 165.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.48,
+   "pe_stored_vs_ttm_pct": -4.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "SANDESH",
+   "isin": "INE583B01015",
+   "name": "The Sandesh Ltd",
+   "market_cap": 737.34,
+   "pe": 7.27,
+   "pb": 0.49,
+   "roe": 6.67,
+   "roce": 8.15,
+   "dividend_yield": 0.51,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.94,
+   "profit_cagr": -6.06,
+   "operating_margin": 12.57,
+   "return_1y": -8.7,
+   "ret_3m": -4.55,
+   "ret_6m": 1.09,
+   "pct_from_high": 23.6,
+   "sector": "Print Media",
+   "market_cap_text": "737",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Print Media",
+   "ttm_net_profit": 101.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.27,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.1
+  },
+  {
+   "symbol": "BRIGHTOUTD",
+   "isin": "INE0OMI01019",
+   "name": "Bright Outdoor Media Ltd",
+   "market_cap": 698.34,
+   "pe": 29.04,
+   "pb": 3.76,
+   "roe": 12.79,
+   "roce": 17.08,
+   "dividend_yield": 0.16,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 18.7,
+   "profit_cagr": 50.18,
+   "operating_margin": 20.47,
+   "return_1y": null,
+   "ret_3m": 1.64,
+   "ret_6m": -6.15,
+   "pct_from_high": 27.27,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "698",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.8
+  },
+  {
+   "symbol": "SIMCA",
+   "isin": "INE1K4J01018",
+   "name": "Simca Advertising Ltd",
+   "market_cap": 586.61,
+   "pe": 48.32,
+   "pb": 20.21,
+   "roe": 57.24,
+   "roce": 78.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 119.93,
+   "profit_cagr": 119.57,
+   "operating_margin": 15.3,
+   "return_1y": null,
+   "ret_3m": 82.39,
+   "ret_6m": 199.79,
+   "pct_from_high": 6.49,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "587",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.9
+  },
+  {
+   "symbol": "543624",
+   "isin": null,
+   "name": "Maagh Advertising & Marketing Services Ltd",
+   "market_cap": 571.98,
+   "pe": null,
+   "pb": 106.63,
+   "roe": -108.08,
+   "roce": -105.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -79.21,
+   "profit_cagr": null,
+   "operating_margin": -187.29,
+   "return_1y": null,
+   "ret_3m": -25.03,
+   "ret_6m": null,
+   "pct_from_high": 31.67,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "572",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.8
+  },
+  {
+   "symbol": "HTMEDIA",
+   "isin": "INE501G01024",
+   "name": "HT Media Ltd",
+   "market_cap": 561.68,
+   "pe": 9.97,
+   "pb": 0.33,
+   "roe": 2.06,
+   "roce": 7.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.34,
+   "sales_cagr": 10.05,
+   "profit_cagr": -5.19,
+   "operating_margin": 13.18,
+   "return_1y": 2.03,
+   "ret_3m": 1.86,
+   "ret_6m": 6.25,
+   "pct_from_high": 22.78,
+   "sector": "Print Media",
+   "market_cap_text": "562",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Print Media",
+   "ttm_net_profit": 48.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.6,
+   "pe_stored_vs_ttm_pct": -14.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 4.7
+  },
+  {
+   "symbol": "ONMOBILE",
+   "isin": "INE809I01019",
+   "name": "OnMobile Global Ltd",
+   "market_cap": 506.78,
+   "pe": null,
+   "pb": 0.86,
+   "roe": -12.3,
+   "roce": -8.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": -1.28,
+   "profit_cagr": null,
+   "operating_margin": -8.1,
+   "return_1y": -19.47,
+   "ret_3m": -2.38,
+   "ret_6m": -9.96,
+   "pct_from_high": 43.32,
+   "sector": "Web based media and service",
+   "market_cap_text": "507",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Web based media and service",
+   "ttm_net_profit": -72.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.2
+  },
+  {
+   "symbol": "PELATRO",
+   "isin": "INE0VG601013",
+   "name": "Pelatro Ltd",
+   "market_cap": 367.78,
+   "pe": 17.69,
+   "pb": 3.82,
+   "roe": 21.6,
+   "roce": 17.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 58.02,
+   "profit_cagr": null,
+   "operating_margin": 18.26,
+   "return_1y": -4.39,
+   "ret_3m": -9.85,
+   "ret_6m": 8.45,
+   "pct_from_high": 14.2,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "368",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Web based media and service",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.1
+  },
+  {
+   "symbol": "RKSWAMY",
+   "isin": "INE0NQ801033",
+   "name": "R K Swamy Ltd",
+   "market_cap": 353.34,
+   "pe": 15.18,
+   "pb": 1.41,
+   "roe": 9.01,
+   "roce": 11.78,
+   "dividend_yield": 2.86,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.34,
+   "profit_cagr": -10.9,
+   "operating_margin": 10.31,
+   "return_1y": -38.6,
+   "ret_3m": -21.16,
+   "ret_6m": -28.62,
+   "pct_from_high": 44.38,
+   "sector": "Advertising & Media Agencies",
+   "market_cap_text": "353",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": 23.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.18,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.9
+  },
+  {
+   "symbol": "544735",
+   "isin": "INE1TFS01019",
+   "name": "Novus Loyalty Ltd",
+   "market_cap": 324.68,
+   "pe": 28.62,
+   "pb": 5.27,
+   "roe": 15.09,
+   "roce": 19.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 28.82,
+   "profit_cagr": 156.48,
+   "operating_margin": 9.96,
+   "return_1y": null,
+   "ret_3m": 2.45,
+   "ret_6m": 44.52,
+   "pct_from_high": 12.18,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "325",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Web based media and service",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "YAAP",
+   "isin": "INE0U0J01015",
+   "name": "Yaap Digital Ltd",
+   "market_cap": 165.68,
+   "pe": 34.9,
+   "pb": 1.53,
+   "roe": 17.02,
+   "roce": 21.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.29,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 11.02,
+   "return_1y": null,
+   "ret_3m": -37.33,
+   "ret_6m": -56.74,
+   "pct_from_high": 63.08,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "166",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "CUDML",
+   "isin": "INE0WL201014",
+   "name": "Cash Ur Drive Marketing Ltd",
+   "market_cap": 153.52,
+   "pe": 5.45,
+   "pb": 1.12,
+   "roe": 21.62,
+   "roce": 28.15,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 31.12,
+   "profit_cagr": 66.33,
+   "operating_margin": 20.73,
+   "return_1y": -38.69,
+   "ret_3m": -19.44,
+   "ret_6m": -52.88,
+   "pct_from_high": 54.45,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "154",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "VALUE360",
+   "isin": "INE1E7Y01018",
+   "name": "Value 360 Communications Ltd",
+   "market_cap": 151.73,
+   "pe": 26.13,
+   "pb": 4.03,
+   "roe": 26.29,
+   "roce": 36.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.5,
+   "sales_cagr": 10.34,
+   "profit_cagr": 101.5,
+   "operating_margin": 9.9,
+   "return_1y": null,
+   "ret_3m": 43.86,
+   "ret_6m": 14.51,
+   "pct_from_high": 9.76,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "152",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "544435",
+   "isin": "INE0W1601012",
+   "name": "Adcounty Media India Ltd",
+   "market_cap": 142.43,
+   "pe": 7.03,
+   "pb": 1.33,
+   "roe": 18.88,
+   "roce": 24.88,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 23.74,
+   "profit_cagr": 47.27,
+   "operating_margin": 26.2,
+   "return_1y": -47.89,
+   "ret_3m": -27.11,
+   "ret_6m": -40.18,
+   "pct_from_high": 58.57,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "142",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Web based media and service",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "PRAMARA",
+   "isin": "INE0O7A01017",
+   "name": "Pramara Promotions Ltd",
+   "market_cap": 116.5,
+   "pe": 14.36,
+   "pb": 0.99,
+   "roe": 6.9,
+   "roce": 14.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 30.0,
+   "profit_cagr": 68.46,
+   "operating_margin": 16.88,
+   "return_1y": -75.73,
+   "ret_3m": 0.06,
+   "ret_6m": -37.7,
+   "pct_from_high": 77.71,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "116",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "DGCONTENT",
+   "isin": "INE03JI01017",
+   "name": "Digicontent Ltd",
+   "market_cap": 113.46,
+   "pe": null,
+   "pb": 2.19,
+   "roe": -7.94,
+   "roce": 6.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.45,
+   "profit_cagr": null,
+   "operating_margin": 4.93,
+   "return_1y": -36.87,
+   "ret_3m": -20.87,
+   "ret_6m": -25.49,
+   "pct_from_high": 47.3,
+   "sector": "Advertising & Media Agencies",
+   "market_cap_text": "113",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": -4.04,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "SAMBHAAV",
+   "isin": "INE699B01027",
+   "name": "Sambhaav Media Ltd",
+   "market_cap": 105.11,
+   "pe": null,
+   "pb": 1.26,
+   "roe": -1.92,
+   "roce": 1.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 0.48,
+   "profit_cagr": null,
+   "operating_margin": 2.36,
+   "return_1y": -45.06,
+   "ret_3m": -12.32,
+   "ret_6m": -25.0,
+   "pct_from_high": 45.44,
+   "sector": "Electronic Media",
+   "market_cap_text": "105",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Electronic Media",
+   "ttm_net_profit": -1.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "CRAYONS",
+   "isin": "INE0OFK01019",
+   "name": "Crayons Advertising Ltd",
+   "market_cap": 76.23,
+   "pe": 25.22,
+   "pb": 0.6,
+   "roe": 2.35,
+   "roce": 4.88,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 33.76,
+   "profit_cagr": -65.54,
+   "operating_margin": 2.33,
+   "return_1y": -21.06,
+   "ret_3m": 21.23,
+   "ret_6m": 3.56,
+   "pct_from_high": 25.71,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "76",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "544946",
+   "isin": "INE0CJT01025",
+   "name": "Liqvd Digital India Ltd",
+   "market_cap": 57.66,
+   "pe": 7.18,
+   "pb": 1.58,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 51.8,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "58",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "544546",
+   "isin": "INE1B4801017",
+   "name": "Chatterbox Technologies Ltd",
+   "market_cap": 48.83,
+   "pe": 5.12,
+   "pb": 0.69,
+   "roe": 13.01,
+   "roce": 17.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 13.45,
+   "return_1y": -66.14,
+   "ret_3m": -9.59,
+   "ret_6m": -42.91,
+   "pct_from_high": 69.19,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "49",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "531259",
+   "isin": "INE328F01016",
+   "name": "Esha Media Research Ltd",
+   "market_cap": 44.23,
+   "pe": 123.08,
+   "pb": null,
+   "roe": null,
+   "roce": -37.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 68.66,
+   "profit_cagr": 55.49,
+   "operating_margin": -140.78,
+   "return_1y": 33.52,
+   "ret_3m": 41.93,
+   "ret_6m": 114.29,
+   "pct_from_high": 8.66,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "44",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": 0.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 157.96,
+   "pe_stored_vs_ttm_pct": -22.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "GRAPHISAD",
+   "isin": "INE0POU01017",
+   "name": "Graphisads Ltd",
+   "market_cap": 43.86,
+   "pe": 21.55,
+   "pb": 0.44,
+   "roe": 2.03,
+   "roce": 4.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 12.5,
+   "profit_cagr": -8.41,
+   "operating_margin": 3.97,
+   "return_1y": -48.05,
+   "ret_3m": -4.0,
+   "ret_6m": -20.0,
+   "pct_from_high": 54.55,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "44",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "544928",
+   "isin": "INE16VF01010",
+   "name": "Century Business Media Ltd",
+   "market_cap": 35.83,
+   "pe": 7.62,
+   "pb": 2.87,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 27.4,
+   "profit_cagr": 108.61,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 46.88,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "36",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "CYBERMEDIA",
+   "isin": "INE278G01037",
+   "name": "Cyber Media (India) Ltd",
+   "market_cap": 34.36,
+   "pe": 7.57,
+   "pb": null,
+   "roe": null,
+   "roce": 32.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 21.8,
+   "profit_cagr": null,
+   "operating_margin": 4.91,
+   "return_1y": 0.3,
+   "ret_3m": -26.75,
+   "ret_6m": -0.95,
+   "pct_from_high": 42.64,
+   "sector": "Electronic Media",
+   "market_cap_text": "34",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Electronic Media",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "541799",
+   "isin": "INE266S01011",
+   "name": "Sungold Media & Entertainment Ltd",
+   "market_cap": 33.0,
+   "pe": 1000.0,
+   "pb": 2.84,
+   "roe": 0.25,
+   "roce": 0.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.76,
+   "profit_cagr": 20.16,
+   "operating_margin": 4.59,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "33",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "544303",
+   "isin": "INE0XAY01012",
+   "name": "Toss The Coin Ltd",
+   "market_cap": 24.09,
+   "pe": 20.33,
+   "pb": 1.99,
+   "roe": 9.81,
+   "roce": 12.92,
+   "dividend_yield": 3.92,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 44.92,
+   "profit_cagr": 14.9,
+   "operating_margin": 11.72,
+   "return_1y": -67.45,
+   "ret_3m": -18.58,
+   "ret_6m": -44.35,
+   "pct_from_high": 70.69,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "24",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "DNAMEDIA",
+   "isin": "INE016M01021",
+   "name": "Diligent Media Corporation Ltd",
+   "market_cap": 22.95,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 15.63,
+   "profit_cagr": -27.92,
+   "operating_margin": 12.41,
+   "return_1y": -52.72,
+   "ret_3m": -22.67,
+   "ret_6m": -35.03,
+   "pct_from_high": 62.72,
+   "sector": "Electronic Media",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Electronic Media",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "543341",
+   "isin": "INE647W01014",
+   "name": "Sharpline Broadcast Ltd",
+   "market_cap": 22.88,
+   "pe": 1.54,
+   "pb": 0.34,
+   "roe": 16.12,
+   "roce": 16.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.35,
+   "sales_cagr": 84.25,
+   "profit_cagr": 126.49,
+   "operating_margin": 15.51,
+   "return_1y": -29.55,
+   "ret_3m": -17.55,
+   "ret_6m": -32.02,
+   "pct_from_high": 44.13,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "539310",
+   "isin": "INE365S01045",
+   "name": "Thinkink Picturez Ltd",
+   "market_cap": 22.75,
+   "pe": 49.46,
+   "pb": 0.15,
+   "roe": 0.3,
+   "roce": 0.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.16,
+   "profit_cagr": null,
+   "operating_margin": 22.85,
+   "return_1y": -33.33,
+   "ret_3m": -15.79,
+   "ret_6m": -15.79,
+   "pct_from_high": 38.46,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "531337",
+   "isin": null,
+   "name": "Winpro Industries Ltd",
+   "market_cap": 22.19,
+   "pe": 55.5,
+   "pb": 0.66,
+   "roe": 1.05,
+   "roce": 0.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -72.34,
+   "profit_cagr": null,
+   "operating_margin": 64.56,
+   "return_1y": 0.0,
+   "ret_3m": -46.25,
+   "ret_6m": -14.62,
+   "pct_from_high": 50.67,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "22",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "CMRSL",
+   "isin": "INE075Z01011",
+   "name": "Cyber Media Research & Services Ltd",
+   "market_cap": 20.29,
+   "pe": 5.07,
+   "pb": 1.05,
+   "roe": 20.73,
+   "roce": 23.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.26,
+   "sales_cagr": 12.86,
+   "profit_cagr": 17.96,
+   "operating_margin": 4.68,
+   "return_1y": -2.8,
+   "ret_3m": 5.65,
+   "ret_6m": -0.34,
+   "pct_from_high": 17.79,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "20",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "MPTODAY",
+   "isin": "INE105Y01019",
+   "name": "Madhya Pradesh Today Media Ltd",
+   "market_cap": 18.98,
+   "pe": 5.72,
+   "pb": 0.41,
+   "roe": 7.21,
+   "roce": 9.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 3.18,
+   "profit_cagr": 6.77,
+   "operating_margin": 17.98,
+   "return_1y": null,
+   "ret_3m": 0.0,
+   "ret_6m": null,
+   "pct_from_high": 11.6,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "19",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Print Media",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "543651",
+   "isin": "INE975Z01012",
+   "name": "Daps Advertising Ltd",
+   "market_cap": 15.99,
+   "pe": 9.89,
+   "pb": 0.83,
+   "roe": 8.36,
+   "roce": 11.39,
+   "dividend_yield": 0.81,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -9.74,
+   "profit_cagr": -11.99,
+   "operating_margin": 8.64,
+   "return_1y": 7.48,
+   "ret_3m": -6.08,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "16",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543439",
+   "isin": null,
+   "name": "Brandbucket Media & Technology Ltd",
+   "market_cap": 11.39,
+   "pe": null,
+   "pb": 0.26,
+   "roe": -62.82,
+   "roce": -62.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -92.95,
+   "profit_cagr": null,
+   "operating_margin": -368.88,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 78.35,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "11",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543905",
+   "isin": "INE0LDI01022",
+   "name": "Innokaiz India Ltd",
+   "market_cap": 9.87,
+   "pe": null,
+   "pb": 0.22,
+   "roe": -11.25,
+   "roce": -6.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.45,
+   "sales_cagr": -67.86,
+   "profit_cagr": null,
+   "operating_margin": -39.16,
+   "return_1y": -35.67,
+   "ret_3m": -21.86,
+   "ret_6m": -46.57,
+   "pct_from_high": 48.89,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "VERITAAS",
+   "isin": "INE0SRI01019",
+   "name": "Veritaas Advertising Ltd",
+   "market_cap": 7.2,
+   "pe": 6.29,
+   "pb": 0.73,
+   "roe": 11.68,
+   "roce": 18.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.61,
+   "sales_cagr": 19.38,
+   "profit_cagr": 2.61,
+   "operating_margin": 17.54,
+   "return_1y": -47.72,
+   "ret_3m": 2.18,
+   "ret_6m": null,
+   "pct_from_high": 63.57,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "7",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "PPSL",
+   "isin": "INE0YAL01017",
+   "name": "Picturepost Studios Ltd",
+   "market_cap": 7.18,
+   "pe": 8.55,
+   "pb": 0.25,
+   "roe": -10.52,
+   "roce": -4.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": -45.2,
+   "profit_cagr": null,
+   "operating_margin": -11.19,
+   "return_1y": -74.88,
+   "ret_3m": -8.77,
+   "ret_6m": -58.73,
+   "pct_from_high": 78.6,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "7",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "526441",
+   "isin": "INE515B01025",
+   "name": "Vision Cinemas Ltd",
+   "market_cap": 6.8,
+   "pe": null,
+   "pb": 0.88,
+   "roe": -4.13,
+   "roce": -4.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": -18.65,
+   "operating_margin": -85.98,
+   "return_1y": -4.76,
+   "ret_3m": -17.36,
+   "ret_6m": -23.08,
+   "pct_from_high": 52.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "7",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "530733",
+   "isin": "INE900O01014",
+   "name": "Encode Packaging India Ltd",
+   "market_cap": 4.07,
+   "pe": null,
+   "pb": 1.19,
+   "roe": -0.01,
+   "roce": -0.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": -100.0,
+   "profit_cagr": null,
+   "operating_margin": -2560.71,
+   "return_1y": -0.97,
+   "ret_3m": 12.35,
+   "ret_6m": -0.89,
+   "pct_from_high": 10.98,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "4",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Print Media",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "DBCORP",
+   "name": "DBCorp Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    614.4,
+    605.3,
+    576.4,
+    603.7,
+    580.8
+   ],
+   "operating_profit": [
+    138.1,
+    135.2,
+    104.4,
+    136.4,
+    90.9
+   ],
+   "net_profit": [
+    93.5,
+    95.5,
+    62.2,
+    100.7,
+    68.6
+   ],
+   "other_income": [
+    20.3,
+    24.1,
+    13.2,
+    28.3,
+    33.5
+   ],
+   "total_income": [
+    634.7,
+    629.3,
+    589.6,
+    632.0,
+    614.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -5.5,
+   "revenue_qoq_pct": -3.8,
+   "net_profit_yoy_pct": -26.6,
+   "op_margin_pct": [
+    22.5,
+    22.3,
+    18.1,
+    22.6,
+    15.6
+   ],
+   "revenue_text": [
+    "614",
+    "605",
+    "576",
+    "604",
+    "581"
+   ],
+   "net_profit_text": [
+    "93",
+    "96",
+    "62",
+    "101",
+    "69"
+   ],
+   "other_income_text": [
+    "20",
+    "24",
+    "13",
+    "28",
+    "33"
+   ],
+   "total_income_text": [
+    "635",
+    "629",
+    "590",
+    "632",
+    "614"
+   ],
+   "total_income_yoy_pct": -3.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1769,
+    2129,
+    2402,
+    2339,
+    2356
+   ],
+   "net_profit_yearly": [
+    143,
+    169,
+    426,
+    371,
+    332
+   ],
+   "operating_profit_yearly": [
+    303,
+    322,
+    623,
+    545,
+    488
+   ],
+   "op_margin_yearly_pct": [
+    17.1,
+    15.1,
+    25.9,
+    23.3,
+    20.7
+   ],
+   "revenue_cagr_4y_pct": 7.4,
+   "ttm_net_profit": 327.04,
+   "pe_ttm": 7.58
+  },
+  {
+   "symbol": "JAGRAN",
+   "name": "Jagran Prakashan Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    467.4,
+    476.7,
+    472.1,
+    499.4,
+    493.4
+   ],
+   "operating_profit": [
+    66.6,
+    71.4,
+    47.8,
+    70.0,
+    57.3
+   ],
+   "net_profit": [
+    58.6,
+    54.1,
+    17.0,
+    58.8,
+    41.1
+   ],
+   "other_income": [
+    30.6,
+    27.8,
+    13.4,
+    31.7,
+    22.5
+   ],
+   "total_income": [
+    498.0,
+    504.5,
+    485.5,
+    531.1,
+    516.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.6,
+   "revenue_qoq_pct": -1.2,
+   "net_profit_yoy_pct": -29.9,
+   "op_margin_pct": [
+    14.2,
+    15.0,
+    10.1,
+    14.0,
+    11.6
+   ],
+   "revenue_text": [
+    "467",
+    "477",
+    "472",
+    "499",
+    "493"
+   ],
+   "net_profit_text": [
+    "59",
+    "54",
+    "17",
+    "59",
+    "41"
+   ],
+   "other_income_text": [
+    "31",
+    "28",
+    "13",
+    "32",
+    "23"
+   ],
+   "total_income_text": [
+    "498",
+    "504",
+    "485",
+    "531",
+    "516"
+   ],
+   "total_income_yoy_pct": 3.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1616,
+    1856,
+    1934,
+    1888,
+    1876
+   ],
+   "net_profit_yearly": [
+    222,
+    200,
+    184,
+    131,
+    197
+   ],
+   "operating_profit_yearly": [
+    360,
+    254,
+    368,
+    160,
+    250
+   ],
+   "op_margin_yearly_pct": [
+    22.3,
+    13.7,
+    19.0,
+    8.5,
+    13.3
+   ],
+   "revenue_cagr_4y_pct": 3.8,
+   "ttm_net_profit": 171.02,
+   "pe_ttm": 8.02
+  },
+  {
+   "symbol": "SIGNPOST",
+   "name": "Signpost India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    134.0,
+    142.3,
+    161.9,
+    152.3,
+    134.5
+   ],
+   "operating_profit": [
+    34.4,
+    37.9,
+    42.5,
+    34.3,
+    28.4
+   ],
+   "net_profit": [
+    15.7,
+    18.1,
+    21.1,
+    18.7,
+    15.8
+   ],
+   "other_income": [
+    1.2,
+    1.2,
+    1.4,
+    0.8,
+    1.4
+   ],
+   "total_income": [
+    135.2,
+    143.5,
+    163.3,
+    153.1,
+    135.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.4,
+   "revenue_qoq_pct": -11.6,
+   "net_profit_yoy_pct": 0.8,
+   "op_margin_pct": [
+    25.7,
+    26.6,
+    26.3,
+    22.5,
+    21.1
+   ],
+   "revenue_text": [
+    "134",
+    "142",
+    "162",
+    "152",
+    "135"
+   ],
+   "net_profit_text": [
+    "16",
+    "18",
+    "21",
+    "19",
+    "16"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "135",
+    "144",
+    "163",
+    "153",
+    "136"
+   ],
+   "total_income_yoy_pct": 0.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    342,
+    387,
+    453,
+    576
+   ],
+   "net_profit_yearly": [
+    35,
+    44,
+    34,
+    70
+   ],
+   "operating_profit_yearly": [
+    null,
+    83,
+    89,
+    147
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    21.4,
+    19.6,
+    25.5
+   ],
+   "ttm_net_profit": 73.65,
+   "pe_ttm": 15.07
+  },
+  {
+   "symbol": "QUINT",
+   "name": "Quint Digital Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HMVL",
+   "name": "Hindustan Media Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    196.9,
+    212.2,
+    215.5,
+    197.2,
+    196.6
+   ],
+   "operating_profit": [
+    -9.7,
+    -0.8,
+    65.3,
+    28.3,
+    22.4
+   ],
+   "net_profit": [
+    10.1,
+    0.9,
+    27.5,
+    51.2,
+    52.0
+   ],
+   "other_income": [
+    28.1,
+    24.1,
+    14.0,
+    46.9,
+    51.8
+   ],
+   "total_income": [
+    224.9,
+    236.4,
+    229.5,
+    244.1,
+    248.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.1,
+   "revenue_qoq_pct": -0.3,
+   "net_profit_yoy_pct": 416.3,
+   "op_margin_pct": [
+    -4.9,
+    -0.4,
+    30.3,
+    14.3,
+    11.4
+   ],
+   "revenue_text": [
+    "197",
+    "212",
+    "216",
+    "197",
+    "197"
+   ],
+   "net_profit_text": [
+    "10",
+    "1",
+    "27",
+    "51",
+    "52"
+   ],
+   "other_income_text": [
+    "28",
+    "24",
+    "14",
+    "47",
+    "52"
+   ],
+   "total_income_text": [
+    "225",
+    "236",
+    "229",
+    "244",
+    "248"
+   ],
+   "total_income_yoy_pct": 10.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    669,
+    713,
+    704,
+    733,
+    740
+   ],
+   "net_profit_yearly": [
+    41,
+    -38,
+    10,
+    78,
+    49
+   ],
+   "operating_profit_yearly": [
+    9,
+    -87,
+    -75,
+    -32,
+    112
+   ],
+   "op_margin_yearly_pct": [
+    1.3,
+    -12.1,
+    -10.6,
+    -4.4,
+    15.2
+   ],
+   "revenue_cagr_4y_pct": 2.5,
+   "ttm_net_profit": 165.98,
+   "pe_ttm": 4.48
+  },
+  {
+   "symbol": "SANDESH",
+   "name": "The Sandesh Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    77.8,
+    77.1,
+    211.0,
+    458.2,
+    144.1
+   ],
+   "operating_profit": [
+    4.8,
+    19.9,
+    -34.9,
+    19.4,
+    -4.0
+   ],
+   "net_profit": [
+    3.9,
+    38.5,
+    -34.5,
+    99.5,
+    -2.0
+   ],
+   "other_income": [
+    4.3,
+    32.4,
+    5.5,
+    92.2,
+    5.3
+   ],
+   "total_income": [
+    82.1,
+    109.5,
+    216.5,
+    550.3,
+    149.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 85.1,
+   "revenue_qoq_pct": -68.5,
+   "net_profit_yoy_pct": -151.8,
+   "op_margin_pct": [
+    6.1,
+    25.8,
+    -16.6,
+    4.2,
+    -2.8
+   ],
+   "revenue_text": [
+    "78",
+    "77",
+    "211",
+    "458",
+    "144"
+   ],
+   "net_profit_text": [
+    "4",
+    "38",
+    "−35",
+    "99",
+    "−2"
+   ],
+   "other_income_text": [
+    "4",
+    "32",
+    "6",
+    "92",
+    "5"
+   ],
+   "total_income_text": [
+    "82",
+    "110",
+    "217",
+    "550",
+    "149"
+   ],
+   "total_income_yoy_pct": 82.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    309,
+    341,
+    322,
+    294,
+    440
+   ],
+   "net_profit_yearly": [
+    90,
+    101,
+    189,
+    77,
+    66
+   ],
+   "operating_profit_yearly": [
+    77,
+    95,
+    82,
+    68,
+    86
+   ],
+   "op_margin_yearly_pct": [
+    24.8,
+    27.9,
+    25.4,
+    23.3,
+    19.6
+   ],
+   "revenue_cagr_4y_pct": 9.2,
+   "ttm_net_profit": 101.43,
+   "pe_ttm": 7.27
+  },
+  {
+   "symbol": "BRIGHTOUTD",
+   "name": "Bright Outdoor Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    41.8
+   ],
+   "operating_profit": [
+    10.0
+   ],
+   "net_profit": [
+    7.0
+   ],
+   "other_income": [
+    0.2
+   ],
+   "total_income": [
+    42.0
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    92,
+    107,
+    127,
+    153
+   ],
+   "net_profit_yearly": [
+    7,
+    16,
+    19,
+    24
+   ],
+   "operating_profit_yearly": [
+    12,
+    23,
+    26,
+    33
+   ],
+   "op_margin_yearly_pct": [
+    13.3,
+    21.2,
+    20.6,
+    21.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SIMCA",
+   "name": "Simca Advertising Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    49,
+    73,
+    127
+   ],
+   "net_profit_yearly": [
+    2,
+    6,
+    7,
+    17
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    23
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    18.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543624",
+   "name": "Maagh Advertising & Marketing Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HTMEDIA",
+   "name": "HT Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    451.5,
+    496.6,
+    511.0,
+    437.3,
+    441.6
+   ],
+   "operating_profit": [
+    -4.1,
+    15.0,
+    84.2,
+    30.3,
+    27.5
+   ],
+   "net_profit": [
+    -4.0,
+    -23.4,
+    -13.6,
+    30.9,
+    23.2
+   ],
+   "other_income": [
+    47.7,
+    35.7,
+    46.5,
+    59.7,
+    60.1
+   ],
+   "total_income": [
+    499.2,
+    532.3,
+    557.6,
+    497.0,
+    501.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.2,
+   "revenue_qoq_pct": 1.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.9,
+    3.0,
+    16.5,
+    6.9,
+    6.2
+   ],
+   "revenue_text": [
+    "452",
+    "497",
+    "511",
+    "437",
+    "442"
+   ],
+   "net_profit_text": [
+    "−4",
+    "−23",
+    "−14",
+    "31",
+    "23"
+   ],
+   "other_income_text": [
+    "48",
+    "36",
+    "47",
+    "60",
+    "60"
+   ],
+   "total_income_text": [
+    "499",
+    "532",
+    "558",
+    "497",
+    "502"
+   ],
+   "total_income_yoy_pct": 0.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1500,
+    1711,
+    1695,
+    1806,
+    1803
+   ],
+   "net_profit_yearly": [
+    18,
+    -227,
+    -81,
+    2,
+    -54
+   ],
+   "operating_profit_yearly": [
+    27,
+    -138,
+    -73,
+    -33,
+    130
+   ],
+   "op_margin_yearly_pct": [
+    1.8,
+    -8.1,
+    -4.3,
+    -1.8,
+    7.2
+   ],
+   "revenue_cagr_4y_pct": 4.7,
+   "ttm_net_profit": 48.42,
+   "pe_ttm": 11.6
+  },
+  {
+   "symbol": "ONMOBILE",
+   "name": "OnMobile Global Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    128.2,
+    135.7,
+    127.7,
+    122.8,
+    127.1
+   ],
+   "operating_profit": [
+    8.4,
+    5.6,
+    -41.5,
+    1.3,
+    1.5
+   ],
+   "net_profit": [
+    6.0,
+    3.6,
+    -36.5,
+    -28.8,
+    -10.5
+   ],
+   "other_income": [
+    9.7,
+    10.0,
+    12.8,
+    1.3,
+    3.3
+   ],
+   "total_income": [
+    137.8,
+    145.7,
+    140.5,
+    124.1,
+    130.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.8,
+   "revenue_qoq_pct": 3.5,
+   "net_profit_yoy_pct": -274.0,
+   "op_margin_pct": [
+    6.6,
+    4.1,
+    -32.5,
+    1.1,
+    1.1
+   ],
+   "revenue_text": [
+    "128",
+    "136",
+    "128",
+    "123",
+    "127"
+   ],
+   "net_profit_text": [
+    "6",
+    "4",
+    "−37",
+    "−29",
+    "−10"
+   ],
+   "other_income_text": [
+    "10",
+    "10",
+    "13",
+    "1",
+    "3"
+   ],
+   "total_income_text": [
+    "138",
+    "146",
+    "141",
+    "124",
+    "130"
+   ],
+   "total_income_yoy_pct": -5.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    520,
+    525,
+    513,
+    573,
+    517
+   ],
+   "net_profit_yearly": [
+    32,
+    7,
+    15,
+    -40,
+    -11
+   ],
+   "operating_profit_yearly": [
+    45,
+    12,
+    22,
+    11,
+    -21
+   ],
+   "op_margin_yearly_pct": [
+    8.7,
+    2.4,
+    4.3,
+    1.9,
+    -4.1
+   ],
+   "revenue_cagr_4y_pct": -0.1,
+   "ttm_net_profit": -72.26,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PELATRO",
+   "name": "Pelatro Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    26.7,
+    38.4,
+    39.1,
+    40.2
+   ],
+   "operating_profit": [
+    5.8,
+    8.2,
+    6.1,
+    7.9
+   ],
+   "net_profit": [
+    3.6,
+    3.8,
+    6.1,
+    5.4
+   ],
+   "other_income": [
+    0.5,
+    0.4,
+    3.0,
+    0.2
+   ],
+   "total_income": [
+    27.2,
+    38.7,
+    42.1,
+    40.5
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    55,
+    86,
+    138
+   ],
+   "net_profit_yearly": [
+    -2,
+    12,
+    18
+   ],
+   "operating_profit_yearly": [
+    null,
+    16,
+    26
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    19.0,
+    18.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RKSWAMY",
+   "name": "R K Swamy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    73.7,
+    88.7,
+    100.9,
+    83.6,
+    84.5
+   ],
+   "operating_profit": [
+    5.9,
+    9.7,
+    21.8,
+    8.7,
+    8.2
+   ],
+   "net_profit": [
+    0.5,
+    2.8,
+    15.9,
+    3.5,
+    1.1
+   ],
+   "other_income": [
+    2.7,
+    2.2,
+    3.4,
+    2.2,
+    2.1
+   ],
+   "total_income": [
+    76.4,
+    90.9,
+    104.2,
+    85.8,
+    86.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.8,
+   "revenue_qoq_pct": 1.1,
+   "net_profit_yoy_pct": 105.6,
+   "op_margin_pct": [
+    8.1,
+    10.9,
+    21.6,
+    10.4,
+    9.7
+   ],
+   "revenue_text": [
+    "74",
+    "89",
+    "101",
+    "84",
+    "85"
+   ],
+   "net_profit_text": [
+    "1",
+    "3",
+    "16",
+    "3",
+    "1"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "3",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "76",
+    "91",
+    "104",
+    "86",
+    "87"
+   ],
+   "total_income_yoy_pct": 13.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    300,
+    332,
+    294,
+    341
+   ],
+   "net_profit_yearly": [
+    31,
+    40,
+    19,
+    22
+   ],
+   "operating_profit_yearly": [
+    null,
+    70,
+    30,
+    44
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    21.2,
+    10.0,
+    12.8
+   ],
+   "ttm_net_profit": 23.27,
+   "pe_ttm": 15.18
+  },
+  {
+   "symbol": "544735",
+   "name": "Novus Loyalty Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "YAAP",
+   "name": "Yaap Digital Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    185
+   ],
+   "net_profit_yearly": [
+    18
+   ],
+   "operating_profit_yearly": [
+    28
+   ],
+   "op_margin_yearly_pct": [
+    15.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CUDML",
+   "name": "Cash Ur Drive Marketing Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    142,
+    187
+   ],
+   "net_profit_yearly": [
+    18,
+    30
+   ],
+   "operating_profit_yearly": [
+    null,
+    34
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    18.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VALUE360",
+   "name": "Value 360 Communications Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    51,
+    51,
+    55,
+    69
+   ],
+   "net_profit_yearly": [
+    1,
+    4,
+    6,
+    10
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    27.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544435",
+   "name": "Adcounty Media India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Jun 2026"
+   ],
+   "revenue": [
+    21.0,
+    25.3
+   ],
+   "operating_profit": [
+    6.6,
+    6.5
+   ],
+   "net_profit": [
+    5.2,
+    5.1
+   ],
+   "other_income": [
+    0.6,
+    0.6
+   ],
+   "total_income": [
+    21.6,
+    25.9
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    70,
+    86
+   ],
+   "net_profit_yearly": [
+    14,
+    20
+   ],
+   "operating_profit_yearly": [
+    null,
+    25
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    28.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PRAMARA",
+   "name": "Pramara Promotions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "revenue": [
+    56.6,
+    54.3,
+    62.0
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    3.7,
+    6.1,
+    3.9
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    51,
+    57,
+    86,
+    112
+   ],
+   "net_profit_yearly": [
+    2,
+    4,
+    6,
+    10
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    12,
+    17
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    14.5,
+    15.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DGCONTENT",
+   "name": "Digicontent Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    131.8,
+    128.1,
+    118.3,
+    123.3,
+    132.8
+   ],
+   "operating_profit": [
+    16.3,
+    10.5,
+    6.7,
+    1.9,
+    10.4
+   ],
+   "net_profit": [
+    9.5,
+    -7.3,
+    0.9,
+    -1.9,
+    4.3
+   ],
+   "other_income": [
+    2.1,
+    1.2,
+    0.8,
+    0.6,
+    0.5
+   ],
+   "total_income": [
+    133.9,
+    129.4,
+    119.2,
+    123.9,
+    133.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.8,
+   "revenue_qoq_pct": 7.7,
+   "net_profit_yoy_pct": -55.1,
+   "op_margin_pct": [
+    12.4,
+    8.2,
+    5.7,
+    1.5,
+    7.8
+   ],
+   "revenue_text": [
+    "132",
+    "128",
+    "118",
+    "123",
+    "133"
+   ],
+   "net_profit_text": [
+    "10",
+    "−7",
+    "1",
+    "−2",
+    "4"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "134",
+    "129",
+    "119",
+    "124",
+    "133"
+   ],
+   "total_income_yoy_pct": -0.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    324,
+    349,
+    415,
+    443,
+    489
+   ],
+   "net_profit_yearly": [
+    21,
+    -13,
+    6,
+    6,
+    1
+   ],
+   "operating_profit_yearly": [
+    53,
+    15,
+    46,
+    58,
+    36
+   ],
+   "op_margin_yearly_pct": [
+    16.3,
+    4.3,
+    11.1,
+    13.0,
+    7.3
+   ],
+   "revenue_cagr_4y_pct": 10.8,
+   "ttm_net_profit": -4.04,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SAMBHAAV",
+   "name": "Sambhaav Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    10.1,
+    11.3,
+    12.5,
+    9.6,
+    11.0
+   ],
+   "operating_profit": [
+    1.7,
+    1.7,
+    1.1,
+    -0.1,
+    1.4
+   ],
+   "net_profit": [
+    -0.3,
+    0.3,
+    0.4,
+    -2.0,
+    -0.2
+   ],
+   "other_income": [
+    0.3,
+    0.2,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    10.3,
+    11.5,
+    12.8,
+    10.0,
+    11.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.9,
+   "revenue_qoq_pct": 14.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    17.3,
+    14.7,
+    8.5,
+    -1.6,
+    12.8
+   ],
+   "revenue_text": [
+    "10",
+    "11",
+    "13",
+    "10",
+    "11"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "0",
+    "−2",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "10",
+    "12",
+    "13",
+    "10",
+    "11"
+   ],
+   "total_income_yoy_pct": 9.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    45,
+    40,
+    40,
+    42,
+    43
+   ],
+   "net_profit_yearly": [
+    0,
+    -3,
+    1,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    6,
+    5,
+    6,
+    6,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    13.2,
+    13.0,
+    14.3,
+    13.4,
+    12.7
+   ],
+   "revenue_cagr_4y_pct": -1.1,
+   "ttm_net_profit": -1.56,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CRAYONS",
+   "name": "Crayons Advertising Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544946",
+   "name": "Liqvd Digital India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544546",
+   "name": "Chatterbox Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531259",
+   "name": "Esha Media Research Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.7,
+    0.5,
+    0.6,
+    0.5,
+    0.8
+   ],
+   "operating_profit": [
+    -0.3,
+    -0.5,
+    -2.1,
+    -0.4,
+    -0.2
+   ],
+   "net_profit": [
+    -0.3,
+    -0.6,
+    1.8,
+    -0.7,
+    -0.3
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.7,
+    0.5,
+    0.6,
+    0.5,
+    0.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.1,
+   "revenue_qoq_pct": 70.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -37.1,
+    -100.0,
+    -365.5,
+    -89.6,
+    -20.7
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "1"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−1",
+    "2",
+    "−1",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "1"
+   ],
+   "total_income_yoy_pct": 18.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    3,
+    2
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    -4,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    -1,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    -70.0,
+    -200.0,
+    -57.1,
+    -18.0,
+    -138.8
+   ],
+   "revenue_cagr_4y_pct": 84.6,
+   "ttm_net_profit": 0.28,
+   "pe_ttm": 157.96
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "44 listed companies, worth ₹0.09 lakh Cr. Revenue rose 4% in Jul–Sep 2026 and profit −2.6%; the median stock trades at 9.3× earnings and is down 12% in a year.",
+     "text": "Companies 44 10 with full data, 100% of value Total market value ₹8,993 Cr Largest 5 hold 74% · 11 Dec 2026 Net profit, Jul–Sep 2026 −2.6% 6 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 9.3× Companies with a profit Median 1-year move −11.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Newspaper groups' revenue was flat to lower as ads moved online.",
+     "text": "Jul–Sep DB Corp revenue −5.5%, profit −26.6%; Jagran profit −29.9% (FinLit)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make, distribute and show films, run TV channels, own music libraries, publish newspapers and books, and run games.",
+     "text": "Cinemas earn on tickets and food; broadcasters on subscriptions and advertising i ; music companies on rights i streamed and licensed; newspapers on ads and copies. Who does what Company What it does DBCorp Dainik Bhaskar newspapers Jagran Prakashan Dainik Jagran newspapers HT Media Hindustan Times Signpost India Outdoor advertising"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 74% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Newspapers DBCorp , Jagran Prakashan , The Sandesh , Hindustan Media Ventures , HT Media ₹0.06 lakh Cr +2.7% ₹183 Cr −0.3% Outdoor and digital Signpost India , Quint Digital , OnMobile Global ₹0.02 lakh Cr +10.5% ₹0 Cr +0.8% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Advertising & Media Agencies 29 – – – – – Electronic Media 4 – – – – – Print Media 7 – – – – – Web based media and service 4 – – – – – Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Consumer inflation was 6.09% in October; print and TV ad spending keeps moving online.",
+     "text": "Measure Latest Period What it tells you CPI 6.09% Oct 2026 Budgets DB Corp revenue −5.5% Jul–Sep 2026 Print ads Sources: MoSPI; FinLit."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Cinemas earn on tickets and food; broadcasters on subscriptions and ads; music firms on rights.",
+     "text": "Tickets and food. Price and footfall. Ad revenue i . Under pressure on TV and print. Subscriptions. TV and streaming. Music and film rights i . Long-lived income."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a company here",
+     "lead": "Read footfalls and ticket prices for cinemas, ad and subscription income for broadcasters, and rights income for music firms.",
+     "text": "Check What it tells you Footfalls and ticket price Cinemas Ad revenue Broadcasters, newspapers Subscriptions TV and streaming Rights income Music Median P/E here is 9.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "4 of 10 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 32.2% below its high and moved −4.9% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 4 of 10 11 Dec 2026 Within 10% of 52-week high 1 of 10 11 Dec 2026 Median from 52-week high −32.2% Latest price Median 3-month move −4.9% Weekly closes Value-weighted 3 months +1.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can print hold its ad revenue? DB Corp's revenue fell −5.5% in Jul–Sep 2026.",
+     "text": "Supporting Pressuring Local advertisers Ads moving online Low valuations Newsprint costs What would answer it: ad revenue in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 10 companies that reported, revenue rose 3.9% and net profit fell 2.6%. Profit grew at 3 of 10; the median company's sales grew 0.6%.",
+     "text": "Companies reported 10 of 10 Jul–Sep 2026 Revenue +3.9% ₹2,372 Cr combined Net profit −2.6% ₹183 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY DBCorp ₹581 Cr −5.5% – 15.7% ₹69 Cr −26.6% Jagran Prakashan ₹493 Cr +5.6% – 11.6% ₹41 Cr −29.9% Signpost India ₹135 Cr +0.4% – 21.1% ₹16 Cr +0.8% Quint Digital ₹37 Cr +372.1% – 5.2% ₹−5 Cr Loss The Sandesh ₹144 Cr +85.1% – -2.8% ₹−2 Cr Loss Hindustan Media Ventures ₹197 Cr −0.1% – 11.4% ₹52 Cr +416.3% HT Media ₹442 Cr −2.2% – 6.2% ₹23 Cr From a loss OnMobile Global ₹127 Cr −0.8% – 1.1% ₹−10 Cr Loss R K Swamy ₹85 Cr +14.8% – 9.7% ₹1 Cr +105.6% Digicontent ₹133 Cr +0.8% – 7.8% ₹4 Cr −55.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "DBCorp is the largest at ₹2,572 Cr, 29% of the group's value; the top five hold 74%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year DBCorp Dainik Bhaskar newspapers 2,572 7.9× 13.0% −5.5% −44.4% Jagran Prakashan Dainik Jagran newspapers 1,457 8.5× 9.0% +5.6% −4.8% Signpost India Outdoor advertising 1,115 15.3× 22.9% +0.4% −0.9% Quint Digital None 821 30.0× 8.2% +372.1% – The Sandesh None 724 7.2× 6.7% +85.1% −12.0% Hindustan Media Ventures None 696 4.0× 8.9% −0.1% +51.4% HT Media Hindustan Times 566 10.0× 2.1% −2.2% +6.3% OnMobile Global None 542 – -12.3% −0.8% −11.9% R K Swamy None 383 17.1× 9.0% +14.8% −36.1% Digicontent None 116 – -7.9% +0.8% −41.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 4.9% (−0.40 pts in a year) and domestic institutions 1.7% (−0.96 pts); promoters hold 68.6%.",
+     "text": "Foreign institutions 4.9% −0.40 pts in a year Domestic institutions 1.7% −0.96 pts in a year Promoters 68.6% −0.71 pts in a year Over the year, cut most at OnMobile Global (−1.66 pts). Company Promoter Change Foreign Change Domestic Change DBCorp 74.50% +0.73 pts 11.78% −0.84 pts 4.04% −0.14 pts Jagran Prakashan 69.00% 0.00 pts 2.19% −0.38 pts 3.43% −4.15 pts Signpost India 60.38% −7.36 pts 0.14% +0.09 pts 0.08% +0.05 pts Quint Digital 62.57% −0.03 pts 11.76% −0.01 pts – – The Sandesh 74.81% 0.00 pts 0.08% −0.01 pts 0.00% −0.01 pts Hindustan Media Ventures 74.40% 0.00 pts 0.10% −0.06 pts 0.07% +0.07 pts HT Media 69.50% 0.00 pts 0.03% −0.06 pts 0.05% 0.00 pts OnMobile Global 47.88% −0.02 pts 0.19% −1.66 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 10 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Broadcast pricing, film certification and gaming rules shape this sector.",
+     "text": "Rule What it does Source TV tariff order Sets channel pricing. TRAI Film certification CBFC approves releases. Ministry of Information and Broadcasting Online gaming law (2025) Bans real-money games. MeitY"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "TV ad revenue, film slates and streaming would show first.",
+     "text": "Risk The number that would show it early Ad spending TV and print Film slate Cinemas Streaming Viewership Rules Gaming, broadcast"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 44 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Why is print shrinking? Advertisers are moving to digital media. Which companies are here? Newspaper groups, outdoor and digital media firms."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "TRAI Ministry of Information and Broadcasting PVR INOX results, 28 Oct 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +3.9%, profit −2.6%. Source: FinLit. Print. DB Corp revenue −5.5%. Source: FinLit. Valuation. Median P/E 9.3×; median one-year return −11.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +3.9%, net profit −2.6% on a year earlier, across 10 companies.",
+     "text": "Revenue ₹2,372 Cr +3.9% YoY Net profit ₹183 Cr −2.6% YoY Profit grew at 3 of 10 Year on year In a loss 3 of 10 Jul–Sep 2026 FinLit quarterly results data. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 10 companies side by side. ROE runs from -12.3% to 22.9%, median 8.5%; median P/E 9.3×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year DBCorp 2,572 7.9× 1.03× 4.4× 13.0% 16.5% 0.00 20.7% 9.3% −44.4% Jagran Prakashan 1,457 8.5× 0.77× 4.2× 9.0% 12.0% 0.01 13.3% 7.8% −4.8% Signpost India 1,115 15.3× 3.50× 8.7× 22.9% 28.6% 0.61 25.4% – −0.9% Quint Digital 821 30.0× 2.45× 17.6× 8.2% 7.6% 0.31 -10.6% – – The Sandesh 724 7.2× 0.48× 5.3× 6.7% 8.2% 0.00 19.6% 9.9% −12.0% Hindustan Media Ventures 696 4.0× 0.44× 3.2× 8.9% 12.6% 0.03 15.2% 6.3% +51.4% HT Media 566 10.0× 0.33× 4.8× 2.1% 7.2% 0.34 7.2% 10.1% +6.3% OnMobile Global 542 – 0.92× – -12.3% -8.7% 0.16 -4.1% -1.3% −11.9% R K Swamy 383 17.1× 1.54× 6.3× 9.0% 11.8% 0.00 12.8% – −36.1% Digicontent 116 – 2.30× 8.3× -7.9% 6.9% 0.00 7.3% 14.4% −41.4% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 80% of the group's ₹9,218 Cr of annual revenue, against 74% of its market value. DBCorp sells the most (26%).",
+     "text": "PVR INOX leads cinemas; Sun TV, Zee and Network18 lead listed broadcasting; Saregama and Tips lead music; Nazara leads listed gaming; DB Corp and Jagran lead newspapers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr DBCorp 2,356 25.6% 332 14.1% 16.5% 9.3% Jagran Prakashan 1,876 20.4% 197 10.5% 12.0% 7.8% HT Media 1,803 19.6% 33 1.9% 7.2% 10.1% Hindustan Media Ventures 740 8.0% 141 19.1% 12.6% 6.3% Signpost India 576 6.2% 70 12.2% 28.6% – OnMobile Global 517 5.6% −11 -2.2% -8.7% -1.3% Digicontent 489 5.3% 1 0.2% 6.9% 14.4% The Sandesh 440 4.8% 66 15.0% 8.2% 9.9% R K Swamy 341 3.7% 22 6.5% 11.8% – Quint Digital 81 0.9% 41 50.2% 7.6% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "4 of 8 companies with a figure hold more cash than debt; median debt is 0.02× equity. Most stretched: HT Media, with net debt 4.7× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE DBCorp 0.00× Net cash 16.5% 13.0% Jagran Prakashan 0.01× Net cash 12.0% 9.0% Signpost India 0.61× 1.2× 28.6% 22.9% Quint Digital 0.31× – 7.6% 8.2% The Sandesh 0.00× Net cash 8.2% 6.7% Hindustan Media Ventures 0.03× 0.4× 12.6% 8.9% HT Media 0.34× 4.7× 7.2% 2.1% OnMobile Global 0.16× – -8.7% -12.3% R K Swamy 0.00× Net cash 11.8% 9.0% Digicontent 0.00× 0.6× 6.9% -7.9% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Print ad revenue is shrinking as spending moves online.",
+     "text": "Driver What it means for companies here The evidence so far Ads Revenue Shift online Newsprint Costs Prices Digital New revenue Websites, apps"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "DB Corp's profit changed −26.6% (FinLit).",
+     "text": "Company What management said When DB Corp Revenue −5.5%, profit −26.6% (FinLit). Jul–Sep 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 9.3×, median P/B 0.98×, median EV/EBITDA 5.3×. Lowest P/B: HT Media (0.33×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield DBCorp 7.9× 1.03× 4.4× 4.85% Jagran Prakashan 8.5× 0.77× 4.2× 14.94% Signpost India 15.3× 3.50× 8.7× 0.24% Quint Digital 30.0× 2.45× 17.6× 0.00% The Sandesh 7.2× 0.48× 5.3× 0.52% Hindustan Media Ventures 4.0× 0.44× 3.2× 0.00% HT Media 10.0× 0.33× 4.8× 0.00% OnMobile Global – 0.92× – 0.00% R K Swamy 17.1× 1.54× 6.3× 2.64% Digicontent – 2.30× 8.3× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 4.9% (−0.40 pts in a year) and domestic institutions 1.7% (−0.96 pts); promoters hold 68.6%.",
+     "text": "Over the year, cut most at OnMobile Global (−1.66 pts). Company Promoter Change Foreign Change Domestic Change DBCorp 74.50% +0.73 pts 11.78% −0.84 pts 4.04% −0.14 pts Jagran Prakashan 69.00% 0.00 pts 2.19% −0.38 pts 3.43% −4.15 pts Signpost India 60.38% −7.36 pts 0.14% +0.09 pts 0.08% +0.05 pts Quint Digital 62.57% −0.03 pts 11.76% −0.01 pts – – The Sandesh 74.81% 0.00 pts 0.08% −0.01 pts 0.00% −0.01 pts Hindustan Media Ventures 74.40% 0.00 pts 0.10% −0.06 pts 0.07% +0.07 pts HT Media 69.50% 0.00 pts 0.03% −0.06 pts 0.05% 0.00 pts OnMobile Global 47.88% −0.02 pts 0.19% −1.66 pts 0.00% 0.00 pts R K Swamy 69.61% 0.00 pts 0.18% 0.00 pts 0.00% −6.07 pts Digicontent 66.81% 0.00 pts 0.00% 0.00 pts 0.05% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 74% of the group's ₹8,993 Cr; DBCorp alone holds 29%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year DBCorp 2,572 28.6% ₹2,356 Cr Jagran Prakashan 1,457 16.2% ₹1,876 Cr Signpost India 1,115 12.4% ₹576 Cr Quint Digital 821 9.1% ₹81 Cr The Sandesh 724 8.1% ₹440 Cr Hindustan Media Ventures 696 7.7% ₹740 Cr HT Media 566 6.3% ₹1,803 Cr OnMobile Global 542 6.0% ₹517 Cr R K Swamy 383 4.3% ₹341 Cr Digicontent 116 1.3% ₹489 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −4.9%; over a year −11.9%, against −14.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high DBCorp −8.1% −27.3% −44.4% −46.3% Jagran Prakashan +2.5% +9.6% −4.8% −16.0% Signpost India −5.7% −21.7% −0.9% −41.4% Quint Digital +14.3% +117.1% – −6.4% The Sandesh −1.6% −3.6% −12.0% −25.0% Hindustan Media Ventures +37.1% +15.7% +51.4% −12.2% HT Media +3.9% −6.1% +6.3% −22.2% OnMobile Global −1.3% −3.6% −11.9% −39.4% R K Swamy +5.3% −16.5% −36.1% −40.1% Digicontent −9.8% −15.4% −41.4% −48.5% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 10 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "DBCorp ₹2,572 Cr Dainik Bhaskar newspapers Jul–Sep 2026: revenue ₹581 Cr ( −5.5% ), operating profit ₹91 Cr (–), net profit ₹69 Cr ( −26.6% ). P/E 7.9×, ROE 13.0%, debt/equity 0.00, 1 year −44.4% . Open the company report Jagran Prakashan ₹1,457 Cr Dainik Jagran newspapers Jul–Sep 2026: revenue ₹493 Cr ( +5.6% ), operating profit ₹57 Cr (–), net profit ₹41 Cr ( −29.9% ). P/E 8.5×, ROE 9.0%, debt/equity 0.01, 1 year −4.8% . Open the company report Signpost India ₹1,115 Cr Outdoor advertising Jul–Sep 2026: revenue ₹135 Cr ( +0.4% ), operating profit ₹28 Cr (–), net profit ₹16 Cr ( +0.8% ). P/E 15.3×, ROE 22.9%, debt/equity 0.61, 1 year −0.9% . Open the company report Quint Digital ₹821 Cr . Jul–Sep 2026: revenue ₹37 Cr ( +372.1% ), operating profit ₹2 Cr (–), net profit ₹−5 Cr. P/E 30.0×, ROE 8.2%, debt/equity 0.31, 1 year –. Open the company report The Sandesh ₹724 Cr . Jul–Sep 2026: revenue ₹144 Cr ( +85.1% ), operating profit ₹−4 Cr (–), net profit ₹−2 Cr. P/E 7.2×, ROE 6.7%, debt/equity 0.00, 1 year −12.0% . Open the company report Hindustan Media Ventures ₹696 Cr . Jul–Sep 2026: revenue ₹197 Cr ( −0.1% ), operating profit ₹22 Cr (–), net profit ₹52 Cr ( +416.3% ). P/E 4.0×, ROE 8.9%, debt/equity 0.03, 1 year +51.4% . Open the company report HT Media ₹566 Cr Hindustan Times Jul–Sep 2026: revenue ₹442 Cr ( −2.2% ), operating profit ₹27 Cr (–), net profit ₹23 Cr. P/E 10.0×, ROE 2.1%, debt/equity 0.34, 1 year +6.3% . Open the company report OnMobile Global ₹542 Cr . Jul–Sep 2026: revenue ₹127 Cr ( −0.8% ), operating profit ₹1 Cr (–), net profit ₹−10 Cr. P/E –, ROE -12.3%, debt/equity 0.16, 1 year −11.9% . Open the company report R K Swamy ₹383 Cr . Jul–Sep 2026: revenue ₹85 Cr ( +14.8% ), operating profit ₹8 Cr (–), net profit ₹1 Cr ( +105.6% ). P/E 17.1×, ROE 9.0%, debt/equity 0.00, 1 year −36.1% . Open the company report Digicontent ₹116 Cr . Jul–Sep 2026: revenue ₹133 Cr ( +0.8% ), operating profit ₹10 Cr (–), net profit ₹4 Cr ( −55.1% ). P/E –, ROE -7.9%, debt/equity 0.00, 1 year −41.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "TV ad revenue, film slates and streaming would show first.",
+     "text": "Risk Most exposed Why Ad spending Companies here TV and print Film slate Companies here Cinemas Streaming Companies here Viewership Rules Companies here Gaming, broadcast"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Print is in slow decline; digital is the hope.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Newspapers Local ads Digital shift Ad revenue Publishing services Global publishers AI Contracts Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Why is print shrinking? Advertisers are moving to digital media. Which companies are here? Newspaper groups, outdoor and digital media firms."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Average ticket price Box-office revenue divided by admissions; PVR INOX's rose 14% to ₹298 in Jul–Sep 2026. Ad revenue Money from advertisers; TV and print ad revenue is under pressure as spending moves online. Music and film rights Libraries of songs and films that earn royalties from streaming, broadcast and licensing for years."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources TRAI Ministry of Information and Broadcasting PVR INOX results, 28 Oct 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

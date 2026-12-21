@@ -221,7 +221,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 215 | odd | `A-B-consumer-durables--consumer-durables--plastic-products-consumer` | Plastic Products - Consumer | sub | 14 | 16,253 |  |
 | 216 | even | `A-B-media-entertainment-publication--entertainment--digital-entertainment` | Digital Entertainment | sub | 4 | 15,615 |  |
 | 217 | odd | `A-I-construction-materials--other-construction-materials` | Other Construction Materials | industry | 26 | 13,777 |  |
-| 218 | even | `A-I-media-entertainment-publication--media` | Media | industry | 44 | 13,507 |  |
+| 218 | even | `A-I-media-entertainment-publication--media` | Media | industry | 44 | 13,507 | deep |
 | 219 | odd | `A-B-construction-materials--other-construction-materials--other-construction-materials` | Other Construction Materials | sub | 25 | 12,899 |  |
 | 220 | even | `A-B-telecommunication--telecom-services--other-telecom-services` | Other Telecom Services | sub | 9 | 12,732 |  |
 | 221 | odd | `A-B-metals-mining--ferrous-metals--ferro-silica-manganese` | Ferro & Silica Manganese | sub | 13 | 9,224 |  |
