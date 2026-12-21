@@ -32,8 +32,19 @@ def _facts(doc_id=AUTOS):
 # ------------------------------------------------------------------------------------------------------------------------------ the queue
 def test_the_packaged_ranking_is_a3_rankings_order():
     md = (ROOT / "docs" / "learn-deep" / "A3-RANKING.md").read_text(encoding="utf-8")
-    rows = [(int(m.group(1)), m.group(2), m.group(3)) for m in re.finditer(r"^\|\s*(\d+)\s*\|\s*(odd|even|auto)\s*\|\s*`([^`]+)`", md, re.M)]
-    assert len([r for r in rows if r[1] != "auto"]) == 227 and len(rows) > 227 and [(r["rank"], r["queue"], r["doc_id"]) for r in queue.ranking()] == rows
+    # the Queue column: odd, even, auto, or the name of the session that claimed an A3-extra rank (e.g. A3-even-2); the packaged copy the same
+    rows = [(int(m.group(1)), m.group(2), m.group(3)) for m in re.finditer(r"^\|\s*(\d+)\s*\|\s*([A-Za-z][\w-]*)\s*\|\s*`([^`]+)`", md, re.M)]
+    assert len([r for r in rows if r[1] in ("odd", "even")]) == 227 and len(rows) > 227 and [(r["rank"], r["queue"], r["doc_id"]) for r in queue.ranking()] == rows
+
+
+def test_an_a3_extra_rank_a_session_claims_by_name_is_never_queued():
+    # the coordinator, 21 Dec 2026, 22:05 UTC: A3-even-2 228-245, data-even 246-263, A3-odd-2 264-282, each claimed in the Queue column
+    rows = [dict(r) for r in queue.ranking()]
+    auto = [r for r in rows if r["queue"] == "auto" and r["status"] != "deep" and not queue.redirected(r["doc_id"])]
+    claimed = dict(auto[0], queue="A3-even-2")
+    q = queue.queue(rows=[claimed if r["rank"] == claimed["rank"] else r for r in rows])
+    assert queue.holder(claimed) == "A3-even-2" and claimed["doc_id"] not in {r["doc_id"] for r in q}
+    assert auto[1]["doc_id"] in {r["doc_id"] for r in q}                  # an unclaimed A3-extra rank stays the pipeline's
 
 
 def _not_yet_deep(monkeypatch, *doc_ids):

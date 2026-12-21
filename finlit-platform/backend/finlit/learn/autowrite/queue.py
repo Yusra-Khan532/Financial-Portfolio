@@ -7,7 +7,8 @@
 Never a doc a session is writing: the A3 sessions hold the odd ranks up to SESSION_RANKS["odd"] and the even ranks up to SESSION_RANKS["even"]
 (20 Dec 2026, 13:10 UTC: odd to 143, even to 56; HANDOVER and task #796; 21 Dec 2026, 06:00 UTC: even to 78, data-even taking ranks 58-72 and the spares 74-78; 21 Dec 2026, 07:30 UTC: every even rank to 226, the last, split between
 data-even and A3-even-2, with A12b's, so the pipeline writes no even rank unless the coordinator frees one; 21 Dec 2026, 12:00 UTC: odd 145-195 A3-odd and 197-225 A3-odd-2 but 219,
-named in SESSION_HOLDS), and any doc with a deep report on main. When a session takes more ranks, the
+named in SESSION_HOLDS; 21 Dec 2026, 22:05 UTC: a session claims an A3-extra rank by writing its name in the Queue column, in
+A3-RANKING.md and the same row of data/a3_ranking.json, and holder() reads it), and any doc with a deep report on main. When a session takes more ranks, the
 coordinator moves these numbers in a pull request. Rewrites (a C1 flag, a C2 line) come after the new docs, and only of docs the pipeline itself
 published: a session's report is rewritten by its session.
 """
@@ -29,6 +30,8 @@ SESSION_HOLDS = (("A3-odd", "odd", 145, 195, ()), ("A3-odd-2", "odd", 197, 225, 
 
 def holder(row: Dict[str, Any], ranks: Dict[str, int] = SESSION_RANKS, holds=SESSION_HOLDS) -> Optional[str]:
     """The A3 session that holds the doc's rank ("an A3 session" below SESSION_RANKS, else the named session), or None."""
+    if row["queue"] not in ("odd", "even", "auto"):
+        return row["queue"]          # a rank a session claimed by name in A3-RANKING.md's Queue column (the coordinator, 21 Dec 2026, 22:05 UTC)
     if row["rank"] <= ranks.get(row["queue"], 0):
         return "an A3 session"
     return next((who for who, q, lo, hi, left in holds if q == row["queue"] and lo <= row["rank"] <= hi and row["rank"] not in left), None)
