@@ -683,7 +683,8 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
         warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
     stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
              "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"]),
-             "aspects": f"{cov['covered']} of {cov['applicable']} covered ({cov['coverage_pct']}%), no data: {len(cov['no_data'])}"}
+             "aspects": f"{cov['covered']} of {cov['applicable']} covered ({cov['coverage_pct']}%), no data: {len(cov['no_data'])}"
+                        + (f"; standard {cov['standard']}, owes standard 2: {', '.join(cov['owes_standard_2'])}" if cov.get("owes_standard_2") else "")}
     return errors, warns, stats
 
 
