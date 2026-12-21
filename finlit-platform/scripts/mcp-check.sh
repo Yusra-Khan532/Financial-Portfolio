@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Checks a running FinLit MCP server over plain HTTP: initialize, tools/list, get_stock_quote, search_stocks (and the 405 on GET).
 # Usage: scripts/mcp-check.sh <base-url> [SYMBOL] [SEARCH TEXT]      e.g. scripts/mcp-check.sh https://finlitventures.com RELIANCE reli
-# Needs curl and python3. Prints PASS or FAIL for each step with the real values; exits 1 if any step failed. Sends no key and no cookie.
+# Needs curl and python3. Prints PASS or FAIL for each step with the real values; exits 1 if any step failed. Sends no cookie.
+# Since 21 Dec 2026 the server answers administrators only: put the admin key in the MCP_TOKEN environment variable (read from the server's
+# settings by its owner; never typed into a chat or a file), and it is sent as Authorization: Bearer. Without it every POST is refused (403).
 set -u
 BASE="${1:-}"; SYMBOL="${2:-RELIANCE}"; QUERY="${3:-reli}"
 if [ -z "$BASE" ]; then echo "usage: $0 <base-url> [SYMBOL] [SEARCH TEXT]" >&2; exit 2; fi
 BASE="${BASE%/}"; URL="$BASE/mcp"; FAILS=0; TMP="$(mktemp)"; trap 'rm -f "$TMP"' EXIT
-post() { curl -sS --max-time 40 -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-06-18' -d "$1" -o "$TMP" -w '%{http_code}' "$URL" 2>"$TMP.err" || echo "000"; }
+AUTH=(); [ -n "${MCP_TOKEN:-}" ] && AUTH=(-H "Authorization: Bearer $MCP_TOKEN")
+post() { curl -sS --max-time 40 "${AUTH[@]}" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-06-18' -d "$1" -o "$TMP" -w '%{http_code}' "$URL" 2>"$TMP.err" || echo "000"; }
 pass() { echo "PASS  $1"; }
 fail() { echo "FAIL  $1"; FAILS=$((FAILS + 1)); }
 # py <code>: runs python on the saved response ($TMP) and prints what the code prints; the code gets the parsed JSON in `r`
