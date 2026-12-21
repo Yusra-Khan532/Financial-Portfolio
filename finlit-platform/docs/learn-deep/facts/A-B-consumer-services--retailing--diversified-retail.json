@@ -1,0 +1,3242 @@
+{
+ "doc_id": "A-B-consumer-services--retailing--diversified-retail",
+ "industry": "Retailing",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:58:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Diversified Retail",
+  "column": "basic_industry",
+  "value": "Diversified Retail",
+  "industry": "Retailing",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Diversified%20Retail answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-services--retailing--diversified-retail",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "rrvl",
+    "name": "Reliance Retail Ventures Limited",
+    "cin": "U51909MH2006PLC166166",
+    "basic_industry": "Diversified Retail",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Reliance Industries Limited (listed, not in this sub-industry); its figures are from the parent's Integrated Annual Report 2025-26",
+    "what": "Runs Reliance's retail business: grocery, consumer electronics, fashion and lifestyle stores, and the JioMart and Milkbasket digital platforms.",
+    "aliases": [
+     "Reliance Retail",
+     "RRVL"
+    ],
+    "site": "rilstaticasset.akamaized.net"
+   },
+   {
+    "key": "ssrpl",
+    "name": "Saravana Selvarathnam Retail Private Limited",
+    "cin": null,
+    "basic_industry": "Diversified Retail",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Part of the family-owned Saravana Group, Chennai",
+    "what": "Runs three large-format stores in T. Nagar, Chennai, under the Saravana Selvarathnam Stores name, selling jewellery, textiles and readymade garments, footwear, cosmetics, household articles, electronic goods and groceries.",
+    "aliases": [
+     "Saravana Selvarathnam Stores",
+     "SSRPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "cbil",
+    "name": "Centreal Bazaar India Limited",
+    "cin": null,
+    "basic_industry": "Diversified Retail",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by The Central Financial Credit & Investment Cooperative (India) Limited, a multi-state credit cooperative society",
+    "what": "Runs supermarkets and hypermarkets in Kerala, including the smaller Vanitham stores, selling groceries and lifestyle goods.",
+    "aliases": [
+     "Centreal Bazaar",
+     "CBIL",
+     "Vanitham"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "rrvl",
+    "measure": "revenue",
+    "label": "Revenue from operations, FY26, consolidated (₹3,27,143 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 327143,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Revenue from Operations 3,27,143 2,90,979"
+   },
+   {
+    "company": "rrvl",
+    "measure": "revenue_prev",
+    "label": "Revenue from operations, FY25, consolidated (₹2,90,979 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 290979,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Revenue from Operations 3,27,143 2,90,979"
+   },
+   {
+    "company": "rrvl",
+    "measure": "net_profit",
+    "label": "Net profit attributable to owners, FY26, consolidated (₹13,732 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 13732,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "a) Owners of the Company 13,732 12,289"
+   },
+   {
+    "company": "rrvl",
+    "measure": "net_profit_prev",
+    "label": "Net profit attributable to owners, FY25, consolidated (₹12,289 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12289,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "a) Owners of the Company 13,732 12,289"
+   },
+   {
+    "company": "rrvl",
+    "measure": "depreciation",
+    "label": "Depreciation and amortisation, FY26, consolidated (₹6,219 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 6219,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Depreciation / Amortisation 6,219 5,996"
+   },
+   {
+    "company": "rrvl",
+    "measure": "finance_costs",
+    "label": "Finance costs, FY26, consolidated (₹2,291 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2291,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Finance Costs 2,291 2,465"
+   },
+   {
+    "company": "rrvl",
+    "measure": "segment_ebitda",
+    "label": "Retail segment EBITDA, FY26 (₹27,034 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 27034,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 7,
+    "quote": "EBITDA 27,034 25,094 7.7%"
+   },
+   {
+    "company": "rrvl",
+    "measure": "segment_ebitda_margin",
+    "label": "Retail segment EBITDA margin on revenue from operations, FY26 (8.2%) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8.2,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 7,
+    "quote": "EBITDA margin* 8.2% 8.6% (40 bps)"
+   },
+   {
+    "company": "rrvl",
+    "measure": "stores",
+    "label": "Stores at the end of FY26 (20,160) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 20160,
+    "unit": "stores",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 7,
+    "quote": "The business opened 1,564 stores during the year, taking the total store count to 20,160 stores."
+   },
+   {
+    "company": "rrvl",
+    "measure": "stores_opened",
+    "label": "Stores opened during FY26 (1,564) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1564,
+    "unit": "stores",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 7,
+    "quote": "The business opened 1,564 stores during the year, taking the total store count to 20,160 stores."
+   },
+   {
+    "company": "rrvl",
+    "measure": "retail_area",
+    "label": "Retail area, FY26 (78.3 million sq ft) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 78.3,
+    "unit": "million sq ft",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 6,
+    "quote": "78.3 Million sq. ft."
+   },
+   {
+    "company": "rrvl",
+    "measure": "registered_customers",
+    "label": "Registered customer base, FY26 (387 million) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 387,
+    "unit": "million customers",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 7,
+    "quote": "The registered customer base increased to 387 million"
+   },
+   {
+    "company": "rrvl",
+    "measure": "purchases_stock_in_trade",
+    "label": "Purchase of stock-in-trade, FY26, consolidated (₹2,81,500 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 281500,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Purchase of Stock-in-Trade 2,81,500 2,43,675"
+   },
+   {
+    "company": "rrvl",
+    "measure": "employee_cost",
+    "label": "Employee benefits expense, FY26, consolidated (₹4,488 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4488,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Employee Benefits Expense 4,488 4,122"
+   },
+   {
+    "company": "rrvl",
+    "measure": "transactions",
+    "label": "Transactions during FY26 (over 1.9 billion) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1.9,
+    "unit": "billion transactions",
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 7,
+    "quote": "while total transactions during the year stood at over 1.9 billion"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "revenue",
+    "label": "Total operating income, FY25, standalone (₹459.21 crore) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 459.21,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 6,
+    "quote": "Total Operating Income 417.19 459.21"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "revenue_prev",
+    "label": "Total operating income, FY24, standalone (₹417.19 crore) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 417.19,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 6,
+    "quote": "Total Operating Income 417.19 459.21"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "ebitda",
+    "label": "EBITDA, FY25, standalone (₹17.26 crore) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 17.26,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 6,
+    "quote": "EBITDA 27.07 17.26"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "op_margin",
+    "label": "EBITDA margin, FY25, standalone (3.76%) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3.76,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 6,
+    "quote": "EBITDA Margin (%) 6.49 3.76"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "op_margin_prev",
+    "label": "EBITDA margin, FY24, standalone (6.49%) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 6.49,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 6,
+    "quote": "EBITDA Margin (%) 6.49 3.76"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25, standalone, including one-time income from the sale of a property (₹40.80 crore) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 40.8,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 6,
+    "quote": "PAT 2.83 40.80"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "total_debt",
+    "label": "Total debt, 31 Mar 2025, standalone (₹71.44 crore) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 71.44,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 6,
+    "quote": "Total Debt 163.29 71.44"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "gearing",
+    "label": "Overall gearing, 31 Mar 2025 (0.34 times) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 0.34,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 6,
+    "quote": "Overall Gearing Ratio (x) 0.95 0.34"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "revenue_9m",
+    "label": "Revenue, Apr–Dec 2025 (9M FY26) (₹365.75 crore) (read 21 Dec 2026 14:02 IST)",
+    "period": "9M FY26",
+    "period_end": "2025-12-31",
+    "value": 365.75,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 3,
+    "quote": "In 9M FY26 the company has reported the revenue of Rs 365.75 crore"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "inventory_days",
+    "label": "Inventory holding, FY25 (177 days) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 177,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 4,
+    "quote": "lower inventory holding (177 days from 217 days in FY24)"
+   },
+   {
+    "company": "ssrpl",
+    "measure": "operating_cycle",
+    "label": "Operating cycle, FY25 (154 days) (read 21 Dec 2026 14:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 154,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/saravana-selvarathnam-retail-private-limited",
+    "page": 4,
+    "quote": "despite moderating to 154 days in FY25"
+   },
+   {
+    "company": "cbil",
+    "measure": "revenue",
+    "label": "Total operating income, FY24, standalone (₹168.49 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 168.49,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 5,
+    "quote": "Total Operating Income 173.94 168.49"
+   },
+   {
+    "company": "cbil",
+    "measure": "revenue_prev",
+    "label": "Total operating income, FY23, standalone (₹173.94 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 173.94,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 5,
+    "quote": "Total Operating Income 173.94 168.49"
+   },
+   {
+    "company": "cbil",
+    "measure": "ebitda",
+    "label": "EBITDA, FY24, standalone (₹6.24 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 6.24,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 5,
+    "quote": "EBITDA 1.08 6.24"
+   },
+   {
+    "company": "cbil",
+    "measure": "op_margin",
+    "label": "EBITDA margin, FY24, standalone (3.70%) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3.7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 5,
+    "quote": "EBITDA Margin (%) 0.62 3.70"
+   },
+   {
+    "company": "cbil",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY24, standalone (₹1.69 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1.69,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 5,
+    "quote": "PAT 1.97 1.69"
+   },
+   {
+    "company": "cbil",
+    "measure": "total_debt",
+    "label": "Total debt, 31 Mar 2024, standalone (₹87.21 crore) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 87.21,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 5,
+    "quote": "Total Debt 11.52 87.21"
+   },
+   {
+    "company": "cbil",
+    "measure": "stores",
+    "label": "Stores in Kerala, Dec 2024 (140) (read 21 Dec 2026 14:03 IST)",
+    "period": "Dec 2024",
+    "period_end": "2024-12-31",
+    "value": 140,
+    "unit": "stores",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 4,
+    "quote": "CBIL had an operational portfolio of 140 stores across Kerala as of December 2024."
+   },
+   {
+    "company": "cbil",
+    "measure": "stores_added",
+    "label": "Stores added in FY24 (73) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 73,
+    "unit": "stores",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 2,
+    "quote": "During FY24 CBIL added 73 stores taking total stores count to 140 stores."
+   },
+   {
+    "company": "cbil",
+    "measure": "store_space",
+    "label": "Store inventory space, more than 2,55,000 sq ft (rationale of 6 Mar 2025) (read 21 Dec 2026 14:03 IST)",
+    "period": "Mar 2025",
+    "period_end": "2025-03-06",
+    "value": 255000,
+    "unit": "sq ft",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 5,
+    "quote": "with an overall inventory space exceeding 255,000 square feet"
+   },
+   {
+    "company": "cbil",
+    "measure": "grocery_share",
+    "label": "Groceries' share of FY24 revenue (about 60%) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 60,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 4,
+    "quote": "comprising groceries is about 60% and other lifestyle items accounted for 40% to the FY24 revenue"
+   },
+   {
+    "company": "cbil",
+    "measure": "inventory_days",
+    "label": "Inventory days, FY24 (94) (read 21 Dec 2026 14:03 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 94,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/centreal-bazaar-india-limited",
+    "page": 3,
+    "quote": "high inventory days stood at 94 in FY24 (FY23: 57)"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 17,
+  "companies_100cr_plus": 11,
+  "total_value_cr": 289123,
+  "total_value_text": "2,89,123",
+  "top5_share_pct": 98.9,
+  "top10_share_pct": 99.9,
+  "median_pe": 41.4,
+  "median_pb": 4.6,
+  "median_roe": 11.3,
+  "median_roce": 14.7,
+  "median_operating_margin": 5.2,
+  "median_sales_cagr": 19.2,
+  "median_profit_cagr": 15.4,
+  "median_return_1y": 11.3,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 44.8,
+  "with_pe_ttm": 6,
+  "rose_1y": 6,
+  "fell_1y": 4,
+  "with_return_1y": 10,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 9,
+  "pe_stored_differs": [
+   {
+    "symbol": "VMM",
+    "pe_stored": 41.41,
+    "pe_ttm": 43.12,
+    "differs_pct": -4.0
+   },
+   {
+    "symbol": "EMIL",
+    "pe_stored": 23.61,
+    "pe_ttm": 22.98,
+    "differs_pct": 2.7
+   },
+   {
+    "symbol": "537392",
+    "pe_stored": 8617.5,
+    "pe_ttm": 2251.39,
+    "differs_pct": 282.8
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    23983.8,
+    27070.0,
+    25666.5,
+    28103.6,
+    28026.2
+   ],
+   "net_profit": [
+    770.8,
+    1255.9,
+    803.4,
+    1222.2,
+    871.5
+   ],
+   "revenue_text": [
+    "23,984",
+    "27,070",
+    "25,666",
+    "28,104",
+    "28,026"
+   ],
+   "net_profit_text": [
+    "771",
+    "1,256",
+    "803",
+    "1,222",
+    "872"
+   ],
+   "revenue_yoy_pct": 16.9,
+   "revenue_qoq_pct": -0.3,
+   "net_profit_yoy_pct": 13.1,
+   "net_profit_qoq_pct": -28.7,
+   "op_margin_pct": [
+    8.1,
+    9.8,
+    8.0,
+    9.5,
+    8.0
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "DMART",
+   "isin": "INE192R01011",
+   "name": "Avenue Supermarts Ltd",
+   "market_cap": 231508.19,
+   "pe": 74.35,
+   "pb": 8.88,
+   "roe": 11.94,
+   "roce": 16.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 23.31,
+   "profit_cagr": 21.99,
+   "operating_margin": 6.03,
+   "return_1y": -5.43,
+   "ret_3m": -5.25,
+   "ret_6m": -17.5,
+   "pct_from_high": 23.54,
+   "sector": "Diversified Retail",
+   "market_cap_text": "2,31,508",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": 3116.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 74.28,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 80.1
+  },
+  {
+   "symbol": "VMM",
+   "isin": "INE01EA01019",
+   "name": "Vishal Mega Mart Ltd",
+   "market_cap": 38696.58,
+   "pe": 41.41,
+   "pb": 4.7,
+   "roe": 11.37,
+   "roce": 14.65,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 19.21,
+   "profit_cagr": 37.72,
+   "operating_margin": 9.87,
+   "return_1y": -40.74,
+   "ret_3m": -20.83,
+   "ret_6m": -34.34,
+   "pct_from_high": 40.79,
+   "sector": "Diversified Retail",
+   "market_cap_text": "38,697",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": 897.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 43.12,
+   "pe_stored_vs_ttm_pct": -4.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 13.4
+  },
+  {
+   "symbol": "VMART",
+   "isin": "INE665J01013",
+   "name": "V-Mart Retail Ltd",
+   "market_cap": 6047.73,
+   "pe": 46.86,
+   "pb": 6.23,
+   "roe": 13.3,
+   "roce": 15.19,
+   "dividend_yield": 0.13,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 28.65,
+   "profit_cagr": null,
+   "operating_margin": 5.92,
+   "return_1y": 0.23,
+   "ret_3m": -6.44,
+   "ret_6m": -4.19,
+   "pct_from_high": 12.97,
+   "sector": "Diversified Retail",
+   "market_cap_text": "6,048",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": 130.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 46.47,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.1
+  },
+  {
+   "symbol": "EMIL",
+   "isin": "INE02YR01019",
+   "name": "Electronics Mart India Ltd",
+   "market_cap": 5288.37,
+   "pe": 23.61,
+   "pb": 3.04,
+   "roe": 12.88,
+   "roce": 14.81,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 9.67,
+   "profit_cagr": -4.45,
+   "operating_margin": 5.63,
+   "return_1y": 33.48,
+   "ret_3m": -28.07,
+   "ret_6m": 18.77,
+   "pct_from_high": 35.38,
+   "sector": "Diversified Retail",
+   "market_cap_text": "5,288",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": 230.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.98,
+   "pe_stored_vs_ttm_pct": 2.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "SHOPERSTOP",
+   "isin": "INE498B01024",
+   "name": "Shoppers Stop Ltd",
+   "market_cap": 4388.94,
+   "pe": null,
+   "pb": 15.52,
+   "roe": -3.97,
+   "roce": 8.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.03,
+   "sales_cagr": 23.59,
+   "profit_cagr": -32.99,
+   "operating_margin": 5.45,
+   "return_1y": -11.24,
+   "ret_3m": -0.38,
+   "ret_6m": 10.01,
+   "pct_from_high": 12.32,
+   "sector": "Diversified Retail",
+   "market_cap_text": "4,389",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": -11.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "537392",
+   "isin": "INE392H01026",
+   "name": "Keto Motors Ltd",
+   "market_cap": 1260.78,
+   "pe": 8617.5,
+   "pb": 20.44,
+   "roe": 0.93,
+   "roce": 0.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": -21.36,
+   "profit_cagr": -41.87,
+   "operating_margin": 3.85,
+   "return_1y": null,
+   "ret_3m": -32.09,
+   "ret_6m": 0.85,
+   "pct_from_high": 51.34,
+   "sector": "Consumer Services",
+   "market_cap_text": "1,261",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": 0.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 2251.39,
+   "pe_stored_vs_ttm_pct": 282.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "PATELRMART",
+   "isin": "INE0R8B01010",
+   "name": "Patel Retail Ltd",
+   "market_cap": 836.62,
+   "pe": 20.15,
+   "pb": 2.18,
+   "roe": 10.81,
+   "roce": 15.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 0.92,
+   "profit_cagr": 33.59,
+   "operating_margin": 5.25,
+   "return_1y": 22.42,
+   "ret_3m": 21.73,
+   "ret_6m": 13.38,
+   "pct_from_high": 2.91,
+   "sector": "Consumer Services",
+   "market_cap_text": "837",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": 41.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.2,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "KORE",
+   "isin": "INE0J6801010",
+   "name": "Jay Jalaram Technologies Ltd",
+   "market_cap": 300.7,
+   "pe": 21.91,
+   "pb": 4.45,
+   "roe": 20.31,
+   "roce": 23.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.53,
+   "sales_cagr": 25.38,
+   "profit_cagr": 58.93,
+   "operating_margin": 2.11,
+   "return_1y": 57.96,
+   "ret_3m": 44.65,
+   "ret_6m": 77.14,
+   "pct_from_high": 27.74,
+   "sector": "Consumer Services",
+   "market_cap_text": "301",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "MAGSON",
+   "isin": "INE0O1S01012",
+   "name": "Magson Retail & Distribution Ltd",
+   "market_cap": 235.06,
+   "pe": 171.57,
+   "pb": 3.59,
+   "roe": 2.29,
+   "roce": 3.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 19.41,
+   "profit_cagr": -30.39,
+   "operating_margin": 1.9,
+   "return_1y": 42.86,
+   "ret_3m": -13.89,
+   "ret_6m": -1.74,
+   "pct_from_high": 27.54,
+   "sector": "Consumer Services",
+   "market_cap_text": "235",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "SPENCERS",
+   "isin": "INE020801028",
+   "name": "Spencer's Retail Ltd",
+   "market_cap": 168.99,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -722.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -5.81,
+   "profit_cagr": 8.76,
+   "operating_margin": -3.61,
+   "return_1y": -53.96,
+   "ret_3m": -34.78,
+   "ret_6m": -50.01,
+   "pct_from_high": 58.05,
+   "sector": "Diversified Retail",
+   "market_cap_text": "169",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": -250.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ONDOOR",
+   "isin": "INE00ER01015",
+   "name": "On Door Concepts Ltd",
+   "market_cap": 157.51,
+   "pe": 14.17,
+   "pb": 1.46,
+   "roe": 11.23,
+   "roce": 11.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 17.38,
+   "profit_cagr": 38.56,
+   "operating_margin": 3.58,
+   "return_1y": 85.87,
+   "ret_3m": -16.26,
+   "ret_6m": 17.74,
+   "pct_from_high": 33.82,
+   "sector": "Consumer Services",
+   "market_cap_text": "158",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544514",
+   "isin": "INE1DRH01011",
+   "name": "Jay Ambe Supermarkets Ltd",
+   "market_cap": 80.81,
+   "pe": 15.32,
+   "pb": 2.35,
+   "roe": 14.15,
+   "roce": 18.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 29.81,
+   "profit_cagr": 140.52,
+   "operating_margin": 11.73,
+   "return_1y": -29.59,
+   "ret_3m": -36.76,
+   "ret_6m": -28.79,
+   "pct_from_high": 59.05,
+   "sector": "Consumer Services",
+   "market_cap_text": "81",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "533400",
+   "isin": null,
+   "name": "Future Consumer Ltd",
+   "market_cap": 67.9,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -20.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -2.56,
+   "return_1y": -48.89,
+   "ret_3m": -32.35,
+   "ret_6m": null,
+   "pct_from_high": 54.0,
+   "sector": "Consumer Services",
+   "market_cap_text": "68",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": -49.42,
+   "ttm_quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "OSIAHYPER",
+   "isin": "INE06IR01021",
+   "name": "Osia Hyper Retail Ltd",
+   "market_cap": 22.65,
+   "pe": 1.25,
+   "pb": 0.05,
+   "roe": 4.17,
+   "roce": 7.79,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 34.11,
+   "profit_cagr": 29.25,
+   "operating_margin": 3.54,
+   "return_1y": -92.4,
+   "ret_3m": -42.86,
+   "ret_6m": -65.22,
+   "pct_from_high": 92.83,
+   "sector": "Consumer Services",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": 17.99,
+   "ttm_quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "pe_ttm": 1.26,
+   "pe_stored_vs_ttm_pct": -0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "FEL",
+   "isin": "INE623B01027",
+   "name": "Future Enterprises Ltd",
+   "market_cap": 22.29,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -1320.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -28.43,
+   "profit_cagr": null,
+   "operating_margin": -32.02,
+   "return_1y": 4.26,
+   "ret_3m": 32.43,
+   "ret_6m": 13.95,
+   "pct_from_high": 7.55,
+   "sector": "Consumer Services",
+   "market_cap_text": "22",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": -2877.44,
+   "ttm_quarters": [
+    "Jun 2021",
+    "Sep 2021",
+    "Dec 2021",
+    "Mar 2022"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "RETAIL",
+   "isin": "INE03DD01011",
+   "name": "JHS Svendgaard Retail Ventures Ltd",
+   "market_cap": 21.73,
+   "pe": null,
+   "pb": 0.98,
+   "roe": -4.21,
+   "roce": -0.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.34,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -1.11,
+   "return_1y": -15.42,
+   "ret_3m": 47.38,
+   "ret_6m": 32.79,
+   "pct_from_high": 26.49,
+   "sector": "Consumer Services",
+   "market_cap_text": "22",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": -0.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "FLFL",
+   "isin": "INE452O01016",
+   "name": "Future Lifestyle Fashions Ltd",
+   "market_cap": 17.95,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 235.1,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -9.68,
+   "profit_cagr": null,
+   "operating_margin": -50.17,
+   "return_1y": -34.29,
+   "ret_3m": -20.0,
+   "ret_6m": -31.34,
+   "pct_from_high": 53.89,
+   "sector": "Diversified Retail",
+   "market_cap_text": "18",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Diversified Retail",
+   "ttm_net_profit": -2135.07,
+   "ttm_quarters": [
+    "Dec 2021",
+    "Mar 2022",
+    "Jun 2022",
+    "Sep 2022"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "DMART",
+   "name": "Avenue Supermarts Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    16676.3,
+    18100.9,
+    17683.9,
+    18794.5,
+    19644.0
+   ],
+   "operating_profit": [
+    1213.7,
+    1463.4,
+    1210.5,
+    1499.3,
+    1393.0
+   ],
+   "net_profit": [
+    685.0,
+    855.9,
+    656.6,
+    860.6,
+    743.6
+   ],
+   "other_income": [
+    19.6,
+    16.9,
+    18.2,
+    25.8,
+    13.5
+   ],
+   "total_income": [
+    16695.9,
+    18117.8,
+    17702.0,
+    18820.3,
+    19657.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.8,
+   "revenue_qoq_pct": 4.5,
+   "net_profit_yoy_pct": 8.5,
+   "op_margin_pct": [
+    7.3,
+    8.1,
+    6.8,
+    8.0,
+    7.1
+   ],
+   "revenue_text": [
+    "16,676",
+    "18,101",
+    "17,684",
+    "18,795",
+    "19,644"
+   ],
+   "net_profit_text": [
+    "685",
+    "856",
+    "657",
+    "861",
+    "744"
+   ],
+   "other_income_text": [
+    "20",
+    "17",
+    "18",
+    "26",
+    "14"
+   ],
+   "total_income_text": [
+    "16,696",
+    "18,118",
+    "17,702",
+    "18,820",
+    "19,658"
+   ],
+   "total_income_yoy_pct": 17.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30976,
+    42840,
+    50789,
+    59358,
+    68821
+   ],
+   "net_profit_yearly": [
+    1493,
+    2379,
+    2536,
+    2708,
+    2970
+   ],
+   "operating_profit_yearly": [
+    2498,
+    3637,
+    4104,
+    4487,
+    5187
+   ],
+   "op_margin_yearly_pct": [
+    8.1,
+    8.5,
+    8.1,
+    7.6,
+    7.5
+   ],
+   "revenue_cagr_4y_pct": 22.1,
+   "ttm_net_profit": 3116.69,
+   "pe_ttm": 74.28
+  },
+  {
+   "symbol": "VMM",
+   "name": "Vishal Mega Mart Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2981.5,
+    3670.4,
+    3114.1,
+    3727.0,
+    3398.5
+   ],
+   "operating_profit": [
+    394.6,
+    605.1,
+    424.8,
+    544.6,
+    412.0
+   ],
+   "net_profit": [
+    152.3,
+    312.9,
+    167.9,
+    258.8,
+    157.9
+   ],
+   "other_income": [
+    20.2,
+    24.6,
+    24.5,
+    33.1,
+    38.4
+   ],
+   "total_income": [
+    3001.7,
+    3695.0,
+    3138.6,
+    3760.2,
+    3436.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.0,
+   "revenue_qoq_pct": -8.8,
+   "net_profit_yoy_pct": 3.7,
+   "op_margin_pct": [
+    13.2,
+    16.5,
+    13.6,
+    14.6,
+    12.1
+   ],
+   "revenue_text": [
+    "2,981",
+    "3,670",
+    "3,114",
+    "3,727",
+    "3,399"
+   ],
+   "net_profit_text": [
+    "152",
+    "313",
+    "168",
+    "259",
+    "158"
+   ],
+   "other_income_text": [
+    "20",
+    "25",
+    "25",
+    "33",
+    "38"
+   ],
+   "total_income_text": [
+    "3,002",
+    "3,695",
+    "3,139",
+    "3,760",
+    "3,437"
+   ],
+   "total_income_yoy_pct": 14.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7619,
+    8945,
+    10716,
+    12906
+   ],
+   "net_profit_yearly": [
+    321,
+    462,
+    632,
+    839
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    1530,
+    1884
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    14.3,
+    14.6
+   ],
+   "ttm_net_profit": 897.49,
+   "pe_ttm": 43.12
+  },
+  {
+   "symbol": "VMART",
+   "name": "V-Mart Retail Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    806.9,
+    1126.4,
+    970.9,
+    1088.8,
+    953.0
+   ],
+   "operating_profit": [
+    71.5,
+    209.5,
+    106.3,
+    160.6,
+    86.1
+   ],
+   "net_profit": [
+    -8.9,
+    88.0,
+    11.3,
+    47.2,
+    -16.3
+   ],
+   "other_income": [
+    3.4,
+    4.0,
+    4.7,
+    2.6,
+    2.7
+   ],
+   "total_income": [
+    810.3,
+    1130.3,
+    975.6,
+    1091.5,
+    955.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.1,
+   "revenue_qoq_pct": -12.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    8.9,
+    18.6,
+    10.9,
+    14.8,
+    9.0
+   ],
+   "revenue_text": [
+    "807",
+    "1,126",
+    "971",
+    "1,089",
+    "953"
+   ],
+   "net_profit_text": [
+    "−9",
+    "88",
+    "11",
+    "47",
+    "−16"
+   ],
+   "other_income_text": [
+    "3",
+    "4",
+    "5",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "810",
+    "1,130",
+    "976",
+    "1,091",
+    "956"
+   ],
+   "total_income_yoy_pct": 17.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1666,
+    2465,
+    2786,
+    3254,
+    3789
+   ],
+   "net_profit_yearly": [
+    12,
+    -8,
+    -97,
+    46,
+    124
+   ],
+   "operating_profit_yearly": [
+    204,
+    269,
+    213,
+    377,
+    513
+   ],
+   "op_margin_yearly_pct": [
+    12.3,
+    10.9,
+    7.6,
+    11.6,
+    13.6
+   ],
+   "revenue_cagr_4y_pct": 22.8,
+   "ttm_net_profit": 130.14,
+   "pe_ttm": 46.47
+  },
+  {
+   "symbol": "EMIL",
+   "name": "Electronics Mart India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1591.0,
+    1939.7,
+    1913.2,
+    2418.9,
+    1899.7
+   ],
+   "operating_profit": [
+    81.6,
+    118.9,
+    128.7,
+    238.9,
+    130.5
+   ],
+   "net_profit": [
+    16.1,
+    29.6,
+    39.7,
+    120.6,
+    40.1
+   ],
+   "other_income": [
+    1.7,
+    3.8,
+    1.5,
+    1.9,
+    1.8
+   ],
+   "total_income": [
+    1592.6,
+    1943.5,
+    1914.7,
+    2420.9,
+    1901.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.4,
+   "revenue_qoq_pct": -21.5,
+   "net_profit_yoy_pct": 148.8,
+   "op_margin_pct": [
+    5.1,
+    6.1,
+    6.7,
+    9.9,
+    6.9
+   ],
+   "revenue_text": [
+    "1,591",
+    "1,940",
+    "1,913",
+    "2,419",
+    "1,900"
+   ],
+   "net_profit_text": [
+    "16",
+    "30",
+    "40",
+    "121",
+    "40"
+   ],
+   "other_income_text": [
+    "2",
+    "4",
+    "1",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "1,593",
+    "1,943",
+    "1,915",
+    "2,421",
+    "1,902"
+   ],
+   "total_income_yoy_pct": 19.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5446,
+    6285,
+    6965,
+    7183
+   ],
+   "net_profit_yearly": [
+    123,
+    184,
+    160,
+    107
+   ],
+   "operating_profit_yearly": [
+    336,
+    449,
+    451,
+    438
+   ],
+   "op_margin_yearly_pct": [
+    6.2,
+    7.2,
+    6.5,
+    6.1
+   ],
+   "ttm_net_profit": 230.16,
+   "pe_ttm": 22.98
+  },
+  {
+   "symbol": "SHOPERSTOP",
+   "name": "Shoppers Stop Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1256.6,
+    1415.8,
+    1209.8,
+    1291.4,
+    1366.3
+   ],
+   "operating_profit": [
+    170.4,
+    217.9,
+    184.3,
+    187.3,
+    196.3
+   ],
+   "net_profit": [
+    -20.1,
+    16.1,
+    -16.4,
+    -14.2,
+    3.3
+   ],
+   "other_income": [
+    9.5,
+    23.9,
+    8.6,
+    5.4,
+    22.9
+   ],
+   "total_income": [
+    1266.1,
+    1439.8,
+    1218.4,
+    1296.8,
+    1389.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.7,
+   "revenue_qoq_pct": 5.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    13.6,
+    15.4,
+    15.2,
+    14.5,
+    14.4
+   ],
+   "revenue_text": [
+    "1,257",
+    "1,416",
+    "1,210",
+    "1,291",
+    "1,366"
+   ],
+   "net_profit_text": [
+    "−20",
+    "16",
+    "−16",
+    "−14",
+    "3"
+   ],
+   "other_income_text": [
+    "10",
+    "24",
+    "9",
+    "5",
+    "23"
+   ],
+   "total_income_text": [
+    "1,266",
+    "1,440",
+    "1,218",
+    "1,297",
+    "1,389"
+   ],
+   "total_income_yoy_pct": 9.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2519,
+    4022,
+    4317,
+    4628,
+    5043
+   ],
+   "net_profit_yearly": [
+    -47,
+    116,
+    77,
+    11,
+    -36
+   ],
+   "operating_profit_yearly": [
+    269,
+    695,
+    717,
+    708,
+    744
+   ],
+   "op_margin_yearly_pct": [
+    10.7,
+    17.3,
+    16.6,
+    15.3,
+    14.8
+   ],
+   "revenue_cagr_4y_pct": 19.0,
+   "ttm_net_profit": -11.21,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "537392",
+   "name": "Keto Motors Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    null,
+    0.0,
+    2.1,
+    6.3,
+    6.7
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.1,
+    0.8,
+    0.7,
+    0.3
+   ],
+   "net_profit": [
+    -0.1,
+    -0.1,
+    0.1,
+    0.4,
+    0.2
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    2.2,
+    6.3,
+    6.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": 5.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    null,
+    -375.0,
+    37.6,
+    10.9,
+    4.2
+   ],
+   "revenue_text": [
+    null,
+    "0",
+    "2",
+    "6",
+    "7"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "2",
+    "6",
+    "7"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    2
+   ],
+   "net_profit_yearly": [
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    23.9
+   ],
+   "ttm_net_profit": 0.56,
+   "pe_ttm": 2251.39
+  },
+  {
+   "symbol": "PATELRMART",
+   "name": "Patel Retail Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    222.4,
+    309.3,
+    334.2,
+    309.5,
+    298.6
+   ],
+   "operating_profit": [
+    16.6,
+    23.1,
+    17.4,
+    19.0,
+    18.2
+   ],
+   "net_profit": [
+    10.1,
+    12.0,
+    10.0,
+    9.5,
+    9.9
+   ],
+   "other_income": [
+    3.0,
+    1.9,
+    5.4,
+    0.7,
+    2.4
+   ],
+   "total_income": [
+    225.4,
+    311.1,
+    339.6,
+    310.2,
+    300.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.2,
+   "revenue_qoq_pct": -3.5,
+   "net_profit_yoy_pct": -2.3,
+   "op_margin_pct": [
+    7.4,
+    7.5,
+    5.2,
+    6.1,
+    6.1
+   ],
+   "revenue_text": [
+    "222",
+    "309",
+    "334",
+    "310",
+    "299"
+   ],
+   "net_profit_text": [
+    "10",
+    "12",
+    "10",
+    "10",
+    "10"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "5",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "225",
+    "311",
+    "340",
+    "310",
+    "301"
+   ],
+   "total_income_yoy_pct": 33.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1020,
+    818,
+    826,
+    1048
+   ],
+   "net_profit_yearly": [
+    16,
+    23,
+    25,
+    39
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    72
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    6.9
+   ],
+   "ttm_net_profit": 41.41,
+   "pe_ttm": 20.2
+  },
+  {
+   "symbol": "KORE",
+   "name": "Jay Jalaram Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    542,
+    667,
+    852
+   ],
+   "net_profit_yearly": [
+    4,
+    6,
+    10
+   ],
+   "operating_profit_yearly": [
+    10,
+    13,
+    15
+   ],
+   "op_margin_yearly_pct": [
+    1.8,
+    1.9,
+    1.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MAGSON",
+   "name": "Magson Retail & Distribution Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    64,
+    68,
+    67,
+    109
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    0,
+    1
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    0,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    0.6,
+    2.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SPENCERS",
+   "name": "Spencer's Retail Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    445.1,
+    502.9,
+    436.1,
+    469.5,
+    462.0
+   ],
+   "operating_profit": [
+    -3.5,
+    6.7,
+    -7.1,
+    7.6,
+    3.7
+   ],
+   "net_profit": [
+    -63.8,
+    -58.4,
+    -65.6,
+    -60.5,
+    -66.2
+   ],
+   "other_income": [
+    3.7,
+    1.3,
+    9.3,
+    1.8,
+    1.9
+   ],
+   "total_income": [
+    448.9,
+    504.2,
+    445.4,
+    471.3,
+    463.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.8,
+   "revenue_qoq_pct": -1.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.8,
+    1.3,
+    -1.6,
+    1.6,
+    0.8
+   ],
+   "revenue_text": [
+    "445",
+    "503",
+    "436",
+    "469",
+    "462"
+   ],
+   "net_profit_text": [
+    "−64",
+    "−58",
+    "−66",
+    "−60",
+    "−66"
+   ],
+   "other_income_text": [
+    "4",
+    "1",
+    "9",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "449",
+    "504",
+    "445",
+    "471",
+    "464"
+   ],
+   "total_income_yoy_pct": 3.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2300,
+    2453,
+    2345,
+    1995,
+    1800
+   ],
+   "net_profit_yearly": [
+    -121,
+    -210,
+    -266,
+    -246,
+    -249
+   ],
+   "operating_profit_yearly": [
+    24,
+    4,
+    -12,
+    -43,
+    -11
+   ],
+   "op_margin_yearly_pct": [
+    1.0,
+    0.1,
+    -0.5,
+    -2.2,
+    -0.6
+   ],
+   "revenue_cagr_4y_pct": -5.9,
+   "ttm_net_profit": -250.63,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ONDOOR",
+   "name": "On Door Concepts Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    273,
+    320
+   ],
+   "net_profit_yearly": [
+    8,
+    11
+   ],
+   "operating_profit_yearly": [
+    12,
+    15
+   ],
+   "op_margin_yearly_pct": [
+    4.4,
+    4.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544514",
+   "name": "Jay Ambe Supermarkets Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    33,
+    33,
+    47,
+    72
+   ],
+   "net_profit_yearly": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    14.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "533400",
+   "name": "Future Consumer Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "revenue": [
+    113.9,
+    115.5,
+    112.2,
+    107.4,
+    115.3
+   ],
+   "operating_profit": [
+    0.2,
+    -7.2,
+    -5.8,
+    -6.4,
+    -1.4
+   ],
+   "net_profit": [
+    -14.1,
+    -17.6,
+    -18.6,
+    14.5,
+    -27.8
+   ],
+   "other_income": [
+    7.5,
+    5.1,
+    9.2,
+    9.4,
+    3.8
+   ],
+   "total_income": [
+    121.4,
+    120.7,
+    121.4,
+    116.8,
+    119.0
+   ],
+   "latest_quarter": "Dec 2025",
+   "revenue_yoy_pct": 1.2,
+   "revenue_qoq_pct": 7.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    0.2,
+    -6.2,
+    -5.2,
+    -5.9,
+    -1.2
+   ],
+   "revenue_text": [
+    "114",
+    "116",
+    "112",
+    "107",
+    "115"
+   ],
+   "net_profit_text": [
+    "−14",
+    "−18",
+    "−19",
+    "15",
+    "−28"
+   ],
+   "other_income_text": [
+    "8",
+    "5",
+    "9",
+    "9",
+    "4"
+   ],
+   "total_income_text": [
+    "121",
+    "121",
+    "121",
+    "117",
+    "119"
+   ],
+   "total_income_yoy_pct": -2.0,
+   "years": [
+    "FY25"
+   ],
+   "revenue_yearly": [
+    441
+   ],
+   "net_profit_yearly": [
+    -45
+   ],
+   "operating_profit_yearly": [
+    -9
+   ],
+   "op_margin_yearly_pct": [
+    -1.9
+   ],
+   "ttm_net_profit": -49.42,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "OSIAHYPER",
+   "name": "Osia Hyper Retail Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "revenue": [
+    407.0,
+    340.3,
+    326.5,
+    373.0,
+    383.0
+   ],
+   "operating_profit": [
+    23.1,
+    12.3,
+    18.6,
+    13.5,
+    12.3
+   ],
+   "net_profit": [
+    9.0,
+    0.5,
+    8.0,
+    5.1,
+    4.3
+   ],
+   "other_income": [
+    1.5,
+    1.8,
+    1.1,
+    1.4,
+    0.6
+   ],
+   "total_income": [
+    408.4,
+    342.1,
+    327.6,
+    374.4,
+    383.6
+   ],
+   "latest_quarter": "Dec 2025",
+   "revenue_yoy_pct": -5.9,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": -52.1,
+   "op_margin_pct": [
+    5.7,
+    3.6,
+    5.7,
+    3.6,
+    3.2
+   ],
+   "revenue_text": [
+    "407",
+    "340",
+    "326",
+    "373",
+    "383"
+   ],
+   "net_profit_text": [
+    "9",
+    "1",
+    "8",
+    "5",
+    "4"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "408",
+    "342",
+    "328",
+    "374",
+    "384"
+   ],
+   "total_income_yoy_pct": -6.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    592,
+    739,
+    1144,
+    1427
+   ],
+   "net_profit_yearly": [
+    9,
+    10,
+    18,
+    20
+   ],
+   "operating_profit_yearly": [
+    null,
+    39,
+    67,
+    72
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    5.3,
+    5.9,
+    5.0
+   ],
+   "ttm_net_profit": 17.99,
+   "pe_ttm": 1.26
+  },
+  {
+   "symbol": "FEL",
+   "name": "Future Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2021",
+    "Jun 2021",
+    "Sep 2021",
+    "Dec 2021",
+    "Mar 2022"
+   ],
+   "revenue": [
+    545.6,
+    436.0,
+    693.1,
+    590.4,
+    473.8
+   ],
+   "operating_profit": [
+    93.9,
+    46.4,
+    46.2,
+    61.3,
+    -317.3
+   ],
+   "net_profit": [
+    -271.8,
+    -295.1,
+    -271.4,
+    -270.9,
+    -2040.0
+   ],
+   "other_income": [
+    6.4,
+    12.2,
+    12.0,
+    15.6,
+    56.0
+   ],
+   "total_income": [
+    552.0,
+    448.1,
+    705.2,
+    606.0,
+    529.9
+   ],
+   "latest_quarter": "Mar 2022",
+   "revenue_yoy_pct": -13.2,
+   "revenue_qoq_pct": -19.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    17.2,
+    10.6,
+    6.7,
+    10.4,
+    -67.0
+   ],
+   "revenue_text": [
+    "546",
+    "436",
+    "693",
+    "590",
+    "474"
+   ],
+   "net_profit_text": [
+    "−272",
+    "−295",
+    "−271",
+    "−271",
+    "−2,040"
+   ],
+   "other_income_text": [
+    "6",
+    "12",
+    "12",
+    "16",
+    "56"
+   ],
+   "total_income_text": [
+    "552",
+    "448",
+    "705",
+    "606",
+    "530"
+   ],
+   "total_income_yoy_pct": -4.0,
+   "years": [
+    "FY19",
+    "FY20",
+    "FY21",
+    "FY22"
+   ],
+   "revenue_yearly": [
+    5983,
+    5366,
+    1422,
+    2193
+   ],
+   "net_profit_yearly": [
+    145,
+    -370,
+    -1122,
+    -2877
+   ],
+   "operating_profit_yearly": [
+    1464,
+    1337,
+    168,
+    -163
+   ],
+   "op_margin_yearly_pct": [
+    24.5,
+    24.9,
+    11.8,
+    -7.4
+   ],
+   "ttm_net_profit": -2877.44,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RETAIL",
+   "name": "JHS Svendgaard Retail Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4.0,
+    4.6,
+    4.3,
+    4.0,
+    4.1
+   ],
+   "operating_profit": [
+    -0.0,
+    -0.8,
+    -1.0,
+    -0.8,
+    -1.0
+   ],
+   "net_profit": [
+    0.1,
+    -0.2,
+    -0.1,
+    0.2,
+    -0.8
+   ],
+   "other_income": [
+    1.3,
+    1.7,
+    1.6,
+    1.6,
+    1.3
+   ],
+   "total_income": [
+    5.2,
+    6.3,
+    5.8,
+    5.6,
+    5.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.5,
+   "revenue_qoq_pct": 2.5,
+   "net_profit_yoy_pct": -1416.7,
+   "op_margin_pct": [
+    -1.0,
+    -18.4,
+    -24.1,
+    -20.1,
+    -24.5
+   ],
+   "revenue_text": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "4"
+   ],
+   "net_profit_text": [
+    "0",
+    "−0",
+    "−0",
+    "0",
+    "−1"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "5",
+    "6",
+    "6",
+    "6",
+    "5"
+   ],
+   "total_income_yoy_pct": 2.9,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16
+   ],
+   "net_profit_yearly": [
+    0
+   ],
+   "operating_profit_yearly": [
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -14.3
+   ],
+   "ttm_net_profit": -0.91,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FLFL",
+   "name": "Future Lifestyle Fashions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2021",
+    "Dec 2021",
+    "Mar 2022",
+    "Jun 2022",
+    "Sep 2022"
+   ],
+   "revenue": [
+    833.1,
+    1255.4,
+    607.4,
+    272.9,
+    177.6
+   ],
+   "operating_profit": [
+    44.6,
+    119.9,
+    -647.5,
+    -1.9,
+    -18.3
+   ],
+   "net_profit": [
+    -209.2,
+    -111.7,
+    -1879.9,
+    -136.0,
+    -7.5
+   ],
+   "other_income": [
+    9.7,
+    14.9,
+    -291.6,
+    27.9,
+    154.2
+   ],
+   "total_income": [
+    842.9,
+    1270.3,
+    315.8,
+    300.8,
+    331.8
+   ],
+   "latest_quarter": "Sep 2022",
+   "revenue_yoy_pct": -78.7,
+   "revenue_qoq_pct": -34.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    5.3,
+    9.6,
+    -106.6,
+    -0.7,
+    -10.3
+   ],
+   "revenue_text": [
+    "833",
+    "1,255",
+    "607",
+    "273",
+    "178"
+   ],
+   "net_profit_text": [
+    "−209",
+    "−112",
+    "−1,880",
+    "−136",
+    "−8"
+   ],
+   "other_income_text": [
+    "10",
+    "15",
+    "−292",
+    "28",
+    "154"
+   ],
+   "total_income_text": [
+    "843",
+    "1,270",
+    "316",
+    "301",
+    "332"
+   ],
+   "total_income_yoy_pct": -60.6,
+   "years": [
+    "FY18",
+    "FY19",
+    "FY20",
+    "FY21",
+    "FY22"
+   ],
+   "revenue_yearly": [
+    4498,
+    5728,
+    6297,
+    2277,
+    2994
+   ],
+   "net_profit_yearly": [
+    126,
+    189,
+    -53,
+    -933,
+    -2549
+   ],
+   "operating_profit_yearly": [
+    409,
+    526,
+    991,
+    -21,
+    -575
+   ],
+   "op_margin_yearly_pct": [
+    9.1,
+    9.2,
+    15.7,
+    -0.9,
+    -19.2
+   ],
+   "revenue_cagr_4y_pct": -9.7,
+   "ttm_net_profit": -2135.07,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "17 listed companies, worth ₹2.68 lakh Cr. Revenue rose 17% in Jul–Sep 2026 and profit +7.7%; the median stock trades at 59.4× earnings and is down 21% in a year.",
+     "text": "Companies 17 2 with full data Total market value ₹2.68 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +7.7% 2 companies, on a year earlier Sector Pulse i Bouncing back after a deep fall Industry, latest reading Median P/E i 59.4× Companies with a profit Median 1-year move −21.0% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Value retailers kept opening stores; revenue rose 17% but a later festive season held back same-store sales and margins.",
+     "text": "10 Oct DMart : revenue ₹19,644 Cr (+17.8%); profit ₹743 Cr (+8.5%); 15 stores opened, 518 in all; stores two years and older grew 9.5%. 21 Oct Vishal Mega Mart : revenue ₹3,399 Cr (+14%); same-store sales growth i 5.4%, or about 9% adjusted for the festive shift; 844 stores. Oct CPI inflation was 6.09% in October, squeezing household budgets. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Large-format value retailers selling groceries, household goods and clothing.",
+     "text": "DMart (Avenue Supermarts) runs owned supermarkets selling groceries and household goods at low prices, with DMart Ready online. Vishal Mega Mart sells clothing, general merchandise and groceries in smaller towns, mostly under own brands i . Both grow mainly by opening stores. Who does what Company What it does Avenue Supermarts DMart supermarkets (Avenue Supermarts) Vishal Mega Mart Vishal Mega Mart value retail"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By format Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Value supermarkets Avenue Supermarts , Vishal Mega Mart ₹2.68 lakh Cr +17.2% ₹901 Cr +7.7% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Retailer by retailer Company Revenue, Jul–Sep 2026 Profit Stores and sales Reported DMart ₹19,644 Cr, +17.8% ₹743 Cr, +8.5% 518 stores (+15 in the quarter); older stores +9.5%; EBITDA margin 7.1% (7.3%) 10 Oct Vishal Mega Mart ₹3,399 Cr, +14% ₹158 Cr, +3.7% 844 stores in 582 cities; same-store sales 5.4% (about 9% adjusted) 21 Oct Sources: company results, Jul–Sep 2026, on NSE . Brackets: a year earlier."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "CPI inflation was 6.09% in October 2026; DMart's older stores still grew sales 9.5%.",
+     "text": "Measure Latest Period What it tells you CPI inflation 6.09% Oct 2026 Household budgets DMart older-store growth i 9.5% Jul–Sep 2026 6.8% a year earlier Vishal same-store sales i 5.4% (about 9% adjusted) Jul–Sep 2026 Festive shift to Oct–Dec DMart retail area 21.4 million sq ft 30 Sep 2026 Store expansion Sources: MoSPI ; DMart, 10 Oct 2026; Vishal Mega Mart, 21 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Value retailers earn thin margins on high volume; owning stores and selling own brands lift profit. Operating margin was 7.8% against 8.2%.",
+     "text": "Volume. Low prices bring frequent visits. Own brands i . Vishal sells mostly its own labels at higher margins. Store economics. DMart owns most of its stores, cutting rent. New stores. The main source of growth; they take time to mature."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a value retailer",
+     "lead": "Read same-store sales and store additions separately, then margins.",
+     "text": "Check What it tells you Same-store sales i Demand at existing stores Stores added Expansion Revenue per square foot Store productivity EBITDA margin Pricing and costs Festive timing Shifts sales between quarters Median P/E here is 59.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 2 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 32.4% below its high and moved −10.7% in three months.",
+     "text": "Sector Pulse i Bouncing back after a deep fall Industry reading Above 50-day average i 0 of 2 11 Dec 2026 Within 10% of 52-week high 0 of 2 11 Dec 2026 Median from 52-week high −32.4% Latest price Median 3-month move −10.7% Weekly closes Value-weighted 3 months −7.4% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can value retailers hold margins as costs rise? Revenue rose 17.2% but profit only 7.7%.",
+     "text": "Supporting Pressuring Older DMart stores +9.5% Margins slipping Festive sales moved into Oct–Dec Inflation at 6.09% Steady store openings Competition from quick commerce What would answer it: same-store sales in the Oct–Dec festive quarter."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 17.2% and net profit rose 7.7%. Profit grew at 2 of 2; the median company's sales grew 15.9%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +17.2% ₹23,043 Cr combined Operating profit +12.2% Margin 7.8% (was 8.2%) Net profit +7.7% ₹901 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Avenue Supermarts ₹19,644 Cr +17.8% +14.8% 7.1% ₹744 Cr +8.6% Vishal Mega Mart ₹3,399 Cr +14.0% +4.4% 12.1% ₹158 Cr +3.7% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Avenue Supermarts is the largest at ₹2.29 lakh Cr, 85% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Avenue Supermarts DMart supermarkets (Avenue Supermarts) 2,29,310 73.1× 11.9% +17.8% −9.7% Vishal Mega Mart Vishal Mega Mart value retail 38,936 45.8× 11.4% +14.0% −32.2% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 10.0% (+0.28 pts in a year) and domestic institutions 13.4% (+1.90 pts); promoters hold 69.5%.",
+     "text": "Foreign institutions 10.0% +0.28 pts in a year Domestic institutions 13.4% +1.90 pts in a year Promoters 69.5% −2.19 pts in a year Over the year, foreign investors added most at Vishal Mega Mart (+3.36 pts); domestic institutions added most at Vishal Mega Mart (+11.03 pts). Company Promoter Change Foreign Change Domestic Change Avenue Supermarts 74.48% −0.17 pts 8.49% −0.24 pts 9.43% +0.35 pts Vishal Mega Mart 40.02% −14.09 pts 18.75% +3.36 pts 36.45% +11.03 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST rates on many everyday goods were cut on 22 Sep 2025; inflation was 6.09% in October 2026.",
+     "text": "Rule What it does Source GST on everyday goods Rates cut on many consumer goods from 22 Sep 2025. GST Council Inflation Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak spending, competition from quick commerce and costs would show first.",
+     "text": "Risk The number that would show it early Spending Same-store sales Quick commerce Grocery share Costs EBITDA margin New-store ramp-up Revenue per sq ft"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 17 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How many stores does DMart have? 518 at 30 Sep 2026, after 15 opened in the quarter. Why were Vishal's same-store sales lower? Festivals moved into Oct–Dec; adjusted for that, about 9%. Why did profit grow more slowly than sales? Margins slipped: DMart's EBITDA margin was 7.1% against 7.3%."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : CPI, October 2026 GST Council Company results for Jul–Sep 2026: DMart, Vishal Mega Mart FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +17.2%, profit +7.7%. Source: FinLit. DMart. 518 stores. Source: DMart. Vishal. Same-store sales about 9% adjusted. Source: Vishal Mega Mart. Inflation. CPI 6.09%. Source: MoSPI. Valuation. Median P/E 59.4×; median one-year return −21.0%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +17.2%, operating profit +12.2%, net profit +7.7% on a year earlier, across 2 companies; operating margin 7.8% against 8.2%.",
+     "text": "Revenue ₹23,043 Cr +17.2% YoY Operating profit ₹1,805 Cr +12.2% YoY Operating margin 7.8% was 8.2% Net profit ₹901 Cr +7.7% YoY Profit grew at 2 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +2.3% and operating profit −11.7%. FinLit quarterly results data. Figures cover 2 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 11.4% to 11.9%, median 11.7%; median P/E 59.4×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Avenue Supermarts 2,29,310 73.1× 8.73× 41.0× 11.9% 16.2% 0.16 7.5% 23.3% −9.7% Vishal Mega Mart 38,936 45.8× 5.21× 18.2× 11.4% 14.7% 0.00 14.6% – −32.2% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹81,727 Cr of annual revenue. Avenue Supermarts sells the most (84%).",
+     "text": "DMart is the largest listed value retailer; Vishal Mega Mart leads in smaller towns; both compete with quick commerce and Reliance Retail. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Avenue Supermarts 68,821 84.2% 2,970 4.3% 16.2% 23.3% Vishal Mega Mart 12,906 15.8% 839 6.5% 14.7% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 2 companies with a figure hold more cash than debt; median debt is 0.08× equity. Most stretched: Avenue Supermarts, with net debt 0.4× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Avenue Supermarts 0.16× 0.4× 16.2% 11.9% Vishal Mega Mart 0.00× Net cash 14.7% 11.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 17.2%: new stores, value pricing and own brands drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far New stores Expansion DMart 518, Vishal 844 Value pricing Frequent visits Older DMart stores +9.5% Own brands i Margins Vishal"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "DMart's older stores grew faster than a year earlier; Vishal expects the festive shift to lift Oct–Dec.",
+     "text": "Company What management said When DMart Stores two years and older grew 9.5% against 6.8%; 18 stores added in Apr–Sep. Results, 10 Oct 2026 Vishal Mega Mart 26 gross new stores in the quarter, 53 in Apr–Sep; festive sales moved into Oct–Dec. Results, 21 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 59.4×, median P/B 6.97×, median EV/EBITDA 29.6×. Lowest P/B: Vishal Mega Mart (5.21×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Avenue Supermarts 73.1× 8.73× 41.0× 0.00% Vishal Mega Mart 45.8× 5.21× 18.2× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 10.0% (+0.28 pts in a year) and domestic institutions 13.4% (+1.90 pts); promoters hold 69.5%.",
+     "text": "Over the year, foreign investors added most at Vishal Mega Mart (+3.36 pts); domestic institutions added most at Vishal Mega Mart (+11.03 pts). Company Promoter Change Foreign Change Domestic Change Avenue Supermarts 74.48% −0.17 pts 8.49% −0.24 pts 9.43% +0.35 pts Vishal Mega Mart 40.02% −14.09 pts 18.75% +3.36 pts 36.45% +11.03 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Avenue Supermarts holds 85% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Avenue Supermarts 2,29,310 85.5% ₹68,821 Cr Vishal Mega Mart 38,936 14.5% ₹12,906 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −10.7%; over a year −21.0%, against −13.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Avenue Supermarts +2.0% −6.1% −9.7% −24.3% Vishal Mega Mart −6.3% −15.2% −32.2% −40.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Avenue Supermarts ₹2,29,310 Cr DMart supermarkets (Avenue Supermarts) Jul–Sep 2026: revenue ₹19,644 Cr ( +17.8% ), operating profit ₹1,393 Cr ( +14.8% ), net profit ₹744 Cr ( +8.6% ). P/E 73.1×, ROE 11.9%, debt/equity 0.16, 1 year −9.7% . Open the company report Vishal Mega Mart ₹38,936 Cr Vishal Mega Mart value retail Jul–Sep 2026: revenue ₹3,399 Cr ( +14.0% ), operating profit ₹412 Cr ( +4.4% ), net profit ₹158 Cr ( +3.7% ). P/E 45.8×, ROE 11.4%, debt/equity 0.00, 1 year −32.2% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weak spending, competition from quick commerce and costs would show first.",
+     "text": "Risk Most exposed Why Spending Companies here Same-store sales Quick commerce Companies here Grocery share Costs Companies here EBITDA margin New-store ramp-up Companies here Revenue per sq ft"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Store expansion looks steady; margins depend on costs and competition.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Supermarkets Value pricing Quick commerce Same-store sales Fashion and general goods Own brands Spending Margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec business updates in early January; results by 14 Feb 2027.",
+     "text": "Early Jan 2027 DMart Oct–Dec update · DMart Revenue and stores. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How many stores does DMart have? 518 at 30 Sep 2026, after 15 opened in the quarter. Why were Vishal's same-store sales lower? Festivals moved into Oct–Dec; adjusted for that, about 9%. Why did profit grow more slowly than sales? Margins slipped: DMart's EBITDA margin was 7.1% against 7.3%."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Same-store sales growth Sales growth at stores open for a year or two or more, leaving out new stores. It shows demand at existing stores. Own brands Products a retailer sells under its own labels; they earn higher margins than other brands."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : CPI, October 2026 GST Council Company results for Jul–Sep 2026: DMart, Vishal Mega Mart FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
