@@ -309,7 +309,7 @@ TEXT: Dict[str, PageText] = {
             ("Questions", ("Answers cover whether it is free, why it asks to run on all websites, what it sends to FinLit, how to remove it and whether it is advice.",)),
             ("Privacy of the FinLit browser extension", ("It reads only the words you select and never sends them; for a recognised company it asks finlitventures.com for that one company by its stock symbol.", "It stores a few items on your device only and has no tracking, analytics or advertising.",)),
         ),
-        (("Glossary", "/glossary"), ("Connect AI assistants", "/mcp"),)),
+        (("Glossary", "/glossary"),)),   # 21 Dec 2026: Connect AI assistants (/mcp) is for administrators only
     "funds": PageText(
         "The Mutual funds page on FinLit is a table of mutual fund schemes from AMFI's NAV files. Each row shows the scheme's category, latest NAV, 1 year return, 3 and 5 year returns as yearly rates, fund size, expense ratio and a five-check checklist. Readers can search, filter, sort, choose columns and tick funds to compare.",
         (
