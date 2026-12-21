@@ -366,6 +366,20 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
             m["value"] = cap
 
 
+def fallback_not_older(new_as_of: Optional[str], held_as_of: Optional[str]) -> bool:
+    """For #899: may a fallback quote (asked when Dhan has no plausible price) be written over the quote held? Only when its trade time is known
+    and not older than the held quote's (a held quote with no time gives way). A fallback with no time, or one that cannot be read, never is. Pure: tested."""
+    from datetime import datetime as _dt
+    if not new_as_of:
+        return False
+    if not held_as_of:
+        return True
+    try:
+        return _dt.fromisoformat(str(new_as_of)) >= _dt.fromisoformat(str(held_as_of))
+    except (TypeError, ValueError):
+        return False
+
+
 async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[List[Tuple[str, str]]] = None, dhan_client=None,
                          budget_s: Optional[float] = None) -> int:
     """Patch the live quote into each summary without re-fetching fundamentals.
@@ -446,6 +460,11 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             try:
                 live = market.quote(await client.get("/quote", {"symbol": symbol}, timeout=5), symbol)
             except FinEdgeError:
+                return
+            if old.get("price") and not fallback_not_older(live.get("asOf"), old.get("asOf")):
+                # for #899 (21 Dec 2026): after FinEdge ends on 26 Dec the fallback may be FinLit's frozen copy or an old platform snapshot, a real-looking
+                # but older price; it is never written over the price held (stale with its own time is right, an older price is wrong)
+                log.warning("quote fallback for %s is not newer than the price held (%s vs %s); kept", symbol, live.get("asOf"), old.get("asOf"))
                 return
         if not live.get("price"):
             return
