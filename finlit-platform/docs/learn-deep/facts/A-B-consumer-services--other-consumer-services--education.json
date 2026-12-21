@@ -1,0 +1,3870 @@
+{
+ "doc_id": "A-B-consumer-services--other-consumer-services--education",
+ "industry": "Other Consumer Services",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:17:03+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Education",
+  "column": "basic_industry",
+  "value": "Education",
+  "industry": "Other Consumer Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Education",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "508918",
+    "name": "Ironwood Education Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "509026",
+    "name": "Vjtf Eduservices Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "530093",
+    "name": "Ace Edutrend Ltd",
+    "holders": {
+     "promoter": {
+      "from": 5.01,
+      "to": 5.01,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 94.99,
+      "to": 94.99,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539761",
+    "name": "Vantage Knowledge Academy Ltd",
+    "holders": {
+     "promoter": {
+      "from": 3.7,
+      "to": 3.7,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "public": {
+      "from": 96.28,
+      "to": 96.28,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "540062",
+    "name": "Golden Crest Education & Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 58.17,
+      "to": 58.17,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 41.83,
+      "to": 41.83,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "The data provider did not answer the last time we asked; it is tried again automatically. (ConnectError)"
+     }
+    }
+   },
+   {
+    "symbol": "540736",
+    "name": "Siddharth Education Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "541401",
+    "name": "Arihant Institute Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "542592",
+    "name": "Humming Bird Education Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543289",
+    "name": "Kuberan Global Edu Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543443",
+    "name": "Ascensive Educare Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "APTECHT",
+    "name": "Aptech Ltd",
+    "holders": {
+     "promoter": {
+      "from": 47.35,
+      "to": 47.35,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.46,
+      "to": 0.13,
+      "change": -0.33
+     },
+     "dii": {
+      "from": 0.58,
+      "to": 0.58,
+      "change": 0.0
+     },
+     "public": {
+      "from": 51.61,
+      "to": 51.94,
+      "change": 0.33
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ARIHANTACA",
+    "name": "Arihant Academy Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "CLEDUCATE",
+    "name": "CL Educate Ltd",
+    "holders": {
+     "promoter": {
+      "from": 51.78,
+      "to": 51.72,
+      "change": -0.06
+     },
+     "fii": {
+      "from": 7.8,
+      "to": 7.79,
+      "change": -0.01
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 40.41,
+      "to": 40.49,
+      "change": 0.08
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "COMPUSOFT",
+    "name": "Compucom Software Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "CPEDU",
+    "name": "Career Point Edutech Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "DRONE",
+    "name": "Drone Destination Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "EDUCOMP",
+    "name": "Educomp Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Jun 2017 to Mar 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "FWSTC",
+    "name": "Flywings Simulator Training Centre Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "GLOBAL",
+    "name": "Global Education Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "JKSHAH",
+    "name": "JKShah Commerce Education Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "KEEPLEARN",
+    "name": "DSJ Keep Learning Ltd",
+    "holders": {
+     "promoter": {
+      "from": 55.42,
+      "to": 55.42,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.7,
+      "to": 0.7,
+      "change": 0.0
+     },
+     "public": {
+      "from": 43.88,
+      "to": 43.88,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "LCCINFOTEC",
+    "name": "LCC Infotech Ltd",
+    "holders": {
+     "promoter": {
+      "from": 34.43,
+      "to": 20.71,
+      "change": -13.72
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.04,
+      "to": 0.04,
+      "change": 0.0
+     },
+     "public": {
+      "from": 65.54,
+      "to": 79.25,
+      "change": 13.71
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 96.8,
+      "change": 96.8
+     }
+    }
+   },
+   {
+    "symbol": "MOXSH",
+    "name": "Moxsh Overseas Educon Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "MTEDUCARE",
+    "name": "MT Educare Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2018 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "NIITLTD",
+    "name": "NIIT Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "NIITMTS",
+    "name": "NIIT Learning Systems Ltd",
+    "holders": {
+     "promoter": {
+      "from": 34.25,
+      "to": 34.17,
+      "change": -0.08
+     },
+     "fii": {
+      "from": 14.44,
+      "to": 13.59,
+      "change": -0.85
+     },
+     "dii": {
+      "from": 25.38,
+      "to": 24.41,
+      "change": -0.97
+     },
+     "public": {
+      "from": 25.92,
+      "to": 27.83,
+      "change": 1.91
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SEIL",
+    "name": "Shanti Educational Initiatives Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Dec 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "TREEHOUSE",
+    "name": "Tree House Education & Accessories Ltd",
+    "holders": {
+     "promoter": {
+      "from": 24.56,
+      "to": 24.56,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 7.14,
+      "to": 7.14,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 68.3,
+      "to": 68.3,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 83.17,
+      "to": 83.17,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "VINSYS",
+    "name": "Vinsys IT Services India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "VIRTUALG",
+    "name": "Virtual Global Education Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ZEELEARN",
+    "name": "Zee Learn Ltd",
+    "holders": {
+     "promoter": {
+      "from": 14.98,
+      "to": 14.98,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 6.51,
+      "to": 6.35,
+      "change": -0.16
+     },
+     "dii": {
+      "from": 0.3,
+      "to": 0.3,
+      "change": 0.0
+     },
+     "public": {
+      "from": 78.21,
+      "to": 78.37,
+      "change": 0.16
+     },
+     "pledge": {
+      "from": 29.16,
+      "to": 29.16,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 10,
+    "rose": 0,
+    "fell": 3,
+    "held": 7,
+    "medianChange": 0.0,
+    "noData": 21
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 10,
+    "rose": 0,
+    "fell": 4,
+    "held": 6,
+    "medianChange": 0.0,
+    "noData": 21
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 10,
+    "rose": 0,
+    "fell": 1,
+    "held": 9,
+    "medianChange": 0.0,
+    "noData": 21
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 10,
+    "rose": 5,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.04,
+    "noData": 21
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 15,
+    "rose": 1,
+    "fell": 0,
+    "held": 14,
+    "medianChange": 0.0,
+    "noData": 16,
+    "withPledge": 3,
+    "ofWithFigures": 15,
+    "medianPledgeAmongPledged": 83.17,
+    "largest": [
+     {
+      "symbol": "LCCINFOTEC",
+      "name": "LCC Infotech Ltd",
+      "pledgedPctOfPromoterShares": 96.8
+     },
+     {
+      "symbol": "TREEHOUSE",
+      "name": "Tree House Education & Accessories Ltd",
+      "pledgedPctOfPromoterShares": 83.17
+     },
+     {
+      "symbol": "ZEELEARN",
+      "name": "Zee Learn Ltd",
+      "pledgedPctOfPromoterShares": 29.16
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 36.64,
+    "to": 36.36,
+    "change": -0.29,
+    "companies": 10
+   },
+   "fii": {
+    "from": 10.88,
+    "to": 10.24,
+    "change": -0.63,
+    "companies": 10
+   },
+   "dii": {
+    "from": 17.57,
+    "to": 16.9,
+    "change": -0.67,
+    "companies": 10
+   },
+   "public": {
+    "from": 34.9,
+    "to": 36.5,
+    "change": 1.6,
+    "companies": 10
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Consumer Services": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 8587.0,
+      "equityHoldingsCr": 349194.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 6489.0,
+      "equityHoldingsCr": 330829.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 6519.0,
+      "equityHoldingsCr": 316296.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -662.0,
+      "equityHoldingsCr": 289957.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -1931.0,
+      "equityHoldingsCr": 287273.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 1911.0,
+      "equityHoldingsCr": 289584.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 20913.0,
+    "netCrSumText": "20,913",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 4,
+    "soldIn": 2,
+    "holdingsCrLatest": 349194.0,
+    "holdingsChangeCr": 59610.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Consumer Services sector, of which Education is a part; never quote them as Education's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-consumer-services--other-consumer-services--education.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 31,
+  "companies_100cr_plus": 13,
+  "total_value_cr": 12000,
+  "total_value_text": "12,000",
+  "top5_share_pct": 72.8,
+  "top10_share_pct": 90.0,
+  "median_pe": 14.9,
+  "median_pb": 3.3,
+  "median_roe": 17.3,
+  "median_roce": 19.2,
+  "median_operating_margin": 16.3,
+  "median_sales_cagr": 19.6,
+  "median_profit_cagr": 17.2,
+  "median_return_1y": -22.4,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 9.9,
+  "with_pe_ttm": 3,
+  "rose_1y": 2,
+  "fell_1y": 10,
+  "with_return_1y": 12,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [
+   {
+    "symbol": "ZEELEARN",
+    "pe_stored": 3.77,
+    "pe_ttm": 3.61,
+    "differs_pct": 4.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 7,
+   "revenue": [
+    852.9,
+    839.7,
+    932.8,
+    923.4,
+    903.1
+   ],
+   "net_profit": [
+    52.7,
+    62.0,
+    103.5,
+    70.1,
+    34.7
+   ],
+   "revenue_text": [
+    "853",
+    "840",
+    "933",
+    "923",
+    "903"
+   ],
+   "net_profit_text": [
+    "53",
+    "62",
+    "104",
+    "70",
+    "35"
+   ],
+   "revenue_yoy_pct": 5.9,
+   "revenue_qoq_pct": -2.2,
+   "net_profit_yoy_pct": -34.2,
+   "net_profit_qoq_pct": -50.5,
+   "op_margin_pct": [
+    16.0,
+    14.5,
+    14.4,
+    16.2,
+    12.9
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "SEIL",
+   "isin": "INE440T01028",
+   "name": "Shanti Educational Initiatives Ltd",
+   "market_cap": 2840.04,
+   "pe": 678.46,
+   "pb": 35.28,
+   "roe": 5.19,
+   "roce": 7.1,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 71.65,
+   "profit_cagr": 20.46,
+   "operating_margin": 10.67,
+   "return_1y": -0.51,
+   "ret_3m": -8.22,
+   "ret_6m": -13.87,
+   "pct_from_high": 26.62,
+   "sector": "Consumer Services",
+   "market_cap_text": "2,840",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 23.7
+  },
+  {
+   "symbol": "NIITMTS",
+   "isin": "INE342G01023",
+   "name": "NIIT Learning Systems Ltd",
+   "market_cap": 2434.4,
+   "pe": 9.89,
+   "pb": 1.49,
+   "roe": 15.1,
+   "roce": 16.93,
+   "dividend_yield": 1.84,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 12.34,
+   "profit_cagr": 8.82,
+   "operating_margin": 14.37,
+   "return_1y": -58.14,
+   "ret_3m": -18.15,
+   "ret_6m": -23.24,
+   "pct_from_high": 60.31,
+   "sector": "Education",
+   "market_cap_text": "2,434",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": 246.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.89,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 20.3
+  },
+  {
+   "symbol": "JKSHAH",
+   "isin": "INE2OD001016",
+   "name": "JKShah Commerce Education Ltd",
+   "market_cap": 1628.74,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 22.58,
+   "sector": "Consumer Services\n",
+   "market_cap_text": "1,629",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.6
+  },
+  {
+   "symbol": "NIITLTD",
+   "isin": "INE161A01038",
+   "name": "NIIT Ltd",
+   "market_cap": 948.82,
+   "pe": 166.5,
+   "pb": 0.89,
+   "roe": 0.54,
+   "roce": 1.07,
+   "dividend_yield": 1.44,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -16.29,
+   "profit_cagr": -48.47,
+   "operating_margin": 4.42,
+   "return_1y": -19.01,
+   "ret_3m": -23.63,
+   "ret_6m": -28.55,
+   "pct_from_high": 37.58,
+   "sector": "Education",
+   "market_cap_text": "949",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.9
+  },
+  {
+   "symbol": "GLOBAL",
+   "isin": "INE291W01037",
+   "name": "Global Education Ltd",
+   "market_cap": 878.51,
+   "pe": 22.7,
+   "pb": 5.83,
+   "roe": 25.7,
+   "roce": 32.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.83,
+   "profit_cagr": 5.49,
+   "operating_margin": 45.3,
+   "return_1y": 88.74,
+   "ret_3m": 33.84,
+   "ret_6m": 56.41,
+   "pct_from_high": 3.04,
+   "sector": "Consumer Services",
+   "market_cap_text": "879",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.3
+  },
+  {
+   "symbol": "VINSYS",
+   "isin": "INE0OSJ01014",
+   "name": "Vinsys IT Services India Ltd",
+   "market_cap": 876.29,
+   "pe": 32.2,
+   "pb": 6.26,
+   "roe": 19.47,
+   "roce": 22.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.32,
+   "sales_cagr": 40.71,
+   "profit_cagr": 25.6,
+   "operating_margin": 12.52,
+   "return_1y": 57.74,
+   "ret_3m": 3.1,
+   "ret_6m": 48.04,
+   "pct_from_high": 6.88,
+   "sector": "Consumer Services",
+   "market_cap_text": "876",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.3
+  },
+  {
+   "symbol": "APTECHT",
+   "isin": "INE266F01018",
+   "name": "Aptech Ltd",
+   "market_cap": 405.5,
+   "pe": 14.91,
+   "pb": 1.73,
+   "roe": 11.36,
+   "roce": 15.95,
+   "dividend_yield": 6.43,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 41.43,
+   "profit_cagr": 13.92,
+   "operating_margin": 8.22,
+   "return_1y": -25.77,
+   "ret_3m": -25.57,
+   "ret_6m": -36.46,
+   "pct_from_high": 45.66,
+   "sector": "Education",
+   "market_cap_text": "406",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": 27.18,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.92,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.4
+  },
+  {
+   "symbol": "CPEDU",
+   "isin": "INE0P6P01016",
+   "name": "Career Point Edutech Ltd",
+   "market_cap": 321.06,
+   "pe": 11.47,
+   "pb": 3.43,
+   "roe": 29.93,
+   "roce": 39.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.1,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 55.56,
+   "return_1y": -34.22,
+   "ret_3m": 0.71,
+   "ret_6m": 3.14,
+   "pct_from_high": 36.54,
+   "sector": "Consumer Services",
+   "market_cap_text": "321",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "ARIHANTACA",
+   "isin": "INE0NCC01015",
+   "name": "Arihant Academy Ltd",
+   "market_cap": 254.32,
+   "pe": 14.51,
+   "pb": 3.18,
+   "roe": 28.61,
+   "roce": 39.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 65.08,
+   "profit_cagr": 100.51,
+   "operating_margin": 18.21,
+   "return_1y": -11.58,
+   "ret_3m": -16.0,
+   "ret_6m": -10.45,
+   "pct_from_high": 24.32,
+   "sector": "Consumer Services",
+   "market_cap_text": "254",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.1
+  },
+  {
+   "symbol": "CLEDUCATE",
+   "isin": "INE201M01029",
+   "name": "CL Educate Ltd",
+   "market_cap": 215.05,
+   "pe": null,
+   "pb": 0.88,
+   "roe": -8.44,
+   "roce": 4.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.86,
+   "sales_cagr": 24.33,
+   "profit_cagr": 17.23,
+   "operating_margin": 5.52,
+   "return_1y": -52.55,
+   "ret_3m": -31.45,
+   "ret_6m": -22.99,
+   "pct_from_high": 54.99,
+   "sector": "Education",
+   "market_cap_text": "215",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": -18.79,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "ZEELEARN",
+   "isin": "INE565L01011",
+   "name": "Zee Learn Ltd",
+   "market_cap": 186.49,
+   "pe": 3.77,
+   "pb": 0.8,
+   "roe": 20.39,
+   "roce": 21.5,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.44,
+   "sales_cagr": 11.3,
+   "profit_cagr": null,
+   "operating_margin": 19.44,
+   "return_1y": -28.12,
+   "ret_3m": -15.81,
+   "ret_6m": -35.37,
+   "pct_from_high": 43.89,
+   "sector": "Education",
+   "market_cap_text": "186",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": 51.68,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 3.61,
+   "pe_stored_vs_ttm_pct": 4.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "540062",
+   "isin": "INE222U01010",
+   "name": "Golden Crest Education & Services Ltd",
+   "market_cap": 154.05,
+   "pe": 638.48,
+   "pb": 13.93,
+   "roe": 2.18,
+   "roce": 2.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.84,
+   "profit_cagr": 44.77,
+   "operating_margin": 49.91,
+   "return_1y": -9.07,
+   "ret_3m": null,
+   "ret_6m": -18.42,
+   "pct_from_high": 22.3,
+   "sector": "Consumer Services",
+   "market_cap_text": "154",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "FWSTC",
+   "isin": "INE0SQZ01015",
+   "name": "Flywings Simulator Training Centre Ltd",
+   "market_cap": 127.22,
+   "pe": 14.25,
+   "pb": 3.86,
+   "roe": 27.12,
+   "roce": 31.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.34,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 56.05,
+   "return_1y": -47.28,
+   "ret_3m": -26.68,
+   "ret_6m": -34.76,
+   "pct_from_high": 59.64,
+   "sector": "Consumer Services",
+   "market_cap_text": "127",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "COMPUSOFT",
+   "isin": "INE453B01029",
+   "name": "Compucom Software Ltd",
+   "market_cap": 98.67,
+   "pe": 33.95,
+   "pb": 0.7,
+   "roe": 2.04,
+   "roce": 3.99,
+   "dividend_yield": 2.0,
+   "debt_to_equity": 0.46,
+   "sales_cagr": 14.6,
+   "profit_cagr": 8.1,
+   "operating_margin": 4.17,
+   "return_1y": -22.42,
+   "ret_3m": -7.85,
+   "ret_6m": -6.13,
+   "pct_from_high": 30.34,
+   "sector": "Education",
+   "market_cap_text": "99",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "509026",
+   "isin": "INE117F01013",
+   "name": "Vjtf Eduservices Ltd",
+   "market_cap": 96.8,
+   "pe": null,
+   "pb": 0.88,
+   "roe": -0.13,
+   "roce": -0.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -27.06,
+   "profit_cagr": -44.94,
+   "operating_margin": -19.13,
+   "return_1y": -40.99,
+   "ret_3m": -25.24,
+   "ret_6m": -6.79,
+   "pct_from_high": 52.01,
+   "sector": "Consumer Services",
+   "market_cap_text": "97",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "508918",
+   "isin": "INE791H01011",
+   "name": "Ironwood Education Ltd",
+   "market_cap": 93.31,
+   "pe": 9.79,
+   "pb": 2.59,
+   "roe": 24.85,
+   "roce": 17.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.43,
+   "sales_cagr": 82.04,
+   "profit_cagr": null,
+   "operating_margin": 18.33,
+   "return_1y": -9.39,
+   "ret_3m": -5.4,
+   "ret_6m": -2.54,
+   "pct_from_high": 30.26,
+   "sector": "Consumer Services",
+   "market_cap_text": "93",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "MOXSH",
+   "isin": "INE0N6D01014",
+   "name": "Moxsh Overseas Educon Ltd",
+   "market_cap": 86.98,
+   "pe": 23.39,
+   "pb": 13.34,
+   "roe": 57.0,
+   "roce": 79.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.87,
+   "sales_cagr": 1.16,
+   "profit_cagr": 31.56,
+   "operating_margin": 39.52,
+   "return_1y": -1.19,
+   "ret_3m": 1.16,
+   "ret_6m": -19.69,
+   "pct_from_high": 34.61,
+   "sector": "Consumer Services",
+   "market_cap_text": "87",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "DRONE",
+   "isin": "INE0P7201019",
+   "name": "Drone Destination Ltd",
+   "market_cap": 77.36,
+   "pe": 69.89,
+   "pb": 1.29,
+   "roe": 1.83,
+   "roce": 7.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.56,
+   "sales_cagr": 42.66,
+   "profit_cagr": -22.97,
+   "operating_margin": 14.59,
+   "return_1y": -55.05,
+   "ret_3m": -5.86,
+   "ret_6m": -24.55,
+   "pct_from_high": 55.97,
+   "sector": "Consumer Services",
+   "market_cap_text": "77",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "543443",
+   "isin": "INE0E4I01027",
+   "name": "Ascensive Educare Ltd",
+   "market_cap": 73.36,
+   "pe": 40.0,
+   "pb": 4.2,
+   "roe": 10.9,
+   "roce": 23.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.54,
+   "sales_cagr": 52.62,
+   "profit_cagr": 45.37,
+   "operating_margin": 7.28,
+   "return_1y": -19.4,
+   "ret_3m": -5.33,
+   "ret_6m": -16.71,
+   "pct_from_high": 27.27,
+   "sector": "Consumer Services",
+   "market_cap_text": "73",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "LCCINFOTEC",
+   "isin": "INE938A01021",
+   "name": "LCC Infotech Ltd",
+   "market_cap": 59.18,
+   "pe": 45.88,
+   "pb": 1.0,
+   "roe": 2.9,
+   "roce": 3.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 8.45,
+   "profit_cagr": -19.88,
+   "operating_margin": 33.83,
+   "return_1y": -15.01,
+   "ret_3m": -0.57,
+   "ret_6m": -26.11,
+   "pct_from_high": 40.71,
+   "sector": "Education",
+   "market_cap_text": "59",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": 1.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 45.88,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "TREEHOUSE",
+   "isin": "INE040M01013",
+   "name": "Tree House Education & Accessories Ltd",
+   "market_cap": 28.89,
+   "pe": null,
+   "pb": 0.19,
+   "roe": -18.5,
+   "roce": -23.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -5.48,
+   "profit_cagr": -24.38,
+   "operating_margin": -1050.69,
+   "return_1y": -19.53,
+   "ret_3m": 16.44,
+   "ret_6m": -2.86,
+   "pct_from_high": 35.57,
+   "sector": "Education",
+   "market_cap_text": "29",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": -29.77,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "539761",
+   "isin": "INE427T01025",
+   "name": "Vantage Knowledge Academy Ltd",
+   "market_cap": 26.29,
+   "pe": null,
+   "pb": 0.68,
+   "roe": -1.01,
+   "roce": -0.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 38.12,
+   "profit_cagr": 12.82,
+   "operating_margin": -16.04,
+   "return_1y": -49.01,
+   "ret_3m": 1.32,
+   "ret_6m": -23.76,
+   "pct_from_high": 50.96,
+   "sector": "Consumer Services",
+   "market_cap_text": "26",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": -0.39,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "KEEPLEARN",
+   "isin": "INE055C01020",
+   "name": "DSJ Keep Learning Ltd",
+   "market_cap": 21.17,
+   "pe": null,
+   "pb": 4.09,
+   "roe": -39.63,
+   "roce": -38.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 112.99,
+   "profit_cagr": -25.01,
+   "operating_margin": -32.55,
+   "return_1y": -46.33,
+   "ret_3m": -25.27,
+   "ret_6m": -29.8,
+   "pct_from_high": 57.37,
+   "sector": "Education",
+   "market_cap_text": "21",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": -2.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "VIRTUALG",
+   "isin": "INE247C01023",
+   "name": "Virtual Global Education Ltd",
+   "market_cap": 21.16,
+   "pe": null,
+   "pb": 0.29,
+   "roe": -0.09,
+   "roce": -0.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -6.16,
+   "profit_cagr": null,
+   "operating_margin": -8.53,
+   "return_1y": null,
+   "ret_3m": -17.02,
+   "ret_6m": null,
+   "pct_from_high": 38.1,
+   "sector": "Consumer Services",
+   "market_cap_text": "21",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "542592",
+   "isin": "INE02PC01027",
+   "name": "Humming Bird Education Ltd",
+   "market_cap": 13.84,
+   "pe": 25.94,
+   "pb": 6.05,
+   "roe": 23.37,
+   "roce": 44.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 62.07,
+   "profit_cagr": null,
+   "operating_margin": 13.6,
+   "return_1y": 4.3,
+   "ret_3m": -12.35,
+   "ret_6m": -6.93,
+   "pct_from_high": 21.36,
+   "sector": "Consumer Services",
+   "market_cap_text": "14",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "EDUCOMP",
+   "isin": "INE216H01027",
+   "name": "Educomp Solutions Ltd",
+   "market_cap": 11.02,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 37.91,
+   "profit_cagr": -21.09,
+   "operating_margin": -510.44,
+   "return_1y": -30.0,
+   "ret_3m": 0.0,
+   "ret_6m": -7.14,
+   "pct_from_high": 27.42,
+   "sector": "Consumer Services",
+   "market_cap_text": "11",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "MTEDUCARE",
+   "isin": "INE472M01018",
+   "name": "MT Educare Ltd",
+   "market_cap": 9.89,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 36.97,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -13.63,
+   "profit_cagr": -36.47,
+   "operating_margin": 7.03,
+   "return_1y": -25.91,
+   "ret_3m": -21.43,
+   "ret_6m": -20.56,
+   "pct_from_high": 43.39,
+   "sector": "Consumer Services",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543289",
+   "isin": "INE04CO01018",
+   "name": "Kuberan Global Edu Solutions Ltd",
+   "market_cap": 8.29,
+   "pe": null,
+   "pb": 3.71,
+   "roe": -16.07,
+   "roce": -16.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -100.0,
+   "profit_cagr": null,
+   "operating_margin": -85.47,
+   "return_1y": -30.92,
+   "ret_3m": null,
+   "ret_6m": 26.12,
+   "pct_from_high": 28.09,
+   "sector": "Consumer Services",
+   "market_cap_text": "8",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "530093",
+   "isin": "INE715F01014",
+   "name": "Ace Edutrend Ltd",
+   "market_cap": 3.05,
+   "pe": null,
+   "pb": 0.38,
+   "roe": -0.53,
+   "roce": -0.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -100.0,
+   "profit_cagr": -11.87,
+   "operating_margin": -141.33,
+   "return_1y": -25.17,
+   "ret_3m": -23.8,
+   "ret_6m": -25.5,
+   "pct_from_high": 30.48,
+   "sector": "Consumer Services",
+   "market_cap_text": "3",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "540736",
+   "isin": null,
+   "name": "Siddharth Education Services Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": null,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Education",
+   "market_cap_text": null,
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "541401",
+   "isin": null,
+   "name": "Arihant Institute Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": 0.25,
+   "roce": 0.15,
+   "dividend_yield": null,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -36.25,
+   "profit_cagr": -22.45,
+   "operating_margin": 15.84,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Education",
+   "market_cap_text": null,
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Education",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SEIL",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "NIITMTS",
+   "name": "NIIT Learning Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    475.7,
+    499.7,
+    525.2,
+    565.1,
+    528.6
+   ],
+   "operating_profit": [
+    92.7,
+    96.5,
+    87.6,
+    93.0,
+    79.5
+   ],
+   "net_profit": [
+    47.0,
+    74.3,
+    77.1,
+    57.4,
+    37.3
+   ],
+   "other_income": [
+    8.3,
+    10.4,
+    4.1,
+    16.6,
+    5.8
+   ],
+   "total_income": [
+    484.0,
+    510.1,
+    529.4,
+    581.6,
+    534.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.1,
+   "revenue_qoq_pct": -6.5,
+   "net_profit_yoy_pct": -20.5,
+   "op_margin_pct": [
+    19.5,
+    19.3,
+    16.7,
+    16.5,
+    15.0
+   ],
+   "revenue_text": [
+    "476",
+    "500",
+    "525",
+    "565",
+    "529"
+   ],
+   "net_profit_text": [
+    "47",
+    "74",
+    "77",
+    "57",
+    "37"
+   ],
+   "other_income_text": [
+    "8",
+    "10",
+    "4",
+    "17",
+    "6"
+   ],
+   "total_income_text": [
+    "484",
+    "510",
+    "529",
+    "582",
+    "534"
+   ],
+   "total_income_yoy_pct": 10.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1377,
+    1554,
+    1653,
+    1952
+   ],
+   "net_profit_yearly": [
+    192,
+    213,
+    228,
+    248
+   ],
+   "operating_profit_yearly": [
+    null,
+    362,
+    355,
+    367
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    23.3,
+    21.5,
+    18.8
+   ],
+   "ttm_net_profit": 246.17,
+   "pe_ttm": 9.89
+  },
+  {
+   "symbol": "JKSHAH",
+   "name": "JKShah Commerce Education Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    30.9
+   ],
+   "operating_profit": [
+    13.1
+   ],
+   "net_profit": [
+    1.8
+   ],
+   "other_income": [
+    1.1
+   ],
+   "total_income": [
+    32.0
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [],
+   "net_profit_yearly": [
+    0
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NIITLTD",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "GLOBAL",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "VINSYS",
+   "name": "Vinsys IT Services India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    96,
+    172,
+    212,
+    268
+   ],
+   "net_profit_yearly": [
+    15,
+    23,
+    30,
+    30
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    40,
+    43
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    18.7,
+    15.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "APTECHT",
+   "name": "Aptech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    134.9,
+    137.1,
+    111.0,
+    133.8,
+    147.7
+   ],
+   "operating_profit": [
+    7.6,
+    13.6,
+    2.9,
+    9.1,
+    12.5
+   ],
+   "net_profit": [
+    6.5,
+    8.6,
+    1.8,
+    7.7,
+    9.2
+   ],
+   "other_income": [
+    4.2,
+    3.3,
+    3.9,
+    3.8,
+    3.9
+   ],
+   "total_income": [
+    139.1,
+    140.4,
+    115.0,
+    137.6,
+    151.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.5,
+   "revenue_qoq_pct": 10.4,
+   "net_profit_yoy_pct": 42.3,
+   "op_margin_pct": [
+    5.7,
+    9.9,
+    2.6,
+    6.8,
+    8.5
+   ],
+   "revenue_text": [
+    "135",
+    "137",
+    "111",
+    "134",
+    "148"
+   ],
+   "net_profit_text": [
+    "6",
+    "9",
+    "2",
+    "8",
+    "9"
+   ],
+   "other_income_text": [
+    "4",
+    "3",
+    "4",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "139",
+    "140",
+    "115",
+    "138",
+    "152"
+   ],
+   "total_income_yoy_pct": 9.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    226,
+    457,
+    437,
+    460,
+    503
+   ],
+   "net_profit_yearly": [
+    49,
+    68,
+    29,
+    19,
+    24
+   ],
+   "operating_profit_yearly": [
+    41,
+    76,
+    41,
+    29,
+    32
+   ],
+   "op_margin_yearly_pct": [
+    18.2,
+    16.6,
+    9.5,
+    6.3,
+    6.3
+   ],
+   "revenue_cagr_4y_pct": 22.2,
+   "ttm_net_profit": 27.18,
+   "pe_ttm": 14.92
+  },
+  {
+   "symbol": "CPEDU",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "ARIHANTACA",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "CLEDUCATE",
+   "name": "CL Educate Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    164.3,
+    120.5,
+    117.6,
+    127.5,
+    169.7
+   ],
+   "operating_profit": [
+    23.7,
+    3.3,
+    3.5,
+    17.4,
+    31.5
+   ],
+   "net_profit": [
+    5.2,
+    -16.9,
+    -10.3,
+    -1.5,
+    8.4
+   ],
+   "other_income": [
+    4.9,
+    5.3,
+    7.2,
+    4.6,
+    3.3
+   ],
+   "total_income": [
+    169.2,
+    125.7,
+    124.8,
+    132.1,
+    173.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.2,
+   "revenue_qoq_pct": 33.1,
+   "net_profit_yoy_pct": 61.8,
+   "op_margin_pct": [
+    14.4,
+    2.7,
+    2.9,
+    13.6,
+    18.6
+   ],
+   "revenue_text": [
+    "164",
+    "120",
+    "118",
+    "128",
+    "170"
+   ],
+   "net_profit_text": [
+    "5",
+    "−17",
+    "−10",
+    "−2",
+    "8"
+   ],
+   "other_income_text": [
+    "5",
+    "5",
+    "7",
+    "5",
+    "3"
+   ],
+   "total_income_text": [
+    "169",
+    "126",
+    "125",
+    "132",
+    "173"
+   ],
+   "total_income_yoy_pct": 2.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    207,
+    291,
+    319,
+    358,
+    548
+   ],
+   "net_profit_yearly": [
+    14,
+    23,
+    15,
+    -11,
+    -26
+   ],
+   "operating_profit_yearly": [
+    20,
+    26,
+    24,
+    22,
+    48
+   ],
+   "op_margin_yearly_pct": [
+    9.9,
+    8.8,
+    7.5,
+    6.2,
+    8.7
+   ],
+   "revenue_cagr_4y_pct": 27.5,
+   "ttm_net_profit": -18.79,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ZEELEARN",
+   "name": "Zee Learn Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    74.2,
+    79.7,
+    176.8,
+    93.3,
+    54.6
+   ],
+   "operating_profit": [
+    12.2,
+    8.7,
+    53.2,
+    32.6,
+    16.7
+   ],
+   "net_profit": [
+    -6.1,
+    -2.6,
+    45.4,
+    8.4,
+    -1.7
+   ],
+   "other_income": [
+    5.3,
+    3.9,
+    5.0,
+    3.9,
+    3.5
+   ],
+   "total_income": [
+    79.6,
+    83.5,
+    181.8,
+    97.2,
+    58.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -26.4,
+   "revenue_qoq_pct": -41.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    16.4,
+    11.0,
+    30.1,
+    34.9,
+    30.6
+   ],
+   "revenue_text": [
+    "74",
+    "80",
+    "177",
+    "93",
+    "55"
+   ],
+   "net_profit_text": [
+    "−6",
+    "−3",
+    "45",
+    "8",
+    "−2"
+   ],
+   "other_income_text": [
+    "5",
+    "4",
+    "5",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "80",
+    "84",
+    "182",
+    "97",
+    "58"
+   ],
+   "total_income_yoy_pct": -27.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    248,
+    324,
+    356,
+    372,
+    439
+   ],
+   "net_profit_yearly": [
+    -3,
+    -443,
+    163,
+    13,
+    39
+   ],
+   "operating_profit_yearly": [
+    47,
+    25,
+    96,
+    103,
+    104
+   ],
+   "op_margin_yearly_pct": [
+    19.1,
+    7.8,
+    27.1,
+    27.8,
+    23.7
+   ],
+   "revenue_cagr_4y_pct": 15.4,
+   "ttm_net_profit": 51.68,
+   "pe_ttm": 3.61
+  },
+  {
+   "symbol": "540062",
+   "name": "Golden Crest Education & Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    null,
+    0.2,
+    null,
+    0.1
+   ],
+   "operating_profit": [
+    0.0,
+    null,
+    0.1,
+    null,
+    0.0
+   ],
+   "net_profit": [
+    0.1,
+    null,
+    0.1,
+    null,
+    0.1
+   ],
+   "other_income": [
+    0.0,
+    null,
+    0.0,
+    null,
+    0.0
+   ],
+   "total_income": [
+    0.1,
+    null,
+    0.2,
+    null,
+    0.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.0,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": 0.0,
+   "op_margin_pct": [
+    44.4,
+    null,
+    68.8,
+    null,
+    44.4
+   ],
+   "revenue_text": [
+    "0",
+    null,
+    "0",
+    null,
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    null,
+    "0",
+    null,
+    "0"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    4.3,
+    17.6,
+    19.0,
+    48.5,
+    47.6
+   ],
+   "revenue_cagr_4y_pct": 16.2,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "blanked": [
+    {
+     "table": "quarterly pl",
+     "period": "Dec 2025",
+     "sameAs": "Sep 2025",
+     "reason": "Same figures as Sep 2025; being checked"
+    },
+    {
+     "table": "quarterly pl",
+     "period": "Jun 2026",
+     "sameAs": "Jun 2025",
+     "reason": "Same figures as Jun 2025; being checked"
+    }
+   ]
+  },
+  {
+   "symbol": "FWSTC",
+   "name": "Flywings Simulator Training Centre Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025"
+   ],
+   "revenue": [
+    4.2
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    1.4
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    25
+   ],
+   "net_profit_yearly": [
+    12
+   ],
+   "operating_profit_yearly": [
+    16
+   ],
+   "op_margin_yearly_pct": [
+    64.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "COMPUSOFT",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "509026",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "508918",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "MOXSH",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "DRONE",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "543443",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "LCCINFOTEC",
+   "name": "LCC Infotech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    null,
+    0.0,
+    null,
+    5.4
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.0,
+    -0.3,
+    -0.1,
+    2.3
+   ],
+   "net_profit": [
+    -0.1,
+    -0.0,
+    -0.3,
+    -0.1,
+    1.7
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    null,
+    null,
+    null,
+    null,
+    43.1
+   ],
+   "revenue_text": [
+    "0",
+    null,
+    "0",
+    null,
+    "5"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "−0",
+    "−0",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "5"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    -1,
+    -1,
+    -53,
+    -2,
+    0
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -1,
+    -2,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -60.3,
+    -41.9,
+    -96.0,
+    -352.8,
+    -1533.3
+   ],
+   "revenue_cagr_4y_pct": -59.9,
+   "ttm_net_profit": 1.29,
+   "pe_ttm": 45.88
+  },
+  {
+   "symbol": "TREEHOUSE",
+   "name": "Tree House Education & Accessories Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.1,
+    0.9,
+    0.6,
+    1.1,
+    0.8
+   ],
+   "operating_profit": [
+    -0.0,
+    -0.3,
+    -11.7,
+    -2.5,
+    -23.2
+   ],
+   "net_profit": [
+    -0.1,
+    -1.0,
+    -9.1,
+    -2.1,
+    -17.6
+   ],
+   "other_income": [
+    0.0,
+    -0.6,
+    0.8,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    1.1,
+    0.3,
+    1.4,
+    1.2,
+    0.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -21.7,
+   "revenue_qoq_pct": -27.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1.9,
+    -34.5,
+    -1887.1,
+    -220.0,
+    -2796.4
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−1",
+    "−9",
+    "−2",
+    "−18"
+   ],
+   "other_income_text": [
+    "0",
+    "−1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "0",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": -20.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6,
+    10,
+    8,
+    7,
+    4
+   ],
+   "net_profit_yearly": [
+    -27,
+    -45,
+    -4,
+    -17,
+    -10
+   ],
+   "operating_profit_yearly": [
+    -19,
+    -6,
+    0,
+    -3,
+    -12
+   ],
+   "op_margin_yearly_pct": [
+    -323.3,
+    -59.1,
+    2.8,
+    -46.1,
+    -293.7
+   ],
+   "revenue_cagr_4y_pct": -9.7,
+   "ttm_net_profit": -29.77,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539761",
+   "name": "Vantage Knowledge Academy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.5,
+    0.4,
+    0.1,
+    0.5,
+    0.1
+   ],
+   "operating_profit": [
+    0.2,
+    0.1,
+    -0.2,
+    0.2,
+    -0.0
+   ],
+   "net_profit": [
+    0.2,
+    0.1,
+    -0.6,
+    0.1,
+    -0.0
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    0.3,
+    0.0,
+    0.3
+   ],
+   "total_income": [
+    0.5,
+    0.5,
+    0.4,
+    0.5,
+    0.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -80.0,
+   "revenue_qoq_pct": -80.4,
+   "net_profit_yoy_pct": -100.0,
+   "op_margin_pct": [
+    53.3,
+    34.1,
+    -255.6,
+    34.8,
+    -0.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−1",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -17.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    2,
+    4,
+    3,
+    2
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    1,
+    2,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    13.5,
+    65.2,
+    35.2,
+    23.5,
+    32.5
+   ],
+   "revenue_cagr_4y_pct": 50.7,
+   "ttm_net_profit": -0.39,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KEEPLEARN",
+   "name": "DSJ Keep Learning Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.2,
+    1.4,
+    1.5,
+    2.1,
+    1.6
+   ],
+   "operating_profit": [
+    0.2,
+    -0.4,
+    -1.0,
+    0.2,
+    -0.8
+   ],
+   "net_profit": [
+    0.0,
+    -0.5,
+    -0.8,
+    0.1,
+    -0.9
+   ],
+   "other_income": [
+    0.0,
+    -0.0,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    2.2,
+    1.4,
+    1.5,
+    2.2,
+    1.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -30.5,
+   "revenue_qoq_pct": -26.5,
+   "net_profit_yoy_pct": -3200.0,
+   "op_margin_pct": [
+    8.1,
+    -26.9,
+    -65.3,
+    8.5,
+    -54.2
+   ],
+   "revenue_text": [
+    "2",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "net_profit_text": [
+    "0",
+    "−1",
+    "−1",
+    "0",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "−0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_yoy_pct": -29.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5,
+    6,
+    6,
+    10,
+    8
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    0,
+    0,
+    -1
+   ],
+   "operating_profit_yearly": [
+    1,
+    1,
+    1,
+    1,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    25.5,
+    13.7,
+    12.8,
+    6.9,
+    -9.6
+   ],
+   "revenue_cagr_4y_pct": 13.1,
+   "ttm_net_profit": -2.13,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VIRTUALG",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "542592",
+   "name": "Humming Bird Education Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2021"
+   ],
+   "revenue": [
+    0.6
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    0.0
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    2,
+    6,
+    6,
+    8
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -52.1,
+    5.3,
+    -1.3,
+    5.7,
+    5.4
+   ],
+   "revenue_cagr_4y_pct": 82.9,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "NIIT Learning Systems grew revenue 11% in Jul–Sep 2026 but profit fell 21%; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 29 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name NIIT Learning Systems Corporate training Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "NIIT Learning Systems grew revenue 11.1% to ₹529 Cr, but profit fell 20.6% to ₹37 Cr; it signed a large multi-year contract.",
+     "text": "29 Oct NIIT Learning Systems : revenue ₹529 Cr (+11.1%); operating profit ₹87 Cr; profit ₹37 Cr against ₹47 Cr. 29 Oct AI-enabled learning services were 17% of NIIT Learning's revenue, and a new multi-year contract raised its revenue visibility by 25%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that teach and train: corporate training, test preparation, schools, vocational courses and learning content.",
+     "text": "NIIT Learning Systems runs managed learning services i for large global companies. Aptech runs computer and animation courses; CL Educate and Career Point prepare students for entrance exams; Shanti Educational and Veranda run schools and courses. Online learning firm PhysicsWallah is classed under e-learning in FinLit."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 29 education companies; FinLit keeps them without a sub-industry. NIIT Learning, the largest, is checked against its reported results.",
+     "text": "Main listed education companies, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures NIIT Learning Systems ₹529 Cr, +11.1% ₹37 Cr, −20.6% Corporate training for global firms 29 Oct Aptech ₹148 Cr, +9.5% ₹9 Cr, +42.3% Computer and animation courses FinLit CL Educate ₹170 Cr, +3.2% ₹8 Cr, +61.9% Test preparation FinLit Career Point Edutech ₹19 Cr, +65.4% ₹9 Cr, +75.3% Test preparation FinLit Shanti Educational Initiatives ₹9 Cr, −23.6% ₹1 Cr, −62.2% Schools FinLit NIIT ₹98 Cr, −6.4% Loss ₹2 Cr Tech and skills training FinLit Sources: NIIT Learning Systems results, 29 Oct 2026, on NSE ; FinLit where marked. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "NIIT Learning's revenue rose 11.1% in Jul–Sep 2026, and AI-enabled services grew 22% on the quarter before.",
+     "text": "Measure Latest Period What it tells you NIIT Learning revenue ₹529 Cr (+11.1%) Jul–Sep 2026 Corporate training demand AI-enabled services 17% of revenue Jul–Sep 2026 +22% on Apr–Jun NIIT Learning revenue, Apr–Sep ₹1,094 Cr Apr–Sep 2026 Half-year Retail inflation (CPI) 6.09% Oct 2026 Family budgets for fees Services exports $256.8 billion (+9.7%) Apr–Oct 2026 Training sold abroad Sources: NIIT Learning Systems; MoSPI ; RBI."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Education firms earn fees per student or per contract; managed learning services i bring long, steady contracts, while test preparation depends on enrolments.",
+     "text": "Contracts. Multi-year corporate training deals. Fees. Per student, per course or per year. Centres. Classrooms and franchises cost rent. Content. Courses and AI tools used many times."
+    },
+    {
+     "key": "read",
+     "title": "How to read an education company",
+     "lead": "Read enrolments or contract wins, revenue per student, margins and acquisitions first.",
+     "text": "Check What it tells you Enrolments or contracts Demand Revenue per student Pricing Operating margin Centre costs Acquisitions Bought growth Cash Fees paid in advance"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will NIIT Learning's margins recover? Revenue grew 11.1% but profit fell 20.6% as it absorbed an acquisition.",
+     "text": "Supporting Pressuring Large new contract Acquisition costs AI services growing Clients cutting training budgets Revenue visibility +25% Currency What would answer it: NIIT Learning's operating margin in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "NIIT Learning grew 11%: corporate training, AI skills, entrance exams and school enrolment drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Corporate training Global firms Revenue +11.1% AI skills New courses 17% of NIIT Learning revenue Entrance exams Test preparation Steady Schools Fees Inflation 6.09%"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "NIIT Learning expects its acquisition to lift margins back toward 20% over time.",
+     "text": "Company What management said When NIIT Learning Systems Integration to support a return toward 20% operating margins over time; the acquired business to add to margins in four to six quarters. Results call, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Education and skills policy, exam rules and university regulation shape this group.",
+     "text": "Rule What it does Source Education School and higher education policy. Ministry of Education Universities Higher education rules. UGC Skills Vocational training programmes. Ministry of Skill Development Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weaker enrolments, corporate training cuts and exam rule changes would show first.",
+     "text": "Risk The number that would show it early Enrolments Revenue Training budgets Contracts Exam rules Test preparation demand Acquisitions Margins"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget, with education spending, on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did NIIT Learning do in Jul–Sep 2026? Revenue +11.1% to ₹529 Cr; profit −20.6% to ₹37 Cr. Why does FinLit show no totals here? FinLit has not yet assigned listed companies to this sub-industry. What are managed learning services? Running a company's staff training under a long contract."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Education Ministry of Skill Development NIIT Learning Systems results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

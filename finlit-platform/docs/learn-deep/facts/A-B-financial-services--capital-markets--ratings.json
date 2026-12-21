@@ -1,0 +1,306 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--ratings",
+ "industry": "Capital Markets",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:26:18+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Ratings",
+  "column": "basic_industry",
+  "value": "Ratings",
+  "industry": "Capital Markets",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "No shareholding filing of these companies is in FinLit's data yet.",
+  "source": "https://finlitventures.com/api/industry-facts/ownership?level=sub&name=Ratings"
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Financial Services": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 24332.0,
+      "equityHoldingsCr": 2402492.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 40216.0,
+      "equityHoldingsCr": 2389078.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 43102.0,
+      "equityHoldingsCr": 2262071.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -883.0,
+      "equityHoldingsCr": 1962000.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -8634.0,
+      "equityHoldingsCr": 2035663.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -6943.0,
+      "equityHoldingsCr": 2001020.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 91190.0,
+    "netCrSumText": "91,190",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 3,
+    "soldIn": 3,
+    "holdingsCrLatest": 2402492.0,
+    "holdingsChangeCr": 401472.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Financial Services sector, of which Ratings is a part; never quote them as Ratings's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-financial-services--capital-markets--ratings.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 2,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 9357,
+  "total_value_text": "9,357",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 23.7,
+  "median_pb": 4.3,
+  "median_roe": 18.0,
+  "median_roce": 23.6,
+  "median_operating_margin": 41.5,
+  "median_sales_cagr": 14.3,
+  "median_profit_cagr": 15.6,
+  "median_return_1y": -10.1,
+  "median_dividend_yield": 1.9,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 1,
+  "fell_1y": 1,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 2,
+  "pe_stored_differs": []
+ },
+ "companies": [
+  {
+   "symbol": "CARERATING",
+   "isin": "INE752H01013",
+   "name": "Care Ratings Ltd",
+   "market_cap": 5058.09,
+   "pe": 25.79,
+   "pb": 4.96,
+   "roe": 19.24,
+   "roce": 25.02,
+   "dividend_yield": 1.43,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 13.75,
+   "profit_cagr": 13.84,
+   "operating_margin": 45.72,
+   "return_1y": 7.27,
+   "ret_3m": -0.76,
+   "ret_6m": 0.8,
+   "pct_from_high": 8.53,
+   "sector": "Ratings",
+   "market_cap_text": "5,058",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Ratings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 54.1
+  },
+  {
+   "symbol": "ICRA",
+   "isin": "INE725G01011",
+   "name": "ICRA Ltd",
+   "market_cap": 4298.85,
+   "pe": 21.69,
+   "pb": 3.64,
+   "roe": 16.77,
+   "roce": 22.21,
+   "dividend_yield": 2.36,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.77,
+   "profit_cagr": 17.32,
+   "operating_margin": 37.26,
+   "return_1y": -27.54,
+   "ret_3m": -1.77,
+   "ret_6m": -14.55,
+   "pct_from_high": 31.43,
+   "sector": "Ratings",
+   "market_cap_text": "4,299",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Ratings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 45.9
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "CARERATING",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "ICRA",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "ICRA's revenue rose 30% and CARE's 20% in Jul–Sep 2026 as bond issues picked up; FinLit has not yet assigned companies here.",
+     "text": "Listed companies 2 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name ICRA Credit ratings Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "ICRA's revenue rose 30.2% and CARE Ratings' 20.4%; CARE's profit rose 26.8% and it paid a ₹10 interim dividend.",
+     "text": "29 Oct ICRA : revenue ₹177.9 Cr (+30.2%), including Fintellix, bought in Oct 2025; profit ₹52.4 Cr (+9.2%). 29 Oct CARE Ratings : revenue ₹164.1 Cr (+20.4%); profit ₹71.9 Cr (+26.8%); interim dividend ₹10 a share."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Agencies registered with SEBI that grade the credit risk of bonds, loans and companies.",
+     "text": "A credit rating i tells lenders and investors how safe a debt is. Companies pay for ratings when they issue bonds, commercial paper or take large bank loans, so revenue follows borrowing activity. ICRA and CARE Ratings are listed; CRISIL, the largest agency, is classed by FinLit under other financial services. Agencies also earn from research, analytics and advisory work."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 2 rating companies; FinLit keeps them without a sub-industry. Both ICRA and CARE Ratings are checked against their reported results.",
+     "text": "Listed rating agencies, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures ICRA ₹177.9 Cr, +30.2% ₹52.4 Cr, +9.2% Ratings, analytics 29 Oct CARE Ratings ₹164.1 Cr, +20.4% ₹71.9 Cr, +26.8% Ratings, analytics 29 Oct Sources: company results, 29 Oct 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Ratings revenue follows bond issues and bank loans; ICRA's rating revenue rose 15.2% in Jul–Sep 2026.",
+     "text": "Measure Latest Period What it tells you ICRA revenue ₹177.9 Cr (+30.2%) Jul–Sep 2026 Includes an acquisition ICRA rating revenue +15.2% Jul–Sep 2026 Core ratings CARE revenue ₹164.1 Cr (+20.4%) Jul–Sep 2026 Ratings demand ICRA operating profit ₹65.8 Cr (+35.5%) Jul–Sep 2026 Margins Retail inflation (CPI) 6.09% Oct 2026 Rates outlook Sources: company results; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Agencies charge a fee for each new credit rating i and a yearly fee to keep it under watch; analytics and research add steadier income.",
+     "text": "New ratings. Fees on new bonds and loans. Surveillance. Yearly fees to monitor ratings. Analytics. Software and research for banks. Costs. Mostly analysts' salaries."
+    },
+    {
+     "key": "read",
+     "title": "How to read a rating agency",
+     "lead": "Read rating revenue growth, the split between new and surveillance fees, margins and cash first.",
+     "text": "Check What it tells you Rating revenue Borrowing activity Non-rating revenue Diversification Operating margin Cost control Cash Dividends Regulatory action Reputation"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will bond issues keep rising? ICRA said bond issues were strong in Jul–Sep 2026 as yields were expected to rise.",
+     "text": "Supporting Pressuring Bond issues up Fee pressure Bank loans growing Regulatory scrutiny Analytics growth Acquisition costs What would answer it: rating revenue in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "ICRA grew 30% and CARE 20%: bond issues, bank lending, analytics and rates drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Bond issues Corporate borrowing Strong in Jul–Sep Bank lending Loan ratings Growing Analytics Research and software ICRA added Fintellix Interest rates Borrowing costs CPI 6.09%"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Neither agency gave numeric guidance; CARE declared a ₹10 interim dividend.",
+     "text": "Company What management said When ICRA Rating revenue +15.2%; strong bond issues; no numeric guidance. Results call, 4 Nov 2026 CARE Ratings Interim dividend ₹10 a share; no numeric guidance. Results, 29 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "SEBI regulates rating agencies; RBI rules on bank capital decide which loans need ratings.",
+     "text": "Rule What it does Source Regulation Rating agency rules. SEBI Banks External ratings for bank capital. RBI Prices Monthly CPI. MoSPI Budget Government borrowing plans. Union Budget"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Fewer bond issues, fee pressure and regulatory action would show first.",
+     "text": "Risk The number that would show it early Bond issues Revenue Fee pressure Margins Regulatory action Reputation Interest rates Borrowing"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget, with government borrowing plans, on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did ICRA do in Jul–Sep 2026? Revenue +30.2% to ₹177.9 Cr; profit +9.2% to ₹52.4 Cr. How did CARE Ratings do? Revenue +20.4% to ₹164.1 Cr; profit +26.8% to ₹71.9 Cr. What is a credit rating? An opinion on whether a borrower will repay on time."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "SEBI RBI ICRA and CARE Ratings results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

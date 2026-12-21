@@ -1,0 +1,343 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-manufacturing--railway-wagons",
+ "industry": "Industrial Manufacturing",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:13:18+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Railway Wagons",
+  "column": "basic_industry",
+  "value": "Railway Wagons",
+  "industry": "Industrial Manufacturing",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "No shareholding filing of these companies is in FinLit's data yet.",
+  "source": "https://finlitventures.com/api/industry-facts/ownership?level=sub&name=Railway%20Wagons"
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Capital Goods": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -857.0,
+      "equityHoldingsCr": 456974.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": -2970.0,
+      "equityHoldingsCr": 459468.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": -3781.0,
+      "equityHoldingsCr": 470287.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -825.0,
+      "equityHoldingsCr": 449447.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -3886.0,
+      "equityHoldingsCr": 476822.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -1353.0,
+      "equityHoldingsCr": 487700.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -13672.0,
+    "netCrSumText": "−13,672",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 0,
+    "soldIn": 6,
+    "holdingsCrLatest": 456974.0,
+    "holdingsChangeCr": -30726.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Capital Goods sector, of which Railway Wagons is a part; never quote them as Railway Wagons's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-capital-goods--industrial-manufacturing--railway-wagons.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 3,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 18792,
+  "total_value_text": "18,792",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 44.0,
+  "median_pb": 2.8,
+  "median_roe": 8.4,
+  "median_roce": 11.9,
+  "median_operating_margin": 11.2,
+  "median_sales_cagr": 21.1,
+  "median_profit_cagr": 29.3,
+  "median_return_1y": -20.2,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.5,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 0,
+  "fell_1y": 3,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": []
+ },
+ "companies": [
+  {
+   "symbol": "TITAGARH",
+   "isin": "INE615H01020",
+   "name": "Titagarh Rail Systems Ltd",
+   "market_cap": 9469.59,
+   "pe": 44.0,
+   "pb": 3.72,
+   "roe": 8.45,
+   "roce": 11.92,
+   "dividend_yield": 0.14,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 15.94,
+   "profit_cagr": null,
+   "operating_margin": 11.21,
+   "return_1y": -8.96,
+   "ret_3m": -16.06,
+   "ret_6m": -24.6,
+   "pct_from_high": 27.51,
+   "sector": "Railway Wagons",
+   "market_cap_text": "9,470",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Manufacturing",
+   "nse_industry": "Industrial Manufacturing",
+   "basic_industry": "Railway Wagons",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 50.4
+  },
+  {
+   "symbol": "JWL",
+   "isin": "INE209L01016",
+   "name": "Jupiter Wagons Ltd",
+   "market_cap": 8545.27,
+   "pe": 51.14,
+   "pb": 2.81,
+   "roe": 5.51,
+   "roce": 6.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.52,
+   "sales_cagr": 25.42,
+   "profit_cagr": 36.22,
+   "operating_margin": 10.29,
+   "return_1y": -21.36,
+   "ret_3m": -13.05,
+   "ret_6m": -28.33,
+   "pct_from_high": 44.18,
+   "sector": "Railway Wagons",
+   "market_cap_text": "8,545",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Manufacturing",
+   "nse_industry": "Industrial Manufacturing",
+   "basic_industry": "Railway Wagons",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 45.5
+  },
+  {
+   "symbol": "ORIRAIL",
+   "isin": "INE457G01029",
+   "name": "Oriental Rail Infrastructure Ltd",
+   "market_cap": 777.08,
+   "pe": 15.0,
+   "pb": 1.74,
+   "roe": 11.62,
+   "roce": 20.04,
+   "dividend_yield": 0.09,
+   "debt_to_equity": 0.69,
+   "sales_cagr": 21.1,
+   "profit_cagr": 22.33,
+   "operating_margin": 14.87,
+   "return_1y": -20.18,
+   "ret_3m": -3.3,
+   "ret_6m": -16.81,
+   "pct_from_high": 34.62,
+   "sector": "Capital Goods",
+   "market_cap_text": "777",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Manufacturing",
+   "nse_industry": "Industrial Manufacturing",
+   "basic_industry": "Railway Wagons",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "TITAGARH",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "JWL",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "ORIRAIL",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Titagarh's profit rose 71% and Texmaco's 74% in Jul–Sep 2026 while revenue was flat or lower; FinLit has not yet assigned companies here.",
+     "text": "Listed companies 3 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Titagarh Rail Systems Wagons and metro coaches Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Railway freight loading hit an October record of 145 million tonnes; wagon makers earned more but sold less than a year ago.",
+     "text": "10 Nov Titagarh Rail Systems : revenue ₹793 Cr (−0.8%); profit ₹63.2 Cr against ₹36.9 Cr; order book i about ₹28,600 Cr. 5 Nov Texmaco Rail : revenue ₹868 Cr (−31%); profit ₹111 Cr against ₹63.9 Cr. 4 Nov Indian Railways loaded 145.07 million tonnes of freight in October 2026, +8.3%, an October record. AIR"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that build freight wagons, passenger coaches, metro cars and parts such as wheels and brakes.",
+     "text": "Titagarh, Texmaco and Jupiter Wagons build wagons for Indian Railways and private owners; Titagarh also makes metro and Vande Bharat coaches. Orders come in large tenders, so the order book i matters more than one quarter. Wheelset shortages held back wagon output in FY26."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 3 railway wagon makers; FinLit keeps them without a sub-industry. All three are checked against their reported results.",
+     "text": "Listed railway wagon makers, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Titagarh Rail Systems ₹793 Cr, −0.8% ₹63.2 Cr, +71% Wagons, metro and Vande Bharat coaches 10 Nov Texmaco Rail & Engineering ₹868 Cr, −31% ₹111 Cr, +74% Wagons, rail infrastructure 5 Nov Jupiter Wagons ₹772 Cr, −1.7% ₹46.2 Cr, +1.8% Wagons, components, battery storage Nov Sources: company results, Nov 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Freight loading rose 8.3% in October 2026 to a record 145 million tonnes; wagon order books stay large.",
+     "text": "Measure Latest Period What it tells you Railway freight loading 145.07 million tonnes (+8.3%) Oct 2026 Wagon demand Freight loading 978.78 million tonnes (+4.7%) Apr–Oct 2026 Year so far Titagarh order book About ₹28,600 Cr Sep 2026 Revenue to come Jupiter wagon order book About ₹3,600 Cr Sep 2026 Close to 10,000 wagons Capital goods output (IIP) +22.5% Oct 2026 Equipment Sources: Ministry of Railways (AIR) ; company results; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Wagon makers earn on fixed-price tenders; steel and wheel costs and how fast they build decide margins, and the order book i sets future revenue.",
+     "text": "Railway tenders. Large orders at fixed prices. Private wagons. Leasing companies and industry. Inputs. Steel and wheelsets. Passenger coaches. Metro and Vande Bharat."
+    },
+    {
+     "key": "read",
+     "title": "How to read a wagon maker",
+     "lead": "Read the order book, wagons delivered, margins and input supply first.",
+     "text": "Check What it tells you Order book i Revenue to come Wagons delivered Execution Margins Steel and pricing Wheel supply Production limits Working capital Payment timing"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will output pick up? Revenue was flat or lower for all three, though profits rose for Titagarh and Texmaco.",
+     "text": "Supporting Pressuring Record freight loading Revenue flat or lower Large order books Wheel supply Metro and Vande Bharat Tender timing What would answer it: wagon deliveries in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Freight hit an October record: railway capex, private wagons, inputs and passenger coaches drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Railway capex Wagon tenders Orders Private wagons Leasing and industry Growing Inputs Steel, wheels Wheel supply Passenger coaches Metro, Vande Bharat Titagarh"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Titagarh expects its first Vande Bharat train late in Jan–Mar 2027; Jupiter's wagon order book is close to 10,000 wagons.",
+     "text": "Company What management said When Titagarh Rail Systems Order book about ₹28,600 Cr; first Vande Bharat train ready late in Jan–Mar 2027. Results call, 10 Nov 2026 Jupiter Wagons Wagon order book about ₹3,600 Cr, close to 10,000 wagons; battery storage orders over ₹500 Cr. Results call, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Railway capex, wagon tenders and private wagon schemes drive orders.",
+     "text": "Rule What it does Source Railways Freight and tenders. Ministry of Railways Budget Railway capex. Union Budget Output Capital goods. MoSPI Steel Core industries. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower tenders, wheel shortages and steel prices would show first.",
+     "text": "Risk The number that would show it early Tenders Orders Wheel supply Output Steel Margins Execution Revenue"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: freight loading for December in early January; Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "Early Jan 2027 Railway freight loading for December · Ministry of Railways Freight demand. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Titagarh do in Jul–Sep 2026? Revenue −0.8% to ₹793 Cr; profit ₹63.2 Cr against ₹36.9 Cr. How much freight did railways carry in October 2026? 145.07 million tonnes, +8.3%, an October record. What is an order book? Contracts won but not yet delivered."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Railways Freight loading, Oct 2026 (AIR) Titagarh, Texmaco and Jupiter Wagons results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

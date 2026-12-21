@@ -1,0 +1,713 @@
+{
+ "doc_id": "A-B-consumer-services--retailing--pharmacy-retail",
+ "industry": "Retailing",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:14:33+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Pharmacy Retail",
+  "column": "basic_industry",
+  "value": "Pharmacy Retail",
+  "industry": "Retailing",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Pharmacy Retail",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-19",
+  "companies": [
+   {
+    "symbol": "ENTERO",
+    "name": "Entero Healthcare Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 52.4,
+      "to": 52.4,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 4.37,
+      "to": 5.77,
+      "change": 1.4
+     },
+     "dii": {
+      "from": 15.48,
+      "to": 21.16,
+      "change": 5.68
+     },
+     "public": {
+      "from": 27.75,
+      "to": 20.67,
+      "change": -7.08
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "MEDPLUS",
+    "name": "Medplus Health Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 60.74,
+      "to": 74.09,
+      "change": 13.35
+     }
+    }
+   },
+   {
+    "symbol": "VIJAYPD",
+    "name": "Vijaypd Ceutical Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 1,
+    "rose": 1,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 1.4,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 1,
+    "rose": 1,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 5.68,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 1,
+    "rose": 0,
+    "fell": 1,
+    "held": 0,
+    "medianChange": -7.08,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 2,
+    "rose": 1,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 6.67,
+    "noData": 1,
+    "withPledge": 1,
+    "ofWithFigures": 2,
+    "medianPledgeAmongPledged": 74.09,
+    "largest": [
+     {
+      "symbol": "MEDPLUS",
+      "name": "Medplus Health Services Ltd",
+      "pledgedPctOfPromoterShares": 74.09
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 52.4,
+    "to": 52.4,
+    "change": 0.0,
+    "companies": 1
+   },
+   "fii": {
+    "from": 4.37,
+    "to": 5.77,
+    "change": 1.4,
+    "companies": 1
+   },
+   "dii": {
+    "from": 15.48,
+    "to": 21.16,
+    "change": 5.68,
+    "companies": 1
+   },
+   "public": {
+    "from": 27.75,
+    "to": 20.67,
+    "change": -7.08,
+    "companies": 1
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Consumer Services": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 8587.0,
+      "equityHoldingsCr": 349194.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 6489.0,
+      "equityHoldingsCr": 330829.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 6519.0,
+      "equityHoldingsCr": 316296.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -662.0,
+      "equityHoldingsCr": 289957.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -1931.0,
+      "equityHoldingsCr": 287273.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 1911.0,
+      "equityHoldingsCr": 289584.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 20913.0,
+    "netCrSumText": "20,913",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 4,
+    "soldIn": 2,
+    "holdingsCrLatest": 349194.0,
+    "holdingsChangeCr": 59610.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Consumer Services sector, of which Pharmacy Retail is a part; never quote them as Pharmacy Retail's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-consumer-services--retailing--pharmacy-retail.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 3,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 15068,
+  "total_value_text": "15,068",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 40.1,
+  "median_pb": 3.7,
+  "median_roe": 9.5,
+  "median_roce": 14.2,
+  "median_operating_margin": 5.2,
+  "median_sales_cagr": 22.9,
+  "median_profit_cagr": 47.3,
+  "median_return_1y": 67.8,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.5,
+  "median_pe_ttm": 54.0,
+  "with_pe_ttm": 1,
+  "rose_1y": 2,
+  "fell_1y": 1,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    1571.0,
+    1706.5,
+    1909.9,
+    1940.5,
+    2087.1
+   ],
+   "net_profit": [
+    31.6,
+    27.6,
+    28.0,
+    38.2,
+    45.5
+   ],
+   "revenue_text": [
+    "1,571",
+    "1,706",
+    "1,910",
+    "1,940",
+    "2,087"
+   ],
+   "net_profit_text": [
+    "32",
+    "28",
+    "28",
+    "38",
+    "46"
+   ],
+   "revenue_yoy_pct": 32.9,
+   "revenue_qoq_pct": 7.6,
+   "net_profit_yoy_pct": 44.0,
+   "net_profit_qoq_pct": 19.1,
+   "op_margin_pct": [
+    4.0,
+    4.0,
+    4.5,
+    5.0,
+    5.3
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ENTERO",
+   "isin": "INE010601016",
+   "name": "Entero Healthcare Solutions Ltd",
+   "market_cap": 7529.5,
+   "pe": 53.68,
+   "pb": 4.2,
+   "roe": 7.82,
+   "roce": 14.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.45,
+   "sales_cagr": 29.63,
+   "profit_cagr": 71.51,
+   "operating_margin": 4.27,
+   "return_1y": 76.19,
+   "ret_3m": -0.73,
+   "ret_6m": 55.55,
+   "pct_from_high": 18.88,
+   "sector": "Consumer Services",
+   "market_cap_text": "7,530",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Pharmacy Retail",
+   "ttm_net_profit": 139.34,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 54.04,
+   "pe_stored_vs_ttm_pct": -0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 50.0
+  },
+  {
+   "symbol": "MEDPLUS",
+   "isin": "INE804L01022",
+   "name": "Medplus Health Services Ltd",
+   "market_cap": 7393.84,
+   "pe": 36.13,
+   "pb": 3.69,
+   "roe": 10.2,
+   "roce": 11.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.21,
+   "profit_cagr": 23.05,
+   "operating_margin": 5.22,
+   "return_1y": -22.22,
+   "ret_3m": -4.11,
+   "ret_6m": -25.66,
+   "pct_from_high": 39.68,
+   "sector": "Pharmacy Retail",
+   "market_cap_text": "7,394",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Pharmacy Retail",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 49.1
+  },
+  {
+   "symbol": "VIJAYPD",
+   "isin": "INE0WL901019",
+   "name": "Vijaypd Ceutical Ltd",
+   "market_cap": 144.71,
+   "pe": 40.12,
+   "pb": 2.76,
+   "roe": 9.53,
+   "roce": 14.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.7,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 5.97,
+   "return_1y": 67.78,
+   "ret_3m": 16.15,
+   "ret_6m": -5.98,
+   "pct_from_high": 35.28,
+   "sector": "Consumer Services",
+   "market_cap_text": "145",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Pharmacy Retail",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ENTERO",
+   "name": "Entero Healthcare Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1571.0,
+    1706.5,
+    1909.9,
+    1940.5,
+    2087.1
+   ],
+   "operating_profit": [
+    62.1,
+    67.8,
+    86.0,
+    97.0,
+    110.7
+   ],
+   "net_profit": [
+    31.6,
+    27.6,
+    28.0,
+    38.2,
+    45.5
+   ],
+   "other_income": [
+    4.8,
+    4.6,
+    4.0,
+    3.0,
+    4.0
+   ],
+   "total_income": [
+    1575.7,
+    1711.1,
+    1913.9,
+    1943.5,
+    2091.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 32.9,
+   "revenue_qoq_pct": 7.6,
+   "net_profit_yoy_pct": 44.1,
+   "op_margin_pct": [
+    4.0,
+    4.0,
+    4.5,
+    5.0,
+    5.3
+   ],
+   "revenue_text": [
+    "1,571",
+    "1,707",
+    "1,910",
+    "1,940",
+    "2,087"
+   ],
+   "net_profit_text": [
+    "32",
+    "28",
+    "28",
+    "38",
+    "46"
+   ],
+   "other_income_text": [
+    "5",
+    "5",
+    "4",
+    "3",
+    "4"
+   ],
+   "total_income_text": [
+    "1,576",
+    "1,711",
+    "1,914",
+    "1,944",
+    "2,091"
+   ],
+   "total_income_yoy_pct": 32.7,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3922,
+    5096,
+    6591
+   ],
+   "net_profit_yearly": [
+    39,
+    95,
+    115
+   ],
+   "operating_profit_yearly": [
+    112,
+    172,
+    266
+   ],
+   "op_margin_yearly_pct": [
+    2.9,
+    3.4,
+    4.0
+   ],
+   "ttm_net_profit": 139.34,
+   "pe_ttm": 54.04
+  },
+  {
+   "symbol": "MEDPLUS",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "VIJAYPD",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "MedPlus's revenue rose 21.3% in Jul–Sep 2026 while profit was flat; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 3 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name MedPlus Pharmacy chain Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "MedPlus grew revenue 21.3% to ₹2,037 Cr, but profit rose only 1% to ₹56 Cr as costs grew faster.",
+     "text": "27 Oct MedPlus Health Services : revenue ₹2,037 Cr (+21.3%); profit ₹56.1 Cr against ₹55.5 Cr. Oct Retail inflation was 6.09% in October 2026. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Chains of medicine stores that sell prescription drugs, over-the-counter products and health items, in stores and online.",
+     "text": "MedPlus runs pharmacies across South and West India and sells a growing share of private-label i medicines. Most Indian pharmacies are still single-owner shops, so chains grow by opening stores and taking share. Drug prices are partly controlled by the government, which caps margins on some medicines."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 3 pharmacy retail companies; FinLit keeps them without a sub-industry. MedPlus, the largest, is checked against its reported results.",
+     "text": "Main listed pharmacy chain, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures MedPlus Health Services ₹2,037 Cr, +21.3% ₹56.1 Cr, +1.0% Pharmacy chain, private label 27 Oct Source: MedPlus results, 27 Oct 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "MedPlus's revenue rose 21.3% in Jul–Sep 2026 as it opened stores; it plans 800 net new stores in FY27, including franchises.",
+     "text": "Measure Latest Period What it tells you MedPlus revenue ₹2,037 Cr (+21.3%) Jul–Sep 2026 Store growth MedPlus profit ₹56.1 Cr (+1.0%) Jul–Sep 2026 Costs rose faster Store plan 800 net new stores FY27 Including franchises Retail inflation (CPI) 6.09% Oct 2026 Prices Sources: MedPlus; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Pharmacy chains earn a trade margin on each medicine; private-label i products earn more, and new stores take time to break even.",
+     "text": "Trade margin. The gap between purchase and selling price. Private label. Own-brand products with higher margins. Discounts. Chains give discounts to win customers. New stores. Rent and staff costs come before sales."
+    },
+    {
+     "key": "read",
+     "title": "How to read a pharmacy chain",
+     "lead": "Read store additions, sales per store, private-label share and margins first.",
+     "text": "Check What it tells you Store additions Growth Sales per store Store quality Private-label i share Margins Operating margin Cost control Discounts Competition"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can MedPlus turn faster sales into profit? Revenue rose 21.3% but profit only 1% in Jul–Sep 2026.",
+     "text": "Supporting Pressuring Revenue +21.3% Profit +1% 800 new stores planned New stores lose money at first Private label Online discounts What would answer it: MedPlus's margins in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue grew 21%: store openings, private label, price caps and competition drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Store openings New locations 800 planned in FY27 Private label i Own brands Margins Price caps Government control Margins Competition Online pharmacies Discounts"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "MedPlus plans 800 net new stores in FY27, including franchises.",
+     "text": "Company What management said When MedPlus Health Services 800 net new stores in FY27, including franchises. Results call, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Drug price caps, pharmacy licensing and online pharmacy rules shape chains.",
+     "text": "Rule What it does Source Drug prices Price caps on essential medicines. NPPA Licensing Drug sale licences. CDSCO Tax GST on medicines. GST rates (PIB) Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Price caps, discount wars and slow new stores would show first.",
+     "text": "Risk The number that would show it early Price caps Margins Online discounts Share New stores Losses Staff costs Margins"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did MedPlus do in Jul–Sep 2026? Revenue +21.3% to ₹2,037 Cr; profit +1% to ₹56 Cr. What is private label? Products sold under the retailer's own brand. Who caps medicine prices? The NPPA, for medicines on the essential list."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "NPPA CDSCO MedPlus results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}
