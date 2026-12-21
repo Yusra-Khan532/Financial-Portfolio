@@ -93,7 +93,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 87 | odd | `A-B-fast-moving-consumer-goods--food-products--packaged-foods` | Packaged Foods | sub | 55 | 4,27,401 | deep |
 | 88 | even | `A-B-financial-services--finance--investment-company` | Investment Company | sub | 69 | 4,18,782 |  |
 | 89 | odd | `A-B-financial-services--capital-markets--stockbroking-allied` | Stockbroking & Allied | sub | 44 | 4,17,200 | deep |
-| 90 | even | `A-B-metals-mining--non-ferrous-metals--aluminium` | Aluminium | sub | 20 | 4,10,407 |  |
+| 90 | even | `A-B-metals-mining--non-ferrous-metals--aluminium` | Aluminium | sub | 20 | 4,10,407 | deep |
 | 91 | odd | `A-I-oil-gas-consumable-fuels--oil` | Oil | industry | 23 | 4,05,378 | deep |
 | 92 | even | `A-I-fast-moving-consumer-goods--beverages` | Beverages | industry | 35 | 3,94,761 |  |
 | 93 | odd | `A-B-financial-services--finance--financial-institution` | Financial Institution | sub | 9 | 3,63,116 | deep |

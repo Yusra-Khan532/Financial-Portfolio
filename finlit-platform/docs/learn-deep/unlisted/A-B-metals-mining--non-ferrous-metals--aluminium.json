@@ -1,0 +1,258 @@
+{
+ "doc_id": "A-B-metals-mining--non-ferrous-metals--aluminium",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "balco",
+   "name": "Bharat Aluminium Company Limited",
+   "cin": null,
+   "basic_industry": "Aluminium",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government"
+   ],
+   "parent": "Vedanta group (51%); Government of India (49%), per Crisil Ratings' rationale of 4 Oct 2023",
+   "what": "An aluminium company, 51% owned by the Vedanta group, that mines bauxite, smelts aluminium and generates power.",
+   "aliases": [
+    "BALCO"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "balco",
+   "measure": "revenue",
+   "label": "BALCO: revenue, FY23 (₹13,374 Cr), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 13374,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "Key Financial Indicators Particulars Unit 2023 2022 Revenue Rs crore 13,374 13,939 Profit A fter T ax (PAT) Rs crore 42 2,736"
+  },
+  {
+   "company": "balco",
+   "measure": "net_profit",
+   "label": "BALCO: profit after tax, FY23 (₹42 Cr), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 42,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "Key Financial Indicators Particulars Unit 2023 2022 Revenue Rs crore 13,374 13,939 Profit A fter T ax (PAT) Rs crore 42 2,736"
+  },
+  {
+   "company": "balco",
+   "measure": "revenue_fy22",
+   "label": "BALCO: revenue, FY22 (₹13,939 Cr), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 13939,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "Key Financial Indicators Particulars Unit 2023 2022 Revenue Rs crore 13,374 13,939 Profit A fter T ax (PAT) Rs crore 42 2,736"
+  },
+  {
+   "company": "balco",
+   "measure": "net_profit_fy22",
+   "label": "BALCO: profit after tax, FY22 (₹2,736 Cr), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 2736,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "Key Financial Indicators Particulars Unit 2023 2022 Revenue Rs crore 13,374 13,939 Profit A fter T ax (PAT) Rs crore 42 2,736"
+  },
+  {
+   "company": "balco",
+   "measure": "smelter_capacity_ktpa",
+   "label": "BALCO: smelter capacity (570 KTPA), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+   "period": "Oct 2023",
+   "period_end": "2023-10-04",
+   "value": 570,
+   "unit": "thousand tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "company’s existing smelter capacity of 570 KTPA accounts for 25% of the group’s aluminium smelting capacity."
+  },
+  {
+   "company": "balco",
+   "measure": "vedanta_stake",
+   "label": "BALCO: Vedanta's stake (51%), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+   "period": "Oct 2023",
+   "period_end": "2023-10-04",
+   "value": 51,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "BALCO is a 51% subsidiary of Vedanta and is involved in the mining of bauxite, smelting of aluminium and generation of power."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "aluminium_production_fy26",
+   "label": "India's primary aluminium production, Apr 2025–Mar 2026 (IBM, MSMP March 2026, table 9) (read 21 Dec 2026 14:21 IST)",
+   "period": "FY26",
+   "value": 4258619,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Aluminium t 366735.000 9,87,55,408 327277.000 8,03,91,123 4258619.000 94,93,03,788 4197021.000 86,43,35,071"
+  },
+  {
+   "measure": "aluminium_production_fy25",
+   "label": "India's primary aluminium production, Apr 2024–Mar 2025 (IBM, MSMP March 2026, table 9) (read 21 Dec 2026 14:21 IST)",
+   "period": "FY25",
+   "value": 4197021,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Aluminium t 366735.000 9,87,55,408 327277.000 8,03,91,123 4258619.000 94,93,03,788 4197021.000 86,43,35,071"
+  },
+  {
+   "measure": "aluminium_production_mar26",
+   "label": "India's aluminium production, March 2026 (IBM) (read 21 Dec 2026 14:21 IST)",
+   "period": "Mar 2026",
+   "value": 366735,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Aluminium t 366735.000 9,87,55,408 327277.000 8,03,91,123 4258619.000 94,93,03,788 4197021.000 86,43,35,071"
+  },
+  {
+   "measure": "aluminium_production_may26",
+   "label": "India's aluminium production, May 2026 (IBM, MSMP May 2026, table 9) (read 21 Dec 2026 14:21 IST)",
+   "period": "May 2026",
+   "value": 362998,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+   "page": 69,
+   "quote": "Aluminium t 362998.000 10,80,05,102 351713.000 10,14,01,143 714711.000 20,94,06,246 706099.000 13,89,63,073"
+  },
+  {
+   "measure": "aluminium_production_aprmay26",
+   "label": "India's aluminium production, Apr–May 2026 (IBM) (read 21 Dec 2026 14:21 IST)",
+   "period": "Apr–May 2026",
+   "value": 714711,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+   "page": 69,
+   "quote": "Aluminium t 362998.000 10,80,05,102 351713.000 10,14,01,143 714711.000 20,94,06,246 706099.000 13,89,63,073"
+  },
+  {
+   "measure": "aluminium_production_aprmay25",
+   "label": "India's aluminium production, Apr–May 2025 (IBM) (read 21 Dec 2026 14:21 IST)",
+   "period": "Apr–May 2025",
+   "value": 706099,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+   "page": 69,
+   "quote": "Aluminium t 362998.000 10,80,05,102 351713.000 10,14,01,143 714711.000 20,94,06,246 706099.000 13,89,63,073"
+  },
+  {
+   "measure": "lme_aluminium_may26",
+   "label": "Average LME aluminium price in rupees, May 2026 (IBM, table 6(b)) (read 21 Dec 2026 14:21 IST)",
+   "period": "May 2026",
+   "value": 350966,
+   "unit": "₹ per tonne",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+   "page": 65,
+   "quote": "Aluminium ₹/tonne LME 350966"
+  },
+  {
+   "measure": "lme_aluminium_mar26",
+   "label": "Average LME aluminium price in rupees, March 2026 (IBM, table 6(b)) (read 21 Dec 2026 14:21 IST)",
+   "period": "Mar 2026",
+   "value": 312854,
+   "unit": "₹ per tonne",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 60,
+   "quote": "Aluminium ₹/tonne LME 312854"
+  },
+  {
+   "measure": "aluminium_exports_fy25",
+   "label": "Exports of aluminium and alloys including scrap, FY25 provisional (IBM, table 12(b), from DGCIS) (read 21 Dec 2026 14:21 IST)",
+   "period": "FY25",
+   "value": 2234820,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 71,
+   "quote": "Aluminium and Alloys Incl. Scrap Tonne 2870455 709309716 2761484 633466261 2234820 577383468"
+  },
+  {
+   "measure": "aluminium_exports_fy24",
+   "label": "Exports of aluminium and alloys including scrap, FY24 (IBM, table 12(b), from DGCIS) (read 21 Dec 2026 14:21 IST)",
+   "period": "FY24",
+   "value": 2761484,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 71,
+   "quote": "Aluminium and Alloys Incl. Scrap Tonne 2870455 709309716 2761484 633466261 2234820 577383468"
+  },
+  {
+   "measure": "aluminium_exports_fy23",
+   "label": "Exports of aluminium and alloys including scrap, FY23 (IBM, table 12(b), from DGCIS) (read 21 Dec 2026 14:21 IST)",
+   "period": "FY23",
+   "value": 2870455,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 71,
+   "quote": "Aluminium and Alloys Incl. Scrap Tonne 2870455 709309716 2761484 633466261 2234820 577383468"
+  },
+  {
+   "measure": "bauxite_production_fy26",
+   "label": "India's bauxite production, FY26 (IBM) (read 21 Dec 2026 14:21 IST)",
+   "period": "FY26",
+   "value": 25957,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Bauxite at 25957 thousand tonnes during 2025-26 registered an increase of 4.9% only over the previous year."
+  },
+  {
+   "measure": "bauxite_growth_fy26",
+   "label": "Growth in India's bauxite production, FY26 (IBM) (read 21 Dec 2026 14:21 IST)",
+   "period": "FY26",
+   "value": 4.9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Bauxite at 25957 thousand tonnes during 2025-26 registered an increase of 4.9% only over the previous year."
+  },
+  {
+   "measure": "bauxite_odisha_share",
+   "label": "Odisha's share of India's bauxite production, FY26 (IBM) (read 21 Dec 2026 14:21 IST)",
+   "period": "FY26",
+   "value": 71.1,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "Odisha with 71.1% contribution was the leading producer of bauxite"
+  }
+ ]
+}
