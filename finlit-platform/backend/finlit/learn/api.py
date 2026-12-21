@@ -32,7 +32,7 @@ from .. import flows as flows_mod
 from .. import p2a_flags
 from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx, user_ctx
 from ..auth.service import current
-from . import access, chunker, content, figures, live, loader, pack, tree
+from . import access, chunker, content, figures, live, loader, pack, quickview, tree
 from . import search as piece_search
 
 router = APIRouter(prefix="/api/learn")
@@ -108,6 +108,24 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
     if not rows:
         return None
     built = content.head(doc_id, view)
+    # task #890 (A14, step e): a deep report's Quick view is composed from its Full report's own sections (one text, one data date), keeping the
+    # Quick view's live blocks; see learn/quickview.py
+    one = view == "quick" and doc_id in pack.deep_ids()
+    full_rows = await conn.fetch("SELECT * FROM doc_section WHERE doc_id = $1 AND view = 'full' AND is_current ORDER BY section_no", doc_id) if one else []
+    if one and full_rows:
+        built = dict(built, as_of=content.head(doc_id, "full").get("as_of") or built.get("as_of"))
+    secs = _secs(rows)
+    if one and full_rows:
+        d = tree.by_id().get(doc_id) or {}
+        to = _published(d) if d else None
+        secs = quickview.compose(_secs(full_rows), secs, f"{to}?view=full" if to else None)
+    out = {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
+           "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
+           "as_of": built.get("as_of"), "questions": built.get("questions") or []}
+    return await _filled(conn, doc_id, out, built)
+
+
+def _secs(rows) -> List[Dict[str, Any]]:
     secs = []
     for r in rows:
         s = {"key": r["section_key"], "title": r["title"], "short": r["short_title"], "access": r["access"], "lead": r["answer_line"],
@@ -120,9 +138,10 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
         if r["held"]:
             s["held"] = True
         secs.append(s)
-    out = {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
-           "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
-           "as_of": built.get("as_of"), "questions": built.get("questions") or []}
+    return secs
+
+
+async def _filled(conn, doc_id: str, out: Dict[str, Any], built: Dict[str, Any]) -> Dict[str, Any]:
     if figures.has_marks(out):      # task #764 (plan A5): a deep report's price-moved figures from the night's figures (the ones FinLit AI read)
         figs = await figures.read(conn, doc_id)
         figures.fill_doc(out, figs, built.get("as_of"))
@@ -365,7 +384,8 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     src = Sources(conn)
     if d["doc_id"] in pack.deep_ids():      # task #890 (A14, step d): what changed since the report's last version, from the section versions
         from . import whatchanged
-        out["changed"] = await whatchanged.for_doc(conn, d["doc_id"], view, out["sections"])
+        # step e: a deep report's Quick view carries the Full report's text (learn/quickview.py), so both views list the Full report's revisions
+        out["changed"] = await whatchanged.for_doc(conn, d["doc_id"], "full", out["sections"])
     dates: List[str] = []
     for s in out["sections"]:
         kind = s.pop("live", None)
