@@ -52,14 +52,17 @@ def test_the_committed_timings_balance_the_shards():
     timings = ci_shards.load_timings()
     files = ci_shards.test_files()
     assert timings, "tests/ci_timings.json is missing"
-    assert set(timings) <= set(files), "the timings file names a test file that no longer exists: run ci_shards.py merge"
+    # A test file deleted or renamed by another PR may still be named in the timings until the next refresh (21 Dec 2026: #1976 removed
+    # test_mcp_crawler_page_665.py after the timings were taken, and this check turned every PR red). The plan reads only the files that exist,
+    # so such a name is ignored rather than failed on (test_every_test_file_runs_in_exactly_one_shard checks what runs); `merge` drops it at the
+    # next refresh.
     loads = [ci_shards.planned_seconds(shard, timings) for shard in ci_shards.plan(files, timings, 4)]
     assert max(loads) <= 1.05 * sum(loads) / 4
 
 
-def test_merge_keeps_old_times_takes_new_ones_and_drops_removed_files(tmp_path):
+def test_merge_averages_with_the_kept_time_keeps_unmeasured_ones_and_drops_removed_files(tmp_path):
     fresh = tmp_path / "timings-0.json"
-    fresh.write_text(json.dumps({"tests/test_a.py": 12.345}))
-    merged = ci_shards.merge([str(fresh)], ["tests/test_a.py", "tests/test_b.py"],
-                             {"tests/test_a.py": 1.0, "tests/test_b.py": 2.0, "tests/test_gone.py": 3.0})
-    assert merged == {"tests/test_a.py": 12.3, "tests/test_b.py": 2.0}
+    fresh.write_text(json.dumps({"tests/test_a.py": 12.0, "tests/test_new.py": 7.04}))
+    merged = ci_shards.merge([str(fresh)], ["tests/test_a.py", "tests/test_b.py", "tests/test_new.py"],
+                             {"tests/test_a.py": 2.0, "tests/test_b.py": 2.0, "tests/test_gone.py": 3.0})
+    assert merged == {"tests/test_a.py": 7.0, "tests/test_b.py": 2.0, "tests/test_new.py": 7.0}
