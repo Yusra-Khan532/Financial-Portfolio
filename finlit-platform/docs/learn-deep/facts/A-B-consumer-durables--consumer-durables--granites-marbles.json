@@ -1,0 +1,2252 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--granites-marbles",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:31:13+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Granites & Marbles",
+  "column": "basic_industry",
+  "value": "Granites & Marbles",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-durables--consumer-durables--granites-marbles",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "rk_marble",
+    "name": "R K Marble & Granite Private Limited",
+    "cin": null,
+    "basic_industry": "Granites & Marbles",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A processor of imported marble, granite and other stones at Kishangarh, Rajasthan, part of the Patni family's R K Marble group, buying marble blocks and slabs mainly from Turkey, Italy, Vietnam, Egypt and Brazil and selling to hotel, residential and office projects.",
+    "aliases": [
+     "RKMGPL",
+     "R K Marble"
+    ],
+    "site": null
+   },
+   {
+    "key": "jyothi",
+    "name": "Jyothi Granite Exports India Private Limited",
+    "cin": null,
+    "basic_industry": "Granites & Marbles",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An Ongole (Andhra Pradesh) processor and exporter of granite slabs in over 15 varieties, mainly to the USA and Europe, whose promoter family owns granite quarries in Andhra Pradesh.",
+    "aliases": [
+     "JGEPL",
+     "Jyothi Granite"
+    ],
+    "site": null
+   },
+   {
+    "key": "advantis",
+    "name": "Advantis Quartz LLP",
+    "cin": null,
+    "basic_industry": "Sanitary Ware",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A maker of engineered stone (quartz slabs) at a plant in Rajsamand district near Udaipur, Rajasthan, which sells mostly abroad, mainly to the USA; CareEdge places it in the Sanitary Ware basic industry.",
+    "aliases": [
+     "AQL",
+     "Advantis Quartz"
+    ],
+    "site": null
+   },
+   {
+    "key": "pesl",
+    "name": "Pokarna Engineered Stone Limited",
+    "cin": null,
+    "basic_industry": "Granites & Marbles",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Pokarna Ltd (POKARNA)",
+    "what": "Pokarna's wholly owned subsidiary that makes and exports engineered quartz surfaces under the Quantra brand with Bretonstone technology from Italy; its results sit inside the listed Pokarna's consolidated results.",
+    "aliases": [
+     "PESL",
+     "Quantra"
+    ],
+    "site": "pokarna.com"
+   },
+   {
+    "key": "neostone",
+    "name": "Midwest Neostone Private Limited",
+    "cin": null,
+    "basic_industry": "Granites & Marbles",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Midwest Ltd (MIDWESTLTD)",
+    "what": "Midwest's wholly owned subsidiary that runs its quartz processing plant at Annangi, Prakasam district, Andhra Pradesh, commissioned in September 2025; its results sit inside the listed Midwest's consolidated results.",
+    "aliases": [
+     "Neostone",
+     "Midwest Neostone"
+    ],
+    "site": "midwest.in"
+   },
+   {
+    "key": "gsfze",
+    "name": "Global Surfaces FZE",
+    "cin": null,
+    "basic_industry": "Granites & Marbles",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "Global Surfaces Ltd (GSLSU)",
+    "what": "Global Surfaces' wholly owned engineered quartz plant at Jebel Ali, Dubai (UAE), which began commercial operations on 9 February 2024; its results sit inside the listed Global Surfaces' consolidated results.",
+    "aliases": [
+     "GSF",
+     "Global Surfaces Dubai"
+    ],
+    "site": "globalsurfaces.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "rk_marble",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge, 1 Jul 2026), audited (read 21 Dec 2026 20:44 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 192.62,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 192.62 190.10"
+   },
+   {
+    "company": "rk_marble",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge, 1 Jul 2026), provisional (read 21 Dec 2026 20:44 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 190.1,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 192.62 190.10"
+   },
+   {
+    "company": "rk_marble",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (CareEdge, 1 Jul 2026), audited (read 21 Dec 2026 20:44 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 11.97,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 11.97 8.31"
+   },
+   {
+    "company": "rk_marble",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (CareEdge, 1 Jul 2026), provisional (read 21 Dec 2026 20:44 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8.31,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 11.97 8.31"
+   },
+   {
+    "company": "rk_marble",
+    "measure": "net_worth",
+    "label": "Net worth at 31 Mar 2026 (CareEdge, 1 Jul 2026) (read 21 Dec 2026 20:44 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 209.39,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+    "page": 2,
+    "quote": "healthy net worth base of ₹209.39 crore as on March 31, 2026"
+   },
+   {
+    "company": "rk_marble",
+    "measure": "capacity",
+    "label": "Installed marble and granite processing capacity at 31 Mar 2026 (CareEdge, 1 Jul 2026) (read 21 Dec 2026 20:44 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1225000,
+    "unit": "cubic feet a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+    "page": 3,
+    "quote": "RKMGPL had an installed capacity of 12,25,000 cubic feet per annum for marble and granite processing as on March 31, 2026."
+   },
+   {
+    "company": "rk_marble",
+    "measure": "inventory_days",
+    "label": "Inventory holding (CareEdge, 1 Jul 2026) (read 21 Dec 2026 20:44 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 374,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+    "page": 2,
+    "quote": "RKMGPL’s inventory level stood high at 374 days in FY26 (PY: 410 days)."
+   },
+   {
+    "company": "jyothi",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge, 12 Oct 2026), audited (read 21 Dec 2026 20:44 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 78.75,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 78.75 69.43 34.56"
+   },
+   {
+    "company": "jyothi",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge, 12 Oct 2026), unaudited (read 21 Dec 2026 20:44 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 69.43,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 78.75 69.43 34.56"
+   },
+   {
+    "company": "jyothi",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (CareEdge, 12 Oct 2026), unaudited (read 21 Dec 2026 20:44 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1.02,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 1.78 1.02 NA"
+   },
+   {
+    "company": "jyothi",
+    "measure": "export_share",
+    "label": "Share of revenue from exports of granite slabs (CareEdge, 12 Oct 2026) (read 21 Dec 2026 20:44 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 85,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+    "page": 2,
+    "quote": "In FY26, JGEPL derived around 85% of its revenue from exports of granite slabs, primarily to the USA and Europe"
+   },
+   {
+    "company": "jyothi",
+    "measure": "operating_cycle_days",
+    "label": "Operating cycle (CareEdge, 12 Oct 2026) (read 21 Dec 2026 20:44 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 359,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+    "page": 1,
+    "quote": "elongated operating cycle of 359 days in FY26 compared with 200 days in FY25"
+   },
+   {
+    "company": "advantis",
+    "measure": "revenue",
+    "label": "Total operating income (CareEdge, 15 Sep 2026), audited (read 21 Dec 2026 20:44 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 56.48,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+    "page": 3,
+    "quote": "Total operating income 56.78 56.48 41.62 10.81"
+   },
+   {
+    "company": "advantis",
+    "measure": "revenue",
+    "label": "Total operating income (CareEdge, 15 Sep 2026), provisional; the firm did not cooperate with this review (read 21 Dec 2026 20:44 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 41.62,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+    "page": 3,
+    "quote": "Total operating income 56.78 56.48 41.62 10.81"
+   },
+   {
+    "company": "advantis",
+    "measure": "net_profit",
+    "label": "Profit after tax (CareEdge, 15 Sep 2026), audited (read 21 Dec 2026 20:44 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1.1,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 5.57 1.10 - -"
+   },
+   {
+    "company": "advantis",
+    "measure": "export_share",
+    "label": "Export sales as a share of total operating income (CareEdge, 15 Sep 2026) (read 21 Dec 2026 20:44 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 91.76,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+    "page": 2,
+    "quote": "The firm derives majority of its income from exports sales which forms around 91.76% of TOI during FY25 (FY24: 92.41%)."
+   },
+   {
+    "company": "advantis",
+    "measure": "capacity",
+    "label": "Installed quartz slab capacity at 31 Mar 2025 (CareEdge, 15 Sep 2026) (read 21 Dec 2026 20:44 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 245753,
+    "unit": "square metres a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+    "page": 3,
+    "quote": "with an installed capacity of 2,45,753 sq. meter per annum (SMPA) as on March 31, 2025."
+   },
+   {
+    "company": "pesl",
+    "measure": "revenue",
+    "label": "Revenue from operations, Form AOC-1 in Pokarna's Annual Report 2025-26 (PDF page 141) (read 21 Dec 2026 20:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 54892.45,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+    "page": 141,
+    "quote": "11 Revenue from Operations 54892.45 90114.22"
+   },
+   {
+    "company": "pesl",
+    "measure": "revenue",
+    "label": "Revenue from operations, Form AOC-1 in Pokarna's Annual Report 2025-26 (PDF page 141) (read 21 Dec 2026 20:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 90114.22,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+    "page": 141,
+    "quote": "11 Revenue from Operations 54892.45 90114.22"
+   },
+   {
+    "company": "pesl",
+    "measure": "net_profit",
+    "label": "Profit after taxation, Form AOC-1 in Pokarna's Annual Report 2025-26 (PDF page 141) (read 21 Dec 2026 20:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 9650.59,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+    "page": 141,
+    "quote": "14 Profit after Taxation 9650.59 20306.70"
+   },
+   {
+    "company": "pesl",
+    "measure": "net_profit",
+    "label": "Profit after taxation, Form AOC-1 in Pokarna's Annual Report 2025-26 (PDF page 141) (read 21 Dec 2026 20:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 20306.7,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+    "page": 141,
+    "quote": "14 Profit after Taxation 9650.59 20306.70"
+   },
+   {
+    "company": "pesl",
+    "measure": "us_sales",
+    "label": "Quartz surfaces segment revenue from customers in the USA, Pokarna consolidated segment note (the segment's revenue equals PESL's), Annual Report 2025-26 (PDF page 189) (read 21 Dec 2026 20:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 39593.88,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+    "page": 189,
+    "quote": "USA 65.51 - 39593.88 39659.39 632.68 - 77744.00 78376.68"
+   },
+   {
+    "company": "pesl",
+    "measure": "us_sales",
+    "label": "Quartz surfaces segment revenue from customers in the USA, Pokarna consolidated segment note (the segment's revenue equals PESL's), Annual Report 2025-26 (PDF page 189) (read 21 Dec 2026 20:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 77744.0,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+    "page": 189,
+    "quote": "USA 65.51 - 39593.88 39659.39 632.68 - 77744.00 78376.68"
+   },
+   {
+    "company": "pesl",
+    "measure": "us_countervailing_duty",
+    "label": "US countervailing duty on PESL's quartz surface entries, final assessment for the third and fourth review periods, Pokarna Annual Report 2025-26 (PDF page 22) (read 21 Dec 2026 20:46 IST)",
+    "period": "Third and fourth US review periods",
+    "period_end": null,
+    "value": 2.34,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+    "page": 22,
+    "quote": "hence the CVD duty of 2.34% as determined in investigation period is final CVD assessment rate"
+   },
+   {
+    "company": "pesl",
+    "measure": "us_antidumping_cash_deposit",
+    "label": "US anti-dumping duty cash deposit rate on PESL's quartz surface products after the third administrative review, Pokarna Annual Report 2025-26 (PDF page 22) (read 21 Dec 2026 20:46 IST)",
+    "period": "From 5 Nov 2025",
+    "period_end": "2025-11-05",
+    "value": 0,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+    "page": 22,
+    "quote": "PESL’s ADD assessment rate for the third review period continues to be 0% and also the ADD cash deposit continues to be 0% with effect from November 5, 2025."
+   },
+   {
+    "company": "neostone",
+    "measure": "revenue",
+    "label": "Turnover, Form AOC-1 in Midwest's Annual Report 2025-26 (PDF page 40; ₹ in million) (read 21 Dec 2026 20:47 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 18.4,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.midwest.in/static/19b2550101562fa6e4d49fbd104f6306/Midwest_Limited-Annual_Report_2025-26.pdf",
+    "page": 40,
+    "quote": "2 Midwest Neostone 87.10 (98.14) 1708.00 1719.04 - 18.40 (89.65) (28.28) (61.37) - 100.00"
+   },
+   {
+    "company": "neostone",
+    "measure": "net_profit",
+    "label": "Profit after tax, Form AOC-1 in Midwest's Annual Report 2025-26 (PDF page 40; ₹ in million) (read 21 Dec 2026 20:47 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -61.37,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.midwest.in/static/19b2550101562fa6e4d49fbd104f6306/Midwest_Limited-Annual_Report_2025-26.pdf",
+    "page": 40,
+    "quote": "2 Midwest Neostone 87.10 (98.14) 1708.00 1719.04 - 18.40 (89.65) (28.28) (61.37) - 100.00"
+   },
+   {
+    "company": "neostone",
+    "measure": "capacity",
+    "label": "Phase I installed quartz processing capacity, Midwest Annual Report 2025-26 (PDF page 5) (read 21 Dec 2026 20:47 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 303600,
+    "unit": "tonnes a year",
+    "source_kind": "annual_report",
+    "link": "https://www.midwest.in/static/19b2550101562fa6e4d49fbd104f6306/Midwest_Limited-Annual_Report_2025-26.pdf",
+    "page": 5,
+    "quote": "Phase I is commercial with an installed capacity of 303,600 tonnes per annum."
+   },
+   {
+    "company": "gsfze",
+    "measure": "revenue",
+    "label": "Turnover, Form AOC-1 in Global Surfaces' Annual Report 2025-26 (PDF page 36; INR millions) (read 21 Dec 2026 20:47 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1430.21,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://globalsurfaces.com/frontend/images/documents/annual-report-and-related-documents/2025-26/35th%20Annual%20Report%20of%20Global%20Surfaces%20Ltd.pdf",
+    "page": 36,
+    "quote": "Turnover 402.97 1,430.21 120.46"
+   },
+   {
+    "company": "gsfze",
+    "measure": "net_profit",
+    "label": "Profit after taxation, Form AOC-1 in Global Surfaces' Annual Report 2025-26 (PDF page 36; INR millions) (read 21 Dec 2026 20:47 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -391.83,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://globalsurfaces.com/frontend/images/documents/annual-report-and-related-documents/2025-26/35th%20Annual%20Report%20of%20Global%20Surfaces%20Ltd.pdf",
+    "page": 36,
+    "quote": "Profit After Taxation (0.78) (391.83) (28.22)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 10,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 6281,
+  "total_value_text": "6,281",
+  "top5_share_pct": 97.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 31.5,
+  "median_pb": 2.4,
+  "median_roe": 11.1,
+  "median_roce": 13.9,
+  "median_operating_margin": 23.1,
+  "median_sales_cagr": 7.3,
+  "median_profit_cagr": 23.9,
+  "median_return_1y": -14.7,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.5,
+  "median_pe_ttm": 24.8,
+  "with_pe_ttm": 2,
+  "rose_1y": 0,
+  "fell_1y": 3,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    420.4,
+    391.3,
+    492.7,
+    554.0,
+    502.0
+   ],
+   "net_profit": [
+    25.6,
+    29.5,
+    32.8,
+    62.7,
+    47.5
+   ],
+   "revenue_text": [
+    "420",
+    "391",
+    "493",
+    "554",
+    "502"
+   ],
+   "net_profit_text": [
+    "26",
+    "30",
+    "33",
+    "63",
+    "48"
+   ],
+   "revenue_yoy_pct": 19.4,
+   "revenue_qoq_pct": -9.4,
+   "net_profit_yoy_pct": 85.5,
+   "net_profit_qoq_pct": -24.2,
+   "op_margin_pct": [
+    16.2,
+    18.8,
+    17.1,
+    22.4,
+    20.8
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "MIDWESTLTD",
+   "isin": "INE0XAD01024",
+   "name": "Midwest Ltd",
+   "market_cap": 3579.92,
+   "pe": 31.54,
+   "pb": 3.5,
+   "roe": 11.11,
+   "roce": 14.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 7.33,
+   "profit_cagr": 24.41,
+   "operating_margin": 23.12,
+   "return_1y": -35.52,
+   "ret_3m": 1.36,
+   "ret_6m": -23.5,
+   "pct_from_high": 46.68,
+   "sector": "Consumer Durables",
+   "market_cap_text": "3,580",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": 113.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.54,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 57.0
+  },
+  {
+   "symbol": "POKARNA",
+   "isin": "INE637C01025",
+   "name": "Pokarna Ltd",
+   "market_cap": 2210.28,
+   "pe": 17.92,
+   "pb": 2.36,
+   "roe": 13.17,
+   "roce": 13.9,
+   "dividend_yield": 0.08,
+   "debt_to_equity": 0.46,
+   "sales_cagr": 14.14,
+   "profit_cagr": 23.3,
+   "operating_margin": 29.03,
+   "return_1y": -14.68,
+   "ret_3m": -4.55,
+   "ret_6m": -24.48,
+   "pct_from_high": 37.87,
+   "sector": "Granites & Marbles",
+   "market_cap_text": "2,210",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": 122.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.99,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 35.2
+  },
+  {
+   "symbol": "ESPRIT",
+   "isin": "INE0SBP01018",
+   "name": "Esprit Stones Ltd",
+   "market_cap": 123.11,
+   "pe": 227.32,
+   "pb": 1.06,
+   "roe": 0.47,
+   "roce": 3.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.45,
+   "sales_cagr": -46.33,
+   "profit_cagr": null,
+   "operating_margin": 2.28,
+   "return_1y": -2.62,
+   "ret_3m": -10.3,
+   "ret_6m": -14.12,
+   "pct_from_high": 40.63,
+   "sector": "Consumer Durables",
+   "market_cap_text": "123",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "PACIFICI",
+   "isin": "INE883C01025",
+   "name": "Pacific Industries Ltd",
+   "market_cap": 88.92,
+   "pe": 21.75,
+   "pb": 0.19,
+   "roe": 0.88,
+   "roce": 1.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": -2.82,
+   "profit_cagr": -28.18,
+   "operating_margin": 3.82,
+   "return_1y": null,
+   "ret_3m": -11.43,
+   "ret_6m": null,
+   "pct_from_high": 27.9,
+   "sector": "Consumer Durables",
+   "market_cap_text": "89",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": 3.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.63,
+   "pe_stored_vs_ttm_pct": -3.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "GSLSU",
+   "isin": "INE0JSX01015",
+   "name": "Global Surfaces Ltd",
+   "market_cap": 87.52,
+   "pe": null,
+   "pb": 0.34,
+   "roe": -11.95,
+   "roce": -2.91,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.58,
+   "sales_cagr": 9.41,
+   "profit_cagr": null,
+   "operating_margin": -4.31,
+   "return_1y": -80.94,
+   "ret_3m": -26.36,
+   "ret_6m": -59.13,
+   "pct_from_high": 82.0,
+   "sector": "Granites & Marbles",
+   "market_cap_text": "88",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": -31.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "526705",
+   "isin": "INE095B01010",
+   "name": "Elegant Marbles & Grani Industries",
+   "market_cap": 55.36,
+   "pe": 22.93,
+   "pb": 0.34,
+   "roe": 1.48,
+   "roce": 2.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 29.97,
+   "profit_cagr": null,
+   "operating_margin": 9.89,
+   "return_1y": -15.62,
+   "ret_3m": -0.21,
+   "ret_6m": 0.24,
+   "pct_from_high": 24.9,
+   "sector": "Consumer Durables",
+   "market_cap_text": "55",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": 2.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.07,
+   "pe_stored_vs_ttm_pct": -0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "526193",
+   "isin": "INE618A01011",
+   "name": "Royal Cushion Vinyl Products Ltd",
+   "market_cap": 42.26,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -33.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -1.71,
+   "profit_cagr": null,
+   "operating_margin": -17.89,
+   "return_1y": -49.09,
+   "ret_3m": -3.77,
+   "ret_6m": -24.49,
+   "pct_from_high": 55.39,
+   "sector": "Consumer Durables",
+   "market_cap_text": "42",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": -16.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "ORIENTALTL",
+   "isin": "INE998H01012",
+   "name": "Oriental Trimex Ltd",
+   "market_cap": 33.08,
+   "pe": 12.64,
+   "pb": 0.33,
+   "roe": 2.61,
+   "roce": 4.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 3.02,
+   "profit_cagr": null,
+   "operating_margin": 17.14,
+   "return_1y": -46.71,
+   "ret_3m": -8.88,
+   "ret_6m": -26.55,
+   "pct_from_high": 55.53,
+   "sector": "Granites & Marbles",
+   "market_cap_text": "33",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": 2.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.53,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "AROGRANITE",
+   "isin": "INE210C01013",
+   "name": "Aro Granite Industries Ltd",
+   "market_cap": 30.86,
+   "pe": null,
+   "pb": 0.19,
+   "roe": -15.69,
+   "roce": -6.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.89,
+   "sales_cagr": -16.34,
+   "profit_cagr": null,
+   "operating_margin": -16.09,
+   "return_1y": -33.09,
+   "ret_3m": -10.05,
+   "ret_6m": -19.07,
+   "pct_from_high": 43.97,
+   "sector": "Granites & Marbles",
+   "market_cap_text": "31",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": -24.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "MADHAV",
+   "isin": "INE925C01016",
+   "name": "Madhav Marbles & Granites Ltd",
+   "market_cap": 29.47,
+   "pe": null,
+   "pb": 0.24,
+   "roe": -1.49,
+   "roce": 0.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": -13.11,
+   "profit_cagr": -8.94,
+   "operating_margin": 2.54,
+   "return_1y": -23.05,
+   "ret_3m": -9.08,
+   "ret_6m": -16.02,
+   "pct_from_high": 25.81,
+   "sector": "Granites & Marbles",
+   "market_cap_text": "29",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Granites & Marbles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "MIDWESTLTD",
+   "name": "Midwest Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    158.7,
+    128.9,
+    215.8,
+    191.8,
+    182.5
+   ],
+   "operating_profit": [
+    46.5,
+    30.5,
+    58.3,
+    48.9,
+    47.6
+   ],
+   "net_profit": [
+    27.8,
+    18.3,
+    35.5,
+    29.4,
+    30.2
+   ],
+   "other_income": [
+    2.1,
+    5.3,
+    2.6,
+    5.9,
+    6.9
+   ],
+   "total_income": [
+    160.8,
+    134.1,
+    218.4,
+    197.8,
+    189.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.0,
+   "revenue_qoq_pct": -4.8,
+   "net_profit_yoy_pct": 8.9,
+   "op_margin_pct": [
+    29.3,
+    23.7,
+    27.0,
+    25.5,
+    26.1
+   ],
+   "revenue_text": [
+    "159",
+    "129",
+    "216",
+    "192",
+    "183"
+   ],
+   "net_profit_text": [
+    "28",
+    "18",
+    "36",
+    "29",
+    "30"
+   ],
+   "other_income_text": [
+    "2",
+    "5",
+    "3",
+    "6",
+    "7"
+   ],
+   "total_income_text": [
+    "161",
+    "134",
+    "218",
+    "198",
+    "189"
+   ],
+   "total_income_yoy_pct": 17.9,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    522,
+    603,
+    643,
+    646
+   ],
+   "net_profit_yearly": [
+    54,
+    100,
+    133,
+    105
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    174
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    27.0
+   ],
+   "ttm_net_profit": 113.51,
+   "pe_ttm": 31.54
+  },
+  {
+   "symbol": "POKARNA",
+   "name": "Pokarna Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    118.5,
+    135.0,
+    147.2,
+    189.4,
+    161.1
+   ],
+   "operating_profit": [
+    23.8,
+    40.7,
+    45.0,
+    68.0,
+    59.5
+   ],
+   "net_profit": [
+    6.3,
+    20.4,
+    25.6,
+    42.6,
+    34.3
+   ],
+   "other_income": [
+    7.4,
+    7.4,
+    7.7,
+    6.3,
+    4.8
+   ],
+   "total_income": [
+    125.8,
+    142.3,
+    154.9,
+    195.7,
+    165.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 36.0,
+   "revenue_qoq_pct": -14.9,
+   "net_profit_yoy_pct": 441.4,
+   "op_margin_pct": [
+    20.1,
+    30.2,
+    30.6,
+    35.9,
+    36.9
+   ],
+   "revenue_text": [
+    "118",
+    "135",
+    "147",
+    "189",
+    "161"
+   ],
+   "net_profit_text": [
+    "6",
+    "20",
+    "26",
+    "43",
+    "34"
+   ],
+   "other_income_text": [
+    "7",
+    "7",
+    "8",
+    "6",
+    "5"
+   ],
+   "total_income_text": [
+    "126",
+    "142",
+    "155",
+    "196",
+    "166"
+   ],
+   "total_income_yoy_pct": 31.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    650,
+    728,
+    688,
+    930,
+    572
+   ],
+   "net_profit_yearly": [
+    78,
+    66,
+    87,
+    188,
+    81
+   ],
+   "operating_profit_yearly": [
+    174,
+    170,
+    210,
+    326,
+    168
+   ],
+   "op_margin_yearly_pct": [
+    26.8,
+    23.3,
+    30.5,
+    35.0,
+    29.3
+   ],
+   "revenue_cagr_4y_pct": -3.2,
+   "ttm_net_profit": 122.85,
+   "pe_ttm": 17.99
+  },
+  {
+   "symbol": "ESPRIT",
+   "name": "Esprit Stones Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    321,
+    173
+   ],
+   "net_profit_yearly": [
+    16,
+    -3
+   ],
+   "operating_profit_yearly": [
+    37,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    11.5,
+    3.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PACIFICI",
+   "name": "Pacific Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    39.6,
+    26.7,
+    38.5,
+    63.9,
+    60.3
+   ],
+   "operating_profit": [
+    1.8,
+    1.4,
+    2.1,
+    2.8,
+    2.6
+   ],
+   "net_profit": [
+    0.3,
+    0.4,
+    0.4,
+    1.7,
+    1.5
+   ],
+   "other_income": [
+    2.0,
+    1.3,
+    1.8,
+    2.5,
+    2.3
+   ],
+   "total_income": [
+    41.6,
+    28.0,
+    40.4,
+    66.5,
+    62.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 52.4,
+   "revenue_qoq_pct": -5.6,
+   "net_profit_yoy_pct": 354.5,
+   "op_margin_pct": [
+    4.5,
+    5.2,
+    5.6,
+    4.4,
+    4.4
+   ],
+   "revenue_text": [
+    "40",
+    "27",
+    "39",
+    "64",
+    "60"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "2",
+    "2"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "2",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "42",
+    "28",
+    "40",
+    "66",
+    "63"
+   ],
+   "total_income_yoy_pct": 50.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    284,
+    187,
+    190,
+    244,
+    154
+   ],
+   "net_profit_yearly": [
+    16,
+    7,
+    12,
+    8,
+    2
+   ],
+   "operating_profit_yearly": [
+    26,
+    7,
+    11,
+    13,
+    9
+   ],
+   "op_margin_yearly_pct": [
+    9.2,
+    3.8,
+    5.6,
+    5.2,
+    5.6
+   ],
+   "revenue_cagr_4y_pct": -14.1,
+   "ttm_net_profit": 3.93,
+   "pe_ttm": 22.63
+  },
+  {
+   "symbol": "GSLSU",
+   "name": "Global Surfaces Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    54.1,
+    59.3,
+    45.4,
+    65.4,
+    59.9
+   ],
+   "operating_profit": [
+    -3.5,
+    3.2,
+    -19.0,
+    8.3,
+    1.3
+   ],
+   "net_profit": [
+    -4.7,
+    -3.3,
+    -23.4,
+    0.1,
+    -5.3
+   ],
+   "other_income": [
+    9.2,
+    2.5,
+    9.9,
+    0.2,
+    1.6
+   ],
+   "total_income": [
+    63.2,
+    61.7,
+    55.2,
+    65.6,
+    61.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.7,
+   "revenue_qoq_pct": -8.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -6.6,
+    5.5,
+    -41.8,
+    12.7,
+    2.1
+   ],
+   "revenue_text": [
+    "54",
+    "59",
+    "45",
+    "65",
+    "60"
+   ],
+   "net_profit_text": [
+    "−5",
+    "−3",
+    "−23",
+    "0",
+    "−5"
+   ],
+   "other_income_text": [
+    "9",
+    "2",
+    "10",
+    "0",
+    "2"
+   ],
+   "total_income_text": [
+    "63",
+    "62",
+    "55",
+    "66",
+    "61"
+   ],
+   "total_income_yoy_pct": -2.8,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    178,
+    225,
+    208,
+    233
+   ],
+   "net_profit_yearly": [
+    24,
+    19,
+    -29,
+    -32
+   ],
+   "operating_profit_yearly": [
+    36,
+    35,
+    2,
+    -11
+   ],
+   "op_margin_yearly_pct": [
+    19.9,
+    15.5,
+    0.9,
+    -4.9
+   ],
+   "ttm_net_profit": -31.86,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526705",
+   "name": "Elegant Marbles & Grani Industries",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8.2,
+    10.7,
+    8.6,
+    6.8,
+    5.9
+   ],
+   "operating_profit": [
+    1.4,
+    1.3,
+    0.8,
+    0.8,
+    0.3
+   ],
+   "net_profit": [
+    1.2,
+    1.1,
+    0.2,
+    0.7,
+    0.4
+   ],
+   "other_income": [
+    0.5,
+    0.4,
+    -0.0,
+    0.3,
+    0.6
+   ],
+   "total_income": [
+    8.7,
+    11.2,
+    8.6,
+    7.2,
+    6.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -27.7,
+   "revenue_qoq_pct": -13.6,
+   "net_profit_yoy_pct": -63.6,
+   "op_margin_pct": [
+    16.8,
+    12.1,
+    9.9,
+    12.3,
+    5.8
+   ],
+   "revenue_text": [
+    "8",
+    "11",
+    "9",
+    "7",
+    "6"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "0",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "−0",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "9",
+    "11",
+    "9",
+    "7",
+    "6"
+   ],
+   "total_income_yoy_pct": -25.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    28,
+    36,
+    34,
+    29,
+    34
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    4,
+    5,
+    3
+   ],
+   "operating_profit_yearly": [
+    1,
+    4,
+    4,
+    4,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    4.8,
+    10.7,
+    12.6,
+    15.1,
+    13.5
+   ],
+   "revenue_cagr_4y_pct": 5.4,
+   "ttm_net_profit": 2.4,
+   "pe_ttm": 23.07
+  },
+  {
+   "symbol": "526193",
+   "name": "Royal Cushion Vinyl Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    18.8,
+    12.7,
+    11.8,
+    8.2,
+    10.8
+   ],
+   "operating_profit": [
+    -1.3,
+    -2.3,
+    -3.0,
+    -3.3,
+    -4.3
+   ],
+   "net_profit": [
+    -2.6,
+    -4.5,
+    -0.4,
+    -5.1,
+    -6.0
+   ],
+   "other_income": [
+    0.9,
+    0.2,
+    4.8,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    19.8,
+    13.0,
+    16.6,
+    8.4,
+    10.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -42.5,
+   "revenue_qoq_pct": 31.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -6.7,
+    -17.9,
+    -25.4,
+    -39.8,
+    -39.8
+   ],
+   "revenue_text": [
+    "19",
+    "13",
+    "12",
+    "8",
+    "11"
+   ],
+   "net_profit_text": [
+    "−3",
+    "−5",
+    "−0",
+    "−5",
+    "−6"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "5",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "20",
+    "13",
+    "17",
+    "8",
+    "11"
+   ],
+   "total_income_yoy_pct": -44.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    69,
+    52,
+    55,
+    64,
+    56
+   ],
+   "net_profit_yearly": [
+    47,
+    0,
+    294,
+    2,
+    -8
+   ],
+   "operating_profit_yearly": [
+    -12,
+    -13,
+    -3,
+    -4,
+    -9
+   ],
+   "op_margin_yearly_pct": [
+    -17.0,
+    -25.8,
+    -4.9,
+    -6.0,
+    -15.5
+   ],
+   "revenue_cagr_4y_pct": -5.1,
+   "ttm_net_profit": -16.1,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ORIENTALTL",
+   "name": "Oriental Trimex Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.2,
+    3.3,
+    13.9,
+    7.9,
+    3.7
+   ],
+   "operating_profit": [
+    -1.3,
+    0.7,
+    2.9,
+    1.4,
+    0.9
+   ],
+   "net_profit": [
+    -0.2,
+    0.1,
+    1.3,
+    0.8,
+    0.4
+   ],
+   "other_income": [
+    1.4,
+    0.0,
+    0.2,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    3.7,
+    3.3,
+    14.1,
+    8.0,
+    3.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 64.6,
+   "revenue_qoq_pct": -53.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -56.5,
+    21.1,
+    20.5,
+    17.6,
+    24.8
+   ],
+   "revenue_text": [
+    "2",
+    "3",
+    "14",
+    "8",
+    "4"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "1",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "3",
+    "14",
+    "8",
+    "4"
+   ],
+   "total_income_yoy_pct": 0.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    19,
+    9,
+    4,
+    21,
+    21
+   ],
+   "net_profit_yearly": [
+    -6,
+    -4,
+    -6,
+    9,
+    2
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -2,
+    -6,
+    -5,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    -2.8,
+    -26.6,
+    -175.3,
+    -23.4,
+    7.5
+   ],
+   "revenue_cagr_4y_pct": 3.4,
+   "ttm_net_profit": 2.64,
+   "pe_ttm": 12.53
+  },
+  {
+   "symbol": "AROGRANITE",
+   "name": "Aro Granite Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    20.3,
+    14.7,
+    11.5,
+    20.6,
+    17.8
+   ],
+   "operating_profit": [
+    0.5,
+    -1.8,
+    -2.8,
+    -2.7,
+    -3.3
+   ],
+   "net_profit": [
+    -2.5,
+    -3.0,
+    -6.4,
+    -7.5,
+    -8.0
+   ],
+   "other_income": [
+    3.9,
+    5.0,
+    2.5,
+    0.6,
+    0.4
+   ],
+   "total_income": [
+    24.1,
+    19.7,
+    14.0,
+    21.2,
+    18.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -12.3,
+   "revenue_qoq_pct": -13.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    2.2,
+    -11.9,
+    -24.3,
+    -12.9,
+    -18.7
+   ],
+   "revenue_text": [
+    "20",
+    "15",
+    "12",
+    "21",
+    "18"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−3",
+    "−6",
+    "−7",
+    "−8"
+   ],
+   "other_income_text": [
+    "4",
+    "5",
+    "2",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "24",
+    "20",
+    "14",
+    "21",
+    "18"
+   ],
+   "total_income_yoy_pct": -24.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    225,
+    164,
+    155,
+    123,
+    74
+   ],
+   "net_profit_yearly": [
+    9,
+    -6,
+    1,
+    -6,
+    -12
+   ],
+   "operating_profit_yearly": [
+    30,
+    19,
+    31,
+    6,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    13.4,
+    11.6,
+    19.9,
+    5.1,
+    2.0
+   ],
+   "revenue_cagr_4y_pct": -24.4,
+   "ttm_net_profit": -24.85,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MADHAV",
+   "name": "Madhav Marbles & Granites Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "10 listed companies; FinLit covers 1, worth ₹0.04 lakh Cr. Midwest's revenue rose 15% and profit 9% in Jul–Sep 2026; its new quartz business turned profitable at the operating level. The median stock trades at 31.9× earnings and is down 29% in a year.",
+     "text": "Companies 10 1 with full data Total market value ₹3,616 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +8.9% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 31.9× Companies with a profit Median 1-year move −29.5% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 15% and profit 9%; Midwest's quartz unit reached operating profit for the first time.",
+     "text": "10 Nov Midwest : revenue ₹182.5 Cr (+15.0%); profit ₹30.2 Cr (+8.9%). 10 Nov Its engineered quartz i business turned profitable at the operating (EBIT) level in Jul–Sep. 20 Nov Cement output rose 15.4% in October 2026, a sign of strong building activity. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that quarry, cut and sell natural stone such as granite and marble, and make engineered stone.",
+     "text": "Midwest, listed in 2025, is India's largest producer of Black Galaxy and Absolute Black granite, quarried mainly in Andhra Pradesh and Telangana and largely exported. It is adding engineered quartz i slabs and a heavy mineral sands project. FinLit lists ten companies here; only Midwest has full data. Who does what Company What it does Midwest Black granite, quartz"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Midwest is the only company here with FinLit data, so the table below sets out its quarter as reported.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Granite and quartz Midwest ₹0.04 lakh Cr +15.0% ₹30 Cr +8.9% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Midwest, Jul–Sep 2026, as reported Measure Jul–Sep 2026 Change Notes Reported Revenue from operations ₹182.5 Cr +15.0% ₹158.7 Cr a year earlier 10 Nov Profit ₹30.2 Cr +8.9% ₹27.8 Cr a year earlier 10 Nov Revenue, Apr–Sep ₹374.4 Cr +24.4% Half-year 10 Nov Sources: Midwest results, 10 Nov 2026, on NSE ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Cement output rose 15.4% in October 2026; Midwest's revenue rose 15% in Jul–Sep, mostly from granite exports.",
+     "text": "Measure Latest Period What it tells you Cement output +15.4% Oct 2026 Building in India Midwest revenue ₹182.5 Cr (+15.0%) Jul–Sep 2026 Granite and quartz Midwest profit ₹30.2 Cr (+8.9%) Jul–Sep 2026 Quartz start-up costs Goods exports $49.47 billion Oct 2026 A record month Midwest revenue, Apr–Sep ₹374.4 Cr (+24.4%) Apr–Sep 2026 Half-year Sources: Office of the Economic Adviser (AIR) ; Midwest results; Ministry of Commerce."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Stone companies earn on scarce quarries: the rarer the colour, the higher the price per cubic metre, and exports pay in dollars.",
+     "text": "Quarry rights. Long mining leases for rare colours. Blocks and slabs. Raw blocks sell cheaper; cut slabs earn more. Exports. China, Europe and the Middle East buy Indian granite. New products. Engineered quartz i adds volume once plants fill up."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a stone company",
+     "lead": "Read volumes, price per cubic metre, export mix and new-plant ramp-up first.",
+     "text": "Check What it tells you Volumes Demand Price per cubic metre Colour and quality Export share Currency and demand abroad New plant use Quartz ramp-up Mining leases Years of supply Median P/E here is 31.9×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 46.1% below its high and moved −6.8% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −46.1% Latest price Median 3-month move −6.8% Weekly closes Value-weighted 3 months −6.8% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will quartz pay off? It turned profitable at the operating level in Jul–Sep 2026, but profit grew slower than revenue.",
+     "text": "Supporting Pressuring Quartz EBIT positive Start-up costs Granite demand steady Export markets Heavy mineral sands Execution risk What would answer it: quartz volumes and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 15.0% and net profit rose 8.9%. Profit grew at 1 of 1; the median company's sales grew 15.0%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +15.0% ₹183 Cr combined Net profit +8.9% ₹30 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Midwest ₹183 Cr +15.0% – 26.1% ₹30 Cr +8.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Midwest is the largest at ₹3,616 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Midwest Black granite, quartz 3,616 31.9× 11.1% +15.0% −29.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 3.9% (+1.74 pts in a year) and domestic institutions 14.3% (+1.82 pts); promoters hold 77.1%.",
+     "text": "Foreign institutions 3.9% +1.74 pts in a year Domestic institutions 14.3% +1.82 pts in a year Promoters 77.1% −0.01 pts in a year Company Promoter Change Foreign Change Domestic Change Midwest 77.12% −0.01 pts 3.85% +1.74 pts 14.33% +1.82 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Mining leases decide how long a quarry can run, and export rules decide where Midwest's granite can be sold.",
+     "text": "Rule What it does Source Mining Mineral leases and rules. Ministry of Mines Trade Export data and promotion. Ministry of Commerce Construction Core industries. Office of the Economic Adviser (AIR) Standards Stone and slab standards. BIS"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Export demand, quarry approvals and quartz ramp-up would show first.",
+     "text": "Risk The number that would show it early Export demand Volumes Quarry approvals Supply Quartz ramp-up Margins Currency Realisations"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 10 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Midwest do in Jul–Sep 2026? Revenue +15.0% to ₹182.5 Cr; profit +8.9% to ₹30.2 Cr. What is Black Galaxy granite? A rare black granite with gold flecks, quarried in Andhra Pradesh. What is engineered quartz? Slabs made from crushed quartz and resin, used for kitchen tops."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser (AIR) : core industries, October 2026 Ministry of Mines Midwest, results and call for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +15.0%, profit +8.9%. Source: FinLit. Midwest. Revenue +15.0%. Source: Midwest. Quartz. Operating profit reached. Source: Midwest. Cement. Output +15.4% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 31.9×; median one-year return −29.5%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +15.0%, net profit +8.9% on a year earlier, across 1 companies.",
+     "text": "Revenue ₹183 Cr +15.0% YoY Net profit ₹30 Cr +8.9% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 FinLit quarterly results data. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 31.9×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Midwest 3,616 31.9× 3.55× 18.1× 11.1% 14.1% 0.20 27.0% – −29.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹646 Cr of annual revenue. Midwest sells the most (100%).",
+     "text": "Midwest competes with Pokarna and other Indian quarry owners, and with stone from Brazil, China and Italy. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Midwest 646 100.0% 105 16.2% 14.1% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 15%: export demand, rare colours, quartz and building activity drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Exports China, Europe, Middle East Steady Rare colours Black granite Pricing Quartz New plant Ramping up Building Cement +15.4% Supportive"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Midwest says its quartz business reached operating profit and its granite order book is strong; it gave no new numeric guidance.",
+     "text": "Company What management said When Midwest Quartz reached EBIT profit in Jul–Sep and should add to profit for the year; granite orders strong. Results calls, Aug and Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 31.9×, median P/B 3.55×, median EV/EBITDA 18.1×. Lowest P/B: Midwest (3.55×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Midwest 31.9× 3.55× 18.1× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 3.9% (+1.74 pts in a year) and domestic institutions 14.3% (+1.82 pts); promoters hold 77.1%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Midwest 77.12% −0.01 pts 3.85% +1.74 pts 14.33% +1.82 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Midwest holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Midwest 3,616 100.0% ₹646 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −6.8%; over a year −29.5%, against −29.5% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Midwest −1.3% −6.8% −29.5% −46.1% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Midwest ₹3,616 Cr Black granite, quartz Jul–Sep 2026: revenue ₹183 Cr ( +15.0% ), operating profit ₹48 Cr (–), net profit ₹30 Cr ( +8.9% ). P/E 31.9×, ROE 11.1%, debt/equity 0.20, 1 year −29.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Export demand, quarry approvals and quartz ramp-up would show first.",
+     "text": "Risk Most exposed Why Export demand Companies here Volumes Quarry approvals Companies here Supply Quartz ramp-up Companies here Margins Currency Companies here Realisations"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Granite is steady; growth depends on quartz and mineral sands.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Granite Exports Demand abroad Volumes Quartz i Kitchens Ramp-up Margins Mineral sands New project Approvals Start date Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries for November around 21 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 21 Dec 2026 Core industries for November · Office of the Economic Adviser Cement, steel. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Midwest do in Jul–Sep 2026? Revenue +15.0% to ₹182.5 Cr; profit +8.9% to ₹30.2 Cr. What is Black Galaxy granite? A rare black granite with gold flecks, quarried in Andhra Pradesh. What is engineered quartz? Slabs made from crushed quartz and resin, used for kitchen tops."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Engineered quartz Slabs made from crushed quartz bound with resin, used for kitchen tops; an alternative to natural granite."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser (AIR) : core industries, October 2026 Ministry of Mines Midwest, results and call for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
