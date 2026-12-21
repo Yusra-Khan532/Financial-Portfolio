@@ -81,7 +81,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 | deep |
 | 76 | even | `A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches` | Gems, Jewellery And Watches | sub | 111 | 6,38,681 |  |
 | 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 | deep |
-| 78 | even | `A-B-chemicals--chemicals-petrochemicals--specialty-chemicals` | Specialty Chemicals | sub | 130 | 5,91,198 |  |
+| 78 | even | `A-B-chemicals--chemicals-petrochemicals--specialty-chemicals` | Specialty Chemicals | sub | 130 | 5,91,198 | deep |
 | 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 | deep |
 | 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 |  |
 | 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 | deep |
