@@ -1,0 +1,2593 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--compressors-pumps-diesel-engines",
+ "industry": "Industrial Products",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T04:28:24+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Compressors, Pumps & Diesel Engines",
+  "column": "basic_industry",
+  "value": "Compressors, Pumps & Diesel Engines",
+  "industry": "Industrial Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-capital-goods--industrial-products--compressors-pumps-diesel-engines",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "atlascopco",
+    "name": "Atlas Copco (India) Pvt Ltd",
+    "cin": "U27106PN1960PTC020566",
+    "basic_industry": "Compressors, Pumps & Diesel Engines",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Atlas Copco AB, Sweden (99.9%)",
+    "what": "The Indian arm of Sweden's Atlas Copco, making air and gas compressors, construction equipment and industrial tools at Chakan and Talegaon in Maharashtra; delisted in 2011.",
+    "aliases": [
+     "Atlas Copco"
+    ],
+    "site": "https://www.atlascopco.com/en-in"
+   },
+   {
+    "key": "cri",
+    "name": "C.R.I. Pumps Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Compressors, Pumps & Diesel Engines",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Coimbatore maker of submersible, surface and solar pumps, with smaller PVC pipe, wire and cable businesses.",
+    "aliases": [
+     "CRI Pumps"
+    ],
+    "site": null
+   },
+   {
+    "key": "grundfos",
+    "name": "Grundfos Pumps India Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Compressors, Pumps & Diesel Engines",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Grundfos Holding A/S, Denmark",
+    "what": "The Indian arm of Denmark's Grundfos, making and selling pumps for buildings, water supply, wastewater and industry from its Chennai plant.",
+    "aliases": [
+     "Grundfos India",
+     "Grundfos"
+    ],
+    "site": "https://www.grundfos.com/in"
+   }
+  ],
+  "figures": [
+   {
+    "company": "atlascopco",
+    "measure": "revenue",
+    "label": "Turnover as defined in the Companies Act, as filed by the company in Form MGT-7 for FY24, in rupees (₹4,790.8 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 47907976549,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.atlascopco.com/content/dam/atlas-copco/local-countries/india/documents/Form-MGT-7-final-11-11-2024-new.pdf",
+    "page": null,
+    "quote": "(i) Turnover 47907976549.00"
+   },
+   {
+    "company": "cri",
+    "measure": "revenue",
+    "label": "Total operating income, FY24, combined with subsidiaries (₹2,380.33 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 2380.33,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1,773.47 2,380.33 2,105.5"
+   },
+   {
+    "company": "cri",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY24, combined with subsidiaries (₹139.51 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 139.51,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 63.34 139.51 148.92"
+   },
+   {
+    "company": "cri",
+    "measure": "revenue_9m",
+    "label": "Total operating income, Apr-Dec 2024, standalone, unaudited (₹2,105.5 Cr)",
+    "period": "Apr-Dec 2024 (9MFY25)",
+    "period_end": "2024-12-31",
+    "value": 2105.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+    "page": 2,
+    "quote": "(9MFY25), with TOI increasing to ₹2,105.5 crore from ₹1,660.84 crore in 9MFY24"
+   },
+   {
+    "company": "cri",
+    "measure": "solar_pumps_9m",
+    "label": "Solar pump sales, Apr-Dec 2024 (₹302 Cr; ₹133 Cr in FY24)",
+    "period": "Apr-Dec 2024 (9MFY25)",
+    "period_end": "2024-12-31",
+    "value": 302,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+    "page": 2,
+    "quote": "with sales of ₹133 crore in FY24 and ₹302 crore in the first nine months of FY25"
+   },
+   {
+    "company": "grundfos",
+    "measure": "revenue_growth",
+    "label": "Sales growth of Grundfos India, calendar 2025 against 2024",
+    "period": "CY2025",
+    "period_end": "2025-12-31",
+    "value": 7,
+    "unit": "percent",
+    "source_kind": "annual_report",
+    "link": "https://www.grundfos.com/content/dam/local/en-in/page-assets/about-us/documents/Annual-report-summary-2025-Grundfos-India.pdf",
+    "page": 7,
+    "quote": "India closed the year 7% higher than 2024"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 15,
+  "companies_100cr_plus": 13,
+  "total_value_cr": 229842,
+  "total_value_text": "2,29,842",
+  "top5_share_pct": 81.2,
+  "top10_share_pct": 97.7,
+  "median_pe": 39.8,
+  "median_pb": 6.5,
+  "median_roe": 15.6,
+  "median_roce": 20.6,
+  "median_operating_margin": 14.4,
+  "median_sales_cagr": 17.6,
+  "median_profit_cagr": 27.8,
+  "median_return_1y": 4.7,
+  "median_dividend_yield": 0.5,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 39.8,
+  "with_pe_ttm": 11,
+  "rose_1y": 8,
+  "fell_1y": 5,
+  "with_return_1y": 13,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 13,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 12,
+   "revenue": [
+    10159.6,
+    10122.0,
+    11121.6,
+    11115.5,
+    11752.9
+   ],
+   "net_profit": [
+    1309.9,
+    1087.0,
+    1329.8,
+    1165.8,
+    1078.6
+   ],
+   "revenue_text": [
+    "10,160",
+    "10,122",
+    "11,122",
+    "11,116",
+    "11,753"
+   ],
+   "net_profit_text": [
+    "1,310",
+    "1,087",
+    "1,330",
+    "1,166",
+    "1,079"
+   ],
+   "revenue_yoy_pct": 15.7,
+   "revenue_qoq_pct": 5.7,
+   "net_profit_yoy_pct": -17.7,
+   "net_profit_qoq_pct": -7.5,
+   "op_margin_pct": [
+    17.8,
+    16.8,
+    16.4,
+    14.4,
+    13.3
+   ]
+  },
+  "quarter_profit_grew": 7,
+  "quarter_profit_fell": 5,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "CUMMINSIND",
+   "isin": "INE298A01020",
+   "name": "Cummins India Ltd",
+   "market_cap": 117821.09,
+   "pe": 52.32,
+   "pb": 14.2,
+   "roe": 27.13,
+   "roce": 30.12,
+   "dividend_yield": 1.55,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 22.73,
+   "profit_cagr": 30.04,
+   "operating_margin": 20.45,
+   "return_1y": -3.08,
+   "ret_3m": -16.65,
+   "ret_6m": -27.44,
+   "pct_from_high": 30.81,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "1,17,821",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 2251.99,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 52.32,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 51.3
+  },
+  {
+   "symbol": "KIRLOSENG",
+   "isin": "INE146L01010",
+   "name": "Kirloskar Oil Engines Ltd",
+   "market_cap": 23938.02,
+   "pe": 46.73,
+   "pb": 6.33,
+   "roe": 13.54,
+   "roce": 15.92,
+   "dividend_yield": 0.43,
+   "debt_to_equity": 1.48,
+   "sales_cagr": 18.5,
+   "profit_cagr": 23.6,
+   "operating_margin": 14.44,
+   "return_1y": 27.98,
+   "ret_3m": -23.85,
+   "ret_6m": -17.07,
+   "pct_from_high": 39.53,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "23,938",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 511.79,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 46.77,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.4
+  },
+  {
+   "symbol": "ELGIEQUIP",
+   "isin": "INE285A01027",
+   "name": "Elgi Equipments Ltd",
+   "market_cap": 18093.92,
+   "pe": 39.79,
+   "pb": 7.53,
+   "roe": 18.94,
+   "roce": 24.77,
+   "dividend_yield": 0.47,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 15.48,
+   "profit_cagr": 33.23,
+   "operating_margin": 14.76,
+   "return_1y": 22.15,
+   "ret_3m": -6.33,
+   "ret_6m": -5.16,
+   "pct_from_high": 12.59,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "18,094",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 454.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 39.78,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.9
+  },
+  {
+   "symbol": "INGERRAND",
+   "isin": "INE177A01018",
+   "name": "Ingersoll Rand (India) Ltd",
+   "market_cap": 13396.83,
+   "pe": 49.07,
+   "pb": 19.38,
+   "roe": 39.49,
+   "roce": 52.33,
+   "dividend_yield": 0.94,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.65,
+   "profit_cagr": 28.76,
+   "operating_margin": 24.15,
+   "return_1y": 24.63,
+   "ret_3m": 2.12,
+   "ret_6m": -9.98,
+   "pct_from_high": 14.34,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "13,397",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 273.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 49.07,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.8
+  },
+  {
+   "symbol": "KIRLOSBROS",
+   "isin": "INE732A01036",
+   "name": "Kirloskar Brothers Ltd",
+   "market_cap": 13340.7,
+   "pe": 35.47,
+   "pb": 5.19,
+   "roe": 14.64,
+   "roce": 17.61,
+   "dividend_yield": 0.42,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 10.81,
+   "profit_cagr": 18.31,
+   "operating_margin": 10.7,
+   "return_1y": 4.74,
+   "ret_3m": -7.25,
+   "ret_6m": -11.73,
+   "pct_from_high": 23.37,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "13,341",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 376.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 35.47,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.8
+  },
+  {
+   "symbol": "KSB",
+   "isin": "INE999A01023",
+   "name": "Ksb Ltd",
+   "market_cap": 10732.99,
+   "pe": 45.88,
+   "pb": 6.45,
+   "roe": 14.06,
+   "roce": 16.93,
+   "dividend_yield": 0.71,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.41,
+   "profit_cagr": 23.59,
+   "operating_margin": 11.38,
+   "return_1y": -19.31,
+   "ret_3m": -21.44,
+   "ret_6m": -27.63,
+   "pct_from_high": 40.01,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "10,733",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.7
+  },
+  {
+   "symbol": "KIRLPNU",
+   "isin": "INE811A01038",
+   "name": "Kirloskar Pneumatic Company Ltd",
+   "market_cap": 9764.54,
+   "pe": 37.62,
+   "pb": 7.57,
+   "roe": 20.13,
+   "roce": 25.95,
+   "dividend_yield": 0.8,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 57.83,
+   "profit_cagr": 148.5,
+   "operating_margin": 19.44,
+   "return_1y": 47.41,
+   "ret_3m": 7.54,
+   "ret_6m": -17.8,
+   "pct_from_high": 31.63,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "9,765",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.2
+  },
+  {
+   "symbol": "GREAVESCOT",
+   "isin": "INE224A01026",
+   "name": "Greaves Cotton Ltd",
+   "market_cap": 8842.84,
+   "pe": 112.31,
+   "pb": 6.47,
+   "roe": 5.76,
+   "roce": 4.93,
+   "dividend_yield": 0.53,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 17.76,
+   "profit_cagr": 83.46,
+   "operating_margin": 4.1,
+   "return_1y": 114.55,
+   "ret_3m": 92.35,
+   "ret_6m": 97.67,
+   "pct_from_high": 4.96,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "8,843",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 78.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 112.46,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.8
+  },
+  {
+   "symbol": "SWARAJENG",
+   "isin": "INE277A01016",
+   "name": "Swaraj Engines Ltd",
+   "market_cap": 4262.84,
+   "pe": 20.04,
+   "pb": 9.04,
+   "roe": 45.13,
+   "roce": 59.28,
+   "dividend_yield": 3.14,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 15.26,
+   "profit_cagr": 16.23,
+   "operating_margin": 12.83,
+   "return_1y": -1.67,
+   "ret_3m": -3.22,
+   "ret_6m": -9.39,
+   "pct_from_high": 20.05,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "4,263",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 212.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.04,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "SHAKTIPUMP",
+   "isin": "INE908D01010",
+   "name": "Shakti Pumps (India) Ltd",
+   "market_cap": 4256.61,
+   "pe": 26.58,
+   "pb": 2.38,
+   "roe": 8.96,
+   "roce": 14.75,
+   "dividend_yield": 0.29,
+   "debt_to_equity": 0.53,
+   "sales_cagr": 23.75,
+   "profit_cagr": 27.79,
+   "operating_margin": 9.76,
+   "return_1y": -52.46,
+   "ret_3m": -25.17,
+   "ret_6m": -36.48,
+   "pct_from_high": 55.09,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "4,257",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 160.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.58,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "OSWALPUMPS",
+   "isin": "INE0BYP01024",
+   "name": "Oswal Pumps Ltd",
+   "market_cap": 2429.44,
+   "pe": 8.75,
+   "pb": 1.37,
+   "roe": 15.61,
+   "roce": 20.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 74.65,
+   "profit_cagr": 122.41,
+   "operating_margin": 19.1,
+   "return_1y": -59.8,
+   "ret_3m": -23.37,
+   "ret_6m": -49.26,
+   "pct_from_high": 61.25,
+   "sector": "Capital Goods",
+   "market_cap_text": "2,429",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 277.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.75,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "ROTO",
+   "isin": "INE535D01037",
+   "name": "Roto Pumps Ltd",
+   "market_cap": 1488.53,
+   "pe": 35.11,
+   "pb": 5.59,
+   "roe": 15.91,
+   "roce": 21.41,
+   "dividend_yield": 0.24,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 17.6,
+   "profit_cagr": 6.19,
+   "operating_margin": 17.74,
+   "return_1y": 4.21,
+   "ret_3m": 26.02,
+   "ret_6m": 22.2,
+   "pct_from_high": 7.75,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "1,489",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 42.34,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 35.16,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "YUKEN",
+   "isin": "INE384C01016",
+   "name": "Yuken India Ltd",
+   "market_cap": 1378.78,
+   "pe": 78.8,
+   "pb": 3.6,
+   "roe": 4.57,
+   "roce": 8.88,
+   "dividend_yield": 0.15,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 16.75,
+   "profit_cagr": 22.47,
+   "operating_margin": 7.12,
+   "return_1y": 18.39,
+   "ret_3m": -10.9,
+   "ret_6m": 44.61,
+   "pct_from_high": 23.99,
+   "sector": "Compressors, Pumps & Diesel Engines",
+   "market_cap_text": "1,379",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 17.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 78.74,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "LATTEYS",
+   "isin": "INE262Z01023",
+   "name": "Latteys Industries Ltd",
+   "market_cap": 85.9,
+   "pe": 18.91,
+   "pb": 3.31,
+   "roe": 17.16,
+   "roce": 23.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.36,
+   "sales_cagr": 30.59,
+   "profit_cagr": 39.55,
+   "operating_margin": 5.7,
+   "return_1y": -33.27,
+   "ret_3m": -27.79,
+   "ret_6m": -33.89,
+   "pct_from_high": 49.97,
+   "sector": "Capital Goods",
+   "market_cap_text": "86",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": 4.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.26,
+   "pe_stored_vs_ttm_pct": -1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "MAKS",
+   "isin": "INE0CDK01019",
+   "name": "Maks Energy Solutions India Ltd",
+   "market_cap": 8.56,
+   "pe": 13.87,
+   "pb": 0.53,
+   "roe": 3.82,
+   "roce": 19.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.0,
+   "sales_cagr": 10.45,
+   "profit_cagr": 35.4,
+   "operating_margin": 6.73,
+   "return_1y": -58.35,
+   "ret_3m": -13.94,
+   "ret_6m": -51.57,
+   "pct_from_high": 60.29,
+   "sector": "Capital Goods",
+   "market_cap_text": "9",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "CUMMINSIND",
+   "name": "Cummins India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3170.3,
+    3054.9,
+    3011.2,
+    3426.0,
+    3301.2
+   ],
+   "operating_profit": [
+    694.8,
+    634.5,
+    642.1,
+    616.2,
+    506.3
+   ],
+   "net_profit": [
+    622.3,
+    486.1,
+    649.5,
+    609.3,
+    507.2
+   ],
+   "other_income": [
+    122.8,
+    116.0,
+    144.7,
+    137.3,
+    137.2
+   ],
+   "total_income": [
+    3293.0,
+    3170.9,
+    3155.9,
+    3563.3,
+    3438.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.1,
+   "revenue_qoq_pct": -3.6,
+   "net_profit_yoy_pct": -18.5,
+   "op_margin_pct": [
+    21.9,
+    20.8,
+    21.3,
+    18.0,
+    15.3
+   ],
+   "revenue_text": [
+    "3,170",
+    "3,055",
+    "3,011",
+    "3,426",
+    "3,301"
+   ],
+   "net_profit_text": [
+    "622",
+    "486",
+    "649",
+    "609",
+    "507"
+   ],
+   "other_income_text": [
+    "123",
+    "116",
+    "145",
+    "137",
+    "137"
+   ],
+   "total_income_text": [
+    "3,293",
+    "3,171",
+    "3,156",
+    "3,563",
+    "3,438"
+   ],
+   "total_income_yoy_pct": 4.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6171,
+    7772,
+    9000,
+    10391,
+    12143
+   ],
+   "net_profit_yearly": [
+    934,
+    1228,
+    1721,
+    2000,
+    2362
+   ],
+   "operating_profit_yearly": [
+    888,
+    1248,
+    1770,
+    2080,
+    2595
+   ],
+   "op_margin_yearly_pct": [
+    14.4,
+    16.1,
+    19.7,
+    20.0,
+    21.4
+   ],
+   "revenue_cagr_4y_pct": 18.4,
+   "ttm_net_profit": 2251.99,
+   "pe_ttm": 52.32
+  },
+  {
+   "symbol": "KIRLOSENG",
+   "name": "Kirloskar Oil Engines Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1948.4,
+    1872.6,
+    2116.2,
+    1999.5,
+    2284.0
+   ],
+   "operating_profit": [
+    381.8,
+    331.4,
+    375.5,
+    300.3,
+    337.5
+   ],
+   "net_profit": [
+    159.2,
+    111.4,
+    155.2,
+    113.7,
+    131.5
+   ],
+   "other_income": [
+    12.6,
+    10.0,
+    12.9,
+    15.2,
+    10.7
+   ],
+   "total_income": [
+    1960.9,
+    1882.6,
+    2129.2,
+    2014.7,
+    2294.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.2,
+   "revenue_qoq_pct": 14.2,
+   "net_profit_yoy_pct": -17.4,
+   "op_margin_pct": [
+    19.6,
+    17.7,
+    17.7,
+    15.0,
+    14.8
+   ],
+   "revenue_text": [
+    "1,948",
+    "1,873",
+    "2,116",
+    "2,000",
+    "2,284"
+   ],
+   "net_profit_text": [
+    "159",
+    "111",
+    "155",
+    "114",
+    "131"
+   ],
+   "other_income_text": [
+    "13",
+    "10",
+    "13",
+    "15",
+    "11"
+   ],
+   "total_income_text": [
+    "1,961",
+    "1,883",
+    "2,129",
+    "2,015",
+    "2,295"
+   ],
+   "total_income_yoy_pct": 17.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4022,
+    5024,
+    5898,
+    6349,
+    7701
+   ],
+   "net_profit_yearly": [
+    175,
+    332,
+    442,
+    489,
+    562
+   ],
+   "operating_profit_yearly": [
+    412,
+    734,
+    1028,
+    1191,
+    1415
+   ],
+   "op_margin_yearly_pct": [
+    10.2,
+    14.6,
+    17.4,
+    18.8,
+    18.4
+   ],
+   "revenue_cagr_4y_pct": 17.6,
+   "ttm_net_profit": 511.79,
+   "pe_ttm": 46.77
+  },
+  {
+   "symbol": "ELGIEQUIP",
+   "name": "Elgi Equipments Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    968.0,
+    1003.4,
+    1112.6,
+    1062.2,
+    1134.3
+   ],
+   "operating_profit": [
+    139.9,
+    143.9,
+    174.2,
+    155.3,
+    185.0
+   ],
+   "net_profit": [
+    121.4,
+    95.2,
+    128.0,
+    103.3,
+    128.3
+   ],
+   "other_income": [
+    51.4,
+    24.5,
+    22.2,
+    20.4,
+    20.6
+   ],
+   "total_income": [
+    1019.4,
+    1027.9,
+    1134.8,
+    1082.6,
+    1154.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.2,
+   "revenue_qoq_pct": 6.8,
+   "net_profit_yoy_pct": 5.7,
+   "op_margin_pct": [
+    14.5,
+    14.3,
+    15.7,
+    14.6,
+    16.3
+   ],
+   "revenue_text": [
+    "968",
+    "1,003",
+    "1,113",
+    "1,062",
+    "1,134"
+   ],
+   "net_profit_text": [
+    "121",
+    "95",
+    "128",
+    "103",
+    "128"
+   ],
+   "other_income_text": [
+    "51",
+    "24",
+    "22",
+    "20",
+    "21"
+   ],
+   "total_income_text": [
+    "1,019",
+    "1,028",
+    "1,135",
+    "1,083",
+    "1,155"
+   ],
+   "total_income_yoy_pct": 13.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2525,
+    3041,
+    3218,
+    3510,
+    3951
+   ],
+   "net_profit_yearly": [
+    178,
+    371,
+    312,
+    350,
+    430
+   ],
+   "operating_profit_yearly": [
+    292,
+    433,
+    486,
+    525,
+    579
+   ],
+   "op_margin_yearly_pct": [
+    11.6,
+    14.2,
+    15.1,
+    15.0,
+    14.7
+   ],
+   "revenue_cagr_4y_pct": 11.8,
+   "ttm_net_profit": 454.8,
+   "pe_ttm": 39.78
+  },
+  {
+   "symbol": "INGERRAND",
+   "name": "Ingersoll Rand (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    321.9,
+    455.5,
+    299.6,
+    379.5,
+    397.5
+   ],
+   "operating_profit": [
+    75.8,
+    114.2,
+    69.0,
+    90.2,
+    84.3
+   ],
+   "net_profit": [
+    60.4,
+    71.9,
+    64.8,
+    70.5,
+    65.9
+   ],
+   "other_income": [
+    9.0,
+    11.5,
+    8.4,
+    9.8,
+    9.0
+   ],
+   "total_income": [
+    330.9,
+    467.0,
+    308.0,
+    389.3,
+    406.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.5,
+   "revenue_qoq_pct": 4.8,
+   "net_profit_yoy_pct": 9.1,
+   "op_margin_pct": [
+    23.6,
+    25.1,
+    23.0,
+    23.8,
+    21.2
+   ],
+   "revenue_text": [
+    "322",
+    "455",
+    "300",
+    "379",
+    "398"
+   ],
+   "net_profit_text": [
+    "60",
+    "72",
+    "65",
+    "70",
+    "66"
+   ],
+   "other_income_text": [
+    "9",
+    "12",
+    "8",
+    "10",
+    "9"
+   ],
+   "total_income_text": [
+    "331",
+    "467",
+    "308",
+    "389",
+    "407"
+   ],
+   "total_income_yoy_pct": 22.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    910,
+    1151,
+    1214,
+    1336,
+    1392
+   ],
+   "net_profit_yearly": [
+    110,
+    183,
+    222,
+    268,
+    256
+   ],
+   "operating_profit_yearly": [
+    152,
+    246,
+    290,
+    340,
+    333
+   ],
+   "op_margin_yearly_pct": [
+    16.7,
+    21.4,
+    23.9,
+    25.5,
+    23.9
+   ],
+   "revenue_cagr_4y_pct": 11.2,
+   "ttm_net_profit": 273.02,
+   "pe_ttm": 49.07
+  },
+  {
+   "symbol": "KIRLOSBROS",
+   "name": "Kirloskar Brothers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1027.7,
+    1116.2,
+    1415.1,
+    1104.9,
+    1276.7
+   ],
+   "operating_profit": [
+    108.4,
+    141.8,
+    182.2,
+    115.8,
+    124.3
+   ],
+   "net_profit": [
+    71.0,
+    124.3,
+    111.5,
+    66.6,
+    73.7
+   ],
+   "other_income": [
+    15.1,
+    19.1,
+    27.1,
+    14.8,
+    18.9
+   ],
+   "total_income": [
+    1042.8,
+    1135.3,
+    1442.2,
+    1119.7,
+    1295.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.2,
+   "revenue_qoq_pct": 15.5,
+   "net_profit_yoy_pct": 3.8,
+   "op_margin_pct": [
+    10.5,
+    12.7,
+    12.9,
+    10.5,
+    9.7
+   ],
+   "revenue_text": [
+    "1,028",
+    "1,116",
+    "1,415",
+    "1,105",
+    "1,277"
+   ],
+   "net_profit_text": [
+    "71",
+    "124",
+    "112",
+    "67",
+    "74"
+   ],
+   "other_income_text": [
+    "15",
+    "19",
+    "27",
+    "15",
+    "19"
+   ],
+   "total_income_text": [
+    "1,043",
+    "1,135",
+    "1,442",
+    "1,120",
+    "1,296"
+   ],
+   "total_income_yoy_pct": 24.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3058,
+    3730,
+    4001,
+    4492,
+    4538
+   ],
+   "net_profit_yearly": [
+    94,
+    236,
+    348,
+    415,
+    374
+   ],
+   "operating_profit_yearly": [
+    206,
+    399,
+    520,
+    609,
+    544
+   ],
+   "op_margin_yearly_pct": [
+    6.7,
+    10.7,
+    13.0,
+    13.6,
+    12.0
+   ],
+   "revenue_cagr_4y_pct": 10.4,
+   "ttm_net_profit": 376.1,
+   "pe_ttm": 35.47
+  },
+  {
+   "symbol": "KSB",
+   "name": "Ksb Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KIRLPNU",
+   "name": "Kirloskar Pneumatic Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GREAVESCOT",
+   "name": "Greaves Cotton Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    815.5,
+    875.5,
+    1000.3,
+    974.1,
+    1175.9
+   ],
+   "operating_profit": [
+    51.9,
+    62.1,
+    68.2,
+    56.3,
+    73.4
+   ],
+   "net_profit": [
+    26.0,
+    25.5,
+    22.5,
+    25.8,
+    4.8
+   ],
+   "other_income": [
+    10.4,
+    8.4,
+    13.1,
+    10.9,
+    11.2
+   ],
+   "total_income": [
+    825.9,
+    883.9,
+    1013.4,
+    985.1,
+    1187.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 44.2,
+   "revenue_qoq_pct": 20.7,
+   "net_profit_yoy_pct": -81.5,
+   "op_margin_pct": [
+    6.4,
+    7.1,
+    6.8,
+    5.8,
+    6.2
+   ],
+   "revenue_text": [
+    "815",
+    "875",
+    "1,000",
+    "974",
+    "1,176"
+   ],
+   "net_profit_text": [
+    "26",
+    "26",
+    "23",
+    "26",
+    "5"
+   ],
+   "other_income_text": [
+    "10",
+    "8",
+    "13",
+    "11",
+    "11"
+   ],
+   "total_income_text": [
+    "826",
+    "884",
+    "1,013",
+    "985",
+    "1,187"
+   ],
+   "total_income_yoy_pct": 43.7,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2918,
+    3437
+   ],
+   "net_profit_yearly": [
+    58,
+    107
+   ],
+   "operating_profit_yearly": [
+    136,
+    239
+   ],
+   "op_margin_yearly_pct": [
+    4.7,
+    7.0
+   ],
+   "ttm_net_profit": 78.63,
+   "pe_ttm": 112.46
+  },
+  {
+   "symbol": "SWARAJENG",
+   "name": "Swaraj Engines Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    504.0,
+    473.2,
+    545.8,
+    588.4,
+    635.2
+   ],
+   "operating_profit": [
+    68.0,
+    62.0,
+    75.0,
+    76.8,
+    86.5
+   ],
+   "net_profit": [
+    49.7,
+    42.1,
+    54.6,
+    55.5,
+    60.6
+   ],
+   "other_income": [
+    4.6,
+    3.7,
+    3.7,
+    3.7,
+    1.6
+   ],
+   "total_income": [
+    508.6,
+    476.9,
+    549.5,
+    592.1,
+    636.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.0,
+   "revenue_qoq_pct": 8.0,
+   "net_profit_yoy_pct": 21.9,
+   "op_margin_pct": [
+    13.5,
+    13.1,
+    13.7,
+    13.0,
+    13.6
+   ],
+   "revenue_text": [
+    "504",
+    "473",
+    "546",
+    "588",
+    "635"
+   ],
+   "net_profit_text": [
+    "50",
+    "42",
+    "55",
+    "56",
+    "61"
+   ],
+   "other_income_text": [
+    "5",
+    "4",
+    "4",
+    "4",
+    "2"
+   ],
+   "total_income_text": [
+    "509",
+    "477",
+    "549",
+    "592",
+    "637"
+   ],
+   "total_income_yoy_pct": 25.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1138,
+    1422,
+    1419,
+    1682,
+    2007
+   ],
+   "net_profit_yearly": [
+    109,
+    134,
+    138,
+    166,
+    196
+   ],
+   "operating_profit_yearly": [
+    155,
+    186,
+    188,
+    227,
+    272
+   ],
+   "op_margin_yearly_pct": [
+    13.7,
+    13.1,
+    13.3,
+    13.5,
+    13.6
+   ],
+   "revenue_cagr_4y_pct": 15.2,
+   "ttm_net_profit": 212.76,
+   "pe_ttm": 20.04
+  },
+  {
+   "symbol": "SHAKTIPUMP",
+   "name": "Shakti Pumps (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    666.4,
+    551.0,
+    857.8,
+    858.7,
+    746.0
+   ],
+   "operating_profit": [
+    135.9,
+    59.0,
+    83.2,
+    82.9,
+    64.0
+   ],
+   "net_profit": [
+    90.7,
+    31.7,
+    38.3,
+    51.6,
+    38.5
+   ],
+   "other_income": [
+    5.5,
+    7.7,
+    9.7,
+    10.3,
+    12.4
+   ],
+   "total_income": [
+    671.9,
+    558.7,
+    867.5,
+    869.0,
+    758.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.0,
+   "revenue_qoq_pct": -13.1,
+   "net_profit_yoy_pct": -57.5,
+   "op_margin_pct": [
+    20.4,
+    10.7,
+    9.7,
+    9.6,
+    8.6
+   ],
+   "revenue_text": [
+    "666",
+    "551",
+    "858",
+    "859",
+    "746"
+   ],
+   "net_profit_text": [
+    "91",
+    "32",
+    "38",
+    "52",
+    "39"
+   ],
+   "other_income_text": [
+    "6",
+    "8",
+    "10",
+    "10",
+    "12"
+   ],
+   "total_income_text": [
+    "672",
+    "559",
+    "867",
+    "869",
+    "758"
+   ],
+   "total_income_yoy_pct": 12.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1179,
+    968,
+    1371,
+    2516,
+    2698
+   ],
+   "net_profit_yearly": [
+    65,
+    24,
+    142,
+    408,
+    258
+   ],
+   "operating_profit_yearly": [
+    110,
+    67,
+    225,
+    603,
+    422
+   ],
+   "op_margin_yearly_pct": [
+    9.4,
+    6.9,
+    16.4,
+    24.0,
+    15.6
+   ],
+   "revenue_cagr_4y_pct": 23.0,
+   "ttm_net_profit": 160.13,
+   "pe_ttm": 26.58
+  },
+  {
+   "symbol": "OSWALPUMPS",
+   "name": "Oswal Pumps Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    539.6,
+    501.1,
+    509.7,
+    473.6,
+    506.3
+   ],
+   "operating_profit": [
+    128.0,
+    127.1,
+    118.1,
+    74.3,
+    57.4
+   ],
+   "net_profit": [
+    97.5,
+    91.6,
+    92.5,
+    53.8,
+    39.6
+   ],
+   "other_income": [
+    6.8,
+    6.7,
+    6.9,
+    8.1,
+    5.5
+   ],
+   "total_income": [
+    546.5,
+    507.7,
+    516.7,
+    481.7,
+    511.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -6.2,
+   "revenue_qoq_pct": 6.9,
+   "net_profit_yoy_pct": -59.4,
+   "op_margin_pct": [
+    23.7,
+    25.4,
+    23.2,
+    15.7,
+    11.3
+   ],
+   "revenue_text": [
+    "540",
+    "501",
+    "510",
+    "474",
+    "506"
+   ],
+   "net_profit_text": [
+    "98",
+    "92",
+    "93",
+    "54",
+    "40"
+   ],
+   "other_income_text": [
+    "7",
+    "7",
+    "7",
+    "8",
+    "5"
+   ],
+   "total_income_text": [
+    "546",
+    "508",
+    "517",
+    "482",
+    "512"
+   ],
+   "total_income_yoy_pct": -6.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    387,
+    761,
+    1430,
+    2064
+   ],
+   "net_profit_yearly": [
+    34,
+    98,
+    281,
+    376
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    420,
+    514
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    29.4,
+    24.9
+   ],
+   "ttm_net_profit": 277.56,
+   "pe_ttm": 8.75
+  },
+  {
+   "symbol": "ROTO",
+   "name": "Roto Pumps Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    64.8,
+    72.7,
+    81.3,
+    75.6,
+    100.2
+   ],
+   "operating_profit": [
+    11.7,
+    13.6,
+    12.8,
+    15.2,
+    29.8
+   ],
+   "net_profit": [
+    6.0,
+    6.8,
+    5.7,
+    9.2,
+    20.6
+   ],
+   "other_income": [
+    1.3,
+    0.7,
+    0.4,
+    1.9,
+    1.1
+   ],
+   "total_income": [
+    66.1,
+    73.4,
+    81.7,
+    77.4,
+    101.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 54.6,
+   "revenue_qoq_pct": 32.5,
+   "net_profit_yoy_pct": 245.3,
+   "op_margin_pct": [
+    18.0,
+    18.7,
+    15.7,
+    20.1,
+    29.7
+   ],
+   "revenue_text": [
+    "65",
+    "73",
+    "81",
+    "76",
+    "100"
+   ],
+   "net_profit_text": [
+    "6",
+    "7",
+    "6",
+    "9",
+    "21"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "0",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "66",
+    "73",
+    "82",
+    "77",
+    "101"
+   ],
+   "total_income_yoy_pct": 53.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    176,
+    226,
+    274,
+    298,
+    285
+   ],
+   "net_profit_yearly": [
+    30,
+    33,
+    39,
+    33,
+    25
+   ],
+   "operating_profit_yearly": [
+    45,
+    53,
+    66,
+    63,
+    52
+   ],
+   "op_margin_yearly_pct": [
+    25.5,
+    23.6,
+    23.9,
+    21.3,
+    18.1
+   ],
+   "revenue_cagr_4y_pct": 12.8,
+   "ttm_net_profit": 42.34,
+   "pe_ttm": 35.16
+  },
+  {
+   "symbol": "YUKEN",
+   "name": "Yuken India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    112.5,
+    112.0,
+    133.1,
+    134.3,
+    160.4
+   ],
+   "operating_profit": [
+    13.4,
+    8.9,
+    15.7,
+    15.1,
+    18.1
+   ],
+   "net_profit": [
+    5.1,
+    -0.5,
+    5.8,
+    5.2,
+    7.0
+   ],
+   "other_income": [
+    1.0,
+    1.4,
+    0.8,
+    1.1,
+    0.9
+   ],
+   "total_income": [
+    113.5,
+    113.4,
+    133.9,
+    135.4,
+    161.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 42.5,
+   "revenue_qoq_pct": 19.4,
+   "net_profit_yoy_pct": 36.5,
+   "op_margin_pct": [
+    11.9,
+    8.0,
+    11.8,
+    11.2,
+    11.3
+   ],
+   "revenue_text": [
+    "113",
+    "112",
+    "133",
+    "134",
+    "160"
+   ],
+   "net_profit_text": [
+    "5",
+    "−1",
+    "6",
+    "5",
+    "7"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "113",
+    "113",
+    "134",
+    "135",
+    "161"
+   ],
+   "total_income_yoy_pct": 42.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    331,
+    372,
+    423,
+    457,
+    462
+   ],
+   "net_profit_yearly": [
+    14,
+    10,
+    18,
+    25,
+    14
+   ],
+   "operating_profit_yearly": [
+    34,
+    32,
+    45,
+    55,
+    51
+   ],
+   "op_margin_yearly_pct": [
+    10.3,
+    8.7,
+    10.6,
+    12.0,
+    10.9
+   ],
+   "revenue_cagr_4y_pct": 8.7,
+   "ttm_net_profit": 17.51,
+   "pe_ttm": 78.74
+  },
+  {
+   "symbol": "LATTEYS",
+   "name": "Latteys Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    20.5,
+    33.9,
+    38.9,
+    38.7,
+    35.2
+   ],
+   "operating_profit": [
+    1.1,
+    1.9,
+    2.4,
+    2.3,
+    2.3
+   ],
+   "net_profit": [
+    0.6,
+    0.9,
+    1.4,
+    1.3,
+    0.9
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    20.5,
+    33.9,
+    38.9,
+    38.7,
+    35.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 72.0,
+   "revenue_qoq_pct": -8.9,
+   "net_profit_yoy_pct": 50.0,
+   "op_margin_pct": [
+    5.1,
+    5.6,
+    6.1,
+    5.9,
+    6.6
+   ],
+   "revenue_text": [
+    "20",
+    "34",
+    "39",
+    "39",
+    "35"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "20",
+    "34",
+    "39",
+    "39",
+    "35"
+   ],
+   "total_income_yoy_pct": 72.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    52,
+    64,
+    80,
+    117
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    2,
+    4
+   ],
+   "operating_profit_yearly": [
+    3,
+    5,
+    4,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    5.6,
+    7.8,
+    5.5,
+    5.6
+   ],
+   "ttm_net_profit": 4.46,
+   "pe_ttm": 19.26
+  },
+  {
+   "symbol": "MAKS",
+   "name": "Maks Energy Solutions India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    44,
+    66,
+    54
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    2,
+    3,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    4.7,
+    4.4,
+    5.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "15 listed companies; FinLit covers 4, worth ₹1.72 lakh Cr. Revenue rose 12% but profit fell 13.7% in Jul–Sep 2026, as metal and freight costs squeezed margins. The median stock trades at 44.2× earnings and is up 9% in a year.",
+     "text": "Companies 15 4 with full data Total market value ₹1.72 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −13.7% 4 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 44.2× Companies with a profit Median 1-year move +9.0% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 12.4% but profit fell 13.7%: Cummins and Kirloskar Oil Engines sold more but earned less as metal and freight costs rose.",
+     "text": "4 Nov Cummins India : revenue ₹3,301 Cr (+4.1%); profit ₹507 Cr (−18.5%); commodity and freight costs and product mix hit margins; demand healthy from data centres, manufacturing and real estate. 4 Nov Kirloskar Oil Engines : revenue ₹2,284 Cr (+17.1%); profit ₹130 Cr (−18.1%) on higher raw-material costs; record standalone sales ₹1,722 Cr (+19%). Nov Profit at Elgi +5.7% and Kirloskar Brothers +3.8%. Source: FinLit. 30 Nov Capital goods output rose 22.5% in October. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of diesel engines and generator sets, air compressors and pumps for industry, farms, buildings and data centres.",
+     "text": "Cummins India and Kirloskar Oil Engines make diesel engines and generator sets for backup power, construction and farm machinery; Elgi Equipments, Ingersoll Rand and Kirloskar Pneumatic make air compressors; Kirloskar Brothers, KSB, Shakti Pumps and WPIL make pumps for water supply, irrigation and industry. Generator sets must meet CPCB IV+ i emission norms. Who does what Company What it does Cummins India Diesel engines and generator sets (Cummins) Kirloskar Oil Engines Engines, generator sets, farm equipment Elgi Equipments Air compressors Kirloskar Brothers Pumps and valves"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By product Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Engines and generator sets Cummins India , Kirloskar Oil Engines ₹1.41 lakh Cr +9.1% ₹639 Cr −18.3% Compressors Elgi Equipments ₹0.18 lakh Cr +17.2% ₹128 Cr +5.7% Pumps Kirloskar Brothers ₹0.13 lakh Cr +24.2% ₹74 Cr +3.8% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported Cummins India ₹3,301 Cr, +4.1% ₹507 Cr, −18.5% Metal and freight costs, product mix; high-horsepower exports −4% 4 Nov Kirloskar Oil Engines ₹2,284 Cr, +17.1% ₹130 Cr, −18.1% Raw-material costs; record standalone sales 4 Nov Elgi Equipments +17.2% (FinLit) ₹128 Cr, +5.7% (FinLit) Air compressors FinLit Kirloskar Brothers +24.2% (FinLit) ₹74 Cr, +3.8% (FinLit) Pumps and valves FinLit Ingersoll Rand (India) +23.5% (FinLit) ₹66 Cr, +9.1% (FinLit) Air compressors; no sub-industry in FinLit FinLit KSB +18.9% (FinLit) ₹61 Cr, −10.2% (FinLit) Pumps and valves; no sub-industry in FinLit FinLit Kirloskar Pneumatic −15.6% (FinLit) ₹40 Cr, −8.1% (FinLit) Compressors; no sub-industry in FinLit FinLit Shakti Pumps +12.0% (FinLit) ₹39 Cr, −57.5% (FinLit) Solar and submersible pumps; no sub-industry in FinLit FinLit WPIL −16.8% (FinLit) ₹22 Cr, −45.9% (FinLit) Pumps and water projects; no sub-industry in FinLit FinLit Roto Pumps +54.6% (FinLit) ₹21 Cr, +245.3% (FinLit) Industrial pumps; no sub-industry in FinLit FinLit Greaves Cotton +44.2% (FinLit) ₹5 Cr, −81.5% (FinLit) Engines, electric two-wheelers; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists makers FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Capital goods output rose 22.5% in October 2026, and electricity output rose 21.6%.",
+     "text": "Measure Latest Period What it tells you Capital goods output +22.5% Oct 2026 Industrial investment Electricity output +21.6% Oct 2026 Power demand Kirloskar Oil Engines standalone sales ₹1,722 Cr (+19%) Jul–Sep 2026 Record quarter Cummins demand Data centres, manufacturing, real estate Jul–Sep 2026 Company commentary Cummins high-horsepower exports ₹268 Cr (−4%) Jul–Sep 2026 Overseas demand Sources: MoSPI ; Office of the Economic Adviser ; Cummins India; Kirloskar Oil Engines."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Engine, compressor and pump makers earn on volume and pricing; metal costs and product mix set margins. Operating margin was 14.4% against 18.6%.",
+     "text": "Volumes. Backup power, construction, farms and factories. Pricing. Cummins raised prices; it said the benefit will come through gradually. Service and parts. A steadier income from the installed base. Rules. CPCB IV+ i gensets cost more, which raises revenue per unit."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an engine or pump maker",
+     "lead": "Read volumes and mix, then margins against metal costs.",
+     "text": "Check What it tells you Volume and mix Large against small engines EBITDA margin Pricing against costs Exports Overseas demand Service and parts Steadier income Order book Data-centre and project orders Median P/E here is 44.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 4 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 29.1% below its high and moved −12.5% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 4 11 Dec 2026 Within 10% of 52-week high 0 of 4 11 Dec 2026 Median from 52-week high −29.1% Latest price Median 3-month move −12.5% Weekly closes Value-weighted 3 months −15.5% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can price increases restore margins? Revenue rose 12.4% but the operating margin fell to 14.4% from 18.6%.",
+     "text": "Supporting Pressuring Data-centre and manufacturing demand Metal and freight costs Price increases taken Less profitable product mix Capital goods output +22.5% High-horsepower exports −4% at Cummins What would answer it: margins in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 12.4% and net profit fell 13.7%. Profit grew at 2 of 4; the median company's sales grew 17.2%.",
+     "text": "Companies reported 4 of 4 Jul–Sep 2026 Revenue +12.4% ₹7,996 Cr combined Operating profit −13.0% Margin 14.4% (was 18.6%) Net profit −13.7% ₹841 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Cummins India ₹3,301 Cr +4.1% −27.1% 15.3% ₹507 Cr −18.5% Kirloskar Oil Engines ₹2,284 Cr +17.2% −11.6% 14.8% ₹131 Cr −17.4% Elgi Equipments ₹1,134 Cr +17.2% +32.2% 16.3% ₹128 Cr +5.7% Kirloskar Brothers ₹1,277 Cr +24.2% +14.7% 9.7% ₹74 Cr +3.8% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Cummins India is the largest at ₹1.17 lakh Cr, 68% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Cummins India Diesel engines and generator sets (Cummins) 1,17,153 53.1× 27.1% +4.1% −4.3% Kirloskar Oil Engines Engines, generator sets, farm equipment 23,827 48.4× 13.5% +17.2% +54.9% Elgi Equipments Air compressors 17,826 40.0× 18.9% +17.2% +16.2% Kirloskar Brothers Pumps and valves 12,722 33.4× 14.6% +24.2% +1.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 17.4% (+0.54 pts in a year) and domestic institutions 20.0% (−0.21 pts); promoters hold 48.7%.",
+     "text": "Foreign institutions 17.4% +0.54 pts in a year Domestic institutions 20.0% −0.21 pts in a year Promoters 48.7% −0.01 pts in a year Over the year, foreign investors added most at Kirloskar Oil Engines (+2.72 pts); cut most at Elgi Equipments (−5.92 pts); domestic institutions added most at Elgi Equipments (+5.22 pts). Company Promoter Change Foreign Change Domestic Change Cummins India 51.00% 0.00 pts 19.48% +1.13 pts 20.82% −1.01 pts Kirloskar Oil Engines 41.03% −0.09 pts 11.06% +2.72 pts 27.03% −0.96 pts Elgi Equipments 31.19% 0.00 pts 20.20% −5.92 pts 11.47% +5.22 pts Kirloskar Brothers 65.95% 0.00 pts 6.12% +0.10 pts 10.85% +0.96 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 4 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Emission rules for gensets, the solar-pump scheme and water projects shape demand.",
+     "text": "Rule What it does Source Genset emission norms i CPCB IV+ in force since July 2023. CPCB Solar pumps (PM-KUSUM) Subsidies for farm solar pumps. MNRE Water supply Pumps for piped water projects. Jal Jeevan Mission Industrial output Monthly IIP. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Metal costs, a slowdown in projects and export demand would show first.",
+     "text": "Risk The number that would show it early Metal and freight costs Margins Project slowdown Order inflow Exports Export revenue Competition Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 15 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did profits fall while sales rose? Metal and freight costs rose faster than prices, and the product mix was less profitable. What are CPCB IV+ norms? Emission rules for diesel generator sets in force since July 2023. Which companies make pumps? Kirloskar Brothers, KSB, Shakti Pumps, WPIL and Roto Pumps, among listed companies."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : IIP, October 2026 Office of the Economic Adviser : core industries, October 2026 CPCB Company results for Jul–Sep 2026: Cummins India, Kirloskar Oil Engines FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +12.4%, profit −13.7%. Source: FinLit. Cummins. Profit −18.5% on costs. Source: Cummins India. Kirloskar Oil Engines. Record standalone sales. Source: Kirloskar Oil Engines. Industry. Capital goods output +22.5% in October. Source: MoSPI. Valuation. Median P/E 44.2×; median one-year return +9.0%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +12.4%, operating profit −13.0%, net profit −13.7% on a year earlier, across 4 companies; operating margin 14.4% against 18.6%.",
+     "text": "Revenue ₹7,996 Cr +12.4% YoY Operating profit ₹1,153 Cr −13.0% YoY Operating margin 14.4% was 18.6% Net profit ₹841 Cr −13.7% YoY Profit grew at 2 of 4 Year on year In a loss 0 of 4 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +5.3% and operating profit −2.9%. FinLit quarterly results data. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 13.5% to 27.1%, median 16.8%; median P/E 44.2×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Cummins India 1,17,153 53.1× 14.41× 41.1× 27.1% 30.1% 0.00 21.4% 22.7% −4.3% Kirloskar Oil Engines 23,827 48.4× 6.55× 20.9× 13.5% 15.9% 1.48 18.4% 18.5% +54.9% Elgi Equipments 17,826 40.0× 7.56× 25.1× 18.9% 24.8% 0.15 14.7% 15.5% +16.2% Kirloskar Brothers 12,722 33.4× 4.88× 20.8× 14.6% 17.6% 0.08 12.0% 10.8% +1.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹28,333 Cr of annual revenue. Cummins India sells the most (43%).",
+     "text": "Cummins India and Kirloskar Oil Engines lead diesel engines and generator sets; Elgi, Ingersoll Rand and Kirloskar Pneumatic compete in compressors; Kirloskar Brothers, KSB, Shakti Pumps and others in pumps. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Cummins India 12,143 42.9% 2,362 19.4% 30.1% 22.7% Kirloskar Oil Engines 7,701 27.2% 562 7.3% 15.9% 18.5% Kirloskar Brothers 4,538 16.0% 374 8.2% 17.6% 10.8% Elgi Equipments 3,951 13.9% 430 10.9% 24.8% 15.5% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 4 companies with a figure hold more cash than debt; median debt is 0.11× equity. Most stretched: Kirloskar Oil Engines, with net debt 3.2× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Cummins India 0.00× Net cash 30.1% 27.1% Kirloskar Oil Engines 1.48× 3.2× 15.9% 13.5% Elgi Equipments 0.15× 0.4× 24.8% 18.9% Kirloskar Brothers 0.08× Net cash 17.6% 14.6% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 12.4%: data centres, factories, water and farms drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Data centres Large generator sets Cited by Cummins Factories Compressors, gensets Capital goods output +22.5% Water and irrigation Pumps Jal Jeevan, PM-KUSUM Exports Engines High-horsepower −4%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Cummins said the benefit of its price increases will come through gradually.",
+     "text": "Company What management said When Cummins India Revenue +4.1%; profit −18.5%; price increases taken, benefits to flow through progressively. Results, 4 Nov 2026 Kirloskar Oil Engines Record standalone sales ₹1,722 Cr (+19%); consolidated profit −18.1%. Results, 4 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 44.2×, median P/B 7.05×, median EV/EBITDA 23.0×. Lowest P/B: Kirloskar Brothers (4.88×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Cummins India 53.1× 14.41× 41.1× 1.56% Kirloskar Oil Engines 48.4× 6.55× 20.9× 0.43% Elgi Equipments 40.0× 7.56× 25.1× 0.48% Kirloskar Brothers 33.4× 4.88× 20.8× 0.44% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 17.4% (+0.54 pts in a year) and domestic institutions 20.0% (−0.21 pts); promoters hold 48.7%.",
+     "text": "Over the year, foreign investors added most at Kirloskar Oil Engines (+2.72 pts); cut most at Elgi Equipments (−5.92 pts); domestic institutions added most at Elgi Equipments (+5.22 pts). Company Promoter Change Foreign Change Domestic Change Cummins India 51.00% 0.00 pts 19.48% +1.13 pts 20.82% −1.01 pts Kirloskar Oil Engines 41.03% −0.09 pts 11.06% +2.72 pts 27.03% −0.96 pts Elgi Equipments 31.19% 0.00 pts 20.20% −5.92 pts 11.47% +5.22 pts Kirloskar Brothers 65.95% 0.00 pts 6.12% +0.10 pts 10.85% +0.96 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Cummins India holds 68% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Cummins India 1,17,153 68.3% ₹12,143 Cr Kirloskar Oil Engines 23,827 13.9% ₹7,701 Cr Elgi Equipments 17,826 10.4% ₹3,951 Cr Kirloskar Brothers 12,722 7.4% ₹4,538 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −12.5%; over a year +9.0%, against +6.5% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Cummins India +3.9% −15.2% −4.3% −31.2% Kirloskar Oil Engines +4.0% −25.2% +54.9% −39.8% Elgi Equipments +0.3% −8.8% +16.2% −13.9% Kirloskar Brothers −1.7% −9.9% +1.9% −26.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Cummins India ₹1,17,153 Cr Diesel engines and generator sets (Cummins) Jul–Sep 2026: revenue ₹3,301 Cr ( +4.1% ), operating profit ₹506 Cr ( −27.1% ), net profit ₹507 Cr ( −18.5% ). P/E 53.1×, ROE 27.1%, debt/equity 0.00, 1 year −4.3% . Open the company report Kirloskar Oil Engines ₹23,827 Cr Engines, generator sets, farm equipment Jul–Sep 2026: revenue ₹2,284 Cr ( +17.2% ), operating profit ₹338 Cr ( −11.6% ), net profit ₹131 Cr ( −17.4% ). P/E 48.4×, ROE 13.5%, debt/equity 1.48, 1 year +54.9% . Open the company report Elgi Equipments ₹17,826 Cr Air compressors Jul–Sep 2026: revenue ₹1,134 Cr ( +17.2% ), operating profit ₹185 Cr ( +32.2% ), net profit ₹128 Cr ( +5.7% ). P/E 40.0×, ROE 18.9%, debt/equity 0.15, 1 year +16.2% . Open the company report Kirloskar Brothers ₹12,722 Cr Pumps and valves Jul–Sep 2026: revenue ₹1,277 Cr ( +24.2% ), operating profit ₹124 Cr ( +14.7% ), net profit ₹74 Cr ( +3.8% ). P/E 33.4×, ROE 14.6%, debt/equity 0.08, 1 year +1.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Metal costs, a slowdown in projects and export demand would show first.",
+     "text": "Risk Most exposed Why Metal and freight costs Companies here Margins Project slowdown Companies here Order inflow Exports Companies here Export revenue Competition Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand is healthy; margins depend on costs and pricing.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Generator sets Data centres Metal costs Margins Compressors Factory investment Competition Volumes Pumps Water and farms Subsidy timing Orders Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: IIP for November in late December; Oct–Dec results by 14 Feb 2027.",
+     "text": "Late Dec 2026 IIP for November · MoSPI Capital goods output. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did profits fall while sales rose? Metal and freight costs rose faster than prices, and the product mix was less profitable. What are CPCB IV+ norms? Emission rules for diesel generator sets in force since July 2023. Which companies make pumps? Kirloskar Brothers, KSB, Shakti Pumps, WPIL and Roto Pumps, among listed companies."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "CPCB IV+ The emission norms for diesel generator sets in force since July 2023; they made gensets cleaner and costlier."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : IIP, October 2026 Office of the Economic Adviser : core industries, October 2026 CPCB Company results for Jul–Sep 2026: Cummins India, Kirloskar Oil Engines FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

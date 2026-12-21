@@ -1,0 +1,246 @@
+{
+ "doc_id": "A-M-diversified",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "tatasons",
+   "name": "Tata Sons Private Limited",
+   "cin": null,
+   "basic_industry": "Diversified",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The principal investment holding company and promoter of the Tata companies and owner of the Tata brand, registered with the RBI as a Core Investment Company; its subsidiaries, associates and joint ventures work in technology, steel, automotive, consumer and retail, infrastructure, financial services, aerospace and defence, tourism, telecom and media.",
+   "aliases": [
+    "Tata Sons"
+   ],
+   "site": "tata.com"
+  },
+  {
+   "key": "tataind",
+   "name": "Tata Industries Limited",
+   "cin": "U44003MH1945PLC004403",
+   "basic_industry": "Diversified",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons Private Limited",
+   "what": "A Tata group investment holding company, registered with the RBI as a Core Investment Company, that incubates and promotes new businesses and runs divisions in management consultancy, data analytics and healthcare solutions.",
+   "aliases": [
+    "Tata Industries"
+   ],
+   "site": "tata.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "tatasons",
+   "measure": "total_income",
+   "label": "Total revenue, standalone",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 38834.58,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 1,
+   "quote": "Total revenue of the Company for the financial year 2024-25 was ₹ 38,834.58 crore compared to ₹ 43,893.00 crore in the previous year."
+  },
+  {
+   "company": "tatasons",
+   "measure": "total_income",
+   "label": "Total revenue, standalone",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 43893.0,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 1,
+   "quote": "Total revenue of the Company for the financial year 2024-25 was ₹ 38,834.58 crore compared to ₹ 43,893.00 crore in the previous year."
+  },
+  {
+   "company": "tatasons",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 26231.74,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 1,
+   "quote": "Profit After Tax was ₹ 26,231.74 crore compared to ₹ 34,653.98 crore in the previous year."
+  },
+  {
+   "company": "tatasons",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 34653.98,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 1,
+   "quote": "Profit After Tax was ₹ 26,231.74 crore compared to ₹ 34,653.98 crore in the previous year."
+  },
+  {
+   "company": "tatasons",
+   "measure": "net_worth",
+   "label": "Net worth, standalone",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 149680.13,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 2,
+   "quote": "Net worth increased by 20% to 149,680.13 crore while net debt reduced to negative ` 7,117.43 crore [cash balance was in excess of debt] on 31 March 2025."
+  },
+  {
+   "company": "tatasons",
+   "measure": "roe",
+   "label": "RoE (profit over equity), standalone",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 19.11,
+   "unit": "per cent",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 2,
+   "quote": "The return on equity was 19.11% for the Financial Year 2024-25."
+  },
+  {
+   "company": "tatasons",
+   "measure": "consolidated_total_income",
+   "label": "Total revenue, consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 592673.56,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 2,
+   "quote": "Total Revenue showed an increase of 24% to ` 5,92,673.56 crore."
+  },
+  {
+   "company": "tatasons",
+   "measure": "consolidated_net_profit",
+   "label": "Profit after tax, consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 40985.19,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 2,
+   "quote": "Profit after tax for the year was ` 40,985.19 crore compared to ` 49,000.66 crore in the previous year."
+  },
+  {
+   "company": "tatasons",
+   "measure": "subsidiaries",
+   "label": "Subsidiaries",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 323,
+   "unit": "companies",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 1,
+   "quote": "As on March 31, 2025, Tata Sons has 323 subsidiaries and the Company together with its subsidiaries has 39 associates and 32 joint venture companies"
+  },
+  {
+   "company": "tatasons",
+   "measure": "investments_share_of_net_assets",
+   "label": "Investments and loans to Tata companies, share of net assets (more than)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 90,
+   "unit": "per cent",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+   "page": 1,
+   "quote": "More than 90% of the net assets of the Company are in the form of investments and loans to various Tata companies."
+  },
+  {
+   "company": "tataind",
+   "measure": "total_income",
+   "label": "Total income, standalone",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 31455.43,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2024-25.pdf",
+   "page": 1,
+   "quote": "Total Income 31,455.43 24,796.96 37,569.16 31,813.11"
+  },
+  {
+   "company": "tataind",
+   "measure": "total_income",
+   "label": "Total income, standalone",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 24796.96,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2024-25.pdf",
+   "page": 1,
+   "quote": "Total Income 31,455.43 24,796.96 37,569.16 31,813.11"
+  },
+  {
+   "company": "tataind",
+   "measure": "net_profit",
+   "label": "Profit / (loss) after tax, standalone",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 7982.47,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2024-25.pdf",
+   "page": 1,
+   "quote": "Profit / (Loss) after Tax 7,982.47 (1,623.83) 8,722.78 390.32"
+  },
+  {
+   "company": "tataind",
+   "measure": "net_profit",
+   "label": "Profit / (loss) after tax, standalone",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": -1623.83,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2024-25.pdf",
+   "page": 1,
+   "quote": "Profit / (Loss) after Tax 7,982.47 (1,623.83) 8,722.78 390.32"
+  },
+  {
+   "company": "tataind",
+   "measure": "consolidated_total_income",
+   "label": "Total income, consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 37569.16,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2024-25.pdf",
+   "page": 1,
+   "quote": "Total Income 31,455.43 24,796.96 37,569.16 31,813.11"
+  },
+  {
+   "company": "tataind",
+   "measure": "consolidated_net_profit",
+   "label": "Profit / (loss) after tax, consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 8722.78,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2024-25.pdf",
+   "page": 1,
+   "quote": "Profit / (Loss) after Tax 7,982.47 (1,623.83) 8,722.78 390.32"
+  }
+ ]
+}

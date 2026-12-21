@@ -1,0 +1,470 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--household-appliances",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "gnb",
+   "name": "Godrej & Boyce Manufacturing Company Limited",
+   "cin": null,
+   "basic_industry": "Household Appliances",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Godrej Enterprises Group",
+   "what": "The Godrej Enterprises Group's operating company, making Godrej refrigerators, washing machines and air conditioners beside furniture, locks, security and storage products and industrial equipment.",
+   "aliases": [
+    "Godrej & Boyce",
+    "G&B",
+    "Godrej Appliances"
+   ],
+   "site": null
+  },
+  {
+   "key": "daikin",
+   "name": "Daikin Airconditioning India Private Limited",
+   "cin": null,
+   "basic_industry": "Household Appliances",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Daikin Industries Limited, Japan (wholly owned)",
+   "what": "The Indian arm of Japan's Daikin, making and selling room air conditioners, VRV systems, packaged ACs, chillers and commercial refrigeration from plants at Neemrana and Sri City.",
+   "aliases": [
+    "Daikin India",
+    "Daikin Airconditioning India",
+    "DAIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "usha",
+   "name": "Usha International Limited",
+   "cin": null,
+   "basic_industry": "Household Appliances",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Siddharth Shriram group",
+   "what": "The Siddharth Shriram group's flagship company, selling Usha fans, sewing machines, air and water coolers, water heaters and kitchen appliances.",
+   "aliases": [
+    "Usha International",
+    "UIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "atomberg",
+   "name": "Atomberg Technologies Limited",
+   "cin": "U72900MH2012PLC229788",
+   "basic_industry": "Household Appliances",
+   "ownership": [
+    "private",
+    "ipo_candidate"
+   ],
+   "parent": null,
+   "what": "A maker of energy-saving ceiling and other fans, smart locks, mixer grinders and water purifiers under the Atomberg brand, which also supplies motors and controllers to other manufacturers; its initial public offer ran from 11 to 15 Dec 2026.",
+   "aliases": [
+    "Atomberg"
+   ],
+   "site": null
+  },
+  {
+   "key": "voltbek",
+   "name": "Voltbek Home Appliances Private Limited",
+   "cin": null,
+   "basic_industry": "Household Appliances",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "50-50 joint venture of Voltas (Tata group) and Arcelik of Turkey",
+   "what": "The Voltas Beko joint venture, selling refrigerators, washing machines, dishwashers and microwave ovens under the Voltas Beko brand.",
+   "aliases": [
+    "Voltbeko",
+    "Voltas Beko",
+    "Voltas Beko Home Appliances"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "gnb",
+   "measure": "revenue",
+   "label": "Operating income (standalone, all divisions)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 21595.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 19,563.9 21595.5"
+  },
+  {
+   "company": "gnb",
+   "measure": "revenue",
+   "label": "Operating income (standalone, all divisions)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 19563.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 19,563.9 21595.5"
+  },
+  {
+   "company": "gnb",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 503.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+   "page": 4,
+   "quote": "PAT (Rs. crore) 568.6 503.6"
+  },
+  {
+   "company": "gnb",
+   "measure": "op_margin",
+   "label": "Operating margin (OPBDIT/OI, standalone)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7.4,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+   "page": 4,
+   "quote": "OPBDIT/OI (%) 8.2% 7.4%"
+  },
+  {
+   "company": "gnb",
+   "measure": "consumer_products_share",
+   "label": "Share of revenue from the consumer products division (appliances, furniture, security, storage, locks)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 66,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+   "page": 2,
+   "quote": "In FY2026, G&B derived around 66% of its total revenues from its consumer products division"
+  },
+  {
+   "company": "daikin",
+   "measure": "revenue",
+   "label": "Operating income (consolidated, provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 10361.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "Operating income 8,190.0 10,361.2"
+  },
+  {
+   "company": "daikin",
+   "measure": "revenue",
+   "label": "Operating income (consolidated)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 8190.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "Operating income 8,190.0 10,361.2"
+  },
+  {
+   "company": "daikin",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated, provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 520.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "PAT 309.2 520.8"
+  },
+  {
+   "company": "daikin",
+   "measure": "op_margin",
+   "label": "Operating margin (OPBDIT/OI, provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 10.6,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "OPBDIT/OI 9.1% 10.6%"
+  },
+  {
+   "company": "daikin",
+   "measure": "capacity_neemrana",
+   "label": "Installed capacity, room ACs (Neemrana)",
+   "period": "as described on 25 Aug 2025",
+   "period_end": "2025-08-25",
+   "value": 1.5,
+   "unit": "million room ACs a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "has an installed manufacturing capacity of 1.5 million RACs"
+  },
+  {
+   "company": "daikin",
+   "measure": "capacity_sricity",
+   "label": "Room AC capacity at Sri City once fully operational",
+   "period": "as described on 25 Aug 2025",
+   "period_end": "2025-08-25",
+   "value": 3.0,
+   "unit": "million room ACs a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "The manufacturing plant at Sri City, once fully operational, will have production capacity of 3.0 million RACs (as of now 2.5 million operational) and 2.8 million compressors."
+  },
+  {
+   "company": "daikin",
+   "measure": "touch_points",
+   "label": "Sales and distribution touch points",
+   "period": "as described on 25 Aug 2025",
+   "period_end": "2025-08-25",
+   "value": 14700,
+   "unit": "touch points",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 2,
+   "quote": "DAIPL has a sales and distribution network comprising over 14,700 touch points."
+  },
+  {
+   "company": "daikin",
+   "measure": "pli_incentive",
+   "label": "Component investment covered under the PLI scheme",
+   "period": "as described on 25 Aug 2025",
+   "period_end": "2025-08-25",
+   "value": 538.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "The investment in component manufacturing has been covered under the Government of India’s production linked incentive (PLI) scheme of Rs. 538.7 crore"
+  },
+  {
+   "company": "usha",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2556,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,649 2,556 763"
+  },
+  {
+   "company": "usha",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2649,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,649 2,556 763"
+  },
+  {
+   "company": "usha",
+   "measure": "revenue",
+   "label": "Total operating income (unaudited)",
+   "period": "Apr-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 763,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,649 2,556 763"
+  },
+  {
+   "company": "usha",
+   "measure": "operating_profit",
+   "label": "PBILDT (operating profit)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -19,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT* 40 -19 -8"
+  },
+  {
+   "company": "usha",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -53,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 17 -53 NA"
+  },
+  {
+   "company": "atomberg",
+   "measure": "revenue",
+   "label": "Revenue from operations (restated consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 12937.67,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+   "page": 8,
+   "quote": "Revenue from operations 9,636.10 6,518.55 12,937.67 9,595.12 7,969.76"
+  },
+  {
+   "company": "atomberg",
+   "measure": "revenue",
+   "label": "Revenue from operations (restated consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 9595.12,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+   "page": 8,
+   "quote": "Revenue from operations 9,636.10 6,518.55 12,937.67 9,595.12 7,969.76"
+  },
+  {
+   "company": "atomberg",
+   "measure": "revenue",
+   "label": "Revenue from operations (restated consolidated)",
+   "period": "Apr-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 9636.1,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+   "page": 8,
+   "quote": "Revenue from operations 9,636.10 6,518.55 12,937.67 9,595.12 7,969.76"
+  },
+  {
+   "company": "atomberg",
+   "measure": "net_profit",
+   "label": "Restated profit/(loss) after tax",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -1488.81,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+   "page": 8,
+   "quote": "Restated profit/(loss) after tax for the 158.96 (699.72) (1,488.81) (1,174.05) (1,990.80)"
+  },
+  {
+   "company": "atomberg",
+   "measure": "net_profit",
+   "label": "Restated profit/(loss) after tax",
+   "period": "Apr-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 158.96,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+   "page": 8,
+   "quote": "Restated profit/(loss) after tax for the 158.96 (699.72) (1,488.81) (1,174.05) (1,990.80)"
+  },
+  {
+   "company": "atomberg",
+   "measure": "retail_touchpoints",
+   "label": "Retail touchpoints in its general trade network",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 51378,
+   "unit": "touchpoints",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+   "page": 4,
+   "quote": "As of September 30, 2026, our general trade network comprised 621 distributors and direct dealers and 51,378 retail touchpoints"
+  },
+  {
+   "company": "voltbek",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2236,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/142125",
+   "page": 2,
+   "quote": "Despite Voltbeko reporting healthy revenues of Rs. 2,236 crore in FY2025, a YoY growth of 40%"
+  },
+  {
+   "company": "voltbek",
+   "measure": "net_profit",
+   "label": "Net profit (a loss)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -241.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/142125",
+   "page": 2,
+   "quote": "it reported a net loss of Rs. 241.9 crore, marginally lower than Rs. 267.1 crore in FY2024"
+  },
+  {
+   "company": "daikin",
+   "measure": "capex",
+   "label": "Capital spending (aggregate)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1000,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 2,
+   "quote": "DAIPL incurred an aggregate capex of around Rs. 1,000 crore in FY2025"
+  },
+  {
+   "company": "daikin",
+   "measure": "import_share",
+   "label": "Share of raw material requirement imported (lower end of the 30-45% range)",
+   "period": "as described on 25 Aug 2025",
+   "period_end": "2025-08-25",
+   "value": 30,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 3,
+   "quote": "DAIPL imports 30-45% of its raw material requirement, a major part of which is from Group companies."
+  },
+  {
+   "company": "daikin",
+   "measure": "fx_hedged",
+   "label": "Share of forex exposure hedged (lower end of the 90-95% range)",
+   "period": "as described on 25 Aug 2025",
+   "period_end": "2025-08-25",
+   "value": 90,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 3,
+   "quote": "However, the company hedges 90-95% of its forex exposure."
+  }
+ ],
+ "totals": []
+}

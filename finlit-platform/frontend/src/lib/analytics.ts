@@ -29,7 +29,7 @@ const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_conten
 /** Pages where Google Analytics sends nothing (the address itself, or a page under it): sign-in and account-email pages (their links carry
  *  one-time tokens and email addresses), the admin pages, and the pages that show a member's own data. */
 export const HELD = ["login", "forgot-password", "reset-password", "verify-email", "unsubscribe", "admin", "console", "account", "dashboard",
-  "watchlist", "holdings", "mf-portfolio", "etf-portfolio", "my-investments", "alerts", "world/alerts", "world/digest", "world/brief"] as const;
+  "watchlist", "holdings", "mf-portfolio", "etf-portfolio", "my-investments", "alerts", "world/alerts", "world/digest", "world/brief", "brief"] as const;
 
 export type Choice = "accepted" | "declined";
 type Stored = { choice: Choice; at: string };   // at: the day of the choice, YYYY-MM-DD

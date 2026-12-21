@@ -11,12 +11,12 @@ from __future__ import annotations
 
 import re
 import time
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Sequence
 
 from ..mcp.gateway import Gateway, ToolError
 
 TTL = 3600.0
-_cache: Dict[str, object] = {"at": 0.0, "names": [], "symbols": set()}
+_cache: Dict[str, object] = {"at": 0.0, "names": [], "symbols": set(), "codes": {}}
 _TAIL = re.compile(r"\b(limited|ltd|the|corporation|corp|company|inc|plc)\b\.?", re.I)    # never "india": "Coal India" must not become "coal"
 _WORD = re.compile(r"[a-z0-9&]+")
 
@@ -80,10 +80,10 @@ _SAME = {"pharmaceutical": "pharma", "pharmaceuticals": "pharma", "and": "&"}   
 # market means by that word; used only when its symbol is in the company list, after the full names (a longer name, e.g. "reliance power", wins).
 ALIASES = {"reliance": "RELIANCE", "ril": "RELIANCE", "tvs": "TVSMOTOR", "tvs motors": "TVSMOTOR", "hul": "HINDUNILVR", "l&t": "LT", "larsen": "LT",
            "sbi": "SBIN", "airtel": "BHARTIARTL", "m&m": "M&M", "mahindra": "M&M", "infy": "INFY", "kotak": "KOTAKBANK", "maruti": "MARUTI",
-           "nestle": "NESTLEIND", "bajaj finance": "BAJFINANCE", "bajaj auto": "BAJAJ-AUTO", "hdfc bank": "HDFCBANK", "icici bank": "ICICIBANK",
+           "nestle": "NESTLEIND", "bajaj finance": "BAJFINANCE", "bajaj auto": "BAJAJ-AUTO", "hdfc bank": "HDFCBANK", "hcl tech": "HCLTECH", "hcltech": "HCLTECH", "icici bank": "ICICIBANK",
            "axis bank": "AXISBANK", "itc": "ITC", "tcs": "TCS", "wipro": "WIPRO", "ongc": "ONGC", "ntpc": "NTPC", "bel": "BEL", "hal": "HAL",
            "bhel": "BHEL", "irctc": "IRCTC", "zomato": "ETERNAL", "eternal": "ETERNAL", "paytm": "PAYTM", "nykaa": "NYKAA", "titan": "TITAN",
-           "asian paints": "ASIANPAINT", "ultratech": "ULTRACEMCO", "jsw steel": "JSWSTEEL", "tata steel": "TATASTEEL", "tata motors": "TMCV",
+           "asian paints": "ASIANPAINT", "ultratech": "ULTRACEMCO", "jsw steel": "JSWSTEEL", "tata steel": "TATASTEEL", "tata motors": ("TMPV", "TMCV"),
            "sun pharma": "SUNPHARMA", "dr reddy": "DRREDDY", "dr reddys": "DRREDDY", "adani ports": "ADANIPORTS", "adani green": "ADANIGREEN",
            # task #279 (20 Nov 2026, "why is icici low on last quarter" asked on HCLTECH's page): the one word the market uses for the bank of a
            # group of listed companies; a longer name in the question ("icici prudential", "hdfc life") still wins
@@ -92,6 +92,28 @@ ALIASES = {"reliance": "RELIANCE", "ril": "RELIANCE", "tvs": "TVSMOTOR", "tvs mo
            # company read): Jaguar Land Rover is not listed itself; since the Tata Motors demerger it is a subsidiary of Tata Motors Passenger
            # Vehicles (NSE: TMPV), whose results and calls report it
            "jaguar land rover": "TMPV", "land rover": "TMPV", "jlr": "TMPV"}
+
+# Task #867 (the owner's signed-in check of 21 Dec 2026): "What changed for Tata Motors this quarter?" was answered for Tata Motors Commercial
+# Vehicles alone, without saying so, because "tata motors" pointed at TMCV only. A name that the market now uses for two listed companies after a
+# demerger reads both (ALIASES gives both symbols), and the note asks the answer to say which company each figure is for, or to cover both.
+DEMERGED = {"tata motors": "Since the Tata Motors demerger, \"Tata Motors\" is two listed companies: Tata Motors Passenger Vehicles (TMPV, which "
+                           "owns Jaguar Land Rover) and Tata Motors Commercial Vehicles (TMCV, trucks and buses). The question does not say which. "
+                           "Cover both, each in its own part, or say which one the answer is for; name the company beside every figure."}
+
+
+def alias_symbols(value) -> tuple:
+    """An ALIASES value as a tuple of symbols (one, or each company of a demerged name)."""
+    return value if isinstance(value, tuple) else (value,)
+
+
+def demerger_note(question: str) -> str:
+    """The note for a name that means two listed companies since a demerger, when the question uses it and names neither company. Pure: tested."""
+    q = f" {norm(question)} "
+    out = []
+    for name, text in DEMERGED.items():
+        if f" {name} " in q and not any(w in q for w in (" passenger ", " commercial ", " tmpv ", " tmcv ", " jlr ", " jaguar ", " truck")):
+            out.append(text)
+    return "\n".join(out)
 
 
 def norm(text: str) -> str:
@@ -141,8 +163,28 @@ async def load(gw: Gateway) -> Tuple[List[Tuple[str, str, bool]], set]:
         return _cache["names"], _cache["symbols"]     # type: ignore[return-value]
     idx = await gw.json("/api/stocks/search-index", subject="The company list")
     names, symbols = index_from(idx.get("rows") or [])
-    _cache.update(at=time.monotonic(), names=names, symbols=symbols)
+    _cache.update(at=time.monotonic(), names=names, symbols=symbols, codes=codes_from(idx.get("rows") or []))
     return names, symbols
+
+
+def codes_from(rows: List[list]) -> Dict[str, Tuple[str, str]]:
+    """Task #867 (point 3): every code a member may have saved (the symbol, the BSE code) -> (symbol, name), from the search index's rows
+    [symbol, name, bse, ready]. A symbol wins over another company's BSE code. Pure: tested."""
+    out: Dict[str, Tuple[str, str]] = {}
+    for r in rows:
+        if len(r) > 2 and r[2] and str(r[1] or "").strip():
+            out.setdefault(str(r[2]).strip().upper(), (str(r[0]).upper(), str(r[1]).strip()))
+    for r in rows:
+        if r and str(r[1] if len(r) > 1 else "").strip():
+            out[str(r[0]).upper()] = (str(r[0]).upper(), str(r[1]).strip())
+    return out
+
+
+async def names_of(gw: Gateway, codes: Sequence[str]) -> Dict[str, Tuple[str, str]]:
+    """(symbol, name) for each saved code FinLit's company list knows (a symbol or a BSE code); a code it does not know is left out."""
+    await load(gw)
+    known: Dict[str, Tuple[str, str]] = _cache.get("codes") or {}       # type: ignore[assignment]
+    return {c: known[str(c).strip().upper()] for c in codes if str(c).strip().upper() in known}
 
 
 def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit: int = 2) -> List[str]:
@@ -165,13 +207,18 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
         if hit and not any(key in t for t in taken) and sym not in found:
             found.append(sym)
             taken.append(key)
-    for alias, sym in sorted(ALIASES.items(), key=lambda x: -len(x[0])):
+    for alias, val in sorted(ALIASES.items(), key=lambda x: -len(x[0])):
         if len(found) >= limit:
             break
-        english = f" {alias} on " in exact or f" {alias} upon " in exact        # "reliance on imports" is the English word, not the company
-        if sym in symbols and sym not in found and not english and (f" {alias} " in exact or f" {alias} " in plural) and not any(alias in t for t in taken):
-            found.append(sym)
-            taken.append(alias)
+        english = " " not in alias and (f" {alias} on " in exact or f" {alias} upon " in exact)   # "reliance on imports" is the English word, not
+        #                                                       the company; a two-word name ("HCL Tech on growth") is never the English word
+        if english or not (f" {alias} " in exact or f" {alias} " in plural) or any(alias in t for t in taken):
+            continue
+        for sym in alias_symbols(val):                         # task #867: a demerged name gives each of its companies
+            if len(found) < limit and sym in symbols and sym not in found:
+                found.append(sym)
+                if alias not in taken:
+                    taken.append(alias)
     for tok in re.findall(r"[A-Za-z0-9&]+", question or ""):
         if len(found) >= limit:
             break
