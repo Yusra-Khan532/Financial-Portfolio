@@ -44,7 +44,8 @@ def test_a_three_month_calendar_is_worked_out_quickly():
     t = time.perf_counter()
     wanted = set(day_quarters(decls, lo, hi).values())
     calendar_days(decls, {}, lo, hi, date(2026, 12, 10))
-    took = time.perf_counter() - t
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    took = time.thread_time() - t
     days = {x for by in decls.values() for x in (v.date for v in by.values()) if lo <= x <= hi}
     assert wanted == {majority_quarter(decls, x, x) for x in days}
     assert took < 0.5, f"{took:.2f} s"
