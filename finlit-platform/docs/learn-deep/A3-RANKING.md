@@ -115,7 +115,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 109 | odd | `A-B-consumer-durables--consumer-durables--household-appliances` | Household Appliances | sub | 26 | 3,01,166 || deep |
 | 110 | even | `A-I-information-technology--it-services` | IT - Services | industry | 118 | 2,98,763 |  |
 | 111 | odd | `A-B-information-technology--it-services--it-enabled-services` | IT Enabled Services | sub | 111 | 2,94,262 || deep |
-| 112 | even | `A-B-consumer-services--retailing--diversified-retail` | Diversified Retail | sub | 17 | 2,85,585 |  |
+| 112 | even | `A-B-consumer-services--retailing--diversified-retail` | Diversified Retail | sub | 17 | 2,85,585 | deep |
 | 113 | odd | `A-I-oil-gas-consumable-fuels--consumable-fuels` | Consumable Fuels | industry | 8 | 2,59,440 || deep |
 | 114 | even | `A-I-services--commercial-services-supplies` | Commercial Services & Supplies | industry | 459 | 2,55,751 |  |
 | 115 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles` | Commercial Vehicles | sub | 4 | 2,50,488 || deep |
