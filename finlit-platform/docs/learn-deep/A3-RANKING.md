@@ -171,7 +171,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 165 | odd | `A-B-capital-goods--industrial-products--abrasives-bearings` | Abrasives & Bearings | sub | 8 | 78,601 |  |
 | 166 | even | `A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories` | Telecom - Equipment & Accessories | sub | 17 | 74,276 |  |
 | 167 | odd | `A-I-telecommunication--telecom-equipment-accessories` | Telecom - Equipment & Accessories | industry | 17 | 74,276 |  |
-| 168 | even | `A-B-financial-services--finance--other-financial-services` | Other Financial Services | sub | 133 | 68,753 |  |
+| 168 | even | `A-B-financial-services--finance--other-financial-services` | Other Financial Services | sub | 133 | 68,753 | deep |
 | 169 | odd | `A-B-capital-goods--industrial-products--castings-forgings` | Castings & Forgings | sub | 28 | 67,332 |  |
 | 170 | even | `A-B-chemicals--chemicals-petrochemicals--industrial-gases` | Industrial Gases | sub | 8 | 63,265 |  |
 | 171 | odd | `A-B-healthcare--pharmaceuticals-biotechnology--biotechnology` | Biotechnology | sub | 6 | 61,798 |  |
