@@ -665,7 +665,8 @@ def test_the_advice_question_pattern_is_linear_on_long_input():
     for q in ("which fund should I exit?", "Which should i sell", "what one do I redeem", "should I switch", "exit which one?"):
         assert A.asks_advice_after(q, [T()]), q
     assert not A.asks_advice_after("which fund is larger?", [T()])
-    start = time.monotonic()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    start = time.thread_time()
     A.asks_advice_after("which" + " " * 50000 + "x", [T()])
     A.asks_swot("summarise my" + " " * 50000 + "x")
-    assert time.monotonic() - start < 0.5
+    assert time.thread_time() - start < 0.5

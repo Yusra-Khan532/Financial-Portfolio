@@ -87,6 +87,79 @@ def test_the_runner_builds_each_fact_file_fills_the_code_part_and_writes_the_pro
     assert json.loads(json.dumps(out))                                  # what the client posts back
 
 
+def _drf(answers, monkeypatch):
+    """The A3 sessions' fact script as the runner loads it, with its network call replaced by `answers` (path -> reply or an HTTP status)."""
+    import importlib.util
+    import urllib.error
+    spec = importlib.util.spec_from_file_location("drf_test", Path(__file__).resolve().parents[1] / "scripts" / "deep_report_facts.py")
+    drf = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(drf)
+    monkeypatch.setattr(drf.time, "sleep", lambda s: None)               # the script's own short waits (undone after the test)
+    calls = []
+
+    def raw(base, path, tries=3):
+        calls.append(path)
+        got = next((v for k, v in answers.items() if path.startswith(k)), {})
+        if isinstance(got, int):
+            raise urllib.error.HTTPError(base + path, got, "refused", {}, None)
+        return got
+    drf.get = raw
+    return drf, calls
+
+
+def test_the_runner_reads_the_site_by_batch_only_one_call_per_fifteen_seconds_and_stops_at_the_first_refusal(monkeypatch):
+    # the coordinator, 21 Dec 2026, 13:55 UTC: no single company's on-demand route (30 builds an hour per address), 1 call per 15 s
+    drf, calls = _drf({"/api/batch/stocks/financials": {"items": {"AAA": {"ok": 1}}}}, monkeypatch)
+    now, waits = [0.0], []
+    deep_writer.polite(drf, sleep=lambda s: (waits.append(s), now.__setitem__(0, now[0] + s)), clock=lambda: now[0])
+    got = drf.fetch_financials("https://finlitventures.com", ["AAA", "BBB", "CCC"], ["AAA", "BBB", "CCC"])
+    got = got[0] if isinstance(got, tuple) else got                    # (financials, failed, not stored) since #2018, else the financials
+    assert got == {"AAA": {"ok": 1}} and calls and all(c.startswith("/api/batch/") for c in calls)     # BBB and CCC keep their blank
+    drf.get("https://finlitventures.com", "/api/screener/universe")
+    drf.get("https://finlitventures.com", "/api/screener/universe")                                    # read once per run
+    assert calls.count("/api/screener/universe") == 1 and waits and all(abs(w - 15.0) < 1e-6 for w in waits)
+
+    drf, calls = _drf({"/api/screener/universe": 429}, monkeypatch)
+    deep_writer.polite(drf, sleep=lambda s: None)
+    with pytest.raises(deep_writer.Refused):
+        drf.get("https://finlitventures.com", "/api/screener/universe")
+    with pytest.raises(deep_writer.Refused):
+        drf.get("https://finlitventures.com", "/api/taxonomy/companies?symbols=AAA")                    # nothing more after a refusal
+    assert calls == ["/api/screener/universe"]                                                          # one try, no quick retry
+
+
+def test_the_polite_reader_holds_for_either_version_of_the_fact_script():
+    # the script's interface moves (A13's #2018: fetch_financials_all called by the build, single_route, a module SINGLE_ROUTE switch); the
+    # runner's rules hold for every version: single-company calls off at every entry point and by the switch, the readers paced through get
+    seen = {}
+
+    def fetch_financials_all(base, symbols, prepare, sleep=None, single_route=None):
+        seen["all"] = (list(prepare), single_route)
+        return {"AAA": {"ok": 1}}, {}, {}
+
+    def fetch_financials(base, symbols, prepare, sleep=None, single_route=None):
+        seen["one"] = (list(prepare), single_route)
+        return {"AAA": {"ok": 1}}
+
+    class New:
+        SINGLE_ROUTE = True                                                # even if someone flips the script's default
+    new = New()
+    new.get, new.fetch_financials, new.fetch_financials_all = (lambda base, path, tries=3: {}), fetch_financials, fetch_financials_all
+    deep_writer.polite(new, sleep=lambda s: None)
+    assert new.SINGLE_ROUTE is False
+    assert new.fetch_financials_all("https://finlitventures.com", ["AAA", "BBB"], ["AAA", "BBB"])[0] == {"AAA": {"ok": 1}}
+    assert new.fetch_financials("https://finlitventures.com", ["AAA", "BBB"], ["AAA", "BBB"]) == {"AAA": {"ok": 1}}
+    assert seen == {"all": ([], False), "one": ([], False)}
+
+
+def test_a_refusal_drops_the_docs_left_to_next_weeks_run():
+    def facts_of(doc_id):
+        raise deep_writer.Refused("/api/screener/universe")
+    out = deep_writer.run({"asOf": "2026-12-21", "docs": [{"doc_id": AUTOS, "mode": "new"}, {"doc_id": AUTOS, "mode": "new"}]},
+                          writer=lambda m, n: ("", 0), facts_of=facts_of)
+    assert out["docs"] == [] and out["dropped"] == {"refused": 2}
+
+
 async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept_held_when_the_facts_disagree(store):  # noqa: F811
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM deep_auto_doc")

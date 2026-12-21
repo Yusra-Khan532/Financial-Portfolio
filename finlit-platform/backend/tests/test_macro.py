@@ -240,6 +240,7 @@ async def test_refresh_macro_and_serve(mstore, monkeypatch):
 @pytest.mark.integration
 async def test_a_failing_source_keeps_the_rest_and_the_last_good_data(mstore, monkeypatch):
     monkeypatch.setattr(macro, "PAUSE", 0)
+    monkeypatch.setattr(macro, "RETRY_WAIT_S", 0)      # the same three tries per request, without the real 2 + 4 + 6 s waits (CI speed, 21 Dec 2026)
     await macro.refresh(mstore, transport=fake_sites(), today=D(2026, 10, 23), full=True)
 
     res = await macro.refresh(mstore, transport=httpx.MockTransport(lambda r: httpx.Response(503)), today=D(2026, 10, 24))

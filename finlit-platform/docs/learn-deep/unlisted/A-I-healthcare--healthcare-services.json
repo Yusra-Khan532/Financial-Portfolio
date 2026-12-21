@@ -1,0 +1,527 @@
+{
+ "doc_id": "A-I-healthcare--healthcare-services",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "qcil",
+   "name": "Quality Care India",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Aster DM Healthcare (merger; Blackstone was the majority shareholder before it)",
+   "what": "Runs the CARE Hospitals group of tertiary-care hospitals, set up in Hyderabad in 1997 by cardiologists, with 19 hospitals across seven states and two in Bangladesh after acquiring KHML and SHL (Crisil Ratings, 18 Nov 2025).",
+   "aliases": [
+    "Quality Care India Limited",
+    "QCIL",
+    "CARE Hospitals"
+   ],
+   "site": null
+  },
+  {
+   "key": "yashoda",
+   "name": "Yashoda Healthcare Services",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A hospital group founded by Ravender Rao, Dr Surender Rao and Devender Rao that began in 1993 with a 50-bed hospital in Malakpet and runs large multi-specialty hospitals in Hyderabad under the Yashoda Hospitals brand.",
+   "aliases": [
+    "Yashoda Healthcare Services Private Limited",
+    "YHSPL",
+    "Yashoda Hospitals"
+   ],
+   "site": null
+  },
+  {
+   "key": "kcil",
+   "name": "Kids Clinic India",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs the Cloudnine chain of mother-and-baby hospitals (maternity, fertility and childcare), founded by neonatologist Dr R. Kishore Kumar, with its head office in Bangalore.",
+   "aliases": [
+    "Kids Clinic India Ltd",
+    "Kids Clinic India Limited",
+    "KCIL",
+    "Cloudnine"
+   ],
+   "site": null
+  },
+  {
+   "key": "kauvery",
+   "name": "Sri Kauvery Medical Care (India)",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs the Kauvery group of multi-speciality hospitals, incorporated at Trichy in 1997, with hospitals in Tamil Nadu and, through subsidiaries, in Hosur and Bengaluru.",
+   "aliases": [
+    "Sri Kauvery Medical Care (India) Ltd.",
+    "Sri Kauvery Medical Care",
+    "SKMC",
+    "Kauvery Hospital"
+   ],
+   "site": null
+  },
+  {
+   "key": "agilus",
+   "name": "Agilus Diagnostics",
+   "cin": null,
+   "basic_industry": "Healthcare Service Provider",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Fortis Healthcare (about 57.7%)",
+   "what": "A pathology and imaging diagnostics company, renamed Agilus from SRL in May 2023, with over 400 labs; Fortis Healthcare acquired it in May 2011 and its results sit inside Fortis's consolidated results.",
+   "aliases": [
+    "Agilus Diagnostics Limited",
+    "Agilus",
+    "SRL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ahll",
+   "name": "Apollo Health and Lifestyle",
+   "cin": null,
+   "basic_industry": "Healthcare Service Provider",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Apollo Hospitals Enterprise (69.4% at 31 Mar 2025)",
+   "what": "Holds most of the Apollo group's retail healthcare businesses: Apollo Clinics, diagnostic centres, sugar, dental and dialysis centres, Apollo Spectra short-stay hospitals and Apollo Cradle birthing centres; its results sit inside Apollo Hospitals Enterprise's.",
+   "aliases": [
+    "Apollo Health and Lifestyle Limited",
+    "AHLL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "qcil",
+   "measure": "revenue",
+   "label": "Revenue, consolidated (Crisil Ratings, Key Financial Indicators) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 3963,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/QualityCareIndiaLimited_November%2018_%202025_RR_382706.html",
+   "page": null,
+   "quote": "Revenue Rs crore 3963 2121"
+  },
+  {
+   "company": "qcil",
+   "measure": "revenue_prev",
+   "label": "Revenue, consolidated, a year earlier (Crisil Ratings, Key Financial Indicators) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 2121,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/QualityCareIndiaLimited_November%2018_%202025_RR_382706.html",
+   "page": null,
+   "quote": "Revenue Rs crore 3963 2121"
+  },
+  {
+   "company": "qcil",
+   "measure": "net_profit",
+   "label": "Profit after tax as reported by the company (Crisil Ratings' note) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 312,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/QualityCareIndiaLimited_November%2018_%202025_RR_382706.html",
+   "page": null,
+   "quote": "Reported PAT by the company is Rs 312 crore and Rs 19 crore in fiscal 2025 and 2024 respectively"
+  },
+  {
+   "company": "qcil",
+   "measure": "revenue_h1",
+   "label": "Revenue, consolidated, excluding Aster DM, six months (read 21 Dec 2026 11:34 IST)",
+   "period": "Apr-Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 2272,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/QualityCareIndiaLimited_November%2018_%202025_RR_382706.html",
+   "page": null,
+   "quote": "QCIL’s consolidated revenue (excluding Aster DM) improved to Rs 2272 crores in the first half of fiscal 2026"
+  },
+  {
+   "company": "qcil",
+   "measure": "op_margin_h1",
+   "label": "Operating profitability, six months (read 21 Dec 2026 11:34 IST)",
+   "period": "Apr-Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 22.6,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/QualityCareIndiaLimited_November%2018_%202025_RR_382706.html",
+   "page": null,
+   "quote": "Operating profitability improved on-year to 22.6% in the first half of fiscal 2026"
+  },
+  {
+   "company": "qcil",
+   "measure": "beds",
+   "label": "Operational beds, Care group (read 21 Dec 2026 11:34 IST)",
+   "period": "30 Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 5169,
+   "unit": "beds",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/QualityCareIndiaLimited_November%2018_%202025_RR_382706.html",
+   "page": null,
+   "quote": "The group has a combined capacity of over 5,169 operational beds as on June 30,2025"
+  },
+  {
+   "company": "qcil",
+   "measure": "beds_merged",
+   "label": "Beds of the merged Aster DM Quality Care, combined (Crisil Ratings, before the merger) (read 21 Dec 2026 11:34 IST)",
+   "period": "18 Nov 2025",
+   "period_end": "2025-11-18",
+   "value": 10000,
+   "unit": "beds",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/QualityCareIndiaLimited_November%2018_%202025_RR_382706.html",
+   "page": null,
+   "quote": "combined capacity rising to over 10,000 beds (5150+ beds with QCIL at present)"
+  },
+  {
+   "company": "qcil",
+   "measure": "hospitals_merged",
+   "label": "Hospitals of the merged Aster DM Quality Care (Crisil Ratings, before the merger) (read 21 Dec 2026 11:34 IST)",
+   "period": "18 Nov 2025",
+   "period_end": "2025-11-18",
+   "value": 38,
+   "unit": "hospitals",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/QualityCareIndiaLimited_November%2018_%202025_RR_382706.html",
+   "page": null,
+   "quote": "Post merger of QCIL with DM Aster, ADQCL will have 38 hospitals with capacity of ~10,000 beds"
+  },
+  {
+   "company": "yashoda",
+   "measure": "revenue",
+   "label": "Revenue, consolidated (Crisil Ratings) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 2146,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+   "page": null,
+   "quote": "Consolidated revenue has grown 30% year-on-year to Rs 2,146 crore in fiscal 2024"
+  },
+  {
+   "company": "yashoda",
+   "measure": "revenue_growth",
+   "label": "Revenue growth, consolidated (Crisil Ratings) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 30,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+   "page": null,
+   "quote": "Consolidated revenue has grown 30% year-on-year to Rs 2,146 crore in fiscal 2024"
+  },
+  {
+   "company": "yashoda",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Crisil Ratings, Key Financial Indicators) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 422,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 422 304"
+  },
+  {
+   "company": "yashoda",
+   "measure": "beds",
+   "label": "Beds operated (Crisil Ratings) (read 21 Dec 2026 11:35 IST)",
+   "period": "2 Apr 2025",
+   "period_end": "2025-04-02",
+   "value": 2000,
+   "unit": "beds",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+   "page": null,
+   "quote": "operating over 2000 beds"
+  },
+  {
+   "company": "kcil",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA, audited) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 1877.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 4,
+   "quote": "Operating income 1,485.6 1,877.7"
+  },
+  {
+   "company": "kcil",
+   "measure": "revenue_prev",
+   "label": "Operating income, consolidated, a year earlier (ICRA, audited) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1485.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 4,
+   "quote": "Operating income 1,485.6 1,877.7"
+  },
+  {
+   "company": "kcil",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA, audited; a loss) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": -44.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 4,
+   "quote": "PAT -46.5 -44.4"
+  },
+  {
+   "company": "kcil",
+   "measure": "op_margin",
+   "label": "Operating margin, OPBDITA/OI (ICRA) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 13.6,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 1,
+   "quote": "KCIL’s operating profit margin (OPM) expanded to 13.6% in FY2026 from 13.0% in FY2025"
+  },
+  {
+   "company": "kcil",
+   "measure": "centres",
+   "label": "Centres (ICRA) (read 21 Dec 2026 11:35 IST)",
+   "period": "July 2026",
+   "period_end": "2026-07-31",
+   "value": 46,
+   "unit": "centres",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 1,
+   "quote": "with 46 centres (as of July"
+  },
+  {
+   "company": "kauvery",
+   "measure": "revenue",
+   "label": "Topline, consolidated (Brickwork Ratings' note) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 972.36,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/Sri-Kauvery-Medical-Care-24Nov2023.pdf",
+   "page": 2,
+   "quote": "On a consolidated basis, the company’s topline has increased by ~15% to Rs. 972.36 Crs in FY23 (PY Rs."
+  },
+  {
+   "company": "kauvery",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Brickwork Ratings' note) (read 21 Dec 2026 11:35 IST)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 77.67,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/Sri-Kauvery-Medical-Care-24Nov2023.pdf",
+   "page": 2,
+   "quote": "The PAT, however, declined by ~22% to Rs. 77.67 Crs in FY23"
+  },
+  {
+   "company": "kauvery",
+   "measure": "beds",
+   "label": "Total bed capacity with subsidiaries' hospitals (information of Oct 2022) (read 21 Dec 2026 11:35 IST)",
+   "period": "Oct 2022",
+   "period_end": "2022-10-31",
+   "value": 1284,
+   "unit": "beds",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/Sri-Kauvery-Medical-Care-24Nov2023.pdf",
+   "page": 2,
+   "quote": "The total bed capacity, along with the hospitals of its subsidiaries in Cantonment, Hosur and Bengaluru, is 1284."
+  },
+  {
+   "company": "agilus",
+   "measure": "revenue",
+   "label": "Revenue (Crisil Ratings, Key Financial Indicators) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1402,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+   "page": null,
+   "quote": "Revenue Rs crore 1402 1371"
+  },
+  {
+   "company": "agilus",
+   "measure": "revenue_prev",
+   "label": "Revenue, a year earlier (Crisil Ratings, Key Financial Indicators) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1371,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+   "page": null,
+   "quote": "Revenue Rs crore 1402 1371"
+  },
+  {
+   "company": "agilus",
+   "measure": "op_margin",
+   "label": "EBITDA margin (Crisil Ratings) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 17.4,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+   "page": null,
+   "quote": "margin improved to 17.4% during fiscal 2025"
+  },
+  {
+   "company": "agilus",
+   "measure": "patients",
+   "label": "Patients served (Crisil Ratings) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 16.3,
+   "unit": "million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+   "page": null,
+   "quote": "number of patients remained flattish at 16.3 million"
+  },
+  {
+   "company": "agilus",
+   "measure": "labs",
+   "label": "Labs (Crisil Ratings) (read 21 Dec 2026 11:34 IST)",
+   "period": "1 Sep 2025",
+   "period_end": "2025-09-01",
+   "value": 400,
+   "unit": "labs",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+   "page": null,
+   "quote": "operating over 400 labs with over 4,000 customer touch points across India"
+  },
+  {
+   "company": "ahll",
+   "measure": "revenue",
+   "label": "Revenue (Crisil Ratings, Key Financial Indicators) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1562,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloHealthandLifestyleLimited_January%2027_%202026_RR_386789.html",
+   "page": null,
+   "quote": "Revenue Rs crore 1562 1368"
+  },
+  {
+   "company": "ahll",
+   "measure": "revenue_prev",
+   "label": "Revenue, a year earlier (Crisil Ratings, Key Financial Indicators) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1368,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloHealthandLifestyleLimited_January%2027_%202026_RR_386789.html",
+   "page": null,
+   "quote": "Revenue Rs crore 1562 1368"
+  },
+  {
+   "company": "ahll",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil Ratings, Key Financial Indicators; a loss) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": -35,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloHealthandLifestyleLimited_January%2027_%202026_RR_386789.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore (35) (69)"
+  },
+  {
+   "company": "ahll",
+   "measure": "revenue_h1",
+   "label": "Revenue, six months (Crisil Ratings) (read 21 Dec 2026 11:34 IST)",
+   "period": "Apr-Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 909,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloHealthandLifestyleLimited_January%2027_%202026_RR_386789.html",
+   "page": null,
+   "quote": "The company has achieved revenues of Rs 909 crores during first half of fiscal 2026"
+  },
+  {
+   "company": "ahll",
+   "measure": "diagnostic_centres",
+   "label": "Diagnostic centres (Crisil Ratings) (read 21 Dec 2026 11:34 IST)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 2422,
+   "unit": "centres",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloHealthandLifestyleLimited_January%2027_%202026_RR_386789.html",
+   "page": null,
+   "quote": "AHLL operated 300 clinics, 2422 diagnostic centres, 80 sugar clinics, 254 dental centres, 161 dialysis centres, 32 IVF centres"
+  },
+  {
+   "company": "ahll",
+   "measure": "dialysis_centres",
+   "label": "Dialysis centres (Crisil Ratings) (read 21 Dec 2026 11:34 IST)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 161,
+   "unit": "centres",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloHealthandLifestyleLimited_January%2027_%202026_RR_386789.html",
+   "page": null,
+   "quote": "AHLL operated 300 clinics, 2422 diagnostic centres, 80 sugar clinics, 254 dental centres, 161 dialysis centres, 32 IVF centres"
+  },
+  {
+   "company": "ahll",
+   "measure": "op_margin",
+   "label": "Operating profit margin, about (Crisil Ratings) (read 21 Dec 2026 11:34 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 10.4,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloHealthandLifestyleLimited_January%2027_%202026_RR_386789.html",
+   "page": null,
+   "quote": "The operating profit margin improved to ~10.4% in fisc al 2025"
+  }
+ ]
+}

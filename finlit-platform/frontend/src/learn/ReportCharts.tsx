@@ -11,7 +11,19 @@ import "../styles/learn890.css";
 export type ReportChart = {
   id: string; kind: "bar" | "line" | "share"; title: string; unit: string; x: string[]; series: { name: string; values: (number | null)[] }[];
   source: string; asOf: string | null; note?: string; table?: { head: string[]; rows: (string | number | null)[][] };
+  /** a KPI trend's newest figure per line, linked to its filing page (backend learn/charts.kpi_chart, learn/sources) */
+  links?: { label: string; href: string | null }[];
 };
+
+function ChartLinks({ links }: { links?: ReportChart["links"] }) {
+  if (!links?.length) return null;
+  return (
+    <div className="lkc-links">
+      <p className="lkc-links-h">Where the newest figures come from</p>
+      <ul>{links.map((l, i) => <li key={i}>{l.label}{l.href && <> · <a href={l.href} target="_blank" rel="noopener noreferrer">{/#page=\d+$/.test(l.href) ? "open that page" : "open the document"}</a></>}</li>)}</ul>
+    </div>
+  );
+}
 
 const DRAWN = "Drawn by FinLit from the same figures as this report, on the date shown.";
 const pct = (v: number | null) => (v == null ? "not available" : `${nf(v, 1)}%`);
@@ -60,6 +72,7 @@ export function ReportCharts({ charts = [], notes = [] }: { charts?: ReportChart
         : <div key={c.id} className="lkc-ask" data-chart={c.id}>
             <AskChart chart={{ id: c.id, kind: c.kind, title: c.title, unit: c.unit, x: c.x, series: c.series, source: c.source, asOf: c.asOf, link: null, note: c.note }}
               drawn={DRAWN} xHead={c.table?.head[0] ?? "Period"} />
+            <ChartLinks links={c.links} />
           </div>))}
       {notes.map((n) => <p key={n} className="lkc-why">{n}</p>)}
     </div>

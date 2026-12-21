@@ -127,9 +127,9 @@ async def test_the_job_reads_banks_and_insurers_by_rules(store, monkeypatch):  #
     try:
         assert await S.has_work(store) is True
         res = await S.run(store)
-        assert res["values"] >= 15 and "insurance-results-1" in res["readers"]
+        assert res["values"] >= 15 and IR.READER in res["readers"]
         async with store.pool.acquire() as c:
-            n = await c.fetchval("SELECT count(*) FROM kpi_rule_values WHERE symbol = 'ZZLIFE' AND reader = 'insurance-results-1'")
+            n = await c.fetchval("SELECT count(*) FROM kpi_rule_values WHERE symbol = 'ZZLIFE' AND reader = $1", IR.READER)
             unit = await c.fetchval("SELECT unit FROM kpi_rule_values WHERE symbol = 'ZZLIFE' AND kpi = 'solvency' LIMIT 1")
         assert n == 15 and unit == "x"
     finally:

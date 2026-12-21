@@ -1,0 +1,2816 @@
+{
+ "doc_id": "A-B-fast-moving-consumer-goods--food-products--dairy-products",
+ "industry": "Food Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T14:05:47+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Dairy Products",
+  "column": "basic_industry",
+  "value": "Dairy Products",
+  "industry": "Food Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Dairy%20Products answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-fast-moving-consumer-goods--food-products--dairy-products",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "sumul",
+    "name": "Surat-Tapi District Co-operative Milk Producers Union",
+    "cin": null,
+    "basic_industry": "Dairy Products",
+    "ownership": [
+     "cooperative"
+    ],
+    "parent": "Gujarat Co-operative Milk Marketing Federation",
+    "what": "Sumul, a district milk union under GCMMF that collects milk in Surat and Tapi, processes it and sells it locally, while GCMMF buys its products for markets outside and sells them under the Amul brand.",
+    "aliases": [
+     "Surat-Tapi District Co-operative Milk Producers Union Limited",
+     "Sumul"
+    ],
+    "site": null
+   },
+   {
+    "key": "schreiber",
+    "name": "Schreiber Dynamix Dairies",
+    "cin": null,
+    "basic_industry": "Dairy Products",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "Schreiber Foods Inc, USA",
+    "what": "A dairy processor 99% owned by Schreiber of the USA that makes processed cheese, casein, skimmed milk powder, UHT milk, lactose, butter and ghee, largely for food companies, at Baramati, Kuppam and Fazilka.",
+    "aliases": [
+     "Schreiber Dynamix Dairies Private Limited",
+     "SDDPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "bholebaba",
+    "name": "Bhole Baba Milk Food Industries",
+    "cin": null,
+    "basic_industry": "Dairy Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A closely held dairy group with plants in Uttar Pradesh and Rajasthan that makes ghee, milk powders, butter, casein and whey products under the Krishna, Dholpur Fresh and Gaurich brands.",
+    "aliases": [
+     "Bhole Baba Milk Food Industries Limited",
+     "Bhole Baba group"
+    ],
+    "site": null
+   },
+   {
+    "key": "creamline",
+    "name": "Creamline Dairy Products",
+    "cin": null,
+    "basic_industry": "Dairy Products",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Godrej Agrovet",
+    "what": "A south Indian dairy, wholly owned by the listed Godrej Agrovet since 2 Jun 2025, that sells milk, curd, butter, ghee, paneer and ice cream under the Godrej Jersey brand.",
+    "aliases": [
+     "Creamline Dairy Products Limited",
+     "CDPL",
+     "Godrej Jersey"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "sumul",
+    "measure": "revenue",
+    "label": "Revenue (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 5788,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "Sumul reported revenue of Rs 5,788 crore in fiscal 2025 as against Rs 5,790 crore in fiscal 2024"
+   },
+   {
+    "company": "sumul",
+    "measure": "revenue",
+    "label": "Revenue (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 5790,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "Sumul reported revenue of Rs 5,788 crore in fiscal 2025 as against Rs 5,790 crore in fiscal 2024"
+   },
+   {
+    "company": "sumul",
+    "measure": "net_profit",
+    "label": "Profit after tax, Crisil-adjusted (the table heads both columns FY24; its revenue cell, 5,788, is the fiscal 2025 figure of the text) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 402,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 402 380"
+   },
+   {
+    "company": "sumul",
+    "measure": "op_margin",
+    "label": "Operating margin (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 9.4,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "The operating margin improved to 9.4% during the year on account of high sales contribution from value-added products (VAPs)."
+   },
+   {
+    "company": "sumul",
+    "measure": "revenue",
+    "label": "Revenue, first half (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 3137,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "Sumul clocked revenue of Rs 3,137 crore in the first half of fiscal 2026"
+   },
+   {
+    "company": "sumul",
+    "measure": "milk_procurement",
+    "label": "Average milk procurement (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 22,
+    "unit": "lakh litres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "Average procurement was at 22 LLPD in fiscal 2025 compared with 23 LLPD in fiscal 2024."
+   },
+   {
+    "company": "sumul",
+    "measure": "capacity",
+    "label": "Milk processing capacity (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 17 Dec 2025",
+    "period_end": "2025-12-17",
+    "value": 30,
+    "unit": "lakh litres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "The union has milk processing capacity of 30 LLPD;"
+   },
+   {
+    "company": "sumul",
+    "measure": "debt",
+    "label": "Total debt (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 725,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "total debt reducing from Rs 764 crore as on March 31, 2024, to Rs 725 crore a year later"
+   },
+   {
+    "company": "sumul",
+    "measure": "member_societies",
+    "label": "Dairy cooperative societies it collects from (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 17 Dec 2025",
+    "period_end": "2025-12-17",
+    "value": 1200,
+    "unit": "societies",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "It procures milk from 1,200 dairy cooperative societies in Surat and Tapi"
+   },
+   {
+    "company": "schreiber",
+    "measure": "revenue",
+    "label": "Revenue, key financial indicators (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 2114,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "Revenue Rs crore 2114 2093"
+   },
+   {
+    "company": "schreiber",
+    "measure": "revenue",
+    "label": "Revenue, rationale text (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 2111,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "Revenue remained flat at Rs 2,111 crore in fiscal 2026 (Rs 2,093 crore in fiscal 2025)"
+   },
+   {
+    "company": "schreiber",
+    "measure": "revenue",
+    "label": "Revenue (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2093,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "Revenue Rs crore 2114 2093"
+   },
+   {
+    "company": "schreiber",
+    "measure": "net_profit",
+    "label": "Profit after tax (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 16,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 16 78"
+   },
+   {
+    "company": "schreiber",
+    "measure": "net_profit",
+    "label": "Profit after tax (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 78,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 16 78"
+   },
+   {
+    "company": "schreiber",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 4.6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "the earnings before interest taxes depreciation and amortisation (Ebitda) margin declined to 4.6% (from 8.6%) due to higher raw milk procurement prices as well as increased packaging and transportation costs"
+   },
+   {
+    "company": "schreiber",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 8.6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "the earnings before interest taxes depreciation and amortisation (Ebitda) margin declined to 4.6% (from 8.6%) due to higher raw milk procurement prices as well as increased packaging and transportation costs"
+   },
+   {
+    "company": "schreiber",
+    "measure": "milk_procurement",
+    "label": "Own milk procurement network (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 7 Dec 2026",
+    "period_end": "2026-12-07",
+    "value": 8,
+    "unit": "lakh litres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "the own procurement network of SDDPL has increased from 5 lakh litres per day (LLPD) to 8 LLPD against total raw milk requirement of 11 LLPD"
+   },
+   {
+    "company": "schreiber",
+    "measure": "milk_requirement",
+    "label": "Total raw milk requirement (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 7 Dec 2026",
+    "period_end": "2026-12-07",
+    "value": 11,
+    "unit": "lakh litres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "the own procurement network of SDDPL has increased from 5 lakh litres per day (LLPD) to 8 LLPD against total raw milk requirement of 11 LLPD"
+   },
+   {
+    "company": "schreiber",
+    "measure": "net_worth",
+    "label": "Adjusted net worth (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 839,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "As on March 31, 2026, adjusted networth stood at Rs 839 crore"
+   },
+   {
+    "company": "schreiber",
+    "measure": "debt",
+    "label": "Debt (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 18,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "supported by an adjusted networth of Rs 839 crore as on March 31, 2026, debt of only Rs 18 crore"
+   },
+   {
+    "company": "bholebaba",
+    "measure": "revenue",
+    "label": "Group revenue (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2145,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BholeBabaMilkFoodIndustriesLimited_June%2012_%202026_RR_397096.html",
+    "page": null,
+    "quote": "Group’s revenue is expected to improve by ~8% to around Rs 2316 crore in fiscal 2026 from Rs 2145 crore in fiscal 2025."
+   },
+   {
+    "company": "bholebaba",
+    "measure": "op_margin",
+    "label": "Group operating margin (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 4.84,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BholeBabaMilkFoodIndustriesLimited_June%2012_%202026_RR_397096.html",
+    "page": null,
+    "quote": "The operating margin of the group is expected to moderate to nearly 4.4% in fiscal 2026 from 4.84% in fiscal 2025"
+   },
+   {
+    "company": "bholebaba",
+    "measure": "net_worth",
+    "label": "Group net worth (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 457.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BholeBabaMilkFoodIndustriesLimited_June%2012_%202026_RR_397096.html",
+    "page": null,
+    "quote": "(Rs 457.1 crore as on March 31, 2025)"
+   },
+   {
+    "company": "bholebaba",
+    "measure": "collection_centres",
+    "label": "Village-level milk collection centres (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 12 Jun 2026",
+    "period_end": "2026-06-12",
+    "value": 5000,
+    "unit": "centres",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BholeBabaMilkFoodIndustriesLimited_June%2012_%202026_RR_397096.html",
+    "page": null,
+    "quote": "It has around 5,000 VLC centres and 60-70 chilling centres."
+   },
+   {
+    "company": "bholebaba",
+    "measure": "revenue",
+    "label": "Operating income, standalone (Crisil-adjusted) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 866.59,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BholeBabaMilkFoodIndustriesLimited_June%2012_%202026_RR_397096.html",
+    "page": null,
+    "quote": "Operating income Rs crore 866.59"
+   },
+   {
+    "company": "bholebaba",
+    "measure": "net_profit",
+    "label": "Reported profit after tax, standalone (Crisil-adjusted) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 14.52,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BholeBabaMilkFoodIndustriesLimited_June%2012_%202026_RR_397096.html",
+    "page": null,
+    "quote": "Reported profit after tax Rs crore 14.52 16.32"
+   },
+   {
+    "company": "creamline",
+    "measure": "revenue",
+    "label": "Operating income (Crisil-adjusted) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1586,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "Operating income Rs crore 1,586 1,576"
+   },
+   {
+    "company": "creamline",
+    "measure": "revenue",
+    "label": "Operating income (Crisil-adjusted) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1576,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "Operating income Rs crore 1,586 1,576"
+   },
+   {
+    "company": "creamline",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (Crisil-adjusted) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 15,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 15 8"
+   },
+   {
+    "company": "creamline",
+    "measure": "revenue",
+    "label": "Operating income, nine months (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 1190,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "The operating income of CDPL stood at Rs 1,190 crore in the first nine months of fiscal 2026 against Rs 1,201 crore in the corresponding period of the last fiscal"
+   },
+   {
+    "company": "creamline",
+    "measure": "revenue",
+    "label": "Operating income, nine months (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "Apr-Dec 2024",
+    "period_end": "2024-12-31",
+    "value": 1201,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "The operating income of CDPL stood at Rs 1,190 crore in the first nine months of fiscal 2026 against Rs 1,201 crore in the corresponding period of the last fiscal"
+   },
+   {
+    "company": "creamline",
+    "measure": "op_margin",
+    "label": "Operating margin, nine months (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 3.4,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "operating margin for the first nine months of fiscal 2026 moderated to 3.4% from 5.0% in the corresponding period of the last fiscal due to increase in procurement price s"
+   },
+   {
+    "company": "creamline",
+    "measure": "debt",
+    "label": "Debt (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 157,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "(Rs 157 crore as on March 31, 2025)"
+   },
+   {
+    "company": "creamline",
+    "measure": "plants",
+    "label": "Plants (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 23 Apr 2026",
+    "period_end": "2026-04-23",
+    "value": 10,
+    "unit": "plants",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "The company has 10 plants with total capacity to process more than"
+   },
+   {
+    "company": "sumul",
+    "measure": "capex",
+    "label": "Capital spending, three fiscals through FY2025 (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "FY2023-FY2025",
+    "period_end": "2025-03-31",
+    "value": 400,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "It had undertaken capex of Rs 400 crore for the three fiscals through 2025 for expansion of its ice-cream plant, setting up a cone and candy machine and butter warehouse."
+   },
+   {
+    "company": "sumul",
+    "measure": "icecream_capacity",
+    "label": "Ice-cream plant capacity (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 17 Dec 2025",
+    "period_end": "2025-12-17",
+    "value": 1.0,
+    "unit": "lakh litres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Surat_TapiDistrictCo_operativeMilkProducersUnionLimited_December%2017_%202025_RR_382600.html",
+    "page": null,
+    "quote": "an ice-cream plant of 1.00 LLPD"
+   },
+   {
+    "company": "schreiber",
+    "measure": "parent_stake",
+    "label": "Schreiber's stake (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "2025",
+    "period_end": "2025-12-31",
+    "value": 99,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchreiberDynamixDairiesPrivateLimited_December%2007_%202026_RR_409093.html",
+    "page": null,
+    "quote": "In 2025, Schreiber raised its stake in SDDPL to 99% from 51% and gained management control of the company."
+   },
+   {
+    "company": "bholebaba",
+    "measure": "institutional_share",
+    "label": "Share of revenue from institutional sales (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 12 Jun 2026",
+    "period_end": "2026-06-12",
+    "value": 40,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BholeBabaMilkFoodIndustriesLimited_June%2012_%202026_RR_397096.html",
+    "page": null,
+    "quote": "with nearly 40% revenue coming from institutional sales"
+   },
+   {
+    "company": "bholebaba",
+    "measure": "gross_current_asset_days",
+    "label": "Gross current assets (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 167,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BholeBabaMilkFoodIndustriesLimited_June%2012_%202026_RR_397096.html",
+    "page": null,
+    "quote": "(167 days a year ago)"
+   },
+   {
+    "company": "creamline",
+    "measure": "parent_stake",
+    "label": "Godrej Agrovet's stake (Crisil) (read 21 Dec 2026 16:14 IST)",
+    "period": "as of 23 Apr 2026",
+    "period_end": "2026-04-23",
+    "value": 100,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CreamlineDairyProductsLimited_April%2023_%202026_RR_392236.html",
+    "page": null,
+    "quote": "GAVL, which holds 100% in CDPL"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 17,
+  "companies_100cr_plus": 13,
+  "total_value_cr": 79393,
+  "total_value_text": "79,393",
+  "top5_share_pct": 85.8,
+  "top10_share_pct": 98.9,
+  "median_pe": 33.0,
+  "median_pb": 5.0,
+  "median_roe": 13.0,
+  "median_roce": 16.6,
+  "median_operating_margin": 5.3,
+  "median_sales_cagr": 14.3,
+  "median_profit_cagr": 45.5,
+  "median_return_1y": 5.9,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 37.0,
+  "with_pe_ttm": 7,
+  "rose_1y": 6,
+  "fell_1y": 3,
+  "with_return_1y": 9,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 12,
+  "pe_stored_differs": [
+   {
+    "symbol": "526081",
+    "pe_stored": 24.86,
+    "pe_ttm": 28.49,
+    "differs_pct": -12.7
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    4904.0,
+    4786.0,
+    5273.0,
+    6223.8,
+    6031.3
+   ],
+   "net_profit": [
+    252.0,
+    137.9,
+    170.5,
+    328.3,
+    256.8
+   ],
+   "revenue_text": [
+    "4,904",
+    "4,786",
+    "5,273",
+    "6,224",
+    "6,031"
+   ],
+   "net_profit_text": [
+    "252",
+    "138",
+    "170",
+    "328",
+    "257"
+   ],
+   "revenue_yoy_pct": 23.0,
+   "revenue_qoq_pct": -3.1,
+   "net_profit_yoy_pct": 1.9,
+   "net_profit_qoq_pct": -21.8,
+   "op_margin_pct": [
+    10.9,
+    8.6,
+    8.5,
+    10.8,
+    10.1
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "MILKYMIST",
+   "isin": "INE00IT01020",
+   "name": "Milky Mist Dairy Food Ltd",
+   "market_cap": 23942.13,
+   "pe": 188.5,
+   "pb": 51.7,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 31.0,
+   "profit_cagr": 67.08,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 13.47,
+   "ret_6m": null,
+   "pct_from_high": 16.39,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "23,942",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 30.2
+  },
+  {
+   "symbol": "HATSUN",
+   "isin": "INE473B01035",
+   "name": "Hatsun Agro Product Ltd",
+   "market_cap": 22858.43,
+   "pe": 62.23,
+   "pb": 11.59,
+   "roe": 18.62,
+   "roce": 20.4,
+   "dividend_yield": 0.98,
+   "debt_to_equity": 0.64,
+   "sales_cagr": 12.33,
+   "profit_cagr": 7.65,
+   "operating_margin": 5.5,
+   "return_1y": 5.94,
+   "ret_3m": -9.12,
+   "ret_6m": 11.99,
+   "pct_from_high": 23.99,
+   "sector": "Dairy Products",
+   "market_cap_text": "22,858",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": 367.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 62.22,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 28.8
+  },
+  {
+   "symbol": "KWIL",
+   "isin": "INE2KCE01013",
+   "name": "Kwality Wall's (India) Ltd",
+   "market_cap": 9828.34,
+   "pe": null,
+   "pb": 13.93,
+   "roe": -35.71,
+   "roce": -22.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -8.16,
+   "return_1y": null,
+   "ret_3m": 1.48,
+   "ret_6m": 14.13,
+   "pct_from_high": 17.46,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "9,828",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": -251.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 12.4
+  },
+  {
+   "symbol": "DODLA",
+   "isin": "INE021O01019",
+   "name": "Dodla Dairy Ltd",
+   "market_cap": 6170.03,
+   "pe": 28.61,
+   "pb": 3.58,
+   "roe": 12.53,
+   "roce": 12.24,
+   "dividend_yield": 0.49,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 16.24,
+   "profit_cagr": 16.21,
+   "operating_margin": 5.02,
+   "return_1y": -16.41,
+   "ret_3m": -6.19,
+   "ret_6m": -7.56,
+   "pct_from_high": 18.83,
+   "sector": "Dairy Products",
+   "market_cap_text": "6,170",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.8
+  },
+  {
+   "symbol": "VADILALIND",
+   "isin": "INE694D01016",
+   "name": "Vadilal Industries Ltd",
+   "market_cap": 5296.72,
+   "pe": 22.04,
+   "pb": 5.33,
+   "roe": 24.16,
+   "roce": 26.6,
+   "dividend_yield": 0.81,
+   "debt_to_equity": 0.14,
+   "sales_cagr": 26.51,
+   "profit_cagr": 101.82,
+   "operating_margin": 18.3,
+   "return_1y": 47.51,
+   "ret_3m": 0.1,
+   "ret_6m": 18.62,
+   "pct_from_high": 12.45,
+   "sector": "Dairy Products",
+   "market_cap_text": "5,297",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": 240.44,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.03,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.7
+  },
+  {
+   "symbol": "PARAGMILK",
+   "isin": "INE883N01014",
+   "name": "Parag Milk Foods Ltd",
+   "market_cap": 4936.46,
+   "pe": 39.14,
+   "pb": 3.75,
+   "roe": 9.61,
+   "roce": 14.67,
+   "dividend_yield": 0.28,
+   "debt_to_equity": 0.57,
+   "sales_cagr": 15.69,
+   "profit_cagr": 45.51,
+   "operating_margin": 6.05,
+   "return_1y": 29.66,
+   "ret_3m": 46.37,
+   "ret_6m": 70.2,
+   "pct_from_high": 1.63,
+   "sector": "Dairy Products",
+   "market_cap_text": "4,936",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": 125.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 39.22,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.2
+  },
+  {
+   "symbol": "HERITGFOOD",
+   "isin": "INE978A01027",
+   "name": "Heritage Foods Ltd",
+   "market_cap": 3281.73,
+   "pe": 28.66,
+   "pb": 2.88,
+   "roe": 10.06,
+   "roce": 11.54,
+   "dividend_yield": 0.71,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 12.85,
+   "profit_cagr": 0.03,
+   "operating_margin": 3.6,
+   "return_1y": -22.91,
+   "ret_3m": -15.41,
+   "ret_6m": 7.59,
+   "pct_from_high": 27.08,
+   "sector": "Dairy Products",
+   "market_cap_text": "3,282",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": 114.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.69,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.1
+  },
+  {
+   "symbol": "SCPL",
+   "isin": "INE501Y01019",
+   "name": "Sheetal Cool Products Ltd",
+   "market_cap": 829.34,
+   "pe": 37.36,
+   "pb": 5.01,
+   "roe": 13.41,
+   "roce": 18.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.57,
+   "sales_cagr": 9.56,
+   "profit_cagr": 25.69,
+   "operating_margin": 9.72,
+   "return_1y": 164.43,
+   "ret_3m": 26.97,
+   "ret_6m": 61.26,
+   "pct_from_high": 1.88,
+   "sector": "Dairy Products",
+   "market_cap_text": "829",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": 22.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 37.01,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "VADILENT",
+   "isin": "INE693D01018",
+   "name": "Vadilal Enterprises Ltd",
+   "market_cap": 746.77,
+   "pe": 51.09,
+   "pb": 11.33,
+   "roe": 22.18,
+   "roce": 22.65,
+   "dividend_yield": 0.02,
+   "debt_to_equity": 1.17,
+   "sales_cagr": 29.05,
+   "profit_cagr": 65.03,
+   "operating_margin": 1.94,
+   "return_1y": null,
+   "ret_3m": -16.35,
+   "ret_6m": null,
+   "pct_from_high": 26.33,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "747",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "526081",
+   "isin": "INE895E01017",
+   "name": "Sc Agrotech Ltd",
+   "market_cap": 651.65,
+   "pe": 24.86,
+   "pb": 4.98,
+   "roe": 16.6,
+   "roce": 22.34,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 262.85,
+   "profit_cagr": 131.44,
+   "operating_margin": 18.78,
+   "return_1y": 258.7,
+   "ret_3m": 240.57,
+   "ret_6m": 372.51,
+   "pct_from_high": 36.88,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "652",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": 22.87,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.49,
+   "pe_stored_vs_ttm_pct": -12.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "MLKFOOD",
+   "isin": "INE588G01021",
+   "name": "Milkfood Ltd",
+   "market_cap": 350.23,
+   "pe": 5.67,
+   "pb": 1.34,
+   "roe": 23.68,
+   "roce": 28.55,
+   "dividend_yield": 0.99,
+   "debt_to_equity": 0.43,
+   "sales_cagr": 2.34,
+   "profit_cagr": 78.56,
+   "operating_margin": 15.61,
+   "return_1y": null,
+   "ret_3m": 56.63,
+   "ret_6m": null,
+   "pct_from_high": 7.01,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "350",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "UMANGDAIRY",
+   "isin": null,
+   "name": "Umang Dairies Ltd",
+   "market_cap": 188.74,
+   "pe": 306.36,
+   "pb": 4.14,
+   "roe": 1.34,
+   "roce": 7.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.38,
+   "sales_cagr": -1.4,
+   "profit_cagr": -26.38,
+   "operating_margin": 1.96,
+   "return_1y": -10.7,
+   "ret_3m": 14.37,
+   "ret_6m": -26.2,
+   "pct_from_high": 46.53,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "189",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": 0.61,
+   "ttm_quarters": [
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "pe_ttm": 309.41,
+   "pe_stored_vs_ttm_pct": -1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "519287",
+   "isin": "INE617B01011",
+   "name": "Modern Dairies Ltd",
+   "market_cap": 128.65,
+   "pe": 20.83,
+   "pb": 1.65,
+   "roe": 8.06,
+   "roce": 12.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": -11.04,
+   "profit_cagr": null,
+   "operating_margin": 2.83,
+   "return_1y": 4.8,
+   "ret_3m": 21.08,
+   "ret_6m": 21.64,
+   "pct_from_high": 27.95,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "129",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "519457",
+   "isin": "INE295C01014",
+   "name": "Virat Crane Industries Ltd",
+   "market_cap": 78.55,
+   "pe": null,
+   "pb": 1.23,
+   "roe": -4.26,
+   "roce": -1.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 15.87,
+   "profit_cagr": null,
+   "operating_margin": -0.52,
+   "return_1y": -5.2,
+   "ret_3m": 13.42,
+   "ret_6m": 1.73,
+   "pct_from_high": 17.11,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "79",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544201",
+   "isin": "INE0S6R01027",
+   "name": "Dindigul Farm Product Ltd",
+   "market_cap": 75.6,
+   "pe": 18.01,
+   "pb": 2.01,
+   "roe": 11.17,
+   "roce": 10.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.51,
+   "sales_cagr": 3.17,
+   "profit_cagr": -10.39,
+   "operating_margin": 4.43,
+   "return_1y": 68.6,
+   "ret_3m": 105.38,
+   "ret_6m": 45.0,
+   "pct_from_high": 22.53,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "76",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543546",
+   "isin": "INE0L3501015",
+   "name": "Healthy Life Agritec Ltd",
+   "market_cap": 22.23,
+   "pe": 4.07,
+   "pb": 0.36,
+   "roe": 8.78,
+   "roce": 12.37,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 28.38,
+   "profit_cagr": 38.37,
+   "operating_margin": 3.04,
+   "return_1y": -64.72,
+   "ret_3m": -35.36,
+   "ret_6m": -40.21,
+   "pct_from_high": 70.81,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "22",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": 5.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.0,
+   "pe_stored_vs_ttm_pct": 1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "540955",
+   "isin": "INE773Y01014",
+   "name": "Tasty Dairy Specialities Ltd",
+   "market_cap": 7.03,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -3.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -60.09,
+   "profit_cagr": -18.52,
+   "operating_margin": -36.25,
+   "return_1y": -49.78,
+   "ret_3m": -17.11,
+   "ret_6m": -29.51,
+   "pct_from_high": 54.26,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "7",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Dairy Products",
+   "ttm_net_profit": -4.94,
+   "ttm_quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "MILKYMIST",
+   "name": "Milky Mist Dairy Food Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    973.5,
+    1089.4
+   ],
+   "operating_profit": [
+    143.8,
+    157.5
+   ],
+   "net_profit": [
+    64.5,
+    77.9
+   ],
+   "other_income": [
+    1.1,
+    7.7
+   ],
+   "total_income": [
+    974.5,
+    1097.1
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1399,
+    1827,
+    2355,
+    3145
+   ],
+   "net_profit_yearly": [
+    27,
+    19,
+    46,
+    127
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HATSUN",
+   "name": "Hatsun Agro Product Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2381.3,
+    2314.6,
+    2577.6,
+    3090.5,
+    2897.6
+   ],
+   "operating_profit": [
+    330.7,
+    257.1,
+    235.3,
+    350.7,
+    331.4
+   ],
+   "net_profit": [
+    120.2,
+    67.1,
+    50.9,
+    133.7,
+    115.7
+   ],
+   "other_income": [
+    4.1,
+    2.5,
+    2.6,
+    2.9,
+    4.8
+   ],
+   "total_income": [
+    2385.4,
+    2317.1,
+    2580.2,
+    3093.4,
+    2902.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.7,
+   "revenue_qoq_pct": -6.2,
+   "net_profit_yoy_pct": -3.7,
+   "op_margin_pct": [
+    13.9,
+    11.1,
+    9.1,
+    11.3,
+    11.4
+   ],
+   "revenue_text": [
+    "2,381",
+    "2,315",
+    "2,578",
+    "3,090",
+    "2,898"
+   ],
+   "net_profit_text": [
+    "120",
+    "67",
+    "51",
+    "134",
+    "116"
+   ],
+   "other_income_text": [
+    "4",
+    "2",
+    "3",
+    "3",
+    "5"
+   ],
+   "total_income_text": [
+    "2,385",
+    "2,317",
+    "2,580",
+    "3,093",
+    "2,902"
+   ],
+   "total_income_yoy_pct": 21.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6370,
+    7247,
+    7990,
+    8667,
+    9959
+   ],
+   "net_profit_yearly": [
+    218,
+    166,
+    267,
+    285,
+    356
+   ],
+   "operating_profit_yearly": [
+    721,
+    701,
+    899,
+    1014,
+    1177
+   ],
+   "op_margin_yearly_pct": [
+    11.3,
+    9.7,
+    11.3,
+    11.7,
+    11.8
+   ],
+   "revenue_cagr_4y_pct": 11.8,
+   "ttm_net_profit": 367.41,
+   "pe_ttm": 62.22
+  },
+  {
+   "symbol": "KWIL",
+   "name": "Kwality Wall's (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    223.4,
+    485.8,
+    878.3,
+    463.6
+   ],
+   "operating_profit": [
+    -64.3,
+    -78.4,
+    103.4,
+    23.6
+   ],
+   "net_profit": [
+    -178.4,
+    -107.1,
+    50.7,
+    -17.2
+   ],
+   "other_income": [
+    0.0,
+    0.2,
+    1.5,
+    3.6
+   ],
+   "total_income": [
+    223.4,
+    486.0,
+    879.8,
+    467.2
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    2245
+   ],
+   "net_profit_yearly": [
+    0,
+    -369
+   ],
+   "operating_profit_yearly": [
+    null,
+    -110
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    -4.9
+   ],
+   "ttm_net_profit": -251.98,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DODLA",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "VADILALIND",
+   "name": "Vadilal Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    341.3,
+    238.0,
+    415.8,
+    680.1,
+    462.6
+   ],
+   "operating_profit": [
+    51.3,
+    10.6,
+    85.1,
+    166.2,
+    83.8
+   ],
+   "net_profit": [
+    33.4,
+    -0.1,
+    54.9,
+    130.9,
+    54.8
+   ],
+   "other_income": [
+    7.3,
+    5.0,
+    6.9,
+    27.2,
+    8.0
+   ],
+   "total_income": [
+    348.6,
+    243.1,
+    422.7,
+    707.3,
+    470.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.5,
+   "revenue_qoq_pct": -32.0,
+   "net_profit_yoy_pct": 64.0,
+   "op_margin_pct": [
+    15.0,
+    4.5,
+    20.5,
+    24.4,
+    18.1
+   ],
+   "revenue_text": [
+    "341",
+    "238",
+    "416",
+    "680",
+    "463"
+   ],
+   "net_profit_text": [
+    "33",
+    "−0",
+    "55",
+    "131",
+    "55"
+   ],
+   "other_income_text": [
+    "7",
+    "5",
+    "7",
+    "27",
+    "8"
+   ],
+   "total_income_text": [
+    "349",
+    "243",
+    "423",
+    "707",
+    "471"
+   ],
+   "total_income_yoy_pct": 35.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    698,
+    1058,
+    1125,
+    1238,
+    1503
+   ],
+   "net_profit_yearly": [
+    45,
+    96,
+    146,
+    150,
+    155
+   ],
+   "operating_profit_yearly": [
+    99,
+    163,
+    220,
+    238,
+    249
+   ],
+   "op_margin_yearly_pct": [
+    14.2,
+    15.4,
+    19.6,
+    19.2,
+    16.6
+   ],
+   "revenue_cagr_4y_pct": 21.2,
+   "ttm_net_profit": 240.44,
+   "pe_ttm": 22.03
+  },
+  {
+   "symbol": "PARAGMILK",
+   "name": "Parag Milk Foods Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1008.0,
+    1012.7,
+    945.3,
+    944.6,
+    1240.9
+   ],
+   "operating_profit": [
+    71.2,
+    68.3,
+    59.4,
+    68.2,
+    98.7
+   ],
+   "net_profit": [
+    45.6,
+    29.6,
+    32.2,
+    22.1,
+    42.0
+   ],
+   "other_income": [
+    18.0,
+    8.9,
+    18.9,
+    1.4,
+    1.9
+   ],
+   "total_income": [
+    1026.0,
+    1021.6,
+    964.2,
+    946.0,
+    1242.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.1,
+   "revenue_qoq_pct": 31.4,
+   "net_profit_yoy_pct": -8.0,
+   "op_margin_pct": [
+    7.1,
+    6.7,
+    6.3,
+    7.2,
+    8.0
+   ],
+   "revenue_text": [
+    "1,008",
+    "1,013",
+    "945",
+    "945",
+    "1,241"
+   ],
+   "net_profit_text": [
+    "46",
+    "30",
+    "32",
+    "22",
+    "42"
+   ],
+   "other_income_text": [
+    "18",
+    "9",
+    "19",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "1,026",
+    "1,022",
+    "964",
+    "946",
+    "1,243"
+   ],
+   "total_income_yoy_pct": 21.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2072,
+    2893,
+    3139,
+    3432,
+    3818
+   ],
+   "net_profit_yearly": [
+    -532,
+    53,
+    91,
+    119,
+    135
+   ],
+   "operating_profit_yearly": [
+    -438,
+    133,
+    197,
+    253,
+    257
+   ],
+   "op_margin_yearly_pct": [
+    -21.2,
+    4.6,
+    6.3,
+    7.4,
+    6.7
+   ],
+   "revenue_cagr_4y_pct": 16.5,
+   "ttm_net_profit": 125.86,
+   "pe_ttm": 39.22
+  },
+  {
+   "symbol": "HERITGFOOD",
+   "name": "Heritage Foods Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1112.5,
+    1119.2,
+    1157.6,
+    1338.1,
+    1319.6
+   ],
+   "operating_profit": [
+    77.2,
+    63.0,
+    52.2,
+    61.9,
+    74.0
+   ],
+   "net_profit": [
+    51.0,
+    34.6,
+    23.9,
+    25.0,
+    30.9
+   ],
+   "other_income": [
+    5.2,
+    7.8,
+    6.0,
+    6.4,
+    3.4
+   ],
+   "total_income": [
+    1117.7,
+    1126.9,
+    1163.6,
+    1344.5,
+    1323.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.6,
+   "revenue_qoq_pct": -1.4,
+   "net_profit_yoy_pct": -39.5,
+   "op_margin_pct": [
+    6.9,
+    5.6,
+    4.5,
+    4.6,
+    5.6
+   ],
+   "revenue_text": [
+    "1,113",
+    "1,119",
+    "1,158",
+    "1,338",
+    "1,320"
+   ],
+   "net_profit_text": [
+    "51",
+    "35",
+    "24",
+    "25",
+    "31"
+   ],
+   "other_income_text": [
+    "5",
+    "8",
+    "6",
+    "6",
+    "3"
+   ],
+   "total_income_text": [
+    "1,118",
+    "1,127",
+    "1,164",
+    "1,344",
+    "1,323"
+   ],
+   "total_income_yoy_pct": 18.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2681,
+    3241,
+    3794,
+    4135,
+    4526
+   ],
+   "net_profit_yearly": [
+    97,
+    49,
+    107,
+    188,
+    150
+   ],
+   "operating_profit_yearly": [
+    191,
+    130,
+    203,
+    324,
+    265
+   ],
+   "op_margin_yearly_pct": [
+    7.1,
+    4.0,
+    5.4,
+    7.8,
+    5.9
+   ],
+   "revenue_cagr_4y_pct": 14.0,
+   "ttm_net_profit": 114.37,
+   "pe_ttm": 28.69
+  },
+  {
+   "symbol": "SCPL",
+   "name": "Sheetal Cool Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    55.9,
+    63.9,
+    133.3,
+    132.6,
+    65.3
+   ],
+   "operating_profit": [
+    6.2,
+    9.2,
+    15.3,
+    14.0,
+    8.4
+   ],
+   "net_profit": [
+    1.6,
+    4.0,
+    8.2,
+    7.0,
+    3.2
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    0.3,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    56.0,
+    64.1,
+    133.6,
+    132.7,
+    65.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.8,
+   "revenue_qoq_pct": -50.8,
+   "net_profit_yoy_pct": 103.8,
+   "op_margin_pct": [
+    11.1,
+    14.5,
+    11.5,
+    10.5,
+    12.8
+   ],
+   "revenue_text": [
+    "56",
+    "64",
+    "133",
+    "133",
+    "65"
+   ],
+   "net_profit_text": [
+    "2",
+    "4",
+    "8",
+    "7",
+    "3"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "56",
+    "64",
+    "134",
+    "133",
+    "65"
+   ],
+   "total_income_yoy_pct": 16.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    327,
+    340,
+    353,
+    321,
+    366
+   ],
+   "net_profit_yearly": [
+    18,
+    20,
+    21,
+    17,
+    19
+   ],
+   "operating_profit_yearly": [
+    37,
+    43,
+    43,
+    36,
+    41
+   ],
+   "op_margin_yearly_pct": [
+    11.5,
+    12.7,
+    12.3,
+    11.3,
+    11.3
+   ],
+   "revenue_cagr_4y_pct": 2.9,
+   "ttm_net_profit": 22.41,
+   "pe_ttm": 37.01
+  },
+  {
+   "symbol": "VADILENT",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "526081",
+   "name": "Sc Agrotech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5.0,
+    37.6,
+    43.4,
+    37.9,
+    45.3
+   ],
+   "operating_profit": [
+    0.3,
+    3.7,
+    0.7,
+    12.8,
+    13.7
+   ],
+   "net_profit": [
+    0.2,
+    2.7,
+    0.4,
+    9.6,
+    10.2
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "total_income": [
+    5.0,
+    37.6,
+    43.4,
+    37.9,
+    45.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 801.6,
+   "revenue_qoq_pct": 19.6,
+   "net_profit_yoy_pct": 4761.9,
+   "op_margin_pct": [
+    5.6,
+    9.9,
+    1.5,
+    33.7,
+    30.2
+   ],
+   "revenue_text": [
+    "5",
+    "38",
+    "43",
+    "38",
+    "45"
+   ],
+   "net_profit_text": [
+    "0",
+    "3",
+    "0",
+    "10",
+    "10"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "5",
+    "38",
+    "43",
+    "38",
+    "45"
+   ],
+   "total_income_yoy_pct": 801.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    1,
+    2,
+    88
+   ],
+   "net_profit_yearly": [
+    0,
+    2,
+    0,
+    0,
+    3
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1,
+    -1,
+    -2,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    -155.6,
+    -1088.9,
+    -105.9,
+    -91.9,
+    5.3
+   ],
+   "revenue_cagr_4y_pct": 325.0,
+   "ttm_net_profit": 22.87,
+   "pe_ttm": 28.49
+  },
+  {
+   "symbol": "MLKFOOD",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "UMANGDAIRY",
+   "name": "Umang Dairies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2024",
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "revenue": [
+    70.2,
+    53.2,
+    49.1,
+    61.2,
+    64.6
+   ],
+   "operating_profit": [
+    9.0,
+    1.8,
+    -1.7,
+    3.2,
+    3.3
+   ],
+   "net_profit": [
+    6.3,
+    0.0,
+    -1.1,
+    0.9,
+    0.8
+   ],
+   "other_income": [
+    1.6,
+    0.6,
+    1.2,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    71.8,
+    53.8,
+    50.3,
+    61.5,
+    64.9
+   ],
+   "latest_quarter": "Mar 2025",
+   "revenue_yoy_pct": -8.0,
+   "revenue_qoq_pct": 5.6,
+   "net_profit_yoy_pct": -87.4,
+   "op_margin_pct": [
+    12.8,
+    3.3,
+    -3.5,
+    5.2,
+    5.2
+   ],
+   "revenue_text": [
+    "70",
+    "53",
+    "49",
+    "61",
+    "65"
+   ],
+   "net_profit_text": [
+    "6",
+    "0",
+    "−1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "72",
+    "54",
+    "50",
+    "62",
+    "65"
+   ],
+   "total_income_yoy_pct": -9.7,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    248,
+    204,
+    293,
+    286,
+    228
+   ],
+   "net_profit_yearly": [
+    4,
+    -14,
+    -3,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    14,
+    -14,
+    4,
+    9,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    5.5,
+    -7.0,
+    1.2,
+    3.3,
+    2.9
+   ],
+   "revenue_cagr_4y_pct": -2.1,
+   "ttm_net_profit": 0.61,
+   "pe_ttm": 309.41
+  },
+  {
+   "symbol": "519287",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "519457",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "544201",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "543546",
+   "name": "Healthy Life Agritec Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    42.8,
+    51.9,
+    85.2,
+    69.5,
+    76.0
+   ],
+   "operating_profit": [
+    1.3,
+    2.0,
+    1.9,
+    2.3,
+    2.8
+   ],
+   "net_profit": [
+    0.8,
+    1.3,
+    1.1,
+    1.4,
+    1.8
+   ],
+   "other_income": [],
+   "total_income": [
+    42.8,
+    51.9,
+    85.2,
+    69.5,
+    76.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Jun 2025, Dec 2025, Mar 2026, Jun 2026, Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": 9.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    3.1,
+    3.8,
+    2.2,
+    3.3,
+    3.7
+   ],
+   "revenue_text": [
+    "43",
+    "52",
+    "85",
+    "70",
+    "76"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "43",
+    "52",
+    "85",
+    "70",
+    "76"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    108,
+    133,
+    172,
+    228
+   ],
+   "net_profit_yearly": [
+    2,
+    3,
+    3,
+    4
+   ],
+   "operating_profit_yearly": [
+    2,
+    4,
+    5,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    2.1,
+    2.7,
+    2.8,
+    2.8
+   ],
+   "ttm_net_profit": 5.56,
+   "pe_ttm": 4.0
+  },
+  {
+   "symbol": "540955",
+   "name": "Tasty Dairy Specialities Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "revenue": [
+    2.0,
+    2.2,
+    1.0,
+    0.1,
+    0.4
+   ],
+   "operating_profit": [
+    -0.1,
+    0.0,
+    -0.0,
+    -0.4,
+    -0.2
+   ],
+   "net_profit": [
+    -2.5,
+    -2.0,
+    -2.1,
+    -0.7,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.4
+   ],
+   "total_income": [
+    2.0,
+    2.2,
+    1.1,
+    0.2,
+    0.4
+   ],
+   "latest_quarter": "Mar 2026",
+   "revenue_yoy_pct": -78.2,
+   "revenue_qoq_pct": 450.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -6.4,
+    0.5,
+    -3.8,
+    -512.5,
+    -40.9
+   ],
+   "revenue_text": [
+    "2",
+    "2",
+    "1",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−3",
+    "−2",
+    "−2",
+    "−1",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "2",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -78.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    162,
+    111,
+    40,
+    6,
+    3
+   ],
+   "net_profit_yearly": [
+    -29,
+    0,
+    -51,
+    -10,
+    -5
+   ],
+   "operating_profit_yearly": [
+    -34,
+    -3,
+    -59,
+    -1,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -20.9,
+    -2.6,
+    -148.0,
+    -17.1,
+    -18.4
+   ],
+   "revenue_cagr_4y_pct": -62.1,
+   "ttm_net_profit": -4.94,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "17 listed companies; FinLit covers 6, worth ₹0.46 lakh Cr. Dairy revenues rose about 20% in Jul–Sep 2026, but Heritage paid 11% more for milk and profits fell at most makers. The median stock trades at 32.8× earnings and is up 16% in a year.",
+     "text": "Companies 17 8 with full data Total market value ₹78,800 Cr Largest 5 hold 89% · 11 Dec 2026 Net profit, Jul–Sep 2026 −10.8% 6 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 35.1× Companies with a profit Median 1-year move +15.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose about 21% but profit fell 15% outside Hatsun: milk procurement prices rose faster than selling prices.",
+     "text": "15 Oct Heritage Foods : revenue ₹1,320 Cr (+19%); profit ₹31 Cr (−39%); milk bought at ₹47.73 a litre, 11% more than a year earlier. 22 Oct Hatsun Agro : revenue ₹2,898 Cr (+19.4%); profit ₹116 Cr (+5.6%). 28 Oct Dodla Dairy : revenue ₹1,196 Cr (+17.4%); profit ₹37 Cr (−44%) on higher milk, packing and overhead costs. 3 Nov Parag Milk Foods : revenue ₹1,241 Cr (+23%) on 12% more volume; profit ₹42 Cr (−8%) against a year-ago quarter with a one-time gain."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that buy milk from farmers and sell packaged milk, curd, paneer, cheese, ghee and ice cream.",
+     "text": "Hatsun Agro (Arun ice cream, Arokya milk) calls itself India's largest private-sector dairy. Heritage Foods and Dodla Dairy are milk-led dairies in the south; Parag Milk Foods (Gowardhan, Go, Avvatar) and Vadilal (ice cream) lean on value-added products i . Milky Mist and Kwality Wall's are listed but have no Jul–Sep figures in FinLit yet. Milk prices paid to farmers set most costs. Who does what Company What it does Hatsun Agro Product Arun ice cream, Arokya milk Heritage Foods Milk and value-added dairy Dodla Dairy Milk and dairy products Parag Milk Foods Cheese, ghee, protein (Gowardhan, Go) Vadilal Industries Ice cream Sheetal Cool Products Ice cream and snacks"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "FinLit's year-ago figures for Hatsun Agro do not match its own report, so the group table overstates its revenue growth and shows a profit fall; the second table gives each company's reported figures.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Milk-led dairies Hatsun Agro Product , Dodla Dairy , Heritage Foods ₹0.35 lakh Cr +20.0% ₹183 Cr −22.7% Cheese, ghee and ice cream Vadilal Industries , Parag Milk Foods , Sheetal Cool Products ₹0.11 lakh Cr +25.9% ₹100 Cr +24.0% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company, as reported Company Revenue, Jul–Sep 2026 Profit What drove it Reported Hatsun Agro ₹2,898 Cr, +19.4% ₹116 Cr, +5.6% FinLit shows revenue +21.7% and profit −3.7% 22 Oct Heritage Foods ₹1,320 Cr, +19% ₹31 Cr, −39% Milk procurement 17.28 LLPD i (+7%); value-added products (excluding ghee, butter) +32% 15 Oct Parag Milk Foods ₹1,241 Cr, +23% ₹42 Cr, −8% Volume +12%; year-ago one-time gain 3 Nov Dodla Dairy ₹1,196 Cr, +17.4% ₹37 Cr, −44% Higher milk and packing costs 28 Oct Vadilal Industries ₹463 Cr, +35% ₹55 Cr, +64% Ice cream 30 Oct Sources: company results, Jul–Sep 2026, on NSE . Hatsun's changes are against its reported Jul–Sep 2025 quarter."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India produced 247.87 million tonnes of milk in 2024-25 (+3.6%), and Heritage paid 11% more per litre in Jul–Sep 2026.",
+     "text": "Measure Latest Period What it tells you Milk production 247.87 million t (+3.6%) 2024-25 Supply grows slowly Milk per person 485 g a day 2024-25 Availability Heritage milk procurement price ₹47.73 a litre (+11%) Jul–Sep 2026 Farm milk cost Heritage milk selling price ₹60.34 a litre (+6%) Jul–Sep 2026 Pass-through lags Food inflation (CPI) 8.94% Oct 2026 Household budgets Sources: Department of Animal Husbandry and Dairying , BAHS 2025; Heritage Foods, 15 Oct 2026; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Dairies earn the spread between what they pay farmers and what they sell for; value-added products widen it.",
+     "text": "Milk cost. Procurement prices follow fodder, weather and demand. Price rises. Selling prices follow costs with a lag of weeks or months. Value-added products i . Curd, paneer, cheese and ice cream earn more per litre of milk. Seasons. Ice cream sells in summer; milk is scarcer in summer and cheaper in the flush season after the monsoon."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a dairy company",
+     "lead": "Read procurement price, selling price and the value-added share first; the gap between the two prices is the margin.",
+     "text": "Check What it tells you Milk procurement price Cost Average selling price Pass-through Value-added share i Mix Procurement volume i Supply EBITDA margin Spread Median P/E here is 35.1×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "6 of 8 stocks are above their 50-day average and 2 trade within 10% of their 52-week high; the median stock is 15.5% below its high and moved −1.0% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 6 of 8 11 Dec 2026 Within 10% of 52-week high 2 of 8 11 Dec 2026 Median from 52-week high −15.5% Latest price Median 3-month move −1.0% Weekly closes Value-weighted 3 months +2.1% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will margins recover once price rises catch up? Heritage paid 11% more for milk but sold it for 6% more in Jul–Sep 2026.",
+     "text": "Supporting Pressuring Value-added products +32% at Heritage Milk costs up 11% Parag volumes +12% Packing and overhead costs Lower GST on ghee, butter, cheese Food inflation 8.94% What would answer it: procurement prices and margins in Oct–Dec, the flush season."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 6 companies that reported, revenue rose 21.4% and net profit fell 10.8%. Profit grew at 2 of 6; the median company's sales grew 20.1%.",
+     "text": "Companies reported 6 of 8 Jul–Sep 2026 Revenue +21.4% ₹7,182 Cr combined Net profit −10.8% ₹283 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Hatsun Agro Product ₹2,898 Cr +21.7% – 11.4% ₹116 Cr −3.7% Dodla Dairy ₹1,196 Cr +17.4% – 5.4% ₹37 Cr −44.3% Vadilal Industries ₹463 Cr +35.5% – 18.1% ₹55 Cr +64.0% Parag Milk Foods ₹1,241 Cr +23.1% – 8.0% ₹42 Cr −8.0% Heritage Foods ₹1,320 Cr +18.6% – 5.6% ₹31 Cr −39.5% Sheetal Cool Products ₹65 Cr +16.8% – 12.8% ₹3 Cr +103.8% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 8 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit's year-ago figures for Hatsun Agro do not match its reported Jul–Sep 2025 quarter (revenue ₹2,428 Cr, profit ₹110 Cr), so FinLit shows revenue +21.7% and profit −3.7%; Hatsun reported +19.4% and +5.6%. Without Hatsun, the others grew revenue 21% and profit fell 15%."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Hatsun Agro Product is the largest at ₹25,237 Cr, 32% of the group's value; the top five hold 89%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Hatsun Agro Product Arun ice cream, Arokya milk 25,237 68.8× 18.6% +21.7% +10.4% Milky Mist Dairy Food MILKYMIST 23,222 182.8× – – – Kwality Wall's (India) KWIL 9,833 – -35.7% – – Dodla Dairy Milk and dairy products 6,471 30.4× 12.5% +17.4% −10.7% Vadilal Industries Ice cream 5,195 22.0× 24.2% +35.5% +40.0% Parag Milk Foods Cheese, ghee, protein (Gowardhan, Go) 4,713 36.6× 9.6% +23.1% +21.1% Heritage Foods Milk and value-added dairy 3,353 29.6× 10.1% +18.6% −21.3% Sheetal Cool Products Ice cream and snacks 775 35.1× 13.4% +16.8% +231.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 8 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 3.6% (−0.87 pts in a year) and domestic institutions 10.3% (+0.49 pts); promoters hold 64.7%.",
+     "text": "Foreign institutions 3.6% −0.87 pts in a year Domestic institutions 10.3% +0.49 pts in a year Promoters 64.7% +0.12 pts in a year Over the year, foreign investors added most at Vadilal Industries (+0.84 pts); cut most at Heritage Foods (−2.90 pts); domestic institutions added most at Dodla Dairy (+4.59 pts). Company Promoter Change Foreign Change Domestic Change Hatsun Agro Product 73.64% +0.47 pts 3.06% −0.20 pts 10.28% −0.08 pts Milky Mist Dairy Food 79.51% – 2.89% – 6.84% – Kwality Wall's (India) 61.91% – 2.89% – 9.99% – Dodla Dairy 58.92% 0.00 pts 6.06% −2.85 pts 26.09% +4.59 pts Vadilal Industries 64.72% −0.01 pts 1.41% +0.84 pts 1.63% +1.16 pts Parag Milk Foods 40.49% −2.12 pts 7.59% −2.32 pts 2.87% −3.75 pts Heritage Foods 41.30% 0.00 pts 1.70% −2.90 pts 6.29% +1.97 pts Sheetal Cool Products 70.18% +4.59 pts 0.00% 0.00 pts 0.21% −0.36 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 6 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Food-safety rules, GST and dairy schemes shape this sub-industry.",
+     "text": "Rule What it does Source GST Ghee, butter and cheese moved to 5% from 22 Sep 2025. GST Council (PIB) Food safety Standards for milk and milk products. FSSAI Dairy development Schemes for milk production and cooperatives. Department of Animal Husbandry and Dairying Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Milk costs, weak summers and competition from cooperatives would show first.",
+     "text": "Risk The number that would show it early Milk procurement prices Margins Weather Supply and ice cream sales Cooperatives (Amul, state dairies) Pricing Packing costs Margins"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 17 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did dairy companies do in Jul–Sep 2026? Revenue rose about 20%; profit fell at Heritage (−39%), Dodla (−44%) and Parag (−8%), rose at Hatsun (+5.6%) and Vadilal (+64%). Why does FinLit show Hatsun's profit falling? FinLit compares with a higher year-ago figure and shows −3.7%; Hatsun reported +5.6%. How much milk does India produce? 247.87 million tonnes in 2024-25, the most in the world (Department of Animal Husbandry and Dairying)."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Department of Animal Husbandry and Dairying : BAHS 2025 GST Council (PIB) : GST rates from 22 Sep 2025 MoSPI : CPI, October 2026 Company results for Jul–Sep 2026: Hatsun Agro, Heritage Foods, Dodla Dairy, Parag Milk Foods, Vadilal Industries FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Heritage. Milk procurement price +11%. Source: Heritage Foods. Hatsun. Profit +5.6% as reported. Source: Hatsun Agro. Milk. 247.87 million tonnes in 2024-25. Source: DAHD. Valuation. Median P/E 35.1×; median one-year return +15.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +21.4%, net profit −10.8% on a year earlier, across 6 companies.",
+     "text": "Revenue ₹7,182 Cr +21.4% YoY Net profit ₹283 Cr −10.8% YoY Profit grew at 2 of 6 Year on year In a loss 0 of 6 Jul–Sep 2026 FinLit quarterly results data. Figures cover 8 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 8 companies side by side. ROE runs from -35.7% to 24.2%, median 12.5%; median P/E 35.1×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Hatsun Agro Product 25,237 68.8× 12.81× 22.3× 18.6% 20.4% 0.64 11.8% 12.3% +10.4% Milky Mist Dairy Food 23,222 182.8× 50.15× – – – – – – – Kwality Wall's (India) 9,833 – 13.39× – -35.7% -22.2% 0.04 -4.9% – – Dodla Dairy 6,471 30.4× 3.80× 20.3× 12.5% 12.2% 0.03 7.5% 16.2% −10.7% Vadilal Industries 5,195 22.0× 5.31× 13.4× 24.2% 26.6% 0.14 16.6% 26.5% +40.0% Parag Milk Foods 4,713 36.6× 3.51× 16.4× 9.6% 14.7% 0.57 6.7% 15.7% +21.1% Heritage Foods 3,353 29.6× 2.98× 13.1× 10.1% 11.5% 0.30 5.8% 12.8% −21.3% Sheetal Cool Products 775 35.1× 4.71× 17.4× 13.4% 18.6% 0.57 11.2% 9.6% +231.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 8 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 86% of the group's ₹29,687 Cr of annual revenue, against 89% of its market value. Hatsun Agro Product sells the most (34%).",
+     "text": "Listed dairies compete with cooperatives such as Amul (GCMMF), Nandini and Aavin, and with Mother Dairy; in ice cream, Hatsun and Vadilal compete with Kwality Wall's and Amul. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Hatsun Agro Product 9,959 33.5% 356 3.6% 20.4% 12.3% Heritage Foods 4,526 15.2% 150 3.3% 11.5% 12.8% Dodla Dairy 4,125 13.9% 267 6.5% 12.2% 16.2% Parag Milk Foods 3,818 12.9% 135 3.5% 14.7% 15.7% Milky Mist Dairy Food 3,145 10.6% 127 4.0% – – Kwality Wall's (India) 2,245 7.6% −369 -16.4% -22.2% – Vadilal Industries 1,503 5.1% 155 10.3% 26.6% 26.5% Sheetal Cool Products 366 1.2% 19 5.2% 18.6% 9.6% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 8 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 6 companies with a figure hold more cash than debt; median debt is 0.30× equity. Most stretched: Parag Milk Foods, with net debt 2.1× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Hatsun Agro Product 0.64× 1.1× 20.4% 18.6% Kwality Wall's (India) 0.04× – -22.2% -35.7% Dodla Dairy 0.03× Net cash 12.2% 12.5% Vadilal Industries 0.14× 0.2× 26.6% 24.2% Parag Milk Foods 0.57× 2.1× 14.7% 9.6% Heritage Foods 0.30× 1.0× 11.5% 10.1% Sheetal Cool Products 0.57× 1.2× 18.6% 13.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 8 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose about 20%: milk costs, price rises, value-added products and weather drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Milk costs Farm prices Heritage +11% per litre Price rises Pass-through Selling price +6% Value-added products i Curd, paneer, cheese Heritage +32% Weather Summer, monsoon Ice cream; supply"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Heritage expects margins to move towards 7% over the next two quarters if milk prices stay stable.",
+     "text": "Company What management said When Heritage Foods EBITDA margin from 5.6% towards 7% over the next two quarters if milk prices are stable. Results call, Oct 2026 Parag Milk Foods Record revenue; says the profit fall reflects a year-ago one-time gain. Results, 3 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 35.1×, median P/B 5.01×, median EV/EBITDA 16.9×. Lowest P/B: Heritage Foods (2.98×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Hatsun Agro Product 68.8× 12.81× 22.3× 0.88% Milky Mist Dairy Food 182.8× 50.15× – 0.00% Kwality Wall's (India) – 13.39× – 0.00% Dodla Dairy 30.4× 3.80× 20.3× 0.47% Vadilal Industries 22.0× 5.31× 13.4× 0.83% Parag Milk Foods 36.6× 3.51× 16.4× 0.29% Heritage Foods 29.6× 2.98× 13.1× 0.69% Sheetal Cool Products 35.1× 4.71× 17.4× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 3.6% (−0.87 pts in a year) and domestic institutions 10.3% (+0.49 pts); promoters hold 64.7%.",
+     "text": "Over the year, foreign investors added most at Vadilal Industries (+0.84 pts); cut most at Heritage Foods (−2.90 pts); domestic institutions added most at Dodla Dairy (+4.59 pts). Company Promoter Change Foreign Change Domestic Change Hatsun Agro Product 73.64% +0.47 pts 3.06% −0.20 pts 10.28% −0.08 pts Milky Mist Dairy Food 79.51% – 2.89% – 6.84% – Kwality Wall's (India) 61.91% – 2.89% – 9.99% – Dodla Dairy 58.92% 0.00 pts 6.06% −2.85 pts 26.09% +4.59 pts Vadilal Industries 64.72% −0.01 pts 1.41% +0.84 pts 1.63% +1.16 pts Parag Milk Foods 40.49% −2.12 pts 7.59% −2.32 pts 2.87% −3.75 pts Heritage Foods 41.30% 0.00 pts 1.70% −2.90 pts 6.29% +1.97 pts Sheetal Cool Products 70.18% +4.59 pts 0.00% 0.00 pts 0.21% −0.36 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 89% of the group's ₹78,800 Cr; Hatsun Agro Product alone holds 32%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Hatsun Agro Product 25,237 32.0% ₹9,959 Cr Milky Mist Dairy Food 23,222 29.5% ₹3,145 Cr Kwality Wall's (India) 9,833 12.5% ₹2,245 Cr Dodla Dairy 6,471 8.2% ₹4,125 Cr Vadilal Industries 5,195 6.6% ₹1,503 Cr Parag Milk Foods 4,713 6.0% ₹3,818 Cr Heritage Foods 3,353 4.3% ₹4,526 Cr Sheetal Cool Products 775 1.0% ₹366 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 8 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −1.0%; over a year +15.7%, against +13.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Hatsun Agro Product +9.0% −5.2% +10.4% −16.1% Milky Mist Dairy Food +1.9% +5.4% – −18.9% Kwality Wall's (India) +6.8% −3.1% – −17.4% Dodla Dairy +12.0% −0.3% −10.7% −14.9% Vadilal Industries +4.4% −1.6% +40.0% −14.1% Parag Milk Foods +13.1% +44.7% +21.1% −4.8% Heritage Foods −2.7% −3.7% −21.3% −25.5% Sheetal Cool Products +20.5% +15.9% +231.5% −3.6% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 8 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Hatsun Agro Product ₹25,237 Cr Arun ice cream, Arokya milk Jul–Sep 2026: revenue ₹2,898 Cr ( +21.7% ), operating profit ₹331 Cr (–), net profit ₹116 Cr ( −3.7% ). P/E 68.8×, ROE 18.6%, debt/equity 0.64, 1 year +10.4% . Open the company report Milky Mist Dairy Food ₹23,222 Cr Milky Mist Dairy Food Ltd is a packaged food and dairy company focused primarily on value-added dairy products rather than commodity liquid milk. Its portfolio includes paneer, cheese, curd, yogurt, butter, ghee, ice cream and other dairy-based products. The company also offers UHT and long-shelf-life products along wi. P/E 182.8×, ROE –, debt/equity –, 1 year –. Open the company report Kwality Wall's (India) ₹9,833 Cr . P/E –, ROE -35.7%, debt/equity 0.04, 1 year –. Open the company report Dodla Dairy ₹6,471 Cr Milk and dairy products Jul–Sep 2026: revenue ₹1,196 Cr ( +17.4% ), operating profit ₹64 Cr (–), net profit ₹37 Cr ( −44.3% ). P/E 30.4×, ROE 12.5%, debt/equity 0.03, 1 year −10.7% . Open the company report Vadilal Industries ₹5,195 Cr Ice cream Jul–Sep 2026: revenue ₹463 Cr ( +35.5% ), operating profit ₹84 Cr (–), net profit ₹55 Cr ( +64.0% ). P/E 22.0×, ROE 24.2%, debt/equity 0.14, 1 year +40.0% . Open the company report Parag Milk Foods ₹4,713 Cr Cheese, ghee, protein (Gowardhan, Go) Jul–Sep 2026: revenue ₹1,241 Cr ( +23.1% ), operating profit ₹99 Cr (–), net profit ₹42 Cr ( −8.0% ). P/E 36.6×, ROE 9.6%, debt/equity 0.57, 1 year +21.1% . Open the company report Heritage Foods ₹3,353 Cr Milk and value-added dairy Jul–Sep 2026: revenue ₹1,320 Cr ( +18.6% ), operating profit ₹74 Cr (–), net profit ₹31 Cr ( −39.5% ). P/E 29.6×, ROE 10.1%, debt/equity 0.30, 1 year −21.3% . Open the company report Sheetal Cool Products ₹775 Cr Ice cream and snacks Jul–Sep 2026: revenue ₹65 Cr ( +16.8% ), operating profit ₹8 Cr (–), net profit ₹3 Cr ( +103.8% ). P/E 35.1×, ROE 13.4%, debt/equity 0.57, 1 year +231.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Milk costs, weak summers and competition from cooperatives would show first.",
+     "text": "Risk Most exposed Why Milk procurement prices Companies here Margins Weather Companies here Supply and ice cream sales Cooperatives (Amul, state dairies) Companies here Pricing Packing costs Companies here Margins"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Margins depend on whether price rises catch up with milk costs.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Liquid milk Price rises Procurement costs Spread per litre Value-added i Curd, cheese, paneer Competition Share of revenue Ice cream Summer season Weather Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: November CPI on Mon 14 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Mon 14 Dec 2026 November CPI · MoSPI Inflation. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did dairy companies do in Jul–Sep 2026? Revenue rose about 20%; profit fell at Heritage (−39%), Dodla (−44%) and Parag (−8%), rose at Hatsun (+5.6%) and Vadilal (+64%). Why does FinLit show Hatsun's profit falling? FinLit compares with a higher year-ago figure and shows −3.7%; Hatsun reported +5.6%. How much milk does India produce? 247.87 million tonnes in 2024-25, the most in the world (Department of Animal Husbandry and Dairying)."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Value-added products Curd, paneer, cheese, ice cream, ghee and other products made from milk; they earn more than liquid milk. LLPD Lakh litres per day: how dairies measure milk bought from farmers and milk sold."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 8 companies of the 17 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Department of Animal Husbandry and Dairying : BAHS 2025 GST Council (PIB) : GST rates from 22 Sep 2025 MoSPI : CPI, October 2026 Company results for Jul–Sep 2026: Hatsun Agro, Heritage Foods, Dodla Dairy, Parag Milk Foods, Vadilal Industries FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

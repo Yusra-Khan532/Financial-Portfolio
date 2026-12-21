@@ -1,0 +1,92 @@
+"""The main-red alarm (.github/scripts/main_red_alarm.py, the owner's "permanent solution" of 21 Dec 2026): one issue while Platform CI fails on main,
+updated rather than repeated, closed when main passes again; out-of-order runs never reopen or close it wrongly."""
+import importlib.util
+import json
+import subprocess
+from pathlib import Path
+
+_path = Path(__file__).resolve().parents[3] / ".github" / "scripts" / "main_red_alarm.py"
+_spec = importlib.util.spec_from_file_location("main_red_alarm", _path)
+alarm = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(alarm)
+
+LOG = """2026-12-21T13:31:20.1Z ============ short test summary info ============
+2026-12-21T13:31:20.2Z FAILED tests/test_a3auto_862_kpis.py::test_a_kpi_source_that_would_mislead_leaves_the_figure_unmarked - assert ('fsrc' ...
+2026-12-21T13:31:20.3Z ERROR tests/test_report_kpi_chart_890.py::test_the_bank_report - RuntimeError: coroutine raised StopIteration
+2026-12-21T13:31:20.4Z FAILED tests/test_a3auto_862_kpis.py::test_a_kpi_source_that_would_mislead_leaves_the_figure_unmarked - again
+2026-12-21T13:31:20.5Z 2 failed, 2279 passed in 1344.58s"""
+
+
+def run(conclusion="failure", created="2026-12-21T12:00:00Z", rid=1, branch="main", event="push"):
+    return {"id": rid, "workflow_id": 7, "head_branch": branch, "event": event, "conclusion": conclusion, "created_at": created,
+            "head_sha": "abcdef1234567890", "html_url": f"https://github.com/o/r/actions/runs/{rid}"}
+
+
+def test_the_failing_tests_are_read_from_pytests_summary_lines_once_each():
+    assert alarm.failing_tests([LOG]) == ["tests/test_a3auto_862_kpis.py::test_a_kpi_source_that_would_mislead_leaves_the_figure_unmarked",
+                                          "tests/test_report_kpi_chart_890.py::test_the_bank_report"]
+    assert alarm.title_for(alarm.failing_tests([LOG]), ["backend shard 1"]).startswith("main is red: tests/test_a3auto_862_kpis.py::") \
+        and alarm.title_for(alarm.failing_tests([LOG]), []).endswith("(+1 more)")
+    assert alarm.title_for([], ["deploy (zero downtime, real Docker)"]) == "main is red: deploy (zero downtime, real Docker)"
+
+
+def test_out_of_order_runs_never_report_a_fixed_main_or_close_a_broken_one():
+    newer_green, newer_red = run("success", "2026-12-21T13:00:00Z", 2), run("failure", "2026-12-21T13:00:00Z", 3)
+    assert alarm.decide(run("failure"), []) == "report"
+    assert alarm.decide(run("timed_out"), [run("cancelled", "2026-12-21T13:00:00Z", 4)]) == "report"    # a replaced run says nothing
+    assert alarm.decide(run("failure"), [newer_green]) == "nothing"                                    # main is already green again
+    assert alarm.decide(run("success"), []) == "close"
+    assert alarm.decide(run("success"), [newer_red]) == "nothing"                                      # a newer run already failed
+    assert alarm.decide(run("cancelled"), []) == "nothing"                                             # replaced by a newer push, by design
+    assert alarm.decide(run("failure", branch="claude/x"), []) == "nothing" and alarm.decide(run("failure", event="pull_request"), []) == "nothing"
+
+
+class FakeGitHub:
+    def __init__(self, runs=(), issues=(), label_exists=False):
+        self.runs, self.issues, self.label_exists, self.calls = list(runs), list(issues), label_exists, []
+
+    def __call__(self, args, data=None):
+        path = args[0]
+        method = args[args.index("-X") + 1] if "-X" in args else "GET"
+        self.calls.append((method, path, data))
+        if "/actions/workflows/" in path:
+            return {"workflow_runs": self.runs}
+        if path.endswith("/jobs?per_page=100"):
+            return {"jobs": [{"id": 11, "name": "backend shard 1", "conclusion": "failure"}, {"id": 12, "name": "site-api", "conclusion": "success"}]}
+        if path.endswith("/logs"):
+            return LOG
+        if "/issues?labels=" in path:
+            return self.issues
+        if path.endswith("/labels") and self.label_exists:
+            raise subprocess.CalledProcessError(1, "gh")
+        return {}
+
+
+def _main(monkeypatch, tmp_path, gh, the_run):
+    event = tmp_path / "event.json"
+    event.write_text(json.dumps({"workflow_run": the_run}))
+    monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    assert alarm.main(gh) == 0
+    return [(m, p.split("o/r/", 1)[-1], d) for m, p, d in gh.calls if m != "GET"]
+
+
+def test_a_red_main_opens_one_issue_with_the_failing_tests(monkeypatch, tmp_path):
+    writes = _main(monkeypatch, tmp_path, FakeGitHub(label_exists=True), run("failure"))
+    created = [d for m, p, d in writes if m == "POST" and p == "issues"]
+    assert len(created) == 1 and created[0]["labels"] == ["main-red"] and created[0]["title"].startswith("main is red: tests/test_a3auto_862_kpis.py")
+    assert "`tests/test_report_kpi_chart_890.py::test_the_bank_report`" in created[0]["body"] and "backend shard 1" in created[0]["body"]
+
+
+def test_a_second_red_run_updates_the_open_issue_and_comments_only_when_the_tests_changed(monkeypatch, tmp_path):
+    title = alarm.title_for(alarm.failing_tests([LOG]), [])
+    same = _main(monkeypatch, tmp_path, FakeGitHub(issues=[{"number": 5, "title": title}]), run("failure"))
+    assert [(m, p) for m, p, _ in same] == [("PATCH", "issues/5")]                                    # updated, no new issue, no comment
+    changed = _main(monkeypatch, tmp_path, FakeGitHub(issues=[{"number": 5, "title": "main is red: tests/test_old.py::x"}]), run("failure"))
+    assert [(m, p) for m, p, _ in changed] == [("PATCH", "issues/5"), ("POST", "issues/5/comments")]
+
+
+def test_a_green_main_closes_the_open_issue_and_a_replaced_run_does_nothing(monkeypatch, tmp_path):
+    writes = _main(monkeypatch, tmp_path, FakeGitHub(issues=[{"number": 5, "title": "main is red: x"}]), run("success"))
+    assert [(m, p) for m, p, _ in writes] == [("POST", "issues/5/comments"), ("PATCH", "issues/5")] and writes[1][2]["state"] == "closed"
+    assert _main(monkeypatch, tmp_path, FakeGitHub(issues=[{"number": 5}]), run("cancelled")) == []

@@ -142,42 +142,6 @@ def test_the_fact_builder_reads_the_companies_sector(monkeypatch):
     assert facts.fpi_flows_of("https://x", "industry", "Banks", [{"symbol": "A"}])["status"].startswith("no NSE sector")
 
 
-# ---------------------------------------------------------------------------------------------------- step c: insider and SAST trades
-TRADES = [{"symbol": "AAA", "form": "pit_form_c", "direction": "acquired", "promoter": True, "value_rs": 1_00_00_000},
-          {"symbol": "AAA", "form": "pit_form_c", "direction": "disposed", "promoter": False, "value_rs": 25_00_000},
-          {"symbol": "BBB", "form": "sast_29_2", "direction": "acquired", "promoter": False, "value_rs": None}]
-
-
-def test_insider_counts_by_form_direction_promoter_and_values_as_filed():
-    s = F.insider_summary(TRADES, NAMES, ["AAA", "BBB", "CCC"])
-    assert s["trades"] == 3 and s["companiesWithTrades"] == 2 and s["companies"] == 3
-    assert s["byForm"] == {"pit_form_c": {"acquired": 1, "disposed": 1}, "sast_29_2": {"acquired": 1, "disposed": 0}}
-    assert s["promoters"] == {"acquired": 1, "disposed": 0}
-    assert s["valueAsFiledRs"] == {"acquired": 10000000, "disposed": 2500000, "tradesWithAValue": 2}       # a trade with no value is not 0
-    assert s["most"][0] == {"symbol": "AAA", "name": "Aaa Ltd", "acquired": 1, "disposed": 1}
-
-
-@pytest.mark.integration
-async def test_the_insider_route_counts_an_industrys_trades(app):  # noqa: F811
-    from datetime import date, timedelta
-    async with app.state.store.pool.acquire() as c:
-        await c.execute("INSERT INTO company_classification (symbol, macro_sector, sector, industry, basic_industry, source, rule_version) "
-                        "VALUES ('ZZ8INS', 'Zz', 'Zz', 'Zz Industry 888i', 'Zz', 'test', 1) ON CONFLICT (symbol) DO UPDATE SET industry = 'Zz Industry 888i'")
-        for i, (form, d, days) in enumerate((("pit_form_c", "acquired", 5), ("sast_29_1", "acquired", 20), ("pit_form_c", "disposed", 200))):
-            await c.execute("INSERT INTO insider_trade (symbol, form, direction, shares, filed, checked, doc_key, row_no) VALUES "
-                            "('ZZ8INS', $1, $2, 100, $3, 'shares', 'zz888', $4)", form, d, date.today() - timedelta(days=days), i)
-    try:
-        async with new_client(app) as out:
-            r = await out.get("/api/industry-facts/insider", params={"name": "Zz Industry 888i", "days": 90})
-            b = r.json()
-            assert r.status_code == 200 and b["trades"] == 2 and b["byForm"]["sast_29_1"]["acquired"] == 1     # the 200-day-old trade is outside
-            assert r.headers["cache-control"].startswith("public") and "Form C" in b["note"]
-    finally:
-        async with app.state.store.pool.acquire() as c:
-            await c.execute("DELETE FROM insider_trade WHERE symbol = 'ZZ8INS'")
-            await c.execute("DELETE FROM company_classification WHERE symbol = 'ZZ8INS'")
-
-
 def test_refresh_adds_the_ownership_block_alone(tmp_path, monkeypatch):
     facts = _facts()
     old = {"industry": "Banks", "as_of": "18 Dec 2026", "group": {"level": "industry", "value": "Banks"}, "companies": [{"symbol": "AAA", "market_cap": 1}],

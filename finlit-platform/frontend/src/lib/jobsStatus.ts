@@ -24,6 +24,15 @@ export type JobsStatus = {
   data: { checkedAt: string | null; dataFresh: boolean | null; datasets: Dataset[]; system?: { diskPercent?: number | null; diskOk?: boolean } };
   canary: { checkedAt: string | null; ok: boolean | null; mismatches: { symbol: string; field: string; ours: number; provider: number; diffPercent: number; message?: string; probablyRight?: string }[]; watching?: { symbol: string; field: string; diffPercent: number }[]; skipped?: string[] };
   credentials?: { provider: string; detail: string }[];
+  /** 21 Dec 2026: of the top 1,000 and 2,500 companies in the store's order, how many have their report and financials stored (measured after each
+   * ingest and prune run), judged against COVERAGE_MIN_TOP1000_PCT / COVERAGE_MIN_TOP2500_PCT; ok null = not measured yet. */
+  storedCoverage?: StoredCoverage;
+};
+export type StoredCoverage = {
+  at: string | null; ok: boolean | null; reason: string | null; old?: boolean; ageHours?: number | null; note?: string;
+  tops: { top: number; companies: number; reports: number; stored: number; pct: number | null; minPct: number | null; ok: boolean | null }[];
+  missing: { top: number; count: number; largest: { rank: number; symbol: string; name: string | null; report: boolean }[] } | null;
+  lenders: { top: number; afterInterest: { top: number; all: number }; pending: { top: number; all: number } } | null;
 };
 export const useJobsStatus = (enabled = true) => useQuery({ queryKey: ["jobs-status"], enabled, staleTime: 60_000, refetchInterval: 300_000, retry: 0, queryFn: () => apiGet<JobsStatus>("/api/jobs/status") });
 
@@ -40,10 +49,13 @@ export function bannerLines(s?: JobsStatus | null): BannerLine[] {
   for (const j of s.jobs.filter((x) => x.overdue)) out.push({ level: "bad", text: `${j.name} is overdue: last success ${j.ageHours == null ? "never" : `${j.ageHours.toFixed(1)} h ago`}, promised every ${j.slaHours} h. ${j.reason || ""}`.trim() });
   for (const d of s.data.datasets.filter((x) => x.status === "stale")) out.push({ level: "bad", text: `${d.label} is stale: expected ${d.expected}, found ${d.actual ?? "nothing"}. ${d.detail}`.trim() });
   if (s.canary.ok === false) out.push({ level: "bad", text: `Canary: ${s.canary.mismatches.slice(0, 3).map((m) => `${m.symbol} ${m.field} differs from the exchange's close by ${m.diffPercent}%${m.probablyRight && m.probablyRight !== "unknown" ? ` (${m.probablyRight} is probably right)` : ""}`).join("; ")}.` });
+  const cov = s.storedCoverage;
+  if (cov?.ok === false) out.push({ level: "bad", text: `Stored company reports are below the minimum: ${cov.tops.filter((t) => t.ok === false).map((t) => `top ${t.top.toLocaleString("en-IN")} has ${t.stored.toLocaleString("en-IN")} of ${t.companies.toLocaleString("en-IN")} (${t.pct}%, minimum ${t.minPct}%)`).join("; ")}.${cov.missing && cov.missing.largest.length ? ` Largest missing: ${cov.missing.largest.slice(0, 5).map((m) => m.symbol).join(", ")}.` : ""}` });
   if (s.data.system && s.data.system.diskOk === false) out.push({ level: "bad", text: `Server disk is ${s.data.system.diskPercent}% full.` });
   for (const j of s.degraded || []) out.push({ level: "warn", text: `${j.name} finished degraded (the last good figures stay in use): ${j.reason || "an optional step did not work"}` });
   for (const n of s.nearLimit || []) out.push({ level: "warn", text: n.timedOut ? `${n.name} reached its ${n.limitMin}-minute time limit recently: it needs its work split or its limit raised before it starts failing.` : `${n.name} is using ${n.usePct}% of its ${n.limitMin}-minute time limit: it needs attention before it starts failing.` });
   for (const d of s.disabledByConfig) out.push({ level: "warn", text: `${d.name} is switched off by configuration: ${d.reason}.` });
+  if (cov?.old) out.push({ level: "warn", text: `The stored-reports count is ${cov.ageHours} h old: the nightly refresh or the prune has not measured it since.` });
   if (s.pause.paused) out.push({ level: "warn", text: `Heavy data loads are paused until ${s.pause.untilIST}; they resume automatically.` });
   for (const d of s.data.datasets.filter((x) => x.status === "late")) out.push({ level: "warn", text: `${d.label} is a little late (expected ${d.expected}, found ${d.actual ?? "nothing"}).` });
   return out;
