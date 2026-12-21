@@ -15,8 +15,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # The backend suite (333 test files) is split into 4 shards that run at the same time, each with its own database and Redis.
-  # A file always lands in the same shard (sorted list, every 4th file), so a failure is easy to rerun locally with the same file list.
+  # The backend suite (every tests/test_*.py) is split into 4 shards that run at the same time, each with its own database and Redis.
+  # The shards are balanced by each file's measured seconds (backend/tests/ci_timings.json, greedy packing; a new file counts as the median file),
+  # not by file name. Rerun a shard's exact file list locally: python -m pytest -q $(python scripts/ci_shards.py list --shard N)
   # The job named "backend" below waits for all shards, so the check name PRs and the deploy gate see is unchanged.
   backend-shard:
     name: backend shard ${{ matrix.shard }}
@@ -68,11 +69,24 @@ jobs:
           for i in $(seq 1 60); do docker exec "${{ job.services.postgres.id }}" pg_isready -U finlit -d finlit_test && break; sleep 1; done
           docker exec "${{ job.services.postgres.id }}" psql -U finlit -d finlit_test -tAc "SHOW timescaledb.max_background_workers"
       # --durations=30 lists the slowest tests in the log, so the next speed-up is chosen from measurements.
+      # PYTEST_FILE_TIMINGS writes each file's seconds (tests/conftest.py); the artifact refreshes tests/ci_timings.json (scripts/ci_shards.py merge).
       - name: Backend tests (this shard's files)
+        env:
+          PYTEST_FILE_TIMINGS: ${{ runner.temp }}/timings-${{ matrix.shard }}.json
         run: |
-          files=$(ls tests/test_*.py | LC_ALL=C sort | awk -v n=4 -v s=${{ matrix.shard }} '(NR - 1) % n == s')
+          python scripts/ci_shards.py plan
+          files=$(python scripts/ci_shards.py list --shard ${{ matrix.shard }})
+          test -n "$files"
           echo "$(echo "$files" | wc -l) test files in shard ${{ matrix.shard }}"
           python -m pytest -q -s --durations=30 $files
+      - name: Upload this shard's per-file timings
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backend-timings-${{ matrix.shard }}
+          path: ${{ runner.temp }}/timings-${{ matrix.shard }}.json
+          retention-days: 30
+          if-no-files-found: warn
       - name: AWS deployment automation checks
         if: matrix.shard == 0
         run: bash ../deploy/aws/test-auto-deploy.sh

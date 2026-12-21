@@ -517,7 +517,8 @@ async def _hub_public(store) -> Dict[str, Any]:
             "moving_plat": {"locked": False, "groups": [{"code": k, "word": live.PULSE_WORD.get(k, k), "industries": v} for k, v in groups.items()]},
             "as_of": as_of, "families": fam, "published": live_n,
             "indices": [{"doc_id": x["doc_id"], "name": x["name"], "to": _published(x)} for x in docs if x["family"] == "C"],
-            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D"]}
+            # published guides only (21 Dec 2026: a written guide kept unpublished, tree.UNPUBLISHED, is not listed without a link)
+            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)]}
 
 
 async def hub_public(request: Request) -> Dict[str, Any]:
