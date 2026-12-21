@@ -64,6 +64,8 @@ def build(doc_id: str, facts: Dict[str, Any], prose: Dict[str, str]) -> Dict[str
     key = next((s for s in report["sections"] if s["key"] == "key"), None)
     report["sub"] = html.unescape(re.sub(r"<[^>]+>", "", key["lead"])) if key and key.get("lead") else ""
     errors, warns, stats = audit_mod.run_doc(report, facts)
+    if queue.redirected(doc_id):                     # a single-child sub whose page redirects: never published, the industry's report is
+        held["redirect"] = [f"its page redirects to its industry ({queue.redirected(doc_id)}); the industry's report is written instead"]
     qmin = quick_minutes(doc_id, report)
     if not QUICK_MINUTES[0] <= qmin <= QUICK_MINUTES[1]:
         held["quickview"] = [f"the Quick view reads in {qmin} minutes, not {QUICK_MINUTES[0]} to {QUICK_MINUTES[1]}"]
