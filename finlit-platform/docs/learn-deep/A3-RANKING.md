@@ -175,7 +175,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 169 | odd | `A-B-capital-goods--industrial-products--castings-forgings` | Castings & Forgings | sub | 28 | 67,332 |  |
 | 170 | even | `A-B-chemicals--chemicals-petrochemicals--industrial-gases` | Industrial Gases | sub | 8 | 63,265 |  |
 | 171 | odd | `A-B-healthcare--pharmaceuticals-biotechnology--biotechnology` | Biotechnology | sub | 6 | 61,798 |  |
-| 172 | even | `A-I-consumer-services--other-consumer-services` | Other Consumer Services | industry | 54 | 60,176 |  |
+| 172 | even | `A-I-consumer-services--other-consumer-services` | Other Consumer Services | industry | 54 | 60,176 | deep |
 | 173 | odd | `A-B-services--commercial-services-supplies--trading-distributors` | Trading & Distributors | sub | 212 | 59,488 |  |
 | 174 | even | `A-B-capital-goods--industrial-products--electrodes-refractories` | Electrodes & Refractories | sub | 15 | 58,674 |  |
 | 175 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products` | Other Agricultural Products | sub | 86 | 54,990 |  |
