@@ -5,6 +5,7 @@ Fixtures (tests/fixtures/etf) are REAL answers recorded on 21 Oct 2026: the NSE 
 repeated dates, one with almost no history, ...). Needs Postgres and Redis; skipped when they are not reachable.
 """
 
+import asyncio
 import gzip
 import json
 import math
@@ -492,19 +493,28 @@ def test_last_close_is_the_latest_weekday_close():
     assert etf.last_close(ist(2026, 10, 26, 9, 0)) == ist(2026, 10, 23, 15, 45)        # Monday before the close: Friday's
 
 
-async def test_pacer_waits_only_after_the_burst():
-    import time
+async def test_pacer_waits_only_after_the_burst(monkeypatch):
+    # A fake clock: the pacer's own waits are recorded and move the clock, so the test checks the pacing itself, not a loaded runner's wall clock
+    # (before: < 0.04 s and < 0.01 s limits on real time).
+    clock, slept, real_sleep = [1000.0], [], asyncio.sleep
+
+    async def fake_sleep(seconds):
+        slept.append(seconds)
+        clock[0] += seconds
+        await real_sleep(0)
+
+    monkeypatch.setattr(etf.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(etf.asyncio, "sleep", fake_sleep)
     p = etf.Pacer(1200, burst=3)                                                              # one call per 50 ms after 3 free ones
-    t = time.monotonic()
     for _ in range(3):
         await p.wait()
-    assert time.monotonic() - t < 0.04
+    assert slept == []                                                                        # the burst: no wait at all
     for _ in range(3):
         await p.wait()
-    assert time.monotonic() - t >= 0.13
-    t = time.monotonic()
+    assert len(slept) == 3 and sum(slept) == pytest.approx(0.15)                              # then one call every 50 ms
+    slept.clear()
     await etf.Pacer(0).wait()                                                                 # 0 = off
-    assert time.monotonic() - t < 0.01
+    assert slept == []
 
 
 class Limited(Provider):

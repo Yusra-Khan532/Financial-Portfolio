@@ -111,6 +111,12 @@ def non_tree(path: Path = DATA / "doc_list_non_tree.csv") -> List[Dict[str, Any]
     return out
 
 
+# Written docs kept unpublished on purpose (phase 2, as a draft: no page, no hub link, no search, no sitemap), each with its reason.
+UNPUBLISHED = {
+    "D45": "21 Dec 2026, the owner: Connect AI assistants (/mcp) is for administrators only until its plan is decided",
+}
+
+
 @lru_cache(maxsize=1)
 def doc_list() -> Tuple[Dict[str, Any], ...]:
     """Every doc (290 tree + 93 others = 383) with its phase: 1 (published) when the pack has written it. Raises ValueError when the tree or the
@@ -126,7 +132,7 @@ def doc_list() -> Tuple[Dict[str, Any], ...]:
         d["group"] = None
     out = tree + non_tree()
     for d in out:
-        d["phase"] = 1 if pack.has(d["doc_id"], "quick") else 2
+        d["phase"] = 1 if pack.has(d["doc_id"], "quick") and d["doc_id"] not in UNPUBLISHED else 2
     slugs = [d["slug"] for d in out]
     dup = sorted({s for s in slugs if slugs.count(s) > 1})
     if dup:
