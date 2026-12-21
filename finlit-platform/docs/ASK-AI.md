@@ -94,6 +94,16 @@ from the tools the answer used), cached answers too; the panel shows them as "Re
 Meet/Con. Call Updates", which the Documents page used to count (8 of Reliance's 9; 195 of the newest 200 filings site-wide, 55 real). The same rule
 is in `frontend/src/lib/feed.ts docType` and `pages.doc_type`.
 
+## Unlisted companies (task #806, FinLit AI plan A12b, 18 Dec 2026)
+
+The owner: "In the deep documents there should be also unlisted companies, not only listed companies. Apply this update to everywhere where it is
+to be updated." The tool `get_unlisted_company` (`finlit/ask/unlisted.py`, listed with the company tools, after `search_company_filings`) reads the public routes
+`/api/unlisted/search` and `/api/unlisted/company/<key>` (`finlit/unlisted/api.py`): what the company does, its ownership (privately held,
+foreign-owned, government-owned, a cooperative, part of a listed group, has filed to list) and the figures its regulator, industry body or own offer
+document reported, each with its period, unit, source and link (docs/finlit-ai/UNLISTED.md). The result carries the rule the answer keeps: say the
+company is unlisted; give each figure with its period and source exactly as given; never a market value, P/E, P/B, share price or return (it has
+no share price); never an estimate. A name FinLit does not hold answers "found: false" with what that means, never a guess.
+
 ## The learning loop (task #821, FinLit AI plan D9, 18 Dec 2026)
 
 "Every thumbs-down and every unanswered question goes into the test sets and decides the next documents." The night job `learning-loop`
@@ -1378,6 +1388,15 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   question about the industry that names no company (its word used for the group: "textile profits", "the steel sector", never "Tata Steel"),
   and a "why" or "how is it doing" question about one of the five deep-report industries reads its report first too. The note puts the
   companies' filings and FinLit's results data before press reports and asks for no first-person "could not verify" lines.
+- **A KPI never ranked across companies** (21 Dec 2026, the coordinator, with the registry's `Kpi.comparable`, API
+  `comparableAcrossCompanies`, A13's #1962): NIM, PCR and credit cost are printed by each company on its own base, so FinLit never ranks or
+  compares them across companies. A ranking or comparison of such a KPI (no company named and a ranking word, "Which bank has the highest
+  NIM?"; two companies named, "Compare HDFC Bank and ICICI Bank PCR"; one company with words that bring in others, "HDFC Bank NIM vs peers")
+  gets a short card (kind `kpi_not_ranked`, `kpicards.not_ranked_card`) saying why, with the registry's own "how it is read" words for each
+  industry that has it and its definition; no company's figure is printed. One company against its own past ("HDFC Bank's NIM compared with
+  last year") is not a ranking.
+  The company card leaves out a quote the registry marks `quoteHasLabel: false` (a bare row of numbers, A13's #1975) and cites the document
+  and page alone.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 

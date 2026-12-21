@@ -39,6 +39,7 @@ from .calendars import SOURCE_RESULTS, parse_date
 from .normalize.duplicates import guard_quarterly_pl
 from .screener.compute import quarter_block
 from .screener.data import get_table
+from .normalize.sanity import NEGATIVE_NOTE, NOT_MEANINGFUL, negative   # task #789
 from .result_verdicts import add_verdicts, industries, verdict_counts
 
 log = logging.getLogger("finlit.results")
@@ -108,6 +109,8 @@ def not_judged_why(r: dict) -> Optional[str]:
     """Task #710 (pack 04 §3; live bug C10): why a company with figures has no result label. None when it has a label or no figures."""
     if r.get("verdict") or not r.get("hasNumbers"):
         return None
+    if r.get("ratiosWhy"):   # task #789: a negative revenue as reported gives no revenue growth or margin to judge
+        return "Negative revenue as reported by the company"
     if r.get("revenueYoY") is None and r.get("profitYoY") is None:
         return "No year-ago figures"
     if r.get("profitYoY") is None:
@@ -313,6 +316,9 @@ def build_row(sym: str, decl: Decl, base: dict, m: Dict[str, Optional[float]], e
         "lastCheckedAt": (light or {}).get("checkedAt") if status == "awaiting" else None,
         "providerLatest": (light or {}).get("providerLatest") if status == "awaiting" else None,
     }
+    if has_numbers and negative(rev):   # task #789: revenue shown as reported; its growth, the margins and what they feed are not meaningful
+        row.update(revenueYoY=None, revenueQoQ=None, opm=None, npm=None, npmChange=None, gap=None, flagged=False,
+                   revenueNote=NEGATIVE_NOTE, ratiosWhy=NOT_MEANINGFUL)
     if has_numbers:
         g = opg if opg is not None else {}
         if op is None:

@@ -1,0 +1,384 @@
+{
+ "doc_id": "A-B-information-technology--it-software--computers-software-consulting",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "ibm",
+   "name": "IBM India Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "International Business Machines Corporation (USA)",
+   "what": "IBM's Indian company: it runs a large delivery centre whose work goes mostly to IBM units abroad, and it sells software, systems and consulting to Indian clients.",
+   "aliases": [
+    "IBM India"
+   ],
+   "site": null
+  },
+  {
+   "key": "ust",
+   "name": "US Technology International Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "UST Holdings Limited (Bermuda), the UST Global group",
+   "what": "The main Indian company of the UST Global group, doing offshore software development and support for the group's clients; its rating covers it with four group companies, as UST-India.",
+   "aliases": [
+    "UST-India",
+    "UST India",
+    "US Technology International"
+   ],
+   "site": null
+  },
+  {
+   "key": "sds",
+   "name": "Samsung Data Systems India Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Samsung SDS (Samsung Group, South Korea)",
+   "what": "Samsung SDS's wholly owned Indian subsidiary, earning about half its revenue from IT consultancy and services and half from logistics for Samsung Group companies.",
+   "aliases": [
+    "Samsung Data Systems India",
+    "SDS India"
+   ],
+   "site": null
+  },
+  {
+   "key": "indium",
+   "name": "Indium Software (India) Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A privately held Chennai firm selling digital engineering, data, AI and software testing work, mostly to clients in the US.",
+   "aliases": [
+    "Indium Software"
+   ],
+   "site": null
+  },
+  {
+   "key": "sify",
+   "name": "Sify Digital Services Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Sify Technologies Limited (its shares trade on Nasdaq, US)",
+   "what": "The digital services company of the Sify group (its parent's shares trade on Nasdaq), running cloud and IT managed services for Indian enterprises.",
+   "aliases": [
+    "Sify Digital Services"
+   ],
+   "site": null
+  },
+  {
+   "key": "htl",
+   "name": "Hinduja Tech Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Ashok Leyland Limited and Hinduja Automotive Limited (Hinduja Group)",
+   "what": "The Hinduja group's engineering services company, designing and testing vehicles, drive systems and electronics for carmakers in India, Europe and the US.",
+   "aliases": [
+    "Hinduja Tech"
+   ],
+   "site": null
+  },
+  {
+   "key": "kaar",
+   "name": "Kaar Technologies India Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Chennai firm that consults on and implements SAP's enterprise software for medium and large companies, mainly in the Middle East, with a private equity investor since FY24.",
+   "aliases": [
+    "Kaar Technologies",
+    "Kaar"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "ibm",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 32935.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 1,
+   "quote": "The company reported a consolidated operating income of Rs. 32,935.1 crore in FY2025 and Rs. 17,520 crore in H1 FY2026",
+   "read_at": "2026-12-20 11:28 IST"
+  },
+  {
+   "company": "ibm",
+   "measure": "operating_income_half_year",
+   "label": "Operating income (consolidated, unaudited), half year",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 17520,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 1,
+   "quote": "The company reported a consolidated operating income of Rs. 32,935.1 crore in FY2025 and Rs. 17,520 crore in H1 FY2026",
+   "read_at": "2026-12-20 11:28 IST"
+  },
+  {
+   "company": "ibm",
+   "measure": "operating_margin",
+   "label": "Operating profit margin",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 18.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 1,
+   "quote": "operating profit margins (OPM) remained healthy at 15.1% in H1 FY2026 and 18.2% in FY2025 (FY2024: 17.7%)",
+   "read_at": "2026-12-20 11:28 IST"
+  },
+  {
+   "company": "ibm",
+   "measure": "revenue_share_from_ibm_group",
+   "label": "Share of revenue from services to IBM Corporation and fellow subsidiaries (more than)",
+   "period": "FY2026 rationale (9 Feb 2026)",
+   "period_end": "2026-02-09",
+   "value": 70,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 1,
+   "quote": "IBM India derives more than 70% of its revenues from services provided to the parent and fellow subsidiaries",
+   "read_at": "2026-12-20 11:28 IST"
+  },
+  {
+   "company": "ust",
+   "measure": "total_income",
+   "label": "Total income, UST-India (five group companies combined)",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 3866.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130459_US_Technology_International_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The total income for UST-India remains stable at ₹3,866.3 crore in FY24 (refers to April 1 to March 31) compared to ₹3,875.60 crore in FY23.",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "sds",
+   "measure": "revenue",
+   "label": "Revenue (standalone, provisional)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2437.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+   "page": 1,
+   "quote": "SDS India has a moderate scale (revenues of Rs. 2,437.9 crore in FY2026, as per provisional figures)",
+   "read_at": "2026-12-20 11:29 IST"
+  },
+  {
+   "company": "sds",
+   "measure": "it_services_share",
+   "label": "IT consultancy and services as a share of revenue",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 49,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+   "page": 1,
+   "quote": "with revenues derived from both logistics services (~51%) and IT consultancy/services (~49%)",
+   "read_at": "2026-12-20 11:29 IST"
+  },
+  {
+   "company": "indium",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1176.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+   "page": 1,
+   "quote": "consolidated operating income increased by around 70% to Rs. 1,176.5 crore in FY2026 from Rs. 692.4 crore in FY2025",
+   "read_at": "2026-12-20 11:30 IST"
+  },
+  {
+   "company": "indium",
+   "measure": "operating_margin",
+   "label": "Operating profit margin",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 16.4,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+   "page": 1,
+   "quote": "operating profit margin to 16.4% in FY2026 from 13.2% in FY2025",
+   "read_at": "2026-12-20 11:30 IST"
+  },
+  {
+   "company": "indium",
+   "measure": "us_revenue_share",
+   "label": "Share of revenue from the US (around)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 83,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+   "page": 1,
+   "quote": "The US market accounted for around 83% of revenues in FY2026",
+   "read_at": "2026-12-20 11:30 IST"
+  },
+  {
+   "company": "sify",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 977,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601120118_Sify_Digital_Services_Limited.pdf",
+   "page": 2,
+   "quote": "Revenue remained flat at ₹977 crore in FY25 (FY24: ₹977 crore), and the segment reported operating losses in FY25 and H1FY26.",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "htl",
+   "measure": "total_operating_income",
+   "label": "Total operating income (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 858.38,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+   "page": 2,
+   "quote": "HTL’s consolidated TOI increased by ~25% to ₹858.38 crore in FY26 from ₹688.78 crore in FY25",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "htl",
+   "measure": "promoter_holding",
+   "label": "Share of equity held by Ashok Leyland and Hinduja Automotive together (about)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 80,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+   "page": 2,
+   "quote": "As on March 31, 2026, Ashok Leyland and HAL collectively held ~80% of HTL’s equity",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "htl",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (a loss)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": -205.04,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+   "page": 3,
+   "quote": "HTL reported a consolidated loss of ₹205.04 crore in FY26",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "sify",
+   "measure": "net_profit",
+   "label": "Profit after tax (a loss)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": -131,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601120118_Sify_Digital_Services_Limited.pdf",
+   "page": 3,
+   "quote": "March 31, 2024 (A) March 31, 2025 (A) H1FY26 (UA) Total operating income 977 977 444 … PAT -67 -131 -90",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "kaar",
+   "measure": "total_operating_income",
+   "label": "Total operating income, consolidated",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 717.95,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130102_Kaar_Technologies_India_Private_limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (Consolidated) (₹ crore) March 31, 2024 (A) March 31, 2025 (A) H1 FY26 (UA) Total operating income 458.12 717.95 440.77",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "kaar",
+   "measure": "total_operating_income_half_year",
+   "label": "Total operating income, consolidated (unaudited), half year",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 440.77,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130102_Kaar_Technologies_India_Private_limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (Consolidated) (₹ crore) March 31, 2024 (A) March 31, 2025 (A) H1 FY26 (UA) Total operating income 458.12 717.95 440.77",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "kaar",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 7.74,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130102_Kaar_Technologies_India_Private_limited.pdf",
+   "page": 3,
+   "quote": "March 31, 2024 (A) March 31, 2025 (A) H1 FY26 (UA) … PAT -66.93 7.74 13.15",
+   "read_at": "2026-12-20 11:27 IST"
+  },
+  {
+   "company": "kaar",
+   "measure": "headcount",
+   "label": "Employees (about)",
+   "period": "September 2025",
+   "period_end": "2025-09-30",
+   "value": 2700,
+   "unit": "employees",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130102_Kaar_Technologies_India_Private_limited.pdf",
+   "page": 3,
+   "quote": "As on September 2025, the company has a total headcount of ~2,700 employees",
+   "read_at": "2026-12-20 11:27 IST"
+  }
+ ]
+}

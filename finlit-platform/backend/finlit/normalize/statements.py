@@ -228,6 +228,8 @@ def profit_and_loss(rows: List[Row], period: str = "yearly", limit: Optional[int
     if fixed:   # shown nowhere to users; the quality report and the log carry it
         table["epsSignRepaired"] = fixed
         log.warning("EPS sign taken from net profit for %s", ", ".join(fixed))
+    from . import sanity
+    table = sanity.guard_pl(table)[0]   # task #789: a likely unit slip or a revenue below zero is shown blank with its reason (normalize/sanity.py)
     return table
 
 
