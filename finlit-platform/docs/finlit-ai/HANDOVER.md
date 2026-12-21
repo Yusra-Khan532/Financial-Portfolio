@@ -22,6 +22,72 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 21 Dec 2026, 11:55 UTC (17:25 IST): launch 25 Dec, the freeze, thirteen sessions
+
+**Launch date 25 Dec 2026** (the owner, 21 Dec: "Yeah, 25 is the launch date"). **Freeze:** risky merges by 24 Dec 18:00 IST; on 25 Dec
+only fixes go in. Every session was told. FinEdge access lasts until 26 Dec (the owner); the finedge-capture and data-shadow jobs keep
+running until then.
+
+**The owner does manual steps when asked** (21 Dec: "mention me with the Chrome extensions prompt. So I will do that and paste here the
+output"). Give him one server command at a time, guarded (it waits for 15:31 IST or for no job of 150 MB or more to be running, then runs),
+and say where it runs (the window whose prompt starts `ubuntu@ip-`). On 21 Dec he ran:
+- refresh-quotes at 13:33 IST (3,336 updated) and 15:47 IST (3,257 updated, 4,251 of 4,251 reached; closing prices live);
+- kpi-registry at about 14:10 IST (184 filings read, 466 values; the big banks blank, fixed by #1988, so one more run once it is live).
+
+Browser prompts for him are read-only, never click a Data source switch, and never put a member's email in the report.
+
+**Sessions (all children of the coordinator; ids in `list_sessions children=true`):**
+
+| Session | Work now |
+|---|---|
+| B7 | P3 research report rendering (#2007), then P4 links. #809 vectors stay Outside for launch. |
+| C2 | Job memory and moves (#1969 and #1971 merged). Today's filings #1960, #1965, quotes fallback guard #2005, ingest capacity after #1991. |
+| data-even | #1991 ingest order, #1993 (#908, 79 not-trading listings), #2006 (#812 technicals), batch 7 (#906), then 20 even ranks. |
+| A3-odd | Batches 9 and 10 (ranks 165-195), #1998 Aegis overlap, #1980. |
+| A12b | #1996 (#907 duplicated periods), #1885 and #1888 (held for the Aegis rebuild), #1810, then #1946. |
+| B3 | #2000 never-rank card. |
+| D16 | #867 done (7 points plus #1979 and #1984). The owner's 9-check member prompt is drafted; send it once it is live. |
+| A3-auto | #862 pipeline. deep_auto_publish stays OFF. |
+| A13 | #1988 bank reader v2, #2004 (#888 ownership facts), then #888 b-d and insurance reader v2. |
+| A14 | #2002 KPI trend chart; P1/P2 owner page checks after 22 Dec 01:00 UTC. |
+| CI speed | #1986, #1994, #1995, #1997, #1999. #1995 has a 15-minute revert promise and is not merged after 23 Dec 12:00 IST. |
+| A3-even-2 | #904, 28 even ranks (FMCG, Consumer Services, Media, Consumer Durables). |
+| A3-odd-2 | #903 (#1992, #2001) and #909 (14 even ranks taken from data-even). |
+
+**Even-rank split (21 Dec):** A3-odd-2 has 102, 104, 106, 110, 114, 118, 122, 126, 130, 144, 148, 150, 156, 158. data-even has 116, 120,
+128, 134, 136, 140, 168, 170, 174, 176, 178, 186, 188, 190, 192, 204, 206, 208, 210, 220. Redirect sub-industries 60, 62, 124, 152, 160,
+166, 200 and 219 get no report.
+
+**Migrations:** 325 C2 (#885), 326 C2 (BSE route), 327 A12b (#896). 328 was offered to A12b for #907 and is unused, so the next free is 328.
+
+**Crawl rules (21 Dec):**
+- Closed sites: acuite.in (all hosts), India Ratings and pib.gov.in. Nothing read from them before they closed is published (A3-odd-2
+  dropped one Acuité figure set).
+- Agency sites: one request per command, one writer per site at a time, ICRA at least 62 s apart.
+- Live-site reads by sessions: at most one every 5 s, stopping at the first 429.
+
+**Merge mechanics:**
+- `watch_approved.sh` in the coordinator's scratchpad merges approved PRs (approved.txt) when green and clean, holding pairs in holds.txt.
+  Run it with the 2-hour background limit and restart it when it stops.
+- `mergeurgent.sh <pr>` squashes with `[jobs-urgent]` so the jobs container moves without the 240-minute spacing. Urgent PRs are kept OFF
+  approved.txt so the plain watcher never merges them without the tag.
+- When main's Platform CI piles up, cancel intermediate main runs. Keep the newest, the one before it, any running run and any urgent commit.
+
+**Found and routed on 21 Dec:**
+- Not-trading listings worth Rs 1,48,690 Cr still counted: #908 / #1993.
+- Wrong vs-EMA200 across an unexplained break (JSWDULUX -68.71%): #2006.
+- The nightly ingest re-did the top ranks while lenders' pages stayed days old: #1991.
+- Duplicated periods at 88 companies: #1996.
+- Aegis Vopak double-counted inside Aegis Logistics: #1998.
+- Big-bank KPI tables unread: #1988.
+- A FinEdge fallback price could overwrite a newer one after 26 Dec: #2005.
+- Timing tests flaking on loaded runners: #1997, #1999.
+
+**After launch:**
+- Shared-list OVERLAP should name the side to drop (Firstsource inside RPSG Ventures).
+- One-off worker commands use migrate=False.
+- The "System restart required" reboot, in a quiet gap with the owner's go-ahead.
+
 ## Coordinator change (20 Dec 2026, 03:55 UTC)
 The coordinator is now session `session_01BUFeL6xBz8c1EHHE7fuFQb`, in a different Claude account from the sessions below. Its hourly
 check-in is `trig_017F6WiJV8DdhnK7VA1zzcyH` (cron `48 * * * *`, into its own session). The old check-in
