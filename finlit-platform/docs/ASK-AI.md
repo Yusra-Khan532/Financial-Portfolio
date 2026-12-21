@@ -1324,6 +1324,15 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   section and date, say which companies a sum covers, and search the web only for what it does not hold. A question naming companies but no
   industry ("TCS and HCLTech's revenue by geography") counts when it asks a KPI and every company it names is in the same report (the companies
   each packaged report links to); companies of two industries read no report.
+- **A company's KPI row, from FinLit's KPI registry** (part 3, 21 Dec 2026; kind `kpi`, `finlit/ask/kpicards.py`, from `cards.card_for` after
+  the live figures and before the Learn docs): a question naming one company and one or two KPIs of its industry in the registry (task #887:
+  banks, IT software, pharma, cement, automobiles, insurance; "HDFC Bank CASA ratio", "Infosys attrition", "UltraTech EBITDA per tonne") and
+  asking nothing else (no why, comparison, forecast, opinion or definition) gets the registry's company block (`kpireg.service.company_table`,
+  read in the process, as agreed with the A13 session) as a card: only filed cells, the last three filed quarters newest first, each value as the
+  registry writes it with its document kind, filing date and PDF page, the newest with the line it was copied from, and the registry's
+  definition. The KPI words are matched only against the company's own industry ("volumes" is tonnes for a cement company, vehicles for an
+  automaker) and never inside the company's name. A KPI with no filed value gives no card (never 0, never filled by FinLit); the ladder goes
+  on. Not kept in the shared card cache (the figures move each quarter). Tested in `tests/test_kpi_cards_868.py`.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
