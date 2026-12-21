@@ -1,0 +1,1883 @@
+{
+ "doc_id": "A-I-financial-services--financial-technology",
+ "industry": "Financial Technology (Fintech)",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T10:55:14+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Financial Technology (Fintech)",
+  "column": "industry",
+  "value": "Financial Technology (Fintech)",
+  "industry": null,
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-I-financial-services--financial-technology.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 15,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 212283,
+  "total_value_text": "2,12,283",
+  "top5_share_pct": 92.8,
+  "top10_share_pct": 99.7,
+  "median_pe": 34.6,
+  "median_pb": 3.5,
+  "median_roe": 8.2,
+  "median_roce": 10.0,
+  "median_operating_margin": 7.0,
+  "median_sales_cagr": 32.6,
+  "median_profit_cagr": 20.4,
+  "median_return_1y": -26.6,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 72.7,
+  "with_pe_ttm": 6,
+  "rose_1y": 2,
+  "fell_1y": 7,
+  "with_return_1y": 9,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [
+   {
+    "symbol": "STYL",
+    "pe_stored": 14.62,
+    "pe_ttm": 14.01,
+    "differs_pct": 4.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 7,
+   "revenue": [
+    6689.3,
+    7517.9,
+    7982.2,
+    8189.0,
+    8985.4
+   ],
+   "net_profit": [
+    294.1,
+    601.9,
+    676.7,
+    548.2,
+    602.6
+   ],
+   "revenue_text": [
+    "6,689",
+    "7,518",
+    "7,982",
+    "8,189",
+    "8,985"
+   ],
+   "net_profit_text": [
+    "294",
+    "602",
+    "677",
+    "548",
+    "603"
+   ],
+   "revenue_yoy_pct": 34.3,
+   "revenue_qoq_pct": 9.7,
+   "net_profit_yoy_pct": 104.9,
+   "net_profit_qoq_pct": 9.9,
+   "op_margin_pct": [
+    7.7,
+    8.6,
+    8.5,
+    7.8,
+    8.6
+   ]
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "PAYTM",
+   "isin": "INE982J01020",
+   "name": "One 97 Communications Ltd",
+   "market_cap": 105416.16,
+   "pe": 123.29,
+   "pb": 6.47,
+   "roe": 5.15,
+   "roce": 5.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.12,
+   "profit_cagr": null,
+   "operating_margin": 9.44,
+   "return_1y": 23.23,
+   "ret_3m": -9.04,
+   "ret_6m": 51.03,
+   "pct_from_high": 16.12,
+   "sector": "Financial Technology (Fintech)",
+   "market_cap_text": "1,05,416",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": 855.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 123.29,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 49.7
+  },
+  {
+   "symbol": "POLICYBZR",
+   "isin": "INE417T01026",
+   "name": "PB Fintech Ltd",
+   "market_cap": 57543.3,
+   "pe": 70.64,
+   "pb": 7.32,
+   "roe": 10.36,
+   "roce": 11.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 47.77,
+   "profit_cagr": null,
+   "operating_margin": 11.01,
+   "return_1y": -32.92,
+   "ret_3m": -29.4,
+   "ret_6m": -23.94,
+   "pct_from_high": 35.8,
+   "sector": "Financial Technology (Fintech)",
+   "market_cap_text": "57,543",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": 805.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 71.41,
+   "pe_stored_vs_ttm_pct": -1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 27.1
+  },
+  {
+   "symbol": "PINELABS",
+   "isin": "INE15B701018",
+   "name": "Pine Labs Ltd",
+   "market_cap": 18765.82,
+   "pe": 118.24,
+   "pb": 3.14,
+   "roe": 2.66,
+   "roce": 4.79,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 21.9,
+   "profit_cagr": null,
+   "operating_margin": 9.68,
+   "return_1y": -26.6,
+   "ret_3m": -14.42,
+   "ret_6m": 9.69,
+   "pct_from_high": 35.4,
+   "sector": "Financial Services",
+   "market_cap_text": "18,766",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": 159.89,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 117.37,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.8
+  },
+  {
+   "symbol": "MONEYVIEW",
+   "isin": "INE0PTN01011",
+   "name": "Moneyview Ltd",
+   "market_cap": 8392.79,
+   "pe": 34.58,
+   "pb": 3.78,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 71.32,
+   "profit_cagr": 14.29,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 27.13,
+   "sector": "Financial Services",
+   "market_cap_text": "8,393",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.0
+  },
+  {
+   "symbol": "MPIMANIPAL",
+   "isin": "INE241U01028",
+   "name": "Manipal Payment & Identity Solutions Ltd",
+   "market_cap": 6831.29,
+   "pe": 26.95,
+   "pb": 8.62,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -12.3,
+   "ret_6m": null,
+   "pct_from_high": 35.7,
+   "sector": "Financial Services",
+   "market_cap_text": "6,831",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.2
+  },
+  {
+   "symbol": "CCAVENUE",
+   "isin": "INE483S01038",
+   "name": "AvenuesAI Ltd",
+   "market_cap": 3986.73,
+   "pe": 13.69,
+   "pb": 0.86,
+   "roe": 5.94,
+   "roce": 6.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 103.27,
+   "profit_cagr": 23.78,
+   "operating_margin": 3.58,
+   "return_1y": -27.54,
+   "ret_3m": -24.75,
+   "ret_6m": -19.39,
+   "pct_from_high": 41.17,
+   "sector": "Financial Technology (Fintech)",
+   "market_cap_text": "3,987",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": 291.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.69,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "STYL",
+   "isin": "INE04VU01023",
+   "name": "Seshaasai Technologies Ltd",
+   "market_cap": 3863.11,
+   "pe": 14.62,
+   "pb": 2.66,
+   "roe": 18.18,
+   "roce": 24.44,
+   "dividend_yield": 1.04,
+   "debt_to_equity": 0.05,
+   "sales_cagr": -4.18,
+   "profit_cagr": 19.07,
+   "operating_margin": 24.19,
+   "return_1y": -10.28,
+   "ret_3m": -31.12,
+   "ret_6m": -15.33,
+   "pct_from_high": 44.78,
+   "sector": "Financial Services",
+   "market_cap_text": "3,863",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": 275.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.01,
+   "pe_stored_vs_ttm_pct": 4.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "NPST",
+   "isin": "INE0FFK01017",
+   "name": "Network People Services Technologies Ltd",
+   "market_cap": 3561.19,
+   "pe": 75.53,
+   "pb": 7.88,
+   "roe": 10.44,
+   "roce": 13.67,
+   "dividend_yield": 0.11,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 12.52,
+   "profit_cagr": -9.65,
+   "operating_margin": 24.72,
+   "return_1y": 24.36,
+   "ret_3m": -4.79,
+   "ret_6m": 8.54,
+   "pct_from_high": 11.68,
+   "sector": "IT Enabled Services",
+   "market_cap_text": "3,561",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Information Technology",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "IT - Services",
+   "basic_industry": null,
+   "ttm_net_profit": 48.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 74.08,
+   "pe_stored_vs_ttm_pct": 2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "MOBIKWIK",
+   "isin": "INE0HLU01028",
+   "name": "One Mobikwik Systems Ltd",
+   "market_cap": 1739.48,
+   "pe": 62.56,
+   "pb": 3.08,
+   "roe": 4.92,
+   "roce": 8.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.62,
+   "sales_cagr": 25.88,
+   "profit_cagr": null,
+   "operating_margin": 4.66,
+   "return_1y": -6.48,
+   "ret_3m": 10.09,
+   "ret_6m": 11.24,
+   "pct_from_high": 16.92,
+   "sector": "Financial Technology (Fintech)",
+   "market_cap_text": "1,739",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "TURTLEMINT",
+   "isin": "INE0OC301013",
+   "name": "Turtlemint Fintech Solutions Ltd",
+   "market_cap": 1648.5,
+   "pe": null,
+   "pb": 1.91,
+   "roe": -21.24,
+   "roce": -20.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 33.64,
+   "profit_cagr": null,
+   "operating_margin": -12.22,
+   "return_1y": null,
+   "ret_3m": -58.02,
+   "ret_6m": null,
+   "pct_from_high": 65.0,
+   "sector": "Financial Services",
+   "market_cap_text": "1,648",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "FINBUD",
+   "isin": "INE0EDU01014",
+   "name": "Finbud Financial Services Ltd",
+   "market_cap": 196.23,
+   "pe": 25.37,
+   "pb": 5.56,
+   "roe": 21.94,
+   "roce": 31.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.84,
+   "sales_cagr": 32.6,
+   "profit_cagr": 85.0,
+   "operating_margin": 3.87,
+   "return_1y": -33.76,
+   "ret_3m": -20.77,
+   "ret_6m": -20.74,
+   "pct_from_high": 36.38,
+   "sector": "Financial Services",
+   "market_cap_text": "196",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "MOS",
+   "isin": "INE0N7S01028",
+   "name": "Mos Utility Ltd",
+   "market_cap": 194.37,
+   "pe": 12.81,
+   "pb": 1.86,
+   "roe": 14.54,
+   "roce": 23.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.8,
+   "sales_cagr": 84.42,
+   "profit_cagr": 21.82,
+   "operating_margin": 4.33,
+   "return_1y": -66.44,
+   "ret_3m": 37.27,
+   "ret_6m": -50.33,
+   "pct_from_high": 69.18,
+   "sector": "Financial Services",
+   "market_cap_text": "194",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "511147",
+   "isin": "INE549D01012",
+   "name": "Wsfx Global Pay Ltd",
+   "market_cap": 90.09,
+   "pe": 11.86,
+   "pb": 1.82,
+   "roe": 15.44,
+   "roce": 20.11,
+   "dividend_yield": 2.11,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 38.59,
+   "profit_cagr": null,
+   "operating_margin": 8.38,
+   "return_1y": 8.9,
+   "ret_3m": 3.09,
+   "ret_6m": 7.3,
+   "pct_from_high": 6.58,
+   "sector": "Financial Services",
+   "market_cap_text": "90",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "SUVIDHAA",
+   "isin": "INE018401013",
+   "name": "Suvidhaa Infoserve Ltd",
+   "market_cap": 28.56,
+   "pe": null,
+   "pb": 1.29,
+   "roe": -27.12,
+   "roce": -26.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.1,
+   "sales_cagr": -49.58,
+   "profit_cagr": 19.08,
+   "operating_margin": -132.54,
+   "return_1y": -68.73,
+   "ret_3m": -48.54,
+   "ret_6m": -58.59,
+   "pct_from_high": 73.39,
+   "sector": "Financial Technology (Fintech)",
+   "market_cap_text": "29",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": -6.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "AGSTRA",
+   "isin": "INE583L01014",
+   "name": "AGS Transact Technologies Ltd",
+   "market_cap": 25.8,
+   "pe": null,
+   "pb": 0.05,
+   "roe": -31.74,
+   "roce": -8.87,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.0,
+   "sales_cagr": -6.47,
+   "profit_cagr": null,
+   "operating_margin": -7.48,
+   "return_1y": -53.32,
+   "ret_3m": 4.23,
+   "ret_6m": -33.67,
+   "pct_from_high": 54.21,
+   "sector": "Financial Technology (Fintech)",
+   "market_cap_text": "26",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Financial Technology (Fintech)",
+   "nse_industry": "Financial Technology (Fintech)",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "PAYTM",
+   "name": "One 97 Communications Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2061.0,
+    2194.0,
+    2264.0,
+    2448.0,
+    2648.0
+   ],
+   "operating_profit": [
+    141.0,
+    156.0,
+    132.0,
+    203.0,
+    270.0
+   ],
+   "net_profit": [
+    21.0,
+    225.0,
+    184.0,
+    220.0,
+    226.0
+   ],
+   "other_income": [
+    222.0,
+    212.0,
+    178.0,
+    182.0,
+    182.0
+   ],
+   "total_income": [
+    2283.0,
+    2406.0,
+    2442.0,
+    2630.0,
+    2830.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.5,
+   "revenue_qoq_pct": 8.2,
+   "net_profit_yoy_pct": 976.2,
+   "op_margin_pct": [
+    6.8,
+    7.1,
+    5.8,
+    8.3,
+    10.2
+   ],
+   "revenue_text": [
+    "2,061",
+    "2,194",
+    "2,264",
+    "2,448",
+    "2,648"
+   ],
+   "net_profit_text": [
+    "21",
+    "225",
+    "184",
+    "220",
+    "226"
+   ],
+   "other_income_text": [
+    "222",
+    "212",
+    "178",
+    "182",
+    "182"
+   ],
+   "total_income_text": [
+    "2,283",
+    "2,406",
+    "2,442",
+    "2,630",
+    "2,830"
+   ],
+   "total_income_yoy_pct": 24.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4974,
+    7990,
+    9978,
+    6900,
+    8437
+   ],
+   "net_profit_yearly": [
+    -2393,
+    -1776,
+    -1417,
+    -659,
+    553
+   ],
+   "operating_profit_yearly": [
+    -2340,
+    -1632,
+    -907,
+    -1506,
+    502
+   ],
+   "op_margin_yearly_pct": [
+    -47.0,
+    -20.4,
+    -9.1,
+    -21.8,
+    5.9
+   ],
+   "revenue_cagr_4y_pct": 14.1,
+   "ttm_net_profit": 855.0,
+   "pe_ttm": 123.29
+  },
+  {
+   "symbol": "POLICYBZR",
+   "name": "PB Fintech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1613.5,
+    1771.2,
+    2061.3,
+    1888.3,
+    2177.7
+   ],
+   "operating_profit": [
+    97.8,
+    158.8,
+    218.3,
+    139.3,
+    165.5
+   ],
+   "net_profit": [
+    134.9,
+    189.4,
+    261.1,
+    162.9,
+    192.4
+   ],
+   "other_income": [
+    84.5,
+    84.8,
+    104.3,
+    93.0,
+    99.8
+   ],
+   "total_income": [
+    1698.1,
+    1856.0,
+    2165.6,
+    1981.3,
+    2277.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.0,
+   "revenue_qoq_pct": 15.3,
+   "net_profit_yoy_pct": 42.7,
+   "op_margin_pct": [
+    6.1,
+    9.0,
+    10.6,
+    7.4,
+    7.6
+   ],
+   "revenue_text": [
+    "1,614",
+    "1,771",
+    "2,061",
+    "1,888",
+    "2,178"
+   ],
+   "net_profit_text": [
+    "135",
+    "189",
+    "261",
+    "163",
+    "192"
+   ],
+   "other_income_text": [
+    "85",
+    "85",
+    "104",
+    "93",
+    "100"
+   ],
+   "total_income_text": [
+    "1,698",
+    "1,856",
+    "2,166",
+    "1,981",
+    "2,278"
+   ],
+   "total_income_yoy_pct": 34.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1425,
+    2558,
+    3438,
+    4977,
+    6794
+   ],
+   "net_profit_yearly": [
+    -833,
+    -487,
+    64,
+    353,
+    670
+   ],
+   "operating_profit_yearly": [
+    -902,
+    -662,
+    -186,
+    94,
+    509
+   ],
+   "op_margin_yearly_pct": [
+    -63.3,
+    -25.9,
+    -5.4,
+    1.9,
+    7.5
+   ],
+   "revenue_cagr_4y_pct": 47.8,
+   "ttm_net_profit": 805.83,
+   "pe_ttm": 71.41
+  },
+  {
+   "symbol": "PINELABS",
+   "name": "Pine Labs Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    649.9,
+    744.3,
+    700.5,
+    736.9,
+    806.2
+   ],
+   "operating_profit": [
+    75.4,
+    132.0,
+    106.4,
+    94.9,
+    126.0
+   ],
+   "net_profit": [
+    6.0,
+    42.4,
+    59.4,
+    19.6,
+    38.6
+   ],
+   "other_income": [
+    23.0,
+    35.5,
+    40.9,
+    28.9,
+    25.6
+   ],
+   "total_income": [
+    672.9,
+    779.7,
+    741.4,
+    765.9,
+    831.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.0,
+   "revenue_qoq_pct": 9.4,
+   "net_profit_yoy_pct": 546.1,
+   "op_margin_pct": [
+    11.6,
+    17.7,
+    15.2,
+    12.9,
+    15.6
+   ],
+   "revenue_text": [
+    "650",
+    "744",
+    "701",
+    "737",
+    "806"
+   ],
+   "net_profit_text": [
+    "6",
+    "42",
+    "59",
+    "20",
+    "39"
+   ],
+   "other_income_text": [
+    "23",
+    "35",
+    "41",
+    "29",
+    "26"
+   ],
+   "total_income_text": [
+    "673",
+    "780",
+    "741",
+    "766",
+    "832"
+   ],
+   "total_income_yoy_pct": 23.6,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1824,
+    2327,
+    2711
+   ],
+   "net_profit_yearly": [
+    -342,
+    -145,
+    113
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    358
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    13.2
+   ],
+   "ttm_net_profit": 159.89,
+   "pe_ttm": 117.37
+  },
+  {
+   "symbol": "MONEYVIEW",
+   "name": "Moneyview Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    1120.2
+   ],
+   "operating_profit": [
+    442.3
+   ],
+   "net_profit": [
+    200.7
+   ],
+   "other_income": [
+    25.4
+   ],
+   "total_income": [
+    1145.6
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    677,
+    1389,
+    2379,
+    3404
+   ],
+   "net_profit_yearly": [
+    163,
+    171,
+    240,
+    243
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MPIMANIPAL",
+   "name": "Manipal Payment & Identity Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    419.0,
+    430.4
+   ],
+   "operating_profit": [
+    124.2,
+    131.3
+   ],
+   "net_profit": [
+    77.7,
+    80.9
+   ],
+   "other_income": [
+    5.0,
+    6.0
+   ],
+   "total_income": [
+    424.0,
+    436.4
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1357
+   ],
+   "net_profit_yearly": [
+    253
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CCAVENUE",
+   "name": "AvenuesAI Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1964.9,
+    2381.2,
+    2489.5,
+    2680.4,
+    2879.2
+   ],
+   "operating_profit": [
+    96.2,
+    95.5,
+    92.4,
+    100.0,
+    98.9
+   ],
+   "net_profit": [
+    66.5,
+    71.9,
+    79.4,
+    76.2,
+    63.8
+   ],
+   "other_income": [
+    21.1,
+    16.2,
+    25.4,
+    28.4,
+    28.3
+   ],
+   "total_income": [
+    1986.0,
+    2397.4,
+    2515.0,
+    2708.8,
+    2907.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 46.5,
+   "revenue_qoq_pct": 7.4,
+   "net_profit_yoy_pct": -4.1,
+   "op_margin_pct": [
+    4.9,
+    4.0,
+    3.7,
+    3.7,
+    3.4
+   ],
+   "revenue_text": [
+    "1,965",
+    "2,381",
+    "2,490",
+    "2,680",
+    "2,879"
+   ],
+   "net_profit_text": [
+    "67",
+    "72",
+    "79",
+    "76",
+    "64"
+   ],
+   "other_income_text": [
+    "21",
+    "16",
+    "25",
+    "28",
+    "28"
+   ],
+   "total_income_text": [
+    "1,986",
+    "2,397",
+    "2,515",
+    "2,709",
+    "2,908"
+   ],
+   "total_income_yoy_pct": 46.4,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3993,
+    8116
+   ],
+   "net_profit_yearly": [
+    225,
+    279
+   ],
+   "operating_profit_yearly": [
+    303,
+    355
+   ],
+   "op_margin_yearly_pct": [
+    7.6,
+    4.4
+   ],
+   "ttm_net_profit": 291.17,
+   "pe_ttm": 13.69
+  },
+  {
+   "symbol": "STYL",
+   "name": "Seshaasai Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    352.3,
+    373.8,
+    404.2,
+    376.5,
+    405.3
+   ],
+   "operating_profit": [
+    94.0,
+    95.6,
+    118.4,
+    87.3,
+    100.6
+   ],
+   "net_profit": [
+    57.5,
+    63.9,
+    81.8,
+    60.3,
+    69.7
+   ],
+   "other_income": [
+    1.1,
+    5.1,
+    6.1,
+    7.1,
+    5.9
+   ],
+   "total_income": [
+    353.4,
+    378.8,
+    410.2,
+    383.6,
+    411.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.0,
+   "revenue_qoq_pct": 7.7,
+   "net_profit_yoy_pct": 21.2,
+   "op_margin_pct": [
+    26.7,
+    25.6,
+    29.3,
+    23.2,
+    24.8
+   ],
+   "revenue_text": [
+    "352",
+    "374",
+    "404",
+    "376",
+    "405"
+   ],
+   "net_profit_text": [
+    "58",
+    "64",
+    "82",
+    "60",
+    "70"
+   ],
+   "other_income_text": [
+    "1",
+    "5",
+    "6",
+    "7",
+    "6"
+   ],
+   "total_income_text": [
+    "353",
+    "379",
+    "410",
+    "384",
+    "411"
+   ],
+   "total_income_yoy_pct": 16.4,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1570,
+    1474,
+    1441
+   ],
+   "net_profit_yearly": [
+    169,
+    222,
+    240
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    380
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    26.3
+   ],
+   "ttm_net_profit": 275.71,
+   "pe_ttm": 14.01
+  },
+  {
+   "symbol": "NPST",
+   "name": "Network People Services Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    46.7,
+    52.6,
+    62.0,
+    56.5,
+    67.7
+   ],
+   "operating_profit": [
+    13.6,
+    14.2,
+    13.0,
+    13.8,
+    16.0
+   ],
+   "net_profit": [
+    9.8,
+    11.5,
+    12.3,
+    11.1,
+    13.2
+   ],
+   "other_income": [
+    2.0,
+    4.5,
+    6.5,
+    4.9,
+    5.2
+   ],
+   "total_income": [
+    48.7,
+    57.2,
+    68.5,
+    61.4,
+    73.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 45.1,
+   "revenue_qoq_pct": 19.9,
+   "net_profit_yoy_pct": 34.3,
+   "op_margin_pct": [
+    29.2,
+    27.0,
+    20.9,
+    24.5,
+    23.6
+   ],
+   "revenue_text": [
+    "47",
+    "53",
+    "62",
+    "56",
+    "68"
+   ],
+   "net_profit_text": [
+    "10",
+    "12",
+    "12",
+    "11",
+    "13"
+   ],
+   "other_income_text": [
+    "2",
+    "5",
+    "6",
+    "5",
+    "5"
+   ],
+   "total_income_text": [
+    "49",
+    "57",
+    "68",
+    "61",
+    "73"
+   ],
+   "total_income_yoy_pct": 49.9,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    173,
+    195
+   ],
+   "net_profit_yearly": [
+    45,
+    41
+   ],
+   "operating_profit_yearly": [
+    60,
+    51
+   ],
+   "op_margin_yearly_pct": [
+    34.7,
+    26.0
+   ],
+   "ttm_net_profit": 48.07,
+   "pe_ttm": 74.08
+  },
+  {
+   "symbol": "MOBIKWIK",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "TURTLEMINT",
+   "name": "Turtlemint Fintech Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    357.2,
+    294.1,
+    342.2
+   ],
+   "operating_profit": [
+    -3.9,
+    -33.0,
+    -26.1
+   ],
+   "net_profit": [
+    3.1,
+    -37.8,
+    -25.8
+   ],
+   "other_income": [
+    3.2,
+    1.6,
+    9.5
+   ],
+   "total_income": [
+    360.4,
+    295.6,
+    351.7
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    460,
+    119,
+    693,
+    1098
+   ],
+   "net_profit_yearly": [
+    -288,
+    -193,
+    -194,
+    -184
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    -130
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    -11.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FINBUD",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "MOS",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "511147",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "SUVIDHAA",
+   "name": "Suvidhaa Infoserve Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.0,
+    0.8,
+    0.7,
+    2.4,
+    1.3
+   ],
+   "operating_profit": [
+    -1.6,
+    -1.9,
+    -1.7,
+    -1.7,
+    -0.9
+   ],
+   "net_profit": [
+    -1.6,
+    -2.2,
+    -1.3,
+    -1.9,
+    -1.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    1.0,
+    0.8,
+    0.7,
+    2.4,
+    1.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 32.0,
+   "revenue_qoq_pct": -45.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -156.0,
+    -240.7,
+    -252.9,
+    -70.4,
+    -70.5
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "1"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−2",
+    "−1",
+    "−2",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "1"
+   ],
+   "total_income_yoy_pct": 31.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    38,
+    31,
+    8,
+    11,
+    4
+   ],
+   "net_profit_yearly": [
+    -3,
+    -2,
+    -16,
+    -17,
+    -10
+   ],
+   "operating_profit_yearly": [
+    4,
+    3,
+    -7,
+    -8,
+    -10
+   ],
+   "op_margin_yearly_pct": [
+    10.8,
+    8.6,
+    -86.1,
+    -74.4,
+    -281.7
+   ],
+   "revenue_cagr_4y_pct": -44.9,
+   "ttm_net_profit": -6.47,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AGSTRA",
+   "error": "HTTPError"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "15 listed companies, worth ₹2.17 lakh Cr. Revenue rose 33% in Jul–Sep 2026 and profit +104.2% (+37.5% without Paytm); the median stock trades at 61.2× earnings and is down 13% in a year.",
+     "text": "Companies 15 10 with full data, 100% of value Total market value ₹2.17 lakh Cr Largest 5 hold 93% · 11 Dec 2026 Net profit, Jul–Sep 2026 +104.2% 6 companies, on a year earlier Median P/E i 61.2× Companies with a profit Median 1-year move −12.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Paytm earned its sixth straight profit; payment and distribution firms grew about 30%.",
+     "text": "26 Oct Paytm : revenue +28% to ₹2,648 Cr; profit ₹225 Cr against ₹21 Cr, a year-ago quarter cut by a ₹190 Cr one-time charge; EBITDA margin 10% for the first time. Jul–Sep PB Fintech profit +42.7%; Pine Labs +546.1% (FinLit). Year Weighted foreign holding fell 8.4 points in a year."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run payments, sell insurance and loans online, and build payment devices and software.",
+     "text": "Payment firms earn little on UPI i itself; they earn on card machines, sound boxes, merchant loans and distribution i of loans and insurance. PolicyBazaar earns commissions on insurance. Most are recently profitable. Who does what Company What it does One 97 Communications Payments, devices, loan distribution (One 97) PB Fintech PolicyBazaar, Paisabazaar (PB Fintech) Pine Labs Card machines and payment software Moneyview Digital lending app (recently listed) AvenuesAI Payment gateway (Infibeam) Network People Services Technologies UPI and banking software One Mobikwik Systems Wallet and payments Turtlemint Fintech Solutions Insurance platform (recently listed) Seshaasai Technologies Banking software"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 93% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Payments One 97 Communications , Pine Labs , AvenuesAI , One Mobikwik Systems ₹1.35 lakh Cr +34.0% ₹340 Cr +251.2% Insurance and lending marketplaces PB Fintech , Moneyview , Turtlemint Fintech Solutions ₹0.67 lakh Cr +35.0% ₹192 Cr +42.7% Banking software Seshaasai Technologies , Network People Services Technologies ₹0.08 lakh Cr +18.5% ₹83 Cr +23.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Financial Technology (Fintech) 14 10 ₹2.17 lakh Cr +33.4% +104.2% 61.2× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Paytm's monthly transacting users reached 8.5 crore and its distribution revenue rose 49% to ₹912 Cr in Jul–Sep 2026.",
+     "text": "Measure Latest Period What it tells you Paytm monthly users 8.5 crore Jul–Sep 2026 +1 crore Paytm financial distribution revenue ₹912 Cr +49% Jul–Sep 2026 Loans and insurance Paytm cash ₹13,617 Cr 30 Sep 2026 Balance sheet Source: Paytm results, 26 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Fintechs earn on devices, merchant fees, and commissions for distributing loans and insurance. Operating margin was 10.0% against 7.3%.",
+     "text": "Merchant devices. Subscriptions for card machines and sound boxes. Distribution i . Loans and insurance. Payment fees. Cards and online gateways. UPI i . High volume, no fee."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a fintech company",
+     "lead": "Read users, distribution revenue and EBITDA margin; Paytm reached 10%.",
+     "text": "Check What it tells you Monthly users Reach Distribution revenue Monetisation EBITDA margin Path to profit One-offs Year-ago charges Median P/E here is 61.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 9 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 33.9% below its high and moved −13.7% in three months.",
+     "text": "Above 50-day average i 3 of 9 11 Dec 2026 Within 10% of 52-week high 1 of 10 11 Dec 2026 Median from 52-week high −33.9% Latest price Median 3-month move −13.7% Weekly closes Value-weighted 3 months −14.4% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can fintechs keep growing profit without UPI fees? Paytm's margin reached 10%, largely on distribution and devices.",
+     "text": "Supporting Pressuring Paytm profitable six quarters UPI earns no merchant fee Distribution +49% at Paytm Lending rules Cash ₹13,617 Cr at Paytm Foreign holding −8.44 pts What would answer it: distribution growth and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 7 companies that reported, revenue rose 33.4% and net profit rose 104.2%. Profit grew at 5 of 7; the median company's sales grew 28.5%.",
+     "text": "Companies reported 7 of 10 Jul–Sep 2026 Revenue +33.4% ₹9,280 Cr combined Operating profit +78.7% Margin 10.0% (was 7.3%) Net profit +104.2% ₹604 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY One 97 Communications ₹2,648 Cr +28.5% +91.5% 10.2% ₹226 Cr +976.2% PB Fintech ₹2,178 Cr +35.0% +69.2% 7.6% ₹192 Cr +42.7% Pine Labs ₹806 Cr +24.1% +67.1% 15.6% ₹39 Cr +546.1% AvenuesAI ₹2,879 Cr +46.5% – 3.4% ₹64 Cr −4.2% Seshaasai Technologies ₹405 Cr +15.0% – 24.8% ₹70 Cr +21.2% Network People Services Technologies ₹68 Cr +45.1% – 23.6% ₹13 Cr +34.4% One Mobikwik Systems ₹296 Cr +9.4% – 5.3% ₹12 Cr From a loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "One 97 Communications is the largest at ₹1.10 lakh Cr, 50% of the group's value; the top five hold 93%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year One 97 Communications Payments, devices, loan distribution (One 97) 1,09,548 127.6× 5.2% +28.5% +33.5% PB Fintech PolicyBazaar, Paisabazaar (PB Fintech) 56,757 68.4× 10.4% +35.0% −37.4% Pine Labs Card machines and payment software 19,203 119.3× 2.7% +24.1% −31.4% Moneyview Digital lending app (recently listed) 8,799 36.2× – – – Manipal Payment & Identity Solutions None 7,025 27.7× – – – AvenuesAI Payment gateway (Infibeam) 4,419 14.3× 5.9% +46.5% −38.1% Seshaasai Technologies Banking software 4,289 15.7× 18.2% +15.0% −12.6% Network People Services Technologies UPI and banking software 3,691 80.1× 10.4% +45.1% +23.7% Turtlemint Fintech Solutions Insurance platform (recently listed) 1,818 – -21.2% – – One Mobikwik Systems Wallet and payments 1,688 61.2× 4.9% +9.4% −5.8% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 33.0% (−8.44 pts in a year) and domestic institutions 32.2% (+12.39 pts); promoters hold 3.7%.",
+     "text": "Foreign institutions 33.0% −8.44 pts in a year Domestic institutions 32.2% +12.39 pts in a year Promoters 3.7% +0.01 pts in a year Over the year, foreign investors added most at Pine Labs (+8.04 pts); cut most at PB Fintech (−16.52 pts); domestic institutions added most at Pine Labs (+19.67 pts). Company Promoter Change Foreign Change Domestic Change One 97 Communications – – 43.52% −8.18 pts 29.51% +9.56 pts PB Fintech – – 27.12% −16.52 pts 44.86% +18.24 pts Pine Labs – – 13.18% +8.04 pts 29.58% +19.67 pts Moneyview 19.31% – 59.90% – 7.50% – Manipal Payment & Identity Solutions 53.92% – 4.27% – 24.80% – AvenuesAI 27.34% +0.07 pts 5.86% −0.06 pts 0.17% −0.05 pts Seshaasai Technologies 81.80% 0.00 pts 0.21% −1.03 pts 8.27% +3.02 pts Network People Services Technologies 60.48% +0.19 pts 0.32% +0.21 pts 10.39% +0.44 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 7 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "RBI rules on payments and lending, and NPCI's UPI rules, shape this industry.",
+     "text": "Rule What it does Source Payment aggregator licences RBI licenses gateways. RBI Digital lending rules Govern loans sold through apps. RBI UPI market-share cap i Limits any app's share of UPI. NPCI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Foreign holding fell 8.4 points in a year; rules, credit losses and competition would show first.",
+     "text": "Risk The number that would show it early Regulation RBI and NPCI Credit losses Loans distributed Competition Banks and big tech Valuation P/E"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 15 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Is Paytm profitable? Yes: ₹225 Cr in Jul–Sep 2026, its sixth straight profitable quarter. How do fintechs earn on UPI? Not directly; they earn on devices, loans and insurance sold to users. Why are foreign investors selling? Weighted foreign holding fell 8.4 points in a year as valuations stayed high."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "NPCI Paytm results, 26 Oct 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +33.4%, profit +104.2%. Source: FinLit. Paytm. Profit ₹225 Cr. Source: Paytm. Foreign selling. −8.44 pts. Source: FinLit. Valuation. Median P/E 61.2×; median one-year return −12.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +33.4%, operating profit +78.7%, net profit +104.2% on a year earlier, across 7 companies; operating margin 10.0% against 7.3%.",
+     "text": "Revenue ₹9,280 Cr +33.4% YoY Operating profit ₹561 Cr +78.7% YoY Operating margin 10.0% was 7.3% Net profit ₹604 Cr +104.2% YoY Profit grew at 5 of 7 Year on year In a loss 0 of 7 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +11.0% and operating profit +28.4%. FinLit quarterly results data. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 10 companies side by side. ROE runs from -21.2% to 18.2%, median 5.5%; median P/B 3.56×.",
+     "text": "Company Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year One 97 Communications 1,09,548 127.6× 6.57× 5.2% 0.00% – +33.5% PB Fintech 56,757 68.4× 7.09× 10.4% 0.00% – −37.4% Pine Labs 19,203 119.3× 3.16× 2.7% 0.00% – −31.4% Moneyview 8,799 36.2× 3.96× – 0.00% – – Manipal Payment & Identity Solutions 7,025 27.7× 8.87× – 0.00% – – AvenuesAI 4,419 14.3× 0.85× 5.9% 0.00% – −38.1% Seshaasai Technologies 4,289 15.7× 2.85× 18.2% 0.94% – −12.6% Network People Services Technologies 3,691 80.1× 8.36× 10.4% 0.11% – +23.7% Turtlemint Fintech Solutions 1,818 – 2.12× -21.2% 0.00% – – One Mobikwik Systems 1,688 61.2× 3.01× 4.9% 0.00% – −5.8% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 85% of the group's ₹34,672 Cr of annual revenue, against 93% of its market value. One 97 Communications sells the most (24%).",
+     "text": "Paytm, PhonePe (unlisted) and Google Pay lead payments; PB Fintech leads insurance marketplaces; Pine Labs leads card machines. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr One 97 Communications 8,437 24.3% 553 6.6% 5.2% – AvenuesAI 8,116 23.4% 279 3.4% 5.9% – PB Fintech 6,794 19.6% 670 9.9% 10.4% – Moneyview 3,404 9.8% 243 7.1% – – Pine Labs 2,711 7.8% 113 4.2% 2.7% – Seshaasai Technologies 1,441 4.2% 240 16.7% 18.2% – Manipal Payment & Identity Solutions 1,357 3.9% 253 18.7% – – One Mobikwik Systems 1,119 3.2% −62 -5.5% 4.9% – Turtlemint Fintech Solutions 1,098 3.2% −184 -16.8% -21.2% – Network People Services Technologies 195 0.6% 41 21.0% 10.4% – FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Paytm's distribution revenue rose 49%: lending, insurance and devices drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Loan distribution Fees Paytm +49% Insurance Commissions PolicyBazaar Devices Subscriptions Pine Labs, Paytm"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Paytm's profit rose to ₹225 Cr.",
+     "text": "Company What management said When Paytm Revenue +28% to ₹2,648 Cr; EBITDA ₹270 Cr (10% margin); profit ₹225 Cr against ₹21 Cr. Results, 26 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 3.56×, median P/E 61.2×. Lowest P/B: AvenuesAI (0.85×).",
+     "text": "Company P/B ROE P/E Dividend yield One 97 Communications 6.57× 5.2% 127.6× 0.00% PB Fintech 7.09× 10.4% 68.4× 0.00% Pine Labs 3.16× 2.7% 119.3× 0.00% Moneyview 3.96× – 36.2× 0.00% Manipal Payment & Identity Solutions 8.87× – 27.7× 0.00% AvenuesAI 0.85× 5.9% 14.3× 0.00% Seshaasai Technologies 2.85× 18.2% 15.7× 0.94% Network People Services Technologies 8.36× 10.4% 80.1× 0.11% Turtlemint Fintech Solutions 2.12× -21.2% – 0.00% One Mobikwik Systems 3.01× 4.9% 61.2× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 33.0% (−8.44 pts in a year) and domestic institutions 32.2% (+12.39 pts); promoters hold 3.7%.",
+     "text": "Over the year, foreign investors added most at Pine Labs (+8.04 pts); cut most at PB Fintech (−16.52 pts); domestic institutions added most at Pine Labs (+19.67 pts). Company Promoter Change Foreign Change Domestic Change One 97 Communications – – 43.52% −8.18 pts 29.51% +9.56 pts PB Fintech – – 27.12% −16.52 pts 44.86% +18.24 pts Pine Labs – – 13.18% +8.04 pts 29.58% +19.67 pts Moneyview 19.31% – 59.90% – 7.50% – Manipal Payment & Identity Solutions 53.92% – 4.27% – 24.80% – AvenuesAI 27.34% +0.07 pts 5.86% −0.06 pts 0.17% −0.05 pts Seshaasai Technologies 81.80% 0.00 pts 0.21% −1.03 pts 8.27% +3.02 pts Network People Services Technologies 60.48% +0.19 pts 0.32% +0.21 pts 10.39% +0.44 pts Turtlemint Fintech Solutions 13.21% – 4.05% – 13.77% – One Mobikwik Systems 25.21% +0.34 pts 3.50% −0.24 pts 3.46% −0.85 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 93% of the group's ₹2.17 lakh Cr; One 97 Communications alone holds 50%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year One 97 Communications 1,09,548 50.4% ₹8,437 Cr PB Fintech 56,757 26.1% ₹6,794 Cr Pine Labs 19,203 8.8% ₹2,711 Cr Moneyview 8,799 4.1% ₹3,404 Cr Manipal Payment & Identity Solutions 7,025 3.2% ₹1,357 Cr AvenuesAI 4,419 2.0% ₹8,116 Cr Seshaasai Technologies 4,289 2.0% ₹1,441 Cr Network People Services Technologies 3,691 1.7% ₹195 Cr Turtlemint Fintech Solutions 1,818 0.8% ₹1,098 Cr One Mobikwik Systems 1,688 0.8% ₹1,119 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −13.7%; over a year −12.6%, against +4.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high One 97 Communications −4.7% −5.5% +33.5% −12.8% PB Fintech +23.9% −34.4% −37.4% −37.5% Pine Labs +2.6% −4.2% −31.4% −33.9% Moneyview −4.5% – – −23.6% Manipal Payment & Identity Solutions −7.5% – – −33.9% AvenuesAI −1.1% −21.9% −38.1% −34.8% Seshaasai Technologies −16.9% −30.6% −12.6% −38.7% Network People Services Technologies +5.5% +9.1% +23.7% −8.5% Turtlemint Fintech Solutions +6.2% −52.4% – −61.4% One Mobikwik Systems −1.1% +13.9% −5.8% −19.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 10 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "One 97 Communications ₹1,09,548 Cr Payments, devices, loan distribution (One 97) Jul–Sep 2026: revenue ₹2,648 Cr ( +28.5% ), operating profit ₹270 Cr ( +91.5% ), net profit ₹226 Cr ( +976.2% ). P/E 127.6×, ROE 5.2%, debt/equity 0.00, 1 year +33.5% . Open the company report PB Fintech ₹56,757 Cr PolicyBazaar, Paisabazaar (PB Fintech) Jul–Sep 2026: revenue ₹2,178 Cr ( +35.0% ), operating profit ₹166 Cr ( +69.2% ), net profit ₹192 Cr ( +42.7% ). P/E 68.4×, ROE 10.4%, debt/equity 0.00, 1 year −37.4% . Open the company report Pine Labs ₹19,203 Cr Card machines and payment software Jul–Sep 2026: revenue ₹806 Cr ( +24.1% ), operating profit ₹126 Cr ( +67.1% ), net profit ₹39 Cr ( +546.1% ). P/E 119.3×, ROE 2.7%, debt/equity 0.03, 1 year −31.4% . Open the company report Moneyview ₹8,799 Cr Digital lending app (recently listed) P/E 36.2×, ROE –, debt/equity –, 1 year –. Open the company report Manipal Payment & Identity Solutions ₹7,025 Cr . P/E 27.7×, ROE –, debt/equity –, 1 year –. Open the company report AvenuesAI ₹4,419 Cr Payment gateway (Infibeam) Jul–Sep 2026: revenue ₹2,879 Cr ( +46.5% ), operating profit ₹99 Cr (–), net profit ₹64 Cr ( −4.2% ). P/E 14.3×, ROE 5.9%, debt/equity 0.09, 1 year −38.1% . Open the company report Seshaasai Technologies ₹4,289 Cr Banking software Jul–Sep 2026: revenue ₹405 Cr ( +15.0% ), operating profit ₹101 Cr (–), net profit ₹70 Cr ( +21.2% ). P/E 15.7×, ROE 18.2%, debt/equity 0.05, 1 year −12.6% . Open the company report Network People Services Technologies ₹3,691 Cr UPI and banking software Jul–Sep 2026: revenue ₹68 Cr ( +45.1% ), operating profit ₹16 Cr (–), net profit ₹13 Cr ( +34.4% ). P/E 80.1×, ROE 10.4%, debt/equity 0.00, 1 year +23.7% . Open the company report Turtlemint Fintech Solutions ₹1,818 Cr Insurance platform (recently listed) P/E –, ROE -21.2%, debt/equity 0.06, 1 year –. Open the company report One Mobikwik Systems ₹1,688 Cr Wallet and payments Jul–Sep 2026: revenue ₹296 Cr ( +9.4% ), operating profit ₹16 Cr (–), net profit ₹12 Cr. P/E 61.2×, ROE 4.9%, debt/equity 0.62, 1 year −5.8% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Foreign holding fell 8.4 points in a year; rules, credit losses and competition would show first.",
+     "text": "Risk Most exposed Why Regulation Companies here RBI and NPCI Credit losses Companies here Loans distributed Competition Companies here Banks and big tech Valuation Companies here P/E"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Paytm's margin reached 10%; profitability is improving and RBI and NPCI rules are the swing factor.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Payments Devices Regulation Margins Marketplaces Insurance Commission rules Premiums Software Banks Competition Orders Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Is Paytm profitable? Yes: ₹225 Cr in Jul–Sep 2026, its sixth straight profitable quarter. How do fintechs earn on UPI? Not directly; they earn on devices, loans and insurance sold to users. Why are foreign investors selling? Weighted foreign holding fell 8.4 points in a year as valuations stayed high."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "UPI India's instant payment system run by NPCI; person-to-merchant UPI payments carry no fee, so payment firms earn on devices, cards and loans instead. Distribution Earning a fee for selling loans, insurance or investments made by banks and insurers."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 10 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources NPCI Paytm results, 26 Oct 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,5267 @@
+{
+ "doc_id": "A-B-financial-services--banks--other-bank",
+ "industry": "Banks",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T11:01:24+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Other Bank",
+  "column": "basic_industry",
+  "value": "Other Bank",
+  "industry": "Banks",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "interest earned (a bank's results list it first); fees, commissions and treasury income are in other income, not in it",
+  "other_income": "fees, commissions, treasury gains and the income of insurance, asset-management and other arms",
+  "total_income": "interest earned plus other income",
+  "operating_profit": "total income less interest paid and operating costs, before provisions and tax (pre-provision operating profit)",
+  "op_margin": "operating profit as a share of total income",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/other-bank",
+  "registry": [
+   {
+    "id": "casa",
+    "name": "CASA ratio",
+    "definition": "Current and savings account deposits as a share of total deposits, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The share of deposits on which the bank pays little or no interest; a change shows a shift in the bank's cost of funds.",
+    "whenNotFiled": "CASA is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks print it in the investor presentation or press release, and some smaller banks print it in neither.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "nim",
+    "name": "Net interest margin",
+    "definition": "Net interest income as a share of average interest-earning assets (or of average total assets, as the bank states), annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "What the bank earns on its loans and investments above what it pays on deposits and borrowings; each bank states its own base, so a bank is first read against its own past.",
+    "whenNotFiled": "NIM is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks print it in the investor presentation, each on its own base.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "gnpa",
+    "name": "Gross NPA",
+    "definition": "Gross non-performing assets as a % of gross advances, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The share of the loan book on which interest or principal is overdue for more than 90 days, before provisions.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's (the filing not kept or not read yet), never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "nnpa",
+    "name": "Net NPA",
+    "definition": "Net non-performing assets (after provisions) as a % of net advances, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Bad loans still on the books after the provisions set aside for them.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's, never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "pcr",
+    "name": "Provision coverage ratio",
+    "definition": "Provisions held against NPAs as a % of gross NPAs, at the end of the quarter (with or without technical write-offs, as the bank states).",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "How much of the bad loans is already covered by provisions; banks differ on whether written-off loans are counted.",
+    "whenNotFiled": "PCR is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks print it in the investor presentation, stating whether it includes technical write-offs.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "credit_cost",
+    "name": "Credit cost",
+    "definition": "Provisions for loan losses in the period as a % of average advances, annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "What bad loans cost the bank in the period, against the size of its loan book.",
+    "whenNotFiled": "Credit cost is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks that print it do so in the presentation or the call, each on its own base, and FinLit does not work it out for a bank that does not.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "car",
+    "name": "Capital adequacy ratio (CRAR)",
+    "definition": "Total capital as a % of risk-weighted assets under Basel III, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The bank's capital cushion against its risk-weighted loans and investments; RBI sets the minimum.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's, never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "cet1",
+    "name": "CET1 ratio",
+    "definition": "Common equity tier 1 capital as a % of risk-weighted assets under Basel III, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The core part of the capital cushion: equity and reserves, without bonds counted as capital.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's, never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "roa",
+    "name": "Return on assets",
+    "definition": "Net profit as a % of average total assets; the results filing says whether the quarter's figure is annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Profit earned on everything the bank holds; the basis (annualised or for the quarter alone) is shown with each figure.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's, never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "roe",
+    "name": "Return on equity",
+    "definition": "Net profit as a % of average net worth, annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "Profit earned on the shareholders' money in the bank.",
+    "whenNotFiled": "RoE is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks print it in the investor presentation, and FinLit does not work it out for a bank that does not.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   }
+  ],
+  "note": "Five of the ten KPIs are in SEBI's format for a bank's quarterly results (its analytical ratios), which every listed bank must file each quarter: capital adequacy, CET1, gross and net NPA and return on assets. The other five (CASA, NIM, PCR, credit cost, RoE) are the bank's own disclosures, in its investor presentation or press release, and each bank states its own base.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "casa",
+    "label": "CASA ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "nim",
+    "label": "Net interest margin",
+    "unit": "%"
+   },
+   {
+    "measure": "gnpa",
+    "label": "Gross NPA",
+    "unit": "%"
+   },
+   {
+    "measure": "nnpa",
+    "label": "Net NPA",
+    "unit": "%"
+   },
+   {
+    "measure": "pcr",
+    "label": "Provision coverage ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "credit_cost",
+    "label": "Credit cost",
+    "unit": "%"
+   },
+   {
+    "measure": "car",
+    "label": "Capital adequacy ratio (CRAR)",
+    "unit": "%"
+   },
+   {
+    "measure": "cet1",
+    "label": "CET1 ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "roa",
+    "label": "Return on assets",
+    "unit": "%"
+   },
+   {
+    "measure": "roe",
+    "label": "Return on equity",
+    "unit": "%"
+   }
+  ],
+  "companies": [
+   {
+    "symbol": "AUBANK",
+    "values": {
+     "gnpa": {
+      "measure": "gnpa",
+      "label": "Gross NPA",
+      "value": 2.1,
+      "unit": "%",
+      "asPrinted": "2.1%",
+      "period": "Q1 FY27",
+      "basis": "standalone",
+      "source": "filing",
+      "reader": "rules",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-07-25",
+       "page": 3,
+       "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+      }
+     },
+     "nnpa": {
+      "measure": "nnpa",
+      "label": "Net NPA",
+      "value": 0.76,
+      "unit": "%",
+      "asPrinted": "0.76%",
+      "period": "Q1 FY27",
+      "basis": "standalone",
+      "source": "filing",
+      "reader": "rules",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-07-25",
+       "page": 3,
+       "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+      }
+     },
+     "roa": {
+      "measure": "roa",
+      "label": "Return on assets",
+      "value": 0.42,
+      "unit": "%",
+      "asPrinted": "0.42%",
+      "period": "Q1 FY27",
+      "basis": "standalone",
+      "source": "filing",
+      "reader": "rules",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-07-25",
+       "page": 3,
+       "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+      }
+     }
+    }
+   },
+   {
+    "symbol": "FINOPB",
+    "values": {
+     "car": {
+      "measure": "car",
+      "label": "Capital adequacy ratio (CRAR)",
+      "value": 79.89,
+      "unit": "%",
+      "asPrinted": "79.89%",
+      "period": "Q2 FY27",
+      "basis": "standalone",
+      "source": "filing",
+      "reader": "rules",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-10-29",
+       "page": 2,
+       "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026192523_Cover_Outcome_Oct_29_2026.pdf"
+      }
+     }
+    }
+   },
+   {
+    "symbol": "UTKARSHBNK",
+    "values": {
+     "roa": {
+      "measure": "roa",
+      "label": "Return on assets",
+      "value": 0.24,
+      "unit": "%",
+      "asPrinted": "0.24%",
+      "period": "Q2 FY27",
+      "basis": "standalone; not annualised",
+      "source": "filing",
+      "reader": "rules",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-11-03",
+       "page": 4,
+       "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026200635_OutcomeofBM03112026.pdf"
+      }
+     }
+    }
+   }
+  ],
+  "table": [
+   {
+    "symbol": "AUBANK",
+    "name": "AU Small Finance Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 24 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026153558_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-24",
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_24092026230354_Revised_Investor_Presentation_SE.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_20012026173540_SE_Filing_Investor_ppt_F.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 24 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026153558_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-24",
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_24092026230354_Revised_Investor_Presentation_SE.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_20012026173540_SE_Filing_Investor_ppt_F.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 24 Oct 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026152406_BM_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": 2.1,
+       "unit": "%",
+       "asPrinted": "2.1%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-25",
+        "page": 3,
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+       },
+       "quote": "% of Gross NPAs to Gross Advances 2.10% 2.03% 2.47%"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": 2.03,
+       "unit": "%",
+       "asPrinted": "2.03%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-25",
+        "page": 3,
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+       },
+       "quote": "% of Gross NPAs to Gross Advances 2.10% 2.03% 2.47%"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": 2.3,
+       "unit": "%",
+       "asPrinted": "2.3%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "page": 3,
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026162647_BM_Outcome.pdf"
+       },
+       "quote": "% of Gross NPAs to Gross Advances 2.03% 2.30% 2.28% 2.03% 2.28%"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 24 Oct 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026152406_BM_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": 0.76,
+       "unit": "%",
+       "asPrinted": "0.76%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-25",
+        "page": 3,
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+       },
+       "quote": "{d) % of Net NPAs to Net Advances 0.76% 0.74% 0.88%"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": 0.74,
+       "unit": "%",
+       "asPrinted": "0.74%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-25",
+        "page": 3,
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+       },
+       "quote": "{d) % of Net NPAs to Net Advances 0.76% 0.74% 0.88%"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_20012026173540_SE_Filing_Investor_ppt_F.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 24 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026153558_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-24",
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_24092026230354_Revised_Investor_Presentation_SE.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_20012026173540_SE_Filing_Investor_ppt_F.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 24 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026153558_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-24",
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_24092026230354_Revised_Investor_Presentation_SE.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_20012026173540_SE_Filing_Investor_ppt_F.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 24 Oct 2026: its format requires Capital adequacy ratio (CRAR), so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026152406_BM_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-25",
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_printed",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026162647_BM_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_20012026173540_SE_Filing_Investor_ppt_F.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 24 Oct 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026152406_BM_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-25",
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_printed",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026162647_BM_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_20012026173540_SE_Filing_Investor_ppt_F.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 24 Oct 2026: its format requires Return on assets, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026152406_BM_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": 0.42,
+       "unit": "%",
+       "asPrinted": "0.42%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-25",
+        "page": 3,
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+       },
+       "quote": "Return on assets (average)\" 0.42% 0.45% 0.37%"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": 0.45,
+       "unit": "%",
+       "asPrinted": "0.45%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-25",
+        "page": 3,
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026125625_BM_Outcome_July_25.pdf"
+       },
+       "quote": "Return on assets (average)\" 0.42% 0.45% 0.37%"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": 0.39,
+       "unit": "%",
+       "asPrinted": "0.39%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "page": 3,
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026162647_BM_Outcome.pdf"
+       },
+       "quote": "Return on assets (average)• 0.45% 0.39% 0.34% 1.57% 1.53%"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 24 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_24102026153558_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-24",
+        "link": "https://nsearchives.nseindia.com/corporate/AUBANK_24092026230354_Revised_Investor_Presentation_SE.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/SUMIT1_20012026173540_SE_Filing_Investor_ppt_F.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "CAPITALSFB",
+    "name": "Capital Small Finance Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_30102026164322_Outcomeearningcallsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_30102026164322_Outcomeearningcallsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_29102026183915_outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_29102026183915_outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_30102026164322_Outcomeearningcallsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_30102026164322_Outcomeearningcallsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Capital adequacy ratio (CRAR), so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_29102026183915_outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_29102026183915_outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Return on assets, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_29102026183915_outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CAPITALSFB_30102026164322_Outcomeearningcallsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "EQUITASBNK",
+    "name": "Equitas Small Finance Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026161748_Intimation_on_Investorpresentation_Q2_FY_27_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026161748_Intimation_on_Investorpresentation_Q2_FY_27_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026145000_final29102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026145000_final29102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026161748_Intimation_on_Investorpresentation_Q2_FY_27_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026161748_Intimation_on_Investorpresentation_Q2_FY_27_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Capital adequacy ratio (CRAR), so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026145000_final29102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026145000_final29102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Return on assets, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026145000_final29102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026161748_Intimation_on_Investorpresentation_Q2_FY_27_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ESAFSFB",
+    "name": "ESAF Small Finance Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026135814_SEIntimation_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_07082026101229_SEIntimation_Transcript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026135814_SEIntimation_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_07082026101229_SEIntimation_Transcript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026130854_SEIntimation_Outcome_of_Board_Meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026130854_SEIntimation_Outcome_of_Board_Meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026135814_SEIntimation_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_07082026101229_SEIntimation_Transcript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026135814_SEIntimation_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_07082026101229_SEIntimation_Transcript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Capital adequacy ratio (CRAR), so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026130854_SEIntimation_Outcome_of_Board_Meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026130854_SEIntimation_Outcome_of_Board_Meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Return on assets, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026130854_SEIntimation_Outcome_of_Board_Meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_29102026135814_SEIntimation_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/esfb_07082026101229_SEIntimation_Transcript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "FINOPB",
+    "name": "Fino Payments Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026194949_Cover_IP_Sept_30_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_18082026180734_EC_TC_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026194949_Cover_IP_Sept_30_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_18082026180734_EC_TC_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026192523_Cover_Outcome_Oct_29_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026192523_Cover_Outcome_Oct_29_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026194949_Cover_IP_Sept_30_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_18082026180734_EC_TC_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026194949_Cover_IP_Sept_30_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_18082026180734_EC_TC_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 79.89,
+       "unit": "%",
+       "asPrinted": "79.89%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "page": 2,
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026192523_Cover_Outcome_Oct_29_2026.pdf"
+       },
+       "quote": "Capital Adequacy Ratio(%) 79.89% 82.58% 77.19% 79.89% 77.19% 83.95%"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": 77.19,
+       "unit": "%",
+       "asPrinted": "77.19%",
+       "basis": "standalone",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "page": 2,
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026192523_Cover_Outcome_Oct_29_2026.pdf"
+       },
+       "quote": "Capital Adequacy Ratio(%) 79.89% 82.58% 77.19% 79.89% 77.19% 83.95%"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026192523_Cover_Outcome_Oct_29_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Return on assets, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026192523_Cover_Outcome_Oct_29_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_29102026194949_Cover_IP_Sept_30_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/FINOPB_18082026180734_EC_TC_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "JSFB",
+    "name": "Jana Small Finance Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/sanath_rao_janabank_com_23102026154526_Binder1.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/sanath_rao_janabank_com_23102026154526_Binder1.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 23 Oct 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/vinay_raikar_janabank_com_23102026150744_Fin.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 23 Oct 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/vinay_raikar_janabank_com_23102026150744_Fin.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/sanath_rao_janabank_com_23102026154526_Binder1.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/sanath_rao_janabank_com_23102026154526_Binder1.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 23 Oct 2026: its format requires Capital adequacy ratio (CRAR), so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/vinay_raikar_janabank_com_23102026150744_Fin.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 23 Oct 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/vinay_raikar_janabank_com_23102026150744_Fin.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 23 Oct 2026: its format requires Return on assets, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/vinay_raikar_janabank_com_23102026150744_Fin.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/sanath_rao_janabank_com_23102026154526_Binder1.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SURYODAY",
+    "name": "Suryoday Small Finance Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026223122_SSFB_Intimation_Investors_presentation_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29072026193536_SSFB_Intimation_of_Transcript_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026223122_SSFB_Intimation_Investors_presentation_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29072026193536_SSFB_Intimation_of_Transcript_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026184213_SSFB_Outcome_of_Board_meeting_October_29_2026_Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026184213_SSFB_Outcome_of_Board_meeting_October_29_2026_Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026223122_SSFB_Intimation_Investors_presentation_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29072026193536_SSFB_Intimation_of_Transcript_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026223122_SSFB_Intimation_Investors_presentation_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29072026193536_SSFB_Intimation_of_Transcript_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Capital adequacy ratio (CRAR), so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026184213_SSFB_Outcome_of_Board_meeting_October_29_2026_Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026184213_SSFB_Outcome_of_Board_meeting_October_29_2026_Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 29 Oct 2026: its format requires Return on assets, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026184213_SSFB_Outcome_of_Board_meeting_October_29_2026_Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 29 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29102026223122_SSFB_Intimation_Investors_presentation_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/SURYODAY_29072026193536_SSFB_Intimation_of_Transcript_sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "UJJIVANSFB",
+    "name": "Ujjivan Small Finance Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026140711_101_Intimation_Investor_PPT_Q2_FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026140711_101_Intimation_Investor_PPT_Q2_FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 16 Oct 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026135748_100_Board_Meeting_Outcome_FR_Q2_16102026_combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 16 Oct 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026135748_100_Board_Meeting_Outcome_FR_Q2_16102026_combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026140711_101_Intimation_Investor_PPT_Q2_FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026140711_101_Intimation_Investor_PPT_Q2_FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 16 Oct 2026: its format requires Capital adequacy ratio (CRAR), so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026135748_100_Board_Meeting_Outcome_FR_Q2_16102026_combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 16 Oct 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026135748_100_Board_Meeting_Outcome_FR_Q2_16102026_combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 16 Oct 2026: its format requires Return on assets, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026135748_100_Board_Meeting_Outcome_FR_Q2_16102026_combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/UJJIVANBANK_16102026140711_101_Intimation_Investor_PPT_Q2_FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "UTKARSHBNK",
+    "name": "Utkarsh Small Finance Bank Ltd",
+    "basicIndustry": "Other Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026204030_InvestorPresentationQ2Sept26.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_07082026175309_Transcriptintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026204030_InvestorPresentationQ2Sept26.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_07082026175309_Transcriptintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 03 Nov 2026: its format requires Gross NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026200635_OutcomeofBM03112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 03 Nov 2026: its format requires Net NPA, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026200635_OutcomeofBM03112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026204030_InvestorPresentationQ2Sept26.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_07082026175309_Transcriptintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026204030_InvestorPresentationQ2Sept26.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_07082026175309_Transcriptintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 03 Nov 2026: its format requires Capital adequacy ratio (CRAR), so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026200635_OutcomeofBM03112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not read from the results filing of 03 Nov 2026: its format requires CET1 ratio, so FinLit could not read the line by rules; the figure is in the filing.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026200635_OutcomeofBM03112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 0.24,
+       "unit": "%",
+       "asPrinted": "0.24%",
+       "basis": "standalone; not annualised",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "page": 4,
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026200635_OutcomeofBM03112026.pdf"
+       },
+       "quote": "Return on Assets (not annualised for quarters/half year) (0.24%) (0.12%) (1.28%) (0.36%) (2.14%)"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": 0.12,
+       "unit": "%",
+       "asPrinted": "0.12%",
+       "basis": "standalone; not annualised",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "page": 4,
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026200635_OutcomeofBM03112026.pdf"
+       },
+       "quote": "Return on Assets (not annualised for quarters/half year) (0.24%) (0.12%) (1.28%) (0.36%) (2.14%)"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": 1.28,
+       "unit": "%",
+       "asPrinted": "1.28%",
+       "basis": "standalone; not annualised",
+       "reader": "rules",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "page": 4,
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026200635_OutcomeofBM03112026.pdf"
+       },
+       "quote": "Return on Assets (not annualised for quarters/half year) (0.24%) (0.12%) (1.28%) (0.36%) (2.14%)"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_03112026204030_InvestorPresentationQ2Sept26.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/UTKARSHBANK_07082026175309_Transcriptintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 9,
+   "cells": 450,
+   "filled": 13,
+   "notFilled": 437,
+   "companiesWithAValue": 3,
+   "asOf": "2026-12-21"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-financial-services--banks--other-bank.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 9,
+  "companies_100cr_plus": 9,
+  "total_value_cr": 104669,
+  "total_value_text": "1,04,669",
+  "top5_share_pct": 94.9,
+  "top10_share_pct": 100.0,
+  "median_pe": 7.8,
+  "median_pb": 0.8,
+  "median_roe": 10.7,
+  "median_roce": null,
+  "median_operating_margin": 19.3,
+  "median_sales_cagr": 16.3,
+  "median_profit_cagr": 14.7,
+  "median_return_1y": -3.6,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": null,
+  "median_pe_ttm": 7.5,
+  "with_pe_ttm": 5,
+  "rose_1y": 2,
+  "fell_1y": 7,
+  "with_return_1y": 9,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 7,
+  "pe_stored_differs": [
+   {
+    "symbol": "AUBANK",
+    "pe_stored": 22.61,
+    "pe_ttm": 24.64,
+    "differs_pct": -8.2
+   },
+   {
+    "symbol": "EQUITASBNK",
+    "pe_stored": 7.81,
+    "pe_ttm": 7.55,
+    "differs_pct": 3.4
+   },
+   {
+    "symbol": "CAPITALSFB",
+    "pe_stored": 7.64,
+    "pe_ttm": 7.45,
+    "differs_pct": 2.6
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 7,
+   "revenue": [
+    9487.2,
+    9871.0,
+    10509.4,
+    11154.4,
+    11818.7
+   ],
+   "net_profit": [
+    438.8,
+    651.6,
+    1235.5,
+    1365.0,
+    1472.2
+   ],
+   "revenue_text": [
+    "9,487",
+    "9,871",
+    "10,509",
+    "11,154",
+    "11,819"
+   ],
+   "net_profit_text": [
+    "439",
+    "652",
+    "1,236",
+    "1,365",
+    "1,472"
+   ],
+   "revenue_yoy_pct": 24.6,
+   "revenue_qoq_pct": 6.0,
+   "net_profit_yoy_pct": 235.5,
+   "net_profit_qoq_pct": 7.9,
+   "op_margin_pct": [
+    17.8,
+    17.8,
+    19.9,
+    20.5,
+    20.3
+   ],
+   "other_income": [
+    1738.0,
+    1828.1,
+    1808.5,
+    1727.7,
+    1866.1
+   ],
+   "total_income": [
+    11225.4,
+    11699.1,
+    12317.9,
+    12882.2,
+    13684.6
+   ],
+   "total_income_text": [
+    "11,225",
+    "11,699",
+    "12,318",
+    "12,882",
+    "13,685"
+   ],
+   "other_income_text": [
+    "1,738",
+    "1,828",
+    "1,808",
+    "1,728",
+    "1,866"
+   ],
+   "total_income_yoy_pct": 21.9
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "AUBANK",
+   "isin": "INE949L01017",
+   "name": "AU Small Finance Bank Ltd",
+   "market_cap": 77691.29,
+   "pe": 22.61,
+   "pb": 3.27,
+   "roe": 14.46,
+   "roce": null,
+   "dividend_yield": 0.11,
+   "debt_to_equity": null,
+   "sales_cagr": 30.36,
+   "profit_cagr": 17.67,
+   "operating_margin": 23.4,
+   "return_1y": -3.61,
+   "ret_3m": -10.07,
+   "ret_6m": -7.15,
+   "pct_from_high": 16.66,
+   "sector": "Other Bank",
+   "market_cap_text": "77,691",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": 3153.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.64,
+   "pe_stored_vs_ttm_pct": -8.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 74.2
+  },
+  {
+   "symbol": "UJJIVANSFB",
+   "isin": "INE551W01018",
+   "name": "Ujjivan Small Finance Bank Ltd",
+   "market_cap": 10245.02,
+   "pe": 8.77,
+   "pb": 1.34,
+   "roe": 15.26,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 19.82,
+   "profit_cagr": 142.28,
+   "operating_margin": 23.39,
+   "return_1y": -2.72,
+   "ret_3m": -20.26,
+   "ret_6m": -11.55,
+   "pct_from_high": 31.3,
+   "sector": "Other Bank",
+   "market_cap_text": "10,245",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": 1149.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.91,
+   "pe_stored_vs_ttm_pct": -1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.8
+  },
+  {
+   "symbol": "EQUITASBNK",
+   "isin": "INE063P01018",
+   "name": "Equitas Small Finance Bank Ltd",
+   "market_cap": 5321.34,
+   "pe": 7.81,
+   "pb": 0.84,
+   "roe": 10.75,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 16.29,
+   "profit_cagr": -23.14,
+   "operating_margin": 17.53,
+   "return_1y": -16.99,
+   "ret_3m": -35.12,
+   "ret_6m": -38.13,
+   "pct_from_high": 44.53,
+   "sector": "Other Bank",
+   "market_cap_text": "5,321",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": 704.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.55,
+   "pe_stored_vs_ttm_pct": 3.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 5.1
+  },
+  {
+   "symbol": "JSFB",
+   "isin": "INE953L01027",
+   "name": "Jana Small Finance Bank Ltd",
+   "market_cap": 3968.33,
+   "pe": 8.43,
+   "pb": 0.81,
+   "roe": 9.66,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 13.1,
+   "profit_cagr": 8.44,
+   "operating_margin": 19.26,
+   "return_1y": -11.21,
+   "ret_3m": -28.88,
+   "ret_6m": -20.45,
+   "pct_from_high": 38.16,
+   "sector": "Financial Services",
+   "market_cap_text": "3,968",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.8
+  },
+  {
+   "symbol": "ESAFSFB",
+   "isin": "INE818W01011",
+   "name": "ESAF Small Finance Bank Ltd",
+   "market_cap": 2090.8,
+   "pe": 7.84,
+   "pb": 1.05,
+   "roe": 13.39,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 11.44,
+   "profit_cagr": null,
+   "operating_margin": 23.66,
+   "return_1y": 59.11,
+   "ret_3m": 3.37,
+   "ret_6m": 26.51,
+   "pct_from_high": 16.09,
+   "sector": "Other Bank",
+   "market_cap_text": "2,091",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "UTKARSHBNK",
+   "isin": "INE735W01017",
+   "name": "Utkarsh Small Finance Bank Ltd",
+   "market_cap": 1808.0,
+   "pe": null,
+   "pb": 0.69,
+   "roe": -24.91,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 6.41,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": -32.45,
+   "ret_3m": -27.43,
+   "ret_6m": -31.3,
+   "pct_from_high": 38.39,
+   "sector": "Other Bank",
+   "market_cap_text": "1,808",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": -666.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "SURYODAY",
+   "isin": "INE428Q01011",
+   "name": "Suryoday Small Finance Bank Ltd",
+   "market_cap": 1424.38,
+   "pe": 5.96,
+   "pb": 0.64,
+   "roe": 10.73,
+   "roce": null,
+   "dividend_yield": 1.12,
+   "debt_to_equity": null,
+   "sales_cagr": 22.72,
+   "profit_cagr": 66.55,
+   "operating_margin": 16.46,
+   "return_1y": -0.43,
+   "ret_3m": -8.99,
+   "ret_6m": -23.05,
+   "pct_from_high": 38.39,
+   "sector": "Other Bank",
+   "market_cap_text": "1,424",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": 238.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.98,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "CAPITALSFB",
+   "isin": "INE646H01017",
+   "name": "Capital Small Finance Bank Ltd",
+   "market_cap": 1202.78,
+   "pe": 7.64,
+   "pb": 0.81,
+   "roe": 10.6,
+   "roce": null,
+   "dividend_yield": 1.89,
+   "debt_to_equity": null,
+   "sales_cagr": 13.06,
+   "profit_cagr": 14.74,
+   "operating_margin": 19.38,
+   "return_1y": 1.73,
+   "ret_3m": -2.8,
+   "ret_6m": -6.84,
+   "pct_from_high": 19.44,
+   "sector": "Financial Services",
+   "market_cap_text": "1,203",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": 161.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.45,
+   "pe_stored_vs_ttm_pct": 2.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "FINOPB",
+   "isin": "INE02NC01014",
+   "name": "Fino Payments Bank Ltd",
+   "market_cap": 916.81,
+   "pe": null,
+   "pb": 1.23,
+   "roe": -1.98,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 62.46,
+   "profit_cagr": 5.26,
+   "operating_margin": -0.63,
+   "return_1y": -56.29,
+   "ret_3m": -17.04,
+   "ret_6m": -28.53,
+   "pct_from_high": 58.36,
+   "sector": "Other Bank",
+   "market_cap_text": "917",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Other Bank",
+   "ttm_net_profit": -15.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "AUBANK",
+   "name": "AU Small Finance Bank Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4511.3,
+    4727.5,
+    5019.1,
+    5302.7,
+    5611.8
+   ],
+   "operating_profit": [
+    1209.7,
+    1215.3,
+    1351.5,
+    1435.5,
+    1513.7
+   ],
+   "net_profit": [
+    560.9,
+    667.7,
+    831.9,
+    796.0,
+    857.7
+   ],
+   "other_income": [
+    712.6,
+    723.8,
+    731.0,
+    689.2,
+    770.2
+   ],
+   "total_income": [
+    5223.9,
+    5451.3,
+    5750.1,
+    5992.0,
+    6382.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.4,
+   "revenue_qoq_pct": 5.8,
+   "net_profit_yoy_pct": 52.9,
+   "op_margin_pct": [
+    23.2,
+    22.3,
+    23.5,
+    24.0,
+    23.7
+   ],
+   "revenue_text": [
+    "4,511",
+    "4,727",
+    "5,019",
+    "5,303",
+    "5,612"
+   ],
+   "net_profit_text": [
+    "561",
+    "668",
+    "832",
+    "796",
+    "858"
+   ],
+   "other_income_text": [
+    "713",
+    "724",
+    "731",
+    "689",
+    "770"
+   ],
+   "total_income_text": [
+    "5,224",
+    "5,451",
+    "5,750",
+    "5,992",
+    "6,382"
+   ],
+   "total_income_yoy_pct": 22.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5922,
+    8205,
+    10555,
+    16064,
+    18636
+   ],
+   "net_profit_yearly": [
+    1130,
+    1428,
+    1535,
+    2106,
+    2641
+   ],
+   "operating_profit_yearly": [
+    1815,
+    2019,
+    2515,
+    4581,
+    5089
+   ],
+   "op_margin_yearly_pct": [
+    26.2,
+    21.9,
+    20.4,
+    24.6,
+    23.5
+   ],
+   "revenue_cagr_4y_pct": 33.2,
+   "ttm_net_profit": 3153.17,
+   "pe_ttm": 24.64
+  },
+  {
+   "symbol": "UJJIVANSFB",
+   "name": "Ujjivan Small Finance Bank Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1682.3,
+    1751.9,
+    1878.4,
+    2024.9,
+    2153.4
+   ],
+   "operating_profit": [
+    395.2,
+    439.8,
+    514.6,
+    548.1,
+    593.7
+   ],
+   "net_profit": [
+    121.7,
+    185.7,
+    282.0,
+    316.5,
+    365.1
+   ],
+   "other_income": [
+    256.4,
+    295.5,
+    306.7,
+    256.0,
+    295.6
+   ],
+   "total_income": [
+    1938.7,
+    2047.4,
+    2185.1,
+    2280.9,
+    2448.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.0,
+   "revenue_qoq_pct": 6.3,
+   "net_profit_yoy_pct": 199.9,
+   "op_margin_pct": [
+    20.4,
+    21.5,
+    23.6,
+    24.0,
+    24.2
+   ],
+   "revenue_text": [
+    "1,682",
+    "1,752",
+    "1,878",
+    "2,025",
+    "2,153"
+   ],
+   "net_profit_text": [
+    "122",
+    "186",
+    "282",
+    "317",
+    "365"
+   ],
+   "other_income_text": [
+    "256",
+    "295",
+    "307",
+    "256",
+    "296"
+   ],
+   "total_income_text": [
+    "1,939",
+    "2,047",
+    "2,185",
+    "2,281",
+    "2,449"
+   ],
+   "total_income_yoy_pct": 26.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2813,
+    4165,
+    5677,
+    6354,
+    6931
+   ],
+   "net_profit_yearly": [
+    -415,
+    1100,
+    1282,
+    726,
+    693
+   ],
+   "operating_profit_yearly": [
+    590,
+    1485,
+    1917,
+    1689,
+    1710
+   ],
+   "op_margin_yearly_pct": [
+    18.9,
+    31.2,
+    29.7,
+    23.5,
+    21.3
+   ],
+   "revenue_cagr_4y_pct": 25.3,
+   "ttm_net_profit": 1149.28,
+   "pe_ttm": 8.91
+  },
+  {
+   "symbol": "EQUITASBNK",
+   "name": "Equitas Small Finance Bank Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1617.3,
+    1691.7,
+    1836.3,
+    1960.4,
+    2066.0
+   ],
+   "operating_profit": [
+    240.6,
+    307.2,
+    402.5,
+    404.7,
+    402.4
+   ],
+   "net_profit": [
+    24.1,
+    90.0,
+    212.7,
+    183.6,
+    218.0
+   ],
+   "other_income": [
+    228.9,
+    289.4,
+    263.5,
+    255.1,
+    291.5
+   ],
+   "total_income": [
+    1846.3,
+    1981.1,
+    2099.8,
+    2215.5,
+    2357.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 27.7,
+   "revenue_qoq_pct": 5.4,
+   "net_profit_yoy_pct": 803.2,
+   "op_margin_pct": [
+    13.0,
+    15.5,
+    19.2,
+    18.3,
+    17.1
+   ],
+   "revenue_text": [
+    "1,617",
+    "1,692",
+    "1,836",
+    "1,960",
+    "2,066"
+   ],
+   "net_profit_text": [
+    "24",
+    "90",
+    "213",
+    "184",
+    "218"
+   ],
+   "other_income_text": [
+    "229",
+    "289",
+    "263",
+    "255",
+    "292"
+   ],
+   "total_income_text": [
+    "1,846",
+    "1,981",
+    "2,100",
+    "2,216",
+    "2,358"
+   ],
+   "total_income_yoy_pct": 27.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3460,
+    4162,
+    5486,
+    6312,
+    6794
+   ],
+   "net_profit_yearly": [
+    281,
+    574,
+    799,
+    147,
+    103
+   ],
+   "operating_profit_yearly": [
+    872,
+    1176,
+    1377,
+    1334,
+    1265
+   ],
+   "op_margin_yearly_pct": [
+    21.8,
+    24.3,
+    21.9,
+    18.5,
+    16.1
+   ],
+   "revenue_cagr_4y_pct": 18.4,
+   "ttm_net_profit": 704.36,
+   "pe_ttm": 7.55
+  },
+  {
+   "symbol": "JSFB",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "ESAFSFB",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "UTKARSHBNK",
+   "name": "Utkarsh Small Finance Bank Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    840.0,
+    821.1,
+    836.8,
+    883.6,
+    909.3
+   ],
+   "operating_profit": [
+    -3.3,
+    -44.3,
+    12.3,
+    63.6,
+    85.2
+   ],
+   "net_profit": [
+    -348.5,
+    -375.0,
+    -188.0,
+    -33.9,
+    -69.8
+   ],
+   "other_income": [
+    97.3,
+    80.6,
+    115.3,
+    118.8,
+    93.0
+   ],
+   "total_income": [
+    937.3,
+    901.7,
+    952.1,
+    1002.4,
+    1002.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.2,
+   "revenue_qoq_pct": 2.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.4,
+    -4.9,
+    1.3,
+    6.3,
+    8.5
+   ],
+   "revenue_text": [
+    "840",
+    "821",
+    "837",
+    "884",
+    "909"
+   ],
+   "net_profit_text": [
+    "−348",
+    "−375",
+    "−188",
+    "−34",
+    "−70"
+   ],
+   "other_income_text": [
+    "97",
+    "81",
+    "115",
+    "119",
+    "93"
+   ],
+   "total_income_text": [
+    "937",
+    "902",
+    "952",
+    "1,002",
+    "1,002"
+   ],
+   "total_income_yoy_pct": 6.9,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2804,
+    3178,
+    3765,
+    3379
+   ],
+   "net_profit_yearly": [
+    404,
+    498,
+    24,
+    -1151
+   ],
+   "operating_profit_yearly": [
+    null,
+    997,
+    1007,
+    56
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    27.9,
+    23.1,
+    1.5
+   ],
+   "ttm_net_profit": -666.81,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SURYODAY",
+   "name": "Suryoday Small Finance Bank Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    519.7,
+    543.9,
+    601.6,
+    622.4,
+    702.9
+   ],
+   "operating_profit": [
+    79.2,
+    89.0,
+    107.0,
+    138.6,
+    145.5
+   ],
+   "net_profit": [
+    30.4,
+    36.6,
+    49.7,
+    75.2,
+    76.5
+   ],
+   "other_income": [
+    79.8,
+    80.9,
+    90.3,
+    147.9,
+    126.5
+   ],
+   "total_income": [
+    599.5,
+    624.8,
+    691.9,
+    770.2,
+    829.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.3,
+   "revenue_qoq_pct": 12.9,
+   "net_profit_yoy_pct": 151.7,
+   "op_margin_pct": [
+    13.2,
+    14.2,
+    15.5,
+    18.0,
+    17.5
+   ],
+   "revenue_text": [
+    "520",
+    "544",
+    "602",
+    "622",
+    "703"
+   ],
+   "net_profit_text": [
+    "30",
+    "37",
+    "50",
+    "75",
+    "77"
+   ],
+   "other_income_text": [
+    "80",
+    "81",
+    "90",
+    "148",
+    "127"
+   ],
+   "total_income_text": [
+    "600",
+    "625",
+    "692",
+    "770",
+    "829"
+   ],
+   "total_income_yoy_pct": 38.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    942,
+    1184,
+    1589,
+    1954,
+    2160
+   ],
+   "net_profit_yearly": [
+    -93,
+    78,
+    216,
+    115,
+    152
+   ],
+   "operating_profit_yearly": [
+    265,
+    337,
+    454,
+    389,
+    384
+   ],
+   "op_margin_yearly_pct": [
+    25.6,
+    26.3,
+    25.1,
+    17.9,
+    15.2
+   ],
+   "revenue_cagr_4y_pct": 23.1,
+   "ttm_net_profit": 238.01,
+   "pe_ttm": 5.98
+  },
+  {
+   "symbol": "CAPITALSFB",
+   "name": "Capital Small Finance Bank Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    256.5,
+    271.9,
+    273.1,
+    288.2,
+    300.8
+   ],
+   "operating_profit": [
+    50.7,
+    51.7,
+    59.8,
+    64.3,
+    64.9
+   ],
+   "net_profit": [
+    34.9,
+    34.4,
+    40.1,
+    41.3,
+    45.6
+   ],
+   "other_income": [
+    23.1,
+    26.5,
+    25.8,
+    26.1,
+    30.1
+   ],
+   "total_income": [
+    279.6,
+    298.4,
+    298.9,
+    314.3,
+    330.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.3,
+   "revenue_qoq_pct": 4.4,
+   "net_profit_yoy_pct": 30.7,
+   "op_margin_pct": [
+    18.1,
+    17.3,
+    20.0,
+    20.5,
+    19.6
+   ],
+   "revenue_text": [
+    "256",
+    "272",
+    "273",
+    "288",
+    "301"
+   ],
+   "net_profit_text": [
+    "35",
+    "34",
+    "40",
+    "41",
+    "46"
+   ],
+   "other_income_text": [
+    "23",
+    "26",
+    "26",
+    "26",
+    "30"
+   ],
+   "total_income_text": [
+    "280",
+    "298",
+    "299",
+    "314",
+    "331"
+   ],
+   "total_income_yoy_pct": 18.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    725,
+    794,
+    908,
+    1049
+   ],
+   "net_profit_yearly": [
+    94,
+    112,
+    132,
+    141
+   ],
+   "operating_profit_yearly": [
+    null,
+    155,
+    185,
+    214
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    18.0,
+    18.6,
+    18.6
+   ],
+   "ttm_net_profit": 161.4,
+   "pe_ttm": 7.45
+  },
+  {
+   "symbol": "FINOPB",
+   "name": "Fino Payments Bank Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    60.1,
+    63.0,
+    64.1,
+    72.2,
+    74.5
+   ],
+   "operating_profit": [
+    21.2,
+    20.6,
+    5.4,
+    -13.7,
+    -20.9
+   ],
+   "net_profit": [
+    15.3,
+    12.2,
+    7.1,
+    -13.7,
+    -20.9
+   ],
+   "other_income": [
+    339.9,
+    331.4,
+    275.9,
+    234.6,
+    259.2
+   ],
+   "total_income": [
+    400.1,
+    394.4,
+    340.0,
+    306.9,
+    333.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.9,
+   "revenue_qoq_pct": 3.1,
+   "net_profit_yoy_pct": -236.2,
+   "op_margin_pct": [
+    5.3,
+    5.2,
+    1.6,
+    -4.5,
+    -6.3
+   ],
+   "revenue_text": [
+    "60",
+    "63",
+    "64",
+    "72",
+    "74"
+   ],
+   "net_profit_text": [
+    "15",
+    "12",
+    "7",
+    "−14",
+    "−21"
+   ],
+   "other_income_text": [
+    "340",
+    "331",
+    "276",
+    "235",
+    "259"
+   ],
+   "total_income_text": [
+    "400",
+    "394",
+    "340",
+    "307",
+    "334"
+   ],
+   "total_income_yoy_pct": -16.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    36,
+    95,
+    150,
+    195,
+    248
+   ],
+   "net_profit_yearly": [
+    43,
+    65,
+    86,
+    93,
+    52
+   ],
+   "operating_profit_yearly": [
+    43,
+    65,
+    87,
+    108,
+    72
+   ],
+   "op_margin_yearly_pct": [
+    4.2,
+    5.3,
+    5.9,
+    5.9,
+    4.5
+   ],
+   "revenue_cagr_4y_pct": 62.5,
+   "ttm_net_profit": -15.27,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Nine listed small finance and payments banks, worth ₹99,624 Cr; AU is nearly three-quarters of that. Combined profit roughly doubled in Jul–Sep 2026 as microfinance losses eased, yet none of the nine stocks is above its 50-day average.",
+     "text": "Companies 9 9 with full data Total market value ₹99,624 Cr Largest 5 hold 94% · 11 Dec 2026 Net profit, Jul–Sep 2026 +104.6% 6 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 7.9× Companies with a profit Median 1-year move −1.8% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profits recovered sharply in Jul–Sep as microfinance losses fell, but the stocks have slid since.",
+     "text": "9 Dec None of the nine stocks is above its 50-day average i . 4 Dec RBI raised the repo rate to 6.00% . RBI Oct–Nov Jul–Sep results: combined net profit +104.6%, revenue +25.6%; Ujjivan, Equitas, Jana and Suryoday all reported large profit increases from low bases. 7 Aug 2025 RBI gave AU Small Finance Bank in-principle approval to become a Universal bank i ; the final licence is pending. RBI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Banks licensed to lend mostly to small borrowers (small finance banks), plus one payments bank that cannot lend.",
+     "text": "A Small finance bank i takes deposits like any bank but must lend mostly to small businesses, farmers and low-income households. Many began as microfinance i lenders and are now adding secured loans (vehicles, housing, business property) to qualify as universal banks i . A Payments bank i such as Fino offers deposits and payments but no loans. Who does what Company What it does AU Small Finance Bank Largest small finance bank; vehicle, housing, business loans; in-principle approval to become a universal bank Ujjivan Small Finance Bank Microfinance, housing and small-business loans Equitas Small Finance Bank Vehicle, small-business and microfinance loans, Tamil Nadu-based Jana Small Finance Bank Jana: secured and microfinance loans ESAF Small Finance Bank Microfinance-led, Kerala-based Utkarsh Small Finance Bank Microfinance-led, Bihar and Uttar Pradesh Suryoday Small Finance Bank Microfinance and vehicle loans Capital Small Finance Bank Small-business and farm loans in Punjab Fino Payments Bank Payments bank (no lending)"
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "They charge high rates to small borrowers and pay more for deposits than big banks; profit depends on how many loans go bad.",
+     "text": "High yields. Loans to small borrowers carry higher rates. Costlier deposits. Smaller brands pay more to attract deposits. Credit costs i . Microfinance losses surged in 2024-26 and cut profits; easing losses explain most of the Jul–Sep 2026 recovery. Shift to secured loans. Lower yields but steadier losses, and needed for a universal-bank licence. Fees. Payments, insurance and third-party products."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "The repo rate is 6% from 4 Dec and bank credit grew 19.3% in the year to October; microfinance stress is the number that matters most here.",
+     "text": "Indicator Latest Period What it means here Doc RBI repo rate 6.00% From 4 Dec 2026 Deposit costs follow with a lag. RBI policy Bank credit growth 19.3% October 2026 System loan demand. Bank credit Microfinance stress Easing Jul–Sep 2026 Seen in lower credit costs in company results. – Sources: RBI; company results."
+    },
+    {
+     "key": "read",
+     "title": "How to read a small finance bank",
+     "lead": "Read credit cost and the share of microfinance before profit; then deposit cost and the share of secured loans. Profits swing with bad loans.",
+     "text": "Check What it tells you Credit cost i How much profit bad loans eat Microfinance share Exposure to the riskiest loans Secured loan share Progress towards a universal-bank licence Cost of deposits Funding disadvantage against big banks Gross NPA and collection efficiency Early signs of stress Median P/B here is 0.85×: most trade below book value, AU (P/B 3.31×) is the exception."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 9 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 34.8% below its high and moved −16.0% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 9 11 Dec 2026 Within 10% of 52-week high 0 of 9 11 Dec 2026 Median from 52-week high −34.8% Latest price Median 3-month move −16.0% Weekly closes Value-weighted 3 months −12.5% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Whether the profit recovery is durable: credit costs fell in Jul–Sep, but none of the stocks is above its 50-day average and rates went up on 4 Dec.",
+     "text": "Supporting recovery Risks to it Microfinance losses easing State microfinance laws (Bihar brought a bill in 2026) can disrupt collections More secured lending Deposit costs rise after the rate hike AU moving towards a universal licence Stocks below trend; investors unconvinced What would answer it: credit costs and collection efficiency in the Oct–Dec results, by 14 Feb 2027."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 9 companies that reported, revenue rose 25.6% and net profit rose 104.6%. Profit grew at 6 of 9; the median company's sales grew 24.4%.",
+     "text": "Companies reported 9 of 9 Jul–Sep 2026 Revenue +25.6% ₹14,580 Cr combined Net profit +104.6% ₹1,733 Cr combined Company Revenue Revenue YoY Net profit Profit YoY AU Small Finance Bank ₹5,612 Cr +24.4% ₹858 Cr +52.9% Ujjivan Small Finance Bank ₹2,153 Cr +28.0% ₹365 Cr +199.9% Equitas Small Finance Bank ₹2,066 Cr +27.7% ₹218 Cr +803.2% Jana Small Finance Bank ₹1,587 Cr +21.6% ₹170 Cr +127.2% ESAF Small Finance Bank ₹1,175 Cr +43.3% ₹160 Cr From a loss Utkarsh Small Finance Bank ₹909 Cr +8.2% ₹−70 Cr Loss Suryoday Small Finance Bank ₹703 Cr +35.2% ₹77 Cr +151.7% Capital Small Finance Bank ₹301 Cr +17.3% ₹46 Cr +30.7% Fino Payments Bank ₹74 Cr +23.9% ₹−21 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 9 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "AU Small Finance Bank is the largest at ₹72,094 Cr, 72% of the group's value; the top five hold 94%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year AU Small Finance Bank Largest small finance bank 72,094 22.9× 14.5% +24.4% +1.9% Ujjivan Small Finance Bank Microfinance, housing and small-business loans 10,149 8.9× 15.3% +28.0% −1.8% Equitas Small Finance Bank Vehicle, small-business and microfinance loans, Tamil Nadu-b 5,469 7.9× 10.8% +27.7% −16.6% Jana Small Finance Bank Jana: secured and microfinance loans 4,183 8.8× 9.7% +21.6% −9.9% ESAF Small Finance Bank Microfinance-led, Kerala-based 2,120 7.9× 13.4% +43.3% +61.9% Utkarsh Small Finance Bank Microfinance-led, Bihar and Uttar Pradesh 1,868 – -24.9% +8.2% −29.9% Suryoday Small Finance Bank Microfinance and vehicle loans 1,500 6.3× 10.7% +35.2% +6.3% Capital Small Finance Bank Small-business and farm loans in Punjab 1,251 7.8× 10.6% +17.3% +3.0% Fino Payments Bank Payments bank (no lending) 988 – -2.0% +23.9% −56.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 9 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 30.4% (+1.47 pts in a year) and domestic institutions 32.3% (+2.64 pts); promoters hold 20.7%.",
+     "text": "Foreign institutions 30.4% +1.47 pts in a year Domestic institutions 32.3% +2.64 pts in a year Promoters 20.7% −0.63 pts in a year Over the year, foreign investors added most at Utkarsh Small Finance Bank (+8.76 pts); cut most at Fino Payments Bank (−2.64 pts); domestic institutions added most at Ujjivan Small Finance Bank (+15.88 pts). Company Promoter Change Foreign Change Domestic Change AU Small Finance Bank 22.67% −0.15 pts 36.06% +1.57 pts 32.83% +0.93 pts Ujjivan Small Finance Bank 0.00% 0.00 pts 18.03% +0.99 pts 36.01% +15.88 pts Equitas Small Finance Bank 0.00% 0.00 pts 15.80% +0.13 pts 52.24% +4.04 pts ESAF Small Finance Bank 63.23% −0.07 pts 0.18% +0.02 pts 3.58% −1.42 pts Utkarsh Small Finance Bank 42.67% −26.25 pts 10.44% +8.76 pts 9.17% +6.78 pts Suryoday Small Finance Bank 22.48% +0.04 pts 4.70% +0.04 pts 5.65% −0.97 pts Capital Small Finance Bank 18.29% −0.46 pts 3.14% +1.88 pts 25.25% −2.72 pts Fino Payments Bank 75.00% 0.00 pts 0.03% −2.64 pts 0.00% −3.35 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 8 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "RBI's small-finance-bank licence rules and the path to a universal licence matter most; state microfinance laws are a newer risk.",
+     "text": "Rule What it does Source SFB licence i 75% priority-sector lending; half of loans under ₹25 lakh. RBI Transition to universal bank Eligible SFBs with five years' track record can apply; AU got in-principle approval on 7 Aug 2025. RBI Microfinance rules RBI limits household repayment burden; some states have passed their own laws. RBI Payments bank i Deposit limit; no lending. RBI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Microfinance losses, deposit costs and state laws are the risks that would show first.",
+     "text": "Risk The number that would show it early Microfinance losses return Credit cost and collection efficiency Deposit costs rise Cost of funds after the 4 Dec rate rise State microfinance laws New state bills and collection data Transition delays RBI licence decisions"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 9 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "4 short answers, each taken from a section above.",
+     "text": "What is a small finance bank? A bank that must lend mostly to small borrowers: 75% to priority sectors, half of loans under ₹25 lakh. Why did their profits jump in Jul–Sep 2026? Losses on microfinance loans fell from very high levels a year earlier. Is AU Small Finance Bank becoming a universal bank? RBI gave in-principle approval on 7 Aug 2025; the final licence is pending. Why do most trade below book value? Investors price in microfinance risk and higher funding costs."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "RBI, in-principle approval to AU Small Finance Bank , 7 Aug 2025 RBI monetary policy, 4 Dec 2026; RBI credit data, October 2026 Company results for Jul–Sep 2026, on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Profits recovered. Combined net profit +104.6% in Jul–Sep 2026. Source: FinLit results data. Driven by lower losses. Microfinance credit costs eased from 2024-26 highs. Source: company results. Stocks below trend. 0 of 9 above their 50-day average. Source: FinLit data. AU nearing a universal licence. In-principle approval since 7 Aug 2025. Source: RBI."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +25.6%, net profit +104.6% on a year earlier, across 9 companies.",
+     "text": "Revenue ₹14,580 Cr +25.6% YoY Net profit ₹1,733 Cr +104.6% YoY Profit grew at 6 of 9 Year on year In a loss 2 of 9 Jul–Sep 2026 FinLit quarterly results data. Figures cover 9 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 9 banks side by side. ROE runs from -24.9% to 15.3%, median 10.7%; median P/B 0.85×.",
+     "text": "Bank Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year AU Small Finance Bank 72,094 22.9× 3.31× 14.5% 0.10% 30.4% +1.9% Ujjivan Small Finance Bank 10,149 8.9× 1.35× 15.3% 0.00% 19.8% −1.8% Equitas Small Finance Bank 5,469 7.9× 0.85× 10.8% 0.00% 16.3% −16.6% Jana Small Finance Bank 4,183 8.8× 0.85× 9.7% 0.00% – −9.9% ESAF Small Finance Bank 2,120 7.9× 1.06× 13.4% 0.00% – +61.9% Utkarsh Small Finance Bank 1,868 – 0.70× -24.9% 0.00% – −29.9% Suryoday Small Finance Bank 1,500 6.3× 0.68× 10.7% 1.06% 22.7% +6.3% Capital Small Finance Bank 1,251 7.8× 0.82× 10.6% 1.82% – +3.0% Fino Payments Bank 988 – 1.27× -2.0% 0.00% – −56.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 9 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 86% of the group's ₹48,899 Cr of annual revenue, against 94% of its market value. AU Small Finance Bank sells the most (38%).",
+     "text": "Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr AU Small Finance Bank 18,636 38.1% 2,641 14.2% 14.5% 30.4% Ujjivan Small Finance Bank 6,931 14.2% 693 10.0% 15.3% 19.8% Equitas Small Finance Bank 6,794 13.9% 103 1.5% 10.8% 16.3% Jana Small Finance Bank 5,353 10.9% 326 6.1% 9.7% – ESAF Small Finance Bank 4,348 8.9% −166 -3.8% 13.4% – Utkarsh Small Finance Bank 3,379 6.9% −1,151 -34.1% -24.9% – Suryoday Small Finance Bank 2,160 4.4% 152 7.0% 10.7% 22.7% Capital Small Finance Bank 1,049 2.1% 141 13.5% 10.6% – Fino Payments Bank 248 0.5% 52 21.1% -2.0% – FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 9 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Banks pointed to lower credit costs and more secured lending.",
+     "text": "Company What management said When AU Small Finance Bank Jul–Sep profit ₹858 Cr (+52.9%); applied for the final universal-bank licence. Results, Oct 2026 Ujjivan Profit rose sharply from a low base as microfinance losses eased. Results, Oct–Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 0.85×, median P/E 7.9×. Lowest P/B: Suryoday Small Finance Bank (0.68×).",
+     "text": "Bank P/B ROE P/E Dividend yield AU Small Finance Bank 3.31× 14.5% 22.9× 0.10% Ujjivan Small Finance Bank 1.35× 15.3% 8.9× 0.00% Equitas Small Finance Bank 0.85× 10.8% 7.9× 0.00% Jana Small Finance Bank 0.85× 9.7% 8.8× 0.00% ESAF Small Finance Bank 1.06× 13.4% 7.9× 0.00% Utkarsh Small Finance Bank 0.70× -24.9% – 0.00% Suryoday Small Finance Bank 0.68× 10.7% 6.3× 1.06% Capital Small Finance Bank 0.82× 10.6% 7.8× 1.82% Fino Payments Bank 1.27× -2.0% – 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 30.4% (+1.47 pts in a year) and domestic institutions 32.3% (+2.64 pts); promoters hold 20.7%.",
+     "text": "Over the year, foreign investors added most at Utkarsh Small Finance Bank (+8.76 pts); cut most at Fino Payments Bank (−2.64 pts); domestic institutions added most at Ujjivan Small Finance Bank (+15.88 pts). Company Promoter Change Foreign Change Domestic Change AU Small Finance Bank 22.67% −0.15 pts 36.06% +1.57 pts 32.83% +0.93 pts Ujjivan Small Finance Bank 0.00% 0.00 pts 18.03% +0.99 pts 36.01% +15.88 pts Equitas Small Finance Bank 0.00% 0.00 pts 15.80% +0.13 pts 52.24% +4.04 pts ESAF Small Finance Bank 63.23% −0.07 pts 0.18% +0.02 pts 3.58% −1.42 pts Utkarsh Small Finance Bank 42.67% −26.25 pts 10.44% +8.76 pts 9.17% +6.78 pts Suryoday Small Finance Bank 22.48% +0.04 pts 4.70% +0.04 pts 5.65% −0.97 pts Capital Small Finance Bank 18.29% −0.46 pts 3.14% +1.88 pts 25.25% −2.72 pts Fino Payments Bank 75.00% 0.00 pts 0.03% −2.64 pts 0.00% −3.35 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 94% of the group's ₹99,624 Cr; AU Small Finance Bank alone holds 72%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year AU Small Finance Bank 72,094 72.4% ₹18,636 Cr Ujjivan Small Finance Bank 10,149 10.2% ₹6,931 Cr Equitas Small Finance Bank 5,469 5.5% ₹6,794 Cr Jana Small Finance Bank 4,183 4.2% ₹5,353 Cr ESAF Small Finance Bank 2,120 2.1% ₹4,348 Cr Utkarsh Small Finance Bank 1,868 1.9% ₹3,379 Cr Suryoday Small Finance Bank 1,500 1.5% ₹2,160 Cr Capital Small Finance Bank 1,251 1.3% ₹1,049 Cr Fino Payments Bank 988 1.0% ₹248 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 9 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −16.0%; over a year −1.8%, against +0.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high AU Small Finance Bank +4.5% −9.6% +1.9% −16.2% Ujjivan Small Finance Bank −14.5% −20.6% −1.8% −29.5% Equitas Small Finance Bank −13.1% −32.9% −16.6% −43.0% Jana Small Finance Bank −7.1% −23.5% −9.9% −34.8% ESAF Small Finance Bank −5.1% +4.1% +61.9% −14.9% Utkarsh Small Finance Bank −13.8% −27.6% −29.9% −36.3% Suryoday Small Finance Bank −2.1% −5.9% +6.3% −35.1% Capital Small Finance Bank −1.3% +0.7% +3.0% −16.2% Fino Payments Bank −6.8% −16.0% −56.6% −56.5% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 9 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "AU Small Finance Bank ₹72,094 Cr Largest small finance bank; vehicle, housing, business loans; in-principle approval to become a universal bank Jul–Sep 2026: revenue ₹5,612 Cr ( +24.4% ), net profit ₹858 Cr ( +52.9% ). P/E 22.9×, ROE 14.5%, debt/equity –, 1 year +1.9% . Open the company report Ujjivan Small Finance Bank ₹10,149 Cr Microfinance, housing and small-business loans Jul–Sep 2026: revenue ₹2,153 Cr ( +28.0% ), net profit ₹365 Cr ( +199.9% ). P/E 8.9×, ROE 15.3%, debt/equity –, 1 year −1.8% . Open the company report Equitas Small Finance Bank ₹5,469 Cr Vehicle, small-business and microfinance loans, Tamil Nadu-based Jul–Sep 2026: revenue ₹2,066 Cr ( +27.7% ), net profit ₹218 Cr ( +803.2% ). P/E 7.9×, ROE 10.8%, debt/equity –, 1 year −16.6% . Open the company report Jana Small Finance Bank ₹4,183 Cr Jana: secured and microfinance loans Jul–Sep 2026: revenue ₹1,587 Cr ( +21.6% ), net profit ₹170 Cr ( +127.2% ). P/E 8.8×, ROE 9.7%, debt/equity –, 1 year −9.9% . Open the company report ESAF Small Finance Bank ₹2,120 Cr Microfinance-led, Kerala-based Jul–Sep 2026: revenue ₹1,175 Cr ( +43.3% ), net profit ₹160 Cr. P/E 7.9×, ROE 13.4%, debt/equity –, 1 year +61.9% . Open the company report Utkarsh Small Finance Bank ₹1,868 Cr Microfinance-led, Bihar and Uttar Pradesh Jul–Sep 2026: revenue ₹909 Cr ( +8.2% ), net profit ₹−70 Cr. P/E –, ROE -24.9%, debt/equity –, 1 year −29.9% . Open the company report Suryoday Small Finance Bank ₹1,500 Cr Microfinance and vehicle loans Jul–Sep 2026: revenue ₹703 Cr ( +35.2% ), net profit ₹77 Cr ( +151.7% ). P/E 6.3×, ROE 10.7%, debt/equity –, 1 year +6.3% . Open the company report Capital Small Finance Bank ₹1,251 Cr Small-business and farm loans in Punjab Jul–Sep 2026: revenue ₹301 Cr ( +17.3% ), net profit ₹46 Cr ( +30.7% ). P/E 7.8×, ROE 10.6%, debt/equity –, 1 year +3.0% . Open the company report Fino Payments Bank ₹988 Cr Payments bank (no lending) Jul–Sep 2026: revenue ₹74 Cr ( +23.9% ), net profit ₹−21 Cr. P/E –, ROE -2.0%, debt/equity –, 1 year −56.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Banks with the most microfinance are most exposed; AU is the least.",
+     "text": "Risk Most exposed Why Microfinance losses ESAF, Utkarsh, Suryoday, Ujjivan Largest microfinance shares Funding cost Smaller SFBs Pay more for deposits Payments-only model Fino No lending income"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Banks Credit costs. Feb 2027 RBI monetary policy · RBI Rates."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "4 short answers, each taken from this page.",
+     "text": "What is a small finance bank? A bank that must lend mostly to small borrowers: 75% to priority sectors, half of loans under ₹25 lakh. Why did their profits jump in Jul–Sep 2026? Losses on microfinance loans fell from very high levels a year earlier. Is AU Small Finance Bank becoming a universal bank? RBI gave in-principle approval on 7 Aug 2025; the final licence is pending. Why do most trade below book value? Investors price in microfinance risk and higher funding costs."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Universal bank A full commercial bank without the small-finance lending limits. Small finance bank A bank licensed to serve small borrowers: at least 75% of loans must go to priority sectors and half of loans must be under ₹25 lakh. Microfinance Small unsecured loans to low-income borrowers, often women in groups. High yields, but losses rise quickly when borrowers take too many loans. Payments bank A bank that can take deposits up to a limit and offer payments and remittances, but cannot lend. Credit cost Provisions and write-offs for bad loans, as a share of loans. It decided small finance banks' profits in the last two years."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 9 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources RBI, in-principle approval to AU Small Finance Bank , 7 Aug 2025 RBI monetary policy, 4 Dec 2026; RBI credit data, October 2026 Company results for Jul–Sep 2026, on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
