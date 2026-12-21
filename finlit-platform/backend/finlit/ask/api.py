@@ -56,6 +56,7 @@ from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's ow
 from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
 from ..learn import tree as learn_tree
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
+from . import notes     # task #866 (FinLit AI B7): never a working note or planning text as an answer
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import cards                # task #767 (plan B3): answer cards without a model
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
@@ -70,6 +71,7 @@ from . import charts as answer_charts   # task #779 (D17): charts from the figur
 from . import facts as member_facts   # task #781 (D18): the facts FinLit AI keeps about the member, in their own words
 from . import actions, clarify     # task #775 (D16): actions from chat (confirmed by the member) and a clarifying question when ambiguous
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
+TOOL_TITLES = {n: t.title for n, t in tools.BY_NAME.items() if getattr(t, "title", None)}   # task #867: written instead of a tool's internal name
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
@@ -292,6 +294,19 @@ async def advice_log(pool, question: str, rule: str, plan: Optional[str], symbol
                                question[:500], rule[:40], (plan or "")[:40] or None, (symbol or "")[:20] or None, (page or "")[:200] or None)
     except Exception as e:      # the table missing on an older database, or a busy pool
         log.warning("ask: the advice refusal was not logged (%s)", type(e).__name__)
+
+
+@router.get("/trace/{tid}")
+async def trace_replay(request: Request, tid: str, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
+    """Task #840 part 2 (D7): an answer replayed on the data it read (administrators only; ask/replay.py)."""
+    from . import replay
+    if not re.fullmatch(r"[0-9a-f]{16}", tid or ""):
+        raise fail(400, "invalid", "Not a trace id.")
+    async with request.app.state.store.pool.acquire() as conn:
+        got = await replay.replay(conn, tid)
+    if got is None:
+        raise fail(404, "not_found", "No kept answer with this id (answers are kept 30 days, and only while the switch is on).")
+    return JSONResponse(got, headers=NO_STORE)
 
 
 @router.get("/advice-refusals")
@@ -627,7 +642,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             log.exception("ask: the growth rewrite failed; the checked figure is added under the first answer")
             r2 = {"text": "", "stop": "failed"}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
-        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+        if r2.get("stop") != "end_turn" or engines.no_answer(r2):     # task #866: a rewrite that is only a working note keeps the first answer
             fixed = text + growth.correction(wrong)
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage}
@@ -679,7 +694,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             r2 = {"text": "", "stop": "failed"}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
         extra = [("read_company_document", {"symbol": sym, "document": k}) for k in sorted(kinds_hit)]
-        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+        if r2.get("stop") != "end_turn" or engines.no_answer(r2):     # task #866: a rewrite that is only a working note keeps the first answer
             fixed = text + disclosed.pointer(hits)
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage, "calls": list(result.get("calls") or []) + extra}
@@ -929,7 +944,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = engines.no_answer(result) or "empty"
                 log.warning("ask: %s for %s ended with no text (stop=%s, output tokens=%s)", kind, body.symbol, result.get("stop"),
                             (result.get("usage") or {}).get("output"))
-        if err is not None or why in ("unfit", "declined", "slow", "empty"):
+            elif engines.no_answer(result) == "working_note":
+                # Task #866: every engine's reply was only a working note, a plan or a timeout message: a dead end, so FinLit's own data answers
+                why = "working_note"
+                log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
+                            len((result.get("text") or "").split()))
+        if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
@@ -945,8 +965,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             state["delivered"] = True
             yield sse("replace", {"text": fb["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(fb["tools"])), "pages": fb["pages"],
-                               "engine": "finlit-data", "fallback": rung, "reason": why or "failed", "counted": False,
-                               **({"check": {"style": "v2" if v2 else "v1", "engine": "finlit-data", "model": None, "kind": None, "stop": "fallback",
+                               "engine": ladder.engine_of(rung), "fallback": rung, "reason": why or "failed", "counted": False,
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": ladder.engine_of(rung), "model": None, "kind": None, "stop": "fallback",
                                              "usage": {}, "fallback": rung, "reason": why}} if checking else {})})
             return
         await gw.aclose()
@@ -970,9 +990,18 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         level = done_.get("level")
         if result["text"]:                   # task #610: web sources as tidy links (no brackets around them, no tracking parameters), for every answer
             linked = shape.plain_words(shape.clean_links(result["text"]))     # task #628: no "supplied excerpts", one "Sources:" line
+            linked = shape.tool_names(linked, TOOL_TITLES)                     # task #867: a tool's title, never its internal name
+            linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
+        if result["text"]:                   # task #866: a plan or a timeout note left in a full answer is cut ("One last web search ...")
+            cleaned, cut_n = notes.cut(result["text"])
+            if cut_n and cleaned:
+                log.info("ask: %d planning or working-note sentences cut from an answer", cut_n)
+                result["text"] = cleaned
+                yield sse("replace", {"text": cleaned})
+                await ladder.count_cut(store.redis, cut_n, checking=checking)
         # Global Desk Part 20 (D121): an answer that read the desk passes the desk's wording checker (profile "desk") or is withheld; one that
         # passes carries D5's fixed label "AI-assisted · not reviewed" (the done event's `label`).
         world_read = world_open and world_ai.used(result["tools"])
@@ -1007,6 +1036,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         fc = await figure_check(store, result, done_, checking)
         if fc and fc.get("replaced"):
             yield sse("replace", {"text": result["text"]})
+        # Task #840 part 2 (D7): with the Console switch "ask_trace" on, what this answer read is kept so it can be replayed on the same data
+        trace = None
+        if not checking and result.get("text") and kind == "question":
+            from . import replay
+            trace = await replay.keep(store, question, result["text"], memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or []),
+                                      result.get("engine") or eng, result.get("model"), fc)
         if checking:                         # a test question: the text and its measures, nothing kept, nothing counted
             state["delivered"] = True
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(result["tools"])), "pages": [],
@@ -1057,7 +1092,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                            "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {}),
                            **({"fallback": rung, "reason": why} if rung else {}), **({"facts": True} if facts_added else {}),
                            **({"label": world_label} if world_label else {}),
-                           **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {})})
+                           **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
+                           **({"trace": trace} if trace else {})})
 
     state = {"delivered": False, "returned": False}
 
@@ -1135,7 +1171,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         await served(store, "fallback", checking)
         yield sse("text", {"text": (note + "\n\n" if note else "") + fb["text"]})
         yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
-                           "pages": fb["pages"], "engine": "finlit-data", "fallback": fb["rung"], "reason": reason, "counted": False,
+                           "pages": fb["pages"], "engine": ladder.engine_of(fb["rung"]), "fallback": fb["rung"], "reason": reason, "counted": False,
                            **({"upgrade": True} if upgrade else {})})
     return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
