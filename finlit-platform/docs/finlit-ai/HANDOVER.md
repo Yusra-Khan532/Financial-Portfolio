@@ -22,6 +22,25 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 21 Dec 2026, 20:10 UTC (01:40 IST 22 Dec): changes since 18:50 (read first)
+
+- **#2043 merged at 19:36 UTC** (main 72e402bc0). It fixes main's red queue test. Main's CI was 9 of 13 green at 20:03; the four backend shards were still running.
+- **Why live is still 905bcbe:** `deploy/aws/auto-deploy.sh` asks CI about at most 12 commits per check: the newest first, then the rest oldest first, re-asking known reds every time. 49 commits sit above live and about 24 of them are old reds, so green 6c8f966 is never reached. In practice the server deploys only when main's HEAD itself is green.
+  - The permanent fix is #2046. It's a server-setup change, so it merges by hand (`mergeone.sh`) only in the 22 Dec quiet gap, 21:30-23:00 IST. A reminder fires at 16:05 UTC 22 Dec.
+- **Merges are paused until live moves.** While the file `PAUSE` exists in the scratchpad, `mergeone.sh` and `mergeknown.sh` refuse to merge (exit 2). A watcher removes it once live's version changes from 905bcbe. A merge before then would put a not-yet-green commit at HEAD and push the deploy back again.
+- **One merge queue now:** `postmerge2.sh` reads `knownqueue.txt` each round and waits quietly while paused. `postmerge.sh` is retired. Order: #2024 #2015 #2038 #2005 #2048 (all [jobs-urgent]), #2032, #2050, then #2018 #1988 #2020 #2027 #2028 #2034 #1885 #1888 #1996 #2037 #2040 #2041 #2042 #2039 #2044 #2045 #2047 #2049.
+- **New PRs:**
+  - #2046: the deploy gate (quiet gap only; deliberately not in `approved.txt`).
+  - #2047: A3-even-2's judgement-line fixes.
+  - #2048: retires the pib-rss source. PIB refuses the reads with 403; the other 22 world-wire sources are unchanged.
+  - #2049: data-even batch 9, so all 20 of its ranks are written.
+  - #2050: the lab_timemachine intermittent test (a minute-window rate limiter).
+  - #2045: B7's launch smoke set, 27/27. Its own failure was fixed in 78a48b2: the topic check now applies only when FinLit holds at least one named company.
+  - #2042: B7's filing links at the page. Its failed jobs were re-run. test_looplag631 is intermittent, and the CI session is fixing it at the cause.
+- **Closed hosts (send no requests, use no workarounds):** acuite.in, India Ratings, pib.gov.in, crisil.com and crisilratings.com (406 at 18:17 UTC), and meity.gov.in (403 at 18:54 UTC). **One refusal by any writer or session closes a host for everyone** until the coordinator clears it. CRISIL figures read before the refusal stay.
+- **Main-fixed tests that `mergeknown.sh` accepts:** test_ci_shards, a3auto_862_kpis, a3auto_862_server (since #2043), and the kpi_chart_890 bank test, but only for PRs that touch no chart, KPI or report code.
+- **After live moves:** check `/api/health`, post on #796, and send the owner the one browser prompt (see the 18:50 section).
+
 ## 21 Dec 2026, 18:50 UTC (00:20 IST): changes since 15:55 (read first)
 
 - **Main's red test is fixed.** The owner merged #2036, the stale timings entry, at about 17:58 UTC.
