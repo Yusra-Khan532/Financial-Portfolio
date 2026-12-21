@@ -976,6 +976,10 @@ untraced figure is removed or the answer held, and each figure carries a "verifi
   fraction (x100), crore as read or from rupees or lakh crore, lakh crore from crore or rupees, a multiple only as read, a plain ratio as read or
   x100 or /100. Only the unit's own scales are tried, so a figure is not found by chance in a large read (240 KB of random numbers: 0 of 41
   random figures found, 25 ms, 2.4 MB at most; with every scale for every figure it was 40 of 41).
+- **A date or a clock time in a read is never a source** (21 Dec 2026): a read's dates and stamps ("2026-12-21T17:13:37.5+00:00", "15:59:02+05:30",
+  "09:15") are set aside before its numbers are read. A company card stamps the time it was read, so an answer's "37.5%" was "found" in a stamp
+  whose seconds read 37.5 and its point was not cut (the CI test of the cut failed now and then, by the clock). The figures beside a date are read
+  as before (`test_a_date_or_a_clock_time_in_a_read_is_never_where_a_figure_is_found`).
 - **What the member sees** (`components/AskFigureCheck.tsx`, under the answer, before "Go deeper"): "12 of 14 figures found in the data FinLit
   read for this answer", opening to each figure with a mark: found, with the FinLit page of the read it was found in (the same page as the
   "Read on FinLit" chips), or "not found in what FinLit read (worked out from those figures, rounded another way, or from the web)". A figure
