@@ -469,12 +469,13 @@ class Refused(Exception):
 
 
 def polite(drf: Any, pause: float = PAUSE_S, sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> Any:
-    """scripts/deep_report_facts.py as the runner may use it: its `get` one call at a time at least `pause` seconds apart, one try (no quick
-    retry), each path read once per run, and after a refusal nothing more; its `fetch_financials` from the batch route only (the companies the
-    batch does not hold keep their blank and its reason: never prepared on demand, never filled from elsewhere). The A3 sessions' script is
-    not changed."""
+    """scripts/deep_report_facts.py as the runner may use it, whichever version the checkout holds: every call to the site (its `get`, which
+    every reader of the script goes through) one at a time at least `pause` seconds apart, one try (no quick retry), each path read once per
+    run, and after a refusal (429 or 403) nothing more; single-company calls off whatever the script's default (`SINGLE_ROUTE`, and every
+    financials entry point: `fetch_financials` and, since A13's #2018, `fetch_financials_all`), so the companies the batch does not hold keep
+    their blank and its reason: never prepared on demand, never filled from elsewhere. The A3 sessions' script is not changed."""
+    import inspect
     raw, cache, state = drf.get, {}, {"last": None, "refused": False}
-    fin = drf.fetch_financials
 
     def get(base: str, path: str, tries: int = 1) -> Any:
         if state["refused"]:
@@ -494,10 +495,21 @@ def polite(drf: Any, pause: float = PAUSE_S, sleep: Callable[[float], None] = ti
         cache[path] = got
         return got
 
-    def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[str, Any]:
-        return fin(base, symbols, [])
+    def batch_only(fin: Callable[..., Any]) -> Callable[..., Any]:
+        off = "single_route" in inspect.signature(fin).parameters
 
-    drf.get, drf.fetch_financials = get, fetch_financials
+        def call(base: str, symbols: List[str], prepare: List[str], *args: Any, **kw: Any) -> Any:
+            if off:
+                kw["single_route"] = False
+            return fin(base, symbols, [], *args, **kw)
+        return call
+
+    drf.get = get
+    if hasattr(drf, "SINGLE_ROUTE"):
+        drf.SINGLE_ROUTE = False
+    for name in ("fetch_financials", "fetch_financials_all"):
+        if callable(getattr(drf, name, None)):
+            setattr(drf, name, batch_only(getattr(drf, name)))
     return drf
 
 
