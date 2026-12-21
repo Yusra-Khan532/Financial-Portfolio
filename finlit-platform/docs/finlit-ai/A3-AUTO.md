@@ -167,6 +167,9 @@ fairly free. So the job can be done there to update the documents, deep reports.
   hold a sentence that ranks or compares companies on it (highest, among, peers, ahead of, median ...), sets it against another company's
   figure of the same KPI, or names more than one company (`deep_writer.own_basis`). Reading it against the company's own past stays allowed.
   Until #1962 merges, the registry carries no flag and every KPI reads as comparable.
+- **Redirected sub-industries (A14 and the coordinator, 21 Dec 2026).** A single-child sub-industry whose page redirects to its industry
+  (tree `canonical`) is never queued, and a report for one is held on the server (`queue.redirected`): it would sit unseen behind the
+  redirect, so the pipeline writes the industry's report instead, from industry-level facts. Seven such subs left the queue (164 docs).
 - **Dated sources (#872's audit check, #1945).** Each linked source in the method says the day its page was read, the fact file's own day
   ("page read 17 Dec 2026"). Checked with #1945's own `faults()` on all 85 fact files with writer-length prose: 0 faults.
 - **The checks.** A KPI is its company's own figure: in a sentence about another company it is held. The attribution check also no longer

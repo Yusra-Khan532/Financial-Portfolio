@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Set
 
-from .. import pack
+from .. import pack, tree
 
 # the order of docs/learn-deep/A3-RANKING.md, kept in the package (the server's image holds no docs/ folder); a test keeps the two the same
 RANKING = Path(__file__).resolve().parents[1] / "data" / "a3_ranking.json"
@@ -42,7 +42,15 @@ def queue(published: Iterable[str] = (), recent: Iterable[str] = (), rows: Optio
     """The docs the pipeline may write next, in rank order, each with why it is in the queue ("new")."""
     rows = ranking() if rows is None else rows
     skip: Set[str] = set(deep if deep is not None else pack.deep_ids()) | set(published) | set(recent)
-    return [dict(r, why="new") for r in rows if r["doc_id"] not in skip and r["status"] != "deep" and not session_holds(r, ranks)]
+    return [dict(r, why="new") for r in rows if r["doc_id"] not in skip and r["status"] != "deep" and not session_holds(r, ranks)
+            and not redirected(r["doc_id"])]
+
+
+def redirected(doc_id: str) -> Optional[str]:
+    """The industry page a single-child sub-industry's page redirects to (tree `canonical`), else None. Its report would sit unseen behind
+    the redirect, so the pipeline writes the industry's report instead, with the facts built at industry level (A14 and the coordinator,
+    21 Dec 2026; tests/test_learn_890_deep_redirect.py guards the deep files)."""
+    return (tree.by_id().get(doc_id) or {}).get("canonical") or None
 
 
 def shadow_ids(written_by_sessions: Iterable[str]) -> List[str]:
@@ -60,6 +68,8 @@ def why_not(doc_id: str, published: Iterable[str] = (), ranks: Dict[str, int] = 
         return "a session's deep report is on main"
     if session_holds(row, ranks):
         return f"rank {row['rank']} ({row['queue']}) is held by an A3 session"
+    if redirected(doc_id):
+        return f"its page redirects to its industry ({redirected(doc_id)}): the industry's report is written instead"
     if doc_id in set(published):
         return "the pipeline's report is published"
     return None

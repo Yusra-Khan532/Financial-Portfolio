@@ -168,3 +168,18 @@ def test_written_prose_keeps_the_quick_view_within_eight_to_twelve_minutes(frac)
     assert 8 <= auto.quick_minutes(AUTOS, doc) <= 12
     paras = [len(re.sub(r"<[^>]+>", " ", p).split()) for s in doc["sections"] for p in re.findall(r"<p>[\s\S]*?</p>", s["body_html"])]
     assert max(paras) <= 75                      # 70 words plus a handle's figure at most
+
+
+def test_a_sub_industry_whose_page_redirects_to_its_industry_is_never_queued_or_published():
+    """A14 and the coordinator (21 Dec 2026; tests/test_learn_890_deep_redirect.py): a single-child sub's page redirects to its industry, so
+    its report would sit unseen; the pipeline writes the industry's report instead."""
+    from finlit.learn import tree
+    subs = [d for d, n in tree.by_id().items() if n.get("canonical")]
+    assert subs
+    q = {r["doc_id"] for r in queue.queue()}
+    assert not q & set(subs)
+    ranked = {r["doc_id"] for r in queue.ranking()}
+    sub = next(d for d in subs if d in ranked and not queue.session_holds(next(r for r in queue.ranking() if r["doc_id"] == d)))
+    assert "redirects to its industry" in queue.why_not(sub)
+    assert queue.redirected(sub) == tree.by_id()[sub]["canonical"]
+    assert queue.redirected(AUTOS) is None
