@@ -1,0 +1,316 @@
+{
+ "doc_id": "A-I-construction-materials--other-construction-materials",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "ual",
+   "name": "UAL Industries Limited",
+   "cin": null,
+   "basic_industry": "Other Construction Materials",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes fibre-cement (ACC) roofing sheets used in low-cost housing, warehouses and factories, and AAC blocks, under the Konark and Koncrete brands; owned by AK Saraf and his family (CareEdge, 29 Dec 2025).",
+   "aliases": [
+    "UAL Industries",
+    "Utkal Asbestos"
+   ],
+   "site": null
+  },
+  {
+   "key": "goldplus",
+   "name": "Gold Plus Glass Industry Limited",
+   "cin": null,
+   "basic_industry": "Other Construction Materials",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes clear float glass at Roorkee and, through its subsidiary Gold Plus Float Glass Private Limited, float and solar glass in Karnataka; ICRA calls it the second-largest float glass maker in India (ICRA, 23 Dec 2025).",
+   "aliases": [
+    "Gold Plus",
+    "Gold Plus Float Glass"
+   ],
+   "site": null
+  },
+  {
+   "key": "fuso",
+   "name": "Fuso Glass India Private Limited",
+   "cin": null,
+   "basic_industry": "Other Construction Materials",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Processes float glass for architectural and industrial uses at three units in Chennai, Hyderabad and Mumbai (CareEdge, 23 Mar 2026).",
+   "aliases": [
+    "Fuso Glass"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "ual",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 623.05,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "In FY25, UAL witnessed y-o-y growth of ~3% in TOI to ₹623.05 crore against ₹602.14 crore in FY24"
+  },
+  {
+   "company": "ual",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 602.14,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "In FY25, UAL witnessed y-o-y growth of ~3% in TOI to ₹623.05 crore against ₹602.14 crore in FY24"
+  },
+  {
+   "company": "ual",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, column March 31, 2025 (A))",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 74.78,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 105.41 74.78 NA"
+  },
+  {
+   "company": "ual",
+   "measure": "operating_margin",
+   "label": "PBILDT margin",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7.96,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "PBILDT margin continues to remain modest at 7.96% in FY25 (8.38% in FY24)"
+  },
+  {
+   "company": "ual",
+   "measure": "sales_volume",
+   "label": "Sales volume of ACC (fibre-cement) sheets",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 445778,
+   "unit": "tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "sales volume of ACC sheets from 4,16,399 MT in FY24 to 4,45,778 MT in FY25"
+  },
+  {
+   "company": "ual",
+   "measure": "capacity",
+   "label": "Fibre-cement roofing sheet capacity",
+   "period": "as of 29 Dec 2025",
+   "period_end": "2025-12-29",
+   "value": 650000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+   "page": 4,
+   "quote": "ACC Sheet/ fibre cement roofing sheets (capacity 650,000 MTPA)"
+  },
+  {
+   "company": "ual",
+   "measure": "revenue",
+   "label": "Total operating income, unaudited",
+   "period": "H1 FY26 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 307.41,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "In H1FY26, the company reported PBILDT of ₹30.21 crore on TOI of ₹307.41 crore."
+  },
+  {
+   "company": "goldplus",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2502.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+   "page": 4,
+   "quote": "Operating income 1,789.2 2,502.6"
+  },
+  {
+   "company": "goldplus",
+   "measure": "revenue",
+   "label": "Operating income, consolidated",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1789.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+   "page": 4,
+   "quote": "Operating income 1,789.2 2,502.6"
+  },
+  {
+   "company": "goldplus",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -187.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+   "page": 4,
+   "quote": "PAT 28.3 (187.9)"
+  },
+  {
+   "company": "goldplus",
+   "measure": "operating_margin",
+   "label": "OPBDIT/OI",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 11.3,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+   "page": 4,
+   "quote": "OPBDIT/OI 15.4% 11.3%"
+  },
+  {
+   "company": "goldplus",
+   "measure": "revenue",
+   "label": "Revenue, eight months (approximate)",
+   "period": "8M FY26 (Apr-Nov 2025)",
+   "period_end": "2025-11-30",
+   "value": 2075,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+   "page": 1,
+   "quote": "In 8M FY2026, the company reported revenues of around Rs. 2,075 crore and an OPBITDA margin of 13.6%"
+  },
+  {
+   "company": "goldplus",
+   "measure": "capacity",
+   "label": "Float glass capacity",
+   "period": "as of 23 Dec 2025",
+   "period_end": "2025-12-23",
+   "value": 2850,
+   "unit": "tonnes a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+   "page": 4,
+   "quote": "present annual production capacity of 2,850 TPD (including 1,600 TPD under GPFGPL) along with 300 TPD capacity of solar glass under GPFGPL"
+  },
+  {
+   "company": "goldplus",
+   "measure": "capacity",
+   "label": "Solar glass capacity",
+   "period": "as of 23 Dec 2025",
+   "period_end": "2025-12-23",
+   "value": 300,
+   "unit": "tonnes a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+   "page": 4,
+   "quote": "present annual production capacity of 2,850 TPD (including 1,600 TPD under GPFGPL) along with 300 TPD capacity of solar glass under GPFGPL"
+  },
+  {
+   "company": "goldplus",
+   "measure": "debt",
+   "label": "Consolidated external debt",
+   "period": "as of 31 Oct 2025",
+   "period_end": "2025-10-31",
+   "value": 2005.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+   "page": 2,
+   "quote": "external debt stood at Rs. 2,005.6 crore as of October 31, 2025"
+  },
+  {
+   "company": "fuso",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 218.91,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 226.90 218.91 246.98"
+  },
+  {
+   "company": "fuso",
+   "measure": "revenue",
+   "label": "Total operating income, unaudited, eleven months",
+   "period": "11M FY26 (Apr 2025-Feb 2026)",
+   "period_end": "2026-02-28",
+   "value": 246.98,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 226.90 218.91 246.98"
+  },
+  {
+   "company": "fuso",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2.45,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 5.21 2.45 NA"
+  },
+  {
+   "company": "fuso",
+   "measure": "operating_margin",
+   "label": "PBILDT margin",
+   "period": "11M FY26 (Apr 2025-Feb 2026)",
+   "period_end": "2026-02-28",
+   "value": 11.68,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+   "page": 1,
+   "quote": "PBILDT) margin improving to 11.68% in 11MFY26, compared to 9.96% in FY25"
+  },
+  {
+   "company": "fuso",
+   "measure": "operating_margin",
+   "label": "PBILDT margin",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 9.96,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+   "page": 1,
+   "quote": "PBILDT) margin improving to 11.68% in 11MFY26, compared to 9.96% in FY25"
+  }
+ ],
+ "totals": []
+}
