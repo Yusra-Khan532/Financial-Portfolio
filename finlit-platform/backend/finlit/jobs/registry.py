@@ -552,7 +552,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # ---------------------------------------------------------------- bulk: one at a time, in this order
         Job("prune", ("prune",), cls="bulk", priority=5, max_runtime_min=30, weight_mb=150, windows=(W("NIGHT", 20),), sla=Sla("hours", 30),
             owns=("disk",), what="old prices and logs out of the database (keeps the disk from filling); never-confirmed accounts after 7 days"),
-        Job("technicals", ("refresh-technicals",), cls="bulk", priority=10, max_runtime_min=75, weight_mb=350, resumable=True, probe="technicals",
+        # weight_mb 100 (was 350): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 84 MB over 20 runs; declared 350, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("technicals", ("refresh-technicals",), cls="bulk", priority=10, max_runtime_min=75, weight_mb=100, resumable=True, probe="technicals",
             windows=(W("AFTER_CLOSE", 0), W("MORNING", 0)), sla=Sla("session", 12), owns=("technicals", "daily_prices"),
             what="technical view of every stored Prism report from fresh Dhan daily candles (resumable, yields to members)"),
         # task #325 (developer file 26, 5.5): the exchange's own daily candles (NSE first, Dhan) for prices, volume and the chart patterns; three years on first
@@ -630,7 +631,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("ingest-flagship", ("ingest", "RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "BHARTIARTL", "HINDUNILVR"), cls="bulk",
             priority=15, max_runtime_min=30, weight_mb=300, windows=(W("NIGHT", 144),), sla=Sla("hours", 400), boot=True, resumable=True,
             what="the ten flagship companies first (first start: visitors see them before the long load)"),
-        Job("ingest", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", f"{max(10.0, ingest_cap - 15):g}"), cls="bulk", priority=20, max_runtime_min=ingest_cap, weight_mb=450,
+        # weight_mb 200 (was 450): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 174 MB over 12 runs; declared 450, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("ingest", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", f"{max(10.0, ingest_cap - 15):g}"), cls="bulk", priority=20, max_runtime_min=ingest_cap, weight_mb=200,
             windows=night_morning, sla=Sla("hours", 26), resumable=True, boot=True, owns=("daily_prices",), prerequisites=("ingest-flagship",),
             what="load or reload every company's statements (resumable; one run is capped so other bulk jobs get their turn)"),
         Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=300, windows=night_morning, sla=Sla("hours", 26), resumable=True,
@@ -674,7 +676,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "revenue estimate x the recent net margin, scored against the latest year held flat, and Theta for quarters) over every company's "
                  "stored financials, by company size; writes the measured ranges and "
                  "accuracy to forecast_calibration in one transaction for GET /api/forecast (finlit/forecast/job.py)"),
-        Job("earnings-calls", ("refresh-earnings-calls",), cls="bulk", priority=44, max_runtime_min=60, weight_mb=250, stall_min=40, windows=(W("NIGHT", 20), W("MORNING", 14)),
+        # weight_mb 180 (was 250): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 159 MB over 12 runs; declared 250, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("earnings-calls", ("refresh-earnings-calls",), cls="bulk", priority=44, max_runtime_min=60, weight_mb=180, stall_min=40, windows=(W("NIGHT", 20), W("MORNING", 14)),
             sla=Sla("hours", 48), resumable=True, catchup=False, max_attempts=3,
             gate=Gate("GEMINI_API_KEY", "Earnings-call summaries are off: GEMINI_API_KEY is empty (docs/EARNINGS-CALLS.md)", kind="set"),
             what="earnings-call summaries: finds the latest transcripts of the largest companies, reads their text and answers ten fixed questions with the language model, quote by quote (bounded per run, free tier)"),
@@ -691,7 +694,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # task #560: FinLit AI's filing history (finlit/dochistory.py). The last of the bulk jobs before the sector job, off-peak only. Each run has a
         # 15-minute share before it steps aside for a job with time to spare (12 Dec 2026: stepping aside for any waiting job left it at 0 files a run);
         # a deploy, or a waiting job that is late, near its promise or in its deadline hours, gets the lane at once
-        Job("doc-history", ("refresh-doc-history", "--max-minutes", "25", "--limit", "300"), cls="bulk", priority=94, max_runtime_min=35, weight_mb=250,
+        # weight_mb 110 (was 250): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 97 MB over 20 runs; declared 250, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("doc-history", ("refresh-doc-history", "--max-minutes", "25", "--limit", "300"), cls="bulk", priority=94, max_runtime_min=35, weight_mb=110,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), time_rule=DOC_HOURS, sla=Sla("hours", 30), resumable=True, catchup=True,
             max_attempts=5, probe="doc-history", min_gap_min=10,
             what="FinLit AI's filing history (task #560): the last 8 quarters of results filings, investor presentations and call transcripts, plus annual "
@@ -935,7 +939,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("mf-flags", ("refresh-mf-flags",), cls="bulk", priority=58, max_runtime_min=30, weight_mb=400, group="funds", windows=night_morning,
             sla=Sla("hours", 30), prerequisites=("mf", "facts", "portfolios"), nightly_inputs=True, gate=FUNDS_GATE, boot=True,
             what="Mutual fund red flags (task #655): each fund's Amber / Red / Watch flags from the stored NAVs, AUM, portfolios and costs, and the 5-year back-test (database only; docs/MF-RED-FLAGS.md)"),
-        Job("fund-checks", ("check-funds",), cls="bulk", priority=59, max_runtime_min=20, weight_mb=300, group="funds", windows=night_morning,
+        # weight_mb 170 (was 300): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 152 MB over 7 runs; declared 300, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("fund-checks", ("check-funds",), cls="bulk", priority=59, max_runtime_min=20, weight_mb=170, group="funds", windows=night_morning,
             sla=Sla("hours", 30), prerequisites=("mf", "facts", "portfolios"), nightly_inputs=True, gate=FUNDS_GATE, boot=True,
             what="Mutual fund and ETF figures checked against their public sources (task #656 F): NAV against AMFI's file, AUM month and value, expense ratio, returns worked out again, ETF price date, premium and index; the admin report (docs/FUND-CHECKS.md)"),
         Job("mf-swot", ("write-mf-swot", "--max-minutes", "20", "--limit", "400"), cls="light", priority=62, max_runtime_min=30, weight_mb=200, group="funds",
@@ -952,7 +957,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("mf-returns", ("fill-mf-returns", "--limit", "400", "--max-minutes", "10"), priority=27, max_runtime_min=14, weight_mb=120, stall_min=10, interval_min=30,
             windows=night_morning, sla=Sla("hours", 30), gate=FUNDS_GATE, prerequisites=("mf",), resumable=True,
             what="1, 3 and 5 year returns of every fund that has none, from the mirror of AMFI's data (held funds first; also run at once when a fund is added)"),
-        Job("backfill-history", ("backfill-history",), cls="bulk", priority=65, max_runtime_min=120, weight_mb=250, windows=night_morning,
+        # weight_mb 170 (was 250): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 147 MB over 11 runs; declared 250, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("backfill-history", ("backfill-history",), cls="bulk", priority=65, max_runtime_min=120, weight_mb=170, windows=night_morning,
             sla=Sla("hours", 192), resumable=True, boot=True, what="weekly closes back to 2004 for the leadership backtest (resumable)"),
         Job("backtest-leadership", ("backtest-leadership",), cls="bulk", priority=70, max_runtime_min=60, weight_mb=250, windows=(W("NIGHT", 24 * 80),),
             day_rule=_first_sunday_of_quarter, sla=Sla("hours", 24 * 100), catchup=False, what="quarterly: has leadership held in each peer group?"),

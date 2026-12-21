@@ -26,3 +26,15 @@ async def test_with_the_live_idle_memory_world_cluster_runs_beside_a_light_job_i
     plan = await sup.plan()
     assert plan.alone is None
     assert sorted(j.name for j in plan.start) == ["world-cluster", "world-news"]
+
+
+def test_the_declared_heavy_jobs_carry_their_measured_weight():
+    """For #881 (21 Dec 2026, /api/jobs/status at 07:57 UTC): every job declared above 1.5x its measured p95 with 5+ runs, except sectors (364 MB on
+    a real-size folder, docs/SECTORS.md) and lab-rsi (287 MB measured on the server on 11 Dec), whose documented peaks a short p95 can miss."""
+    live = {"ingest": (174, 12), "technicals": (84, 20), "fund-checks": (152, 7), "earnings-calls": (159, 12), "doc-history": (97, 20),
+            "backfill-history": (147, 11)}
+    jobs = {x.name: x for x in build_jobs()}
+    for name, (p95, n) in live.items():
+        assert jobs[name].weight_mb == effective_weight(10, [float(p95)] * n).mb, name        # p95 + 10%, the gate's own rounding
+    assert jobs["ingest"].weight_mb < 426                                                     # no longer a run-alone job at the live idle memory
+    assert jobs["sectors"].weight_mb == 450 and jobs["lab-rsi"].weight_mb == 320              # kept: documented higher peaks
