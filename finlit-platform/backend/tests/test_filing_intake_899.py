@@ -36,10 +36,38 @@ def test_complete_means_the_store_holds_what_the_platform_answered_on_full_days(
 def test_the_intake_is_light_every_30_minutes_in_market_hours_on_weekdays_below_quotes():
     jobs = {j.name: j for j in build_jobs()}
     j = jobs["filing-intake"]
-    assert j.cls == "light" and j.weight_mb <= 60 and j.interval_min == 30 and j.interval_market and j.sla == Sla("none")
+    assert j.cls == "light" and j.weight_mb == 130 and j.interval_min == 30 and j.interval_market and j.sla == Sla("none")
     assert j.priority > jobs["quotes"].priority and j.module == jobs["filing-feed-check"].module
     assert j.day_rule(date(2026, 12, 21)) and not j.day_rule(date(2026, 12, 20))      # Monday yes, Sunday no
     assert market_hours(datetime(2026, 12, 21, 10, 46, tzinfo=IST))
+
+
+async def test_in_market_hours_the_intake_waits_for_stale_quotes_and_never_holds_the_run_alone_turn():
+    """At the live idle memory (168 MB) the intake (130 MB) fits on its own, quotes (190 MB) only alone. With quotes stale in market hours the
+    intake, even when it has waited long enough to count as starved, does not start before quotes and never takes the run-alone turn; once
+    quotes has run, it does."""
+    from test_jobs_supervisor import make, settle
+    from test_jobs_quotes_first_market import NOON, _states, quotes
+    jobs = {j.name: j for j in build_jobs()}
+    sup, clock = make([quotes(), jobs["filing-intake"]], free=168)
+    await _states(sup, quotes_ok_min_ago=8 * 60)                           # the open: quotes last ran yesterday; the intake never ran (starved)
+    plan = await sup.plan()
+    assert "filing-intake" in plan.starved and plan.alone == "quotes"
+    assert "quotes needs the memory to itself" in plan.blocked["filing-intake"]
+    started = []
+    for _ in range(40):
+        await settle(sup, clock, 60)
+        for h in sup.runner.handles:
+            if h.job.name not in started:
+                started.append(h.job.name)
+            if h.rc is None and h.job.name == "quotes":
+                h.finish(0)                                               # quotes ends well within the minute
+            elif h.rc is None:
+                h.finish(0)
+        assert sup._alone_claim != "filing-intake"
+        if "filing-intake" in started:
+            break
+    assert started[:2] == ["quotes", "filing-intake"], started
 
 
 def _item(sym, when, link, desc="has informed the Exchange about Investor Presentation"):

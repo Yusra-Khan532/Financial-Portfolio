@@ -797,8 +797,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "every hour 16:00 to 02:00 IST and at 08:00 (/api/jobs/filing-feed)"),
         # for #899 (the coordinator's decision of 21 Dec 2026): Announcements is on FinLit Data since 21 Dec 00:43 IST, but nothing wrote the
         # day's filings into the feed in market hours (the check and filing-day keep out of them), so at 10:46 IST the feed had none of 21 Dec.
-        # Light: one small request to the platform and the database, no file read; lower priority than quotes, never run-alone at its weight.
-        Job("filing-intake", ("filing-intake",), cls="light", priority=30, max_runtime_min=8, weight_mb=60, stall_min=6, interval_min=30,
+        # Light: one small request to the platform and the database, no file read; lower priority than quotes. weight_mb 130: the whole worker
+        # process peaked at 116 MB on a local copy (101 MB of it imports and the database pool) in the heaviest run there is, six days of 3,000
+        # filings each (the day's first run with the backfill), plus 10%; below the 168 MB the container has free with no job running, so it
+        # never runs alone, and inside market hours stale quotes go before it (tests/test_filing_intake_899.py).
+        Job("filing-intake", ("filing-intake",), cls="light", priority=30, max_runtime_min=8, weight_mb=130, stall_min=6, interval_min=30,
             interval_market=True, day_rule=_weekdays, sla=Sla("none"), catchup=False, max_attempts=3,
             what="The day's filings in market hours (for #899): every 30 minutes the FinLit Data platform's announcement list of the day, and each "
                  "filing of a company FinLit lists that the feed lacks written to it (company, time, category, words and exchange link; no file is "
