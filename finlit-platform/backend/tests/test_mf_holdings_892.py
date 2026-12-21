@@ -23,6 +23,7 @@ import re
 import tracemalloc
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -204,7 +205,7 @@ async def test_a_bot_challenge_is_a_refusal_a_missing_file_is_gone_and_other_hos
         with pytest.raises(ValueError, match="not an https exchange address"):
             await f.get(bad)
     await f.aclose()
-    assert all("bseindia.com/" in u and u.startswith("https://www.bseindia.com/") for u, _ in site.seen)
+    assert all(urlsplit(u)[:2] == ("https", "www.bseindia.com") for u, _ in site.seen)
 
 
 async def test_a_redirect_is_followed_only_to_an_exchange_host_and_robots_is_obeyed_there():
