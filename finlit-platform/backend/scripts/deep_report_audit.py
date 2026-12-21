@@ -642,12 +642,12 @@ def bare_counts(doc: Dict[str, Any], facts: Any) -> List[str]:
     if not n:
         return []
     num = re.escape(f"{int(n):,}") + "|" + re.escape(str(int(n)))
-    pat = re.compile(r"(?<![\d,.₹])(?:" + num + r")(?![\d,.])\s+(?:listed\s+)?(?:[a-z&-]+\s+){0,3}?(?:compan(?:y|ies)|banks?|lenders?|makers?|insurers?|exchanges?)\b(?!\s+(?:worth|with|that|whose|in\s+the\s+quarter))", re.I)
+    pat = re.compile(r"(?<![\d,.₹])(?:" + num + r")(?![\d,.])(?!\s+of\b)\s+(?:listed\s+)?(?:[a-z&-]+\s+){0,3}?(?:compan(?:y|ies)|banks?|lenders?|makers?|insurers?|exchanges?)\b(?!\s+(?:worth|with|that|whose|in\s+the\s+quarter))", re.I)
     out = []
     for s in doc["sections"]:
         for part in ("lead", "body_html"):
             h = re.sub(r"<table[\s\S]*?</table>", " ", s.get(part) or "")
-            h = re.sub(r'<span class="lv" data-lv="a:companies:0[^"]*">[^<]*</span>', "LIVE", h)
+            h = re.sub(r'<span class="lv" data-lv="(?!d")[^"]+">[^<]*</span>', "LIVE", h)   # any live figure is live (a live date keeps its text)
             t = text_of(h)
             for sent in re.split(r"(?<=[.;!?])\s", t):
                 for m in pat.finditer(sent):
