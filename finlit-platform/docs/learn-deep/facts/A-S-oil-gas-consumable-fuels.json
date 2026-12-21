@@ -3,7 +3,7 @@
  "industry": "Oil, Gas & Consumable Fuels",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-20T11:49:45+00:00",
+ "fetched_at": "2026-12-21T11:57:04+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -788,10 +788,10 @@
   "listed_twice": [],
   "companies": 67,
   "companies_100cr_plus": 50,
-  "total_value_cr": 3046513,
-  "total_value_text": "30,46,513",
-  "top5_share_pct": 83.0,
-  "top10_share_pct": 94.5,
+  "total_value_cr": 3011916,
+  "total_value_text": "30,11,916",
+  "top5_share_pct": 83.9,
+  "top10_share_pct": 95.6,
   "no_longer_listed": [
    {
     "symbol": "GSPL",
@@ -827,6 +827,12 @@
     "inside": "IOC",
     "why": "Chennai Petroleum is a subsidiary of Indian Oil (51.89%): Indian Oil's consolidated results and its market value include CPCL's.",
     "source": "Indian Oil's Integrated Annual Report 2025-26, 'Our group business portfolio' ('CHENNAI PETROLEUM CORPORATION LTD. (CPCL) Subsidiary (51.89% Holding)'): https://iocl.com/uploads/Integrated-Annual-Report-2025-26/corporate-overview/our-group-business-portfolio.html (read 20 Dec 2026)"
+   },
+   {
+    "leave_out": "AEGISVOPAK",
+    "inside": "AEGISLOG",
+    "why": "Aegis Vopak Terminals is controlled and consolidated by Aegis Logistics (44.71% after its June 2025 listing, management control kept): Aegis Logistics' consolidated results and its market value include Aegis Vopak's.",
+    "source": "Aegis Logistics' Annual Report 2024-25, Directors' Report ('the shareholding of the Company in Aegis Vopak Terminals Limited has been diluted from 50.10% to 44.71% ... The Company will continue to have management control over AVTL and further the accounts of the AVTL will continue to be consolidated with the Company'): https://aegisindia.com/wp-content/uploads/2025/07/Aegis-AR-2024-25_C2C_Final.pdf (read 21 Dec 2026)"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
@@ -840,8 +846,8 @@
   "median_return_1y": 1.7,
   "median_dividend_yield": 0.4,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 14.6,
-  "with_pe_ttm": 31,
+  "median_pe_ttm": 11.3,
+  "with_pe_ttm": 35,
   "rose_1y": 23,
   "fell_1y": 20,
   "with_return_1y": 43,
@@ -876,9 +882,9 @@
      "companies": 24,
      "value_cr": 2053439,
      "value_text": "20,53,439",
-     "share_of_value_pct": 67.4,
-     "median_pe_ttm": 8.9,
-     "with_pe_ttm": 10,
+     "share_of_value_pct": 68.2,
+     "median_pe_ttm": 8.2,
+     "with_pe_ttm": 13,
      "symbols": [
       "RELIANCE",
       "IOC",
@@ -914,11 +920,11 @@
     {
      "label": "Oil",
      "companies": 23,
-     "value_cr": 407302,
-     "value_text": "4,07,302",
-     "share_of_value_pct": 13.4,
-     "median_pe_ttm": 18.0,
-     "with_pe_ttm": 10,
+     "value_cr": 372705,
+     "value_text": "3,72,705",
+     "share_of_value_pct": 12.4,
+     "median_pe_ttm": 17.6,
+     "with_pe_ttm": 11,
      "symbols": [
       "ONGC",
       "OIL",
@@ -944,14 +950,16 @@
       "544463",
       "545020"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "AEGISVOPAK"
+     ]
     },
     {
      "label": "Gas",
      "companies": 12,
      "value_cr": 339962,
      "value_text": "3,39,962",
-     "share_of_value_pct": 11.2,
+     "share_of_value_pct": 11.3,
      "median_pe_ttm": 13.9,
      "with_pe_ttm": 8,
      "symbols": [
@@ -975,7 +983,7 @@
      "companies": 8,
      "value_cr": 245810,
      "value_text": "2,45,810",
-     "share_of_value_pct": 8.1,
+     "share_of_value_pct": 8.2,
      "median_pe_ttm": 53.4,
      "with_pe_ttm": 3,
      "symbols": [
@@ -1004,47 +1012,48 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 19,
+   "companies": 18,
    "revenue": [
-    849379.4,
-    918387.2,
-    967490.6,
-    1091344.4,
-    1095712.6
+    849191.8,
+    918189.7,
+    967247.2,
+    1091110.6,
+    1095441.8
    ],
    "net_profit": [
-    53231.5,
-    61532.5,
-    65515.2,
-    50632.9,
-    85123.2
+    53177.6,
+    61471.0,
+    65446.6,
+    50566.8,
+    85036.6
    ],
    "revenue_text": [
-    "8,49,379",
-    "9,18,387",
-    "9,67,491",
-    "10,91,344",
-    "10,95,713"
+    "8,49,192",
+    "9,18,190",
+    "9,67,247",
+    "10,91,111",
+    "10,95,442"
    ],
    "net_profit_text": [
-    "53,232",
-    "61,532",
-    "65,515",
-    "50,633",
-    "85,123"
+    "53,178",
+    "61,471",
+    "65,447",
+    "50,567",
+    "85,037"
    ],
    "revenue_yoy_pct": 29.0,
    "revenue_qoq_pct": 0.4,
    "net_profit_yoy_pct": 59.9,
-   "net_profit_qoq_pct": 68.1,
+   "net_profit_qoq_pct": 68.2,
    "op_margin_pct": [
     13.5,
     13.5,
     13.1,
     8.6,
-    14.7
+    14.6
    ],
    "left_out": [
+    "AEGISVOPAK",
     "CHENNPETRO",
     "HINDPETRO",
     "MRPL"
@@ -1068,7 +1077,7 @@
     "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
    }
   },
-  "quarter_profit_grew": 14,
+  "quarter_profit_grew": 13,
   "quarter_profit_fell": 5,
   "quarter_in_loss": 1
  },
@@ -1109,7 +1118,7 @@
    "pe_ttm": 20.53,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 55.3
+   "share_of_value_pct": 56.0
   },
   {
    "symbol": "ONGC",
@@ -1147,7 +1156,7 @@
    "pe_ttm": 5.53,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 9.0
+   "share_of_value_pct": 9.1
   },
   {
    "symbol": "COALINDIA",
@@ -1185,7 +1194,7 @@
    "pe_ttm": 7.15,
    "pe_stored_vs_ttm_pct": -1.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 7.8
+   "share_of_value_pct": 7.9
   },
   {
    "symbol": "IOC",
@@ -1223,7 +1232,7 @@
    "pe_ttm": 4.27,
    "pe_stored_vs_ttm_pct": 2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 6.6
+   "share_of_value_pct": 6.7
   },
   {
    "symbol": "BPCL",
@@ -1261,7 +1270,7 @@
    "pe_ttm": 8.16,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.2
+   "share_of_value_pct": 4.3
   },
   {
    "symbol": "GAIL",
@@ -1299,7 +1308,7 @@
    "pe_ttm": 9.69,
    "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.0
+   "share_of_value_pct": 4.1
   },
   {
    "symbol": "HINDPETRO",
@@ -1527,7 +1536,7 @@
    "pe_ttm": 122.34,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.1
+   "share_of_value_pct": null
   },
   {
    "symbol": "MRPL",
@@ -2110,10 +2119,15 @@
    "cls_industry": "Petroleum Products",
    "nse_industry": "Petroleum Products",
    "basic_industry": "Lubricants",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 669.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.05,
+   "pe_stored_vs_ttm_pct": 1.5,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2214,10 +2228,15 @@
    "cls_industry": "Petroleum Products",
    "nse_industry": "Petroleum Products",
    "basic_industry": "Lubricants",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 440.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.34,
+   "pe_stored_vs_ttm_pct": 1.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2247,10 +2266,15 @@
    "cls_industry": "Petroleum Products",
    "nse_industry": "Petroleum Products",
    "basic_industry": "Lubricants",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 228.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.11,
+   "pe_stored_vs_ttm_pct": -1.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2465,10 +2489,15 @@
    "cls_industry": "Oil",
    "nse_industry": "Oil",
    "basic_industry": "Oil Storage & Transportation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 63.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.75,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
