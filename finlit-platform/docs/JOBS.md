@@ -318,7 +318,8 @@ Every active admin gets an in-app notification (the bell, link `/console`), at m
 ### Reading `GET /api/jobs/status` (public, read-only, no secrets, no addresses)
 
 ```
-healthy        true only if: supervisor alive (heartbeat under 5 min), database readable, nothing overdue, no refused key, canary not failing, no stale dataset
+healthy        true only if: supervisor alive (heartbeat under 5 min), database readable, nothing overdue, no refused key, canary not failing, no stale dataset,
+               stored reports at or above their minimums (storedCoverage)
 healthNote     the reasons when false
 overdue        jobs past 1.5 x SLA            failing  jobs with 3+ failures in a row
 supervisor     { alive, heartbeatAgeSeconds, running: [...], dbOk, startedAt }
@@ -328,6 +329,12 @@ jobs[]         per job: state idle|due|waiting|running|held|disabled, reason, la
 disabledByConfig  jobs switched off by an env variable, with the fix (never "overdue")
 data / dataFresh  the freshness table of section 5       canary  the section 6 result
 resultsDelayed true when a results job is late            system  diskPercent, databaseMb
+storedCoverage of the first 1,000 and 2,500 companies in the store's order (index members first, then market cap: the set the nightly refresh
+               loads and the prune keeps), how many have their report and financials stored: tops[] {top, companies, reports, stored, pct, minPct, ok},
+               missing {count, largest: the 20 largest without one}, lenders {afterInterest, pending} (non-bank lenders on the #1845 basis, top 2,500
+               and all), at, ageHours, old (over 48 h). Measured in the database (finlit/stored_coverage.py) after every ingest-all and prune run, or
+               now with `python -m finlit.worker stored-coverage`. Below COVERAGE_MIN_TOP1000_PCT (98) or COVERAGE_MIN_TOP2500_PCT (95), healthy is false
+               and the Data health banner names the shortfall and the largest missing (21 Dec 2026: 484 of the top 2,500 had gone unseen).
 jobs[].lastFailure  the newest failed/killed/timed-out run of 7 days: at, status, cause, causeText, system (true: not the job's fault), reason (scrubbed), peakMb
 jobs[].stops24h     {cause: count} over 24 h        stops24h  the same for all jobs, with `system` (stops the jobs did not cause)
 jobs[].cpuMin24h / cpuMin7d  CPU minutes (one CPU) of the job's runs that finished in 24 h / 7 days, from counts.cpuS; null: no run with a reading yet
