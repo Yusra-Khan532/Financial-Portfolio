@@ -46,6 +46,16 @@ INDEX: Dict[str, Tuple[str, str]] = {
     "A-S-consumer-durables": ("NIFCONDUR", "Nifty Consumer Durables"),
     "A-M-energy": ("NIFENE", "Nifty Energy"),
     "A-M-commodities": ("NIFCOM", "Nifty Commodities"),
+    # launch check, 21 Dec 2026: the deep reports added since (A3 batches 3 to 8) whose NSE index holds the group's own companies; a mixed index
+    # (Nifty Auto for 2/3 wheelers alone, Nifty Financial Services ex-Bank for NBFCs) is not this group's history and stays out
+    "A-B-financial-services--banks--private-sector-bank": ("NIFPRIBAN", "Nifty Private Bank"),
+    "A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals": ("NIFPHA", "Nifty Pharma"),
+    "A-I-consumer-durables--consumer-durables": ("NIFCONDUR", "Nifty Consumer Durables"),
+    "A-I-financial-services--capital-markets": ("NIFCAPMAR", "Nifty Capital Markets"),
+    "A-M-healthcare": ("NIFHEAIND", "Nifty Healthcare"),
+    "A-S-financial-services": ("NIFFINSER", "Nifty Financial Services"),
+    "A-S-media-entertainment-publication": ("NIFMED", "Nifty Media"),
+    "A-S-realty": ("NIFREA", "Nifty Realty"),
 }
 
 
