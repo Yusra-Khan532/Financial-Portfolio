@@ -179,7 +179,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 173 | odd | `A-B-services--commercial-services-supplies--trading-distributors` | Trading & Distributors | sub | 212 | 59,488 | deep |
 | 174 | even | `A-B-capital-goods--industrial-products--electrodes-refractories` | Electrodes & Refractories | sub | 15 | 58,674 |  |
 | 175 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products` | Other Agricultural Products | sub | 86 | 54,990 | deep |
-| 176 | even | `A-I-healthcare--healthcare-equipment-supplies` | Healthcare Equipment & Supplies | industry | 28 | 54,943 |  |
+| 176 | even | `A-I-healthcare--healthcare-equipment-supplies` | Healthcare Equipment & Supplies | industry | 28 | 54,943 | deep |
 | 177 | odd | `A-B-financial-services--capital-markets--financial-products-distributor` | Financial Products Distributor | sub | 5 | 54,604 | deep |
 | 178 | even | `A-B-healthcare--healthcare-equipment-supplies--medical-equipment-supplies` | Medical Equipment & Supplies | sub | 26 | 53,976 |  |
 | 179 | odd | `A-B-services--transport-services--shipping` | Shipping | sub | 14 | 52,548 | deep |
