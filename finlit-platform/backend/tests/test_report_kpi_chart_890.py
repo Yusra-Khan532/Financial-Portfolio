@@ -78,14 +78,17 @@ async def test_the_bank_report_carries_the_gross_npa_trend_with_its_filing_links
     figs = {"as_of": raw["as_of"], "source": figures.SOURCE, "group": figures.group_of(raw["companies"]), "companies": figures.companies_of(raw["companies"])}
     top = [s for s, _ in sorted(((s, c.get("share_of_value_pct") or -1) for s, c in figs["companies"].items()), key=lambda t: -t[1])[:3]]
     async with pool.acquire() as conn:
-        had = {r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE symbol = ANY($1::text[])", top)}
+        # Another file in the same CI shard may have classified these banks otherwise and left the rows (test_portfolio_page_api stores HDFCBANK,
+        # ICICIBANK and SBIN as industry "Financial Services"; seen 21 Dec 2026 when the shards were rebalanced): the test sets the Banks rows it
+        # needs and puts back whatever was there, so it reads the same with any neighbours.
+        had = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT * FROM company_classification WHERE symbol = ANY($1::text[])", top)}
         try:
             await conn.execute("INSERT INTO doc_figures (doc_id, industry, as_of, figures) VALUES ($1, 'Banks', $2, $3::jsonb) "
                                "ON CONFLICT (doc_id) DO UPDATE SET figures = EXCLUDED.figures", BANKS, date.fromisoformat(raw["as_of"]), json.dumps(figs))
             for sym in top:
-                if sym not in had:
-                    await conn.execute("INSERT INTO company_classification (symbol, macro_sector, sector, industry, basic_industry, rule_version) "
-                                       "VALUES ($1, 'Financial Services', 'Financial Services', 'Banks', 'Private Sector Bank', 1)", sym)
+                await conn.execute("DELETE FROM company_classification WHERE symbol = $1", sym)
+                await conn.execute("INSERT INTO company_classification (symbol, macro_sector, sector, industry, basic_industry, rule_version) "
+                                   "VALUES ($1, 'Financial Services', 'Financial Services', 'Banks', 'Private Sector Bank', 1)", sym)
                 for i, end in enumerate((date(2026, 9, 30), date(2026, 6, 30), date(2026, 3, 31))):
                     await conn.execute("INSERT INTO kpi_rule_values (symbol, kpi, period, period_end, value, unit, link, kind, filed, page, quote, reader) "
                                        "VALUES ($1, 'gnpa', $2, $3, $4, '%', $5, 'Results filing', $6, 9, 'Gross NPA (%) 1.2', 'test-a14-890')",
@@ -101,7 +104,11 @@ async def test_the_bank_report_carries_the_gross_npa_trend_with_its_filing_links
                     "direct": await charts.for_doc(conn, None, tree.by_id()[BANKS])}
         finally:        # other tests count the KPI rows and the banks: leave the tables as they were
             await conn.execute("DELETE FROM kpi_rule_values WHERE reader = 'test-a14-890'")
-            await conn.execute("DELETE FROM company_classification WHERE symbol = ANY($1::text[])", [s_ for s_ in top if s_ not in had])
+            await conn.execute("DELETE FROM company_classification WHERE symbol = ANY($1::text[])", top)
+            for row in had.values():                                       # the rows that were there before, exactly as they were
+                cols = list(row)
+                await conn.execute(f"INSERT INTO company_classification ({', '.join(cols)}) "   # nosec B608 - the table's own column names
+                                   f"VALUES ({', '.join(f'${i + 1}' for i in range(len(cols)))})", *row.values())
             await conn.execute("DELETE FROM doc_figures WHERE doc_id = $1", BANKS)
     bs = next((s for s in gold["sections"] if s["key"] == "bs"), None)
     assert bs, f"the bank report has no balance-sheet section: {[s['key'] for s in gold['sections']]}"
