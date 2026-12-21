@@ -135,7 +135,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 129 | odd | `A-B-metals-mining--minerals-mining--industrial-minerals` | Industrial Minerals | sub | 15 | 1,84,698 || deep |
 | 130 | even | `A-I-metals-mining--minerals-mining` | Minerals & Mining | industry | 15 | 1,84,698 |  |
 | 131 | odd | `A-B-chemicals--fertilizers-agrochemicals--fertilizers` | Fertilizers | sub | 28 | 1,82,260 || deep |
-| 132 | even | `A-B-consumer-durables--consumer-durables--consumer-electronics` | Consumer Electronics | sub | 24 | 1,67,534 |  |
+| 132 | even | `A-B-consumer-durables--consumer-durables--consumer-electronics` | Consumer Electronics | sub | 24 | 1,67,534 | deep |
 | 133 | odd | `A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier` | LPG/CNG/PNG/LN G Supplier | sub | 9 | 1,65,847 || deep |
 | 134 | even | `A-B-chemicals--chemicals-petrochemicals--commodity-chemicals` | Commodity Chemicals | sub | 73 | 1,64,898 |  |
 | 135 | odd | `A-B-automobile-and-auto-components--auto-components--tyres-rubber-products` | Tyres & Rubber Products | sub | 19 | 1,61,133 || deep |
