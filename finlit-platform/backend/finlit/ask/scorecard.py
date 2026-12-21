@@ -493,15 +493,25 @@ async def _check_figures(conn) -> Optional[Dict[str, Any]]:
                             "AND coalesce(qset, 'fixed') IN ('fixed', 'bank', 'iris') ORDER BY id DESC LIMIT 1")
     if not r:
         return None
-    rows = await conn.fetch("SELECT checks FROM ask_check_answers WHERE run_id = $1", r["id"])
-    fig = cited = 0
-    for a in rows:
-        c = json.loads(a["checks"]) if isinstance(a["checks"], str) else (a["checks"] or {})
-        m = ((c or {}).get("fixed") or {}).get("measures") or {}
-        fig += int(m.get("figures") or 0)
-        cited += int(m.get("citedFigures") or 0)
+    rows = await conn.fetch("SELECT answer FROM ask_check_answers WHERE run_id = $1", r["id"])
+    fig, cited = check_marks([a["answer"] for a in rows])
     return {"id": r["id"], "qset": r["qset"] or "fixed", "day": r["finished_at"].date().isoformat() if r["finished_at"] else None,
             "figures": fig, "cited": cited}
+
+
+def check_marks(answers: Sequence[Optional[str]]) -> Tuple[int, int]:
+    """(lines with a figure, those with a source mark) over an answer check's answers, counted from the answers' own text by the rule that counts
+    the live answers (ask/shape.py measure()). The 21 Dec 2026 fix (task #762, B4): the bank and Iris sets keep the bank checker's measures
+    (ask/bankcheck.py measures(): "cited" is one yes or no for the whole answer, no "citedFigures"), so reading "citedFigures" from the stored
+    checks counted every figure line of those runs as unmarked ("663 of 663", Iris run of 19 Dec). Pure: tested."""
+    from .shape import measure
+    fig = cited = 0
+    for text in answers:
+        if text:
+            m = measure(text)
+            fig += m["figures"]
+            cited += m["citedFigures"]
+    return fig, cited
 
 
 async def _correct_runs(conn) -> Dict[str, Optional[Dict[str, Any]]]:

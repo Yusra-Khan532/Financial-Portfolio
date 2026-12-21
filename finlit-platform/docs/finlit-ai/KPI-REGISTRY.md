@@ -28,7 +28,8 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
   the industry key is the one `kpis.INDUSTRY` uses (banks).
 - `/api/kpi-registry/company/{symbol}` gives `company.kpis[<kpi id>]`, five quarters, newest first. A filed cell:
   `{id, kpi, label, quarter, periodEnd, period, periodKind: quarter, value, valueText ("1.24%"), unit (% | cr), basis (standalone | consolidated;
-  annualised | not annualised), source (rules | filing), status: filed, checked: true, updatedAt, document: {kind, filed, page, link, title}, quote}`.
+  annualised | not annualised), source (rules | filing), status: filed, checked: true, updatedAt, document: {kind, filed, page, link, title}, quote,
+  src}` where `src` is A14's figure-source shape (docs/finlit-ai/SOURCES.md): {doc, url, page, date, kind}, checked by `learn/sources.check`.
   A blank cell: `{kpi, label, quarter, periodEnd, value: null, status: not_filed, reason, why, document?}`.
 - `id` is `rules:<kpi_rule_values.id>` or `filing:<company_kpis.id>`, stable while the row stands.
 - Every value kept is checked: a rule value is the line copied from its page; a model value passed task #763's check (quote and figure on the
@@ -46,7 +47,8 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | task #763 reader |
 | Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | task #763 reader |
 | Insurance | Insurance; Life Insurance, General Insurance | life: solvency, expense_ratio, persistency_13m, persistency_61m, conservation; general: solvency, expense_ratio, combined_ratio, net_retention, net_commission, ronw (each KPI says which insurer it is for; others show `not_applicable`) | rules (IRDAI's results format, `kpireg/insurance_results.py`) |
+| Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
 
-Next, one pull request each with its coverage measured: NBFC/HFC, Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
+Next, one pull request each with its coverage measured: Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
 Airlines, Hotels, Retail.
