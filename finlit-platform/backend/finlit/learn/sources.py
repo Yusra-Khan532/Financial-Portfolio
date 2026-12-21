@@ -104,14 +104,15 @@ def matched(cell_src: Any, doc_link: Optional[str], doc_src: Any = None) -> Opti
     """The source a figure may carry when its record holds both its own src and the document it is printed in (A13's KPI cells, #1975; the
     acceptance rule of A3-auto and the coordinator, 21 Dec 2026). Without a document link: the src checked. Without a src: the document's
     (`doc_src`, else nothing). With both: the src when its file is the document's file and both pass check(); otherwise the document's
-    own source (`doc_src`, else the src pointed at the document's link), checked, so a stale src never points away from the document and a
-    document that fails check() leaves the figure unmarked (A3-auto's spec, 21 Dec 2026)."""
+    own source (`doc_src`, with the document's page and date), checked, so a stale src never points away from the document; with no
+    `doc_src`, or one that fails check(), the figure is unmarked (A3-auto's spec, 21 Dec 2026)."""
     c = check(cell_src) if cell_src else None
     if not doc_link:
         return c
     if not cell_src:
         return check(doc_src) if doc_src else None
-    d = check(doc_src) if doc_src else check(dict(cell_src, url=doc_link) if isinstance(cell_src, dict) else None)
-    if c and d and _file(c["url"]) == _file(d["url"]):
+    doc_ok = check({"doc": "document", "date": "2000-01-01", "url": doc_link}) is not None     # the document's link alone passes the check
+    if c and doc_ok and _file(c["url"]) == _file(doc_link):
         return c
-    return d
+    # otherwise the document's own source: its page and date, never the stale src's, which describe another file; none given, unmarked
+    return check(doc_src) if doc_src else None

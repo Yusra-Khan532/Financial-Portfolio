@@ -352,7 +352,7 @@ class Registry:
                                     f"{nm}'s {v.get('label') or kid}, {v.get('period') or 'latest quarter'}, as printed in its {kind.lower()}"
                                     + (f" ({v['basis']})" if v.get("basis") else ""), "level"))
                 # the figure's source must be the document it is printed in (sources.matched: the cell's own src, A13 #1975, only when its file
-                # is the document's file and both pass the check; otherwise unmarked, never linked to another page)
+                # is the document's file and both pass the check; otherwise the document's own source, checked)
                 h.src = sources.matched(v.get("src"), d.get("link"), kpi_src(nm, v))
                 if kid in own:
                     h.alone = True

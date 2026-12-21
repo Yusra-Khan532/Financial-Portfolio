@@ -54,11 +54,13 @@ def test_a_kpi_cell_whose_src_names_another_file_than_its_document_links_to_its_
     t = _table([("AAA", [1.2, 1.3, 1.4, 1.5, 1.6]), ("BBB", [2.0, 2.1, 2.2, 2.3, 2.4])])
     for r in t["companies"]:
         for c in r["kpis"]["gnpa"]:
-            c["document"] = {"link": c["src"]["url"] if r["symbol"] == "AAA" else "https://www.bseindia.com/x/elsewhere.pdf"}
+            c["document"] = ({"link": c["src"]["url"], "page": 7, "filed": "2026-10-20", "kind": "Results filing"} if r["symbol"] == "AAA" else
+                             {"link": "https://www.bseindia.com/x/elsewhere.pdf", "page": 3, "filed": "2026-10-21", "kind": "Results filing"})
     c, _ = charts.kpi_chart(t, KR.BANKS.kpis[2], ["AAA", "BBB"], "Banks")
     assert [s["name"] for s in c["series"]] == ["Aaa Bank", "Bbb Bank"]                    # both lines drawn
+    assert "2026-10-21" in str(c["links"][1]) or "21 Oct 2026" in c["links"][1]["label"]   # and the document's own date
     assert [l["href"] for l in c["links"]] == [PDF.format("AAA2026-09-30") + "#page=7",     # its src is its document
-                                               "https://www.bseindia.com/x/elsewhere.pdf#page=7"]   # the stale src gives way to the document
+                                               "https://www.bseindia.com/x/elsewhere.pdf#page=3"]   # the document's page, never the stale src's 7
 
 
 def test_kpi_chart_without_three_filed_quarters_says_why_and_without_a_registry_draws_nothing():

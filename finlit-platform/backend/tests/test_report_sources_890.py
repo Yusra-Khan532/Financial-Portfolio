@@ -61,9 +61,10 @@ def test_matched_links_a_record_only_to_its_own_document():
     other = "https://www.bseindia.com/xml-data/corpfiling/AttachLive/other.pdf"
     assert sources.matched(SRC, SRC["url"])["url"] == SRC["url"]                            # same file: the cell's src
     assert sources.matched(SRC, SRC["url"] + "#page=9")["page"] == 5                        # the page fragment is not the file
-    assert sources.matched(SRC, other)["url"] == other                                      # another file: the document, never the stale src
+    assert sources.matched(SRC, other) is None                                              # another file, the document undated: unmarked
+    assert sources.matched(SRC, other, dict(SRC, url=other, page=2))["page"] == 2           # the document's own source: its page, not the src's
     assert sources.matched(SRC, "http://insecure.example/x.pdf") is None                    # the document fails the check: unmarked
-    assert sources.matched(dict(SRC, url="http://insecure.example/x.pdf"), SRC["url"])["url"] == SRC["url"]   # the cell's src fails: the document
+    assert sources.matched(dict(SRC, url="http://insecure.example/x.pdf"), SRC["url"], dict(SRC))["url"] == SRC["url"]   # src fails: the document
     assert sources.matched(SRC, None)["url"] == SRC["url"]                                  # no document given: the src, checked
     assert sources.matched(None, SRC["url"], dict(SRC)) == sources.check(SRC)               # no src: the document's
     assert sources.matched(None, SRC["url"]) is None
