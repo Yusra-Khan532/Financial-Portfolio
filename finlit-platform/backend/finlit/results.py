@@ -36,6 +36,7 @@ from .auth.entitlements import has
 from .auth.routes import NO_STORE, fail
 from .auth.service import current
 from .calendars import SOURCE_RESULTS, parse_date
+from .normalize.duplicates import guard_quarterly_pl
 from .screener.compute import quarter_block
 from .screener.data import get_table
 from .normalize.sanity import NEGATIVE_NOTE, NOT_MEANINGFUL, negative   # task #789
@@ -386,14 +387,15 @@ async def _op_histories(conn, pairs: List[Tuple[str, str]]) -> Dict[Tuple[str, s
     stale = [k for k in pairs if k in stamps and (k not in _ops or _ops[k][0] != stamps[k])]
     if stale:
         for r in await conn.fetch(
-                "SELECT symbol, statement, body::jsonb #> '{quarterly,pl,periodEnds}' AS ends, body::jsonb #> '{quarterly,pl,rows,operating_profit}' AS op FROM snapshots "
+                "SELECT symbol, statement, body::jsonb #> '{quarterly,pl}' AS q FROM snapshots "
                 "WHERE section = 'financials' AND symbol = ANY($1::text[])", sorted({s for s, _ in stale})):
             k = (r["symbol"], r["statement"])
             if k not in stale:
                 continue
             try:
-                ends = json.loads(r["ends"]) if isinstance(r["ends"], str) else r["ends"]
-                op = json.loads(r["op"]) if isinstance(r["op"], str) else r["op"]
+                # task #907: the whole quarterly table is read so a quarter copying an earlier one is blanked before any growth is worked out
+                q = guard_quarterly_pl((json.loads(r["q"]) if isinstance(r["q"], str) else r["q"]) or {})
+                ends, op = q.get("periodEnds"), (q.get("rows") or {}).get("operating_profit")
                 _ops[k] = (stamps[k], {"ends": ends, "op": op} if isinstance(ends, list) and isinstance(op, list) else None)
             except (ValueError, TypeError):
                 _ops[k] = (stamps[k], None)
@@ -488,7 +490,7 @@ async def _build(store, e: date, decls: Dict[str, Decl], today: date) -> Entry:
                 if (r["symbol"], r["statement"]) not in wanted:
                     continue
                 try:
-                    qpl = ((json.loads(r["body"]).get("quarterly") or {}).get("pl")) or {}
+                    qpl = guard_quarterly_pl(((json.loads(r["body"]).get("quarterly") or {}).get("pl")) or {})   # task #907
                     ends = [x for x in (qpl.get("periodEnds") or []) if x]
                     blk = quarter_block(qpl, e)
                     metrics[r["symbol"]] = {k: _f(v) for k, v in blk.items()}
