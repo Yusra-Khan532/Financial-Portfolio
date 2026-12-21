@@ -126,10 +126,3 @@ def test_the_groups_own_count_is_live_or_dated():
     assert not flagged("<p>FinLit counts 40 listed banks.</p>")                                           # not the group's count
     assert not flagged("<table><tr><td>41 companies</td></tr></table>")                                   # tables are fixed rows
     assert any("task #834" in w for w in A.faults(_doc("<p>The 41 companies earned more.</p>"), facts)[1])   # a warning, for now
-
-
-def test_a_rights_entitlement_is_never_counted_as_a_company():
-    from finlit.learn import measures
-    rows = [{"symbol": "SHIVAM", "market_cap": 300.0}, {"symbol": "SHIVAM-RE1", "market_cap": 276.6}, {"symbol": "SUN-RE"}, {"symbol": "RELTD-RE"},
-            {"symbol": "REDINGTON"}, {"symbol": "PURE"}]
-    assert [r["symbol"] for r in measures.once(rows)] == ["SHIVAM", "REDINGTON", "PURE"]

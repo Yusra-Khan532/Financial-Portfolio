@@ -15,8 +15,6 @@ inside another's consolidated results. One place, read by the fact builder (scri
 """
 from __future__ import annotations
 
-import re
-
 from typing import Any, Dict, Iterable, List
 
 # ---------------------------------------------------------------------------------------------------------------------------- 1. the measures
@@ -283,16 +281,10 @@ def listed_twice(rows: Iterable[Dict[str, Any]]) -> Dict[str, str]:
     return out
 
 
-# Task #834 (data-even's universe read of 21 Dec 2026): a rights entitlement trades for a few weeks under its own symbol (RELTD-RE, SUN-RE,
-# SHIVAM-RE1); it is a right to buy the company's shares, not another company, so it is never counted as one
-RIGHTS_ENTITLEMENT = re.compile(r"-RE\d*$", re.I)
-
-
 def once(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """The rows with each company once (listed_twice's left-out symbols dropped), no listing that no longer trades (GONE) and no rights
-    entitlement (task #834)."""
+    """The rows with each company once (listed_twice's left-out symbols dropped), and no listing that no longer trades (GONE)."""
     drop = set(listed_twice(rows)) | {e["symbol"] for e in GONE}
-    return [r for r in rows if r.get("symbol") not in drop and not RIGHTS_ENTITLEMENT.search(str(r.get("symbol") or ""))]
+    return [r for r in rows if r.get("symbol") not in drop]
 
 
 def counted(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
