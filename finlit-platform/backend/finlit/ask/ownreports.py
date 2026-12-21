@@ -39,6 +39,65 @@ INDUSTRIES: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((doc_id, name, re.co
      r"\b(?:pharma(?:ceuticals?)?(?: (?:companies|sector|industry|stocks|exporters|makers))?|drug ?makers?|generics? makers?|biotech)\b"),
 ))
 
+# 21 Dec 2026 (the owner's signed-in check: "Why did textile profits jump?" leaned on press with FinLit's Textiles doc unread): every other
+# industry with a FinLit Learn doc, by the words people use for it. Its doc is read before the model for a question about the industry that names
+# no company (the doc's sections and the parts of its report that answer it); the combined-figure card stays the five deep reports'.
+WIDE: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((doc_id, name, re.compile(p, re.I)) for doc_id, name, p in (
+    ("A-I-textiles--textiles-apparels", "Textiles & Apparels",
+     r"\b(?:textiles?|apparels?|garments?|yarns?|spinning mills?|denim|readymade garments?|home textiles?)\b"),
+    ("A-I-chemicals--chemicals-petrochemicals", "Chemicals & Petrochemicals",
+     r"\b(?:chemicals? (?:companies|sector|industry|makers|stocks|exporters)|speciality chemicals?|specialty chemicals?|petrochemicals?)\b"),
+    ("A-I-chemicals--fertilizers-agrochemicals", "Fertilizers & Agrochemicals", r"\b(?:fertili[sz]ers?|agro ?chemicals?|crop protection)\b"),
+    ("A-I-metals-mining--ferrous-metals", "Ferrous Metals",
+     r"\b(?:steel(?: (?:companies|sector|industry|makers|producers|mills|prices|stocks|demand|output))?|steelmakers?|ferrous metals?)\b"),
+    ("A-I-metals-mining--non-ferrous-metals", "Non - Ferrous Metals", r"\b(?:alumin(?:i)?um|copper|zinc|non[- ]ferrous(?: metals?)?)\b"),
+    ("A-I-realty--realty", "Realty", r"\b(?:real estate|realty|property developers?|housing developers?|home sales)\b"),
+    ("A-I-power--power", "Power",
+     r"\b(?:power (?:sector|companies|utilities|stocks|producers|generation|demand)|electricity (?:demand|generation|utilities)|discoms?|"
+     r"thermal power|power plants?)\b"),
+    ("A-I-telecommunication--telecom-services", "Telecom - Services",
+     r"\b(?:telecom(?: (?:sector|companies|operators|industry|stocks|tariffs?))?|telcos?|mobile operators?|arpu)\b"),
+    ("A-I-financial-services--insurance", "Insurance",
+     r"\b(?:insurers?|insurance (?:companies|sector|industry|stocks)|life insurers?|general insurers?)\b"),
+    ("A-I-financial-services--finance", "Finance",
+     r"\b(?:nbfcs?|non[- ]bank(?:ing)? (?:lenders?|finance companies)|housing finance companies|hfcs?|microfinance(?: lenders?)?)\b"),
+    ("A-I-oil-gas-consumable-fuels--petroleum-products", "Petroleum Products",
+     r"\b(?:oil marketing companies|omcs?|refiners?|refining margins?|petroleum products|fuel retailers?)\b"),
+    ("A-I-oil-gas-consumable-fuels--gas", "Gas", r"\b(?:city gas(?: distribution)?|cgd|gas distribution|gas utilities)\b"),
+    ("A-I-consumer-durables--consumer-durables", "Consumer Durables", r"\b(?:consumer durables?|white goods|appliance makers?)\b"),
+    ("A-I-healthcare--healthcare-services", "Healthcare Services",
+     r"\b(?:hospitals?(?: (?:companies|sector|chains|stocks))?|hospital chains?|healthcare services|diagnostics? (?:companies|chains|labs))\b"),
+    ("A-I-capital-goods--aerospace-defense", "Aerospace & Defense",
+     r"\b(?:defen[cs]e (?:companies|sector|stocks|manufacturers|psus?|makers|orders)|aerospace)\b"),
+    ("A-I-consumer-services--retailing", "Retailing", r"\b(?:retailers?|retail(?:ing)? (?:sector|companies|chains|stocks)|quick commerce)\b"),
+    ("A-I-forest-materials--paper-forest-jute-products", "Paper, Forest & Jute Products", r"\b(?:paper (?:mills?|companies|industry|makers)|jute)\b"),
+    ("A-I-capital-goods--electrical-equipment", "Electrical Equipment", r"\b(?:electrical equipment|power equipment|transformer makers?)\b"),
+    ("A-I-fast-moving-consumer-goods--beverages", "Beverages", r"\b(?:beverages?|liquor|alcobev|breweries|brewers)\b"),
+    ("A-I-fast-moving-consumer-goods--cigarettes-tobacco-products", "Cigarettes & Tobacco Products", r"\b(?:cigarettes?|tobacco)\b"),
+    ("A-I-services--transport-services", "Transport Services",
+     r"\b(?:airlines?|aviation (?:sector|industry|companies)|logistics (?:companies|sector|industry)|shipping (?:companies|lines))\b"),
+))
+# What a question about an industry with no company named asks of it (why, how it is doing, its figures): its doc is read first.
+SECTOR_ASK = re.compile(r"\b(?:why|what drove|driv\w*|reasons?|behind|jump\w*|surg\w*|soar\w*|fell|fall\w*|drop\w*|declin\w*|ris(?:e|es|ing|en)|rose|"
+                        r"slump\w*|outlook|trends?|doing|perform\w*|demand|margins?|profits?|earnings|sales|revenues?|growth|exports?|imports?|"
+                        r"prices?|capacity|orders?|state of|happening|how (?:is|are|was|were|has|have|did|do|does))\b", re.I)
+
+
+# The industry word used for the group ("banks", "bank profits", "the steel sector"), not inside one company's name ("HDFC Bank", "Tata Steel").
+GROUP_NEXT = re.compile(r"\s+(?:sector|industry|industries|companies|firms|stocks|shares|players|names|makers|producers|profits?|margins?|sales|"
+                        r"revenues?|earnings|lending|credit|deposits|exports?|imports?|volumes?|demand|prices?|output|capacity|orders?|mills?)\b", re.I)
+
+
+def as_group(question: str, rx: re.Pattern) -> bool:
+    """The industry's word is used for the group: plural, or followed by a group or measure word. Pure: tested."""
+    q = " ".join((question or "").split())
+    for m in rx.finditer(q):
+        w = m.group(0)
+        if w.lower().endswith("s") or " " in w.strip() or GROUP_NEXT.match(q, m.end()):
+            return True
+    return False
+
+
 # A combined figure of the industry, not one company's.
 SUM = re.compile(r"\b(?:combined|total|together|aggregate|overall|collective(?:ly)?|sum(?:med)?|altogether|all (?:the )?(?:listed )?\w+ (?:together|combined)|"
                  r"(?:industry|sector)(?:'s|-wide| wide| as a whole))\b", re.I)
@@ -75,7 +134,9 @@ COMPANY_HINT = re.compile(r"\b(?:ltd|limited|inc)\b", re.I)
 NOTE = ("FinLit's own report first (task #868): the question is about {name}. FinLit's Learn doc on it was read before you started (read_finlit_page, "
         "{slug}): its sections, the parts of its Full report that answer the question and its KPI table from the companies' filings. Take the "
         "industry's combined figures, its peer tables and its KPI rows from there, citing the doc, the section and the as-of date, and say which "
-        "companies a sum covers. Search the web only for what that doc does not hold, and say so.")
+        "companies a sum covers. For a figure or a reason, the companies' own filings and FinLit's results data come before press reports; search "
+        "the web only for what that doc and the filings do not hold, name each such source, and never write about what could not be checked in "
+        "the first person.")
 
 
 def industry_of(question: str) -> Optional[Tuple[str, str]]:
@@ -83,6 +144,13 @@ def industry_of(question: str) -> Optional[Tuple[str, str]]:
     q = " ".join((question or "").split())
     hits = [(d, n) for d, n, rx in INDUSTRIES if rx.search(q)]
     return hits[0] if len(hits) == 1 else None
+
+
+def any_industry_of(question: str) -> Optional[Tuple[str, str]]:
+    """(doc_id, name) of the one industry with a Learn doc the question names, deep report or not, else None (none, or two). Pure: tested."""
+    q = " ".join((question or "").split())
+    hits = {(d, n) for d, n, rx in INDUSTRIES + WIDE if rx.search(q)}
+    return hits.pop() if len(hits) == 1 else None
 
 
 def measures_asked(question: str) -> List[str]:
@@ -123,9 +191,18 @@ def members() -> Dict[str, str]:
 def wants_report(question: str, named: Sequence[str] = ()) -> Optional[Tuple[str, str]]:
     """(doc_id, name) when a question about one deep-report industry asks a combined figure, a peer table or one of its KPIs: its Learn doc is read
     before the model. A question naming companies but no industry ("TCS and HCLTech's revenue by geography") counts when it asks a KPI and every
-    company it names is in the same report. Pure over the packaged reports: tested."""
+    company it names is in the same report. 21 Dec 2026: any industry with a Learn doc (WIDE), and a "why" or "how is it doing" question about an
+    industry with no company named, read its doc first too. Pure over the packaged reports: tested."""
     q = " ".join((question or "").split())
+    one = any_industry_of(q)                # exactly one industry named, deep report or not
+    rx_of = {d: rx for d, _, rx in INDUSTRIES + WIDE}
+    wide = one if one is not None and as_group(q, rx_of[one[0]]) else None
+    if not named and not COMPANY_HINT.search(q) and wide is not None and wide[0] not in {d for d, _, _ in INDUSTRIES} \
+            and (SECTOR_ASK.search(q) or SUM.search(q) or PEER.search(q) or KPI.search(q)):
+        return wide                        # 21 Dec 2026: an industry without a deep report, asked about with no company named
     ind = industry_of(q)
+    if ind is not None and one == ind and not named and not COMPANY_HINT.search(q) and as_group(q, rx_of[ind[0]]) and SECTOR_ASK.search(q):
+        return ind                         # 21 Dec 2026: "why did bank profits jump?" reads the Banks report first too
     known = {members().get(str(s).upper()) for s in named if s} - {None, ""}
     if len(known) > 1 or (ind is not None and known and ind[0] not in known):
         return None                        # companies of two industries ("TCS and HDFC Bank"): no one report answers it
@@ -217,5 +294,5 @@ def preread(question: str, slugs: Dict[str, str], named: Sequence[str] = ()) -> 
 
 def slugs_of(tree_slugs: Dict[str, Dict[str, Any]]) -> Dict[str, str]:
     """doc_id -> address of the deep-report industries, from the Learn tree (learn/tree.by_slug()). Pure: tested."""
-    ids = {d for d, _, _ in INDUSTRIES}
+    ids = {d for d, _, _ in INDUSTRIES + WIDE}
     return {v["doc_id"]: k for k, v in tree_slugs.items() if v.get("doc_id") in ids and not v.get("canonical")}

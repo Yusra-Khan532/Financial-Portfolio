@@ -72,7 +72,15 @@ def test_the_card_prints_filed_values_with_their_document_page_and_date():
     assert len([x for x in lines if x.startswith("- CASA ratio,")]) == KC.MOST
     assert lines[-1].startswith("- What it measures: Current and savings account deposits") and lines[-1].endswith("[FinLit KPI registry: CASA ratio]")
     assert all(x.endswith("]") for x in lines[1:]) and "0.0" not in c["text"]
-    assert c["kind"] == "kpi" and c["shared"] is False and c["pages"] == [{"to": "/stocks/ZZABANK", "label": "ZZABANK company report"}]
+    from finlit.ask.figcheck import filing_id
+    assert c["kind"] == "kpi" and c["shared"] is False
+    assert c["pages"] == [{"to": "/stocks/ZZABANK", "label": "ZZABANK company report"},                 # the document opens its filing page,
+                          {"to": f"/filing/{filing_id('https://x/d.pdf')}/12?f=34.1", "label": "Investor presentation p.12 (Q2 FY27)"}]   # figure marked
+
+
+def test_a_value_without_its_page_gets_no_document_link():
+    cell = _cell("Q2 FY27", 34.1, "34.1%", page=None)
+    assert KC.doc_links({"kpis": {"casa": [cell]}}, ["casa"]) == []
 
 
 def test_no_filed_value_gives_no_card():
