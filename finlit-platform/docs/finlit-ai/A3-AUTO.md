@@ -49,7 +49,7 @@ A small open model on a free machine's CPU writes fluent sentences but can drift
 
 ### 1. The queue
 Docs not yet deep, in `A3-RANKING.md` order, then rewrites flagged by C1 (a doc whose figures moved) and C2 (a filing-day line). Never a doc a
-session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`), and any rank with an open pull request or a branch from
+session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`; even moved to 78 on 21 Dec, 06:00 UTC, when data-even took ranks 58 to 72 and the spares 74 to 78; then to 226, every even rank, at 07:30 UTC, split between data-even, A3-even-2 and A12b, so the pipeline writes no even rank unless the coordinator frees one), and any rank with an open pull request or a branch from
 the last day. The queue reads `A3-RANKING.md`, the deep files on main and the open A3 branches named on #796 before it takes a doc.
 
 ### 2. Facts on the server
@@ -201,6 +201,37 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 - Hooks for the upgrade layers (UPGRADE-PLAN.md, the coordinator 15:08 UTC): each aspect is its own slot or code block, so a new aspect
   (#871, #872) or a per-company KPI table (#887) arrives as a new section block, not a rewrite; charts, Key highlights and filing-page links
   (#890) attach to the code-filled blocks, and figures carry document and page wherever the fact file gives them (the KPI table already does).
+
+## The upgrade layers in the pipeline's reports (UPGRADE-PLAN.md L3 with L1a and L4, 21 Dec 2026)
+- **The Industry KPI registry (L1a, task #887).** When a fact file carries the registry's table (`kpis.table`, built by
+  `scripts/deep_report_facts.py` through `kpireg/report.fact_block`, #1897), the balance-sheet section gets the registry's own tables
+  (`kpireg/report.wide_table` and `trend_table`): every company of the group, one column a KPI for the newest quarter, then each KPI the
+  companies must print by the regulator's format (else the first ones), at most five, over five quarters. Each figure links to its filing on
+  the exchange with its document, page and date; each blank is a dash that says why, never 0.00. This replaces the older list capped at 40
+  rows; a fact file without the table keeps the older list. Five-quarter tables are drawn only for KPIs with at least one filed figure; with
+  nothing filed yet, the one table gives each blank's reason, there is no writer slot, and the KPI aspect is recorded as no data with that
+  reason, never as covered. Checked on A13's refreshed fact files (#1961, 21 Dec 2026): Banks 10 of 2,050 cells filed and public sector banks
+  10 of 600 (six tables each, ten KPI figures linked to their filing page), private sector banks, Insurance and Life Insurance none yet (one
+  table each); all five build with 0 untraced figures, the KPI evidence found by the audit and the Quick view at 10 minutes.
+- **One block per aspect.** The KPI aspect is its own block with its own writer slot (`bs.kpis`, aspect `kpis`), so a new industry's KPIs
+  arrive as rows of the same block, never a rewrite.
+- **KPI handles with their sources (L4, task #890).** Each filed KPI is a handle `k.<SYMBOL>.<kpi>`, written as the filing prints it, and every
+  handle with a source is wrapped by `learn/sources.mark`: a link to the document's page (`url#page=N`), else its name and date as text; a
+  source that would mislead (not https, a research site, no day) leaves the figure unmarked. The KPI's source is the registry's document
+  (`handles.kpi_src`), or the fact file's own `src` once the fact builder attaches one to each figure (A13).
+- **KPIs on each company's own basis (#1962, the coordinator, 21 Dec 2026).** A KPI the registry marks `comparableAcrossCompanies` false (NIM,
+  PCR, credit cost: each company prints it on its own base) is a handle marked `alone`, its meaning says so, and the runner and the server
+  hold a sentence that ranks or compares companies on it (highest, among, peers, ahead of, median ...), sets it against another company's
+  figure of the same KPI, or names more than one company (`deep_writer.own_basis`). Reading it against the company's own past stays allowed.
+  Until #1962 merges, the registry carries no flag and every KPI reads as comparable.
+- **Redirected sub-industries (A14 and the coordinator, 21 Dec 2026).** A single-child sub-industry whose page redirects to its industry
+  (tree `canonical`) is never queued, and a report for one is held on the server (`queue.redirected`): it would sit unseen behind the
+  redirect, so the pipeline writes the industry's report instead, from industry-level facts. Seven such subs left the queue (164 docs; 95 once every even rank went to the hand writers).
+- **Dated sources (#872's audit check, #1945).** Each linked source in the method says the day its page was read, the fact file's own day
+  ("page read 17 Dec 2026"). Checked with #1945's own `faults()` on all 85 fact files with writer-length prose: 0 faults.
+- **The checks.** A KPI is its company's own figure: in a sentence about another company it is held. The attribution check also no longer
+  counts a name inside a handle's id (`{{c.HDFCBANK.pe}}`) as the sentence naming that company; before, another bank's sentence could carry
+  HDFC Bank's figure unheld (a test shows the old code missed it).
 
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.

@@ -17,6 +17,11 @@ Three kinds of sentence:
   NARRATION  the model telling its own steps in the past ("I found ...", "I searched ...", "I couldn't find ..."). Kept in a full answer (it may
              carry a figure), but not counted as substance when judging whether a reply is only a note.
   substance  everything else.
+
+A CORRECTION counts as a NOTE (the owner's signed-in check of 21 Dec 2026): a sentence or heading about an earlier answer, a draft or a page
+correction ("My earlier answer cited this remark as p.5; the correct page is p.6.", "1. Why the earlier answer changes", "My earlier answer named
+RBL without establishing it was the highest; that was incorrect."). The member reads one finished answer and never saw a draft, so it is cut;
+the rewrite passes are also told so (CLEAN_REWRITE, ask/api.py).
 """
 from __future__ import annotations
 
@@ -46,6 +51,17 @@ NARRATION = re.compile(_LEAD + r"(?:i|i've|i have|i had|i was|we|we've)\s+(?:als
                        r"could(?:n't| not) (?:find|get|retrieve|access|open|load|locate)|was(?:n't| not) able to|been unable|unable to|"
                        r"still need|need(?:ed)? to)\b", re.I)
 # FinLit's own lines that can stand under any answer (ask/service.py markers): never substance, never a note.
+CORRECTION = re.compile(
+    r"\b(?:my|our)\s+(?:earlier|previous|prior|first|original|initial)\s+(?:answer|reply|response)s?\b"
+    r"|\b(?:the|this|that)\s+(?:earlier|previous|prior|first|original|initial)\s+answers?\b"
+    r"|\b(?:my|our)\s+(?:earlier\s+|previous\s+|first\s+)?draft\b"
+    r"|\b(?:i|we)\s+(?:earlier|previously|initially)\s+(?:said|stated|cited|named|gave|wrote|quoted|answered|reported)\b"
+    r"|\b(?:i|we)\s+(?:was|were|had been)\s+(?:wrong|incorrect|mistaken)\b"
+    r"|\bthe\s+correct\s+(?:page|figure|citation|source)\s+is\b|^\W*(?:correction|erratum)\s*:", re.I)
+# The rewrite passes (ask/api.py: the summary stance, growth and "not disclosed" checks) end their request with this, so the rewrite reads as
+# one finished answer (task #866, the owner's check of 21 Dec 2026).
+CLEAN_REWRITE = ("\n\nThe member never saw the first answer: write one finished answer as if it were the first. Never mention an earlier answer, "
+                 "a draft, a correction, a corrected page or that anything was checked again.")
 OWN = ("(cut short; ask for the rest)", "(incomplete: FinLit AI ran out of time", "(stopped early: FinLit AI could not finish")
 SPLIT = re.compile(r"(?<=[.!?…])\s+(?=\S)")
 MIN_WORDS = 12          # a reply with less substance than this (or MIN_WORDS_NO_FIGURE words and no figure) is only a note
@@ -60,6 +76,8 @@ def kind(sentence: str) -> str:
     if PLAN.search(s) or ONE_MORE.search(s) or STATUS.search(s):
         return "note"
     if TIMEOUT.search(s) and TOOLISH.search(s):
+        return "note"
+    if CORRECTION.search(s):
         return "note"
     if NARRATION.search(s):
         return "narration"
