@@ -131,10 +131,10 @@ smaller base beat it, and what is being missed? Measured answer:
 - [ ] L1a registry: Banks pilot (#887, was #870)
 - [ ] L1a registry: the other 16 industries (#887)
 - [ ] L1 ownership and flows per industry; alternate data in industry reports; guidance vs actual (#888)
-- [ ] L2 new aspects (#871)
+- [x] L2 new aspects (#871): the aspect list as data and the eight new aspects merged (PR #1953, 21 Dec). Measured 21 Dec 22:4x UTC: 94 of 193 deep reports at standard 2; A3-odd upgrades its remaining odd ranks 1-143 in batches of 12 (the four lender reports with #858)
 - [ ] L3 one handle per aspect (#862 step c/f)
 - [ ] L4 charts, highlights, filing links, what-changed (#890): step a charts merged (PR #1908, 20 Dec); b (#1909), c filing links (#1913) in CI; d, e next
-- [ ] L5 audit checks (#872)
+- [x] L5 audit checks (#872): every fault of the 20 Dec member run is a check (PR #1945, 21 Dec), plus the bare-count warning (#1980). Measured 21 Dec: the audit passes on all 397 report views (test_learn_777)
 - [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889). #868 own reports first merged (PR #1898); #867 point 1 merged (PR #1893)
 - [ ] Every "after the bigger server" item has a current-server route, measured (#898)
 - [ ] Targets table re-measured on 4 Jan 2027
