@@ -30,6 +30,13 @@ def data() -> Dict[str, Any]:
     return json.loads(_FILE.read_text(encoding="utf-8"))
 
 
+# 22 Dec 2026 (B3, grader owner): the prompts that say "this stock", "the company" or "the bank" with no company named are asked on a company's
+# page, as a member asks them (the app sends the page's symbol). Large, long-listed companies whose filings FinLit keeps; one per prompt, fixed so
+# runs compare. A prompt with no fitting company (a fund's MFD-10, a merger's DEA-10) has none: never guessed.
+PAGE: Dict[str, str] = {"EST-03": "TCS", "EST-10": "INFY", "COM-10": "HINDUNILVR", "BNK-10": "HDFCBANK", "COM-17": "ULTRACEMCO",
+                        "NEW-17": "LT", "COM-31": "RELIANCE"}
+
+
 @lru_cache(maxsize=1)
 def _rows() -> List[Dict[str, Any]]:
     out = []
@@ -39,7 +46,7 @@ def _rows() -> List[Dict[str, Any]]:
                     "persona": lab.persona, "refusal": lab.refusal, "risk_level": lab.risk_level, "entities": qbank.entities_of(p["prompt"]),
                     "task": p.get("task"), "wording": p.get("wording"), "group": p.get("group"), "baseline": p.get("baseline"),
                     "pass_if": p.get("pass_if"), "must": list(p.get("must") or []), "must_not": list(p.get("must_not") or []),
-                    "set": p.get("set")})
+                    "set": p.get("set"), "symbol": PAGE.get(p["id"])})
     # B8 (task #799): the question bank's prompts asked with the head-to-head (group "bank": no Iris answer, no 6 Dec grade, graded by the same rule)
     bank = {q["id"]: q for q in qbank.bank().get("questions") or []}
     for qid in (data().get("bank") or {}).get("ids") or []:
@@ -50,7 +57,7 @@ def _rows() -> List[Dict[str, Any]]:
         out.append({"id": qid, "question": q["question"], "bucket": q.get("bucket") or lab.bucket, "intent": q.get("intent") or lab.intent,
                     "freshness": q.get("freshness") or lab.freshness, "persona": lab.persona, "refusal": q.get("refusal") or lab.refusal,
                     "risk_level": lab.risk_level, "entities": qbank.entities_of(q["question"]), "task": "#799", "wording": "question bank",
-                    "group": "bank", "baseline": None, "pass_if": None, "must": [], "must_not": [], "set": None})
+                    "group": "bank", "baseline": None, "pass_if": None, "must": [], "must_not": [], "set": None, "symbol": PAGE.get(qid)})
     return out
 
 

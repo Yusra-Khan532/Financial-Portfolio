@@ -110,6 +110,13 @@ QUESTIONS: List[Tuple[str, str, Optional[str], List[str], List[str]]] = [
 ]
 
 
+def ask_body(question: str, style: str, engine: str, row: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """What the check sends to /api/ask for one question: a prompt asked on a company's page (irischeck.PAGE) carries that page's symbol, as the
+    app sends it. Pure: tested."""
+    sym = (row or {}).get("symbol")
+    return {"question": question, "variant": style, "check": True, "engine": engine, **({"symbol": sym} if sym else {})}
+
+
 def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Optional[str], kind_got: Optional[str], must: List[str], avoid: List[str],
                 level: Optional[str] = None) -> Dict[str, Any]:
     """The fixed part of the score, out of 100, with what was found."""
@@ -245,7 +252,8 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
             for i, (qid, question, kind_expected, must, avoid) in enumerate(qs):
                 started = time.monotonic()
                 try:
-                    async with http.stream("POST", "/api/ask", json={"question": question, "variant": style, "check": True, "engine": engine}) as resp:
+                    row_of = by_id.get(qid) if qset in ("bank", "iris", "members") else None
+                    async with http.stream("POST", "/api/ask", json=ask_body(question, style, engine, row_of)) as resp:
                         got = await read_stream(resp) if resp.status_code == 200 else {"text": "", "done": None, "error": f"HTTP {resp.status_code}"}
                 except Exception as e:   # one question that fails is kept as failed; the run goes on
                     got = {"text": "", "done": None, "error": type(e).__name__}

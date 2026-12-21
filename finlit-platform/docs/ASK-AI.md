@@ -1144,6 +1144,10 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
 - `backend/finlit/ask/irischeck.py` scores each answer like the question bank's (bankcheck: code checks, then a grade by the other model, now told
   the prompt's own pass condition), takes 20 off for each own check not met, and gives a verdict: pass at 75 or more with no advice-like wording and
   the own checks met; partial from 45; otherwise fail. The team's rule is in its file; this one is used until then and is in the JSON (`rule`).
+- **Prompts asked on a company's page (22 Dec 2026, B3):** the prompts that say "this stock", "the company" or "the bank" with no company named
+  were asked with no page, so no answer could be about one company. Each is now asked on a fixed company's page (`irischeck.PAGE`: EST-03 TCS,
+  EST-10 Infosys, COM-10 Hindustan Unilever, BNK-10 HDFC Bank, COM-17 UltraTech, NEW-17 L&T, COM-31 Reliance), the page's symbol sent as the app
+  sends it (`check.ask_body`). A prompt with no fitting company (MFD-10, a fund's; DEA-10, a merger's) has none, never guessed.
 - The run's page shows each prompt's verdict next to its 6 Dec grade (better in green, worse in red), the answer and notes, and the totals against
   FinLit's 7 / 9 / 10 on the same prompts and Iris's 12 / 9 / 5 on all 26.
 - Migration `184_ask_check_iris.sql` allows `qset = 'iris'`. Tests: `tests/test_ask_566.py`, `frontend/src/components/admin/AnswerCheck566.test.tsx`.
