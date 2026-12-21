@@ -144,9 +144,13 @@ async def test_the_kept_board_follows_the_ttl_the_day_and_the_discovery_job(app,
     await _client_get(app, "/api/discovery/board")
     assert len(calls) == 1                                            # inside the ttl: a hit
     clock.t += 2                                                      # past it, inside the stale window: served at once, ONE rebuild behind
+    stale_before = CACHE.stale_hits
     await _client_get(app, "/api/discovery/board")
-    for _ in range(20):
-        await asyncio.sleep(0)
+    assert CACHE.stale_hits == stale_before + 1                        # served from the kept answer, not built while the visitor waited
+    # wait for that background rebuild itself (task #864: 20 event-loop turns were not always enough for its database read under load)
+    pending = list(CACHE._refreshing.values())
+    if pending:
+        await asyncio.wait_for(asyncio.gather(*pending), timeout=10)
     assert len(calls) == 2
     clock.t += 600 + 1800 + 1                                         # past both: built while the visitor waits
     await _client_get(app, "/api/discovery/board")

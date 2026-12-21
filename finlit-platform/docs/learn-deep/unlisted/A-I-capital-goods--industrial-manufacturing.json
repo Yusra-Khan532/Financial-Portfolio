@@ -1,0 +1,438 @@
+{
+ "doc_id": "A-I-capital-goods--industrial-manufacturing",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "gsl",
+   "name": "Goa Shipyard Ltd",
+   "cin": null,
+   "basic_industry": "Ship Building & Allied Services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (51.09% directly and 40.05% through Mazagon Dock Shipbuilders Ltd, at 31 Mar 2025)",
+   "what": "A Ministry of Defence shipyard at Vasco da Gama, Goa, that builds frigates, offshore patrol vessels, fast patrol vessels and other warships for the Navy and Coast Guard, and repairs and refits ships.",
+   "aliases": [
+    "Goa Shipyard",
+    "GSL"
+   ],
+   "site": null
+  },
+  {
+   "key": "hsl",
+   "name": "Hindustan Shipyard Ltd",
+   "cin": null,
+   "basic_industry": "Ship Building & Allied Services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (100%, Ministry of Defence)",
+   "what": "A Ministry of Defence shipyard at Visakhapatnam that builds ships, repairs ships and refits submarines; its largest order is five fleet support ships for the Navy.",
+   "aliases": [
+    "Hindustan Shipyard",
+    "HSL"
+   ],
+   "site": null
+  },
+  {
+   "key": "melpl",
+   "name": "Madhepura Electric Locomotive Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Industrial Products",
+   "ownership": [
+    "foreign_owned",
+    "government"
+   ],
+   "parent": "Alstom Transport India Ltd (74%) and the Ministry of Railways (26%)",
+   "what": "A joint venture of Alstom and the Ministry of Railways that builds 800 electric freight locomotives of 12,000 HP for Indian Railways at Madhepura, Bihar, and maintains the first 500.",
+   "aliases": [
+    "Madhepura Electric Locomotive",
+    "MELPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ace",
+   "name": "Ace Designers Ltd",
+   "cin": null,
+   "basic_industry": "Industrial Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Ace Micromatic group, Bengaluru",
+   "what": "The flagship company of Bengaluru's Ace Micromatic group, making CNC turning and CNC milling machines at five plants in Karnataka.",
+   "aliases": [
+    "Ace Designers",
+    "Ace Micromatic"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "gsl",
+   "measure": "revenue",
+   "label": "Total operating income (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2871.93,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121244_Goa_Shipyard_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,722.77 2,871.93 1594.47"
+  },
+  {
+   "company": "gsl",
+   "measure": "revenue_prev",
+   "label": "Total operating income (standalone)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1722.77,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121244_Goa_Shipyard_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,722.77 2,871.93 1594.47"
+  },
+  {
+   "company": "gsl",
+   "measure": "revenue_h1",
+   "label": "Total operating income, first half",
+   "period": "Apr-Sep 2025 (H1FY26, unaudited)",
+   "period_end": "2025-09-30",
+   "value": 1594.47,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121244_Goa_Shipyard_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,722.77 2,871.93 1594.47"
+  },
+  {
+   "company": "gsl",
+   "measure": "operating_profit",
+   "label": "PBILDT (operating profit)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 142.07,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121244_Goa_Shipyard_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT 72.14 142.07 69.57"
+  },
+  {
+   "company": "gsl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 288.44,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121244_Goa_Shipyard_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 271.32 288.44 153.53"
+  },
+  {
+   "company": "gsl",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "30 Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 15756,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121244_Goa_Shipyard_Limited.pdf",
+   "page": 2,
+   "quote": "As on June 30, 2025, GSL had an order book of ₹15,756 crore, providing revenue visibility for the next 5-6 years."
+  },
+  {
+   "company": "gsl",
+   "measure": "cash",
+   "label": "Liquid funds",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 2571,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121244_Goa_Shipyard_Limited.pdf",
+   "page": 2,
+   "quote": "liquid funds aggregating to ₹2,571 crore as on September 30, 2025."
+  },
+  {
+   "company": "gsl",
+   "measure": "ships_delivered",
+   "label": "Ships built and delivered since inception",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 230,
+   "unit": "ships",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121244_Goa_Shipyard_Limited.pdf",
+   "page": 2,
+   "quote": "As on March 31, 2025, GSL has built and delivered 230 ships and 171 glass reinforced plastic (GRP) boats."
+  },
+  {
+   "company": "hsl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1373,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140454_Hindustan_Shipyard_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,073 1,373 495"
+  },
+  {
+   "company": "hsl",
+   "measure": "revenue_h1",
+   "label": "Total operating income, first half",
+   "period": "Apr-Sep 2024 (H1FY25, unaudited)",
+   "period_end": "2024-09-30",
+   "value": 495,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140454_Hindustan_Shipyard_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,073 1,373 495"
+  },
+  {
+   "company": "hsl",
+   "measure": "operating_profit",
+   "label": "PBILDT (operating profit)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 30,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140454_Hindustan_Shipyard_Limited.pdf",
+   "page": 4,
+   "quote": "PBILDT 88 30 (2)"
+  },
+  {
+   "company": "hsl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 119,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140454_Hindustan_Shipyard_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 65 119 107"
+  },
+  {
+   "company": "hsl",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "30 Sep 2024",
+   "period_end": "2024-09-30",
+   "value": 19495,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140454_Hindustan_Shipyard_Limited.pdf",
+   "page": 1,
+   "quote": "HSL has a robust order book of ₹19,495 crore as on Sept 30, 2024 providing strong revenue visibility in the medium term."
+  },
+  {
+   "company": "hsl",
+   "measure": "order_navy_share",
+   "label": "Share of the order book from the Indian Navy",
+   "period": "30 Sep 2024",
+   "period_end": "2024-09-30",
+   "value": 99.71,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140454_Hindustan_Shipyard_Limited.pdf",
+   "page": 1,
+   "quote": "99.71% of the order book being from the Indian Navy"
+  },
+  {
+   "company": "hsl",
+   "measure": "capacity",
+   "label": "Shipbuilding capacity",
+   "period": "Apr 2025",
+   "period_end": "2025-04-01",
+   "value": 80000,
+   "unit": "deadweight tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140454_Hindustan_Shipyard_Limited.pdf",
+   "page": 2,
+   "quote": "HSL has a capacity of 80,000 DWT and 70,000 DWT for shipbuilding and ship-repairs, respectively"
+  },
+  {
+   "company": "melpl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3151.57,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140435_Madhepura_Electric_Locomotive_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Total operating income 3,007.53 3,151.57 2,790.59"
+  },
+  {
+   "company": "melpl",
+   "measure": "revenue_9m",
+   "label": "Total operating income, first nine months",
+   "period": "Apr-Dec 2025 (9MFY26, provisional)",
+   "period_end": "2025-12-31",
+   "value": 2790.59,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140435_Madhepura_Electric_Locomotive_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Total operating income 3,007.53 3,151.57 2,790.59"
+  },
+  {
+   "company": "melpl",
+   "measure": "operating_profit",
+   "label": "PBILDT (operating profit)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 707.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140435_Madhepura_Electric_Locomotive_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT* 521.05 707.30 817.39"
+  },
+  {
+   "company": "melpl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 459.97,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140435_Madhepura_Electric_Locomotive_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 280.97 459.97 513.53"
+  },
+  {
+   "company": "melpl",
+   "measure": "units_supplied",
+   "label": "Locomotives supplied, cumulative",
+   "period": "Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 580,
+   "unit": "locomotives",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140435_Madhepura_Electric_Locomotive_Private_Limited.pdf",
+   "page": 1,
+   "quote": "In 9MFY26, the company supplied 80 locomotives, taking the total cumulative supply to 580 by December 2025."
+  },
+  {
+   "company": "melpl",
+   "measure": "cash",
+   "label": "Cash and liquid investments",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 1170,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140435_Madhepura_Electric_Locomotive_Private_Limited.pdf",
+   "page": 2,
+   "quote": "As on March 31, 2025, the company had cash and liquid investments of ~₹1,170 crore."
+  },
+  {
+   "company": "ace",
+   "measure": "revenue",
+   "label": "Total operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2348,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130135_Ace_Designers_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 2,214 2,348"
+  },
+  {
+   "company": "ace",
+   "measure": "operating_profit",
+   "label": "PBILDT (operating profit, consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 190,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130135_Ace_Designers_Limited.pdf",
+   "page": 4,
+   "quote": "PBILDT 216 190"
+  },
+  {
+   "company": "ace",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 214,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130135_Ace_Designers_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 147 214^"
+  },
+  {
+   "company": "ace",
+   "measure": "revenue_h1",
+   "label": "Total operating income, first half (standalone)",
+   "period": "Apr-Sep 2025 (H1FY26, unaudited)",
+   "period_end": "2025-09-30",
+   "value": 1145,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130135_Ace_Designers_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 2,193 2,319 1,145"
+  },
+  {
+   "company": "ace",
+   "measure": "capacity",
+   "label": "Installed capacity, CNC turning and milling machines",
+   "period": "Jan 2026",
+   "period_end": "2026-01-09",
+   "value": 9200,
+   "unit": "machines a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130135_Ace_Designers_Limited.pdf",
+   "page": 2,
+   "quote": "ACE plans to increase its production capacity from 9,200 units annually"
+  },
+  {
+   "company": "ace",
+   "measure": "investment",
+   "label": "Investment by Kotak Alternate Asset Manager (₹400 crore of new capital, ₹600 crore for about 13% bought from the promoters)",
+   "period": "Jan 2026",
+   "period_end": "2026-01-09",
+   "value": 1000,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130135_Ace_Designers_Limited.pdf",
+   "page": 1,
+   "quote": "takes note of investment of ₹1,000 crore by Kotak Alternate Asset Manager in ACE"
+  },
+  {
+   "company": "ace",
+   "measure": "order_book",
+   "label": "Unexecuted order book",
+   "period": "25 Dec 2025",
+   "period_end": "2025-12-25",
+   "value": 845,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130135_Ace_Designers_Limited.pdf",
+   "page": 2,
+   "quote": "As on December 25, 2025, the company’s unexecuted orderbook stood at ~₹845 crore"
+  }
+ ],
+ "totals": []
+}

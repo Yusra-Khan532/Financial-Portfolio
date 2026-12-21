@@ -1,0 +1,2927 @@
+{
+ "doc_id": "A-B-services--transport-infrastructure--port-port-services",
+ "industry": "Transport Infrastructure",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T10:13:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Port & Port services",
+  "column": "basic_industry",
+  "value": "Port & Port services",
+  "industry": "Transport Infrastructure",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-services--transport-infrastructure--port-port-services",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "jnpa",
+    "name": "Jawaharlal Nehru Port Authority",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (100%)",
+    "what": "The central government port authority at Nhava Sheva, Navi Mumbai, India's main container gateway, run on the landlord model with private terminal operators.",
+    "aliases": [
+     "JNPA",
+     "Jawaharlal Nehru Port"
+    ],
+    "site": null
+   },
+   {
+    "key": "dpa",
+    "name": "Deendayal Port Authority",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India",
+    "what": "The central government port authority at Kandla in Gujarat, the largest major port by cargo.",
+    "aliases": [
+     "Deendayal Port",
+     "Kandla port"
+    ],
+    "site": null
+   },
+   {
+    "key": "ppa",
+    "name": "Paradip Port Authority",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India",
+    "what": "The central government port authority at Paradip in Odisha, a bulk port for coal, crude oil and iron ore.",
+    "aliases": [
+     "Paradip Port"
+    ],
+    "site": null
+   },
+   {
+    "key": "vpa",
+    "name": "Visakhapatnam Port Authority",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India",
+    "what": "The central government port authority at Visakhapatnam in Andhra Pradesh.",
+    "aliases": [
+     "Visakhapatnam Port"
+    ],
+    "site": null
+   },
+   {
+    "key": "mbpa",
+    "name": "Mumbai Port Authority",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India",
+    "what": "The central government port authority of Mumbai harbour.",
+    "aliases": [
+     "Mumbai Port"
+    ],
+    "site": null
+   },
+   {
+    "key": "kpl",
+    "name": "Kamarajar Port Ltd",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India",
+    "what": "The government-owned company that runs Kamarajar port in Tamil Nadu, the one major port set up as a company.",
+    "aliases": [
+     "Kamarajar Port"
+    ],
+    "site": null
+   },
+   {
+    "key": "ksl",
+    "name": "Kakinada Seaports Ltd",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private deep-water port at Kakinada in Andhra Pradesh handling fertiliser inputs, coal, edible oil and sugar, and offshore supply vessels.",
+    "aliases": [
+     "Kakinada Seaports"
+    ],
+    "site": null
+   },
+   {
+    "key": "nsigt",
+    "name": "Nhava Sheva (India) Gateway Terminal Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "DP World, through Hindustan Ports Private Limited",
+    "what": "A DP World container terminal at Jawaharlal Nehru Port with capacity of 0.8 million TEUs a year.",
+    "aliases": [
+     "NSIGT"
+    ],
+    "site": null
+   },
+   {
+    "key": "igt",
+    "name": "India Gateway Terminal Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "DP World, through Hindustan Ports Private Limited (85.02%)",
+    "what": "The DP World container terminal at Vallarpadam, Cochin port, with capacity of 1.4 million TEUs a year.",
+    "aliases": [
+     "DP World Cochin",
+     "India Gateway Terminal"
+    ],
+    "site": null
+   },
+   {
+    "key": "jmbpl",
+    "name": "J M Baxi Ports & Logistics Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "private"
+    ],
+    "parent": "J M Baxi group; Hapag-Lloyd Terminal Holding 49%",
+    "what": "The J M Baxi group's non-container port business: bulk terminals, marine services and logistics, after the container business was demerged in February 2026.",
+    "aliases": [
+     "J M Baxi Ports",
+     "JMBPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "jmbch",
+    "name": "J M Baxi Container Holdings Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "private"
+    ],
+    "parent": "J M Baxi group; Hapag-Lloyd Terminal Holding 51%",
+    "what": "The J M Baxi group's container business, demerged from J M Baxi Ports & Logistics in February 2026: container terminals, container trains and freight stations.",
+    "aliases": [
+     "J M Baxi Container Holdings",
+     "JMBCHPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "nsft",
+    "name": "Nhava Sheva Freeport Terminal Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Port & Port services",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": "J M Baxi Ports & Logistics and CMA Terminals (CMA CGM), 50:50",
+    "what": "A container terminal at Jawaharlal Nehru Port run by J M Baxi and CMA CGM, expanded to 1.8 million TEUs a year in September 2025.",
+    "aliases": [
+     "Nhava Sheva Freeport Terminal",
+     "NSFTPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "jnpa",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3261.69,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 208,
+    "quote": "2024-25 2820.02 2460.76 3261.69 542.97 921.36 946.88 1013.56 1094.34 1138.42 2117.81 2452.40 1794.81 678.31 21243.33"
+   },
+   {
+    "company": "jnpa",
+    "measure": "operating_surplus",
+    "label": "Operating surplus (operating income less operating expenditure)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2138.72,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1812.64 1359.49 2138.72 240.77 611.00 524.76 727.08 420.00 859.38 1328.84 1603.43 634.09 -26.07 12234.13"
+   },
+   {
+    "company": "jnpa",
+    "measure": "net_surplus",
+    "label": "Net surplus before tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2238.38,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1877.28 -1031.73 2238.38 -29.14 646.46 13.50 831.36 164.33 837.54 1007.17 1860.00 647.70 -330.16 8732.69"
+   },
+   {
+    "company": "dpa",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2820.02,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 208,
+    "quote": "2024-25 2820.02 2460.76 3261.69 542.97 921.36 946.88 1013.56 1094.34 1138.42 2117.81 2452.40 1794.81 678.31 21243.33"
+   },
+   {
+    "company": "dpa",
+    "measure": "operating_surplus",
+    "label": "Operating surplus (operating income less operating expenditure)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1812.64,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1812.64 1359.49 2138.72 240.77 611.00 524.76 727.08 420.00 859.38 1328.84 1603.43 634.09 -26.07 12234.13"
+   },
+   {
+    "company": "dpa",
+    "measure": "net_surplus",
+    "label": "Net surplus before tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1877.28,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1877.28 -1031.73 2238.38 -29.14 646.46 13.50 831.36 164.33 837.54 1007.17 1860.00 647.70 -330.16 8732.69"
+   },
+   {
+    "company": "ppa",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2452.4,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 208,
+    "quote": "2024-25 2820.02 2460.76 3261.69 542.97 921.36 946.88 1013.56 1094.34 1138.42 2117.81 2452.40 1794.81 678.31 21243.33"
+   },
+   {
+    "company": "ppa",
+    "measure": "operating_surplus",
+    "label": "Operating surplus (operating income less operating expenditure)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1603.43,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1812.64 1359.49 2138.72 240.77 611.00 524.76 727.08 420.00 859.38 1328.84 1603.43 634.09 -26.07 12234.13"
+   },
+   {
+    "company": "ppa",
+    "measure": "net_surplus",
+    "label": "Net surplus before tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1860.0,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1877.28 -1031.73 2238.38 -29.14 646.46 13.50 831.36 164.33 837.54 1007.17 1860.00 647.70 -330.16 8732.69"
+   },
+   {
+    "company": "vpa",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2117.81,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 208,
+    "quote": "2024-25 2820.02 2460.76 3261.69 542.97 921.36 946.88 1013.56 1094.34 1138.42 2117.81 2452.40 1794.81 678.31 21243.33"
+   },
+   {
+    "company": "vpa",
+    "measure": "operating_surplus",
+    "label": "Operating surplus (operating income less operating expenditure)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1328.84,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1812.64 1359.49 2138.72 240.77 611.00 524.76 727.08 420.00 859.38 1328.84 1603.43 634.09 -26.07 12234.13"
+   },
+   {
+    "company": "vpa",
+    "measure": "net_surplus",
+    "label": "Net surplus before tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1007.17,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1877.28 -1031.73 2238.38 -29.14 646.46 13.50 831.36 164.33 837.54 1007.17 1860.00 647.70 -330.16 8732.69"
+   },
+   {
+    "company": "mbpa",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2460.76,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 208,
+    "quote": "2024-25 2820.02 2460.76 3261.69 542.97 921.36 946.88 1013.56 1094.34 1138.42 2117.81 2452.40 1794.81 678.31 21243.33"
+   },
+   {
+    "company": "mbpa",
+    "measure": "operating_surplus",
+    "label": "Operating surplus (operating income less operating expenditure)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1359.49,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1812.64 1359.49 2138.72 240.77 611.00 524.76 727.08 420.00 859.38 1328.84 1603.43 634.09 -26.07 12234.13"
+   },
+   {
+    "company": "mbpa",
+    "measure": "net_surplus",
+    "label": "Net surplus before tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -1031.73,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1877.28 -1031.73 2238.38 -29.14 646.46 13.50 831.36 164.33 837.54 1007.17 1860.00 647.70 -330.16 8732.69"
+   },
+   {
+    "company": "kpl",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1138.42,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 208,
+    "quote": "2024-25 2820.02 2460.76 3261.69 542.97 921.36 946.88 1013.56 1094.34 1138.42 2117.81 2452.40 1794.81 678.31 21243.33"
+   },
+   {
+    "company": "kpl",
+    "measure": "operating_surplus",
+    "label": "Operating surplus (operating income less operating expenditure)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 859.38,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1812.64 1359.49 2138.72 240.77 611.00 524.76 727.08 420.00 859.38 1328.84 1603.43 634.09 -26.07 12234.13"
+   },
+   {
+    "company": "kpl",
+    "measure": "net_surplus",
+    "label": "Net surplus before tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 837.54,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1877.28 -1031.73 2238.38 -29.14 646.46 13.50 831.36 164.33 837.54 1007.17 1860.00 647.70 -330.16 8732.69"
+   },
+   {
+    "company": "jnpa",
+    "measure": "capacity",
+    "label": "Cargo-handling capacity (million tonnes a year)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 145.87,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Jawahar Lal Nehru port 145.87 92.12 63.15"
+   },
+   {
+    "company": "jnpa",
+    "measure": "capacity_utilisation",
+    "label": "Capacity used",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 63.15,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Jawahar Lal Nehru port 145.87 92.12 63.15"
+   },
+   {
+    "company": "dpa",
+    "measure": "capacity",
+    "label": "Cargo-handling capacity (million tonnes a year)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 295.77,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Deendayal Port Authority 295.77 150.16 50.77"
+   },
+   {
+    "company": "dpa",
+    "measure": "capacity_utilisation",
+    "label": "Capacity used",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 50.77,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Deendayal Port Authority 295.77 150.16 50.77"
+   },
+   {
+    "company": "ppa",
+    "measure": "capacity",
+    "label": "Cargo-handling capacity (million tonnes a year)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 289.75,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Paradip Port Authority 289.75 150.41 51.91"
+   },
+   {
+    "company": "ppa",
+    "measure": "capacity_utilisation",
+    "label": "Capacity used",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 51.91,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Paradip Port Authority 289.75 150.41 51.91"
+   },
+   {
+    "company": "vpa",
+    "measure": "capacity",
+    "label": "Cargo-handling capacity (million tonnes a year)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 154.71,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Vishakhapatnam Port Authority 154.71 82.62 53.41"
+   },
+   {
+    "company": "vpa",
+    "measure": "capacity_utilisation",
+    "label": "Capacity used",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 53.41,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Vishakhapatnam Port Authority 154.71 82.62 53.41"
+   },
+   {
+    "company": "mbpa",
+    "measure": "capacity",
+    "label": "Cargo-handling capacity (million tonnes a year)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 86.5,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Mumbai Port Authority 86.50 68.63 79.34"
+   },
+   {
+    "company": "mbpa",
+    "measure": "capacity_utilisation",
+    "label": "Capacity used",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 79.34,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Mumbai Port Authority 86.50 68.63 79.34"
+   },
+   {
+    "company": "kpl",
+    "measure": "capacity",
+    "label": "Cargo-handling capacity (million tonnes a year)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 97.0,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Kamarajar Port Limited 97.00 48.41 49.90"
+   },
+   {
+    "company": "kpl",
+    "measure": "capacity_utilisation",
+    "label": "Capacity used",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 49.9,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "Kamarajar Port Limited 97.00 48.41 49.90"
+   },
+   {
+    "company": "dpa",
+    "measure": "cargo",
+    "label": "Cargo handled (million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 160.11,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 3,
+    "quote": "Top performers during April- March 2025- 26 Deendayal (160.11 MMT) -Maximum Paradip (156.45MMT) Jawaharlal Nehru (102.01 MMT) Vizag (91.17 MMT) Mumbai (75.15 MMT)"
+   },
+   {
+    "company": "ppa",
+    "measure": "cargo",
+    "label": "Cargo handled (million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 156.45,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 3,
+    "quote": "Top performers during April- March 2025- 26 Deendayal (160.11 MMT) -Maximum Paradip (156.45MMT) Jawaharlal Nehru (102.01 MMT) Vizag (91.17 MMT) Mumbai (75.15 MMT)"
+   },
+   {
+    "company": "jnpa",
+    "measure": "cargo",
+    "label": "Cargo handled (million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 102.01,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 3,
+    "quote": "Top performers during April- March 2025- 26 Deendayal (160.11 MMT) -Maximum Paradip (156.45MMT) Jawaharlal Nehru (102.01 MMT) Vizag (91.17 MMT) Mumbai (75.15 MMT)"
+   },
+   {
+    "company": "vpa",
+    "measure": "cargo",
+    "label": "Cargo handled (million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 91.17,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 3,
+    "quote": "Top performers during April- March 2025- 26 Deendayal (160.11 MMT) -Maximum Paradip (156.45MMT) Jawaharlal Nehru (102.01 MMT) Vizag (91.17 MMT) Mumbai (75.15 MMT)"
+   },
+   {
+    "company": "mbpa",
+    "measure": "cargo",
+    "label": "Cargo handled (million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 75.15,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 3,
+    "quote": "Top performers during April- March 2025- 26 Deendayal (160.11 MMT) -Maximum Paradip (156.45MMT) Jawaharlal Nehru (102.01 MMT) Vizag (91.17 MMT) Mumbai (75.15 MMT)"
+   },
+   {
+    "company": "kpl",
+    "measure": "cargo",
+    "label": "Cargo handled (tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 49080525,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 6,
+    "quote": "Total 4575905 4794997 5.69 4.79 48407000 49080525 5.37 1.39"
+   },
+   {
+    "company": "dpa",
+    "measure": "cargo_growth",
+    "label": "Growth in cargo, Apr–Nov 2026 on a year earlier",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 35.15,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 4,
+    "quote": "Deendayal (+35.15%) and Jawaharlal Nehru (+15.00%) remain the only ports in the High Growth/High Share quadrant"
+   },
+   {
+    "company": "jnpa",
+    "measure": "cargo_growth",
+    "label": "Growth in cargo, Apr–Nov 2026 on a year earlier",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 15.0,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 4,
+    "quote": "Deendayal (+35.15%) and Jawaharlal Nehru (+15.00%) remain the only ports in the High Growth/High Share quadrant"
+   },
+   {
+    "company": "ppa",
+    "measure": "cargo_growth",
+    "label": "Growth in cargo, Apr–Nov 2026 on a year earlier",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": -1.23,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 4,
+    "quote": "Paradip (-1.23%) and Mormugao (-1.65%) are now the only ports to record a decline over the period"
+   },
+   {
+    "company": "ppa",
+    "measure": "coastal_cargo",
+    "label": "Coastal cargo handled (million tonnes)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 44.85,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 7,
+    "quote": "Paradip remained the dominant coastal port, handling 44.85 MMT"
+   },
+   {
+    "company": "dpa",
+    "measure": "overseas_cargo",
+    "label": "Overseas cargo handled (million tonnes)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 112.73,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 6,
+    "quote": "Deendayal remained the largest overseas handler at 112.73 MMT"
+   },
+   {
+    "company": "jnpa",
+    "measure": "overseas_cargo",
+    "label": "Overseas cargo handled (million tonnes)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 70.84,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 6,
+    "quote": "the second-largest port, JNPA (70.84 MMT, +16.18%)"
+   },
+   {
+    "company": "jnpa",
+    "measure": "turnaround",
+    "label": "Average turnaround time of ships (hours)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 26.35,
+    "unit": "hours",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 33,
+    "quote": "Jawahar Lal Nehru Port 28.56 28.04 28.27 26.27 26.35"
+   },
+   {
+    "company": "dpa",
+    "measure": "turnaround",
+    "label": "Average turnaround time of ships (hours)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 125.84,
+    "unit": "hours",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 33,
+    "quote": "Deendayal Port Authority 62.16 59.99 77.58 98.36 125.84 All Ports"
+   },
+   {
+    "company": "ksl",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 733.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137126",
+    "page": 4,
+    "quote": "Operating income 705.9 733.8"
+   },
+   {
+    "company": "ksl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 325.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137126",
+    "page": 4,
+    "quote": "PAT 291.1 325.2"
+   },
+   {
+    "company": "ksl",
+    "measure": "cargo",
+    "label": "Cargo handled (million tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 17.8,
+    "unit": "million tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137126",
+    "page": 2,
+    "quote": "The throughput volumes remained stable at 17.8 million tonnes in FY2025"
+   },
+   {
+    "company": "nsigt",
+    "measure": "operating_income",
+    "label": "Operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 788.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141108",
+    "page": 3,
+    "quote": "Operating income 741.2 788.3"
+   },
+   {
+    "company": "nsigt",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 161.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141108",
+    "page": 3,
+    "quote": "PAT 139.8 161.9"
+   },
+   {
+    "company": "nsigt",
+    "measure": "capacity",
+    "label": "Capacity (million TEUs a year)",
+    "period": "2026",
+    "period_end": "2026-02-23",
+    "value": 0.8,
+    "unit": "million TEUs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141108",
+    "page": 3,
+    "quote": "Jawaharlal Nehru Port for a capacity of 0.8 million TEUs per annum"
+   },
+   {
+    "company": "igt",
+    "measure": "operating_income",
+    "label": "Operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 455.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141107",
+    "page": 3,
+    "quote": "Operating income 424.2 455.0"
+   },
+   {
+    "company": "igt",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 22.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141107",
+    "page": 3,
+    "quote": "PAT 82.4 22.0"
+   },
+   {
+    "company": "igt",
+    "measure": "capacity",
+    "label": "Capacity (million TEUs a year)",
+    "period": "2026",
+    "period_end": "2026-02-23",
+    "value": 1.4,
+    "unit": "million TEUs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141107",
+    "page": 3,
+    "quote": "The terminal has the capacity to handle 1.4 million TEUs per year"
+   },
+   {
+    "company": "jmbpl",
+    "measure": "operating_income",
+    "label": "Total operating income (consolidated, non-container business)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 835,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141000_J_M_Baxi_Ports_&_Logistics_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 722 835 255"
+   },
+   {
+    "company": "jmbpl",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141000_J_M_Baxi_Ports_&_Logistics_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 57 (6) -"
+   },
+   {
+    "company": "jmbpl",
+    "measure": "cargo",
+    "label": "Cargo handled (million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 10.9,
+    "unit": "million tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141000_J_M_Baxi_Ports_&_Logistics_Private_Limited.pdf",
+    "page": 1,
+    "quote": "Consolidated cargo volumes and revenue grew by ~24% (to 10.90 MMT in FY26 from 8.82 MMT in FY25)"
+   },
+   {
+    "company": "jmbch",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated, provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1853.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144935",
+    "page": 5,
+    "quote": "Operating income 1,853.1 911.5"
+   },
+   {
+    "company": "jmbch",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated, provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 80.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144935",
+    "page": 5,
+    "quote": "PAT 80.2 66.5"
+   },
+   {
+    "company": "nsft",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 694,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141015_Nhava_Sheva_Freeport_Terminal_Private_Limited.pdf",
+    "page": 3,
+    "quote": "NSFTPL has reported revenue growth of 54% in FY26 to ₹694 (PY: ₹452 crore)"
+   },
+   {
+    "company": "nsft",
+    "measure": "volume",
+    "label": "Containers handled (lakh TEUs)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8.37,
+    "unit": "lakh TEUs",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141015_Nhava_Sheva_Freeport_Terminal_Private_Limited.pdf",
+    "page": 1,
+    "quote": "volumes increasing from 5.94 lakh TEUs in FY25 (FY refers to April 01 to March 31) to 8.37 lakh TEUs in FY26, translating into 62% capacity utilisation"
+   },
+   {
+    "company": "nsft",
+    "measure": "capacity",
+    "label": "Capacity (million TEUs a year)",
+    "period": "from 14 Sep 2025",
+    "period_end": "2025-09-14",
+    "value": 1.8,
+    "unit": "million TEUs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141015_Nhava_Sheva_Freeport_Terminal_Private_Limited.pdf",
+    "page": 1,
+    "quote": "capacity expansion from 1.0 million twenty-foot equivalent units (TEUs) to 1.8 million TEUs"
+   },
+   {
+    "company": "dpa",
+    "measure": "income_per_tonne",
+    "label": "Operating income per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 187.8,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Deendayal Port Authority 189.84 188.34 187.80 68.99 74.73 67.09 120.85 113.61 120.72"
+   },
+   {
+    "company": "dpa",
+    "measure": "surplus_per_tonne",
+    "label": "Operating surplus per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 120.72,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Deendayal Port Authority 189.84 188.34 187.80 68.99 74.73 67.09 120.85 113.61 120.72"
+   },
+   {
+    "company": "mbpa",
+    "measure": "income_per_tonne",
+    "label": "Operating income per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 358.48,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Mumbai Port Authority 332.43 339.52 358.48 170.48 153.96 160.48 161.95 185.56 198.00"
+   },
+   {
+    "company": "mbpa",
+    "measure": "surplus_per_tonne",
+    "label": "Operating surplus per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 198.0,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Mumbai Port Authority 332.43 339.52 358.48 170.48 153.96 160.48 161.95 185.56 198.00"
+   },
+   {
+    "company": "jnpa",
+    "measure": "income_per_tonne",
+    "label": "Operating income per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 354.09,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Jawahar Lal Nehru Port Authority 303.99 317.22 354.09 144.42 111.67 121.91 159.57 205.55 232.18"
+   },
+   {
+    "company": "jnpa",
+    "measure": "surplus_per_tonne",
+    "label": "Operating surplus per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 232.18,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Jawahar Lal Nehru Port Authority 303.99 317.22 354.09 144.42 111.67 121.91 159.57 205.55 232.18"
+   },
+   {
+    "company": "kpl",
+    "measure": "income_per_tonne",
+    "label": "Operating income per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 235.18,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Kamarajar Port Ltd 225.88 228.82 235.18 52.01 46.40 57.64 173.87 182.43 177.53"
+   },
+   {
+    "company": "kpl",
+    "measure": "surplus_per_tonne",
+    "label": "Operating surplus per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 177.53,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Kamarajar Port Ltd 225.88 228.82 235.18 52.01 46.40 57.64 173.87 182.43 177.53"
+   },
+   {
+    "company": "vpa",
+    "measure": "income_per_tonne",
+    "label": "Operating income per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 234.32,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Visakhapatnam Port Authority 234.15 232.13 234.32 108.21 101.59 95.49 125.94 130.54 138.83"
+   },
+   {
+    "company": "vpa",
+    "measure": "surplus_per_tonne",
+    "label": "Operating surplus per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 138.83,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Visakhapatnam Port Authority 234.15 232.13 234.32 108.21 101.59 95.49 125.94 130.54 138.83"
+   },
+   {
+    "company": "ppa",
+    "measure": "income_per_tonne",
+    "label": "Operating income per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 163.05,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Paradip Port Authority 153.19 170.59 163.05 57.20 60.74 56.44 95.99 109.86 106.61"
+   },
+   {
+    "company": "ppa",
+    "measure": "surplus_per_tonne",
+    "label": "Operating surplus per tonne of cargo (rupees)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 106.61,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "Paradip Port Authority 153.19 170.59 163.05 57.20 60.74 56.44 95.99 109.86 106.61"
+   },
+   {
+    "company": "ksl",
+    "measure": "operating_margin",
+    "label": "Operating profit before depreciation, interest, taxes and amortisation over operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 59.4,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137126",
+    "page": 4,
+    "quote": "OPBDITA/OI (%) 59.2% 59.4%"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "major_ports_cargo",
+    "label": "Cargo handled at the 12 major ports, FY26 (million tonnes)",
+    "period": "FY26",
+    "value": 914.73,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 1,
+    "quote": "During April- March 2025-26 total cargo handled had increased to 914.73 million tonnes (MMT) from 854.86 MMT handled during April- March 2024-25"
+   },
+   {
+    "measure": "major_ports_cargo_growth",
+    "label": "Growth in cargo at the major ports, FY26 on FY25",
+    "period": "FY26",
+    "value": 7.0,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 1,
+    "quote": "cargo handled at Major Ports increased by 7.00% compared to April- March 2024-25"
+   },
+   {
+    "measure": "major_ports_overseas",
+    "label": "Overseas (export and import) cargo at the major ports, FY26 (million tonnes)",
+    "period": "FY26",
+    "value": 701.28,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 1,
+    "quote": "Total Cargo handled 914.73 MMT Overseas cargo 701.28 MMT (76.67 %) Coastal cargo 213.45 MMT (23.33 %)"
+   },
+   {
+    "measure": "major_ports_coastal",
+    "label": "Coastal cargo at the major ports, FY26 (million tonnes)",
+    "period": "FY26",
+    "value": 213.45,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 1,
+    "quote": "Total Cargo handled 914.73 MMT Overseas cargo 701.28 MMT (76.67 %) Coastal cargo 213.45 MMT (23.33 %)"
+   },
+   {
+    "measure": "major_ports_pol_share",
+    "label": "Share of crude oil and petroleum products in major-port cargo, FY26",
+    "period": "FY26",
+    "value": 29.77,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 4,
+    "quote": "POL and Crude Products had maximum (29.77%) share with growth of 16.18% Coal registered maximum (28.08%) growth with share of 21.03%"
+   },
+   {
+    "measure": "major_ports_coal_growth",
+    "label": "Growth in coal at the major ports, FY26",
+    "period": "FY26",
+    "value": 28.08,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 4,
+    "quote": "POL and Crude Products had maximum (29.77%) share with growth of 16.18% Coal registered maximum (28.08%) growth with share of 21.03%"
+   },
+   {
+    "measure": "major_ports_container_share",
+    "label": "Share of containers in major-port cargo by weight, FY26",
+    "period": "FY26",
+    "value": 23.29,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 7,
+    "quote": "Container Tonnes 17553886 19072117 22.62 8.65 193520300 213008296 23.29 10.07"
+   },
+   {
+    "measure": "major_ports_teus",
+    "label": "Containers handled at the major ports, FY26 (TEUs)",
+    "period": "FY26",
+    "value": 14915896,
+    "unit": "TEUs",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 7,
+    "quote": "Container TEUs 1217313 1342038 1.59 10.25 13533963 14915896 1.63 10.21"
+   },
+   {
+    "measure": "major_ports_teus_growth",
+    "label": "Growth in containers (TEUs) at the major ports, FY26",
+    "period": "FY26",
+    "value": 10.21,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 7,
+    "quote": "Container TEUs 1217313 1342038 1.59 10.25 13533963 14915896 1.63 10.21"
+   },
+   {
+    "measure": "non_major_ports_cargo",
+    "label": "Cargo handled at the non-major ports (state maritime boards), FY26 (million tonnes)",
+    "period": "FY26",
+    "value": 753.07,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20March%202026.pdf",
+    "page": 1,
+    "quote": "During April-March 2025-26 total cargo handled was 753.07 million tonnes (MMT) as compared to 742.41 MMT handled during April-March 2024-25"
+   },
+   {
+    "measure": "non_major_ports_growth",
+    "label": "Growth in cargo at the non-major ports, FY26",
+    "period": "FY26",
+    "value": 1.44,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20March%202026.pdf",
+    "page": 1,
+    "quote": "During April-March 2025-26 cargo handled at Non-Major Ports increased by 1.44% compared to April-March 2024-25"
+   },
+   {
+    "measure": "non_major_ports_reporting",
+    "label": "Non-major ports reporting cargo to the Ministry",
+    "period": "FY26",
+    "value": 69,
+    "unit": "ports",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20March%202026.pdf",
+    "page": 1,
+    "quote": "There are 69 Non-Major ports, under 11 State Maritime Boards (SMB) and Directorates of Ports (DoP)"
+   },
+   {
+    "measure": "gmb_cargo",
+    "label": "Cargo at the Gujarat Maritime Board ports, FY26 (million tonnes)",
+    "period": "FY26",
+    "value": 485.25,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20March%202026.pdf",
+    "page": 3,
+    "quote": "GMB (485.25 MMT)-Maximum"
+   },
+   {
+    "measure": "gmb_share",
+    "label": "Gujarat Maritime Board ports' share of non-major-port cargo, FY26",
+    "period": "FY26",
+    "value": 64.44,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20March%202026.pdf",
+    "page": 3,
+    "quote": "Maximum cargo handled by Gujarat Maritime Board (64.44%)"
+   },
+   {
+    "measure": "non_major_container_share",
+    "label": "Share of containers in non-major-port cargo by weight, FY26",
+    "period": "FY26",
+    "value": 21.47,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20March%202026.pdf",
+    "page": 7,
+    "quote": "Container 13752683 13798411 22.23 0.33 158089245 161647505 21.47 2.25 Tonnes"
+   },
+   {
+    "measure": "non_major_teus",
+    "label": "Containers handled at the non-major ports, FY26 (TEUs)",
+    "period": "FY26",
+    "value": 10766712,
+    "unit": "TEUs",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20March%202026.pdf",
+    "page": 7,
+    "quote": "Container 933507 934461 0.10 10787313 10766712 -0.19 TEUs"
+   },
+   {
+    "measure": "major_ports_cargo_ytd",
+    "label": "Cargo at the major ports, Apr–Nov 2026 (million tonnes)",
+    "period": "Apr–Nov 2026",
+    "value": 650.16,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 1,
+    "quote": "During April-November 2026-27 total cargo handled had increased to 650.16 million tonnes (MMT) from 591.20 MMT handled during April-November 2025-26"
+   },
+   {
+    "measure": "major_ports_cargo_ytd_growth",
+    "label": "Growth in cargo at the major ports, Apr–Nov 2026",
+    "period": "Apr–Nov 2026",
+    "value": 9.97,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 1,
+    "quote": "During April-November 2026-27 cargo handled at Major Ports increased by 9.97% compared to April-November 2025-26"
+   },
+   {
+    "measure": "major_ports_cargo_nov",
+    "label": "Cargo at the major ports, November 2026 (million tonnes)",
+    "period": "Nov 2026",
+    "value": 83.77,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 2,
+    "quote": "Total Cargo handled 83.77 MMT"
+   },
+   {
+    "measure": "major_ports_cargo_nov_growth",
+    "label": "Growth in cargo at the major ports, November 2026",
+    "period": "Nov 2026",
+    "value": 8.23,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 2,
+    "quote": "just above the 8.23% average"
+   },
+   {
+    "measure": "major_ports_teus_nov",
+    "label": "Containers at the major ports, November 2026 (million TEUs)",
+    "period": "Nov 2026",
+    "value": 1.44,
+    "unit": "million TEUs",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 3,
+    "quote": "Container traffic in TEUs rose 21.80% to 1.44 million TEUs"
+   },
+   {
+    "measure": "major_ports_teus_nov_growth",
+    "label": "Growth in containers (TEUs) at the major ports, November 2026",
+    "period": "Nov 2026",
+    "value": 21.8,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 3,
+    "quote": "Container traffic in TEUs rose 21.80% to 1.44 million TEUs"
+   },
+   {
+    "measure": "major_ports_teus_ytd_growth",
+    "label": "Growth in containers (TEUs) at the major ports, Apr–Nov 2026",
+    "period": "Apr–Nov 2026",
+    "value": 13.8,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 10,
+    "quote": "TEUs 1180092 1437327 1.72 21.80 9733478 11076736 1.70 13.80"
+   },
+   {
+    "measure": "major_ports_pol_ytd",
+    "label": "Growth in crude oil and petroleum products at the major ports, Apr–Nov 2026",
+    "period": "Apr–Nov 2026",
+    "value": 11.83,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 5,
+    "quote": "POL & Crude Products, the largest commodity at 30.72% share, grew 11.83%"
+   },
+   {
+    "measure": "major_ports_container_ytd",
+    "label": "Growth in container tonnes at the major ports, Apr–Nov 2026",
+    "period": "Apr–Nov 2026",
+    "value": 9.3,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 5,
+    "quote": "while Containers (+9.30%) and Coal (+8.25%) grew below it"
+   },
+   {
+    "measure": "major_ports_fert_ytd",
+    "label": "Growth in fertiliser at the major ports, Apr–Nov 2026",
+    "period": "Apr–Nov 2026",
+    "value": -21.02,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 5,
+    "quote": "Fertilizer (-21.02%) was the only commodity group to decline over the period"
+   },
+   {
+    "measure": "major_ports_dpa_jnpa_added",
+    "label": "Cargo added by Deendayal and JNPA together, Apr–Nov 2026 on a year earlier (million tonnes)",
+    "period": "Apr–Nov 2026",
+    "value": 45.96,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 4,
+    "quote": "together they added 45.96 MMT, about 78% of the total increase of 58.96 MMT"
+   },
+   {
+    "measure": "major_ports_fell_nov",
+    "label": "Major ports that handled less cargo in November 2026 than a year earlier",
+    "period": "Nov 2026",
+    "value": -26.72,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf",
+    "page": 2,
+    "quote": "Five Major Ports handled less cargo than in November 2025: Mormugao (-26.72%) fell the most, followed by Paradip (- 11.00%)"
+   },
+   {
+    "measure": "non_major_ports_cargo_ytd",
+    "label": "Cargo at the non-major ports, Apr–Nov 2026 (million tonnes)",
+    "period": "Apr–Nov 2026",
+    "value": 514.09,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20November%202026.pdf",
+    "page": 1,
+    "quote": "During April-November 2026-27 total cargo handled had increased to 514.09 million tonnes (MMT) from 500.89 MMT handled during April-November 2025-26"
+   },
+   {
+    "measure": "non_major_ports_ytd_growth",
+    "label": "Growth in cargo at the non-major ports, Apr–Nov 2026",
+    "period": "Apr–Nov 2026",
+    "value": 2.64,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20November%202026.pdf",
+    "page": 1,
+    "quote": "During April-November 2026-27 cargo handled at Non-Major Ports increased by 2.64% compared to April-November 2025-26"
+   },
+   {
+    "measure": "non_major_ports_nov",
+    "label": "Cargo at the non-major ports, November 2026 (million tonnes)",
+    "period": "Nov 2026",
+    "value": 68.04,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20November%202026.pdf",
+    "page": 2,
+    "quote": "Non-Major Ports handled 68.04 MMT in November 2026, 2.43% more than November 2025"
+   },
+   {
+    "measure": "vizhinjam_nov",
+    "label": "Cargo added by Vizhinjam International Seaport on joining the Ministry's reporting, November 2026 (million tonnes)",
+    "period": "Nov 2026",
+    "value": 2.07,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20November%202026.pdf",
+    "page": 2,
+    "quote": "This addition of 2.07 MMT was larger than the total increase of 1.62 MMT; without it, cargo at Non-Major Ports would have fallen 0.69%"
+   },
+   {
+    "measure": "gmb_share_ytd",
+    "label": "Gujarat Maritime Board ports' share of non-major-port cargo, Apr–Nov 2026",
+    "period": "Apr–Nov 2026",
+    "value": 64.52,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20November%202026.pdf",
+    "page": 4,
+    "quote": "Gujarat (GMB, 64.52% share, +2.82%)"
+   },
+   {
+    "measure": "major_ports_cargo_h1",
+    "label": "Cargo at the major ports, Apr–Sep 2026 (million tonnes)",
+    "period": "Apr–Sep 2026",
+    "value": 472.75,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20Sep%202026.pdf",
+    "page": 1,
+    "quote": "During April-September 2026-27 total cargo handled had increased to 472.75 million tonnes (MMT) from 437.43 MMT"
+   },
+   {
+    "measure": "major_ports_cargo_h1_growth",
+    "label": "Growth in cargo at the major ports, Apr–Sep 2026",
+    "period": "Apr–Sep 2026",
+    "value": 8.07,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20Sep%202026.pdf",
+    "page": 1,
+    "quote": "cargo handled at Major Ports increased by 8.07% compared to April- September 2025-26"
+   },
+   {
+    "measure": "non_major_ports_cargo_h1",
+    "label": "Cargo at the non-major ports, Apr–Sep 2026 (million tonnes)",
+    "period": "Apr–Sep 2026",
+    "value": 377.9,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20Sep%202026.pdf",
+    "page": 1,
+    "quote": "During April-September 2026-27 total cargo handled had increased to 377.90 million tonnes (MMT) from 374.36 MMT"
+   },
+   {
+    "measure": "non_major_ports_cargo_h1_growth",
+    "label": "Growth in cargo at the non-major ports, Apr–Sep 2026",
+    "period": "Apr–Sep 2026",
+    "value": 0.95,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20Sep%202026.pdf",
+    "page": 1,
+    "quote": "cargo handled at Non-Major Ports increased by 0.95% compared to April-September 2025-26"
+   },
+   {
+    "measure": "major_ports_capacity",
+    "label": "Cargo-handling capacity of the major ports, end of FY25 (million tonnes a year)",
+    "period": "FY25",
+    "value": 1680.94,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "All Ports 1680.94 854.86 50.86"
+   },
+   {
+    "measure": "major_ports_utilisation",
+    "label": "Capacity used at the major ports, FY25",
+    "period": "FY25",
+    "value": 50.86,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 30,
+    "quote": "All Ports 1680.94 854.86 50.86"
+   },
+   {
+    "measure": "major_ports_utilisation_fy21",
+    "label": "Capacity used at the major ports, FY21",
+    "period": "FY21",
+    "value": 43.1,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 23,
+    "quote": "The capacity utilization, which was 43.10 percent in 2020-21, increased to 50.86 percent in 2024-25"
+   },
+   {
+    "measure": "major_ports_share",
+    "label": "Major ports' share of all cargo at Indian ports, FY25",
+    "period": "FY25",
+    "value": 53.52,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 18,
+    "quote": "Major Ports handled 53.52 percent of the total cargo handled in 2024-25"
+   },
+   {
+    "measure": "all_ports_cargo",
+    "label": "Cargo at all Indian ports, FY25 (million tonnes)",
+    "period": "FY25",
+    "value": 1597.27,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 18,
+    "quote": "the total cargo handled increased from 1542.88 MT in 2023-24 to 1597.27 MT in 2024-25"
+   },
+   {
+    "measure": "notified_non_major_ports",
+    "label": "Notified non-major ports",
+    "period": "FY25",
+    "value": 217,
+    "unit": "ports",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 21,
+    "quote": "12* operational Major Ports and 217 notified Non-Major Ports"
+   },
+   {
+    "measure": "non_major_ports_with_cargo",
+    "label": "Non-major ports that handled cargo, FY25",
+    "period": "FY25",
+    "value": 61,
+    "unit": "ports",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 37,
+    "quote": "In 2024-25, 61 Non-Major Ports were reported to have handled cargo traffic"
+   },
+   {
+    "measure": "gujarat_share",
+    "label": "Gujarat's share of cargo at all Indian ports, FY25",
+    "period": "FY25",
+    "value": 39.94,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 22,
+    "quote": "Gujarat has emerged as the premier Maritime State in terms of port traffic and accounted for 39.94 percent of the total cargo handled at Indian ports"
+   },
+   {
+    "measure": "major_ports_cargo_fy21",
+    "label": "Cargo at the major ports, FY21 (million tonnes)",
+    "period": "FY21",
+    "value": 672.68,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 10,
+    "quote": "Major Ports 704.93 672.68 720.05 784.31 819.29 854.86"
+   },
+   {
+    "measure": "major_ports_cargo_fy20",
+    "label": "Cargo at the major ports, FY20 (million tonnes)",
+    "period": "FY20",
+    "value": 704.93,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 10,
+    "quote": "Major Ports 704.93 672.68 720.05 784.31 819.29 854.86"
+   },
+   {
+    "measure": "all_ports_fy21_growth",
+    "label": "Change in cargo at all Indian ports, FY21",
+    "period": "FY21",
+    "value": -5.3,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 19,
+    "quote": "Cargo 348.69 107.32 13.89 256.77 31.36 491.96 1249.99 2020-21 Share (in percent) 27.90 8.59 1.11 20.54 2.51 39.36 100.00 Growth (in percent) -16.74 12.20 -7.45 -13.66 -2.35 6.71 -5.30"
+   },
+   {
+    "measure": "non_major_cagr",
+    "label": "Yearly growth of cargo at the non-major ports, FY02 to FY25 (compound)",
+    "period": "FY02–FY25",
+    "value": 8.67,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 18,
+    "quote": "During 2001-02 to 2024-25, there was a compound annual growth rate (CAGR) of 5.14 percent in total cargo throughput at Indian Ports. CAGR in cargo handled at Major Ports and Non- Major Ports were 3.00 percent and 8.67 percent"
+   },
+   {
+    "measure": "major_cagr",
+    "label": "Yearly growth of cargo at the major ports, FY02 to FY25 (compound)",
+    "period": "FY02–FY25",
+    "value": 3.0,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 18,
+    "quote": "During 2001-02 to 2024-25, there was a compound annual growth rate (CAGR) of 5.14 percent in total cargo throughput at Indian Ports. CAGR in cargo handled at Major Ports and Non- Major Ports were 3.00 percent"
+   },
+   {
+    "measure": "major_ports_trt",
+    "label": "Average turnaround time of ships at the major ports, FY25 (hours)",
+    "period": "FY25",
+    "value": 58.28,
+    "unit": "hours",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 33,
+    "quote": "Deendayal Port Authority 62.16 59.99 77.58 98.36 125.84 All Ports 52.32 53.34 51.48 52.82 58.28"
+   },
+   {
+    "measure": "major_ports_trt_container",
+    "label": "Average turnaround time of container ships at the major ports, FY25 (hours)",
+    "period": "FY25",
+    "value": 30.73,
+    "unit": "hours",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 33,
+    "quote": "the average TRT was least in case of container vessels (30.73 hours)"
+   },
+   {
+    "measure": "major_ports_operating_income",
+    "label": "Operating income of all major ports, FY25 (₹ crore)",
+    "period": "FY25",
+    "value": 21243.33,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 208,
+    "quote": "2024-25 2820.02 2460.76 3261.69 542.97 921.36 946.88 1013.56 1094.34 1138.42 2117.81 2452.40 1794.81 678.31 21243.33"
+   },
+   {
+    "measure": "major_ports_operating_surplus",
+    "label": "Operating surplus of all major ports, FY25 (₹ crore)",
+    "period": "FY25",
+    "value": 12234.13,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1812.64 1359.49 2138.72 240.77 611.00 524.76 727.08 420.00 859.38 1328.84 1603.43 634.09 -26.07 12234.13"
+   },
+   {
+    "measure": "major_ports_net_surplus",
+    "label": "Net surplus before tax of all major ports, FY25 (₹ crore)",
+    "period": "FY25",
+    "value": 8732.69,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 209,
+    "quote": "2024-25 1877.28 -1031.73 2238.38 -29.14 646.46 13.50 831.36 164.33 837.54 1007.17 1860.00 647.70 -330.16 8732.69"
+   },
+   {
+    "measure": "major_ports_capex",
+    "label": "Capital spending at the major ports including private (PPP) projects, FY26 (₹ crore)",
+    "period": "FY26",
+    "value": 14953,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Monthly%20Summary%20for%20the%20month%20of%20March%202026.pdf",
+    "page": 1,
+    "quote": "During 2025-26, overall Capex including IEBR and PPP was to the tune of ₹14,953 crore as against ₹9,708 crore during 2024-25"
+   },
+   {
+    "measure": "major_ports_capex_fy25",
+    "label": "Capital spending at the major ports including private (PPP) projects, FY25 (₹ crore)",
+    "period": "FY25",
+    "value": 9708,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Monthly%20Summary%20for%20the%20month%20of%20March%202026.pdf",
+    "page": 1,
+    "quote": "During 2025-26, overall Capex including IEBR and PPP was to the tune of ₹14,953 crore as against ₹9,708 crore during 2024-25"
+   },
+   {
+    "measure": "ppp_nmpa_berth9",
+    "label": "A PPP project approved in March 2026: liquid bulk berth 9 at New Mangalore (₹ crore)",
+    "period": "Mar 2026",
+    "value": 438.29,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Monthly%20Summary%20for%20the%20month%20of%20March%202026.pdf",
+    "page": 1,
+    "quote": "Redevelopment of Berth No. 9 for Handling Liquid Bulk Cargo at New Mangalore Port through PPP Mode at an Estimated Cost of ₹ 438.29 Crore"
+   },
+   {
+    "measure": "vadhvan_cost",
+    "label": "Estimated cost of the new major port at Vadhvan (₹ crore)",
+    "period": "approved 19 Jun 2024",
+    "value": 76220,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 9,
+    "quote": "The Union Cabinet approved the establishment of a new Major Port at Vadhvan near Dahanu in Maharashtra on 19th June 2024, at an estimated cost of Rs. 76,220 crore"
+   },
+   {
+    "measure": "vadhvan_jnpa_stake",
+    "label": "JNPA's share of Vadhvan Port Project Limited",
+    "period": "2025-26",
+    "value": 74,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 9,
+    "quote": "with equity participation of 74% and 26%, respectively"
+   },
+   {
+    "measure": "mdf_corpus",
+    "label": "Planned corpus of the Maritime Development Fund (₹ crore)",
+    "period": "approved 24 Sep 2025",
+    "value": 25000,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+    "page": 9,
+    "quote": "MoPSW envisions establishing a MDF with a corpus of Rs.25,000 crore"
+   },
+   {
+    "measure": "major_ports_income_per_tonne",
+    "label": "Operating income per tonne of cargo, all major ports, FY25 (rupees)",
+    "period": "FY25",
+    "value": 235.08,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "All Major Ports 233.97 237.27 235.08 112.80 110.71 102.12 121.18 126.56 132.96"
+   },
+   {
+    "measure": "major_ports_surplus_per_tonne",
+    "label": "Operating surplus per tonne of cargo, all major ports, FY25 (rupees)",
+    "period": "FY25",
+    "value": 132.96,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "All Major Ports 233.97 237.27 235.08 112.80 110.71 102.12 121.18 126.56 132.96"
+   },
+   {
+    "measure": "major_ports_cost_per_tonne",
+    "label": "Operating expenditure per tonne of cargo, all major ports, FY25 (rupees)",
+    "period": "FY25",
+    "value": 102.12,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "page": 156,
+    "quote": "All Major Ports 233.97 237.27 235.08 112.80 110.71 102.12 121.18 126.56 132.96"
+   },
+   {
+    "measure": "major_ports_overseas_mar26",
+    "label": "Change in overseas cargo at the major ports, March 2026 on March 2025",
+    "period": "Mar 2026",
+    "value": -4.32,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",
+    "page": 2,
+    "quote": "Total Cargo handled increased by 0.55% Decrease in Overseas cargo 4.32 % Increase in Coastal cargo 16.76 %"
+   },
+   {
+    "measure": "west_asia_sop_hours",
+    "label": "Time limit for resolving port issues under the Ministry's West Asia SOP, March 2026 (hours)",
+    "period": "Mar 2026",
+    "value": 24,
+    "unit": "hours",
+    "source_kind": "regulator_table",
+    "link": "https://shipmin.gov.in/sites/default/files/Monthly%20Summary%20for%20the%20month%20of%20March%202026.pdf",
+    "page": 1,
+    "quote": "MoPSW Issued an SOP for all ports to mitigate the impact of the ongoing geopolitical disturbance in the Middle East/West Asia on cargo and vessel operations. The SOP mandates regular stakeholder meetings, appointment of a 24×7 nodal officer as the single point of contact, and time-bound resolution of issues within 24 hours (or 72 hours where inter-agency coordination is required)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 507985,
+  "total_value_text": "5,07,985",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 22.6,
+  "median_pb": 3.5,
+  "median_roe": 13.3,
+  "median_roce": 11.6,
+  "median_operating_margin": 43.4,
+  "median_sales_cagr": 14.5,
+  "median_profit_cagr": 16.6,
+  "median_return_1y": 6.4,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 22.6,
+  "with_pe_ttm": 4,
+  "rose_1y": 2,
+  "fell_1y": 2,
+  "with_return_1y": 4,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [
+   {
+    "symbol": "JSWINFRA",
+    "pe_stored": 48.59,
+    "pe_ttm": 52.95,
+    "differs_pct": -8.2
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 4,
+   "revenue": [
+    10939.7,
+    11564.8,
+    12785.1,
+    12811.8,
+    13412.0
+   ],
+   "net_profit": [
+    3642.3,
+    3535.6,
+    3898.3,
+    4121.3,
+    4113.4
+   ],
+   "revenue_text": [
+    "10,940",
+    "11,565",
+    "12,785",
+    "12,812",
+    "13,412"
+   ],
+   "net_profit_text": [
+    "3,642",
+    "3,536",
+    "3,898",
+    "4,121",
+    "4,113"
+   ],
+   "revenue_yoy_pct": 22.6,
+   "revenue_qoq_pct": 4.7,
+   "net_profit_yoy_pct": 12.9,
+   "net_profit_qoq_pct": -0.2,
+   "op_margin_pct": [
+    58.3,
+    57.4,
+    55.2,
+    58.4,
+    57.8
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ADANIPORTS",
+   "isin": "INE742F01042",
+   "name": "Adani Ports & Special Economic Zone Ltd",
+   "market_cap": 423052.97,
+   "pe": 30.94,
+   "pb": 4.12,
+   "roe": 13.33,
+   "roce": 12.18,
+   "dividend_yield": 0.41,
+   "debt_to_equity": 0.56,
+   "sales_cagr": 25.28,
+   "profit_cagr": 20.72,
+   "operating_margin": 46.61,
+   "return_1y": 23.27,
+   "ret_3m": 5.4,
+   "ret_6m": 0.2,
+   "pct_from_high": 7.26,
+   "sector": "Port & Port services",
+   "market_cap_text": "4,23,053",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": 13624.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.05,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 83.3
+  },
+  {
+   "symbol": "JSWINFRA",
+   "isin": "INE880J01026",
+   "name": "JSW Infrastructure Ltd",
+   "market_cap": 76354.15,
+   "pe": 48.59,
+   "pb": 3.71,
+   "roe": 8.01,
+   "roce": 8.96,
+   "dividend_yield": 0.27,
+   "debt_to_equity": 0.41,
+   "sales_cagr": 19.37,
+   "profit_cagr": 14.8,
+   "operating_margin": 40.26,
+   "return_1y": 20.26,
+   "ret_3m": 0.91,
+   "ret_6m": 11.81,
+   "pct_from_high": 12.67,
+   "sector": "Port & Port services",
+   "market_cap_text": "76,354",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": 1441.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 52.95,
+   "pe_stored_vs_ttm_pct": -8.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 15.0
+  },
+  {
+   "symbol": "GPPL",
+   "isin": "INE517F01014",
+   "name": "Gujarat Pipavav Port Ltd",
+   "market_cap": 7831.73,
+   "pe": 14.28,
+   "pb": 3.22,
+   "roe": 22.52,
+   "roce": 27.28,
+   "dividend_yield": 4.94,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.57,
+   "profit_cagr": 18.34,
+   "operating_margin": 55.66,
+   "return_1y": -15.3,
+   "ret_3m": 1.03,
+   "ret_6m": 4.54,
+   "pct_from_high": 19.0,
+   "sector": "Port & Port services",
+   "market_cap_text": "7,832",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": 550.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.22,
+   "pe_stored_vs_ttm_pct": 0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "ATL",
+   "isin": "INE0NN701020",
+   "name": "Allcargo Terminals Ltd",
+   "market_cap": 706.24,
+   "pe": 14.03,
+   "pb": 1.86,
+   "roe": 13.28,
+   "roce": 11.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 4.6,
+   "profit_cagr": -9.06,
+   "operating_margin": 13.59,
+   "return_1y": -7.46,
+   "ret_3m": -2.5,
+   "ret_6m": 2.42,
+   "pct_from_high": 19.63,
+   "sector": "Port & Port services",
+   "market_cap_text": "706",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": 51.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.83,
+   "pe_stored_vs_ttm_pct": 1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "533427",
+   "isin": "INE932K01015",
+   "name": "Vms Industries Ltd",
+   "market_cap": 39.78,
+   "pe": 26.23,
+   "pb": 0.4,
+   "roe": 1.53,
+   "roce": 8.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.13,
+   "sales_cagr": 0.54,
+   "profit_cagr": 22.57,
+   "operating_margin": 6.31,
+   "return_1y": -42.4,
+   "ret_3m": -13.63,
+   "ret_6m": -30.59,
+   "pct_from_high": 52.14,
+   "sector": "Services",
+   "market_cap_text": "40",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Port & Port services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ADANIPORTS",
+   "name": "Adani Ports & Special Economic Zone Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9167.5,
+    9704.6,
+    10737.6,
+    10820.8,
+    11340.4
+   ],
+   "operating_profit": [
+    5550.3,
+    5786.0,
+    6019.8,
+    6540.6,
+    6806.6
+   ],
+   "net_profit": [
+    3109.1,
+    3053.6,
+    3329.0,
+    3620.4,
+    3621.9
+   ],
+   "other_income": [
+    836.6,
+    234.1,
+    751.9,
+    852.9,
+    269.4
+   ],
+   "total_income": [
+    10004.1,
+    9938.7,
+    11489.5,
+    11673.7,
+    11609.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.7,
+   "revenue_qoq_pct": 4.8,
+   "net_profit_yoy_pct": 16.5,
+   "op_margin_pct": [
+    60.5,
+    59.6,
+    56.1,
+    60.4,
+    60.0
+   ],
+   "revenue_text": [
+    "9,167",
+    "9,705",
+    "10,738",
+    "10,821",
+    "11,340"
+   ],
+   "net_profit_text": [
+    "3,109",
+    "3,054",
+    "3,329",
+    "3,620",
+    "3,622"
+   ],
+   "other_income_text": [
+    "837",
+    "234",
+    "752",
+    "853",
+    "269"
+   ],
+   "total_income_text": [
+    "10,004",
+    "9,939",
+    "11,489",
+    "11,674",
+    "11,610"
+   ],
+   "total_income_yoy_pct": 16.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15934,
+    20852,
+    26711,
+    31079,
+    38736
+   ],
+   "net_profit_yearly": [
+    4728,
+    5310,
+    8111,
+    11092,
+    12806
+   ],
+   "operating_profit_yearly": [
+    8879,
+    10947,
+    15864,
+    19025,
+    22851
+   ],
+   "op_margin_yearly_pct": [
+    55.7,
+    52.5,
+    59.4,
+    61.2,
+    59.0
+   ],
+   "revenue_cagr_4y_pct": 24.9,
+   "ttm_net_profit": 13624.91,
+   "pe_ttm": 31.05
+  },
+  {
+   "symbol": "JSWINFRA",
+   "name": "JSW Infrastructure Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1265.6,
+    1349.7,
+    1522.3,
+    1444.8,
+    1480.9
+   ],
+   "operating_profit": [
+    609.7,
+    643.7,
+    769.2,
+    673.8,
+    674.4
+   ],
+   "net_profit": [
+    361.2,
+    359.1,
+    418.3,
+    346.6,
+    317.9
+   ],
+   "other_income": [
+    106.7,
+    59.7,
+    89.7,
+    56.8,
+    188.6
+   ],
+   "total_income": [
+    1372.3,
+    1409.4,
+    1612.0,
+    1501.6,
+    1669.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.0,
+   "revenue_qoq_pct": 2.5,
+   "net_profit_yoy_pct": -12.0,
+   "op_margin_pct": [
+    48.2,
+    47.7,
+    50.5,
+    46.6,
+    45.5
+   ],
+   "revenue_text": [
+    "1,266",
+    "1,350",
+    "1,522",
+    "1,445",
+    "1,481"
+   ],
+   "net_profit_text": [
+    "361",
+    "359",
+    "418",
+    "347",
+    "318"
+   ],
+   "other_income_text": [
+    "107",
+    "60",
+    "90",
+    "57",
+    "189"
+   ],
+   "total_income_text": [
+    "1,372",
+    "1,409",
+    "1,612",
+    "1,502",
+    "1,669"
+   ],
+   "total_income_yoy_pct": 21.7,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3763,
+    4476,
+    5361
+   ],
+   "net_profit_yearly": [
+    1156,
+    1503,
+    1523
+   ],
+   "operating_profit_yearly": [
+    1965,
+    2262,
+    2604
+   ],
+   "op_margin_yearly_pct": [
+    52.2,
+    50.5,
+    48.6
+   ],
+   "ttm_net_profit": 1441.94,
+   "pe_ttm": 52.95
+  },
+  {
+   "symbol": "GPPL",
+   "name": "Gujarat Pipavav Port Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    299.4,
+    292.2,
+    317.2,
+    331.8,
+    339.1
+   ],
+   "operating_profit": [
+    177.8,
+    160.4,
+    223.2,
+    214.0,
+    211.8
+   ],
+   "net_profit": [
+    160.7,
+    107.9,
+    142.2,
+    147.9,
+    152.7
+   ],
+   "other_income": [
+    20.2,
+    15.3,
+    16.2,
+    15.4,
+    17.3
+   ],
+   "total_income": [
+    319.6,
+    307.5,
+    333.4,
+    347.2,
+    356.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.3,
+   "revenue_qoq_pct": 2.2,
+   "net_profit_yoy_pct": -5.0,
+   "op_margin_pct": [
+    59.4,
+    54.9,
+    70.4,
+    64.5,
+    62.5
+   ],
+   "revenue_text": [
+    "299",
+    "292",
+    "317",
+    "332",
+    "339"
+   ],
+   "net_profit_text": [
+    "161",
+    "108",
+    "142",
+    "148",
+    "153"
+   ],
+   "other_income_text": [
+    "20",
+    "15",
+    "16",
+    "15",
+    "17"
+   ],
+   "total_income_text": [
+    "320",
+    "308",
+    "333",
+    "347",
+    "356"
+   ],
+   "total_income_yoy_pct": 11.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    744,
+    917,
+    988,
+    988,
+    1158
+   ],
+   "net_profit_yearly": [
+    197,
+    313,
+    342,
+    397,
+    515
+   ],
+   "operating_profit_yearly": [
+    413,
+    502,
+    573,
+    578,
+    708
+   ],
+   "op_margin_yearly_pct": [
+    55.5,
+    54.8,
+    58.0,
+    58.5,
+    61.1
+   ],
+   "revenue_cagr_4y_pct": 11.7,
+   "ttm_net_profit": 550.7,
+   "pe_ttm": 14.22
+  },
+  {
+   "symbol": "ATL",
+   "name": "Allcargo Terminals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    207.2,
+    218.3,
+    208.0,
+    214.4,
+    251.6
+   ],
+   "operating_profit": [
+    40.3,
+    42.6,
+    44.0,
+    47.5,
+    58.9
+   ],
+   "net_profit": [
+    11.3,
+    15.0,
+    8.8,
+    6.4,
+    20.9
+   ],
+   "other_income": [
+    2.5,
+    1.2,
+    1.6,
+    2.1,
+    2.9
+   ],
+   "total_income": [
+    209.6,
+    219.6,
+    209.7,
+    216.5,
+    254.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.5,
+   "revenue_qoq_pct": 17.4,
+   "net_profit_yoy_pct": 84.9,
+   "op_margin_pct": [
+    19.5,
+    19.5,
+    21.2,
+    22.1,
+    23.4
+   ],
+   "revenue_text": [
+    "207",
+    "218",
+    "208",
+    "214",
+    "252"
+   ],
+   "net_profit_text": [
+    "11",
+    "15",
+    "9",
+    "6",
+    "21"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "2",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "210",
+    "220",
+    "210",
+    "216",
+    "255"
+   ],
+   "total_income_yoy_pct": 21.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    717,
+    733,
+    758,
+    821
+   ],
+   "net_profit_yearly": [
+    59,
+    44,
+    30,
+    44
+   ],
+   "operating_profit_yearly": [
+    null,
+    117,
+    128,
+    162
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    16.0,
+    17.0,
+    19.7
+   ],
+   "ttm_net_profit": 51.06,
+   "pe_ttm": 13.83
+  },
+  {
+   "symbol": "533427",
+   "name": "Vms Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "5 listed companies, worth ₹5.09 lakh Cr. Revenue rose 23% in Jul–Sep 2026 and profit +13.5%; the median stock trades at 42.7× earnings and is up 29% in a year.",
+     "text": "Companies 5 2 with full data Total market value ₹5.09 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +13.5% 2 companies, on a year earlier Median P/E i 42.7× Companies with a profit Median 1-year move +28.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Cargo at government ports jumped 22.6% in October 2026; Adani Ports grew revenue 24% and JSW Infrastructure 17%.",
+     "text": "Nov Major ports i handled 93.64 million tonnes in October (+22.62%) and 566.39 million tonnes in Apr–Oct (+10.24%); container TEUs i +16.86% in October. Ministry of Ports, Shipping and Waterways 28 Oct Adani Ports : revenue +24% to ₹11,340 Cr; profit +18% to ₹3,682 Cr; 118 million tonnes of cargo; raised its FY27 guidance. 27 Oct JSW Infrastructure : revenue ₹1,481 Cr (+17%); profit ₹318 Cr (−12%) on unrealised foreign-exchange losses; India cargo +8%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that own and run ports and terminals, and the logistics around them.",
+     "text": "Adani Ports runs Mundra and other ports in India and abroad, plus logistics and marine services; it handled 27.3% of India's cargo in Jul–Sep 2026. JSW Infrastructure runs ports and terminals that serve mostly JSW group steel, power and cement plants, and third parties. Gujarat Pipavav, run by APM Terminals, handles containers and bulk. The major ports i are government-owned and not listed. Who does what Company What it does Adani Ports & Special Economic Zone Largest port operator; logistics, marine JSW Infrastructure Ports and terminals (JSW group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Port operators Adani Ports & Special Economic Zone , JSW Infrastructure ₹5.09 lakh Cr +22.9% ₹3,940 Cr +13.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Operator by operator Company Revenue, Jul–Sep 2026 Profit Cargo Reported Adani Ports ₹11,340 Cr, +24% ₹3,682 Cr, +18% 118 million tonnes; 27.3% of India's cargo, 44.4% of containers 28 Oct JSW Infrastructure ₹1,481 Cr, +17% ₹318 Cr, −12% (forex losses) 29.4 million tonnes; India operations +8% 27 Oct Gujarat Pipavav +13.3% (FinLit) −5.0% (FinLit) Containers and bulk Oct–Nov Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. FinLit's data lists Gujarat Pipavav under Transport Infrastructure without a sub-industry, so it is not in this page's totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Government ports handled 93.64 million tonnes in October 2026, 22.62% more than a year earlier.",
+     "text": "Measure Latest Period What it tells you Major ports cargo i 93.64 MMT (+22.62%) Oct 2026 Every major port grew Major ports cargo 566.39 MMT (+10.24%) Apr–Oct 2026 Year to date Container TEUs i +16.86% Oct 2026 +12.70% in Apr–Oct Deendayal (Kandla) +79.94% Oct 2026 Largest gain Source: Ministry of Ports, Shipping and Waterways , October 2026 (advance estimates)."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Ports earn per tonne or container handled; costs are mostly fixed, so margins rise with volume. Operating margin was 58.3% against 59.0%.",
+     "text": "Cargo charges. Per tonne of coal, crude, fertiliser and other bulk, and per container. Logistics. Rail, warehouses and trucking around the port; lower margins. Marine services. Tugs and dredging. Group cargo. JSW Infrastructure handles much of its group's cargo, which steadies volumes."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a port company",
+     "lead": "Read cargo volume and share first, then margins and debt.",
+     "text": "Check What it tells you Cargo volume Demand Container share Higher-value cargo EBITDA margin Pricing and mix Capex New terminals Debt and currency Foreign loans cause forex swings Median P/E here is 42.7×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 2 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 9.0% below its high and moved +4.9% in three months.",
+     "text": "Above 50-day average i 2 of 2 11 Dec 2026 Within 10% of 52-week high 1 of 2 11 Dec 2026 Median from 52-week high −9.0% Latest price Median 3-month move +4.9% Weekly closes Value-weighted 3 months +6.8% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can port operators keep pace with October's jump? Revenue rose 22.9% and profit 13.5% in Jul–Sep.",
+     "text": "Supporting Pressuring Major ports cargo +22.6% in October Trade disruptions abroad Containers +16.9% Forex losses on foreign debt New terminals High capex What would answer it: cargo volumes in Oct–Dec and the November port data."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 22.9% and net profit rose 13.5%. Profit grew at 1 of 2; the median company's sales grew 20.4%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +22.9% ₹12,821 Cr combined Operating profit +21.4% Margin 58.3% (was 59.0%) Net profit +13.5% ₹3,940 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Adani Ports & Special Economic Zone ₹11,340 Cr +23.7% +22.6% 60.0% ₹3,622 Cr +16.5% JSW Infrastructure ₹1,481 Cr +17.0% +10.6% 45.5% ₹318 Cr −12.0% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Adani Ports & Special Economic Zone is the largest at ₹4.32 lakh Cr, 85% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Adani Ports & Special Economic Zone Largest port operator 4,32,407 32.2× 13.3% +23.7% +27.0% JSW Infrastructure Ports and terminals (JSW group) 76,284 53.2× 8.0% +17.0% +30.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 15.4% (+2.76 pts in a year) and domestic institutions 12.5% (−0.62 pts); promoters hold 67.2%.",
+     "text": "Foreign institutions 15.4% +2.76 pts in a year Domestic institutions 12.5% −0.62 pts in a year Promoters 67.2% −1.33 pts in a year Over the year, foreign investors added most at JSW Infrastructure (+5.17 pts); domestic institutions added most at JSW Infrastructure (+5.96 pts). Company Promoter Change Foreign Change Domestic Change Adani Ports & Special Economic Zone 66.03% +0.14 pts 15.95% +2.34 pts 13.25% −1.78 pts JSW Infrastructure 73.93% −9.69 pts 12.48% +5.17 pts 8.51% +5.96 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Major port authorities have set their own tariffs since the 2021 Act; private ports run under state maritime boards.",
+     "text": "Rule What it does Source Port tariffs Major port authorities set their own tariffs under the 2021 Act. Ministry of Ports Maritime development Programmes for port capacity and coastal shipping. Ministry of Ports"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A slowdown in trade, currency swings and project delays would show first.",
+     "text": "Risk The number that would show it early Trade slowdown Monthly cargo Currency swings Forex gains and losses Project delays Capacity added Customer concentration Group cargo share"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 5 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How fast is port cargo growing? Major ports: +22.62% in October 2026 and +10.24% in Apr–Oct. Why did JSW Infrastructure's profit fall? Unrealised foreign-exchange losses; revenue rose 17%. How big is Adani Ports? 118 million tonnes in Jul–Sep 2026: 27.3% of India's cargo and 44.4% of containers."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Ports, Shipping and Waterways : major ports cargo, October 2026 Company results for Jul–Sep 2026: Adani Ports, JSW Infrastructure FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +22.9%, profit +13.5%. Source: FinLit. Cargo. Major ports +22.62% in October. Source: Ministry of Ports. Adani Ports. Revenue +24%. Source: Adani Ports. Containers. TEUs +16.86%. Source: Ministry of Ports. Valuation. Median P/E 42.7×; median one-year return +28.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +22.9%, operating profit +21.4%, net profit +13.5% on a year earlier, across 2 companies; operating margin 58.3% against 59.0%.",
+     "text": "Revenue ₹12,821 Cr +22.9% YoY Operating profit ₹7,481 Cr +21.4% YoY Operating margin 58.3% was 59.0% Net profit ₹3,940 Cr +13.5% YoY Profit grew at 1 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +4.5% and operating profit +3.7%. FinLit quarterly results data. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 8.0% to 13.3%, median 10.7%; median P/E 42.7×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Adani Ports & Special Economic Zone 4,32,407 32.2× 4.29× 17.9× 13.3% 12.2% 0.56 59.0% 25.3% +27.0% JSW Infrastructure 76,284 53.2× 4.06× 26.6× 8.0% 9.0% 0.41 48.6% – +30.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹44,097 Cr of annual revenue. Adani Ports & Special Economic Zone sells the most (88%).",
+     "text": "Adani Ports is the largest private operator by far; JSW Infrastructure is second; the 12 major ports compete for the same cargo. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Adani Ports & Special Economic Zone 38,736 87.8% 12,806 33.1% 12.2% 25.3% JSW Infrastructure 5,361 12.2% 1,523 28.4% 9.0% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 2 companies with a figure hold more cash than debt; median debt is 0.48× equity. Most stretched: Adani Ports & Special Economic Zone, with net debt 2.2× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Adani Ports & Special Economic Zone 0.56× 2.2× 12.2% 13.3% JSW Infrastructure 0.41× 2.2× 9.0% 8.0% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Major ports cargo rose 22.6% in October: trade, containers and coastal shipping drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Trade Imports and exports Major ports +22.6% Containers Higher-value cargo TEUs +16.9% Group cargo Steady volumes JSW Infrastructure"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Adani Ports raised its FY27 guidance; JSW Infrastructure's operating EBITDA rose 11%.",
+     "text": "Company What management said When Adani Ports Raised FY27 revenue, EBITDA and capex guidance. Results, 28 Oct 2026 JSW Infrastructure Operating EBITDA ₹674 Cr (+11%); cargo 60.5 million tonnes in Apr–Sep (+4%). Results, 27 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 42.7×, median P/B 4.17×, median EV/EBITDA 22.2×. Lowest P/B: JSW Infrastructure (4.06×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Adani Ports & Special Economic Zone 32.2× 4.29× 17.9× 0.40% JSW Infrastructure 53.2× 4.06× 26.6× 0.28% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 15.4% (+2.76 pts in a year) and domestic institutions 12.5% (−0.62 pts); promoters hold 67.2%.",
+     "text": "Over the year, foreign investors added most at JSW Infrastructure (+5.17 pts); domestic institutions added most at JSW Infrastructure (+5.96 pts). Company Promoter Change Foreign Change Domestic Change Adani Ports & Special Economic Zone 66.03% +0.14 pts 15.95% +2.34 pts 13.25% −1.78 pts JSW Infrastructure 73.93% −9.69 pts 12.48% +5.17 pts 8.51% +5.96 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Adani Ports & Special Economic Zone holds 85% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Adani Ports & Special Economic Zone 4,32,407 85.0% ₹38,736 Cr JSW Infrastructure 76,284 15.0% ₹5,361 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +4.9%; over a year +28.9%, against +27.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Adani Ports & Special Economic Zone −2.1% +7.6% +27.0% −5.2% JSW Infrastructure +2.8% +2.1% +30.9% −12.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Adani Ports & Special Economic Zone ₹4,32,407 Cr Largest port operator; logistics, marine Jul–Sep 2026: revenue ₹11,340 Cr ( +23.7% ), operating profit ₹6,807 Cr ( +22.6% ), net profit ₹3,622 Cr ( +16.5% ). P/E 32.2×, ROE 13.3%, debt/equity 0.56, 1 year +27.0% . Open the company report JSW Infrastructure ₹76,284 Cr Ports and terminals (JSW group) Jul–Sep 2026: revenue ₹1,481 Cr ( +17.0% ), operating profit ₹674 Cr ( +10.6% ), net profit ₹318 Cr ( −12.0% ). P/E 53.2×, ROE 8.0%, debt/equity 0.41, 1 year +30.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A slowdown in trade, currency swings and project delays would show first.",
+     "text": "Risk Most exposed Why Trade slowdown Companies here Monthly cargo Currency swings Companies here Forex gains and losses Project delays Companies here Capacity added Customer concentration Companies here Group cargo share"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Container and coastal cargo look strongest; bulk depends on coal and steel.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Containers Trade growth Global disruptions TEUs Bulk Coal, steel, fertiliser Commodity cycles Tonnes Logistics Integrated services Thin margins Margin Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: November port data in December; Oct–Dec results by 14 Feb 2027.",
+     "text": "Dec 2026 November major ports cargo · Ministry of Ports Volumes. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How fast is port cargo growing? Major ports: +22.62% in October 2026 and +10.24% in Apr–Oct. Why did JSW Infrastructure's profit fall? Unrealised foreign-exchange losses; revenue rose 17%. How big is Adani Ports? 118 million tonnes in Jul–Sep 2026: 27.3% of India's cargo and 44.4% of containers."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Major ports The 12 ports owned by the central government (Deendayal, Paradip, JNPA and others). Private ports such as Mundra are counted separately, as non-major ports. TEU Twenty-foot equivalent unit: the standard way of counting containers. A 40-foot container is two TEUs."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Ports, Shipping and Waterways : major ports cargo, October 2026 Company results for Jul–Sep 2026: Adani Ports, JSW Infrastructure FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

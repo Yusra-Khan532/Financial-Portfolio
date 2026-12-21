@@ -1,0 +1,1067 @@
+"""Answer cards without a model (task #767, docs/finlit-ai/PLAN.md B3: "questions the documents answer (what, how much, explain, compare,
+define) get a structured card from pieces and live data, with source chips; the 500 most-asked questions precomputed nightly").
+
+A card is given only when FinLit's own documents and data really answer the question; otherwise None and the written answer runs as before.
+Six shapes, each strict (every content word of the question must be accounted for, or there is no card):
+
+  define    "what is the repo rate?", "what does ROE mean?", "define CAGR": the Glossary's own entry (meaning, why it matters, how to read it,
+            formula), exact name or alias only; asked on a company's page, the company's own figure for that measure is added from its report.
+  terms     "difference between CPI and WPI", "P/E vs P/B": two Glossary entries side by side.
+  faq       a question the Learn docs already answer word for word ("How concentrated is the cement industry?"): the answer under that question in
+            the doc's "Questions people ask" (or "Common questions"), from the section's own HTML; the doc's subject must be named in the question.
+  section   "what are the key risks for the cement industry?", "explain the growth drivers of dairy": the doc's section of that topic, its one-line
+            answer and its table or its sub-headings, the Full report where the member's plan opens it, else the Quick view.
+  figures   "what is TCS's P/E?", "market cap of Infosys": the figures of the company's report (ratios) and its quote, as this member sees them.
+  compare   "compare TCS and Infosys", "HDFC Bank vs ICICI Bank ROE": the same figures side by side in a table, same measures and periods.
+
+Every figure on a card is quoted from a piece, the Glossary or FinLit's routes, and every line carries its source in square brackets (the panel's
+source chip) with its date. The text passes the advice guard (service.reads_like_advice) or no card is given. Cards cost no model call and use no
+question of the month; each is counted as a "computed" answer (ask/api.py served(), the scorecard) and as a card.
+
+Shared cache (CLAUDE.md, "shared caches never mix people or plans"): only cards built from documents and the Glossary are kept in Redis, by the
+question's words and by the Learn access tier the member's plan opens ("free" or "paid", learn/search.access_levels), so a Free member never gets a
+card holding paid text. Figure cards read the member's own view of the company routes and are never shared.
+Nightly (job "ask-cards"): the 500 questions asked most in the last 90 days (the question memory and the Learn question log, counted by their
+words; topped up from the team's question bank when fewer were asked) get their document cards built for both tiers, so they answer at once.
+ASK_CARDS=off in the server's settings switches cards off (every question then goes to the written answer, as before)."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import html as htmllib
+import json
+import logging
+import os
+import re
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+
+from ..report_format import day_text, fmt_unit, time_ist
+from . import companies as C
+from .qbank import _LIVE, _STOP as QSTOP, _norm as qnorm, _stem
+from .calc import calc_card as _calc_card
+
+log = logging.getLogger("finlit.ask.cards")
+
+VERSION = "c1"                       # a new version is never served a card kept by an older one
+KEY = "ask:card:{v}:{tier}:{h}"      # a document card, by Learn access tier and the question's words
+RUN_KEY = "ask:cards:last"           # the nightly job's last summary (counts only, never a member's question)
+NIGHT_SECONDS = 36 * 3600            # a precomputed card lives until after the next night's run
+LIVE_SECONDS = 6 * 3600              # a card built on a question keeps its copy for 6 hours (the docs change at night)
+TOP = 500                            # the plan: "the 500 most-asked questions precomputed nightly"
+LOG_DAYS = 90
+LOOKUP_SECONDS = 6.0                 # a card not ready in time is left to the written answer
+LABEL = "Answer card: FinLit's documents and data, no AI model"
+ENGINE = "card"
+GLOSSARY_SOURCE = "FinLit Glossary"
+FAQ_KEYS = ("faq",)
+LIBRARY_SECONDS = 1800.0
+
+
+def enabled() -> bool:
+    return os.environ.get("ASK_CARDS", "on").strip().lower() != "off"
+
+
+# ------------------------------------------------------------------------------------------------ words
+# Words that carry no subject of their own in these shapes: a question made of the subject plus only these is answered by the card.
+SOFT = {_stem(w) for w in """sector sectors industry industries india indian listed company companies business businesses space segment""".split()}
+FILLER = set(QSTOP) | {_stem(w) for w in """current currently latest today todays now right moment value figure number level stock stocks share shares ltd
+limited ratio ratios tell me give show please find check nse bse rs inr whats what's kya hai h hota hoti kitna batao key main major biggest big
+important describe list summarise summarize explain overview brief short simple simply plain words term terms concept meaning mean means define
+definition the s compare comparison versus vs between both side by face facing affect affecting impact impacting""".split()}
+
+
+def stems(text: str) -> List[str]:
+    return [w for w in qnorm(text) if w]
+
+
+def content(text: str) -> Set[str]:
+    return {w for w in stems(text) if w not in QSTOP and not re.fullmatch(r"[^a-z0-9₹]+", w)}
+
+
+def qkey(question: str) -> str:
+    """The question's words, as the cache key sees them: 'What is ROE?' and 'what is roe' are one card. Pure: tested."""
+    return " ".join(stems(question))[:300]
+
+
+def qhash(question: str) -> str:
+    return hashlib.sha1(qkey(question).encode("utf-8")).hexdigest()[:20]   # nosec B324 - a cache key, not a secret
+
+
+def tier_of(levels: Sequence[str]) -> str:
+    return "paid" if "paid" in levels else "free"
+
+
+_BLOCK = re.compile(r"</?(?:p|div|br|li|ul|ol|tr|td|th|table|thead|tbody|h[1-6]|details|summary|dt|dd|dl|section|blockquote)\b[^>]*>", re.I)
+
+
+def _plain(fragment: str) -> str:
+    """A section's HTML as text: a block tag is a space, an inline tag (a live figure's <span>, <b>, <a>) is nothing, so "₹<span>9,20,843</span>
+    Cr" stays "₹9,20,843 Cr". Pure: tested."""
+    t = _BLOCK.sub(" ", fragment or "")
+    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", "", t)).split())
+
+
+def sentences(text: str, n: int) -> str:
+    """The first n sentences of a text (never cut inside 12.4% or ₹1.2 L Cr). Pure: tested."""
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹(“\"])", (text or "").strip())
+    return " ".join(parts[:n]).strip()
+
+
+# ------------------------------------------------------------------------------------------------ the Glossary
+_GLOSS: Dict[str, Any] = {}
+
+
+def _gkey(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def glossary_index() -> Dict[str, Dict[str, Any]]:
+    if not _GLOSS:
+        from .pages import glossary_terms
+        idx: Dict[str, Dict[str, Any]] = {}
+        for t in glossary_terms():
+            for name in [t.get("term", ""), *(t.get("aliases") or [])]:
+                k = _gkey(name)
+                if len(k) >= 2:
+                    idx.setdefault(k, t)
+                    bare = _gkey(re.sub(r"\s*\([^)]*\)\s*", " ", name))   # "Accounts receivable (debtors)" is also "accounts receivable"
+                    if len(bare) >= 2:
+                        idx.setdefault(bare, t)
+        _GLOSS["idx"] = idx
+    return _GLOSS["idx"]
+
+
+def term_of(text: str) -> Optional[Dict[str, Any]]:
+    """The Glossary entry whose name or alias is exactly this text (an article or 'ratio' around it is allowed). Pure over the data file: tested."""
+    t = re.sub(r"^(?:an?|the)\s+", "", (text or "").strip().strip("?.!\"' ").lower())
+    idx = glossary_index()
+    for cand in (t, re.sub(r"\s+ratio$", "", t), t + " ratio", re.sub(r"s$", "", t)):
+        hit = idx.get(_gkey(cand))
+        if hit:
+            return hit
+    return None
+
+
+_DEFINE = [re.compile(p, re.I) for p in (
+    r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
+    r"(?:\s*,?\s*(?:and\s+)?(?:how\s+(?:is\s+it|are\s+they|is\s+this)\s+(?:calculated|measured|computed|worked\s+out|read)|how\s+does\s+it\s+work|"
+    r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
+    r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
+    r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
+    r"^(?:define|definition\s+of|meaning\s+of|explain\s+(?:the\s+)?(?:term|concept|meaning\s+of)|explain)\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s*\??$",
+    r"^(?P<t>[^?]{2,60}?)\s+(?:meaning|definition|kya\s+(?:hota|hoti)\s+(?:hai|h)|kya\s+(?:hai|h))\s*\??$",
+)]
+_TERMS = [re.compile(p, re.I) for p in (
+    r"^(?:what(?:'s|\s+is)\s+|explain\s+)?(?:the\s+)?difference\s+between\s+(?:an?\s+|the\s+)?(?P<a>[^?]{2,50}?)\s+and\s+(?:an?\s+|the\s+)?(?P<b>[^?]{2,50}?)\s*\??$",
+    r"^(?P<a>[^?]{2,40}?)\s+(?:vs\.?|versus|v/s)\s+(?P<b>[^?]{2,40}?)\s*\??$",
+    r"^what\s+(?:is|are)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s*,?\s*and\s+how\s+(?:is\s+it|are\s+they|does\s+it\s+differ|do\s+they\s+differ)"
+    r"(?:\s+(?:different|differ))?\s+from\s+(?:an?\s+|the\s+)?(?P<b>[^?]{2,50}?)\s*\??$",
+    # task #843: "What are contango and backwardation?": two Glossary entries asked together (a single entry of that name is tried first, as a definition)
+    r"^what\s+(?:is|are)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,40}?)\s+and\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,40}?)\s*\??$",
+)]
+
+
+def define_term(question: str) -> Optional[Dict[str, Any]]:
+    q = " ".join((question or "").split())
+    for rx in _DEFINE:
+        m = rx.match(q)
+        if m:
+            t = term_of(m.group("t"))
+            if t and (t.get("example") or not re.search(r"\bexample\b", q, re.I)):   # an example asked for and none kept: no card
+                return t
+    return None
+
+
+def two_terms(question: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
+    q = " ".join((question or "").split())
+    for rx in _TERMS:
+        m = rx.match(q)
+        if m:
+            a, b = term_of(m.group("a")), term_of(m.group("b"))
+            if not a and " " in m.group("b").strip():   # a shared last word: "growth and IDCW options" = growth option, IDCW option
+                words = m.group("b").strip().split()
+                tail = words[-1]
+                a = term_of(f"{m.group('a')} {tail}") or term_of(f"{m.group('a')} {tail.rstrip('s')}")
+                b = b or term_of(" ".join(words[:-1]) + " " + tail.rstrip("s")) or term_of(" ".join(words[:-1]))
+            if a and b:
+                return a, b             # the same entry for both ("CPI and WPI"): that entry explains both, as one definition
+    return None
+
+
+def _gloss_link(t: Dict[str, Any]) -> Dict[str, str]:
+    return {"to": f"/glossary#{t.get('id')}", "label": f"Glossary: {str(t.get('term'))[:48]}"}
+
+
+def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
+    src = f"[{GLOSSARY_SOURCE}: {t.get('term')}]"
+    lines = [f"{t.get('term')}: {t.get('meaning')} {src}"]
+    if t.get("why"):
+        lines.append(f"- Why it matters: {t['why']} {src}")
+    if t.get("how"):
+        lines.append(f"- How to read it: {t['how']} {src}")
+    if t.get("formula"):
+        lines.append(f"- Formula: {t['formula']} {src}")
+    ex = t.get("example")
+    if ex:      # the Glossary's Worked example is 3 to 5 numbered steps (glossary_parts.py); an older entry may keep one sentence
+        steps = [" ".join(str(x).split()) for x in ex] if isinstance(ex, list) else [" ".join(str(ex).split())]
+        lines.append("- Example: " + " ".join(steps) + f" {src}")     # the steps in order, as one line (no step numbers: every figure is the entry's own)
+    if t.get("finlit"):
+        lines.append(f"- On FinLit: {t['finlit']} {src}")
+    return {"kind": "define", "text": "\n".join(lines), "pages": [_gloss_link(t)], "sources": ["lookup_glossary"], "shared": True,
+            "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}}
+
+
+def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
+    """Two to four Glossary entries side by side."""
+    def cell(s: Any) -> str:
+        return " ".join(str(s or "—").replace("|", "/").split())
+    rows = [("What it is", "meaning"), ("Why it matters", "why"), ("How to read it", "how")]
+    if any(t.get("formula") for t in ts):
+        rows.append(("Formula", "formula"))
+    names = [str(t.get("term")) for t in ts]
+    lines = [f"{', '.join(names[:-1])} and {names[-1]}, side by side from the FinLit Glossary. [{GLOSSARY_SOURCE}]",
+             "| | " + " | ".join(cell(n) for n in names) + " |", "|---|" + "---|" * len(ts)]
+    lines += [f"| {name} | " + " | ".join(cell(t.get(k)) for t in ts) + " |" for name, k in rows]
+    return {"kind": "terms", "text": "\n".join(lines), "pages": [_gloss_link(t) for t in ts], "sources": ["lookup_glossary"], "shared": True,
+            "subject": {"kind": "concept", "id": str(ts[0].get("id") or "")[:80]}}
+
+
+# The question is matched after its whitespace is collapsed to single spaces, so the patterns use one literal space (no \s* round a lazy group:
+# CodeQL's polynomial-backtracking check, PR #1864).
+_MANY = re.compile(r"^(?:(?:what(?:'s| is| are) |explain )?(?:the )?differences? between|compare) (?P<l>[^?]{5,160}?) ?[?.]?$", re.I)
+
+
+def many_terms(question: str) -> Optional[List[Dict[str, Any]]]:
+    """Three or four Glossary entries a question asks to tell apart ("the difference between revenue, EBITDA, operating profit and net
+    profit"): every one must be a Glossary entry, each a different one, and nothing else asked. Pure over the data file: tested."""
+    m = _MANY.match(" ".join((question or "").split()))
+    if not m:
+        return None
+    parts = [p.strip() for p in re.split(r" ?, ?(?:and )?| and ", m.group("l")) if p.strip()]
+    if not 3 <= len(parts) <= 4:
+        return None
+    out: List[Dict[str, Any]] = []
+    for p in parts:
+        t = term_of(re.sub(r"^(?:an?|the)\s+", "", p, flags=re.I))
+        if not t or any(t.get("id") == o.get("id") for o in out):
+            return None
+        out.append(t)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the Learn library (docs, FAQ pairs)
+LEVEL_RANK = {"industry": 0, "sector": 1, "sub": 2, "macro": 3, "economy": 4, "index": 5, "tool": 6}
+GENERIC = {_stem(w) for w in "product products service services other related misc & and miscellaneous".split()}
+
+
+@dataclass
+class Doc:
+    doc_id: str
+    name: str
+    title: str
+    slug: str
+    level: str
+    keys: frozenset
+
+
+@dataclass
+class Pair:
+    doc_id: str
+    view: str
+    section_key: str
+    section: str
+    access: str
+    as_of: Any
+    question: str
+    answer: str
+    words: frozenset
+
+
+@dataclass
+class Library:
+    docs: Dict[str, Doc] = field(default_factory=dict)
+    pairs: List[Pair] = field(default_factory=list)
+    at: float = 0.0
+
+
+def doc_keys(name: str) -> frozenset:
+    return frozenset(w for w in content(name) if w not in GENERIC)
+
+
+_SUMMARY = re.compile(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", re.I | re.S)
+
+
+def faq_pairs(body_html: str) -> List[Tuple[str, str]]:
+    """(question, answer) of every <details><summary>question?</summary>answer</details> in a section. Pure: tested."""
+    out = []
+    for q, a in _SUMMARY.findall(body_html or ""):
+        q, a = _plain(q), _plain(a)
+        if q.endswith("?") and a:
+            out.append((q, a))
+    return out
+
+
+_LIB = Library()
+
+
+async def library(conn: Any, fresh: bool = False) -> Library:
+    """Every live doc's name and every FAQ pair, read once per half hour per process (about 2,600 short pairs)."""
+    if not fresh and _LIB.docs and time.monotonic() - _LIB.at < LIBRARY_SECONDS:
+        return _LIB
+    lib = Library(at=time.monotonic())
+    for r in await conn.fetch("SELECT doc_id, name, coalesce(title, name) AS title, slug, level FROM doc WHERE status = 'live'"):
+        lib.docs[r["doc_id"]] = Doc(r["doc_id"], r["name"], r["title"], r["slug"], r["level"], doc_keys(r["name"]))
+    rows = await conn.fetch(
+        "SELECT doc_id, view, section_key, title, access, as_of, body_html FROM doc_section "
+        "WHERE is_current AND NOT coalesce(held, false) AND section_key = ANY($1::text[]) AND body_html LIKE '%<summary%'", list(FAQ_KEYS))
+    for r in rows:
+        if r["doc_id"] not in lib.docs:
+            continue
+        for q, a in faq_pairs(r["body_html"]):
+            lib.pairs.append(Pair(r["doc_id"], r["view"], r["section_key"], r["title"], r["access"], r["as_of"], q, a, frozenset(content(q))))
+    _LIB.docs, _LIB.pairs, _LIB.at = lib.docs, lib.pairs, lib.at
+    return _LIB
+
+
+def named_docs(words: Set[str], lib: Library) -> List[Doc]:
+    """The docs whose whole name (its distinctive words) is in the question, most specific first. Pure: tested."""
+    hits = [d for d in lib.docs.values() if d.keys and d.keys <= words]
+    hits.sort(key=lambda d: (-len(d.keys), LEVEL_RANK.get(d.level, 9), d.doc_id))
+    return hits
+
+
+def one_doc(words: Set[str], lib: Library) -> Optional[Doc]:
+    """The doc the question names, when it names one clearly: the most specific name, and no other doc with an equally specific one of another
+    level ranking first."""
+    hits = named_docs(words, lib)
+    if not hits:
+        return None
+    best = hits[0]
+    rivals = [d for d in hits[1:] if len(d.keys) == len(best.keys) and LEVEL_RANK.get(d.level, 9) == LEVEL_RANK.get(best.level, 9)]
+    return None if rivals else best
+
+
+def cite(doc: Doc, section: str, heading: str, as_of: Any) -> str:
+    from ..learn.search import cite_of
+    return cite_of(doc.title, section, heading, as_of)
+
+
+def faq_match(question: str, lib: Library, levels: Sequence[str]) -> Optional[Pair]:
+    """The FAQ pair that is this question: every word of the question is in the pair's question or its doc's name, the pair's own words are all
+    asked (one may be missing from a long one), and the doc's subject is named. Questions about now ("today", "current") are left to the live
+    answer. Pure over the library: tested."""
+    if _LIVE.search(question or ""):
+        return None
+    q = {w for w in content(question) if w not in SOFT}
+    if len(q) < 2:
+        return None
+    best: List[Tuple[int, int, Pair]] = []
+    for p in lib.pairs:
+        if p.access not in levels:
+            continue
+        d = lib.docs.get(p.doc_id)
+        if d is None:
+            continue
+        own = {w for w in p.words if w not in SOFT}
+        if not (q <= own | d.keys) or not (q & d.keys or own & d.keys):
+            continue
+        missing = own - q - d.keys
+        if len(missing) > (1 if len(own) >= 4 else 0):
+            continue
+        if not d.keys <= q | own:        # the doc's subject must be named, in the question or in the pair's own question
+            continue
+        full_named = 0 if d.keys <= q else 1
+        best.append((full_named, len(missing), p))
+    if not best:
+        return None
+    best.sort(key=lambda x: (x[0], x[1], LEVEL_RANK.get(lib.docs[x[2].doc_id].level, 9), 0 if x[2].view == "full" else 1, x[2].doc_id))
+    top = best[0]
+    rivals = {x[2].doc_id for x in best if x[:2] == top[:2] and LEVEL_RANK.get(lib.docs[x[2].doc_id].level, 9) == LEVEL_RANK.get(lib.docs[top[2].doc_id].level, 9)}
+    if len(rivals) > 1:
+        return None                      # two docs answer it the same way: not clear which the member means
+    return top[2]
+
+
+SUBJECT_OF_LEVEL = {"industry": "sector", "sector": "sector", "sub": "sector", "macro": "economy", "economy": "economy", "index": "market"}
+
+
+def doc_subject(doc: Doc) -> Dict[str, str]:
+    """What a document card is about, for the panel (ask/api.py answer_subject's kinds) and the disclaimer under it."""
+    return {"kind": SUBJECT_OF_LEVEL.get(doc.level, "general"), "id": re.sub(r"[^a-z0-9-]+", "-", doc.name.lower()).strip("-")[:80]}
+
+
+def faq_card(p: Pair, lib: Library) -> Dict[str, Any]:
+    d = lib.docs[p.doc_id]
+    c = cite(d, p.section, p.question, p.as_of)
+    lines = [f"{p.question}", f"{p.answer} [{c}]"]
+    link = {"to": f"{d.slug}{'?view=full' if p.view == 'full' else ''}#{p.section_key}", "label": f"Learn: {d.name}"[:60]}
+    return {"kind": "faq", "text": "\n".join(lines), "pages": [link], "sources": ["search_documents"], "shared": True,
+            "access": p.access, "subject": doc_subject(d)}
+
+
+# Section topics: the words that ask for a section, and the section keys that hold it (docs/finlit-ai: the Learn templates' keys).
+TOPICS: List[Tuple[str, re.Pattern]] = [(k, re.compile(p, re.I)) for k, p in (
+    ("risk", r"\b(?:key |main |major |biggest )?(?:risks?|threats?|shocks?|headwinds|what could go wrong)\b"),
+    ("drivers", r"\b(?:key |main )?(?:growth )?(?:drivers?|tailwinds)\b|\bwhat drives\b"),
+    ("money", r"\bmakes? (?:its |their )?money\b|\bbusiness model\b|\brevenue model\b|\bearns? (?:its |their )?(?:money|revenue|profits?)\b"),
+    ("pol", r"\b(?:government )?(?:polic(?:y|ies)|regulations?|rules?|regulators?)\b(?: and (?:polic(?:y|ies)|regulations?|rules?))?"),
+    ("changed", r"\bwhat(?:'s| has| have)? changed\b|\b(?:recent|latest) changes\b"),
+    ("demand", r"\bmarket size\b|\bhow big is\b|\bsize of (?:the )?market\b"),
+    ("cal", r"\bdates ahead\b|\bupcoming (?:events|dates)\b|\bevent calendar\b"),
+    ("ind", r"\bindicators? to watch\b|\bkey indicators\b|\bwhat to watch\b"),
+    ("gloss", r"\b(?:key |the )?terms used\b|\bjargon\b"),
+    ("cos", r"\b(?:which|what) companies\b|\b(?:key|major|main|biggest|largest|top) (?:companies|players)\b|\bwho are the (?:players|companies)\b"),
+)]
+SECTION_LEAD = re.compile(r"^(?:what|which|who|how)\b|^(?:explain|list|describe|summari[sz]e|tell me about|give me)\b", re.I)
+
+
+def section_ask(question: str, lib: Library) -> Optional[Tuple[str, Doc]]:
+    """(section key, doc) when the question asks for one topic of one named doc and nothing else. Pure over the library: tested."""
+    q = " ".join((question or "").split())
+    if _LIVE.search(q) or not SECTION_LEAD.search(q):
+        return None
+    found = [(k, rx.search(q)) for k, rx in TOPICS]
+    found = [(k, m) for k, m in found if m]
+    if len(found) != 1:
+        return None
+    key, rx = found[0][0], dict(TOPICS)[found[0][0]]
+    rest = rx.sub(" ", q)
+    words = content(rest)
+    doc = one_doc(words, lib)
+    if doc is None:
+        return None
+    left = {w for w in words - doc.keys if w not in FILLER and w not in SOFT and w not in GENERIC}
+    if left - {_stem(w) for w in "for of in on to the do does make money earn".split()}:
+        return None
+    return key, doc
+
+
+async def section_card(conn: Any, key: str, doc: Doc, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
+    secs = await conn.fetch(
+        "SELECT view, section_key, title, access, as_of, answer_line FROM doc_section WHERE doc_id = $1 AND section_key = $2 AND is_current "
+        "AND NOT coalesce(held, false) AND access = ANY($3::text[]) ORDER BY (view = 'full') DESC LIMIT 1", doc.doc_id, key, list(levels))
+    if not secs:
+        return None
+    s = secs[0]
+    pieces = await conn.fetch(
+        "SELECT heading, text, table_rows, as_of FROM ai_piece WHERE doc_id = $1 AND view = $2 AND section_key = $3 AND access = ANY($4::text[]) "
+        "ORDER BY piece_no", doc.doc_id, s["view"], key, list(levels))
+    if not pieces:
+        return None
+    c = cite(doc, s["title"], "", s["as_of"])
+    lead = (s["answer_line"] or "").strip() or sentences(pieces[0]["text"], 1)
+    if not lead:
+        return None
+    lines = [f"{s['title']}: {doc.name} (FinLit Learn, {'Full report' if s['view'] == 'full' else 'Quick view'})", f"{lead} [{c}]"]
+    rows = next((list(p["table_rows"]) for p in pieces if p["table_rows"]), [])
+    subs = [p for p in pieces if p["heading"] and p["heading"] != s["title"] and "(part " not in p["heading"] and (p["text"] or "").strip()]
+    if subs:
+        for p in subs[:6]:
+            lines.append(f"- {p['heading']}: {sentences(p['text'], 1)} [{cite(doc, s['title'], p['heading'], p['as_of'])}]")
+    elif len(rows) >= 2:
+        cells = [[x.strip().replace("|", "/") for x in r.split(" · ")] for r in rows[:9]]
+        width = len(cells[0])
+        cells = [r for r in cells if len(r) == width]
+        if len(cells) < 2:
+            return None
+        lines.append("| " + " | ".join(cells[0]) + " |")
+        lines.append("|" + "---|" * width)
+        lines += ["| " + " | ".join(r) + " |" for r in cells[1:]]
+        lines.append(f"Source: {c}")
+    else:
+        body = sentences(" ".join((p["text"] or "") for p in pieces), 5)
+        if not body or body == lead:
+            return None
+        lines.append(f"- {body} [{c}]")
+    link = {"to": f"{doc.slug}{'?view=full' if s['view'] == 'full' else ''}#{key}", "label": f"Learn: {doc.name}"[:60]}
+    return {"kind": "section", "text": "\n".join(lines), "pages": [link], "sources": ["search_documents"], "shared": True, "access": s["access"],
+            "subject": doc_subject(doc)}
+
+
+# ------------------------------------------------------------------------------------------------ company figures (the member's own view)
+# (key, where, the words people write); where: "quote" (the report's quote: price, market cap, 52-week range) or "ratios" (the report's ratios)
+METRICS: List[Tuple[str, str, Tuple[str, ...]]] = [
+    ("pe", "ratios", ("p e ratio", "p e", "pe ratio", "pe", "price to earnings ratio", "price to earnings", "price earnings ratio", "price earnings")),
+    ("pb", "ratios", ("p b ratio", "p b", "pb ratio", "pb", "price to book ratio", "price to book", "price book")),
+    ("ps", "ratios", ("p s ratio", "p s", "price to sales ratio", "price to sales")),
+    ("ev_ebitda", "ratios", ("ev ebitda", "ev to ebitda", "enterprise value to ebitda")),
+    ("roe", "ratios", ("roe", "return on equity")),
+    ("roce", "ratios", ("roce", "return on capital employed")),
+    ("roa", "ratios", ("roa", "return on assets")),
+    ("net_margin", "ratios", ("net profit margin", "net margin", "profit margin", "npm")),
+    ("operating_margin", "ratios", ("operating profit margin", "operating margin", "opm")),
+    ("ebitda_margin", "ratios", ("ebitda margin",)),
+    ("debt_to_equity", "ratios", ("debt to equity ratio", "debt to equity", "debt equity ratio", "debt equity", "d e ratio", "d e")),
+    ("current_ratio", "ratios", ("current ratio",)),
+    ("interest_coverage", "ratios", ("interest coverage ratio", "interest coverage")),
+    ("dividend_yield", "ratios", ("dividend yield",)),
+    ("dividend_payout", "ratios", ("dividend payout ratio", "dividend payout", "payout ratio")),
+    ("revenue_cagr_3y", "ratios", ("3 year sales cagr", "3y sales cagr", "3 year revenue cagr", "3y revenue cagr", "3 year sales growth", "3 year revenue growth")),
+    ("revenue_cagr_5y", "ratios", ("5 year sales cagr", "5y sales cagr", "5 year revenue cagr", "5y revenue cagr", "5 year sales growth", "5 year revenue growth",
+                                   "sales cagr", "revenue cagr")),
+    ("profit_cagr_3y", "ratios", ("3 year profit cagr", "3y profit cagr", "3 year profit growth")),
+    ("profit_cagr_5y", "ratios", ("5 year profit cagr", "5y profit cagr", "5 year profit growth", "profit cagr")),
+    ("sales_growth_latest", "ratios", ("sales growth", "revenue growth")),
+    ("profit_growth_latest", "ratios", ("profit growth", "net profit growth")),
+    ("price", "quote", ("current share price", "share price", "stock price", "market price", "current price", "price", "ltp")),
+    ("market_cap", "quote", ("market capitalisation", "market capitalization", "market cap", "mcap", "m cap")),
+    ("high52", "quote", ("52 week high", "52w high", "1 year high", "one year high")),
+    ("low52", "quote", ("52 week low", "52w low", "1 year low", "one year low")),
+]
+LABELS = {"price": "Share price", "market_cap": "Market cap", "high52": "52-week high", "low52": "52-week low"}
+_RATIO_LABELS = {"pe": "P/E", "pb": "P/B", "roe": "ROE", "roce": "ROCE", "net_margin": "Net margin", "revenue_cagr_5y": "5Y sales CAGR",
+                 "profit_cagr_5y": "5Y profit CAGR", "debt_to_equity": "Debt / equity"}
+
+
+def _label_of(key: str) -> str:
+    return _RATIO_LABELS.get(key, key.replace("_", " "))
+COMPARE_SET = ("market_cap", "pe", "pb", "roe", "roce", "net_margin", "revenue_cagr_5y", "profit_cagr_5y", "debt_to_equity")
+_PHRASES = sorted(((C.norm(p), k) for k, _, ps in METRICS for p in ps), key=lambda x: -len(x[0]))
+WHERE = {k: w for k, w, _ in METRICS}
+LOOKUP_FILL = {w for w in """what whats is are was the a an of for s current currently latest today todays now right at moment how much its company
+stock share shares and & ltd limited tell me give show please value figure ratio on in compare comparison versus vs v between with both kya hai h kitna
+batao find check nse bse india rs inr side by its their were""".split()}
+# Theme words for a comparison ("compare TCS, Infosys and HCL Tech on growth, margins and valuation"): each brings the measures FinLit's report
+# shows for that theme; a theme measure blank for one company is left out and named, as long as one measure of every theme asked remains.
+THEMES: Dict[str, Tuple[str, ...]] = {
+    "growth": ("revenue_cagr_5y", "profit_cagr_5y"), "margins": ("operating_margin", "net_margin"), "margin": ("operating_margin", "net_margin"),
+    "profitability": ("operating_margin", "net_margin", "roe"), "valuation": ("pe", "pb", "ev_ebitda"), "valuations": ("pe", "pb", "ev_ebitda"),
+    "return ratios": ("roe", "roce"), "returns on capital": ("roe", "roce"), "leverage": ("debt_to_equity",), "debt": ("debt_to_equity",),
+}
+_COMPARE_WORD = re.compile(r"\b(compare|comparison|versus|vs\.?|v/s|between|against|side by side)\b", re.I)
+
+
+@dataclass
+class Ask:
+    symbols: List[str]
+    metrics: List[str]
+    compare: bool
+    chosen: bool = True        # the measures were named in the question (False: FinLit's standard comparison set)
+    optional: Tuple[str, ...] = ()      # measures a theme word brought in ("margins", "valuation"): one blank for a company is left out and named
+    dropped: Tuple[str, ...] = ()       # set by settle(): the optional measures left out
+
+
+def figures_ask(question: str, names: List[Tuple[str, str, bool]], symbols: set) -> Optional[Ask]:
+    """The companies and measures of a lookup ("TCS P/E", "compare TCS and Infosys ROE") when the question asks for nothing else. Pure: tested."""
+    if not question or len(question) > 160:
+        return None
+    found = C.find(question, names, symbols, limit=3)
+    if not found:
+        return None
+    q = f" {C.norm(question.replace('/', ' ').replace('-', ' '))} "
+    def where(sym: str) -> int:               # the companies in the order the question names them
+        keys = [k for k, s_, _ in names if s_ == sym] + [a for a, s_ in C.ALIASES.items() if s_ == sym] + [sym.lower()]
+        at = [q.find(f" {k} ") for k in keys if f" {k} " in q] + [q.find(f" {k}s ") for k in keys if f" {k}s " in q]
+        return min(at) if at else 10 ** 6
+    found.sort(key=where)
+    for key, sym, _ in names:                       # the companies' own words go first (their names may hold a measure word: "Price")
+        if sym in found and f" {key} " in q:
+            q = q.replace(f" {key} ", " ")
+    for alias, sym in C.ALIASES.items():
+        if sym in found:
+            q = q.replace(f" {alias} ", " ")
+    for sym in found:
+        q = re.sub(rf"\s{re.escape(sym.lower())}s?\s", " ", q)
+    # "revenue and profit growth over the last five years" = the 5-year sales and profit CAGR the report shows
+    q = re.sub(r"\s(sales|revenue) (?:and|&) profit growth\s", r" \1 growth profit growth ", q)
+    five = re.search(r"\s(?:over |in )?(?:the )?(?:last|past) (?:five|5) years\s", q)
+    if five:
+        q = q.replace(five.group(0), " ")
+        q = re.sub(r"(?<=\s)(sales|revenue|profit) growth(?=\s)", r"5 year \1 growth", q)
+    metrics: List[str] = []
+    q0, at = q, {}
+    for phrase, key in _PHRASES:
+        while f" {phrase} " in q:
+            q = q.replace(f" {phrase} ", " ", 1)
+            if key not in metrics:
+                metrics.append(key)
+                at[key] = q0.find(f" {phrase} ")
+    themes: List[Tuple[str, ...]] = []
+    if len(found) >= 2:                       # theme words only in a comparison
+        seen: List[Tuple[int, Tuple[str, ...]]] = []
+        for word in sorted(THEMES, key=len, reverse=True):
+            while f" {word} " in q:
+                seen.append((q.find(f" {word} "), THEMES[word]))
+                q = q.replace(f" {word} ", " " * (len(word) + 1), 1)      # same length, so later positions hold
+        for _, group in sorted(seen):                       # in the order the question names them
+            if group not in themes:
+                themes.append(group)
+    metrics.sort(key=lambda k: at.get(k, 0))                 # in the order the question asks them
+    optional: List[str] = []
+    for group in themes:
+        for k in group:
+            if k not in metrics:
+                metrics.append(k)
+                optional.append(k)
+    left = [w for w in q.split() if w not in LOOKUP_FILL and not (w.endswith("s") and w[:-1] in LOOKUP_FILL)]
+    if left:
+        return None
+    if themes:
+        return Ask(found, metrics[:10], True, chosen=True, optional=tuple(optional), dropped=())
+    compare = len(found) >= 2
+    if compare and not metrics and not _COMPARE_WORD.search(question):
+        return None
+    if not compare and not metrics:
+        return None
+    return Ask(found, metrics[:8] or list(COMPARE_SET), compare, chosen=bool(metrics))
+
+
+def _parse(tool_text: str) -> Optional[Dict[str, Any]]:
+    try:
+        env = json.loads(tool_text)
+    except (TypeError, ValueError):
+        return None
+    return env if isinstance(env, dict) else None
+
+
+def _day_of(v: Any) -> str:
+    if not v:
+        return ""
+    try:
+        d = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except ValueError:
+        return str(v)[:10]
+    return day_text(d.date())
+
+
+async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """The measures asked, as the member's plan shows them on the company report: figures {key: (label, shown, period, source line)}, the
+    company's name, and the measures FinLit does not show for it (missing). None when its routes could not be read."""
+    from . import tools
+    need_q = True        # the quote also gives the company's name
+    need_r = any(WHERE[k] == "ratios" for k in wanted)
+    calls = ([tools.run(gw, "get_stock_quote", {"symbol": sym})] if need_q else []) + ([tools.run(gw, "get_ratios", {"symbol": sym})] if need_r else [])
+    got = await asyncio.gather(*calls)
+    qenv = _parse(got[0]["text"]) if need_q and not got[0]["error"] else None
+    renv = _parse(got[-1]["text"]) if need_r and not got[-1]["error"] else None
+    if (need_q and not qenv) or (need_r and not renv):
+        return None
+    out: Dict[str, Any] = {}
+    missing: List[str] = []
+    name = sym
+    if qenv:
+        qd = qenv.get("data") or {}
+        name = qd.get("name") or sym
+        quote = qd.get("quote") or {}
+        when = quote.get("asOf") or qenv.get("asOf")
+        try:
+            t = datetime.fromisoformat(str(when).replace("Z", "+00:00")) if when else None
+        except ValueError:
+            t = None
+        stamp = (f"{day_text(t.date())}, {time_ist(t)}" if t and t.tzinfo else _day_of(when)) if when else ""
+        src = f"FinLit quote · {stamp}" if stamp else "FinLit quote"
+        vals = {"price": (quote.get("price"), "₹"), "market_cap": (quote.get("marketCapCr"), "Cr"), "high52": (quote.get("high52"), "₹"),
+                "low52": (quote.get("low52"), "₹")}
+        for k in wanted:
+            if WHERE[k] != "quote":
+                continue
+            v, unit = vals[k]
+            if not isinstance(v, (int, float)):
+                missing.append(k)
+                continue
+            shown = fmt_unit(float(v), "Cr") if unit == "Cr" else "₹" + fmt_unit(float(v))
+            out[k] = (LABELS[k], shown, stamp, src)
+    if renv:
+        latest = (renv.get("data") or {}).get("latest") or {}
+        upd = _day_of(renv.get("asOf"))
+        src = "FinLit company report, ratios" + (f" · updated {upd}" if upd else "")
+        for k in wanted:
+            if WHERE[k] != "ratios":
+                continue
+            r = latest.get(k)
+            if not isinstance(r, dict) or not isinstance(r.get("value"), (int, float)):
+                missing.append(k)
+                continue
+            out[k] = (str(r.get("label") or k), fmt_unit(float(r["value"]), r.get("unit")), str(r.get("period") or ""), src)
+    return {"symbol": sym, "name": name, "figures": out, "missing": missing}
+
+
+def _gloss_for_metric(key: str) -> Optional[Dict[str, Any]]:
+    for k, _, ps in METRICS:
+        if k == key:
+            for p in ps:
+                t = term_of(p)
+                if t:
+                    return t
+    return None
+
+
+def settle(ask: Ask, rows: Sequence[Optional[Dict[str, Any]]]) -> Optional[Ask]:
+    """The measures the card shows. A measure the member named must be there for every company, or there is no card (the written answer says why
+    it is blank); from the standard comparison set, a measure FinLit does not show for one of the companies (a bank has no ROCE) is left out and
+    the card says so, as long as four remain. Pure: tested."""
+    if any(r is None for r in rows):
+        return None
+    gone = [k for k in ask.metrics if any(k in (r or {}).get("missing", []) for r in rows)]
+    if not gone:
+        return ask
+    if ask.optional and not set(gone) - set(ask.optional):
+        kept = [k for k in ask.metrics if k not in gone]
+        themes = {g for g in THEMES.values() if set(g) & set(ask.optional)}
+        if kept and all(set(g) & set(kept) for g in themes):
+            return Ask(ask.symbols, kept, ask.compare, chosen=True, optional=ask.optional, dropped=tuple(gone))
+        return None
+    if ask.chosen:
+        return None
+    kept = [k for k in ask.metrics if k not in gone]
+    return Ask(ask.symbols, kept, ask.compare, chosen=False) if len(kept) >= 4 else None
+
+
+def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
+    pages = [{"to": f"/stocks/{r['symbol']}", "label": f"{r['symbol']} company report"} for r in rows]
+    if not ask.compare:
+        r = rows[0]
+        lines = [f"{r['name']} ({r['symbol']}), from its FinLit company report:"]
+        for k in ask.metrics:
+            label, shown, period, src = r["figures"][k]
+            lines.append(f"- {label}: {shown}" + (f" ({period})" if period and period not in src else "") + f" [{src}]")
+        if len(ask.metrics) == 1:
+            t = _gloss_for_metric(ask.metrics[0])
+            if t:
+                lines.append(f"- What it measures: {t.get('meaning')} [{GLOSSARY_SOURCE}: {t.get('term')}]")
+                pages.append(_gloss_link(t))
+        return {"kind": "figures", "text": "\n".join(lines), "pages": pages[:4], "sources": sorted({"get_ratios" if WHERE[k] == "ratios" else "get_stock_quote" for k in ask.metrics}),
+                "shared": False, "subject": {"kind": "company", "id": r["symbol"]}}
+    syms = [r["symbol"] for r in rows]
+    lines = [f"{', '.join(r['name'] for r in rows[:-1])} and {rows[-1]['name']}, side by side from their FinLit company reports:",
+             "| Measure | " + " | ".join(syms) + " | Period |", "|---|" + "---|" * len(syms) + "---|"]
+    srcs: List[str] = []
+    for k in ask.metrics:
+        cells = [r["figures"][k] for r in rows]
+        periods = {c[2] for c in cells}
+        period = cells[0][2] if len(periods) == 1 else "; ".join(f"{s}: {c[2]}" for s, c in zip(syms, cells))
+        lines.append(f"| {cells[0][0]} | " + " | ".join(c[1] for c in cells) + f" | {period} |")
+        for c in cells:
+            if c[3] not in srcs:
+                srcs.append(c[3])
+    left_out = [(k, [r["symbol"] for r in rows if k in r.get("missing", [])]) for k in COMPARE_SET if not ask.chosen and k not in ask.metrics]
+    left_out += [(k, [r["symbol"] for r in rows if k in r.get("missing", [])]) for k in ask.dropped]
+    left_out = [(k, who) for k, who in left_out if who]
+    if left_out:
+        lines.append("Not shown: " + "; ".join(f"{LABELS.get(k) or _label_of(k)} (FinLit's report has no figure for {', '.join(who)})" for k, who in left_out) + ".")
+    lines.append("Source: " + "; ".join(sorted(set(re.sub(r" · .*$", "", s) for s in srcs))) + " · " +
+                 "; ".join(sorted({m.group(1) for s in srcs for m in [re.search(r" · (.*)$", s)] if m})))
+    return {"kind": "compare", "text": "\n".join(lines), "pages": pages[:4],
+            "sources": sorted({"get_ratios" if WHERE[k] == "ratios" else "get_stock_quote" for k in ask.metrics}), "shared": False,
+            "subject": {"kind": "general", "id": "compare"}}
+
+
+# ------------------------------------------------------------------------------------------------ India's economy (the India economy page)
+# (the page's card key, the words people write); "GDP" alone is left out: the page has its growth, not its size.
+INDICATORS: List[Tuple[str, Tuple[str, ...]]] = [
+    ("real_rate", ("real repo rate", "real interest rate", "real policy rate")),
+    ("repo", ("rbi repo rate", "repo rate", "policy rate", "rbi policy rate", "rbi rate")),
+    ("cpi", ("cpi inflation rate", "cpi inflation", "retail inflation rate", "retail inflation", "consumer price inflation", "inflation rate", "inflation",
+             "consumer price index", "cpi")),
+    ("wpi", ("wpi inflation rate", "wpi inflation", "wholesale inflation rate", "wholesale inflation", "wholesale price inflation", "wholesale price index", "wpi")),
+    ("gdp", ("gdp growth rate", "gdp growth", "real gdp growth", "economic growth rate", "economic growth", "growth rate of the economy")),
+    ("iip", ("iip growth", "iip", "industrial production growth", "industrial production", "industrial output", "index of industrial production")),
+    ("unemployment", ("unemployment rate in the latest periodic labour force survey", "unemployment rate in the latest labour force survey",
+                      "unemployment rate", "unemployment", "jobless rate")),
+    ("fx_reserves", ("foreign exchange reserves", "forex reserves", "fx reserves", "foreign reserves")),
+    ("usdinr", ("rupee dollar exchange rate", "dollar rupee exchange rate", "rupee dollar rate", "dollar rupee rate", "usd inr rate", "usd inr", "usdinr",
+                "inr usd", "rupee against the dollar", "rupee versus dollar", "rupee vs dollar", "rupee per dollar", "rupee per us dollar", "dollar rate",
+                "rupee exchange rate", "exchange rate of the rupee", "dollar to rupee", "dollar to inr")),
+    ("brent_d", ("brent crude oil price", "brent crude price", "brent crude", "brent oil price", "brent price", "brent", "crude oil price", "crude price",
+                 "oil price", "price of crude oil", "price of crude", "price of oil")),
+    ("credit_yoy", ("bank credit growth", "credit growth", "bank loan growth", "loan growth")),
+]
+_IND_PHRASES = sorted(((C.norm(p), k) for k, ps in INDICATORS for p in ps), key=lambda x: -len(x[0]))
+ECON_FILL = LOOKUP_FILL | {w for w in """india indias indian rbi rate rates current today now latest level levels in s country nation economy economy's
+official reading figure month this week year how high low last quarter was were large big growth""".split()}
+
+
+def economy_ask(question: str) -> List[str]:
+    """The India economy figures a question asks for ("what is the current repo rate?", "India's CPI inflation", "USD INR"), when it asks for
+    nothing else; [] otherwise (another country, a forecast, a reason). Pure: tested."""
+    if not question or len(question) > 160 or re.search(r"(why|will|forecast|expect|outlook|next|predict|should|history|trend|since|over the)", question, re.I):
+        return []
+    q = f" {C.norm(question.replace('/', ' ').replace('-', ' ').replace(chr(39) + 's', ' '))} "
+    keys: List[str] = []
+    for phrase, key in _IND_PHRASES:
+        while f" {phrase} " in q:
+            q = q.replace(f" {phrase} ", " ", 1)
+            if key not in keys:
+                keys.append(key)
+    if not keys or [w for w in q.split() if w not in ECON_FILL]:
+        return []
+    return keys[:4]
+
+
+def _num(v: float, unit: str) -> str:
+    if unit == "%":
+        return f"{v:.2f}%".replace("-", "−")
+    if unit == "pp":
+        return f"{v:+.2f} pp".replace("-", "−")
+    if unit == "₹":
+        return f"₹{v:.2f}"
+    if unit == "US$ bn":
+        return f"US${v:,.1f} bn"
+    return f"{v:,.2f} {unit}"
+
+
+def economy_lines(m: Dict[str, Any], keys: Sequence[str]) -> Optional[List[str]]:
+    """One line per figure from the India economy page's own cards: the value, its period and publisher, and the reading before it. None when
+    any figure asked is not on the page. Pure: tested."""
+    cards_ = {c.get("key"): c for c in (m.get("cards") or []) if isinstance(c, dict)}
+    upd = _day_of(m.get("updatedAt"))
+    out: List[str] = []
+    for k in keys:
+        c = cards_.get(k)
+        if not c or not isinstance(c.get("value"), (int, float)):
+            return None
+        unit = str(c.get("unit") or "")
+        src = f"{c.get('source')}, via FinLit's India economy page" + (f" · updated {upd}" if upd else "")
+        period = str(c.get("period") or "")
+        line = f"{c.get('label')}: {_num(float(c['value']), unit)}" + (f", {period}" if "(" in period else f" ({period})" if period else "")
+        if isinstance(c.get("prev"), (int, float)) and c.get("prevPeriod"):
+            pp = str(c["prevPeriod"])
+            avg = "monthly average " if "monthly average" in str(c.get("what") or "").lower() and re.fullmatch(r"[A-Z][a-z]{2} \d{4}", pp) else ""
+            word = "" if pp.startswith(("before", "previous")) else "on " if re.match(r"\d{1,2} [A-Z][a-z]{2} \d{4}$", pp) else "in "
+            line += f"; {_num(float(c['prev']), unit)} {avg}{word}{pp}"
+        if isinstance(c.get("yearAgo"), (int, float)):
+            line += f"; {_num(float(c['yearAgo']), unit)} a year earlier"
+        out.append(f"{line} [{src}]")
+    return out
+
+
+async def economy_card(gw: Any, keys: Sequence[str]) -> Optional[Dict[str, Any]]:
+    m = await gw.json("/api/macro", subject="The India economy page")
+    lines = economy_lines(m or {}, keys)
+    if not lines:
+        return None
+    cards_ = {c.get("key"): c for c in (m.get("cards") or []) if isinstance(c, dict)}
+    text = ["From FinLit's India economy page:"] + [f"- {x}" for x in lines]
+    if len(keys) == 1 and cards_[keys[0]].get("what"):
+        text.append(f"- What it measures: {cards_[keys[0]]['what']} [FinLit's India economy page]")
+    return {"kind": "economy", "text": "\n".join(text), "pages": [{"to": "/macro", "label": "India economy"}], "sources": ["get_india_economy"],
+            "shared": False, "subject": {"kind": "economy", "id": keys[0]}}
+
+
+def indicators_of_term(t: Dict[str, Any]) -> List[str]:
+    """The India economy figures a Glossary entry is about ("Repo rate" -> repo; "CPI and WPI" -> cpi, wpi). Pure: tested."""
+    names = {_gkey(n) for n in [t.get("term", ""), *(t.get("aliases") or [])]}
+    out = []
+    for k, ps in INDICATORS:
+        if any(_gkey(p) in names for p in ps) and k not in out:
+            out.append(k)
+    return out[:2]
+
+
+# ------------------------------------------------------------------------------------------------ one question
+def passes_guard(card: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The advice guard (the same rule as every written answer): a card that reads like advice is never given."""
+    from .service import reads_like_advice
+    if not card or not card.get("text") or reads_like_advice(card["text"]):
+        return None
+    return card
+
+
+def glossary_card(question: str) -> Optional[Dict[str, Any]]:
+    """A card from the Glossary alone (the same for every member): define or terms. Pure over the data file: tested."""
+    t = define_term(question)
+    if t:
+        return passes_guard(define_card(t))
+    pair = two_terms(question)
+    if pair:
+        return passes_guard(define_card(pair[0]) if pair[0].get("id") == pair[1].get("id") else terms_card(*pair))
+    many = many_terms(question)
+    if many:
+        return passes_guard(terms_card(*many))
+    return None
+
+
+async def document_card(conn: Any, question: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """A card from the Glossary or the Learn docs only (the same for every member of a tier): define, terms, faq or section."""
+    return passes_guard(_calc_card(question)) or glossary_card(question) or await library_card(conn, question, levels)
+
+
+async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """A card from the Learn docs: a documented question (faq) or one topic of one doc (section)."""
+    from .ownreports import sums_card      # task #868: an industry's combined figure, from its Full report's Key highlights
+    own = await sums_card(conn, question, levels)
+    if own is not None:
+        return passes_guard(own)
+    lib = await library(conn)
+    p = faq_match(question, lib, levels)
+    if p is not None:
+        return passes_guard(faq_card(p, lib))
+    s = section_ask(question, lib)
+    if s is not None:
+        return passes_guard(await section_card(conn, s[0], s[1], levels))
+    return None
+
+
+async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """A card of live figures: India's economy (the India economy page), or the company figures the member's plan shows (figures or compare)."""
+    keys = economy_ask(question)
+    if keys:
+        return passes_guard(await economy_card(gw, keys))
+    names, symbols = await C.load(gw)
+    ask = figures_ask(question, names, symbols)
+    if ask is not None:
+        rows = await asyncio.gather(*[company_figures(gw, s, ask.metrics) for s in ask.symbols])
+        ask = settle(ask, rows)
+        if ask is None:
+            return None
+        return passes_guard(figures_card(list(rows), ask))
+    return None
+
+
+def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[str]) -> Optional[str]:
+    """The measure a definition is about, when FinLit shows it for the page's company ("what is ROE?" asked on TCS's page). Pure: tested."""
+    if card.get("kind") != "define" or not page_symbol:
+        return None
+    t = define_term(question)
+    if not t:
+        return None
+    names = {_gkey(n) for n in [t.get("term", ""), *(t.get("aliases") or [])]}
+    for k, _, ps in METRICS:
+        if any(_gkey(p) in names for p in ps):
+            return k
+    return None
+
+
+async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
+    figures (India's economy, the company's report), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
+    if not enabled() or not question or len(question) > 300:
+        return None
+    key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
+    card: Optional[Dict[str, Any]] = None
+    try:
+        raw = await store.redis.get(key)
+        card = json.loads(raw) if raw else None
+    except Exception:
+        card = None
+    fresh = card is None
+    if card is None:
+        card = passes_guard(_calc_card(question))
+    if card is None:
+        card = glossary_card(question)
+    if card is None:
+        card = await live_card(gw, question)
+    if card is None:
+        async with store.pool.acquire() as conn:
+            card = await library_card(conn, question, levels)
+    if fresh and card is not None and card.get("shared"):
+        try:
+            await store.redis.set(key, json.dumps(card), ex=LIVE_SECONDS)
+        except Exception:   # nosec B110 - a cache write never breaks an answer
+            pass
+    if card is not None and card.get("kind") == "define":
+        t = define_term(question) or (two_terms(question) or (None, None))[0]
+        keys = indicators_of_term(t) if t else []
+        if keys:
+            try:
+                m = await gw.json("/api/macro", subject="The India economy page")
+            except Exception:       # the definition stands without today's figure
+                m = None
+            now = economy_lines(m or {}, keys)
+            if now:
+                card = passes_guard(dict(card, text=card["text"] + "".join(f"\n- Now: {x}" for x in now),
+                                         pages=(card.get("pages") or []) + [{"to": "/macro", "label": "India economy"}]))
+    if card is not None and page_symbol:
+        k = with_page_figure(card, question, page_symbol)
+        if k:
+            try:
+                fig = await company_figures(gw, page_symbol, [k])
+            except Exception:       # the definition stands without the company's figure
+                fig = None
+            if fig and k in fig["figures"]:
+                label, shown, period, src = fig["figures"][k]
+                card = dict(card, text=card["text"] + f"\n- {fig['name']} ({page_symbol}): {label} {shown}" +
+                            (f" ({period})" if period and period not in src else "") + f" [{src}]",
+                            pages=(card.get("pages") or []) + [{"to": f"/stocks/{page_symbol}", "label": f"{page_symbol} company report"}])
+                card = passes_guard(card)
+    return card
+
+
+# ------------------------------------------------------------------------------------------------ nightly: the most-asked questions
+async def most_asked(conn: Any, n: int = TOP, days: int = LOG_DAYS) -> Tuple[List[str], Dict[str, int]]:
+    """The n questions asked most in the last `days` days (FinLit AI's question memory and the Learn question log), counted by their words; the
+    team's question bank fills the list when fewer were asked. Only the questions' words are read: never who asked."""
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    counts: Dict[str, int] = {}
+    text_of: Dict[str, str] = {}
+    sources = {"memory": 0, "learn": 0, "bank": 0}
+    for table, col, src in (("ai_question_memory", "asked_at", "memory"), ("doc_question_log", "asked_at", "learn")):
+        if not await conn.fetchval("SELECT to_regclass($1) IS NOT NULL", table):
+            continue
+        rows = await conn.fetch(f"SELECT question FROM {table} WHERE {col} >= $1 ORDER BY {col} DESC LIMIT 50000", since)  # nosec B608 - fixed names
+        for r in rows:
+            q = " ".join(str(r["question"] or "").split())[:300]
+            k = qkey(q)
+            if len(k) < 3:
+                continue
+            counts[k] = counts.get(k, 0) + 1
+            text_of.setdefault(k, q)
+            sources[src] += 1
+    ranked = sorted(counts, key=lambda k: (-counts[k], k))[:n]
+    out = [text_of[k] for k in ranked]
+    if len(out) < n:
+        from .qbank import bank
+        have = set(ranked)
+        for q in bank()["questions"]:
+            k = qkey(q["question"])
+            if k not in have:
+                out.append(q["question"])
+                have.add(k)
+                sources["bank"] += 1
+            if len(out) >= n:
+                break
+    return out, sources
+
+
+async def precompute(store: Any, n: int = TOP, max_minutes: float = 20.0) -> Dict[str, Any]:
+    """Job "ask-cards": the document cards of the most-asked questions, for both tiers, kept in Redis until after the next night."""
+    started = time.monotonic()
+    async with store.pool.acquire() as conn:
+        questions, sources = await most_asked(conn, n)
+        await library(conn, fresh=True)
+        made = {"free": 0, "paid": 0}
+        kinds: Dict[str, int] = {}
+        done = 0
+        for q in questions:
+            if time.monotonic() - started > max_minutes * 60:
+                break
+            for tier, levels in (("free", ["free"]), ("paid", ["free", "paid"])):
+                try:
+                    card = await document_card(conn, q, levels)
+                except Exception:
+                    log.warning("ask-cards: a card could not be built", exc_info=True)
+                    card = None
+                if card is None:
+                    continue
+                await store.redis.set(KEY.format(v=VERSION, tier=tier, h=qhash(q)), json.dumps(card), ex=NIGHT_SECONDS)
+                made[tier] += 1
+                if tier == "paid":
+                    kinds[card["kind"]] = kinds.get(card["kind"], 0) + 1
+            done += 1
+    res = {"status": "ok" if done == len(questions) else "partial", "questions": len(questions), "checked": done, "cards": made, "kinds": kinds,
+           "sharePaid": round(100.0 * made["paid"] / done, 1) if done else 0.0, "from": sources, "seconds": round(time.monotonic() - started, 1)}
+    try:
+        await store.redis.set(RUN_KEY, json.dumps({**res, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}), ex=8 * 86400)
+    except Exception:   # nosec B110 - the summary is a convenience
+        pass
+    return res
+
+
+async def has_work(store: Any) -> Optional[bool]:
+    """Probe: no run in the last 20 hours."""
+    try:
+        raw = await store.redis.get(RUN_KEY)
+    except Exception:
+        return None
+    if not raw:
+        return True
+    try:
+        at = datetime.fromisoformat(json.loads(raw)["at"])
+    except (ValueError, KeyError, TypeError):
+        return True
+    return datetime.now(timezone.utc) - at > timedelta(hours=20)
+

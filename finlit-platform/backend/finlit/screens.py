@@ -10,12 +10,13 @@ import json
 import logging
 from typing import Any, Dict, List
 
-from . import mailpolicy
+from . import mailpolicy, member_mail
 from .auth.mailer import Mailer
 
 log = logging.getLogger("finlit.screens")
 MODEL = {"overall", "pillar_quality", "pillar_growth", "pillar_profitability", "pillar_balance", "pillar_technical", "fundamental_score", "score_change",
          "strengths_count", "watchouts_count"}
+WHY = "You get this because you saved a screen on FinLit and asked to be told when a company joins."   # the footer line (task #668)
 LEGACY_KEYS = {"change_pct": "ret_1d", "return_1m": "ret_1m", "return_1y": "ret_1y", "sales_cagr": "sales_cagr_5y", "profit_cagr": "profit_cagr_5y"}
 
 
@@ -195,7 +196,7 @@ async def check_screens(pool, mailer: Mailer, site_url: str) -> int:
                         sent += 1
                         if mailpolicy.ALERT_EMAILS:   # alert emails are off (mailpolicy.py): the bell above is the alert
                             try:
-                                await mailer.send(u["email"], subject, body)
+                                await member_mail.send(conn, mailer, u["email"], subject, body, WHY)   # task #668: unsubscribe link and headers
                             except Exception:
                                 log.exception("screen mail failed")
                                 continue
