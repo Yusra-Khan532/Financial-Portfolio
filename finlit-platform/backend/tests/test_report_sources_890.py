@@ -57,13 +57,13 @@ def test_the_mark_survives_the_sanitizer_and_the_live_fill():
 
 
 def test_matched_links_a_record_only_to_its_own_document():
-    # A13's KPI cells carry both their own src and the document they are printed in (#1975); the figure links to its document
+    # A13's KPI cells carry both their own src and the document they are printed in (#1975); the figure is linked only when both name one file
     other = "https://www.bseindia.com/xml-data/corpfiling/AttachLive/other.pdf"
     assert sources.matched(SRC, SRC["url"])["url"] == SRC["url"]                            # same file: the cell's src
     assert sources.matched(SRC, SRC["url"] + "#page=9")["page"] == 5                        # the page fragment is not the file
-    assert sources.matched(SRC, other)["url"] == other                                      # another file: the document, never the stale src
+    assert sources.matched(SRC, other) is None                                              # another file: unmarked, never linked elsewhere
     assert sources.matched(SRC, "http://insecure.example/x.pdf") is None                    # the document fails the check: unmarked
-    assert sources.matched(dict(SRC, url="http://insecure.example/x.pdf"), SRC["url"])["url"] == SRC["url"]   # the cell's src fails: the document
+    assert sources.matched(dict(SRC, url="http://insecure.example/x.pdf"), SRC["url"]) is None   # the cell's src fails: unmarked
     assert sources.matched(SRC, None)["url"] == SRC["url"]                                  # no document given: the src, checked
     assert sources.matched(None, SRC["url"], dict(SRC)) == sources.check(SRC)               # no src: the document's
     assert sources.matched(None, SRC["url"]) is None
