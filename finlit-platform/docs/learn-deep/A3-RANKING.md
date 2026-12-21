@@ -177,7 +177,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 171 | odd | `A-B-healthcare--pharmaceuticals-biotechnology--biotechnology` | Biotechnology | sub | 6 | 61,798 | deep |
 | 172 | even | `A-I-consumer-services--other-consumer-services` | Other Consumer Services | industry | 54 | 60,176 |  |
 | 173 | odd | `A-B-services--commercial-services-supplies--trading-distributors` | Trading & Distributors | sub | 212 | 59,488 | deep |
-| 174 | even | `A-B-capital-goods--industrial-products--electrodes-refractories` | Electrodes & Refractories | sub | 15 | 58,674 |  |
+| 174 | even | `A-B-capital-goods--industrial-products--electrodes-refractories` | Electrodes & Refractories | sub | 15 | 58,674 | deep |
 | 175 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products` | Other Agricultural Products | sub | 86 | 54,990 | deep |
 | 176 | even | `A-I-healthcare--healthcare-equipment-supplies` | Healthcare Equipment & Supplies | industry | 28 | 54,943 | deep |
 | 177 | odd | `A-B-financial-services--capital-markets--financial-products-distributor` | Financial Products Distributor | sub | 5 | 54,604 | deep |
