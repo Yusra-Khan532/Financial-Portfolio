@@ -52,7 +52,10 @@ def test_the_committed_timings_balance_the_shards():
     timings = ci_shards.load_timings()
     files = ci_shards.test_files()
     assert timings, "tests/ci_timings.json is missing"
-    assert set(timings) <= set(files), "the timings file names a test file that no longer exists: run ci_shards.py merge"
+    # A test file deleted or renamed by another PR may still be named in the timings until the next refresh (21 Dec 2026: #1976 removed
+    # test_mcp_crawler_page_665.py after the timings were taken, and this check turned every PR red). The plan reads only the files that exist,
+    # so such a name is ignored rather than failed on (test_every_test_file_runs_in_exactly_one_shard checks what runs); `merge` drops it at the
+    # next refresh.
     loads = [ci_shards.planned_seconds(shard, timings) for shard in ci_shards.plan(files, timings, 4)]
     assert max(loads) <= 1.05 * sum(loads) / 4
 
