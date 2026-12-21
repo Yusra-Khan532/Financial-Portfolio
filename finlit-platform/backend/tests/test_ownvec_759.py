@@ -95,9 +95,17 @@ def test_the_job_is_bulk_in_the_night_shift_under_the_memory_gate_with_its_probe
 
 # ------------------------------------------------------------------------------------------------------------------ with the database
 
-async def _clean(store):
+async def _clean(store, keep_learn_vectors=False):
+    """keep_learn_vectors (CI speed, 22 Dec 2026): keeps the fake encoder's vectors of the Learn pieces, for tests that never count them. OV.run makes
+    a vector only for a piece that has none or whose embed_sha changed, and prune drops the vectors of pieces that are gone, so after OV.run the
+    rows are the same as after a full clean (FakeEncoder is deterministic); only OV.run's own "made" counts differ, which those tests do not read.
+    Remaking all ~13,000 pieces (an executor hop and a transaction each) took about 95 s per test on CI. The test of the job itself
+    (made["learn"] == every piece) still starts from no vectors."""
     async with store.pool.acquire() as conn:
-        await conn.execute("DELETE FROM own_vectors")
+        if keep_learn_vectors:
+            await conn.execute("DELETE FROM own_vectors WHERE NOT (src = 'learn' AND model = $1)", FakeEncoder.version)
+        else:
+            await conn.execute("DELETE FROM own_vectors")
         await conn.execute("DELETE FROM doc_passages")
         await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://test759/%'")
         await conn.execute("DELETE FROM ai_piece WHERE doc_id = 'T759'")
@@ -148,7 +156,7 @@ async def test_the_job_makes_learn_then_passages_remakes_a_rewritten_section_and
 
 @pg
 async def test_the_job_stops_by_itself_when_the_server_is_short_of_memory(store, monkeypatch):
-    await _clean(store)
+    await _clean(store, keep_learn_vectors=True)
     enc = FakeEncoder()
     monkeypatch.setattr(OV, "encoder", lambda: enc)
     await _keep(store, "https://test759/tcs", "TCS", "Call transcript", date(2026, 10, 10), ["Deal wins and margin guidance for the year"])
@@ -164,7 +172,7 @@ async def test_the_job_stops_by_itself_when_the_server_is_short_of_memory(store,
 
 @pg
 async def test_the_retrieval_tests_pages_are_made_first(store, monkeypatch):
-    await _clean(store)
+    await _clean(store, keep_learn_vectors=True)
     enc = FakeEncoder()
     monkeypatch.setattr(OV, "encoder", lambda: enc)
     await _keep(store, "https://test759/new", "INFY", "Results filing", date(2026, 11, 1), ["Newest filing: the board declared an interim dividend of Rs 10"])
@@ -179,7 +187,7 @@ async def test_the_retrieval_tests_pages_are_made_first(store, monkeypatch):
 
 @pg
 async def test_the_search_reads_our_vectors_and_never_asks_perplexity(store, monkeypatch):
-    await _clean(store)
+    await _clean(store, keep_learn_vectors=True)
     enc = FakeEncoder()
     monkeypatch.setattr(OV, "encoder", lambda: enc)
     await _keep(store, "https://test759/lt", "LT", "Call transcript", date(2026, 10, 20),
@@ -226,7 +234,7 @@ async def test_with_the_real_model_a_bank_question_finds_the_banks_page(store, m
 async def test_the_weekly_retrieval_test_measures_our_vectors_beside_the_others(store, monkeypatch):
     from finlit.ask import rerank as RR
     from test_ask_623 import Reader, Writer, _docs
-    await _clean(store)
+    await _clean(store, keep_learn_vectors=True)
     await _docs(store)
     enc = FakeEncoder()
     monkeypatch.setattr(OV, "encoder", lambda: enc)
