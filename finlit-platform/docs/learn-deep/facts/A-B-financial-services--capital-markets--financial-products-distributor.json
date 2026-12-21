@@ -1,0 +1,825 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--financial-products-distributor",
+ "industry": "Capital Markets",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:38:08+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Financial Products Distributor",
+  "column": "basic_industry",
+  "value": "Financial Products Distributor",
+  "industry": "Capital Markets",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-financial-services--capital-markets--financial-products-distributor.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 53805,
+  "total_value_text": "53,805",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 46.7,
+  "median_pb": 12.1,
+  "median_roe": 25.9,
+  "median_roce": 31.4,
+  "median_operating_margin": 39.7,
+  "median_sales_cagr": 28.8,
+  "median_profit_cagr": 32.9,
+  "median_return_1y": 9.6,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 68.7,
+  "with_pe_ttm": 2,
+  "rose_1y": 2,
+  "fell_1y": 1,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    617.2,
+    632.8,
+    648.4,
+    669.6,
+    732.7
+   ],
+   "net_profit": [
+    152.8,
+    157.4,
+    162.2,
+    237.5,
+    160.7
+   ],
+   "revenue_text": [
+    "617",
+    "633",
+    "648",
+    "670",
+    "733"
+   ],
+   "net_profit_text": [
+    "153",
+    "157",
+    "162",
+    "238",
+    "161"
+   ],
+   "revenue_yoy_pct": 18.7,
+   "revenue_qoq_pct": 9.4,
+   "net_profit_yoy_pct": 5.2,
+   "net_profit_qoq_pct": -32.3,
+   "op_margin_pct": [
+    34.0,
+    33.1,
+    27.4,
+    29.5,
+    30.0
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ANANDRATHI",
+   "isin": "INE463V01026",
+   "name": "Anand Rathi Wealth Ltd",
+   "market_cap": 41394.09,
+   "pe": 92.77,
+   "pb": 32.86,
+   "roe": 35.43,
+   "roce": 44.15,
+   "dividend_yield": 0.31,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 28.8,
+   "profit_cagr": 32.93,
+   "operating_margin": 42.22,
+   "return_1y": 69.88,
+   "ret_3m": 13.93,
+   "ret_6m": 40.7,
+   "pct_from_high": 3.4,
+   "sector": "Financial Products Distributor",
+   "market_cap_text": "41,394",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Financial Products Distributor",
+   "ttm_net_profit": 454.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 91.05,
+   "pe_stored_vs_ttm_pct": 1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 76.9
+  },
+  {
+   "symbol": "PRUDENT",
+   "isin": "INE00F201020",
+   "name": "Prudent Corporate Advisory Services Ltd",
+   "market_cap": 12214.14,
+   "pe": 46.68,
+   "pb": 12.08,
+   "roe": 25.88,
+   "roce": 31.42,
+   "dividend_yield": 0.12,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 30.75,
+   "profit_cagr": 28.94,
+   "operating_margin": 24.46,
+   "return_1y": 9.57,
+   "ret_3m": -15.76,
+   "ret_6m": -0.17,
+   "pct_from_high": 26.07,
+   "sector": "Financial Products Distributor",
+   "market_cap_text": "12,214",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Financial Products Distributor",
+   "ttm_net_profit": 263.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 46.41,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 22.7
+  },
+  {
+   "symbol": "543753",
+   "isin": "INE0M9Q01011",
+   "name": "Dharni Capital Services Ltd",
+   "market_cap": 118.15,
+   "pe": 26.73,
+   "pb": 4.57,
+   "roe": 17.15,
+   "roce": 19.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 26.66,
+   "profit_cagr": 57.73,
+   "operating_margin": 39.67,
+   "return_1y": -1.69,
+   "ret_3m": 5.45,
+   "ret_6m": null,
+   "pct_from_high": 12.19,
+   "sector": "Financial Services",
+   "market_cap_text": "118",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Financial Products Distributor",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "544560",
+   "isin": "INE0QU501030",
+   "name": "Sodhani Capital Ltd",
+   "market_cap": 60.67,
+   "pe": 22.57,
+   "pb": 3.39,
+   "roe": 13.11,
+   "roce": 17.66,
+   "dividend_yield": 0.65,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 23.25,
+   "profit_cagr": 25.11,
+   "operating_margin": 66.04,
+   "return_1y": -31.6,
+   "ret_3m": 21.43,
+   "ret_6m": 25.0,
+   "pct_from_high": 33.11,
+   "sector": "Financial Services",
+   "market_cap_text": "61",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Financial Products Distributor",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543623",
+   "isin": "INE0NC801013",
+   "name": "Vedant Asset Ltd",
+   "market_cap": 17.95,
+   "pe": 51.85,
+   "pb": 3.3,
+   "roe": 6.38,
+   "roce": 7.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 34.09,
+   "profit_cagr": 15.44,
+   "operating_margin": 10.32,
+   "return_1y": 63.0,
+   "ret_3m": -5.87,
+   "ret_6m": 59.07,
+   "pct_from_high": 30.56,
+   "sector": "Financial Services",
+   "market_cap_text": "18",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Financial Products Distributor",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ANANDRATHI",
+   "name": "Anand Rathi Wealth Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    297.4,
+    289.6,
+    287.8,
+    322.0,
+    344.0
+   ],
+   "operating_profit": [
+    137.5,
+    131.4,
+    84.8,
+    108.7,
+    116.8
+   ],
+   "net_profit": [
+    99.3,
+    99.8,
+    103.1,
+    162.7,
+    89.0
+   ],
+   "other_income": [
+    9.8,
+    16.1,
+    68.4,
+    110.3,
+    12.6
+   ],
+   "total_income": [
+    307.2,
+    305.7,
+    356.2,
+    432.3,
+    356.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.7,
+   "revenue_qoq_pct": 6.8,
+   "net_profit_yoy_pct": -10.5,
+   "op_margin_pct": [
+    46.2,
+    45.4,
+    29.5,
+    33.7,
+    34.0
+   ],
+   "revenue_text": [
+    "297",
+    "290",
+    "288",
+    "322",
+    "344"
+   ],
+   "net_profit_text": [
+    "99",
+    "100",
+    "103",
+    "163",
+    "89"
+   ],
+   "other_income_text": [
+    "10",
+    "16",
+    "68",
+    "110",
+    "13"
+   ],
+   "total_income_text": [
+    "307",
+    "306",
+    "356",
+    "432",
+    "357"
+   ],
+   "total_income_yoy_pct": 16.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    417,
+    549,
+    724,
+    939,
+    1149
+   ],
+   "net_profit_yearly": [
+    127,
+    168,
+    225,
+    300,
+    396
+   ],
+   "operating_profit_yearly": [
+    177,
+    239,
+    304,
+    400,
+    481
+   ],
+   "op_margin_yearly_pct": [
+    42.4,
+    43.5,
+    41.9,
+    42.6,
+    41.9
+   ],
+   "revenue_cagr_4y_pct": 28.8,
+   "ttm_net_profit": 454.63,
+   "pe_ttm": 91.05
+  },
+  {
+   "symbol": "PRUDENT",
+   "name": "Prudent Corporate Advisory Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    319.8,
+    343.2,
+    360.6,
+    347.6,
+    388.7
+   ],
+   "operating_profit": [
+    72.2,
+    77.8,
+    93.0,
+    89.1,
+    102.8
+   ],
+   "net_profit": [
+    53.5,
+    57.6,
+    59.1,
+    74.8,
+    71.7
+   ],
+   "other_income": [
+    8.2,
+    9.5,
+    -4.7,
+    20.8,
+    3.8
+   ],
+   "total_income": [
+    328.0,
+    352.7,
+    355.9,
+    368.5,
+    392.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.6,
+   "revenue_qoq_pct": 11.8,
+   "net_profit_yoy_pct": 33.9,
+   "op_margin_pct": [
+    22.6,
+    22.7,
+    25.8,
+    25.6,
+    26.4
+   ],
+   "revenue_text": [
+    "320",
+    "343",
+    "361",
+    "348",
+    "389"
+   ],
+   "net_profit_text": [
+    "54",
+    "58",
+    "59",
+    "75",
+    "72"
+   ],
+   "other_income_text": [
+    "8",
+    "10",
+    "−5",
+    "21",
+    "4"
+   ],
+   "total_income_text": [
+    "328",
+    "353",
+    "356",
+    "368",
+    "393"
+   ],
+   "total_income_yoy_pct": 19.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    451,
+    611,
+    805,
+    1104,
+    1317
+   ],
+   "net_profit_yearly": [
+    80,
+    117,
+    139,
+    196,
+    222
+   ],
+   "operating_profit_yearly": [
+    115,
+    175,
+    193,
+    262,
+    310
+   ],
+   "op_margin_yearly_pct": [
+    25.6,
+    28.7,
+    24.0,
+    23.8,
+    23.6
+   ],
+   "revenue_cagr_4y_pct": 30.7,
+   "ttm_net_profit": 263.2,
+   "pe_ttm": 46.41
+  },
+  {
+   "symbol": "543753",
+   "name": "Dharni Capital Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544560",
+   "name": "Sodhani Capital Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543623",
+   "name": "Vedant Asset Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "5 listed companies; FinLit covers 1, worth ₹0.40 lakh Cr. Anand Rathi Wealth's revenue rose 16% in Jul–Sep 2026; reported profit fell 10%, while adjusted profit rose 22%. The median stock trades at 89.3× earnings and is up 72% in a year.",
+     "text": "Companies 5 1 with full data Total market value ₹40,448 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −10.5% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 89.3× Companies with a profit Median 1-year move +72.1% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 15.7%, but reported profit fell 10%: fair-value and stock-option items pulled reported profit below adjusted profit.",
+     "text": "9 Oct Anand Rathi Wealth : revenue ₹344 Cr (+15.7%); reported profit ₹89 Cr against ₹99 Cr; adjusted profit ₹122 Cr (+22%). 9 Oct Client money it manages rose 18% to ₹1,08,377 Cr; net new money was ₹4,186 Cr in the quarter. 10 Dec Mutual fund assets reached ₹88.89 lakh Cr in November; equity fund inflows fell 79% to ₹6,929 Cr. AMFI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Firms that sell and service mutual funds, bonds, insurance and other products for clients, earning commissions and advisory fees.",
+     "text": "Anand Rathi Wealth advises wealthy families and earns mostly from trail commissions i on mutual funds and margins on structured bond products. It is the only company here with FinLit data. Prudent Corporate Advisory and Wealth First, also distributors, have no sub-industry in FinLit; PB Fintech (Policybazaar) sits under Fintech. Client money, market levels and new inflows drive revenue. Who does what Company What it does Anand Rathi Wealth Wealth advice and distribution"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Anand Rathi Wealth is the only company here with FinLit data, so the table below sets out its figures, with two distributors FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Wealth management and distribution Anand Rathi Wealth ₹0.40 lakh Cr +15.7% ₹89 Cr −10.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Anand Rathi Wealth, Jul–Sep 2026, and similar companies Measure or company Jul–Sep 2026 Change Notes Reported Revenue from operations ₹344 Cr +15.7% ₹297 Cr a year earlier 9 Oct Reported profit ₹89 Cr −10.5% After fair-value and stock-option items 9 Oct Adjusted profit ₹122 Cr +22% The company's own measure 9 Oct Client money managed ₹1,08,377 Cr +18% Net new money ₹4,186 Cr 9 Oct Prudent Corporate Advisory Revenue +21.6% (FinLit) ₹72 Cr, +33.9% (FinLit) Mutual fund distribution; no sub-industry in FinLit FinLit Wealth First Portfolio Managers Revenue −25.7% (FinLit) ₹6 Cr, −46.7% (FinLit) Wealth advice and distribution; no sub-industry in FinLit FinLit Sources: Anand Rathi Wealth results, 9 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Mutual fund assets were ₹88.89 lakh Cr in November 2026, and monthly SIP contributions ₹32,160 Cr in October.",
+     "text": "Measure Latest Period What it tells you Mutual fund assets ₹88.89 lakh Cr Nov 2026 The base trail fees are paid on Mutual fund assets ₹83.39 lakh Cr Oct 2026 A month earlier Equity fund net inflows ₹6,929 Cr (−79% on October) Nov 2026 New money slowed SIP contributions ₹32,160 Cr Oct 2026 Steady monthly saving SIP assets ₹17.68 lakh Cr Oct 2026 21.2% of industry assets Source: AMFI monthly data, October and November 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Distributors earn trail commissions i on assets clients keep invested and margins on other products; revenue rises with markets and new money. Operating margin was 34.0% against 46.2%.",
+     "text": "Trail fees i . A yearly share of mutual fund money that stays invested. Structured products. Margins on bonds linked to market indices. Advisory fees. Charged on some portfolios. Staff. Relationship managers are the main cost."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a wealth distributor",
+     "lead": "Read client money, net new money and revenue as a share of client money first; market moves swing results.",
+     "text": "Check What it tells you Client money managed Revenue base Net new money Underlying growth Revenue yield Pricing Relationship managers Capacity Reported against adjusted profit One-off items Median P/E here is 89.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 1.7% below its high and moved +9.6% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −1.7% Latest price Median 3-month move +9.6% Weekly closes Value-weighted 3 months +9.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will new money keep coming? Anand Rathi Wealth's net new money rose to ₹4,186 Cr in Jul–Sep, but equity fund inflows fell 79% in November.",
+     "text": "Supporting Pressuring Client money +18% Equity inflows −79% in November Adjusted profit +22% Reported profit −10% Record net new money Market falls cut fees What would answer it: net new money and client money in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 15.7% and net profit fell 10.5%. Profit grew at 0 of 1; the median company's sales grew 15.7%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +15.7% ₹344 Cr combined Operating profit −15.0% Margin 34.0% (was 46.2%) Net profit −10.5% ₹89 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Anand Rathi Wealth ₹344 Cr +15.7% −15.0% 34.0% ₹89 Cr −10.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Anand Rathi Wealth is the largest at ₹40,448 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Anand Rathi Wealth Wealth advice and distribution 40,448 89.3× 35.4% +15.7% +72.1% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 6.6% (+1.08 pts in a year) and domestic institutions 10.2% (+1.51 pts); promoters hold 41.0%.",
+     "text": "Foreign institutions 6.6% +1.08 pts in a year Domestic institutions 10.2% +1.51 pts in a year Promoters 41.0% −1.77 pts in a year Company Promoter Change Foreign Change Domestic Change Anand Rathi Wealth 40.95% −1.77 pts 6.64% +1.08 pts 10.25% +1.51 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "SEBI regulates distributors and advisers; AMFI registers mutual fund distributors.",
+     "text": "Rule What it does Source Distribution rules Commission disclosure and adviser rules. SEBI Distributor registration Codes of conduct and monthly data. AMFI Markets Exchange data. NSE Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A market fall, commission cuts or staff leaving would show first.",
+     "text": "Risk The number that would show it early Market fall Client money and fees Commission rules Revenue yield Staff leaving Clients Product scrutiny Structured products"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 5 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Anand Rathi Wealth do in Jul–Sep 2026? Revenue +15.7%; reported profit −10.5% to ₹89 Cr; adjusted profit +22% to ₹122 Cr. Why do reported and adjusted profit differ? The company adjusts for fair-value gains, stock-option costs and related tax. How big is the mutual fund industry? ₹88.89 lakh Cr of assets in November 2026 (AMFI)."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "AMFI : monthly data, October and November 2026 SEBI Anand Rathi Wealth, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +15.7%, profit −10.5%. Source: FinLit. Anand Rathi. Adjusted profit +22%. Source: Anand Rathi Wealth. Client money. ₹1,08,377 Cr, +18%. Source: Anand Rathi Wealth. Funds. Industry assets ₹88.89 lakh Cr in November. Source: AMFI. Valuation. Median P/E 89.3×; median one-year return +72.1%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +15.7%, operating profit −15.0%, net profit −10.5% on a year earlier, across 1 companies; operating margin 34.0% against 46.2%.",
+     "text": "Revenue ₹344 Cr +15.7% YoY Operating profit ₹117 Cr −15.0% YoY Operating margin 34.0% was 46.2% Net profit ₹89 Cr −10.5% YoY Profit grew at 0 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +6.8% and operating profit +7.5%. FinLit quarterly results data. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/B 31.63×.",
+     "text": "Company Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year Anand Rathi Wealth 40,448 89.3× 31.63× 35.4% 0.31% – +72.1% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹1,149 Cr of annual revenue. Anand Rathi Wealth sells the most (100%).",
+     "text": "Anand Rathi Wealth competes with private banks' wealth arms, 360 ONE, Nuvama, Prudent and many independent advisers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr Anand Rathi Wealth 1,149 100.0% 396 34.5% 35.4% – FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 16%: client money, new money, markets and product mix drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Client money Markets and inflows +18% New money Client wins ₹4,186 Cr Markets Fund values Swing fees Product mix Funds, bonds Margins"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Anand Rathi Wealth gave no new numeric guidance with its results; it declared a ₹4 interim dividend.",
+     "text": "Company What management said When Anand Rathi Wealth Adjusted profit +22%; interim dividend ₹4 a share. Results, 9 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 31.63×, median P/E 89.3×. Lowest P/B: Anand Rathi Wealth (31.63×).",
+     "text": "Company P/B ROE P/E Dividend yield Anand Rathi Wealth 31.63× 35.4% 89.3× 0.31% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 6.6% (+1.08 pts in a year) and domestic institutions 10.2% (+1.51 pts); promoters hold 41.0%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Anand Rathi Wealth 40.95% −1.77 pts 6.64% +1.08 pts 10.25% +1.51 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Anand Rathi Wealth holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Anand Rathi Wealth 40,448 100.0% ₹1,149 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +9.6%; over a year +72.1%, against +72.1% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Anand Rathi Wealth +3.0% +9.6% +72.1% −1.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Anand Rathi Wealth ₹40,448 Cr Wealth advice and distribution Jul–Sep 2026: revenue ₹344 Cr ( +15.7% ), operating profit ₹117 Cr ( −15.0% ), net profit ₹89 Cr ( −10.5% ). P/E 89.3×, ROE 35.4%, debt/equity 0.01, 1 year +72.1% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A market fall, commission cuts or staff leaving would show first.",
+     "text": "Risk Most exposed Why Market fall Companies here Client money and fees Commission rules Companies here Revenue yield Staff leaving Companies here Clients Product scrutiny Companies here Structured products"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Growth depends on new money and market levels; client money rose 18% in the year to September 2026.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Distribution Inflows Market falls Net new money Advice Wealthy families Competition Client numbers Products Bonds, funds Rules Revenue yield Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: AMFI's December data around 9 Jan 2027; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 9 Jan 2027 Mutual fund data for December · AMFI Flows and assets. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Anand Rathi Wealth do in Jul–Sep 2026? Revenue +15.7%; reported profit −10.5% to ₹89 Cr; adjusted profit +22% to ₹122 Cr. Why do reported and adjusted profit differ? The company adjusts for fair-value gains, stock-option costs and related tax. How big is the mutual fund industry? ₹88.89 lakh Cr of assets in November 2026 (AMFI)."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Trail commission A fee a fund house pays a distributor every year, as a share of the client money that stays invested."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources AMFI : monthly data, October and November 2026 SEBI Anand Rathi Wealth, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

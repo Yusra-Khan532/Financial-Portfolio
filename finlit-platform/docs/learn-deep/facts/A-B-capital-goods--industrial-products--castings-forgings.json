@@ -1,0 +1,2882 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--castings-forgings",
+ "industry": "Industrial Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:34:10+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Castings & Forgings",
+  "column": "basic_industry",
+  "value": "Castings & Forgings",
+  "industry": "Industrial Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-capital-goods--industrial-products--castings-forgings.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 28,
+  "companies_100cr_plus": 18,
+  "total_value_cr": 67184,
+  "total_value_text": "67,184",
+  "top5_share_pct": 87.5,
+  "top10_share_pct": 96.2,
+  "median_pe": 34.1,
+  "median_pb": 3.5,
+  "median_roe": 15.0,
+  "median_roce": 18.9,
+  "median_operating_margin": 11.8,
+  "median_sales_cagr": 15.1,
+  "median_profit_cagr": 29.0,
+  "median_return_1y": 24.0,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 30.8,
+  "with_pe_ttm": 8,
+  "rose_1y": 10,
+  "fell_1y": 8,
+  "with_return_1y": 18,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 17,
+  "pe_stored_differs": [
+   {
+    "symbol": "AIAENG",
+    "pe_stored": 24.03,
+    "pe_ttm": 23.45,
+    "differs_pct": 2.5
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 9,
+   "revenue": [
+    2339.4,
+    2391.7,
+    2617.7,
+    2585.3,
+    2688.5
+   ],
+   "net_profit": [
+    452.4,
+    486.8,
+    596.7,
+    500.8,
+    475.7
+   ],
+   "revenue_text": [
+    "2,339",
+    "2,392",
+    "2,618",
+    "2,585",
+    "2,688"
+   ],
+   "net_profit_text": [
+    "452",
+    "487",
+    "597",
+    "501",
+    "476"
+   ],
+   "revenue_yoy_pct": 14.9,
+   "revenue_qoq_pct": 4.0,
+   "net_profit_yoy_pct": 5.2,
+   "net_profit_qoq_pct": -5.0,
+   "op_margin_pct": [
+    24.1,
+    24.2,
+    24.4,
+    23.6,
+    23.2
+   ]
+  },
+  "quarter_profit_grew": 8,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "AIAENG",
+   "isin": "INE212H01026",
+   "name": "AIA Engineering Ltd",
+   "market_cap": 29046.93,
+   "pe": 24.03,
+   "pb": 3.53,
+   "roe": 14.69,
+   "roce": 18.33,
+   "dividend_yield": 0.51,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 8.93,
+   "profit_cagr": 17.54,
+   "operating_margin": 31.14,
+   "return_1y": -18.22,
+   "ret_3m": -18.34,
+   "ret_6m": -28.75,
+   "pct_from_high": 39.85,
+   "sector": "Castings & Forgings",
+   "market_cap_text": "29,047",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 1238.53,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.45,
+   "pe_stored_vs_ttm_pct": 2.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 43.2
+  },
+  {
+   "symbol": "HAPPYFORGE",
+   "isin": "INE330T01021",
+   "name": "Happy Forgings Ltd",
+   "market_cap": 17462.33,
+   "pe": 49.78,
+   "pb": 7.66,
+   "roe": 15.38,
+   "roce": 19.57,
+   "dividend_yield": 0.22,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 8.75,
+   "profit_cagr": 13.06,
+   "operating_margin": 26.7,
+   "return_1y": 73.94,
+   "ret_3m": -13.69,
+   "ret_6m": 27.53,
+   "pct_from_high": 25.54,
+   "sector": "Castings & Forgings",
+   "market_cap_text": "17,462",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 351.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 49.69,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 26.0
+  },
+  {
+   "symbol": "BALUFORGE",
+   "isin": "INE011E01029",
+   "name": "Balu Forge Industries Ltd",
+   "market_cap": 6102.37,
+   "pe": 21.79,
+   "pb": 3.42,
+   "roe": 16.05,
+   "roce": 19.64,
+   "dividend_yield": 0.03,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 40.27,
+   "profit_cagr": 71.62,
+   "operating_margin": 28.09,
+   "return_1y": -16.92,
+   "ret_3m": -1.94,
+   "ret_6m": 14.73,
+   "pct_from_high": 22.66,
+   "sector": "Capital Goods",
+   "market_cap_text": "6,102",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 279.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.83,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.1
+  },
+  {
+   "symbol": "STEELCAS",
+   "isin": "INE124E01038",
+   "name": "Steelcast Ltd",
+   "market_cap": 3548.07,
+   "pe": 38.73,
+   "pb": 8.17,
+   "roe": 21.09,
+   "roce": 27.6,
+   "dividend_yield": 0.54,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.82,
+   "profit_cagr": 48.52,
+   "operating_margin": 25.33,
+   "return_1y": 76.32,
+   "ret_3m": 9.1,
+   "ret_6m": 19.36,
+   "pct_from_high": 12.19,
+   "sector": "Castings & Forgings",
+   "market_cap_text": "3,548",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 91.18,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.91,
+   "pe_stored_vs_ttm_pct": -0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.3
+  },
+  {
+   "symbol": "544037",
+   "isin": "INE0P9J01013",
+   "name": "Amic Forging Ltd",
+   "market_cap": 2618.56,
+   "pe": 72.38,
+   "pb": 19.31,
+   "roe": 28.12,
+   "roce": 39.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.01,
+   "profit_cagr": 42.97,
+   "operating_margin": 28.06,
+   "return_1y": 47.49,
+   "ret_3m": 0.1,
+   "ret_6m": 37.16,
+   "pct_from_high": 13.16,
+   "sector": "Capital Goods",
+   "market_cap_text": "2,619",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.9
+  },
+  {
+   "symbol": "NELCAST",
+   "isin": "INE189I01024",
+   "name": "Nelcast Ltd",
+   "market_cap": 1819.55,
+   "pe": 34.49,
+   "pb": 2.96,
+   "roe": 8.58,
+   "roce": 14.24,
+   "dividend_yield": 0.34,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 16.81,
+   "profit_cagr": 39.89,
+   "operating_margin": 6.82,
+   "return_1y": 104.14,
+   "ret_3m": 92.08,
+   "ret_6m": 51.49,
+   "pct_from_high": 4.37,
+   "sector": "Castings & Forgings",
+   "market_cap_text": "1,820",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 52.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 34.65,
+   "pe_stored_vs_ttm_pct": -0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "INVPRECQ",
+   "isin": "INE155E01016",
+   "name": "Investment & Precision Castings Ltd",
+   "market_cap": 1560.0,
+   "pe": 89.91,
+   "pb": 13.87,
+   "roe": 15.43,
+   "roce": 22.21,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.71,
+   "sales_cagr": 12.48,
+   "profit_cagr": 95.01,
+   "operating_margin": 15.4,
+   "return_1y": 221.63,
+   "ret_3m": 14.47,
+   "ret_6m": 140.13,
+   "pct_from_high": 6.53,
+   "sector": "Capital Goods",
+   "market_cap_text": "1,560",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 17.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 89.91,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  },
+  {
+   "symbol": "TIRUPATIFL",
+   "isin": "INE319Y01024",
+   "name": "Tirupati Forge Ltd",
+   "market_cap": 957.49,
+   "pe": 142.0,
+   "pb": 6.74,
+   "roe": 4.72,
+   "roce": 7.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.26,
+   "sales_cagr": 39.49,
+   "profit_cagr": 74.08,
+   "operating_margin": 6.99,
+   "return_1y": 122.59,
+   "ret_3m": 0.81,
+   "ret_6m": 63.67,
+   "pct_from_high": 12.24,
+   "sector": "Capital Goods",
+   "market_cap_text": "957",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "SGIL",
+   "isin": "INE00QT01015",
+   "name": "Synergy Green Industries Ltd",
+   "market_cap": 823.86,
+   "pe": null,
+   "pb": 8.65,
+   "roe": -15.55,
+   "roce": 2.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.72,
+   "sales_cagr": 0.0,
+   "profit_cagr": 0.0,
+   "operating_margin": 1.7,
+   "return_1y": -0.76,
+   "ret_3m": -10.21,
+   "ret_6m": -10.31,
+   "pct_from_high": 23.73,
+   "sector": "Castings & Forgings",
+   "market_cap_text": "824",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "544434",
+   "isin": "INE0UZO01024",
+   "name": "Neetu Yoshi Ltd",
+   "market_cap": 659.24,
+   "pe": 56.2,
+   "pb": 16.97,
+   "roe": 30.21,
+   "roce": 32.47,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 81.94,
+   "profit_cagr": 290.5,
+   "operating_margin": 30.11,
+   "return_1y": 51.95,
+   "ret_3m": 11.92,
+   "ret_6m": 55.66,
+   "pct_from_high": 34.17,
+   "sector": "Capital Goods",
+   "market_cap_text": "659",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "517449",
+   "isin": "INE437D01010",
+   "name": "Magna Electro Castings Ltd",
+   "market_cap": 590.34,
+   "pe": 35.73,
+   "pb": 3.84,
+   "roe": 10.75,
+   "roce": 14.29,
+   "dividend_yield": 0.36,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 14.96,
+   "profit_cagr": 28.97,
+   "operating_margin": 11.37,
+   "return_1y": 45.13,
+   "ret_3m": 7.84,
+   "ret_6m": 31.64,
+   "pct_from_high": 12.82,
+   "sector": "Capital Goods",
+   "market_cap_text": "590",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "KALYANIFRG",
+   "isin": "INE314G01014",
+   "name": "Kalyani Forge Ltd",
+   "market_cap": 335.06,
+   "pe": 27.02,
+   "pb": 3.38,
+   "roe": 12.31,
+   "roce": 17.11,
+   "dividend_yield": 0.43,
+   "debt_to_equity": 1.22,
+   "sales_cagr": 5.35,
+   "profit_cagr": null,
+   "operating_margin": 10.72,
+   "return_1y": 45.58,
+   "ret_3m": -3.97,
+   "ret_6m": 52.84,
+   "pct_from_high": 22.83,
+   "sector": "Castings & Forgings",
+   "market_cap_text": "335",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 12.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.02,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "508875",
+   "isin": "INE861H01020",
+   "name": "Nitin Castings Ltd",
+   "market_cap": 208.2,
+   "pe": 18.87,
+   "pb": 2.19,
+   "roe": 11.59,
+   "roce": 14.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 18.87,
+   "profit_cagr": 26.68,
+   "operating_margin": 10.05,
+   "return_1y": -22.77,
+   "ret_3m": 25.5,
+   "ret_6m": -34.86,
+   "pct_from_high": 37.7,
+   "sector": "Capital Goods",
+   "market_cap_text": "208",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "543229",
+   "isin": "INE412J01010",
+   "name": "Samrat Forgings Ltd",
+   "market_cap": 150.49,
+   "pe": 18.62,
+   "pb": 3.06,
+   "roe": 16.45,
+   "roce": 15.34,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.27,
+   "sales_cagr": 11.51,
+   "profit_cagr": 14.3,
+   "operating_margin": 8.24,
+   "return_1y": 2.85,
+   "ret_3m": 13.96,
+   "ret_6m": 35.02,
+   "pct_from_high": 2.57,
+   "sector": "Capital Goods",
+   "market_cap_text": "150",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "513369",
+   "isin": "INE013J01016",
+   "name": "Krishanveer Forge Ltd",
+   "market_cap": 148.78,
+   "pe": 12.78,
+   "pb": 2.81,
+   "roe": 21.98,
+   "roce": 26.06,
+   "dividend_yield": 2.21,
+   "debt_to_equity": -0.02,
+   "sales_cagr": 17.17,
+   "profit_cagr": 26.01,
+   "operating_margin": 12.31,
+   "return_1y": -7.74,
+   "ret_3m": 0.83,
+   "ret_6m": -0.19,
+   "pct_from_high": 26.09,
+   "sector": "Capital Goods",
+   "market_cap_text": "149",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 11.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.97,
+   "pe_stored_vs_ttm_pct": -1.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "517372",
+   "isin": "INE877E01015",
+   "name": "Gujarat Intrux Ltd",
+   "market_cap": 145.32,
+   "pe": 14.47,
+   "pb": 2.26,
+   "roe": 15.63,
+   "roce": 20.9,
+   "dividend_yield": 5.91,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 15.3,
+   "profit_cagr": 21.62,
+   "operating_margin": 19.14,
+   "return_1y": -3.92,
+   "ret_3m": 0.93,
+   "ret_6m": -5.62,
+   "pct_from_high": 11.88,
+   "sector": "Capital Goods",
+   "market_cap_text": "145",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "SCML",
+   "isin": "INE460Q01014",
+   "name": "Sharp Chucks & Machines Ltd",
+   "market_cap": 142.07,
+   "pe": 12.76,
+   "pb": 1.25,
+   "roe": 11.51,
+   "roce": 23.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.33,
+   "sales_cagr": 15.63,
+   "profit_cagr": 24.78,
+   "operating_margin": 9.61,
+   "return_1y": -32.41,
+   "ret_3m": 26.37,
+   "ret_6m": 22.65,
+   "pct_from_high": 34.64,
+   "sector": "Capital Goods",
+   "market_cap_text": "142",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "MUNISH",
+   "isin": "INE1K8Y01018",
+   "name": "Munish Forge Ltd",
+   "market_cap": 132.15,
+   "pe": 34.13,
+   "pb": 2.11,
+   "roe": 6.17,
+   "roce": 13.5,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.85,
+   "sales_cagr": 6.32,
+   "profit_cagr": 51.45,
+   "operating_margin": 6.77,
+   "return_1y": -46.85,
+   "ret_3m": -40.74,
+   "ret_6m": -12.86,
+   "pct_from_high": 49.12,
+   "sector": "Capital Goods",
+   "market_cap_text": "132",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "544554",
+   "isin": "INE163701019",
+   "name": "Kvs Castings Ltd",
+   "market_cap": 97.52,
+   "pe": 20.39,
+   "pb": 1.5,
+   "roe": 10.82,
+   "roce": 11.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": -3.73,
+   "profit_cagr": 13.36,
+   "operating_margin": 14.73,
+   "return_1y": -23.25,
+   "ret_3m": -39.18,
+   "ret_6m": -17.46,
+   "pct_from_high": 45.83,
+   "sector": "Capital Goods",
+   "market_cap_text": "98",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "513418",
+   "isin": "INE728B01032",
+   "name": "Smiths & Founders (India) Ltd",
+   "market_cap": 92.74,
+   "pe": 65.38,
+   "pb": 3.97,
+   "roe": 6.28,
+   "roce": 8.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.65,
+   "profit_cagr": 14.86,
+   "operating_margin": 6.65,
+   "return_1y": 66.99,
+   "ret_3m": -27.78,
+   "ret_6m": 72.76,
+   "pct_from_high": 43.54,
+   "sector": "Capital Goods",
+   "market_cap_text": "93",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "HILTON",
+   "isin": "INE788H01017",
+   "name": "Hilton Metal Forging Ltd",
+   "market_cap": 88.62,
+   "pe": 16.65,
+   "pb": 0.49,
+   "roe": 2.95,
+   "roce": 7.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 37.12,
+   "profit_cagr": null,
+   "operating_margin": 5.67,
+   "return_1y": -49.42,
+   "ret_3m": 6.72,
+   "ret_6m": -22.72,
+   "pct_from_high": 57.22,
+   "sector": "Castings & Forgings",
+   "market_cap_text": "89",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": 5.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.41,
+   "pe_stored_vs_ttm_pct": 1.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544381",
+   "isin": "INE16IQ01014",
+   "name": "Super Iron Foundry Ltd",
+   "market_cap": 77.9,
+   "pe": 0.91,
+   "pb": 0.41,
+   "roe": 9.65,
+   "roce": 11.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.64,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 33.32,
+   "return_1y": -16.67,
+   "ret_3m": -10.0,
+   "ret_6m": -30.63,
+   "pct_from_high": 34.71,
+   "sector": "Capital Goods",
+   "market_cap_text": "78",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "539527",
+   "isin": "INE146E01015",
+   "name": "Creative Castings Ltd",
+   "market_cap": 77.87,
+   "pe": 14.42,
+   "pb": 1.62,
+   "roe": 11.23,
+   "roce": 15.65,
+   "dividend_yield": 2.08,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.04,
+   "profit_cagr": 9.06,
+   "operating_margin": 14.12,
+   "return_1y": 3.68,
+   "ret_3m": -4.32,
+   "ret_6m": 5.66,
+   "pct_from_high": 12.92,
+   "sector": "Capital Goods",
+   "market_cap_text": "78",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544452",
+   "isin": "INE0PTF01017",
+   "name": "Swastika Castal Ltd",
+   "market_cap": 77.0,
+   "pe": 20.96,
+   "pb": 2.98,
+   "roe": 12.68,
+   "roce": 18.89,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 13.14,
+   "profit_cagr": 78.16,
+   "operating_margin": 15.25,
+   "return_1y": 20.54,
+   "ret_3m": -16.6,
+   "ret_6m": 102.84,
+   "pct_from_high": 34.61,
+   "sector": "Capital Goods",
+   "market_cap_text": "77",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544686",
+   "isin": "INE0UCL01011",
+   "name": "Shayona Engineering Ltd",
+   "market_cap": 74.33,
+   "pe": 18.69,
+   "pb": 2.79,
+   "roe": 15.17,
+   "roce": 19.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.76,
+   "sales_cagr": 47.18,
+   "profit_cagr": 87.79,
+   "operating_margin": 17.23,
+   "return_1y": null,
+   "ret_3m": 37.39,
+   "ret_6m": 45.86,
+   "pct_from_high": 22.67,
+   "sector": "Capital Goods",
+   "market_cap_text": "74",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544843",
+   "isin": "INE13ZJ01010",
+   "name": "Advance Technoforge Ltd",
+   "market_cap": 65.48,
+   "pe": 16.13,
+   "pb": 4.79,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 10.2,
+   "profit_cagr": 75.59,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 7.21,
+   "ret_6m": null,
+   "pct_from_high": 22.87,
+   "sector": "Capital Goods",
+   "market_cap_text": "65",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ABHAPOWER",
+   "isin": "INE0UYG01015",
+   "name": "Abha Power & Steel Ltd",
+   "market_cap": 45.91,
+   "pe": 18.66,
+   "pb": 0.81,
+   "roe": -3.66,
+   "roce": -0.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": 4.12,
+   "profit_cagr": 20.67,
+   "operating_margin": -0.25,
+   "return_1y": -29.33,
+   "ret_3m": 0.2,
+   "ret_6m": -14.09,
+   "pct_from_high": 36.67,
+   "sector": "Capital Goods",
+   "market_cap_text": "46",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "GANGAFORGE",
+   "isin": "INE691Z01023",
+   "name": "Ganga Forging Ltd",
+   "market_cap": 35.38,
+   "pe": null,
+   "pb": 1.25,
+   "roe": -8.09,
+   "roce": -4.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.71,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -6.45,
+   "return_1y": -61.96,
+   "ret_3m": -32.26,
+   "ret_6m": -48.53,
+   "pct_from_high": 67.79,
+   "sector": "Capital Goods",
+   "market_cap_text": "35",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Castings & Forgings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "AIAENG",
+   "name": "AIA Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1047.8,
+    1066.9,
+    1266.3,
+    1168.0,
+    1112.8
+   ],
+   "operating_profit": [
+    296.9,
+    290.4,
+    362.6,
+    307.9,
+    283.1
+   ],
+   "net_profit": [
+    277.4,
+    294.4,
+    393.3,
+    301.1,
+    249.7
+   ],
+   "other_income": [
+    98.3,
+    135.3,
+    132.1,
+    110.5,
+    71.7
+   ],
+   "total_income": [
+    1146.1,
+    1202.2,
+    1398.3,
+    1278.5,
+    1184.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.2,
+   "revenue_qoq_pct": -4.7,
+   "net_profit_yoy_pct": -10.0,
+   "op_margin_pct": [
+    28.3,
+    27.2,
+    28.6,
+    26.4,
+    25.4
+   ],
+   "revenue_text": [
+    "1,048",
+    "1,067",
+    "1,266",
+    "1,168",
+    "1,113"
+   ],
+   "net_profit_text": [
+    "277",
+    "294",
+    "393",
+    "301",
+    "250"
+   ],
+   "other_income_text": [
+    "98",
+    "135",
+    "132",
+    "111",
+    "72"
+   ],
+   "total_income_text": [
+    "1,146",
+    "1,202",
+    "1,398",
+    "1,279",
+    "1,184"
+   ],
+   "total_income_yoy_pct": 3.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3567,
+    4909,
+    4854,
+    4287,
+    4420
+   ],
+   "net_profit_yearly": [
+    620,
+    1056,
+    1136,
+    1061,
+    1270
+   ],
+   "operating_profit_yearly": [
+    721,
+    1241,
+    1334,
+    1149,
+    1256
+   ],
+   "op_margin_yearly_pct": [
+    20.2,
+    25.3,
+    27.5,
+    26.8,
+    28.4
+   ],
+   "revenue_cagr_4y_pct": 5.5,
+   "ttm_net_profit": 1238.53,
+   "pe_ttm": 23.45
+  },
+  {
+   "symbol": "HAPPYFORGE",
+   "name": "Happy Forgings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    377.4,
+    391.3,
+    423.8,
+    449.4,
+    500.8
+   ],
+   "operating_profit": [
+    115.8,
+    120.4,
+    133.3,
+    140.8,
+    153.1
+   ],
+   "net_profit": [
+    73.4,
+    78.9,
+    83.6,
+    91.5,
+    97.5
+   ],
+   "other_income": [
+    6.2,
+    8.2,
+    6.0,
+    11.1,
+    8.3
+   ],
+   "total_income": [
+    383.6,
+    399.5,
+    429.9,
+    460.5,
+    509.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 32.7,
+   "revenue_qoq_pct": 11.4,
+   "net_profit_yoy_pct": 32.8,
+   "op_margin_pct": [
+    30.7,
+    30.8,
+    31.5,
+    31.3,
+    30.6
+   ],
+   "revenue_text": [
+    "377",
+    "391",
+    "424",
+    "449",
+    "501"
+   ],
+   "net_profit_text": [
+    "73",
+    "79",
+    "84",
+    "91",
+    "98"
+   ],
+   "other_income_text": [
+    "6",
+    "8",
+    "6",
+    "11",
+    "8"
+   ],
+   "total_income_text": [
+    "384",
+    "399",
+    "430",
+    "460",
+    "509"
+   ],
+   "total_income_yoy_pct": 32.7,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1202,
+    1358,
+    1409,
+    1546
+   ],
+   "net_profit_yearly": [
+    209,
+    243,
+    267,
+    302
+   ],
+   "operating_profit_yearly": [
+    null,
+    388,
+    407,
+    471
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    28.5,
+    28.9,
+    30.4
+   ],
+   "ttm_net_profit": 351.46,
+   "pe_ttm": 49.69
+  },
+  {
+   "symbol": "BALUFORGE",
+   "name": "Balu Forge Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    299.5,
+    311.1,
+    263.6,
+    300.7,
+    324.3
+   ],
+   "operating_profit": [
+    82.8,
+    84.5,
+    59.9,
+    84.8,
+    93.7
+   ],
+   "net_profit": [
+    65.0,
+    71.1,
+    65.7,
+    66.1,
+    76.6
+   ],
+   "other_income": [
+    3.3,
+    4.5,
+    23.5,
+    3.9,
+    5.9
+   ],
+   "total_income": [
+    302.8,
+    315.6,
+    287.0,
+    304.6,
+    330.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.3,
+   "revenue_qoq_pct": 7.9,
+   "net_profit_yoy_pct": 17.8,
+   "op_margin_pct": [
+    27.6,
+    27.2,
+    22.7,
+    28.2,
+    28.9
+   ],
+   "revenue_text": [
+    "300",
+    "311",
+    "264",
+    "301",
+    "324"
+   ],
+   "net_profit_text": [
+    "65",
+    "71",
+    "66",
+    "66",
+    "77"
+   ],
+   "other_income_text": [
+    "3",
+    "4",
+    "23",
+    "4",
+    "6"
+   ],
+   "total_income_text": [
+    "303",
+    "316",
+    "287",
+    "305",
+    "330"
+   ],
+   "total_income_yoy_pct": 9.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    286,
+    327,
+    560,
+    924,
+    1107
+   ],
+   "net_profit_yearly": [
+    30,
+    39,
+    94,
+    204,
+    259
+   ],
+   "operating_profit_yearly": [
+    37,
+    50,
+    119,
+    251,
+    300
+   ],
+   "op_margin_yearly_pct": [
+    13.0,
+    15.2,
+    21.3,
+    27.2,
+    27.0
+   ],
+   "revenue_cagr_4y_pct": 40.3,
+   "ttm_net_profit": 279.51,
+   "pe_ttm": 21.83
+  },
+  {
+   "symbol": "STEELCAS",
+   "name": "Steelcast Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    106.7,
+    97.4,
+    112.4,
+    124.8,
+    138.0
+   ],
+   "operating_profit": [
+    30.2,
+    27.5,
+    29.2,
+    32.0,
+    33.8
+   ],
+   "net_profit": [
+    23.2,
+    20.6,
+    23.2,
+    23.7,
+    23.7
+   ],
+   "other_income": [
+    4.0,
+    3.7,
+    5.1,
+    3.2,
+    1.9
+   ],
+   "total_income": [
+    110.6,
+    101.1,
+    117.5,
+    128.1,
+    139.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.4,
+   "revenue_qoq_pct": 10.6,
+   "net_profit_yoy_pct": 2.1,
+   "op_margin_pct": [
+    28.3,
+    28.2,
+    25.9,
+    25.6,
+    24.5
+   ],
+   "revenue_text": [
+    "107",
+    "97",
+    "112",
+    "125",
+    "138"
+   ],
+   "net_profit_text": [
+    "23",
+    "21",
+    "23",
+    "24",
+    "24"
+   ],
+   "other_income_text": [
+    "4",
+    "4",
+    "5",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "111",
+    "101",
+    "118",
+    "128",
+    "140"
+   ],
+   "total_income_yoy_pct": 26.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    302,
+    477,
+    410,
+    376,
+    423
+   ],
+   "net_profit_yearly": [
+    33,
+    71,
+    75,
+    72,
+    87
+   ],
+   "operating_profit_yearly": [
+    64,
+    114,
+    117,
+    106,
+    114
+   ],
+   "op_margin_yearly_pct": [
+    21.1,
+    23.9,
+    28.6,
+    28.2,
+    27.0
+   ],
+   "revenue_cagr_4y_pct": 8.8,
+   "ttm_net_profit": 91.18,
+   "pe_ttm": 38.91
+  },
+  {
+   "symbol": "544037",
+   "name": "Amic Forging Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2023"
+   ],
+   "revenue": [
+    29.8
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    3.6
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    126,
+    121,
+    142
+   ],
+   "net_profit_yearly": [
+    14,
+    36,
+    28
+   ],
+   "operating_profit_yearly": [
+    16,
+    28,
+    43
+   ],
+   "op_margin_yearly_pct": [
+    13.1,
+    23.1,
+    30.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NELCAST",
+   "name": "Nelcast Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    298.7,
+    329.6,
+    368.2,
+    341.1,
+    405.9
+   ],
+   "operating_profit": [
+    17.1,
+    33.3,
+    31.9,
+    15.8,
+    32.8
+   ],
+   "net_profit": [
+    4.8,
+    15.9,
+    15.3,
+    5.1,
+    16.2
+   ],
+   "other_income": [
+    4.3,
+    2.6,
+    3.0,
+    4.3,
+    3.6
+   ],
+   "total_income": [
+    303.0,
+    332.2,
+    371.2,
+    345.4,
+    409.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.9,
+   "revenue_qoq_pct": 19.0,
+   "net_profit_yoy_pct": 240.3,
+   "op_margin_pct": [
+    5.7,
+    10.1,
+    8.7,
+    4.6,
+    8.1
+   ],
+   "revenue_text": [
+    "299",
+    "330",
+    "368",
+    "341",
+    "406"
+   ],
+   "net_profit_text": [
+    "5",
+    "16",
+    "15",
+    "5",
+    "16"
+   ],
+   "other_income_text": [
+    "4",
+    "3",
+    "3",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "303",
+    "332",
+    "371",
+    "345",
+    "410"
+   ],
+   "total_income_yoy_pct": 35.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    927,
+    1264,
+    1267,
+    1252,
+    1328
+   ],
+   "net_profit_yearly": [
+    14,
+    30,
+    54,
+    37,
+    48
+   ],
+   "operating_profit_yearly": [
+    58,
+    79,
+    92,
+    89,
+    110
+   ],
+   "op_margin_yearly_pct": [
+    6.3,
+    6.3,
+    7.3,
+    7.1,
+    8.3
+   ],
+   "revenue_cagr_4y_pct": 9.4,
+   "ttm_net_profit": 52.51,
+   "pe_ttm": 34.65
+  },
+  {
+   "symbol": "INVPRECQ",
+   "name": "Investment & Precision Castings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    45.0,
+    47.4,
+    51.2,
+    53.4,
+    58.0
+   ],
+   "operating_profit": [
+    7.3,
+    8.0,
+    9.2,
+    11.1,
+    12.7
+   ],
+   "net_profit": [
+    3.0,
+    2.8,
+    3.8,
+    5.0,
+    5.8
+   ],
+   "other_income": [
+    0.4,
+    0.3,
+    0.3,
+    0.1,
+    0.2
+   ],
+   "total_income": [
+    45.5,
+    47.6,
+    51.5,
+    53.5,
+    58.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.8,
+   "revenue_qoq_pct": 8.7,
+   "net_profit_yoy_pct": 91.4,
+   "op_margin_pct": [
+    16.3,
+    16.8,
+    18.0,
+    20.7,
+    21.9
+   ],
+   "revenue_text": [
+    "45",
+    "47",
+    "51",
+    "53",
+    "58"
+   ],
+   "net_profit_text": [
+    "3",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "45",
+    "48",
+    "51",
+    "54",
+    "58"
+   ],
+   "total_income_yoy_pct": 28.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    132,
+    170,
+    171,
+    165,
+    188
+   ],
+   "net_profit_yearly": [
+    0,
+    6,
+    8,
+    6,
+    12
+   ],
+   "operating_profit_yearly": [
+    13,
+    21,
+    25,
+    22,
+    31
+   ],
+   "op_margin_yearly_pct": [
+    9.8,
+    12.6,
+    14.8,
+    13.6,
+    16.4
+   ],
+   "revenue_cagr_4y_pct": 9.3,
+   "ttm_net_profit": 17.35,
+   "pe_ttm": 89.91
+  },
+  {
+   "symbol": "TIRUPATIFL",
+   "name": "Tirupati Forge Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SGIL",
+   "name": "Synergy Green Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    119.0,
+    119.0,
+    75.2,
+    115.8
+   ],
+   "operating_profit": [
+    10.4,
+    10.4,
+    4.7,
+    11.3
+   ],
+   "net_profit": [
+    0.4,
+    0.4,
+    -10.1,
+    -5.1
+   ],
+   "other_income": [
+    4.4,
+    4.4,
+    0.6,
+    0.5
+   ],
+   "total_income": [
+    123.5,
+    123.5,
+    75.7,
+    116.3
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    366,
+    366
+   ],
+   "net_profit_yearly": [
+    5,
+    5
+   ],
+   "operating_profit_yearly": [
+    39,
+    39
+   ],
+   "op_margin_yearly_pct": [
+    10.7,
+    10.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544434",
+   "name": "Neetu Yoshi Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "517449",
+   "name": "Magna Electro Castings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KALYANIFRG",
+   "name": "Kalyani Forge Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    55.7,
+    57.9,
+    57.0,
+    66.8,
+    54.5
+   ],
+   "operating_profit": [
+    6.5,
+    8.8,
+    6.7,
+    10.6,
+    7.5
+   ],
+   "net_profit": [
+    2.1,
+    -0.1,
+    5.9,
+    4.5,
+    2.2
+   ],
+   "other_income": [
+    0.6,
+    0.4,
+    2.3,
+    0.3,
+    0.2
+   ],
+   "total_income": [
+    56.2,
+    58.2,
+    59.2,
+    67.1,
+    54.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.2,
+   "revenue_qoq_pct": -18.5,
+   "net_profit_yoy_pct": 0.5,
+   "op_margin_pct": [
+    11.8,
+    15.1,
+    11.8,
+    15.9,
+    13.8
+   ],
+   "revenue_text": [
+    "56",
+    "58",
+    "57",
+    "67",
+    "54"
+   ],
+   "net_profit_text": [
+    "2",
+    "−0",
+    "6",
+    "4",
+    "2"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "2",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "56",
+    "58",
+    "59",
+    "67",
+    "55"
+   ],
+   "total_income_yoy_pct": -2.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    246,
+    267,
+    237,
+    237,
+    235
+   ],
+   "net_profit_yearly": [
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "operating_profit_yearly": [
+    19,
+    14,
+    14,
+    24,
+    28
+   ],
+   "op_margin_yearly_pct": [
+    7.6,
+    5.4,
+    5.9,
+    10.1,
+    11.9
+   ],
+   "revenue_cagr_4y_pct": -1.2,
+   "ttm_net_profit": 12.4,
+   "pe_ttm": 27.02
+  },
+  {
+   "symbol": "508875",
+   "name": "Nitin Castings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543229",
+   "name": "Samrat Forgings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "513369",
+   "name": "Krishanveer Forge Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    21.0,
+    20.3,
+    24.4,
+    22.1,
+    26.5
+   ],
+   "operating_profit": [
+    3.1,
+    2.7,
+    3.6,
+    2.7,
+    2.6
+   ],
+   "net_profit": [
+    1.8,
+    1.8,
+    5.8,
+    2.0,
+    2.0
+   ],
+   "other_income": [
+    0.2,
+    0.3,
+    0.5,
+    0.5,
+    0.4
+   ],
+   "total_income": [
+    21.2,
+    20.6,
+    24.8,
+    22.6,
+    26.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.2,
+   "revenue_qoq_pct": 19.6,
+   "net_profit_yoy_pct": 9.5,
+   "op_margin_pct": [
+    14.8,
+    13.2,
+    14.9,
+    12.4,
+    9.7
+   ],
+   "revenue_text": [
+    "21",
+    "20",
+    "24",
+    "22",
+    "26"
+   ],
+   "net_profit_text": [
+    "2",
+    "2",
+    "6",
+    "2",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "21",
+    "21",
+    "25",
+    "23",
+    "27"
+   ],
+   "total_income_yoy_pct": 26.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    67,
+    81,
+    84,
+    83,
+    89
+   ],
+   "net_profit_yearly": [
+    4,
+    2,
+    4,
+    6,
+    11
+   ],
+   "operating_profit_yearly": [
+    7,
+    4,
+    7,
+    8,
+    12
+   ],
+   "op_margin_yearly_pct": [
+    9.8,
+    4.9,
+    8.2,
+    10.1,
+    13.6
+   ],
+   "revenue_cagr_4y_pct": 7.4,
+   "ttm_net_profit": 11.47,
+   "pe_ttm": 12.97
+  },
+  {
+   "symbol": "517372",
+   "name": "Gujarat Intrux Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SCML",
+   "name": "Sharp Chucks & Machines Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    177,
+    202,
+    246,
+    274
+   ],
+   "net_profit_yearly": [
+    5,
+    6,
+    8,
+    9
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    29,
+    33
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    11.8,
+    12.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MUNISH",
+   "name": "Munish Forge Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544554",
+   "name": "Kvs Castings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2024"
+   ],
+   "revenue": [
+    13.4
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    1.6
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    58,
+    55,
+    50,
+    51
+   ],
+   "net_profit_yearly": [
+    5,
+    6,
+    7,
+    7
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    11
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    21.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "513418",
+   "name": "Smiths & Founders (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HILTON",
+   "name": "Hilton Metal Forging Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    87.6,
+    69.8,
+    50.8,
+    59.0,
+    67.7
+   ],
+   "operating_profit": [
+    3.4,
+    3.5,
+    2.5,
+    4.1,
+    4.8
+   ],
+   "net_profit": [
+    1.7,
+    1.4,
+    0.1,
+    1.8,
+    2.0
+   ],
+   "other_income": [
+    0.4,
+    0.3,
+    0.6,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    88.0,
+    70.2,
+    51.4,
+    59.3,
+    68.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -22.7,
+   "revenue_qoq_pct": 14.9,
+   "net_profit_yoy_pct": 16.7,
+   "op_margin_pct": [
+    3.9,
+    5.0,
+    5.0,
+    6.9,
+    7.0
+   ],
+   "revenue_text": [
+    "88",
+    "70",
+    "51",
+    "59",
+    "68"
+   ],
+   "net_profit_text": [
+    "2",
+    "1",
+    "0",
+    "2",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "88",
+    "70",
+    "51",
+    "59",
+    "68"
+   ],
+   "total_income_yoy_pct": -22.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    84,
+    105,
+    138,
+    163,
+    230
+   ],
+   "net_profit_yearly": [
+    2,
+    6,
+    7,
+    6,
+    3
+   ],
+   "operating_profit_yearly": [
+    6,
+    14,
+    15,
+    10,
+    11
+   ],
+   "op_margin_yearly_pct": [
+    6.6,
+    13.5,
+    10.7,
+    6.3,
+    4.9
+   ],
+   "revenue_cagr_4y_pct": 28.6,
+   "ttm_net_profit": 5.4,
+   "pe_ttm": 16.41
+  },
+  {
+   "symbol": "544381",
+   "name": "Super Iron Foundry Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539527",
+   "name": "Creative Castings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544452",
+   "name": "Swastika Castal Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544686",
+   "name": "Shayona Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "27 listed companies; FinLit covers 2, worth ₹0.47 lakh Cr. Revenue rose 13% in Jul–Sep 2026: Happy Forgings grew 33% while AIA Engineering grew 6% and its profit fell 10%. The median stock trades at 37.2× earnings and is up 31% in a year.",
+     "text": "Companies 27 2 with full data Total market value ₹46,627 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −1.0% 2 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 37.2× Companies with a profit Median 1-year move +30.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 13.2%: Happy Forgings sold 25% more tonnes, while AIA Engineering grew 6.2% and its profit fell 10%.",
+     "text": "3 Nov AIA Engineering : revenue ₹1,113 Cr (+6.2%); profit ₹250 Cr (−10%). 5 Nov Happy Forgings : revenue ₹501 Cr (+32.7%), its first quarter above ₹500 Cr; profit ₹97.5 Cr (+32.8%); volumes 18,754 tonnes (+24.8%). 20 Nov Coal output rose 23.1%, cement 15.4% and iron ore 26.4% in October 2026. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Foundries and forge shops that make cast and forged metal parts for mining, cement, vehicles, tractors and machinery.",
+     "text": "AIA Engineering makes high-chrome mill internals i for mining, cement and power plants worldwide, which wear out and are replaced. Happy Forgings makes heavy forged and machined parts such as crankshafts for tractors, trucks and industrial machines. FinLit lists 27 companies here; two are large enough for full data. Bharat Forge and Ramkrishna Forgings sit under Auto Components in FinLit. Who does what Company What it does AIA Engineering Mill internals for mining and cement Happy Forgings Forged and machined parts"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Mining and cement wear parts AIA Engineering ₹0.29 lakh Cr +6.2% ₹250 Cr −10.0% Forgings for vehicles and machines Happy Forgings ₹0.17 lakh Cr +32.7% ₹98 Cr +32.8% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported AIA Engineering ₹1,113 Cr, +6.2% ₹250 Cr, −10% Mill internals for mining and cement 3 Nov Happy Forgings ₹501 Cr, +32.7% ₹97.5 Cr, +32.8% Volumes +24.8%; EBITDA margin 30.6% 5 Nov Steelcast +29.4% (FinLit) ₹24 Cr, +2.1% (FinLit) Steel castings for mining and earthmoving; no sub-industry in FinLit FinLit Nelcast +35.9% (FinLit) ₹16 Cr, +240.3% (FinLit) Iron castings for vehicles and tractors; no sub-industry in FinLit FinLit Kalyani Forge −2.2% (FinLit) ₹2 Cr, +0.5% (FinLit) Forgings for vehicles; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists foundries FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Capital goods output rose 22.5% and coal output 23.1% in October 2026; Happy Forgings' volumes rose 25% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Capital goods output (IIP) +22.5% Oct 2026 Machinery demand Coal output +23.1% Oct 2026 Mill wear parts Cement output +15.4% Oct 2026 Mill wear parts Iron ore output +26.4% Oct 2026 Mining Happy Forgings volumes 18,754 t (+24.8%) Jul–Sep 2026 Vehicle and machine demand Sources: MoSPI , IIP October 2026; Office of the Economic Adviser (AIR) ; Happy Forgings."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Foundries and forge shops earn per tonne; machining, complex parts and replacement demand earn more. Operating margin was 27.0% against 29.0%.",
+     "text": "Per tonne. Revenue follows tonnes shipped and metal prices. Machining. Finished, ready-to-fit parts earn more than raw forgings. Replacement. Mill internals i wear out and are bought again. Metal pass-through. Steel and alloy costs are passed on with a lag."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a casting or forging company",
+     "lead": "Read tonnes, realisation per kilogram and margins first; metal prices move revenue.",
+     "text": "Check What it tells you Tonnes shipped Volume Realisation per kg Mix and prices EBITDA margin Value added Export share Global demand Capex New capacity Median P/E here is 37.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 2 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 32.5% below its high and moved −19.4% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 2 11 Dec 2026 Within 10% of 52-week high 0 of 2 11 Dec 2026 Median from 52-week high −32.5% Latest price Median 3-month move −19.4% Weekly closes Value-weighted 3 months −20.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will mining demand lift AIA Engineering? Coal and iron ore output rose 23% and 26% in October 2026, but AIA grew 6%.",
+     "text": "Supporting Pressuring Mining and cement output up AIA profit −10% Happy Forgings volumes +25% Tractor demand may slow New capacity at Happy Forgings Steel and alloy costs What would answer it: AIA's volumes and Happy Forgings' orders in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 13.2% and net profit fell 1.0%. Profit grew at 1 of 2; the median company's sales grew 19.4%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +13.2% ₹1,614 Cr combined Operating profit +5.7% Margin 27.0% (was 29.0%) Net profit −1.0% ₹347 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY AIA Engineering ₹1,113 Cr +6.2% −4.7% 25.4% ₹250 Cr −10.0% Happy Forgings ₹501 Cr +32.7% +32.2% 30.6% ₹98 Cr +32.8% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "AIA Engineering is the largest at ₹29,134 Cr, 62% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year AIA Engineering Mill internals for mining and cement 29,134 24.1× 14.7% +6.2% −11.9% Happy Forgings Forged and machined parts 17,493 50.2× 15.4% +32.7% +73.0% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 11.2% (+0.00 pts in a year) and domestic institutions 19.7% (−0.59 pts); promoters hold 66.0%.",
+     "text": "Foreign institutions 11.2% +0.00 pts in a year Domestic institutions 19.7% −0.59 pts in a year Promoters 66.0% −0.03 pts in a year Company Promoter Change Foreign Change Domestic Change AIA Engineering 58.50% 0.00 pts 16.45% −0.21 pts 22.50% +0.31 pts Happy Forgings 78.44% −0.08 pts 2.37% +0.35 pts 14.93% −2.08 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Industrial output, mining and trade rules shape demand for castings and forgings.",
+     "text": "Rule What it does Source Industrial output Monthly IIP. MoSPI Core industries Coal, cement, iron ore output. Office of the Economic Adviser (AIR) Standards Product standards. BIS Trade Export promotion and duties. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak mining, vehicle cycles and metal prices would show first.",
+     "text": "Risk The number that would show it early Mining and cement demand AIA volumes Tractor and truck cycles Forging volumes Steel and alloy prices Margins Exports Currency and tariffs"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 27 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did casting and forging companies do in Jul–Sep 2026? Revenue +13% (FinLit); Happy Forgings +32.7%, AIA Engineering +6.2% with profit −10%. What does AIA Engineering make? High-chrome grinding balls and liners for mills in mining, cement and power. Is Happy Forgings expanding? Yes: about 24,000 tonnes a year of forging and 14,000 tonnes of machining capacity, phased over FY28 and FY29."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : IIP, October 2026 Office of the Economic Adviser (AIR) : core industries, October 2026 Company results for Jul–Sep 2026: AIA Engineering, Happy Forgings FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +13.2%, profit −1.0%. Source: FinLit. Happy Forgings. Revenue +32.7%. Source: Happy Forgings. AIA. Profit −10%. Source: FinLit. Mining. Coal +23.1%, iron ore +26.4% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 37.2×; median one-year return +30.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +13.2%, operating profit +5.7%, net profit −1.0% on a year earlier, across 2 companies; operating margin 27.0% against 29.0%.",
+     "text": "Revenue ₹1,614 Cr +13.2% YoY Operating profit ₹436 Cr +5.7% YoY Operating margin 27.0% was 29.0% Net profit ₹347 Cr −1.0% YoY Profit grew at 1 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −0.2% and operating profit −2.8%. FinLit quarterly results data. Figures cover 2 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 14.7% to 15.4%, median 15.0%; median P/E 37.2×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year AIA Engineering 29,134 24.1× 3.54× 17.1× 14.7% 18.3% 0.01 28.4% 8.9% −11.9% Happy Forgings 17,493 50.2× 7.73× 30.6× 15.4% 19.6% 0.23 30.4% – +73.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹5,966 Cr of annual revenue. AIA Engineering sells the most (74%).",
+     "text": "AIA Engineering competes with global wear-part makers such as Magotteaux and ME Elecmetal; Happy Forgings competes with Bharat Forge, Ramkrishna Forgings and Kalyani Forge. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr AIA Engineering 4,420 74.1% 1,270 28.7% 18.3% 8.9% Happy Forgings 1,546 25.9% 302 19.5% 19.6% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 2 companies with a figure hold more cash than debt; median debt is 0.12× equity. Most stretched: Happy Forgings, with net debt 0.7× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE AIA Engineering 0.01× Net cash 18.3% 14.7% Happy Forgings 0.23× 0.7× 19.6% 15.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 13%: mining, cement, vehicles and machinery drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Mining Ore grinding Iron ore +26.4% Cement Clinker grinding Cement +15.4% Vehicles Tractors, trucks Happy volumes +25% Machinery Capital goods IIP +22.5%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Happy Forgings plans about 24,000 tonnes a year of new forging capacity, phased over FY28 and FY29.",
+     "text": "Company What management said When Happy Forgings Roughly 24,000 tonnes a year of forging and 14,000 tonnes of machining capacity, phased over FY28 and FY29. Results, 5 Nov 2026 AIA Engineering Revenue +6.2%; profit −10% (FinLit). Results, 3 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 37.2×, median P/B 5.63×, median EV/EBITDA 23.9×. Lowest P/B: AIA Engineering (3.54×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield AIA Engineering 24.1× 3.54× 17.1× 0.51% Happy Forgings 50.2× 7.73× 30.6× 0.22% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 11.2% (+0.00 pts in a year) and domestic institutions 19.7% (−0.59 pts); promoters hold 66.0%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change AIA Engineering 58.50% 0.00 pts 16.45% −0.21 pts 22.50% +0.31 pts Happy Forgings 78.44% −0.08 pts 2.37% +0.35 pts 14.93% −2.08 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; AIA Engineering holds 62% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year AIA Engineering 29,134 62.5% ₹4,420 Cr Happy Forgings 17,493 37.5% ₹1,546 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −19.4%; over a year +30.6%, against +20.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high AIA Engineering +1.1% −24.3% −11.9% −39.7% Happy Forgings +2.5% −14.5% +73.0% −25.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "AIA Engineering ₹29,134 Cr Mill internals for mining and cement Jul–Sep 2026: revenue ₹1,113 Cr ( +6.2% ), operating profit ₹283 Cr ( −4.7% ), net profit ₹250 Cr ( −10.0% ). P/E 24.1×, ROE 14.7%, debt/equity 0.01, 1 year −11.9% . Open the company report Happy Forgings ₹17,493 Cr Forged and machined parts Jul–Sep 2026: revenue ₹501 Cr ( +32.7% ), operating profit ₹153 Cr ( +32.2% ), net profit ₹98 Cr ( +32.8% ). P/E 50.2×, ROE 15.4%, debt/equity 0.23, 1 year +73.0% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weak mining, vehicle cycles and metal prices would show first.",
+     "text": "Risk Most exposed Why Mining and cement demand Companies here AIA volumes Tractor and truck cycles Companies here Forging volumes Steel and alloy prices Companies here Margins Exports Companies here Currency and tariffs"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Forging demand is strong; mining wear parts depend on global mine output.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Forgings Tractors, trucks Cycle turns Volumes Wear parts Mining, cement Global demand AIA volumes Machining Value added Capex Margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries for November around 21 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 21 Dec 2026 Core industries for November · Office of the Economic Adviser Steel, cement, coal. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did casting and forging companies do in Jul–Sep 2026? Revenue +13% (FinLit); Happy Forgings +32.7%, AIA Engineering +6.2% with profit −10%. What does AIA Engineering make? High-chrome grinding balls and liners for mills in mining, cement and power. Is Happy Forgings expanding? Yes: about 24,000 tonnes a year of forging and 14,000 tonnes of machining capacity, phased over FY28 and FY29."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Mill internals Grinding balls and liners that wear out inside the mills that crush ore, coal and cement clinker, and must be replaced."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : IIP, October 2026 Office of the Economic Adviser (AIR) : core industries, October 2026 Company results for Jul–Sep 2026: AIA Engineering, Happy Forgings FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
