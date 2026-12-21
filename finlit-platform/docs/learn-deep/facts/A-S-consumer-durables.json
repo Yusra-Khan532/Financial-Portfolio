@@ -3,7 +3,7 @@
  "industry": "Consumer Durables",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T09:03:33+00:00",
+ "fetched_at": "2026-12-21T14:12:59+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,10 +23,13 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the sector level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sector&name=Consumer%20Durables answered 404"
  },
  "unlisted": {
   "doc_id": "A-S-consumer-durables",
@@ -389,6 +392,26 @@
   "total_value_text": "16,44,124",
   "top5_share_pct": 56.8,
   "top10_share_pct": 70.0,
+  "no_longer_listed": [
+   {
+    "symbol": "WIMPLAST",
+    "into": "",
+    "why": "Wim Plast has not traded since 8 Jun 2026, its last close (₹334.15) in FinLit's prices; FinLit's stored history ends that day and its stored results stop at Oct-Dec 2025. The cause is not known here (the exchange archive refuses automated reads), so no merger or delisting is named; the provider's list still carries it, so FinLit's not-trading rule (#789) does not yet catch it.",
+    "source": "FinLit's own price store: /api/stocks/WIMPLAST (last close 2026-06-08, quote asOf empty) and /api/stocks/WIMPLAST/price-1Y (read 21 Dec 2026): https://finlitventures.com/api/stocks/WIMPLAST; found by A3-odd-2"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "total_value_cr_with_overlap": 1645121,
+  "total_value_text_with_overlap": "16,45,121",
+  "overlap": [
+   {
+    "leave_out": "BUTTERFLY",
+    "inside": "CROMPTON",
+    "why": "Butterfly Gandhimathi Appliances is a subsidiary of Crompton Greaves Consumer Electricals (75.00%): Crompton's consolidated results and its market value include it.",
+    "source": "Butterfly Gandhimathi Appliances' Annual Report 2025-26, notes 3.12.3-3.12.4 ('Crompton Greaves Consumer Electricals Limited (Holding Company) 1,34,09,663 ... 75.00%'): https://butterflyindia.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf; found by A3 batch 6 (task #846)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 24.3,
   "median_pb": 2.9,
   "median_roe": 11.7,
@@ -396,14 +419,14 @@
   "median_operating_margin": 8.6,
   "median_sales_cagr": 17.1,
   "median_profit_cagr": 21.0,
-  "median_return_1y": -7.7,
+  "median_return_1y": -7.9,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 39.9,
-  "with_pe_ttm": 40,
+  "median_pe_ttm": 31.9,
+  "with_pe_ttm": 101,
   "rose_1y": 61,
-  "fell_1y": 94,
-  "with_return_1y": 155,
+  "fell_1y": 95,
+  "with_return_1y": 156,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
   "with_pe": 165,
   "pe_stored_differs": [
@@ -486,10 +509,178 @@
     "differs_pct": -2.7
    },
    {
+    "symbol": "RELAXO",
+    "pe_stored": 34.63,
+    "pe_ttm": 33.84,
+    "differs_pct": 2.3
+   },
+   {
+    "symbol": "SFL",
+    "pe_stored": 23.01,
+    "pe_ttm": 24.52,
+    "differs_pct": -6.2
+   },
+   {
+    "symbol": "GREENLAM",
+    "pe_stored": 71.77,
+    "pe_ttm": 68.97,
+    "differs_pct": 4.1
+   },
+   {
     "symbol": "ORIENTELEC",
     "pe_stored": 30.56,
     "pe_ttm": 31.87,
     "differs_pct": -4.1
+   },
+   {
+    "symbol": "GREENPLY",
+    "pe_stored": 24.28,
+    "pe_ttm": 24.79,
+    "differs_pct": -2.1
+   },
+   {
+    "symbol": "SHRINGARMS",
+    "pe_stored": 19.02,
+    "pe_ttm": 18.63,
+    "differs_pct": 2.1
+   },
+   {
+    "symbol": "POKARNA",
+    "pe_stored": 17.64,
+    "pe_ttm": 18.31,
+    "differs_pct": -3.7
+   },
+   {
+    "symbol": "EUROPRATIK",
+    "pe_stored": 23.62,
+    "pe_ttm": 23.13,
+    "differs_pct": 2.1
+   },
+   {
+    "symbol": "GREENPANEL",
+    "pe_stored": 154.4,
+    "pe_ttm": 157.81,
+    "differs_pct": -2.2
+   },
+   {
+    "symbol": "VOEPL",
+    "pe_stored": 63.95,
+    "pe_ttm": 72.33,
+    "differs_pct": -11.6
+   },
+   {
+    "symbol": "BIL",
+    "pe_stored": 41.93,
+    "pe_ttm": 40.13,
+    "differs_pct": 4.5
+   },
+   {
+    "symbol": "MOTISONS",
+    "pe_stored": 23.64,
+    "pe_ttm": 25.17,
+    "differs_pct": -6.1
+   },
+   {
+    "symbol": "ASIANTILES",
+    "pe_stored": 138.35,
+    "pe_ttm": 524.35,
+    "differs_pct": -73.6
+   },
+   {
+    "symbol": "ASTAR",
+    "pe_stored": 23.76,
+    "pe_ttm": 30.69,
+    "differs_pct": -22.6
+   },
+   {
+    "symbol": "UDAYJEW",
+    "pe_stored": 15.99,
+    "pe_ttm": 17.35,
+    "differs_pct": -7.8
+   },
+   {
+    "symbol": "UNIVPHOTO",
+    "pe_stored": 46.61,
+    "pe_ttm": 58.08,
+    "differs_pct": -19.7
+   },
+   {
+    "symbol": "ORIENTBELL",
+    "pe_stored": 17.49,
+    "pe_ttm": 16.84,
+    "differs_pct": 3.9
+   },
+   {
+    "symbol": "502865",
+    "pe_stored": 38.46,
+    "pe_ttm": 43.4,
+    "differs_pct": -11.4
+   },
+   {
+    "symbol": "KDGREEN",
+    "pe_stored": 60.87,
+    "pe_ttm": 71.64,
+    "differs_pct": -15.0
+   },
+   {
+    "symbol": "523676",
+    "pe_stored": 14.49,
+    "pe_ttm": 13.86,
+    "differs_pct": 4.5
+   },
+   {
+    "symbol": "KHADIM",
+    "pe_stored": 63.13,
+    "pe_ttm": 61.27,
+    "differs_pct": 3.0
+   },
+   {
+    "symbol": "VETO",
+    "pe_stored": 7.91,
+    "pe_ttm": 7.63,
+    "differs_pct": 3.7
+   },
+   {
+    "symbol": "SILGO",
+    "pe_stored": 38.34,
+    "pe_ttm": 32.06,
+    "differs_pct": 19.6
+   },
+   {
+    "symbol": "SUPERHOUSE",
+    "pe_stored": 17.51,
+    "pe_ttm": 18.44,
+    "differs_pct": -5.0
+   },
+   {
+    "symbol": "AUSOMENT",
+    "pe_stored": 7.19,
+    "pe_ttm": 6.73,
+    "differs_pct": 6.8
+   },
+   {
+    "symbol": "ARCHIDPLY",
+    "pe_stored": 9.22,
+    "pe_ttm": 8.99,
+    "differs_pct": 2.6
+   },
+   {
+    "symbol": "AIROLAM",
+    "pe_stored": 22.03,
+    "pe_ttm": 21.53,
+    "differs_pct": 2.3
+   },
+   {
+    "symbol": "516003",
+    "pe_stored": 29.32,
+    "pe_ttm": 28.7,
+    "differs_pct": 2.2
+   },
+   {
+    "symbol": "517236",
+    "pe_stored": 78.26,
+    "pe_ttm": 80.4,
+    "differs_pct": -2.7
    }
   ],
   "split": {
@@ -498,12 +689,12 @@
    "rows": [
     {
      "label": "Gems, Jewellery And Watches",
-     "companies": 112,
-     "value_cr": 638602,
-     "value_text": "6,38,602",
-     "share_of_value_pct": 38.8,
-     "median_pe_ttm": 23.8,
-     "with_pe_ttm": 16,
+     "companies": 117,
+     "value_cr": 638983,
+     "value_text": "6,38,983",
+     "share_of_value_pct": 38.9,
+     "median_pe_ttm": 18.6,
+     "with_pe_ttm": 29,
      "symbols": [
       "TITAN",
       "KALYANKJIL",
@@ -553,6 +744,7 @@
       "523676",
       "SILGO",
       "DIVINEHIRA",
+      "544425",
       "544770",
       "AUSOMENT",
       "AGOL",
@@ -563,6 +755,7 @@
       "539401",
       "543848",
       "544391",
+      "540252",
       "523373",
       "531119",
       "BANARBEADS",
@@ -581,6 +774,7 @@
       "540545",
       "512587",
       "KANANIIND",
+      "GOENKA",
       "530525",
       "531626",
       "539559",
@@ -590,8 +784,10 @@
       "531887",
       "530675",
       "540269",
+      "542034",
       "539884",
       "541338",
+      "531613",
       "521210",
       "544398",
       "SHUBHLAXMI",
@@ -648,8 +844,8 @@
      "value_cr": 300295,
      "value_text": "3,00,295",
      "share_of_value_pct": 18.3,
-     "median_pe_ttm": 53.3,
-     "with_pe_ttm": 8,
+     "median_pe_ttm": 43.4,
+     "with_pe_ttm": 15,
      "symbols": [
       "LGEINDIA",
       "VOLTAS",
@@ -688,8 +884,8 @@
      "value_cr": 167534,
      "value_text": "1,67,534",
      "share_of_value_pct": 10.2,
-     "median_pe_ttm": 50.2,
-     "with_pe_ttm": 3,
+     "median_pe_ttm": 54.1,
+     "with_pe_ttm": 6,
      "symbols": [
       "DIXON",
       "HAVELLS",
@@ -724,8 +920,8 @@
      "value_cr": 50732,
      "value_text": "50,732",
      "share_of_value_pct": 3.1,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
+     "median_pe_ttm": 40.2,
+     "with_pe_ttm": 7,
      "symbols": [
       "METROBRAND",
       "BATAINDIA",
@@ -751,8 +947,8 @@
      "value_cr": 31620,
      "value_text": "31,620",
      "share_of_value_pct": 1.9,
-     "median_pe_ttm": 42.4,
-     "with_pe_ttm": 1,
+     "median_pe_ttm": 30.3,
+     "with_pe_ttm": 10,
      "symbols": [
       "CENTURYPLY",
       "GREENLAM",
@@ -779,8 +975,8 @@
      "value_cr": 27005,
      "value_text": "27,005",
      "share_of_value_pct": 1.6,
-     "median_pe_ttm": 22.5,
-     "with_pe_ttm": 2,
+     "median_pe_ttm": 19.1,
+     "with_pe_ttm": 5,
      "symbols": [
       "KAJARIACER",
       "VARMORA",
@@ -803,8 +999,8 @@
      "value_cr": 20091,
      "value_text": "20,091",
      "share_of_value_pct": 1.2,
-     "median_pe_ttm": 26.5,
-     "with_pe_ttm": 1,
+     "median_pe_ttm": 39.1,
+     "with_pe_ttm": 6,
      "symbols": [
       "SFL",
       "WAKEFIT",
@@ -839,8 +1035,8 @@
      "value_cr": 18662,
      "value_text": "18,662",
      "share_of_value_pct": 1.1,
-     "median_pe_ttm": 30.3,
-     "with_pe_ttm": 1,
+     "median_pe_ttm": 34.1,
+     "with_pe_ttm": 4,
      "symbols": [
       "CELLO",
       "HAWKINCOOK",
@@ -863,7 +1059,7 @@
      "value_text": "15,852",
      "share_of_value_pct": 1.0,
      "median_pe_ttm": 54.4,
-     "with_pe_ttm": 1,
+     "with_pe_ttm": 3,
      "symbols": [
       "SAFARI",
       "VIPIND",
@@ -887,8 +1083,8 @@
      "value_cr": 8009,
      "value_text": "8,009",
      "share_of_value_pct": 0.5,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
+     "median_pe_ttm": 31.2,
+     "with_pe_ttm": 1,
      "symbols": [
       "CERA",
       "HINDWAREAP",
@@ -902,8 +1098,8 @@
      "value_cr": 6691,
      "value_text": "6,691",
      "share_of_value_pct": 0.4,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
+     "median_pe_ttm": 18.4,
+     "with_pe_ttm": 3,
      "symbols": [
       "MAYURUNIQ",
       "BIL",
@@ -925,8 +1121,8 @@
      "value_cr": 6353,
      "value_text": "6,353",
      "share_of_value_pct": 0.4,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
+     "median_pe_ttm": 25.0,
+     "with_pe_ttm": 2,
      "symbols": [
       "MIDWESTLTD",
       "POKARNA",
@@ -947,8 +1143,8 @@
      "value_cr": 2316,
      "value_text": "2,316",
      "share_of_value_pct": 0.1,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
+     "median_pe_ttm": 56.9,
+     "with_pe_ttm": 2,
      "symbols": [
       "VOEPL",
       "YASHOPTICS",
@@ -962,8 +1158,8 @@
      "value_cr": 1641,
      "value_text": "1,641",
      "share_of_value_pct": 0.1,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
+     "median_pe_ttm": 17.9,
+     "with_pe_ttm": 1,
      "symbols": [
       "LAOPALA"
      ],
@@ -1002,21 +1198,16 @@
     },
     {
      "label": "Not classified",
-     "companies": 9,
-     "value_cr": 17866,
-     "value_text": "17,866",
+     "companies": 4,
+     "value_cr": 17485,
+     "value_text": "17,485",
      "share_of_value_pct": 1.1,
      "median_pe_ttm": 92.5,
      "with_pe_ttm": 1,
      "symbols": [
       "SHAILY",
-      "544425",
       "523732",
-      "540252",
       "544683",
-      "GOENKA",
-      "542034",
-      "531613",
       "541771"
      ],
      "left_out_of_value": []
@@ -1076,27 +1267,7 @@
   },
   "quarter_profit_grew": 18,
   "quarter_profit_fell": 3,
-  "quarter_in_loss": 2,
-  "total_value_cr_with_overlap": 1645121,
-  "total_value_text_with_overlap": "16,45,121",
-  "overlap": [
-   {
-    "leave_out": "BUTTERFLY",
-    "inside": "CROMPTON",
-    "why": "Butterfly Gandhimathi Appliances is a subsidiary of Crompton Greaves Consumer Electricals (75.00%): Crompton's consolidated results and its market value include it.",
-    "source": "Butterfly Gandhimathi Appliances' Annual Report 2025-26, notes 3.12.3-3.12.4 ('Crompton Greaves Consumer Electricals Limited (Holding Company) 1,34,09,663 ... 75.00%'): https://butterflyindia.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf; found by A3 batch 6 (task #846)"
-   }
-  ],
-  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
-  "no_longer_listed": [
-   {
-    "symbol": "WIMPLAST",
-    "into": "",
-    "why": "Wim Plast has not traded since 8 Jun 2026, its last close (₹334.15) in FinLit's prices; FinLit's stored history ends that day and its stored results stop at Oct-Dec 2025. The cause is not known here (the exchange archive refuses automated reads), so no merger or delisting is named; the provider's list still carries it, so FinLit's not-trading rule (#789) does not yet catch it.",
-    "source": "FinLit's own price store: /api/stocks/WIMPLAST (last close 2026-06-08, quote asOf empty) and /api/stocks/WIMPLAST/price-1Y (read 21 Dec 2026): https://finlitventures.com/api/stocks/WIMPLAST; found by A3-odd-2"
-   }
-  ],
-  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
+  "quarter_in_loss": 2
  },
  "companies": [
   {
@@ -2141,10 +2312,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Houseware",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 309.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 25.76,
+   "pe_stored_vs_ttm_pct": -1.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.5
   },
@@ -2212,10 +2388,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 150.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 51.33,
+   "pe_stored_vs_ttm_pct": 1.5,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.5
   },
@@ -2321,10 +2502,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 232.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.08,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2354,10 +2540,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 158.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.17,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2387,10 +2578,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Sanitary Ware",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 202.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.24,
+   "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2420,11 +2616,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 186.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.84,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.4
   },
   {
@@ -2453,11 +2654,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Furniture, Home Furnishing",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 251.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.52,
+   "pe_stored_vs_ttm_pct": -6.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.4
   },
   {
@@ -2486,10 +2692,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 253.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.69,
+   "pe_stored_vs_ttm_pct": -0.5,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2519,11 +2730,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 85.08,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 68.97,
+   "pe_stored_vs_ttm_pct": 4.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.4
   },
   {
@@ -2552,10 +2768,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 174.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.83,
+   "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -2846,10 +3067,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 2.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1494.12,
+   "pe_stored_vs_ttm_pct": 1.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -2955,10 +3181,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Houseware",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 79.25,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 48.14,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -2988,10 +3219,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Granites & Marbles",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 113.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.7,
+   "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3059,10 +3295,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Furniture, Home Furnishing",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 54.53,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 65.22,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3092,7 +3333,7 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": -134.0,
+   "ttm_net_profit": -127.0,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
@@ -3130,8 +3371,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plastic Products - Consumer",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -265.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3196,11 +3442,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 125.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.79,
+   "pe_stored_vs_ttm_pct": -2.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -3229,8 +3480,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -27.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3262,10 +3518,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Leather And Leather Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 224.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.96,
+   "pe_stored_vs_ttm_pct": -1.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3295,10 +3556,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plastic Products - Consumer",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 158.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.84,
+   "pe_stored_vs_ttm_pct": 1.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3328,11 +3594,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 137.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.63,
+   "pe_stored_vs_ttm_pct": 2.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -3399,10 +3670,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 109.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.69,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3470,10 +3746,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 56.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.11,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3503,11 +3784,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Granites & Marbles",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 122.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.31,
+   "pe_stored_vs_ttm_pct": -3.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -3574,11 +3860,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Furniture, Home Furnishing",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 87.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.13,
+   "pe_stored_vs_ttm_pct": 2.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -3607,11 +3898,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 12.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 157.81,
+   "pe_stored_vs_ttm_pct": -2.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -3640,8 +3936,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Ceramics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -36.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3706,11 +4007,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Diversified consumer products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 24.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 72.33,
+   "pe_stored_vs_ttm_pct": -11.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -3772,10 +4078,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 95.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.35,
+   "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3805,8 +4116,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Sanitary Ware",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -4.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3838,10 +4154,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Glass - Consumer",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 91.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.9,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3871,10 +4192,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 172.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.5,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3942,8 +4268,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.96,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3975,11 +4306,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Leather And Leather Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 37.99,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.13,
+   "pe_stored_vs_ttm_pct": 4.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -4008,11 +4344,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 57.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 25.17,
+   "pe_stored_vs_ttm_pct": -6.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -4041,8 +4382,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -10.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4140,10 +4486,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Houseware",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 33.87,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 37.8,
+   "pe_stored_vs_ttm_pct": 1.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4244,10 +4595,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 12.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 96.51,
+   "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4343,11 +4699,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Ceramics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 2.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 524.35,
+   "pe_stored_vs_ttm_pct": -73.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -4376,11 +4737,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 33.26,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 30.69,
+   "pe_stored_vs_ttm_pct": -22.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -4409,10 +4775,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 51.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.46,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": null
   },
@@ -4484,7 +4855,7 @@
   },
   {
    "symbol": "504398",
-   "isin": null,
+   "isin": "INE312B01027",
    "name": "Sj Corporation Ltd",
    "market_cap": 904.6,
    "pe": null,
@@ -4607,8 +4978,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Consumer Electronics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -114.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4706,8 +5082,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -6884.32,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4739,11 +5120,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 39.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.35,
+   "pe_stored_vs_ttm_pct": -7.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4805,11 +5191,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Consumer Electronics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 11.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 58.08,
+   "pe_stored_vs_ttm_pct": -19.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4838,10 +5229,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Furniture, Home Furnishing",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 1.89,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 345.68,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -4937,10 +5333,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Furniture, Home Furnishing",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 11.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 51.75,
+   "pe_stored_vs_ttm_pct": -1.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -4970,10 +5371,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 34.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.0,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5036,10 +5442,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 27.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.72,
+   "pe_stored_vs_ttm_pct": -1.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5102,11 +5513,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Ceramics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 30.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.84,
+   "pe_stored_vs_ttm_pct": 3.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5267,11 +5683,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 10.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 43.4,
+   "pe_stored_vs_ttm_pct": -11.4,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5300,10 +5721,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 7.99,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 55.16,
+   "pe_stored_vs_ttm_pct": -1.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5366,11 +5792,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 5.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 71.64,
+   "pe_stored_vs_ttm_pct": -15.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5432,8 +5863,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -15.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5540,7 +5976,7 @@
   },
   {
    "symbol": "523449",
-   "isin": null,
+   "isin": "INE207B01011",
    "name": "Smaart Tech Services Ltd",
    "market_cap": 346.35,
    "pe": null,
@@ -5630,8 +6066,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plastic Products - Consumer",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -10.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5762,10 +6203,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Diversified consumer products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 6.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 41.39,
+   "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5795,11 +6241,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 19.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.86,
+   "pe_stored_vs_ttm_pct": 4.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5927,11 +6378,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 3.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 61.27,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5960,11 +6416,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Consumer Electronics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 29.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.63,
+   "pe_stored_vs_ttm_pct": 3.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6059,11 +6520,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 6.72,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 32.06,
+   "pe_stored_vs_ttm_pct": 19.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6157,7 +6623,7 @@
    "nse_sector": "Consumer Discretionary",
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
-   "basic_industry": null,
+   "basic_industry": "Gems, Jewellery And Watches",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -6224,11 +6690,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Leather And Leather Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 10.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.44,
+   "pe_stored_vs_ttm_pct": -5.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6247,7 +6718,7 @@
    "operating_margin": null,
    "return_1y": null,
    "ret_3m": 40.52,
-   "ret_6m": null,
+   "ret_6m": 24.52,
    "pct_from_high": 27.56,
    "sector": "Consumer Durables",
    "market_cap_text": "184",
@@ -6356,11 +6827,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 26.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.73,
+   "pe_stored_vs_ttm_pct": 6.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6422,10 +6898,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plastic Products - Consumer",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 2.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 73.89,
+   "pe_stored_vs_ttm_pct": -1.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6455,10 +6936,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 19.48,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.49,
+   "pe_stored_vs_ttm_pct": 1.5,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6686,10 +7172,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Ceramics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 8.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.05,
+   "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6752,11 +7243,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 16.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.99,
+   "pe_stored_vs_ttm_pct": 2.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6785,11 +7281,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 6.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.53,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6806,7 +7307,7 @@
    "sales_cagr": null,
    "profit_cagr": null,
    "operating_margin": 6.47,
-   "return_1y": null,
+   "return_1y": -14.25,
    "ret_3m": -19.19,
    "ret_6m": -16.34,
    "pct_from_high": 38.44,
@@ -6851,10 +7352,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 0.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 276.76,
+   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7087,10 +7593,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 7.94,
+   "ttm_quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "pe_ttm": 15.35,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7186,11 +7697,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 3.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.7,
+   "pe_stored_vs_ttm_pct": 2.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -7350,11 +7866,16 @@
    "nse_sector": "Consumer Discretionary",
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "basic_industry": "Gems, Jewellery And Watches",
+   "ttm_net_profit": 7.61,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 14.06,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7417,11 +7938,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Consumer Electronics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 1.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 80.4,
+   "pe_stored_vs_ttm_pct": -2.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -9462,7 +9988,7 @@
    "nse_sector": "Consumer Discretionary",
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
-   "basic_industry": null,
+   "basic_industry": "Gems, Jewellery And Watches",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -9616,7 +10142,7 @@
    "sales_cagr": null,
    "profit_cagr": null,
    "operating_margin": 12.9,
-   "return_1y": null,
+   "return_1y": -41.32,
    "ret_3m": -21.08,
    "ret_6m": -36.59,
    "pct_from_high": 68.94,
@@ -9717,7 +10243,7 @@
    "operating_margin": 0.09,
    "return_1y": -45.36,
    "ret_3m": -10.33,
-   "ret_6m": null,
+   "ret_6m": -48.31,
    "pct_from_high": 52.38,
    "sector": "Consumer Durables",
    "market_cap_text": "21",
@@ -9835,7 +10361,7 @@
   },
   {
    "symbol": "531887",
-   "isin": null,
+   "isin": "INE149D01011",
    "name": "Tacent Projects Ltd",
    "market_cap": 19.97,
    "pe": 315.89,
@@ -9990,7 +10516,7 @@
    "nse_sector": "Consumer Discretionary",
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
-   "basic_industry": null,
+   "basic_industry": "Gems, Jewellery And Watches",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -10089,7 +10615,7 @@
    "nse_sector": "Consumer Discretionary",
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
-   "basic_industry": null,
+   "basic_industry": "Gems, Jewellery And Watches",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -10377,7 +10903,7 @@
    "operating_margin": 16.89,
    "return_1y": -48.84,
    "ret_3m": -24.86,
-   "ret_6m": null,
+   "ret_6m": 6.84,
    "pct_from_high": 32.63,
    "sector": "Consumer Durables",
    "market_cap_text": "14",
@@ -10706,7 +11232,7 @@
    "profit_cagr": null,
    "operating_margin": -55.08,
    "return_1y": -51.41,
-   "ret_3m": null,
+   "ret_3m": 4.67,
    "ret_6m": -46.95,
    "pct_from_high": 50.34,
    "sector": "Consumer Durables",
@@ -10726,7 +11252,7 @@
   },
   {
    "symbol": "531928",
-   "isin": null,
+   "isin": "INE595D01015",
    "name": "Golden Carpets Ltd",
    "market_cap": 8.26,
    "pe": null,
@@ -10759,7 +11285,7 @@
   },
   {
    "symbol": "530173",
-   "isin": null,
+   "isin": "INE473F01010",
    "name": "Oscar Global Ltd",
    "market_cap": 7.82,
    "pe": null,
@@ -11221,7 +11747,7 @@
   },
   {
    "symbol": "531164",
-   "isin": null,
+   "isin": "INE995E01015",
    "name": "Laser Diamonds Ltd",
    "market_cap": 0.29,
    "pe": null,
@@ -12708,22 +13234,7 @@
   },
   {
    "symbol": "METROBRAND",
-   "name": "Metro Brands Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotStored"
   },
   {
    "symbol": "KAJARIACER",
