@@ -1,0 +1,52 @@
+{
+ "doc_id": "A-B-forest-materials--paper-forest-jute-products--paper-paper-products",
+ "checked_on": "2026-12-21",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "gst_paper_new",
+   "label": "GST on uncoated writing and printing paper, kraft paper, other uncoated paper and coated paperboard (headings 4802, 4804, 4805, 4810), from 22 Sep 2025 (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%)"
+  },
+  {
+   "measure": "gst_paper_old",
+   "label": "GST on those papers before 22 Sep 2025 (GST Council, 56th meeting) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 12,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%)"
+  },
+  {
+   "measure": "gst_pulp_cartons",
+   "label": "GST on wood pulp (other than dissolving grades), cartons and boxes of paper, moulded trays and paper sacks, from 22 Sep 2025 (GST Council) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 5%)"
+  },
+  {
+   "measure": "gst_notebook_paper",
+   "label": "GST on uncoated paper used for exercise books and notebooks, from 22 Sep 2025, was 12% (GST Council) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 12,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "12% to Nil"
+  }
+ ]
+}

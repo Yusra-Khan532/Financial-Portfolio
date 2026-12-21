@@ -62,7 +62,8 @@ class HangingDhan:
 
 @pytest.fixture(autouse=True)
 def quick(monkeypatch):
-    monkeypatch.setattr(worker.market, "quote", lambda raw, symbol: {"price": 101.0})
+    # a quote as market.quote gives it, with its trade time (asOf): the fallback guard of #899 never writes a timeless fallback price
+    monkeypatch.setattr(worker.market, "quote", lambda raw, symbol: {"price": 101.0, "asOf": "2026-11-17T10:00:00+05:30"})
     monkeypatch.setattr(scorelive, "cohort_max", lambda: 0)
     monkeypatch.setattr(worker, "QUOTES_COMPANY_S", 0.2)
     monkeypatch.setattr(worker, "QUOTES_DHAN_S", 0.2)
