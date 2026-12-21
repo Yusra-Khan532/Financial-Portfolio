@@ -104,8 +104,6 @@ def _drf(answers, monkeypatch):
             raise urllib.error.HTTPError(base + path, got, "refused", {}, None)
         return got
     drf.get = raw
-    if hasattr(drf, "fetch_json"):                                       # the script's newer reader (A13's #2018) goes through the same stand-in
-        drf.fetch_json = raw
     return drf, calls
 
 
@@ -131,33 +129,27 @@ def test_the_runner_reads_the_site_by_batch_only_one_call_per_fifteen_seconds_an
 
 
 def test_the_polite_reader_holds_for_either_version_of_the_fact_script():
-    # the script's interface moves (A13's #2018: fetch_json, a FetchFailed that names the HTTP status, fetch_financials with single_route
-    # returning three parts); the runner's rules hold for both: every reader paced and stopped at a refusal, single-company calls off
-    class FetchFailed(Exception):
-        pass
+    # the script's interface moves (A13's #2018: fetch_financials_all called by the build, single_route, a module SINGLE_ROUTE switch); the
+    # runner's rules hold for every version: single-company calls off at every entry point and by the switch, the readers paced through get
     seen = {}
 
-    def fetch_json(base, path, tries=3, sleep=None):
-        seen.setdefault("json", []).append((path, tries))
-        if "refuse" in path:
-            raise FetchFailed("HTTP 429")
-        return {"items": {"AAA": {"ok": 1}}}
+    def fetch_financials_all(base, symbols, prepare, sleep=None, single_route=None):
+        seen["all"] = (list(prepare), single_route)
+        return {"AAA": {"ok": 1}}, {}, {}
 
     def fetch_financials(base, symbols, prepare, sleep=None, single_route=None):
-        seen["fin"] = (list(prepare), single_route)
-        return new.fetch_json(base, "/api/batch/stocks/financials?symbols=AAA"), {}, {}      # as the script does: through the module name
+        seen["one"] = (list(prepare), single_route)
+        return {"AAA": {"ok": 1}}
 
     class New:
-        pass
+        SINGLE_ROUTE = True                                                # even if someone flips the script's default
     new = New()
-    new.get, new.fetch_json, new.fetch_financials = (lambda base, path, tries=3: {}), fetch_json, fetch_financials
+    new.get, new.fetch_financials, new.fetch_financials_all = (lambda base, path, tries=3: {}), fetch_financials, fetch_financials_all
     deep_writer.polite(new, sleep=lambda s: None)
-    got, failed, not_stored = new.fetch_financials("https://finlitventures.com", ["AAA", "BBB"], ["AAA", "BBB"])
-    assert got == {"items": {"AAA": {"ok": 1}}} and seen["fin"] == ([], False) and seen["json"] == [("/api/batch/stocks/financials?symbols=AAA", 1)]
-    with pytest.raises(deep_writer.Refused):
-        new.fetch_json("https://finlitventures.com", "/api/refuse")
-    with pytest.raises(deep_writer.Refused):
-        new.get("https://finlitventures.com", "/api/screener/universe")                                  # nothing more after a refusal
+    assert new.SINGLE_ROUTE is False
+    assert new.fetch_financials_all("https://finlitventures.com", ["AAA", "BBB"], ["AAA", "BBB"])[0] == {"AAA": {"ok": 1}}
+    assert new.fetch_financials("https://finlitventures.com", ["AAA", "BBB"], ["AAA", "BBB"]) == {"AAA": {"ok": 1}}
+    assert seen == {"all": ([], False), "one": ([], False)}
 
 
 def test_a_refusal_drops_the_docs_left_to_next_weeks_run():

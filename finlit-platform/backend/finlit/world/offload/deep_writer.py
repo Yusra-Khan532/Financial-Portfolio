@@ -469,51 +469,47 @@ class Refused(Exception):
 
 
 def polite(drf: Any, pause: float = PAUSE_S, sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> Any:
-    """scripts/deep_report_facts.py as the runner may use it, whichever version the checkout holds: every call to the site (its `get`, and its
-    `fetch_json` where it has one, A13's #2018) one at a time at least `pause` seconds apart, one try (no quick retry), each path read once per
-    run, and after a refusal (429 or 403) nothing more; its `fetch_financials` from the batch route only (single-company calls off, the
-    companies the batch does not hold keep their blank and its reason: never prepared on demand, never filled from elsewhere). The A3
-    sessions' script is not changed."""
+    """scripts/deep_report_facts.py as the runner may use it, whichever version the checkout holds: every call to the site (its `get`, which
+    every reader of the script goes through) one at a time at least `pause` seconds apart, one try (no quick retry), each path read once per
+    run, and after a refusal (429 or 403) nothing more; single-company calls off whatever the script's default (`SINGLE_ROUTE`, and every
+    financials entry point: `fetch_financials` and, since A13's #2018, `fetch_financials_all`), so the companies the batch does not hold keep
+    their blank and its reason: never prepared on demand, never filled from elsewhere. The A3 sessions' script is not changed."""
     import inspect
-    cache: Dict[str, Any] = {}
-    state: Dict[str, Any] = {"last": None, "refused": False}
+    raw, cache, state = drf.get, {}, {"last": None, "refused": False}
 
-    def refused(exc: BaseException) -> bool:
-        code = getattr(exc, "code", None)
-        return code in REFUSED or any(f"HTTP {c}" in str(exc) for c in REFUSED)    # fetch_json's FetchFailed carries "HTTP 429" in its text
+    def get(base: str, path: str, tries: int = 1) -> Any:
+        if state["refused"]:
+            raise Refused(path)
+        if path in cache:
+            return cache[path]
+        if state["last"] is not None and clock() - state["last"] < pause:
+            sleep(pause - (clock() - state["last"]))
+        state["last"] = clock()
+        try:
+            got = raw(base, path, tries=1)
+        except Exception as exc:              # noqa: BLE001
+            if getattr(exc, "code", None) in REFUSED:
+                state["refused"] = True
+                raise Refused(path) from exc
+            raise
+        cache[path] = got
+        return got
 
-    def paced(raw: Callable[..., Any]) -> Callable[..., Any]:
-        def call(base: str, path: str, *args: Any, **kw: Any) -> Any:
-            if state["refused"]:
-                raise Refused(path)
-            if path in cache:
-                return cache[path]
-            if state["last"] is not None and clock() - state["last"] < pause:
-                sleep(pause - (clock() - state["last"]))
-            state["last"] = clock()
-            try:
-                got = raw(base, path, tries=1)
-            except Exception as exc:          # noqa: BLE001
-                if refused(exc):
-                    state["refused"] = True
-                    raise Refused(path) from exc
-                raise
-            cache[path] = got
-            return got
+    def batch_only(fin: Callable[..., Any]) -> Callable[..., Any]:
+        off = "single_route" in inspect.signature(fin).parameters
+
+        def call(base: str, symbols: List[str], prepare: List[str], *args: Any, **kw: Any) -> Any:
+            if off:
+                kw["single_route"] = False
+            return fin(base, symbols, [], *args, **kw)
         return call
 
-    drf.get = paced(drf.get)
-    if callable(getattr(drf, "fetch_json", None)):
-        drf.fetch_json = paced(drf.fetch_json)
-    fin = drf.fetch_financials
-    off = "single_route" in inspect.signature(fin).parameters
-
-    def fetch_financials(base: str, symbols: List[str], prepare: List[str], *args: Any, **kw: Any) -> Any:
-        if off:
-            kw["single_route"] = False
-        return fin(base, symbols, [], *args, **kw)
-
-    drf.fetch_financials = fetch_financials
+    drf.get = get
+    if hasattr(drf, "SINGLE_ROUTE"):
+        drf.SINGLE_ROUTE = False
+    for name in ("fetch_financials", "fetch_financials_all"):
+        if callable(getattr(drf, name, None)):
+            setattr(drf, name, batch_only(getattr(drf, name)))
     return drf
 
 
