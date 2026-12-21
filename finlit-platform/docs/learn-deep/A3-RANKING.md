@@ -200,19 +200,19 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 194 | even | `A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production` | TV Broadcasting & Software Production | sub | 20 | 35,233 |  |
 | 195 | odd | `A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation` | Oil Storage & Transportation | sub | 3 | 35,200 |  |
 | 196 | even | `A-I-fast-moving-consumer-goods--household-products` | Household Products | industry | 20 | 32,248 |  |
-| 197 | odd | `A-B-chemicals--chemicals-petrochemicals--petrochemicals` | Petrochemicals | sub | 15 | 31,887 |  |
+| 197 | odd | `A-B-chemicals--chemicals-petrochemicals--petrochemicals` | Petrochemicals | sub | 15 | 31,887 | deep |
 | 198 | even | `A-B-consumer-durables--consumer-durables--plywood-boards-laminates` | Plywood Boards/ Laminates | sub | 16 | 31,620 |  |
-| 199 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors` | Tractors | sub | 4 | 30,431 |  |
+| 199 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors` | Tractors | sub | 4 | 30,431 | deep |
 | 200 | even | `A-B-fast-moving-consumer-goods--cigarettes-tobacco-products--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | sub | 7 | 29,717 |  |
-| 201 | odd | `A-I-fast-moving-consumer-goods--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | industry | 7 | 29,717 |  |
+| 201 | odd | `A-I-fast-moving-consumer-goods--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | industry | 7 | 29,717 | deep |
 | 202 | even | `A-B-consumer-durables--consumer-durables--ceramics` | Ceramics | sub | 12 | 27,005 |  |
-| 203 | odd | `A-I-forest-materials--paper-forest-jute-products` | Paper, Forest & Jute Products | industry | 63 | 24,781 |  |
+| 203 | odd | `A-I-forest-materials--paper-forest-jute-products` | Paper, Forest & Jute Products | industry | 63 | 24,781 | deep |
 | 204 | even | `A-S-forest-materials` | Forest Materials | sector | 63 | 24,781 |  |
-| 205 | odd | `A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition` | Film Production, Distribution & Exhibition | sub | 38 | 24,445 |  |
+| 205 | odd | `A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition` | Film Production, Distribution & Exhibition | sub | 38 | 24,445 | deep |
 | 206 | even | `A-B-financial-services--finance--microfinance-institutions` | Microfinance Institutions | sub | 5 | 24,097 |  |
-| 207 | odd | `A-B-fast-moving-consumer-goods--food-products--animal-feed` | Animal Feed | sub | 7 | 22,762 |  |
+| 207 | odd | `A-B-fast-moving-consumer-goods--food-products--animal-feed` | Animal Feed | sub | 7 | 22,762 | deep |
 | 208 | even | `A-B-forest-materials--paper-forest-jute-products--paper-paper-products` | Paper & Paper Products | sub | 54 | 22,756 |  |
-| 209 | odd | `A-I-information-technology--it-hardware` | IT - Hardware | industry | 28 | 21,984 |  |
+| 209 | odd | `A-I-information-technology--it-hardware` | IT - Hardware | industry | 28 | 21,984 | deep |
 | 210 | even | `A-B-information-technology--it-hardware--computers-hardware-equipments` | Computers Hardware & Equipments | sub | 27 | 21,942 |  |
 | 211 | odd | `A-B-metals-mining--ferrous-metals--sponge-iron` | Sponge Iron | sub | 7 | 20,690 |  |
 | 212 | even | `A-B-consumer-durables--consumer-durables--furniture-home-furnishing` | Furniture, Home Furnishing | sub | 24 | 20,159 |  |
