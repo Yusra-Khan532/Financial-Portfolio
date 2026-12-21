@@ -46,6 +46,16 @@ def house_dates(body: bytes, etag: str) -> Tuple[bytes, str]:
     return fixed, (etag[:-1] + '-d"') if etag.endswith('"') else etag + "-d"
 
 
+def _guarded(section: str, hit: Tuple[bytes, str]) -> Tuple[bytes, str]:
+    """Task #907: a stored financials section with every period that copies an earlier one's figures shown blank, with its reason
+    (normalize/duplicates.py), so a report built before the check is served guarded too; its etag gains "-p" only when something changed. The
+    stored row and its Redis copy are left exactly as they are (the nightly rebuild stores the guarded section itself)."""
+    if section != "financials":
+        return hit
+    from .normalize.duplicates import guard_body
+    return guard_body(bytes(hit[0]), hit[1])
+
+
 log = logging.getLogger("finlit.store")
 MIGRATIONS = Path(__file__).parent / "migrations"
 SEARCH_KEY = "search-index:v4"   # v4 (17 Dec 2026, task #750): NSE's 12 macro sectors and industries from the stored classification; v3 (23 Nov 2026, task #336): the list carries each company's NSE industry (`industries`, `ind`); v2 added `bseId`. A new key makes every server build it at once
@@ -1325,7 +1335,7 @@ class Store:
             log.warning("redis read failed (%s): reading %s from Postgres", type(exc).__name__, _loggable(key))
             body = etag = None
         if body is not None and etag is not None:
-            return house_dates(body, etag.decode())
+            return _guarded(section, house_dates(body, etag.decode()))
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow(
                 "SELECT body, etag FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = $3",
@@ -1343,7 +1353,7 @@ class Store:
                 pass             # the cache is busy or down: the page is served from Postgres all the same
             except Exception:    # never fail a read over the cache, but a fault that is not Redis's must be seen, not swallowed
                 log.exception("cache write-back of %s failed", _loggable(key))
-        return house_dates(body, row["etag"])
+        return _guarded(section, house_dates(body, row["etag"]))
 
     async def get_etag(self, symbol: str, statement: str, section: str) -> Optional[str]:
         try:

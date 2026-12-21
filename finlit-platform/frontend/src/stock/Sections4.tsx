@@ -8,7 +8,7 @@ import { MiniBars, type BarSeries } from "../charts/MiniBars";
 import { MINUS, cr, nf, num, dateFormat } from "../lib/format";
 import { useSection, type Events, type Financials, type Ratios, type Table } from "../lib/api";
 import { useBasis, type Basis } from "../lib/basis";
-import { SectionHead, yearGaps } from "./Sections";
+import { SectionHead, blankedNotes, yearGaps } from "./Sections";
 import { PlfSlot } from "./PlFlagsLayer";
 import { TabGroup } from "../components/TabGroup";
 import { badgeOf, insightLine, lastIndex, shortPeriod, yoyChange, type Tone } from "../lib/trendInsight";
@@ -29,9 +29,20 @@ function Delta({ v, label }: { v: number | null; label: string }) {
   return <span className={"qd " + (v >= 0 ? "up" : "down")}>{v >= 0 ? "▲ +" : "▼ −"}{nf(Math.abs(v), 1)}% <small>{label}</small></span>;
 }
 
+/** Task #907 (#810's rule): the latest column, the quarter just before it and the same quarter a year earlier, found by their dates: Timken's stored
+ *  quarters run Mar 2025, Dec 2025, Mar 2026, Jun 2026, Sep 2026, so "four columns back" from Sep 2026 is Mar 2025, not a year ago. Without the dates
+ *  (an older stored table) the columns are counted as before. -1 when that quarter is not in the table. */
+export function quarterIdx(q: Pick<Table, "periods" | "periodEnds">): { last: number; prev: number; yoy: number } {
+  const n = q.periods.length, last = n - 1;
+  const mon = (e?: string | null) => { const m = e ? /^(\d{4})-(\d{2})/.exec(e) : null; return m ? Number(m[1]) * 12 + Number(m[2]) : NaN; };
+  const ends = q.periodEnds || [], at = mon(ends[last]);
+  if (!Number.isFinite(at)) return { last, prev: last - 1, yoy: n >= 5 ? n - 5 : -1 };
+  return { last, prev: ends.findIndex((e) => mon(e) === at - 3), yoy: ends.findIndex((e) => mon(e) === at - 12) };
+}
+
 /** Plain-words reading of the latest quarter, worked out from the reported numbers only (no estimates). */
 function readQuarter(q: Table) {
-  const n = q.periods.length, last = n - 1, yoy = n >= 5 ? n - 5 : -1, qoq = last - 1;
+  const { last, prev: qoq, yoy } = quarterIdx(q);
   const rev = row(q, "revenue"), op = row(q, "operating_profit"), np = row(q, "net_profit"), ep = row(q, "eps"), fin = row(q, "finance_costs");
   const opm = ratio(op, rev), npm = ratio(np, rev);
   const good: string[] = [], bad: string[] = [];
@@ -64,7 +75,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
   const ind = useIndustryRead(f?.meta.symbol);   // task #222: the company against its industry this quarter (Latest results -> Industries)
   const q = f?.quarterly.pl;
   if (!f || !q || q.periods.length < 2) return null;
-  const n = q.periods.length, last = n - 1, yoy = n >= 5 ? n - 5 : -1;
+  const { last, prev, yoy } = quarterIdx(q);
   const rev = row(q, "revenue"), op = row(q, "operating_profit"), np = row(q, "net_profit"), ep = row(q, "eps");
   const opm = ratio(op, rev), npm = ratio(np, rev);
   const end = q.periodEnds?.[last] ? dateFormat({ day: "numeric", month: "long", year: "numeric" }).format(new Date(q.periodEnds[last])) : q.periods[last];
@@ -76,16 +87,17 @@ export function QuarterSection({ f }: { f?: Financials }) {
   ];
   const npY = chg(np[last], yoy >= 0 ? np[yoy] : null), rvY = chg(rev[last], yoy >= 0 ? rev[yoy] : null);
   const lines: [string, (number | null)[], boolean?][] = [["Revenue", rev], ["Expenses", row(q, "expenses")], ["Operating profit", op, true], ["Other income", row(q, "other_income")], ["Interest", row(q, "finance_costs")], ["Depreciation", row(q, "depreciation")], ["Profit before tax", row(q, "profit_before_tax"), true], ["Tax", row(q, "tax")], ["Net profit", np, true], ["EPS (₹)", ep]];
-  const cols = [last, last - 1, yoy].filter((i) => i >= 0);
+  const cols = [last, prev, yoy].filter((i) => i >= 0);
   return (
     <section className="block">
       <SectionHead id="quarter" no="Latest quarter" icon="notes" tier="basic" sub={`Quarter ended ${end}. Compared with the previous quarter and the same quarter a year earlier.`} aside={<PlfSlot />} simple={rvY != null && npY != null ? { tone: npY >= 0 ? "good" : "warn", text: <>In the latest quarter, sales {rvY >= 0 ? "grew" : "fell"} {nf(Math.abs(rvY), 1)}% and profit {npY >= 0 ? "rose" : "fell"} {nf(Math.abs(npY), 1)}% compared with the same quarter last year.{opm[last] != null && opm[yoy] != null ? ` The operating margin ${(opm[last] as number) >= (opm[yoy] as number) ? "widened" : "narrowed"} from ${nf(opm[yoy] as number, 1)}% to ${nf(opm[last] as number, 1)}%.` : ""}</> } : null} />
+      {blankedNotes(q).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{t}</p>)}
       <div className="qk">{tiles.map((t) => (
         <div className={"qt" + (t.k === "Revenue" || t.k === "Net profit" ? " hl" : "")} key={t.k} style={{ "--qc": t.c } as React.CSSProperties}>
           <div className="qt-h"><span className="qt-i"><Icon name={t.ic} /></span><span className="label">{t.k}</span></div>
           <div className="qt-v">{t.v[last] == null ? "—" : t.fmt(t.v[last] as number)}</div>
           {t.sub && <div className="qt-s">{t.sub}</div>}
-          <div className="qt-d"><Delta v={chg(t.v[last], yoy >= 0 ? t.v[yoy] : null)} label="vs year ago" /><Delta v={chg(t.v[last], t.v[last - 1])} label="vs last quarter" /></div>
+          <div className="qt-d"><Delta v={chg(t.v[last], yoy >= 0 ? t.v[yoy] : null)} label="vs year ago" /><Delta v={chg(t.v[last], prev >= 0 ? t.v[prev] : null)} label="vs last quarter" /></div>
           <MiniBars labels={q.periods.slice(-8)} series={[{ key: t.k, label: t.k, values: t.v.slice(-8), color: t.c }]} fmt={t.bar} height={116} highlight={7 - (t.v.slice(-8).length < 8 ? 8 - t.v.slice(-8).length : 0)} />
         </div>))}</div>
       <IndustryCard read={ind} />
@@ -96,7 +108,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
         <HScroll className="" label="table"><table className="qtt qtt-sub"><thead><tr><th className="fp-l">Line</th>{cols.map((i, j) => j === 0
             ? <th key={i} className="latest">{q.periods[i]} (latest)<small className="qtt-subh">change vs last quarter · vs year ago</small></th>
             : <th key={i}>{q.periods[i]}{j === 1 ? " (last quarter)" : " (year ago)"}</th>)}</tr></thead>
-          <tbody>{lines.map(([k, v, b]) => { const qoq = chg(v[last], v[last - 1]), yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
+          <tbody>{lines.map(([k, v, b]) => { const qoq = prev >= 0 ? chg(v[last], v[prev]) : null, yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
             const part = (c: number | null, label: string, why: string) => c == null ? <span className="faint" title={why} aria-label={`${label}: no figure, ${why}`}>—</span> : <span className={"chg " + (c >= 0 ? "pos" : "neg")} title={label} aria-label={`${label} ${c >= 0 ? "+" : MINUS}${nf(Math.abs(c), 1)}%`}>{c >= 0 ? "+" : MINUS}{nf(Math.abs(c), 1)}%</span>;
             return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td className="fp-l">{k}</td>{cols.map((i, j) => { const x = v[i];
               return j === 0 ? <td key={i} className="latest">{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}
@@ -249,6 +261,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
       <TabGroup label="Trend groups" value={tab} onChange={(k) => setTab(k as typeof tab)} next={false} hint={`${tabName} shown here`}
         views={[{ key: "key", label: "Key metrics" }, { key: "margin", label: "Margins and investment" }, { key: "div", label: "Dividends" }]} />
       {chosen && f.meta.statement !== pageBasis && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>This section now shows {f.meta.statement} accounts; the rest of this page uses {pageBasis} accounts.</p>}
+      {[...new Set(mode === "a" ? [...blankedNotes(A.pl), ...blankedNotes(A.bs), ...blankedNotes(A.cf)] : blankedNotes(f.quarterly.pl))].map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{t}</p>)}
       {mode === "a" && yearGaps(A.pl.periods).map((g) => <p key={g} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>No {f.meta.statement} figures for {g} in our data sources: neighbouring columns and the trend lines below skip those years.</p>)}
       {chosen && wantOther && ratQ.isError && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>The {chosen} ratios (return on equity and capital, payout) could not be loaded right now, so those charts are left out.</p>}
       <p className="sr-only" role="status" aria-live="polite">{`Showing ${mode === "q" ? "quarterly" : "annual"} figures, ${shownCount} of ${list.length} charts in ${tabName}.`}</p>

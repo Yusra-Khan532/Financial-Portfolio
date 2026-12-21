@@ -24,6 +24,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional
 
 from .. import jsonx
+from ..normalize.duplicates import guard_quarterly_pl
 from ..screener import trading
 from . import figures, groups, measures, tree
 
@@ -53,6 +54,7 @@ def results_of(symbol: str, q: Any) -> Optional[Dict[str, Any]]:
     q = jsonx.loads(q) if isinstance(q, (str, bytes)) else q
     if not isinstance(q, dict):
         return None
+    q = guard_quarterly_pl(q)   # task #907: a quarter copying an earlier one's figures is blank, so it is in no quarter sum or growth rate
     per, rows = q.get("periods") or [], q.get("rows") or {}
     if len(per) < 5:
         return None

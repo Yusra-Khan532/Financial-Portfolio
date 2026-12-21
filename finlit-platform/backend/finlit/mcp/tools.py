@@ -171,7 +171,13 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
             continue
         out[label] = {"periods": _tail(st.get("periods"), n), "periodEnds": _tail(st.get("periodEnds"), n),
                       "rows": {k: _tail(v, n) for k, v in (st.get("rows") or {}).items()}}
+        shown = set(out[label]["periods"] or [])
+        blanked = [{k: b.get(k) for k in ("period", "periodEnd", "sameAs", "reason")} for b in st.get("blanked") or []
+                   if isinstance(b, dict) and b.get("period") in shown]
+        if blanked:
+            out[label]["blanked"] = blanked
     notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period.", PER_SHARE]
+    notes += blanked_notes(out)
     missing = [name for code, name in (("pl", "profit and loss"), ("bs", "balance sheet"), ("cf", "cash flow")) if not block.get(code)]
     if missing:
         notes.append(f"Not available for the {period} view: {', '.join(missing)}.")
@@ -182,6 +188,18 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
     return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": (f.get("meta") or {}).get("statement"),
                 "perShareBasis": "adjusted for every later split, bonus and rights issue", **out, **eps_extra},
                as_of=last, routes=[f"/api/stocks/{sym}/financials"], notes=notes)
+
+
+# Task #907 (21 Dec 2026): a period whose figures equal an earlier period's of the same table is served blank with its reason
+# (normalize/duplicates.py). Runtime result data and notes only: the tool's description and schema are unchanged (hashes pinned in
+# tests/test_ask_sectors.py and test_world_ai_649.py).
+def blanked_notes(out: Dict[str, Any]) -> List[str]:
+    lines = [f"{b['period']} ({b['reason']})" for st in out.values() if isinstance(st, dict) for b in st.get("blanked") or []]
+    if not lines:
+        return []
+    return ["These periods are shown as null because their figures are exactly an earlier period's in the data FinLit received, so they are being "
+            "checked against the company's own filing: " + "; ".join(lines) + ". Say so if asked about them, and never work a growth rate, a "
+            "four-quarter total or a ratio from or across them."]
 
 
 # Task #896 (seen 20 Dec 2026, M5 Q5): beside the provider's eps row, the EPS each company reported in its own results filing or annual report

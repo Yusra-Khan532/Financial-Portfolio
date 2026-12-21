@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
-from ..normalize.common import crore, to_number
+from ..normalize.common import crore, months_apart, to_number
 
 
 def _pairs(table: dict, a: str, b: str):
@@ -59,6 +59,11 @@ def compute(pl: dict, bs: dict, cf: dict, ratios_latest: Dict[str, dict], basic_
     # quarter a year earlier (and says so), rather than no growth at all.
     qrows = (pl_q or {}).get("rows", {})
     qrev, qprofit = qrows.get("revenue") or [], qrows.get("net_profit") or []
+    qends = (pl_q or {}).get("periodEnds") or []
+    # task #907 (#810's rule): five columns back is "a year earlier" only when that quarter ended 12 months before (a skipped quarter breaks it)
+    year_back = len(qends) < 5 or months_apart(qends[-5], qends[-1], 12)
+    if not year_back:
+        qrev, qprofit = [], []
     if out["sales_growth_latest"] is None and len(qrev) >= 5 and qrev[-1] is not None and qrev[-5] is not None and qrev[-5] > 0:
         out["sales_growth_latest"] = round((qrev[-1] / qrev[-5] - 1) * 100, 2)
         out["growth_basis"] = "quarter"

@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Callable, Dict, List, Optional
 
+from . import duplicates
 from .common import crore, fiscal_year_label, parse_date, quarter_label, rnd, sum_present, to_number
 
 Row = Dict[str, Any]
@@ -80,8 +81,20 @@ def year_label_map(table: dict) -> Dict[str, str]:
     return out
 
 
-def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optional[float]]], limit: int) -> dict:
-    ordered = _ordered(rows)[-limit:]
+def _copied_rows(every: List[Row], fields: Dict[str, Callable[[Row], Optional[float]]], kind: Optional[str]) -> Dict[int, Row]:
+    """Task #907: {id(row): the earlier row it copies} over ALL the company's periods of this table (not only the ones shown, so a copy of a period
+    just outside the window is still found). The rule and its reasons are in normalize/duplicates.py: the later period of an equal pair is the copy."""
+    if not kind:
+        return {}
+    lines = [k for k in duplicates.LINES[kind] if k in fields]
+    sigs = [duplicates.signature({k: fields[k](r) for k in lines}, kind) for r in every]
+    return {id(every[j]): every[i] for j, i in duplicates.copies(sigs).items()}
+
+
+def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optional[float]]], limit: int, kind: Optional[str] = None) -> dict:
+    every = _ordered(rows)
+    copied = _copied_rows(every, fields, kind)
+    ordered = every[-limit:]
     if period != "quarterly":
         ordered = unbroken(ordered)
     label = (lambda r: quarter_label(r.get("period_end"))) if period == "quarterly" else (lambda r: fiscal_year_label(r.get("period_end"), r.get("year")))
@@ -95,6 +108,15 @@ def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optio
         "periodEnds": [str(parse_date(r.get("period_end")) or "") or None for r in ordered],
         "rows": {key: [fn(r) for r in ordered] for key, fn in fields.items()},
     }
+    if any(id(r) in copied for r in ordered):   # task #907: each copied period shown blank, with its reason; the raw rows are left as they are
+        shown = {id(r): lab for r, lab in zip(ordered, labels)}
+        found = {}
+        for i, r in enumerate(ordered):
+            orig = copied.get(id(r))
+            if orig is not None:
+                found[i] = (shown.get(id(orig)) or label(orig), str(parse_date(orig.get("period_end")) or "") or None)
+        table = duplicates.blank_columns(table, found)
+        log.warning("%s %s: %s", period, kind, "; ".join(duplicates.describe(table["blanked"])))
     # Drop rows that are entirely empty or zero (FinEdge sends many structural zeros).
     table["rows"] = {k: v for k, v in table["rows"].items() if any(x not in (None, 0) for x in v)}
     return table
@@ -200,7 +222,7 @@ PL_FIELDS = {
 
 
 def profit_and_loss(rows: List[Row], period: str = "yearly", limit: Optional[int] = None) -> dict:
-    table = with_continuing(_table(rows, period, PL_FIELDS, limit or (10 if period == "yearly" else 12)))
+    table = with_continuing(_table(rows, period, PL_FIELDS, limit or (10 if period == "yearly" else 12), "pl"))
     ordered = _ordered(rows)[-(limit or (10 if period == "yearly" else 12)):]
     fixed = [table["periods"][i] for i, r in enumerate(ordered) if eps_checked(r)[1]]
     if fixed:   # shown nowhere to users; the quality report and the log carry it
@@ -374,7 +396,7 @@ BS_FIELDS = {
 
 
 def balance_sheet(rows: List[Row], period: str = "yearly", limit: Optional[int] = None) -> dict:
-    return _table(rows, period, BS_FIELDS, limit or 10)
+    return _table(rows, period, BS_FIELDS, limit or 10, "bs")
 
 
 # ---------------------------------------------------------------- cash flow
@@ -406,13 +428,20 @@ CF_FIELDS = {
 
 
 def cash_flow(rows: List[Row], period: str = "yearly", limit: Optional[int] = None) -> dict:
-    return _table(rows, period, CF_FIELDS, limit or 10)
+    return _table(rows, period, CF_FIELDS, limit or 10, "cf")
 
 
 # ---------------------------------------------------------------- helpers for analytics
 
 def series(table: dict, key: str) -> List[Optional[float]]:
     return list((table or {}).get("rows", {}).get(key) or [])
+
+
+def last_filled_period(table: dict) -> Optional[str]:
+    """Task #907: the newest period label that is not blanked as a copy of an earlier one (its figures are what 'the latest year' means)."""
+    out = {b.get("period") for b in (table or {}).get("blanked") or [] if isinstance(b, dict)}
+    shown = [p for p in (table or {}).get("periods") or [] if p not in out]
+    return shown[-1] if shown else None
 
 
 def latest(table: dict, key: str) -> Optional[float]:

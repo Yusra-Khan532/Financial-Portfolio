@@ -13,7 +13,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import acc_checks, compare_fields
 from ..advanced.derive import latest as ax_latest
-from ..normalize.common import consecutive_quarters
+from ..normalize.common import consecutive_quarters, months_apart
+from ..normalize.duplicates import guard_financials
 from .price_fields import price_fields
 
 Num = Optional[float]
@@ -118,10 +119,15 @@ def quarter_block(qpl: Dict[str, Any], at: Optional[date] = None, tolerance_days
         j = i - back
         return xs[j] if 0 <= j < len(xs) else None
 
+    def apart(back: int, months: int) -> bool:   # task #907 (#810's rule): "a year ago" is the quarter 12 months back, not 4 columns back
+        j = i - back
+        return not (0 <= j < len(ends) and 0 <= i < len(ends)) or months_apart(ends[j], ends[i], months)
+    yoy, qoq = apart(4, 12), apart(1, 3)
+
     return {
         "q_revenue": at_(qrev), "q_net_profit": at_(qnp), "q_operating_profit": at_(qop), "q_eps": at_(qeps),
-        "q_sales_yoy": _growth(at_(qrev), at_(qrev, 4)), "q_profit_yoy": _growth(at_(qnp), at_(qnp, 4)),
-        "q_sales_qoq": _growth(at_(qrev), at_(qrev, 1)), "q_profit_qoq": _growth(at_(qnp), at_(qnp, 1)),
+        "q_sales_yoy": _growth(at_(qrev), at_(qrev, 4)) if yoy else None, "q_profit_yoy": _growth(at_(qnp), at_(qnp, 4)) if yoy else None,
+        "q_sales_qoq": _growth(at_(qrev), at_(qrev, 1)) if qoq else None, "q_profit_qoq": _growth(at_(qnp), at_(qnp, 1)) if qoq else None,
         "q_opm": _div(at_(qop), at_(qrev), 100), "q_npm": _div(at_(qnp), at_(qrev), 100),
         "q_period_end": _ymd(ends[i]) if 0 <= i < len(ends) else None,
     }
@@ -131,7 +137,9 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     today = today or date.today()
     out: Dict[str, Num] = {}
     summary = sections.get("summary") or {}
-    fin = sections.get("financials") or {}
+    # task #907: a period that copies an earlier one's figures is blank here too (a report stored before the check included), so no quarter figure,
+    # YoY, QoQ or TTM is worked out from it; this runs every minute for every company (screener/jobs.refresh_metrics_for)
+    fin = guard_financials(sections.get("financials") or {})[0]
     ratios = sections.get("ratios") or {}
     own = sections.get("ownership") or {}
     events = sections.get("events") or {}
@@ -291,9 +299,10 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     # that judges the business; Hindustan Unilever's Oct-Dec 2025 demerger gain of Rs 4,485 Cr). The deep reports' P/E reads it every night.
     qnc = _row(qpl, "net_profit_continuing")
     out["ttm_net_profit_continuing"] = sum(qnc[-4:]) if year and len(qnc) >= 4 and None not in qnc[-4:] else None  # type: ignore[arg-type]
-    if len(qrev) >= 8:
+    eight = consecutive_quarters(qpl.get("periodEnds"), 8)   # task #907: the last eight quarters against the four before only when none is skipped
+    if len(qrev) >= 8 and eight:
         out["q_sales_up"] = float(sum(1 for i in range(1, 5) if qrev[-i] is not None and qrev[-i - 4] is not None and qrev[-i] > qrev[-i - 4]))
-    if len(qnp) >= 8:
+    if len(qnp) >= 8 and eight:
         out["q_profit_up"] = float(sum(1 for i in range(1, 5) if qnp[-i] is not None and qnp[-i - 4] is not None and qnp[-i] > qnp[-i - 4]))
 
     # ---------------- health, liquidity, solvency
