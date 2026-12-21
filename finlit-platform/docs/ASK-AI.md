@@ -496,6 +496,11 @@ company's symbol and name from FinLit's company list (`/api/stocks/search-index`
 does not know is said to be a saved code FinLit could not match. What the member saved (`symbols`) is unchanged. Tests:
 `backend/tests/test_ask_watchlist_names_867.py`.
 
+- A name that is two listed companies since a demerger (the owner's signed-in check, 21 Dec 2026: "What changed for Tata Motors this quarter?"
+  was answered for TMCV alone, without saying so). `companies.ALIASES` maps "tata motors" to both TMPV and TMCV, and `companies.demerger_note`
+  adds to the question's note: cover both, each in its own part, or say which one; name the company beside every figure. A question that names
+  one of them ("commercial vehicles", "passenger vehicles", JLR) reads that one with no note. Tests: `backend/tests/test_ask_demerged_867.py`.
+
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
 "Anything new in my holdings?", "what changed in my portfolio this week", "kya naya hai mere stocks mein", "what's new for me?" (and the panel's
@@ -1358,6 +1363,24 @@ must pass, or no text is given (then "not switched on", as before). A card with 
 `done` carries `engine: "local"` and the label "Written from the FinLit Prism card by FinLit's rules, no AI model". Tested over every band
 combination of the four parts and the two trends (12,960 cards: every text passes the rule; 46 of 1,296 rated cards with at most one scored part
 get none).
+
+## Launch fixes from the Iris head-to-head run (B3, 21 Dec 2026)
+
+From the owner's Console > FinLit AI reading of 21 Dec 2026, for the 25 Dec launch:
+
+- **Figures without a source, counted right** (`ask/scorecard.py` `check_marks`): the answer check's bank and Iris sets keep the bank checker's
+  measures (`ask/bankcheck.py` `measures()`: "cited" is one yes or no for the whole answer, no "citedFigures"), so the scorecard counted every
+  figure line of those runs as unmarked ("663 of 663", Iris run of 19 Dec). The scorecard now counts the lines with a figure and those with a
+  source mark from the answers' own text, by the rule that counts the live answers (`ask/shape.py` `measure()`), for every set; older runs read
+  right at once, with no re-run.
+- **What others bought or sold is a figure, not advice** (`ask/qbank.py` `_OTHERS_TRADED`, `_MINE`): "How much did foreign investors (FIIs) buy
+  or sell this month?" (Iris MKT-17, 7.1) took the advice intent from the cue "buy or sell". A question about what FIIs, DIIs, mutual funds,
+  promoters or insiders bought or sold is a flow figure (MKT, FACT) unless the member asks about their own money ("should I", "my").
+- **No analysts' estimates: the honest fixed reply** (`ask/nodata.py`, in `ask/api.py` after the advice reply): FinLit keeps no analysts'
+  estimates (no coverage count, no range or consensus, no revisions, no brokers' views). A question about them (Iris EST-03, EST-17, EST-10)
+  gets FinLit's fixed reply at once, without a model, not counted: what FinLit does not keep, and what it keeps instead (the company's own
+  guidance beside what it reported next, its results and its company report). The economy's consensus (CPI, GDP, the RBI) is not this, and a
+  price target stays the advice reply's.
 
 ## The FinLit AI scorecard (task #761, 18 Dec 2026)
 
