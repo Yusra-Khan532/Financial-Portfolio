@@ -209,6 +209,10 @@ async def write_one(client: Any, model: str, data: Dict[str, Any], pool: Any = N
         await costlog.log_call("mf-swot", "claude", model, usage, pool)
         text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
         got = parse(text)
+        from .ai import pairs      # task #782 (plan F1): each reply kept as a training pair (public fund data), with the guard's verdict
+        lesson_ok = got is not None and all(guard(got, data)[0][k] for k in BLOCKS)
+        pairs.keep("mf-swot", model, prompt if attempt == 0 else json.dumps(messages, ensure_ascii=False), text, "passed" if lesson_ok else "failed",
+                   {"attempt": attempt + 1}, {"fund": data.get("code") or data.get("name"), "promptVersion": "mf-swot"})
         if got is None:
             dropped.append("the reply was not the JSON asked for")
             problems = ["reply with the JSON object only"]

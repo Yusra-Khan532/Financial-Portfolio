@@ -41,6 +41,7 @@ from fastapi.responses import Response
 from .. import jsonx
 from ..auth.routes import NO_STORE, Ctx, admin_ctx, fail, user_ctx
 from . import articles as A
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.kpis")
 
@@ -490,21 +491,31 @@ async def read_one(client: Any, model: str, doc: Dict[str, Any]) -> Tuple[str, L
     if not any(str(p or "").strip() for p in pages):
         return "empty", [], {"reason": "no readable page"}, 0
     prompt = build_prompt(doc["symbol"], doc["industry"], doc["kind"], doc.get("filed"), doc.get("title") or "", pages)
-    msg = await client.messages.create(model=model, max_tokens=MAX_TOKENS, messages=[{"role": "user", "content": prompt}])
+    msg = await ledger.anthropic(client, "doc-kpis", route="job:doc-kpis", model=model, max_tokens=MAX_TOKENS, messages=[{"role": "user", "content": prompt}])
     u = getattr(msg, "usage", None)
     usage = {"input": getattr(u, "input_tokens", 0) or 0, "output": getattr(u, "output_tokens", 0) or 0,
              "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0, "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0}
     micro = int(round(cost(model, usage) * 1e6))
     text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
+    from ..ai import pairs     # task #782 (plan F1): the input and reply kept as a training pair, with the checks' verdict
+
+    def lesson(verdict: str, grade: Dict[str, Any]) -> None:
+        pairs.keep("doc-kpis", model, prompt, text, verdict, {k: v for k, v in grade.items() if isinstance(v, (int, float, str, bool))},
+                   {"link": doc.get("link"), "symbol": doc.get("symbol"), "industry": doc.get("industry"), "kind": doc.get("kind"),
+                    "filed": str(doc.get("filed") or ""), "pages": len(pages)})
     got = parse(text)
     if got is None:
         stop = getattr(msg, "stop_reason", None)
+        lesson("failed", {"reason": "not the JSON asked for"})
         return "failed", [], {"reason": "the model declined" if stop == "refusal" else "the reply was not the JSON asked for", "stop": stop}, micro
     rows, report = check(got, pages, doc["industry"], doc.get("filed"))
     if not got:
+        lesson("unchecked", {**report, "reason": "the document prints none of the measures"})     # no check can confirm a "none"
         return "none", [], {**report, "reason": "the document prints none of the measures"}, micro
     if not rows:
+        lesson("failed", {**report, "reason": "no value survived the checks"})
         return "none", [], {**report, "reason": "no value survived the checks"}, micro
+    lesson("passed", report)
     return "ok", rows, report, micro
 
 

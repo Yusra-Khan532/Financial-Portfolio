@@ -183,10 +183,16 @@ async def test_a_bad_first_try_is_repaired_by_the_second_request(store):  # noqa
         if state["n"] == 1:
             out["margins-costs"] = {"covered": True, "sentences": [good("Margins rose.", Q3), good("Costs fell.", "raw material costs fell by thirty percent in the quarter overall")]}
         return out
+    from finlit.ai import pairs
+    pairs._buf[:] = []
     p = FakeProvider(answer)
     await run(store, p, max_calls=1)
     a = (await answers(store))["margins-costs"]
     assert p.requests == 2 and a["validated"] and len(a["answer"]["sentences"]) == 2 and a["attempts"] == 1
+    # task #782 (plan F1): both replies kept as training pairs, the first failed by the quote checks, the second passed
+    kept = [r for r in pairs._buf if r[0] == "earnings-call"]
+    pairs._buf[:] = []
+    assert [r[6] for r in kept] == ["failed", "passed"] and "Q2 FY27" in pairs.unpack(kept[0][4])
 
 
 async def test_advice_words_are_rejected_and_never_reach_the_database_as_valid(store):  # noqa: F811

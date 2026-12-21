@@ -1,0 +1,4637 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--household-appliances",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T04:25:51+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Household Appliances",
+  "column": "basic_industry",
+  "value": "Household Appliances",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-durables--consumer-durables--household-appliances",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "gnb",
+    "name": "Godrej & Boyce Manufacturing Company Limited",
+    "cin": null,
+    "basic_industry": "Household Appliances",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Godrej Enterprises Group",
+    "what": "The Godrej Enterprises Group's operating company, making Godrej refrigerators, washing machines and air conditioners beside furniture, locks, security and storage products and industrial equipment.",
+    "aliases": [
+     "Godrej & Boyce",
+     "G&B",
+     "Godrej Appliances"
+    ],
+    "site": null
+   },
+   {
+    "key": "daikin",
+    "name": "Daikin Airconditioning India Private Limited",
+    "cin": null,
+    "basic_industry": "Household Appliances",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Daikin Industries Limited, Japan (wholly owned)",
+    "what": "The Indian arm of Japan's Daikin, making and selling room air conditioners, VRV systems, packaged ACs, chillers and commercial refrigeration from plants at Neemrana and Sri City.",
+    "aliases": [
+     "Daikin India",
+     "Daikin Airconditioning India",
+     "DAIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "usha",
+    "name": "Usha International Limited",
+    "cin": null,
+    "basic_industry": "Household Appliances",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Siddharth Shriram group",
+    "what": "The Siddharth Shriram group's flagship company, selling Usha fans, sewing machines, air and water coolers, water heaters and kitchen appliances.",
+    "aliases": [
+     "Usha International",
+     "UIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "atomberg",
+    "name": "Atomberg Technologies Limited",
+    "cin": "U72900MH2012PLC229788",
+    "basic_industry": "Household Appliances",
+    "ownership": [
+     "private",
+     "ipo_candidate"
+    ],
+    "parent": null,
+    "what": "A maker of energy-saving ceiling and other fans, smart locks, mixer grinders and water purifiers under the Atomberg brand, which also supplies motors and controllers to other manufacturers; its initial public offer ran from 11 to 15 Dec 2026.",
+    "aliases": [
+     "Atomberg"
+    ],
+    "site": null
+   },
+   {
+    "key": "voltbek",
+    "name": "Voltbek Home Appliances Private Limited",
+    "cin": null,
+    "basic_industry": "Household Appliances",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "50-50 joint venture of Voltas (Tata group) and Arcelik of Turkey",
+    "what": "The Voltas Beko joint venture, selling refrigerators, washing machines, dishwashers and microwave ovens under the Voltas Beko brand.",
+    "aliases": [
+     "Voltbeko",
+     "Voltas Beko",
+     "Voltas Beko Home Appliances"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "gnb",
+    "measure": "revenue",
+    "label": "Operating income (standalone, all divisions)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 21595.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+    "page": 4,
+    "quote": "Operating income (Rs. crore) 19,563.9 21595.5"
+   },
+   {
+    "company": "gnb",
+    "measure": "revenue",
+    "label": "Operating income (standalone, all divisions)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 19563.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+    "page": 4,
+    "quote": "Operating income (Rs. crore) 19,563.9 21595.5"
+   },
+   {
+    "company": "gnb",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 503.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+    "page": 4,
+    "quote": "PAT (Rs. crore) 568.6 503.6"
+   },
+   {
+    "company": "gnb",
+    "measure": "op_margin",
+    "label": "Operating margin (OPBDIT/OI, standalone)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.4,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+    "page": 4,
+    "quote": "OPBDIT/OI (%) 8.2% 7.4%"
+   },
+   {
+    "company": "gnb",
+    "measure": "consumer_products_share",
+    "label": "Share of revenue from the consumer products division (appliances, furniture, security, storage, locks)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 66,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+    "page": 2,
+    "quote": "In FY2026, G&B derived around 66% of its total revenues from its consumer products division"
+   },
+   {
+    "company": "daikin",
+    "measure": "revenue",
+    "label": "Operating income (consolidated, provisional)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 10361.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 4,
+    "quote": "Operating income 8,190.0 10,361.2"
+   },
+   {
+    "company": "daikin",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 8190.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 4,
+    "quote": "Operating income 8,190.0 10,361.2"
+   },
+   {
+    "company": "daikin",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated, provisional)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 520.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 4,
+    "quote": "PAT 309.2 520.8"
+   },
+   {
+    "company": "daikin",
+    "measure": "op_margin",
+    "label": "Operating margin (OPBDIT/OI, provisional)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 10.6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 4,
+    "quote": "OPBDIT/OI 9.1% 10.6%"
+   },
+   {
+    "company": "daikin",
+    "measure": "capacity_neemrana",
+    "label": "Installed capacity, room ACs (Neemrana)",
+    "period": "as described on 25 Aug 2025",
+    "period_end": "2025-08-25",
+    "value": 1.5,
+    "unit": "million room ACs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 4,
+    "quote": "has an installed manufacturing capacity of 1.5 million RACs"
+   },
+   {
+    "company": "daikin",
+    "measure": "capacity_sricity",
+    "label": "Room AC capacity at Sri City once fully operational",
+    "period": "as described on 25 Aug 2025",
+    "period_end": "2025-08-25",
+    "value": 3.0,
+    "unit": "million room ACs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 4,
+    "quote": "The manufacturing plant at Sri City, once fully operational, will have production capacity of 3.0 million RACs (as of now 2.5 million operational) and 2.8 million compressors."
+   },
+   {
+    "company": "daikin",
+    "measure": "touch_points",
+    "label": "Sales and distribution touch points",
+    "period": "as described on 25 Aug 2025",
+    "period_end": "2025-08-25",
+    "value": 14700,
+    "unit": "touch points",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 2,
+    "quote": "DAIPL has a sales and distribution network comprising over 14,700 touch points."
+   },
+   {
+    "company": "daikin",
+    "measure": "pli_incentive",
+    "label": "Component investment covered under the PLI scheme",
+    "period": "as described on 25 Aug 2025",
+    "period_end": "2025-08-25",
+    "value": 538.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 4,
+    "quote": "The investment in component manufacturing has been covered under the Government of India’s production linked incentive (PLI) scheme of Rs. 538.7 crore"
+   },
+   {
+    "company": "usha",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2556,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2,649 2,556 763"
+   },
+   {
+    "company": "usha",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2649,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2,649 2,556 763"
+   },
+   {
+    "company": "usha",
+    "measure": "revenue",
+    "label": "Total operating income (unaudited)",
+    "period": "Apr-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 763,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2,649 2,556 763"
+   },
+   {
+    "company": "usha",
+    "measure": "operating_profit",
+    "label": "PBILDT (operating profit)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -19,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 40 -19 -8"
+   },
+   {
+    "company": "usha",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -53,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 17 -53 NA"
+   },
+   {
+    "company": "atomberg",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 12937.67,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+    "page": 8,
+    "quote": "Revenue from operations 9,636.10 6,518.55 12,937.67 9,595.12 7,969.76"
+   },
+   {
+    "company": "atomberg",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 9595.12,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+    "page": 8,
+    "quote": "Revenue from operations 9,636.10 6,518.55 12,937.67 9,595.12 7,969.76"
+   },
+   {
+    "company": "atomberg",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated)",
+    "period": "Apr-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 9636.1,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+    "page": 8,
+    "quote": "Revenue from operations 9,636.10 6,518.55 12,937.67 9,595.12 7,969.76"
+   },
+   {
+    "company": "atomberg",
+    "measure": "net_profit",
+    "label": "Restated profit/(loss) after tax",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -1488.81,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+    "page": 8,
+    "quote": "Restated profit/(loss) after tax for the 158.96 (699.72) (1,488.81) (1,174.05) (1,990.80)"
+   },
+   {
+    "company": "atomberg",
+    "measure": "net_profit",
+    "label": "Restated profit/(loss) after tax",
+    "period": "Apr-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 158.96,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+    "page": 8,
+    "quote": "Restated profit/(loss) after tax for the 158.96 (699.72) (1,488.81) (1,174.05) (1,990.80)"
+   },
+   {
+    "company": "atomberg",
+    "measure": "retail_touchpoints",
+    "label": "Retail touchpoints in its general trade network",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 51378,
+    "unit": "touchpoints",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+    "page": 4,
+    "quote": "As of September 30, 2026, our general trade network comprised 621 distributors and direct dealers and 51,378 retail touchpoints"
+   },
+   {
+    "company": "voltbek",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2236,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/142125",
+    "page": 2,
+    "quote": "Despite Voltbeko reporting healthy revenues of Rs. 2,236 crore in FY2025, a YoY growth of 40%"
+   },
+   {
+    "company": "voltbek",
+    "measure": "net_profit",
+    "label": "Net profit (a loss)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -241.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/142125",
+    "page": 2,
+    "quote": "it reported a net loss of Rs. 241.9 crore, marginally lower than Rs. 267.1 crore in FY2024"
+   },
+   {
+    "company": "daikin",
+    "measure": "capex",
+    "label": "Capital spending (aggregate)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1000,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 2,
+    "quote": "DAIPL incurred an aggregate capex of around Rs. 1,000 crore in FY2025"
+   },
+   {
+    "company": "daikin",
+    "measure": "import_share",
+    "label": "Share of raw material requirement imported (lower end of the 30-45% range)",
+    "period": "as described on 25 Aug 2025",
+    "period_end": "2025-08-25",
+    "value": 30,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 3,
+    "quote": "DAIPL imports 30-45% of its raw material requirement, a major part of which is from Group companies."
+   },
+   {
+    "company": "daikin",
+    "measure": "fx_hedged",
+    "label": "Share of forex exposure hedged (lower end of the 90-95% range)",
+    "period": "as described on 25 Aug 2025",
+    "period_end": "2025-08-25",
+    "value": 90,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+    "page": 3,
+    "quote": "However, the company hedges 90-95% of its forex exposure."
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 26,
+  "companies_100cr_plus": 23,
+  "total_value_cr": 300505,
+  "total_value_text": "3,00,505",
+  "top5_share_pct": 77.9,
+  "top10_share_pct": 92.0,
+  "total_value_cr_with_overlap": 301526,
+  "total_value_text_with_overlap": "3,01,526",
+  "overlap": [
+   {
+    "leave_out": "BUTTERFLY",
+    "inside": "CROMPTON",
+    "why": "Butterfly Gandhimathi Appliances is a subsidiary of Crompton Greaves Consumer Electricals (75.00%): Crompton's consolidated results and its market value include it.",
+    "source": "Butterfly Gandhimathi Appliances' Annual Report 2025-26, notes 3.12.3-3.12.4 ('Crompton Greaves Consumer Electricals Limited (Holding Company) 1,34,09,663 ... 75.00%'): https://butterflyindia.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf; found by A3 batch 6 (task #846)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 41.2,
+  "median_pb": 4.3,
+  "median_roe": 6.9,
+  "median_roce": 12.2,
+  "median_operating_margin": 5.5,
+  "median_sales_cagr": 8.7,
+  "median_profit_cagr": 3.7,
+  "median_return_1y": -13.5,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 41.2,
+  "with_pe_ttm": 16,
+  "rose_1y": 6,
+  "fell_1y": 16,
+  "with_return_1y": 22,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 18,
+  "pe_stored_differs": [
+   {
+    "symbol": "EUREKAFORB",
+    "pe_stored": 39.68,
+    "pe_ttm": 40.56,
+    "differs_pct": -2.2
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 20,
+   "revenue": [
+    23032.8,
+    23841.4,
+    34283.5,
+    33355.0,
+    28332.6
+   ],
+   "net_profit": [
+    843.0,
+    487.9,
+    754.8,
+    1674.2,
+    1103.8
+   ],
+   "revenue_text": [
+    "23,033",
+    "23,841",
+    "34,284",
+    "33,355",
+    "28,333"
+   ],
+   "net_profit_text": [
+    "843",
+    "488",
+    "755",
+    "1,674",
+    "1,104"
+   ],
+   "revenue_yoy_pct": 23.0,
+   "revenue_qoq_pct": -15.1,
+   "net_profit_yoy_pct": 30.9,
+   "net_profit_qoq_pct": -34.1,
+   "op_margin_pct": [
+    7.1,
+    6.9,
+    8.6,
+    8.3,
+    7.5
+   ],
+   "left_out": [
+    "BUTTERFLY"
+   ],
+   "with_overlap": {
+    "companies": 21,
+    "revenue_text": [
+     "23,326",
+     "24,086",
+     "34,502",
+     "33,569",
+     "28,664"
+    ],
+    "net_profit_text": [
+     "860",
+     "499",
+     "766",
+     "1,683",
+     "1,124"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
+  },
+  "quarter_profit_grew": 14,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "LGEINDIA",
+   "isin": "INE324D01010",
+   "name": "LG Electronics India Ltd",
+   "market_cap": 121442.56,
+   "pe": 62.82,
+   "pb": 13.72,
+   "roe": 21.85,
+   "roce": 27.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.96,
+   "profit_cagr": 7.81,
+   "operating_margin": 9.79,
+   "return_1y": 17.53,
+   "ret_3m": 5.44,
+   "ret_6m": 11.29,
+   "pct_from_high": 2.5,
+   "sector": "Consumer Durables",
+   "market_cap_text": "1,21,443",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 1924.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 63.1,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 40.4
+  },
+  {
+   "symbol": "VOLTAS",
+   "isin": "INE226A01021",
+   "name": "Voltas Ltd",
+   "market_cap": 39745.87,
+   "pe": 85.01,
+   "pb": 5.89,
+   "roe": 6.93,
+   "roce": 12.2,
+   "dividend_yield": 0.33,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 13.82,
+   "profit_cagr": -6.47,
+   "operating_margin": 5.96,
+   "return_1y": -14.3,
+   "ret_3m": 8.13,
+   "ret_6m": -11.52,
+   "pct_from_high": 24.07,
+   "sector": "Household Appliances",
+   "market_cap_text": "39,746",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 467.53,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 85.01,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.2
+  },
+  {
+   "symbol": "BLUESTARCO",
+   "isin": "INE472A01039",
+   "name": "Blue Star Ltd",
+   "market_cap": 35931.18,
+   "pe": 67.26,
+   "pb": 10.3,
+   "roe": 15.32,
+   "roce": 20.12,
+   "dividend_yield": 0.49,
+   "debt_to_equity": 0.14,
+   "sales_cagr": 23.81,
+   "profit_cagr": 39.2,
+   "operating_margin": 5.82,
+   "return_1y": -5.77,
+   "ret_3m": 14.08,
+   "ret_6m": 2.41,
+   "pct_from_high": 13.91,
+   "sector": "Household Appliances",
+   "market_cap_text": "35,931",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 534.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 67.27,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 12.0
+  },
+  {
+   "symbol": "AMBER",
+   "isin": "INE371P01015",
+   "name": "Amber Enterprises India Ltd",
+   "market_cap": 22975.72,
+   "pe": 469.36,
+   "pb": 5.25,
+   "roe": 1.12,
+   "roce": 7.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.98,
+   "sales_cagr": 32.09,
+   "profit_cagr": 16.84,
+   "operating_margin": 5.51,
+   "return_1y": -1.08,
+   "ret_3m": -8.57,
+   "ret_6m": -18.21,
+   "pct_from_high": 27.37,
+   "sector": "Household Appliances",
+   "market_cap_text": "22,976",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 48.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 471.3,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.6
+  },
+  {
+   "symbol": "CROMPTON",
+   "isin": "INE299U01018",
+   "name": "Crompton Greaves Consumer Electricals Ltd",
+   "market_cap": 14005.15,
+   "pe": null,
+   "pb": 4.62,
+   "roe": -5.8,
+   "roce": 1.25,
+   "dividend_yield": 1.38,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.0,
+   "profit_cagr": null,
+   "operating_margin": 8.96,
+   "return_1y": -14.92,
+   "ret_3m": -4.24,
+   "ret_6m": -21.51,
+   "pct_from_high": 29.99,
+   "sector": "Household Appliances",
+   "market_cap_text": "14,005",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": -175.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.7
+  },
+  {
+   "symbol": "VGUARD",
+   "isin": "INE951I01027",
+   "name": "V-Guard Industries Ltd",
+   "market_cap": 12762.29,
+   "pe": 31.04,
+   "pb": 4.98,
+   "roe": 16.04,
+   "roce": 19.84,
+   "dividend_yield": 0.51,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.0,
+   "profit_cagr": 8.95,
+   "operating_margin": 8.46,
+   "return_1y": -11.0,
+   "ret_3m": -10.23,
+   "ret_6m": -5.91,
+   "pct_from_high": 18.14,
+   "sector": "Household Appliances",
+   "market_cap_text": "12,762",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 411.11,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.04,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.2
+  },
+  {
+   "symbol": "WHIRLPOOL",
+   "isin": "INE716A01013",
+   "name": "Whirlpool Of India Ltd",
+   "market_cap": 10100.9,
+   "pe": 43.04,
+   "pb": 2.39,
+   "roe": 5.56,
+   "roce": 7.32,
+   "dividend_yield": 0.63,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.37,
+   "profit_cagr": -3.54,
+   "operating_margin": 4.57,
+   "return_1y": -13.99,
+   "ret_3m": 10.93,
+   "ret_6m": -1.41,
+   "pct_from_high": 22.72,
+   "sector": "Household Appliances",
+   "market_cap_text": "10,101",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 234.65,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 43.05,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.4
+  },
+  {
+   "symbol": "EUREKAFORB",
+   "isin": "INE0KCE01017",
+   "name": "Eureka Forbes Ltd",
+   "market_cap": 7792.91,
+   "pe": 39.68,
+   "pb": 1.61,
+   "roe": 4.05,
+   "roce": 4.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 63.21,
+   "profit_cagr": 181.23,
+   "operating_margin": 9.74,
+   "return_1y": -36.04,
+   "ret_3m": 4.45,
+   "ret_6m": -12.82,
+   "pct_from_high": 38.36,
+   "sector": "Consumer Durables",
+   "market_cap_text": "7,793",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 192.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.56,
+   "pe_stored_vs_ttm_pct": -2.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.6
+  },
+  {
+   "symbol": "TTKPRESTIG",
+   "isin": "INE690A01028",
+   "name": "TTK Prestige Ltd",
+   "market_cap": 6889.41,
+   "pe": 29.61,
+   "pb": 3.36,
+   "roe": 11.34,
+   "roce": 15.45,
+   "dividend_yield": 1.49,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 6.34,
+   "profit_cagr": -7.93,
+   "operating_margin": 10.72,
+   "return_1y": -18.12,
+   "ret_3m": -5.25,
+   "ret_6m": -6.38,
+   "pct_from_high": 32.26,
+   "sector": "Household Appliances",
+   "market_cap_text": "6,889",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 232.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.6,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  },
+  {
+   "symbol": "IFBIND",
+   "isin": "INE559A01017",
+   "name": "IFB Industries Ltd",
+   "market_cap": 4884.54,
+   "pe": 33.0,
+   "pb": 4.54,
+   "roe": 13.76,
+   "roce": 16.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 14.94,
+   "profit_cagr": 17.5,
+   "operating_margin": 3.88,
+   "return_1y": -22.36,
+   "ret_3m": -1.6,
+   "ret_6m": -6.43,
+   "pct_from_high": 30.0,
+   "sector": "Household Appliances",
+   "market_cap_text": "4,885",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "BOSCH-HCIL",
+   "isin": "INE782A01015",
+   "name": "Bosch Home Comfort India Ltd",
+   "market_cap": 4499.28,
+   "pe": 1518.07,
+   "pb": 9.33,
+   "roe": 0.62,
+   "roce": 3.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.56,
+   "sales_cagr": 10.39,
+   "profit_cagr": null,
+   "operating_margin": 0.84,
+   "return_1y": 12.47,
+   "ret_3m": -2.32,
+   "ret_6m": 17.6,
+   "pct_from_high": 18.72,
+   "sector": "Household Appliances",
+   "market_cap_text": "4,499",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 2.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1514.91,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "ORIENTELEC",
+   "isin": "INE142Z01019",
+   "name": "Orient Electric Ltd",
+   "market_cap": 3924.87,
+   "pe": 31.44,
+   "pb": 4.88,
+   "roe": 15.51,
+   "roce": 21.43,
+   "dividend_yield": 0.82,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 10.35,
+   "profit_cagr": -4.36,
+   "operating_margin": 5.55,
+   "return_1y": 2.81,
+   "ret_3m": 9.91,
+   "ret_6m": 1.1,
+   "pct_from_high": 14.4,
+   "sector": "Household Appliances",
+   "market_cap_text": "3,925",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 124.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.45,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "SYMPHONY",
+   "isin": "INE225D01027",
+   "name": "Symphony Ltd",
+   "market_cap": 3640.27,
+   "pe": null,
+   "pb": 6.43,
+   "roe": -23.67,
+   "roce": -3.86,
+   "dividend_yield": 1.89,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 4.68,
+   "profit_cagr": null,
+   "operating_margin": 14.75,
+   "return_1y": -37.32,
+   "ret_3m": -11.45,
+   "ret_6m": -22.59,
+   "pct_from_high": 45.21,
+   "sector": "Household Appliances",
+   "market_cap_text": "3,640",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": -127.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "BAJAJELEC",
+   "isin": "INE193E01025",
+   "name": "Bajaj Electricals Ltd",
+   "market_cap": 3085.85,
+   "pe": null,
+   "pb": 1.86,
+   "roe": -1.64,
+   "roce": 3.07,
+   "dividend_yield": 1.12,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -0.54,
+   "profit_cagr": null,
+   "operating_margin": 2.9,
+   "return_1y": -44.19,
+   "ret_3m": -17.24,
+   "ret_6m": -18.75,
+   "pct_from_high": 45.44,
+   "sector": "Household Appliances",
+   "market_cap_text": "3,086",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": -27.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "CARYSIL",
+   "isin": "INE482D01024",
+   "name": "Carysil Ltd",
+   "market_cap": 2471.66,
+   "pe": 22.53,
+   "pb": 3.75,
+   "roe": 16.65,
+   "roce": 22.13,
+   "dividend_yield": 0.35,
+   "debt_to_equity": 0.37,
+   "sales_cagr": 24.43,
+   "profit_cagr": 20.4,
+   "operating_margin": 16.38,
+   "return_1y": 0.38,
+   "ret_3m": -23.19,
+   "ret_6m": -29.79,
+   "pct_from_high": 32.11,
+   "sector": "Household Appliances",
+   "market_cap_text": "2,472",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 109.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.53,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "STOVEKRAFT",
+   "isin": "INE00IN01015",
+   "name": "Stove Kraft Ltd",
+   "market_cap": 2299.14,
+   "pe": 40.75,
+   "pb": 4.27,
+   "roe": 10.47,
+   "roce": 15.67,
+   "dividend_yield": 0.5,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 13.35,
+   "profit_cagr": -12.35,
+   "operating_margin": 5.55,
+   "return_1y": 20.63,
+   "ret_3m": -16.53,
+   "ret_6m": 0.65,
+   "pct_from_high": 21.26,
+   "sector": "Household Appliances",
+   "market_cap_text": "2,299",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 56.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.75,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "EPACK",
+   "isin": "INE0G5901015",
+   "name": "EPACK Durable Ltd",
+   "market_cap": 1367.13,
+   "pe": null,
+   "pb": 1.44,
+   "roe": -1.12,
+   "roce": 5.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.82,
+   "sales_cagr": 7.14,
+   "profit_cagr": -53.28,
+   "operating_margin": 2.82,
+   "return_1y": -52.52,
+   "ret_3m": -20.31,
+   "ret_6m": -39.01,
+   "pct_from_high": 54.68,
+   "sector": "Consumer Durables",
+   "market_cap_text": "1,367",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": -10.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "WEL",
+   "isin": "INE02WG01024",
+   "name": "Wonder Electricals Ltd",
+   "market_cap": 1161.05,
+   "pe": 95.21,
+   "pb": 10.75,
+   "roe": 11.27,
+   "roce": 18.5,
+   "dividend_yield": 0.12,
+   "debt_to_equity": 1.08,
+   "sales_cagr": -26.84,
+   "profit_cagr": -52.1,
+   "operating_margin": 3.16,
+   "return_1y": -38.29,
+   "ret_3m": 18.78,
+   "ret_6m": -7.51,
+   "pct_from_high": 51.6,
+   "sector": "Household Appliances",
+   "market_cap_text": "1,161",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 12.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 95.4,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "BUTTERFLY",
+   "isin": "INE295F01017",
+   "name": "Butterfly Gandhimathi Appliances Ltd",
+   "market_cap": 1021.19,
+   "pe": 19.91,
+   "pb": 2.55,
+   "roe": 12.81,
+   "roce": 17.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 1.64,
+   "profit_cagr": 4.77,
+   "operating_margin": 7.01,
+   "return_1y": -13.05,
+   "ret_3m": -3.29,
+   "ret_6m": -13.09,
+   "pct_from_high": 27.61,
+   "sector": "Household Appliances",
+   "market_cap_text": "1,021",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 51.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.91,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "SINGERIND",
+   "isin": "INE638A01035",
+   "name": "Singer India Ltd",
+   "market_cap": 484.06,
+   "pe": 22.75,
+   "pb": 2.6,
+   "roe": 11.39,
+   "roce": 15.39,
+   "dividend_yield": 0.51,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.1,
+   "profit_cagr": 3.74,
+   "operating_margin": 4.54,
+   "return_1y": null,
+   "ret_3m": 1.99,
+   "ret_6m": 4.25,
+   "pct_from_high": 21.88,
+   "sector": "Consumer Durables",
+   "market_cap_text": "484",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 21.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.8,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "502865",
+   "isin": "INE518A01013",
+   "name": "Forbes & Company Ltd",
+   "market_cap": 432.49,
+   "pe": 41.6,
+   "pb": 2.12,
+   "roe": 5.11,
+   "roce": 7.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -51.57,
+   "profit_cagr": null,
+   "operating_margin": 22.73,
+   "return_1y": 6.41,
+   "ret_3m": -1.93,
+   "ret_6m": 6.29,
+   "pct_from_high": 27.54,
+   "sector": "Household Appliances",
+   "market_cap_text": "432",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": 10.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 41.59,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ELIN",
+   "isin": "INE050401020",
+   "name": "Elin Electronics Ltd",
+   "market_cap": 398.22,
+   "pe": null,
+   "pb": 0.74,
+   "roe": -2.91,
+   "roce": -2.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 6.19,
+   "profit_cagr": -5.54,
+   "operating_margin": 1.0,
+   "return_1y": -51.55,
+   "ret_3m": -9.51,
+   "ret_6m": -24.56,
+   "pct_from_high": 53.12,
+   "sector": "Household Appliances",
+   "market_cap_text": "398",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": -15.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "GREENCHEF",
+   "isin": "INE0O7P01015",
+   "name": "Greenchef Appliances Ltd",
+   "market_cap": 129.39,
+   "pe": 911.43,
+   "pb": 1.28,
+   "roe": 0.14,
+   "roce": 8.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.77,
+   "sales_cagr": 8.67,
+   "profit_cagr": null,
+   "operating_margin": 2.84,
+   "return_1y": -0.27,
+   "ret_3m": -24.01,
+   "ret_6m": 10.59,
+   "pct_from_high": 27.32,
+   "sector": "Consumer Durables",
+   "market_cap_text": "129",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ASPIRE",
+   "isin": "INE0S7801010",
+   "name": "Aspire & Innovative Advertising Ltd",
+   "market_cap": 37.19,
+   "pe": 8.66,
+   "pb": 0.46,
+   "roe": 5.28,
+   "roce": 9.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -20.15,
+   "profit_cagr": -21.59,
+   "operating_margin": 2.17,
+   "return_1y": 28.95,
+   "ret_3m": 96.79,
+   "ret_6m": 77.54,
+   "pct_from_high": 11.87,
+   "sector": "Consumer Durables",
+   "market_cap_text": "37",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "505840",
+   "isin": "INE058D01030",
+   "name": "Jaipan Industries Ltd",
+   "market_cap": 34.77,
+   "pe": null,
+   "pb": 4.73,
+   "roe": -2.43,
+   "roce": 2.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.04,
+   "sales_cagr": 13.55,
+   "profit_cagr": 17.86,
+   "operating_margin": 0.91,
+   "return_1y": 90.64,
+   "ret_3m": 56.77,
+   "ret_6m": 122.14,
+   "pct_from_high": 9.0,
+   "sector": "Consumer Durables",
+   "market_cap_text": "35",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": -0.18,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544170",
+   "isin": "INE0QXT01018",
+   "name": "Dolphin Kitchen Utencils & Appliances Ltd",
+   "market_cap": 8.88,
+   "pe": 16.57,
+   "pb": 0.15,
+   "roe": 0.91,
+   "roce": 1.78,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": -9.68,
+   "profit_cagr": 28.74,
+   "operating_margin": 7.74,
+   "return_1y": -79.55,
+   "ret_3m": -12.8,
+   "ret_6m": -25.38,
+   "pct_from_high": 83.76,
+   "sector": "Consumer Durables",
+   "market_cap_text": "9",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Household Appliances",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "LGEINDIA",
+   "name": "LG Electronics India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6174.0,
+    4114.4,
+    8053.6,
+    7233.4,
+    7380.1
+   ],
+   "operating_profit": [
+    547.6,
+    196.1,
+    945.4,
+    904.3,
+    700.9
+   ],
+   "net_profit": [
+    389.4,
+    89.7,
+    692.7,
+    652.9,
+    489.4
+   ],
+   "other_income": [
+    79.8,
+    75.7,
+    101.1,
+    94.7,
+    85.6
+   ],
+   "total_income": [
+    6253.8,
+    4190.1,
+    8154.6,
+    7328.1,
+    7465.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.5,
+   "revenue_qoq_pct": 2.0,
+   "net_profit_yoy_pct": 25.7,
+   "op_margin_pct": [
+    8.9,
+    4.8,
+    11.7,
+    12.5,
+    9.5
+   ],
+   "revenue_text": [
+    "6,174",
+    "4,114",
+    "8,054",
+    "7,233",
+    "7,380"
+   ],
+   "net_profit_text": [
+    "389",
+    "90",
+    "693",
+    "653",
+    "489"
+   ],
+   "other_income_text": [
+    "80",
+    "76",
+    "101",
+    "95",
+    "86"
+   ],
+   "total_income_text": [
+    "6,254",
+    "4,190",
+    "8,155",
+    "7,328",
+    "7,466"
+   ],
+   "total_income_yoy_pct": 19.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    20109,
+    21557,
+    24631,
+    24605
+   ],
+   "net_profit_yearly": [
+    1345,
+    1511,
+    2203,
+    1685
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    2408
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    9.8
+   ],
+   "ttm_net_profit": 1924.61,
+   "pe_ttm": 63.1
+  },
+  {
+   "symbol": "VOLTAS",
+   "name": "Voltas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2347.3,
+    3070.8,
+    4887.8,
+    4673.5,
+    2706.6
+   ],
+   "operating_profit": [
+    70.4,
+    177.3,
+    220.7,
+    265.5,
+    127.9
+   ],
+   "net_profit": [
+    34.3,
+    85.0,
+    116.2,
+    213.8,
+    52.6
+   ],
+   "other_income": [
+    64.6,
+    48.8,
+    42.6,
+    91.2,
+    39.5
+   ],
+   "total_income": [
+    2411.9,
+    3119.6,
+    4930.5,
+    4764.7,
+    2746.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.3,
+   "revenue_qoq_pct": -42.1,
+   "net_profit_yoy_pct": 53.5,
+   "op_margin_pct": [
+    3.0,
+    5.8,
+    4.5,
+    5.7,
+    4.7
+   ],
+   "revenue_text": [
+    "2,347",
+    "3,071",
+    "4,888",
+    "4,674",
+    "2,707"
+   ],
+   "net_profit_text": [
+    "34",
+    "85",
+    "116",
+    "214",
+    "53"
+   ],
+   "other_income_text": [
+    "65",
+    "49",
+    "43",
+    "91",
+    "40"
+   ],
+   "total_income_text": [
+    "2,412",
+    "3,120",
+    "4,930",
+    "4,765",
+    "2,746"
+   ],
+   "total_income_yoy_pct": 13.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7934,
+    9499,
+    12481,
+    15413,
+    14244
+   ],
+   "net_profit_yearly": [
+    504,
+    135,
+    252,
+    841,
+    376
+   ],
+   "operating_profit_yearly": [
+    682,
+    572,
+    475,
+    1116,
+    647
+   ],
+   "op_margin_yearly_pct": [
+    8.6,
+    6.0,
+    3.8,
+    7.2,
+    4.5
+   ],
+   "revenue_cagr_4y_pct": 15.8,
+   "ttm_net_profit": 467.53,
+   "pe_ttm": 85.01
+  },
+  {
+   "symbol": "BLUESTARCO",
+   "name": "Blue Star Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2422.4,
+    2925.3,
+    4072.1,
+    3377.9,
+    2930.9
+   ],
+   "operating_profit": [
+    183.4,
+    220.7,
+    326.3,
+    174.9,
+    202.6
+   ],
+   "net_profit": [
+    99.0,
+    80.7,
+    227.1,
+    102.5,
+    123.9
+   ],
+   "other_income": [
+    10.0,
+    11.9,
+    23.9,
+    20.8,
+    15.8
+   ],
+   "total_income": [
+    2432.4,
+    2937.2,
+    4096.0,
+    3398.7,
+    2946.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.0,
+   "revenue_qoq_pct": -13.2,
+   "net_profit_yoy_pct": 25.2,
+   "op_margin_pct": [
+    7.6,
+    7.5,
+    8.0,
+    5.2,
+    6.9
+   ],
+   "revenue_text": [
+    "2,422",
+    "2,925",
+    "4,072",
+    "3,378",
+    "2,931"
+   ],
+   "net_profit_text": [
+    "99",
+    "81",
+    "227",
+    "102",
+    "124"
+   ],
+   "other_income_text": [
+    "10",
+    "12",
+    "24",
+    "21",
+    "16"
+   ],
+   "total_income_text": [
+    "2,432",
+    "2,937",
+    "4,096",
+    "3,399",
+    "2,947"
+   ],
+   "total_income_yoy_pct": 21.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6046,
+    7977,
+    9685,
+    11968,
+    12402
+   ],
+   "net_profit_yearly": [
+    168,
+    400,
+    414,
+    591,
+    528
+   ],
+   "operating_profit_yearly": [
+    346,
+    493,
+    665,
+    876,
+    930
+   ],
+   "op_margin_yearly_pct": [
+    5.7,
+    6.2,
+    6.9,
+    7.3,
+    7.5
+   ],
+   "revenue_cagr_4y_pct": 19.7,
+   "ttm_net_profit": 534.13,
+   "pe_ttm": 67.27
+  },
+  {
+   "symbol": "AMBER",
+   "name": "Amber Enterprises India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1647.0,
+    2942.8,
+    4147.5,
+    3887.7,
+    2627.2
+   ],
+   "operating_profit": [
+    91.3,
+    246.1,
+    358.2,
+    312.1,
+    98.5
+   ],
+   "net_profit": [
+    -32.9,
+    -27.2,
+    133.9,
+    22.3,
+    -80.2
+   ],
+   "other_income": [
+    15.6,
+    54.8,
+    20.1,
+    47.5,
+    33.0
+   ],
+   "total_income": [
+    1662.6,
+    2997.6,
+    4167.6,
+    3935.2,
+    2660.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 59.5,
+   "revenue_qoq_pct": -32.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    5.5,
+    8.4,
+    8.6,
+    8.0,
+    3.7
+   ],
+   "revenue_text": [
+    "1,647",
+    "2,943",
+    "4,148",
+    "3,888",
+    "2,627"
+   ],
+   "net_profit_text": [
+    "−33",
+    "−27",
+    "134",
+    "22",
+    "−80"
+   ],
+   "other_income_text": [
+    "16",
+    "55",
+    "20",
+    "48",
+    "33"
+   ],
+   "total_income_text": [
+    "1,663",
+    "2,998",
+    "4,168",
+    "3,935",
+    "2,660"
+   ],
+   "total_income_yoy_pct": 60.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4206,
+    6927,
+    6729,
+    9973,
+    12186
+   ],
+   "net_profit_yearly": [
+    109,
+    157,
+    133,
+    244,
+    178
+   ],
+   "operating_profit_yearly": [
+    275,
+    418,
+    492,
+    763,
+    952
+   ],
+   "op_margin_yearly_pct": [
+    6.5,
+    6.0,
+    7.3,
+    7.7,
+    7.8
+   ],
+   "revenue_cagr_4y_pct": 30.5,
+   "ttm_net_profit": 48.75,
+   "pe_ttm": 471.3
+  },
+  {
+   "symbol": "CROMPTON",
+   "name": "Crompton Greaves Consumer Electricals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1915.6,
+    1898.3,
+    2283.3,
+    2235.0,
+    2263.3
+   ],
+   "operating_profit": [
+    158.4,
+    195.3,
+    270.7,
+    224.4,
+    204.6
+   ],
+   "net_profit": [
+    71.2,
+    98.3,
+    -533.9,
+    140.5,
+    119.3
+   ],
+   "other_income": [
+    13.4,
+    12.8,
+    15.8,
+    21.8,
+    17.6
+   ],
+   "total_income": [
+    1929.0,
+    1911.1,
+    2299.1,
+    2256.8,
+    2280.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.2,
+   "revenue_qoq_pct": 1.3,
+   "net_profit_yoy_pct": 67.7,
+   "op_margin_pct": [
+    8.3,
+    10.3,
+    11.9,
+    10.0,
+    9.0
+   ],
+   "revenue_text": [
+    "1,916",
+    "1,898",
+    "2,283",
+    "2,235",
+    "2,263"
+   ],
+   "net_profit_text": [
+    "71",
+    "98",
+    "−534",
+    "140",
+    "119"
+   ],
+   "other_income_text": [
+    "13",
+    "13",
+    "16",
+    "22",
+    "18"
+   ],
+   "total_income_text": [
+    "1,929",
+    "1,911",
+    "2,299",
+    "2,257",
+    "2,281"
+   ],
+   "total_income_yoy_pct": 18.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5394,
+    6870,
+    7313,
+    7864,
+    8096
+   ],
+   "net_profit_yearly": [
+    578,
+    463,
+    440,
+    556,
+    -242
+   ],
+   "operating_profit_yearly": [
+    769,
+    770,
+    714,
+    888,
+    827
+   ],
+   "op_margin_yearly_pct": [
+    14.3,
+    11.2,
+    9.8,
+    11.3,
+    10.2
+   ],
+   "revenue_cagr_4y_pct": 10.7,
+   "ttm_net_profit": -175.8,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VGUARD",
+   "name": "V-Guard Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1340.9,
+    1403.5,
+    1755.3,
+    1810.7,
+    1852.9
+   ],
+   "operating_profit": [
+    109.3,
+    123.2,
+    170.7,
+    191.0,
+    167.9
+   ],
+   "net_profit": [
+    65.3,
+    57.1,
+    112.1,
+    130.2,
+    111.7
+   ],
+   "other_income": [
+    4.9,
+    5.7,
+    7.6,
+    11.7,
+    13.7
+   ],
+   "total_income": [
+    1345.8,
+    1409.2,
+    1762.9,
+    1822.3,
+    1866.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 38.2,
+   "revenue_qoq_pct": 2.3,
+   "net_profit_yoy_pct": 71.0,
+   "op_margin_pct": [
+    8.1,
+    8.8,
+    9.7,
+    10.5,
+    9.1
+   ],
+   "revenue_text": [
+    "1,341",
+    "1,404",
+    "1,755",
+    "1,811",
+    "1,853"
+   ],
+   "net_profit_text": [
+    "65",
+    "57",
+    "112",
+    "130",
+    "112"
+   ],
+   "other_income_text": [
+    "5",
+    "6",
+    "8",
+    "12",
+    "14"
+   ],
+   "total_income_text": [
+    "1,346",
+    "1,409",
+    "1,763",
+    "1,822",
+    "1,867"
+   ],
+   "total_income_yoy_pct": 38.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3498,
+    4126,
+    4857,
+    5578,
+    5966
+   ],
+   "net_profit_yearly": [
+    228,
+    189,
+    258,
+    314,
+    308
+   ],
+   "operating_profit_yearly": [
+    338,
+    320,
+    427,
+    513,
+    527
+   ],
+   "op_margin_yearly_pct": [
+    9.7,
+    7.8,
+    8.8,
+    9.2,
+    8.8
+   ],
+   "revenue_cagr_4y_pct": 14.3,
+   "ttm_net_profit": 411.11,
+   "pe_ttm": 31.04
+  },
+  {
+   "symbol": "WHIRLPOOL",
+   "name": "Whirlpool Of India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1647.3,
+    1773.8,
+    2180.8,
+    2726.8,
+    1873.1
+   ],
+   "operating_profit": [
+    57.8,
+    90.9,
+    121.3,
+    139.1,
+    39.9
+   ],
+   "net_profit": [
+    41.3,
+    26.5,
+    80.2,
+    102.9,
+    25.1
+   ],
+   "other_income": [
+    49.8,
+    42.2,
+    53.1,
+    68.9,
+    57.8
+   ],
+   "total_income": [
+    1697.1,
+    1816.1,
+    2233.8,
+    2795.6,
+    1931.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.7,
+   "revenue_qoq_pct": -31.3,
+   "net_profit_yoy_pct": -39.3,
+   "op_margin_pct": [
+    3.5,
+    5.1,
+    5.6,
+    5.1,
+    2.1
+   ],
+   "revenue_text": [
+    "1,647",
+    "1,774",
+    "2,181",
+    "2,727",
+    "1,873"
+   ],
+   "net_profit_text": [
+    "41",
+    "26",
+    "80",
+    "103",
+    "25"
+   ],
+   "other_income_text": [
+    "50",
+    "42",
+    "53",
+    "69",
+    "58"
+   ],
+   "total_income_text": [
+    "1,697",
+    "1,816",
+    "2,234",
+    "2,796",
+    "1,931"
+   ],
+   "total_income_yoy_pct": 13.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6197,
+    6668,
+    6830,
+    7919,
+    8034
+   ],
+   "net_profit_yearly": [
+    566,
+    219,
+    217,
+    359,
+    294
+   ],
+   "operating_profit_yearly": [
+    416,
+    370,
+    403,
+    550,
+    481
+   ],
+   "op_margin_yearly_pct": [
+    6.7,
+    5.6,
+    5.9,
+    6.9,
+    6.0
+   ],
+   "revenue_cagr_4y_pct": 6.7,
+   "ttm_net_profit": 234.65,
+   "pe_ttm": 43.05
+  },
+  {
+   "symbol": "EUREKAFORB",
+   "name": "Eureka Forbes Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    772.1,
+    645.4,
+    683.7,
+    700.4,
+    888.5
+   ],
+   "operating_profit": [
+    97.7,
+    68.6,
+    85.5,
+    69.4,
+    115.0
+   ],
+   "net_profit": [
+    62.9,
+    10.0,
+    51.0,
+    57.0,
+    74.1
+   ],
+   "other_income": [
+    6.0,
+    5.4,
+    4.9,
+    7.5,
+    6.3
+   ],
+   "total_income": [
+    778.1,
+    650.8,
+    688.6,
+    707.9,
+    894.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.1,
+   "revenue_qoq_pct": 26.9,
+   "net_profit_yoy_pct": 17.8,
+   "op_margin_pct": [
+    12.6,
+    10.6,
+    12.5,
+    9.9,
+    12.9
+   ],
+   "revenue_text": [
+    "772",
+    "645",
+    "684",
+    "700",
+    "888"
+   ],
+   "net_profit_text": [
+    "63",
+    "10",
+    "51",
+    "57",
+    "74"
+   ],
+   "other_income_text": [
+    "6",
+    "5",
+    "5",
+    "7",
+    "6"
+   ],
+   "total_income_text": [
+    "778",
+    "651",
+    "689",
+    "708",
+    "895"
+   ],
+   "total_income_yoy_pct": 15.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    382,
+    2085,
+    2189,
+    2437,
+    2709
+   ],
+   "net_profit_yearly": [
+    3,
+    27,
+    96,
+    164,
+    163
+   ],
+   "operating_profit_yearly": [
+    18,
+    145,
+    199,
+    266,
+    313
+   ],
+   "op_margin_yearly_pct": [
+    4.8,
+    7.0,
+    9.1,
+    10.9,
+    11.6
+   ],
+   "revenue_cagr_4y_pct": 63.2,
+   "ttm_net_profit": 192.12,
+   "pe_ttm": 40.56
+  },
+  {
+   "symbol": "TTKPRESTIG",
+   "name": "TTK Prestige Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    833.7,
+    801.4,
+    729.2,
+    813.9,
+    1009.0
+   ],
+   "operating_profit": [
+    96.5,
+    71.9,
+    66.9,
+    81.6,
+    166.1
+   ],
+   "net_profit": [
+    64.2,
+    32.9,
+    36.1,
+    59.3,
+    104.4
+   ],
+   "other_income": [
+    15.3,
+    17.2,
+    17.4,
+    17.1,
+    13.8
+   ],
+   "total_income": [
+    849.0,
+    818.6,
+    746.6,
+    831.0,
+    1022.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.0,
+   "revenue_qoq_pct": 24.0,
+   "net_profit_yoy_pct": 62.6,
+   "op_margin_pct": [
+    11.6,
+    9.0,
+    9.2,
+    10.0,
+    16.5
+   ],
+   "revenue_text": [
+    "834",
+    "801",
+    "729",
+    "814",
+    "1,009"
+   ],
+   "net_profit_text": [
+    "64",
+    "33",
+    "36",
+    "59",
+    "104"
+   ],
+   "other_income_text": [
+    "15",
+    "17",
+    "17",
+    "17",
+    "14"
+   ],
+   "total_income_text": [
+    "849",
+    "819",
+    "747",
+    "831",
+    "1,023"
+   ],
+   "total_income_yoy_pct": 20.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2722,
+    2777,
+    2678,
+    2715,
+    2974
+   ],
+   "net_profit_yearly": [
+    305,
+    254,
+    228,
+    112,
+    157
+   ],
+   "operating_profit_yearly": [
+    426,
+    359,
+    304,
+    258,
+    276
+   ],
+   "op_margin_yearly_pct": [
+    15.6,
+    12.9,
+    11.3,
+    9.5,
+    9.3
+   ],
+   "revenue_cagr_4y_pct": 2.2,
+   "ttm_net_profit": 232.75,
+   "pe_ttm": 29.6
+  },
+  {
+   "symbol": "IFBIND",
+   "name": "IFB Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BOSCH-HCIL",
+   "name": "Bosch Home Comfort India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    405.1,
+    475.6,
+    965.4,
+    1095.5,
+    471.1
+   ],
+   "operating_profit": [
+    -35.7,
+    -0.9,
+    67.7,
+    40.9,
+    -39.3
+   ],
+   "net_profit": [
+    -40.0,
+    -19.0,
+    40.9,
+    22.8,
+    -41.7
+   ],
+   "other_income": [
+    11.2,
+    2.4,
+    0.6,
+    5.8,
+    0.7
+   ],
+   "total_income": [
+    416.3,
+    477.9,
+    966.0,
+    1101.3,
+    471.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.3,
+   "revenue_qoq_pct": -57.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -8.8,
+    -0.2,
+    7.0,
+    3.7,
+    -8.3
+   ],
+   "revenue_text": [
+    "405",
+    "476",
+    "965",
+    "1,096",
+    "471"
+   ],
+   "net_profit_text": [
+    "−40",
+    "−19",
+    "41",
+    "23",
+    "−42"
+   ],
+   "other_income_text": [
+    "11",
+    "2",
+    "1",
+    "6",
+    "1"
+   ],
+   "total_income_text": [
+    "416",
+    "478",
+    "966",
+    "1,101",
+    "472"
+   ],
+   "total_income_yoy_pct": 13.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2159,
+    2384,
+    1919,
+    2756,
+    2699
+   ],
+   "net_profit_yearly": [
+    16,
+    -82,
+    -76,
+    59,
+    -3
+   ],
+   "operating_profit_yearly": [
+    97,
+    -19,
+    -1,
+    132,
+    67
+   ],
+   "op_margin_yearly_pct": [
+    4.5,
+    -0.8,
+    -0.1,
+    4.8,
+    2.5
+   ],
+   "revenue_cagr_4y_pct": 5.7,
+   "ttm_net_profit": 2.97,
+   "pe_ttm": 1514.91
+  },
+  {
+   "symbol": "ORIENTELEC",
+   "name": "Orient Electric Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    702.6,
+    906.5,
+    948.2,
+    949.8,
+    879.3
+   ],
+   "operating_profit": [
+    37.9,
+    67.7,
+    77.4,
+    66.6,
+    56.8
+   ],
+   "net_profit": [
+    12.1,
+    26.0,
+    40.3,
+    31.5,
+    27.1
+   ],
+   "other_income": [
+    2.5,
+    1.6,
+    3.5,
+    4.4,
+    3.9
+   ],
+   "total_income": [
+    705.1,
+    908.0,
+    951.7,
+    954.1,
+    883.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.2,
+   "revenue_qoq_pct": -7.4,
+   "net_profit_yoy_pct": 124.4,
+   "op_margin_pct": [
+    5.4,
+    7.5,
+    8.2,
+    7.0,
+    6.5
+   ],
+   "revenue_text": [
+    "703",
+    "906",
+    "948",
+    "950",
+    "879"
+   ],
+   "net_profit_text": [
+    "12",
+    "26",
+    "40",
+    "31",
+    "27"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "3",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "705",
+    "908",
+    "952",
+    "954",
+    "883"
+   ],
+   "total_income_yoy_pct": 25.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2448,
+    2529,
+    2812,
+    3094,
+    3326
+   ],
+   "net_profit_yearly": [
+    127,
+    76,
+    75,
+    83,
+    96
+   ],
+   "operating_profit_yearly": [
+    231,
+    151,
+    144,
+    204,
+    229
+   ],
+   "op_margin_yearly_pct": [
+    9.4,
+    6.0,
+    5.1,
+    6.6,
+    6.9
+   ],
+   "revenue_cagr_4y_pct": 8.0,
+   "ttm_net_profit": 124.81,
+   "pe_ttm": 31.45
+  },
+  {
+   "symbol": "SYMPHONY",
+   "name": "Symphony Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    163.0,
+    179.0,
+    338.0,
+    378.0,
+    275.0
+   ],
+   "operating_profit": [
+    24.0,
+    29.0,
+    50.0,
+    46.0,
+    36.0
+   ],
+   "net_profit": [
+    19.0,
+    20.0,
+    -218.0,
+    40.0,
+    24.0
+   ],
+   "other_income": [
+    13.0,
+    8.0,
+    13.0,
+    13.0,
+    3.0
+   ],
+   "total_income": [
+    176.0,
+    187.0,
+    351.0,
+    391.0,
+    278.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 68.7,
+   "revenue_qoq_pct": -27.2,
+   "net_profit_yoy_pct": 26.3,
+   "op_margin_pct": [
+    14.7,
+    16.2,
+    14.8,
+    12.2,
+    13.1
+   ],
+   "revenue_text": [
+    "163",
+    "179",
+    "338",
+    "378",
+    "275"
+   ],
+   "net_profit_text": [
+    "19",
+    "20",
+    "−218",
+    "40",
+    "24"
+   ],
+   "other_income_text": [
+    "13",
+    "8",
+    "13",
+    "13",
+    "3"
+   ],
+   "total_income_text": [
+    "176",
+    "187",
+    "351",
+    "391",
+    "278"
+   ],
+   "total_income_yoy_pct": 58.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1039,
+    1188,
+    1156,
+    1576,
+    1131
+   ],
+   "net_profit_yearly": [
+    120,
+    117,
+    148,
+    213,
+    -141
+   ],
+   "operating_profit_yearly": [
+    161,
+    138,
+    168,
+    311,
+    124
+   ],
+   "op_margin_yearly_pct": [
+    15.5,
+    11.6,
+    14.5,
+    19.7,
+    11.0
+   ],
+   "revenue_cagr_4y_pct": 2.1,
+   "ttm_net_profit": -127.0,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BAJAJELEC",
+   "name": "Bajaj Electricals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1107.1,
+    1050.9,
+    1239.5,
+    1089.4,
+    1123.3
+   ],
+   "operating_profit": [
+    61.9,
+    12.9,
+    40.0,
+    77.5,
+    67.7
+   ],
+   "net_profit": [
+    9.9,
+    -34.1,
+    -67.5,
+    48.4,
+    26.1
+   ],
+   "other_income": [
+    7.8,
+    14.6,
+    9.4,
+    25.6,
+    13.3
+   ],
+   "total_income": [
+    1115.0,
+    1065.5,
+    1249.0,
+    1115.0,
+    1136.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 1.5,
+   "revenue_qoq_pct": 3.1,
+   "net_profit_yoy_pct": 164.7,
+   "op_margin_pct": [
+    5.6,
+    1.2,
+    3.2,
+    7.1,
+    6.0
+   ],
+   "revenue_text": [
+    "1,107",
+    "1,051",
+    "1,240",
+    "1,089",
+    "1,123"
+   ],
+   "net_profit_text": [
+    "10",
+    "−34",
+    "−68",
+    "48",
+    "26"
+   ],
+   "other_income_text": [
+    "8",
+    "15",
+    "9",
+    "26",
+    "13"
+   ],
+   "total_income_text": [
+    "1,115",
+    "1,066",
+    "1,249",
+    "1,115",
+    "1,137"
+   ],
+   "total_income_yoy_pct": 1.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4813,
+    5429,
+    4641,
+    4828,
+    4462
+   ],
+   "net_profit_yearly": [
+    129,
+    216,
+    131,
+    133,
+    -91
+   ],
+   "operating_profit_yearly": [
+    250,
+    358,
+    260,
+    307,
+    138
+   ],
+   "op_margin_yearly_pct": [
+    5.2,
+    6.6,
+    5.6,
+    6.4,
+    3.1
+   ],
+   "revenue_cagr_4y_pct": -1.9,
+   "ttm_net_profit": -27.16,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CARYSIL",
+   "name": "Carysil Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    240.7,
+    222.6,
+    233.7,
+    262.1,
+    275.7
+   ],
+   "operating_profit": [
+    46.1,
+    42.2,
+    45.0,
+    53.4,
+    51.8
+   ],
+   "net_profit": [
+    27.4,
+    21.3,
+    27.4,
+    32.0,
+    29.0
+   ],
+   "other_income": [
+    4.6,
+    2.6,
+    4.6,
+    4.0,
+    4.5
+   ],
+   "total_income": [
+    245.3,
+    225.2,
+    238.3,
+    266.1,
+    280.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.6,
+   "revenue_qoq_pct": 5.2,
+   "net_profit_yoy_pct": 5.8,
+   "op_margin_pct": [
+    19.2,
+    19.0,
+    19.3,
+    20.4,
+    18.8
+   ],
+   "revenue_text": [
+    "241",
+    "223",
+    "234",
+    "262",
+    "276"
+   ],
+   "net_profit_text": [
+    "27",
+    "21",
+    "27",
+    "32",
+    "29"
+   ],
+   "other_income_text": [
+    "5",
+    "3",
+    "5",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "245",
+    "225",
+    "238",
+    "266",
+    "280"
+   ],
+   "total_income_yoy_pct": 14.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    484,
+    594,
+    684,
+    816,
+    924
+   ],
+   "net_profit_yearly": [
+    65,
+    52,
+    58,
+    64,
+    99
+   ],
+   "operating_profit_yearly": [
+    103,
+    107,
+    129,
+    137,
+    177
+   ],
+   "op_margin_yearly_pct": [
+    21.4,
+    18.1,
+    18.8,
+    16.8,
+    19.2
+   ],
+   "revenue_cagr_4y_pct": 17.6,
+   "ttm_net_profit": 109.7,
+   "pe_ttm": 22.53
+  },
+  {
+   "symbol": "STOVEKRAFT",
+   "name": "Stove Kraft Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    474.4,
+    378.4,
+    414.5,
+    480.6,
+    584.7
+   ],
+   "operating_profit": [
+    56.8,
+    34.3,
+    39.5,
+    53.8,
+    75.6
+   ],
+   "net_profit": [
+    21.4,
+    4.2,
+    6.0,
+    17.1,
+    29.2
+   ],
+   "other_income": [
+    -2.9,
+    -1.9,
+    -5.7,
+    -0.4,
+    -2.4
+   ],
+   "total_income": [
+    471.5,
+    376.5,
+    408.9,
+    480.1,
+    582.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.2,
+   "revenue_qoq_pct": 21.7,
+   "net_profit_yoy_pct": 36.5,
+   "op_margin_pct": [
+    12.0,
+    9.1,
+    9.5,
+    11.2,
+    12.9
+   ],
+   "revenue_text": [
+    "474",
+    "378",
+    "415",
+    "481",
+    "585"
+   ],
+   "net_profit_text": [
+    "21",
+    "4",
+    "6",
+    "17",
+    "29"
+   ],
+   "other_income_text": [
+    "−3",
+    "−2",
+    "−6",
+    "−0",
+    "−2"
+   ],
+   "total_income_text": [
+    "472",
+    "376",
+    "409",
+    "480",
+    "582"
+   ],
+   "total_income_yoy_pct": 23.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1136,
+    1284,
+    1364,
+    1450,
+    1607
+   ],
+   "net_profit_yearly": [
+    56,
+    36,
+    34,
+    39,
+    42
+   ],
+   "operating_profit_yearly": [
+    95,
+    99,
+    119,
+    151,
+    166
+   ],
+   "op_margin_yearly_pct": [
+    8.3,
+    7.7,
+    8.7,
+    10.4,
+    10.3
+   ],
+   "revenue_cagr_4y_pct": 9.1,
+   "ttm_net_profit": 56.42,
+   "pe_ttm": 40.75
+  },
+  {
+   "symbol": "EPACK",
+   "name": "EPACK Durable Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    213.3,
+    427.8,
+    591.0,
+    886.0,
+    439.3
+   ],
+   "operating_profit": [
+    0.5,
+    31.7,
+    25.9,
+    55.0,
+    7.1
+   ],
+   "net_profit": [
+    -22.2,
+    2.6,
+    0.0,
+    11.8,
+    -25.1
+   ],
+   "other_income": [
+    6.2,
+    2.8,
+    2.9,
+    1.7,
+    1.7
+   ],
+   "total_income": [
+    219.4,
+    430.5,
+    593.9,
+    887.7,
+    441.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 106.0,
+   "revenue_qoq_pct": -50.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    0.3,
+    7.4,
+    4.4,
+    6.2,
+    1.6
+   ],
+   "revenue_text": [
+    "213",
+    "428",
+    "591",
+    "886",
+    "439"
+   ],
+   "net_profit_text": [
+    "−22",
+    "3",
+    "0",
+    "12",
+    "−25"
+   ],
+   "other_income_text": [
+    "6",
+    "3",
+    "3",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "219",
+    "431",
+    "594",
+    "888",
+    "441"
+   ],
+   "total_income_yoy_pct": 101.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1540,
+    1420,
+    2171,
+    1894
+   ],
+   "net_profit_yearly": [
+    32,
+    35,
+    55,
+    3
+   ],
+   "operating_profit_yearly": [
+    null,
+    116,
+    158,
+    114
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    8.2,
+    7.3,
+    6.0
+   ],
+   "ttm_net_profit": -10.64,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "WEL",
+   "name": "Wonder Electricals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    95.2,
+    152.6,
+    252.2,
+    233.6,
+    135.9
+   ],
+   "operating_profit": [
+    4.3,
+    5.0,
+    14.0,
+    9.1,
+    4.8
+   ],
+   "net_profit": [
+    0.3,
+    0.6,
+    7.2,
+    4.0,
+    0.5
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    95.2,
+    152.6,
+    252.3,
+    233.6,
+    136.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 42.7,
+   "revenue_qoq_pct": -41.8,
+   "net_profit_yoy_pct": 73.1,
+   "op_margin_pct": [
+    4.5,
+    3.3,
+    5.5,
+    3.9,
+    3.5
+   ],
+   "revenue_text": [
+    "95",
+    "153",
+    "252",
+    "234",
+    "136"
+   ],
+   "net_profit_text": [
+    "0",
+    "1",
+    "7",
+    "4",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "95",
+    "153",
+    "252",
+    "234",
+    "136"
+   ],
+   "total_income_yoy_pct": 42.8,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    895,
+    655
+   ],
+   "net_profit_yearly": [
+    19,
+    9
+   ],
+   "operating_profit_yearly": [
+    null,
+    28
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    4.3
+   ],
+   "ttm_net_profit": 12.17,
+   "pe_ttm": 95.4
+  },
+  {
+   "symbol": "BUTTERFLY",
+   "name": "Butterfly Gandhimathi Appliances Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    293.0,
+    244.6,
+    218.2,
+    213.9,
+    331.5
+   ],
+   "operating_profit": [
+    27.8,
+    20.2,
+    19.5,
+    15.0,
+    31.5
+   ],
+   "net_profit": [
+    17.0,
+    10.8,
+    11.4,
+    8.9,
+    20.2
+   ],
+   "other_income": [
+    1.3,
+    2.4,
+    2.6,
+    3.2,
+    2.6
+   ],
+   "total_income": [
+    294.3,
+    247.0,
+    220.8,
+    217.1,
+    334.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.1,
+   "revenue_qoq_pct": 55.0,
+   "net_profit_yoy_pct": 18.7,
+   "op_margin_pct": [
+    9.5,
+    8.2,
+    8.9,
+    7.0,
+    9.5
+   ],
+   "revenue_text": [
+    "293",
+    "245",
+    "218",
+    "214",
+    "331"
+   ],
+   "net_profit_text": [
+    "17",
+    "11",
+    "11",
+    "9",
+    "20"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "3",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "294",
+    "247",
+    "221",
+    "217",
+    "334"
+   ],
+   "total_income_yoy_pct": 13.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1005,
+    1057,
+    931,
+    864,
+    943
+   ],
+   "net_profit_yearly": [
+    16,
+    52,
+    7,
+    33,
+    46
+   ],
+   "operating_profit_yearly": [
+    56,
+    97,
+    27,
+    65,
+    80
+   ],
+   "op_margin_yearly_pct": [
+    5.6,
+    9.1,
+    2.9,
+    7.5,
+    8.5
+   ],
+   "revenue_cagr_4y_pct": -1.6,
+   "ttm_net_profit": 51.28,
+   "pe_ttm": 19.91
+  },
+  {
+   "symbol": "SINGERIND",
+   "name": "Singer India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    137.9,
+    161.0,
+    166.3,
+    144.6,
+    185.2
+   ],
+   "operating_profit": [
+    4.3,
+    7.8,
+    6.9,
+    3.6,
+    10.1
+   ],
+   "net_profit": [
+    3.8,
+    5.4,
+    5.9,
+    3.0,
+    6.9
+   ],
+   "other_income": [
+    1.6,
+    1.8,
+    2.2,
+    1.9,
+    0.9
+   ],
+   "total_income": [
+    139.5,
+    162.8,
+    168.6,
+    146.5,
+    186.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.3,
+   "revenue_qoq_pct": 28.1,
+   "net_profit_yoy_pct": 81.2,
+   "op_margin_pct": [
+    3.1,
+    4.8,
+    4.2,
+    2.5,
+    5.4
+   ],
+   "revenue_text": [
+    "138",
+    "161",
+    "166",
+    "145",
+    "185"
+   ],
+   "net_profit_text": [
+    "4",
+    "5",
+    "6",
+    "3",
+    "7"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "140",
+    "163",
+    "169",
+    "146",
+    "186"
+   ],
+   "total_income_yoy_pct": 33.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    453,
+    460,
+    425,
+    432,
+    557
+   ],
+   "net_profit_yearly": [
+    8,
+    8,
+    4,
+    7,
+    13
+   ],
+   "operating_profit_yearly": [
+    10,
+    2,
+    1,
+    6,
+    15
+   ],
+   "op_margin_yearly_pct": [
+    2.2,
+    0.4,
+    0.3,
+    1.3,
+    2.7
+   ],
+   "revenue_cagr_4y_pct": 5.3,
+   "ttm_net_profit": 21.23,
+   "pe_ttm": 22.8
+  },
+  {
+   "symbol": "502865",
+   "name": "Forbes & Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    18.7,
+    17.8,
+    17.2,
+    13.3,
+    18.1
+   ],
+   "operating_profit": [
+    2.9,
+    3.0,
+    3.0,
+    1.1,
+    3.7
+   ],
+   "net_profit": [
+    6.3,
+    4.2,
+    -2.0,
+    3.6,
+    4.6
+   ],
+   "other_income": [
+    5.7,
+    2.1,
+    1.4,
+    3.4,
+    2.4
+   ],
+   "total_income": [
+    24.4,
+    19.9,
+    18.6,
+    16.6,
+    20.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.1,
+   "revenue_qoq_pct": 36.7,
+   "net_profit_yoy_pct": -27.6,
+   "op_margin_pct": [
+    15.3,
+    17.0,
+    17.7,
+    8.4,
+    20.4
+   ],
+   "revenue_text": [
+    "19",
+    "18",
+    "17",
+    "13",
+    "18"
+   ],
+   "net_profit_text": [
+    "6",
+    "4",
+    "−2",
+    "4",
+    "5"
+   ],
+   "other_income_text": [
+    "6",
+    "2",
+    "1",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "24",
+    "20",
+    "19",
+    "17",
+    "20"
+   ],
+   "total_income_yoy_pct": -16.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    515,
+    442,
+    126,
+    199,
+    76
+   ],
+   "net_profit_yearly": [
+    4226,
+    192,
+    -4,
+    123,
+    13
+   ],
+   "operating_profit_yearly": [
+    49,
+    -19,
+    5,
+    28,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    9.6,
+    -4.3,
+    3.6,
+    13.9,
+    13.3
+   ],
+   "revenue_cagr_4y_pct": -38.0,
+   "ttm_net_profit": 10.4,
+   "pe_ttm": 41.59
+  },
+  {
+   "symbol": "ELIN",
+   "name": "Elin Electronics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    374.5,
+    293.5,
+    324.2,
+    362.8,
+    413.4
+   ],
+   "operating_profit": [
+    20.4,
+    11.7,
+    6.0,
+    4.0,
+    14.1
+   ],
+   "net_profit": [
+    10.3,
+    3.7,
+    -0.8,
+    -21.4,
+    2.9
+   ],
+   "other_income": [
+    1.8,
+    1.7,
+    1.1,
+    2.5,
+    0.4
+   ],
+   "total_income": [
+    376.3,
+    295.2,
+    325.3,
+    365.3,
+    413.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.4,
+   "revenue_qoq_pct": 13.9,
+   "net_profit_yoy_pct": -72.4,
+   "op_margin_pct": [
+    5.4,
+    4.0,
+    1.8,
+    1.1,
+    3.4
+   ],
+   "revenue_text": [
+    "375",
+    "294",
+    "324",
+    "363",
+    "413"
+   ],
+   "net_profit_text": [
+    "10",
+    "4",
+    "−1",
+    "−21",
+    "3"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "1",
+    "2",
+    "0"
+   ],
+   "total_income_text": [
+    "376",
+    "295",
+    "325",
+    "365",
+    "414"
+   ],
+   "total_income_yoy_pct": 10.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1075,
+    1042,
+    1180,
+    1288
+   ],
+   "net_profit_yearly": [
+    27,
+    14,
+    29,
+    23
+   ],
+   "operating_profit_yearly": [
+    65,
+    41,
+    52,
+    56
+   ],
+   "op_margin_yearly_pct": [
+    6.1,
+    3.9,
+    4.4,
+    4.3
+   ],
+   "ttm_net_profit": -15.66,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GREENCHEF",
+   "name": "Greenchef Appliances Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    328,
+    373,
+    387
+   ],
+   "net_profit_yearly": [
+    10,
+    6,
+    -9
+   ],
+   "operating_profit_yearly": [
+    20,
+    15,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    6.2,
+    3.9,
+    0.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ASPIRE",
+   "name": "Aspire & Innovative Advertising Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "505840",
+   "name": "Jaipan Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5.2,
+    8.8,
+    5.0,
+    5.2,
+    2.8
+   ],
+   "operating_profit": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    -0.3
+   ],
+   "net_profit": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    -0.5
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    -0.1,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    5.2,
+    8.8,
+    5.0,
+    5.2,
+    2.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Jun 2025, Dec 2025, Mar 2026, Jun 2026, Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": -46.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    3.8,
+    2.6,
+    5.0,
+    3.8,
+    -11.2
+   ],
+   "revenue_text": [
+    "5",
+    "9",
+    "5",
+    "5",
+    "3"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "−0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "5",
+    "9",
+    "5",
+    "5",
+    "3"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    23,
+    39,
+    23,
+    29,
+    27
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    -2,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    1,
+    -1,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    1.9,
+    2.5,
+    -5.7,
+    3.2,
+    3.1
+   ],
+   "revenue_cagr_4y_pct": 4.2,
+   "ttm_net_profit": -0.18,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "26 listed companies, worth ₹2.77 lakh Cr. Revenue rose 23% in Jul–Sep 2026 and profit +27.3%; the median stock trades at 52.2× earnings and is down 11% in a year.",
+     "text": "Companies 26 12 with full data Total market value ₹2.77 lakh Cr Largest 5 hold 84% · 11 Dec 2026 Net profit, Jul–Sep 2026 +27.3% 10 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 52.2× Companies with a profit Median 1-year move −10.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Appliance makers grew revenue 23% in Jul–Sep 2026 against a weak quarter before the GST cut; AC sellers led.",
+     "text": "5 Nov LG Electronics India : revenue ₹7,380 Cr (+19.5%); profit ₹489 Cr (+25.7%); EBITDA margin 9.5% against 8.9%. 6 Nov Voltas : room AC i volumes +32%; revenue +15.3%; RAC market share 17.4% for the year to September. Nov Blue Star : revenue ₹2,931 Cr (+21%); strong room AC demand through the festive season. 30 Nov IIP consumer durables +21.4% in October, against a weak base. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make and sell air conditioners, refrigerators, washing machines, fans, water heaters and kitchen appliances.",
+     "text": "LG Electronics India is the largest by value; Voltas and Blue Star lead room ACs i , and Blue Star also builds commercial cooling. Crompton and V-Guard sell fans, pumps and small appliances; Whirlpool sells refrigerators and washing machines. Amber is a contract manufacturer i of AC parts and electronics for other brands. Who does what Company What it does LG Electronics India TVs, refrigerators, washing machines, ACs (LG) Voltas Air conditioners (Tata group) Blue Star Air conditioners and commercial cooling Amber Enterprises India Contract maker of AC parts and electronics V-Guard Industries Stabilisers, fans, water heaters Crompton Greaves Consumer Electricals Fans, pumps, lighting Whirlpool Of India Refrigerators, washing machines Eureka Forbes Water purifiers and vacuum cleaners Bosch Home Comfort India Air conditioning (Bosch Home Comfort) IFB Industries Washing machines and kitchen appliances"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 84% of the value.",
+     "text": "By product Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Large appliances LG Electronics India , Whirlpool Of India , IFB Industries ₹1.34 lakh Cr +17.8% ₹553 Cr +14.8% Air conditioning Voltas , Blue Star , Bosch Home Comfort India ₹0.81 lakh Cr +18.0% ₹135 Cr +32.5% Fans and small appliances V-Guard Industries , Crompton Greaves Consumer Electricals , Eureka Forbes ₹0.33 lakh Cr +24.2% ₹305 Cr +53.0% Contract manufacturing Amber Enterprises India ₹0.24 lakh Cr +59.5% Loss ₹80 Cr Loss Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Maker by maker Company Revenue, Jul–Sep 2026 Profit Note Reported LG Electronics India ₹7,380 Cr, +19.5% ₹489 Cr, +25.7% Second straight quarter of double-digit growth; Sri City plant coming 5 Nov Voltas +15.3% +51% Room AC volumes +32%; share 17.4% 6 Nov Blue Star ₹2,931 Cr, +21% +25.2% (FinLit) Room ACs and commercial projects Nov Crompton +18.1% (FinLit) +67.7% (FinLit) Fans, pumps, lighting Oct–Nov V-Guard +38.2% (FinLit) +71.0% (FinLit) Stabilisers, fans, water heaters Oct–Nov Amber +59.5% (FinLit) Loss (FinLit) Contract maker of AC parts and electronics Nov Whirlpool +13.7% (FinLit) −39.3% (FinLit) Refrigerators, washing machines Nov Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Factory output of durables rose 21.4% in October 2026 against a weak base, a year after GST on ACs was cut to 18%.",
+     "text": "Measure Latest Period What it tells you IIP consumer durables +21.4% Oct 2026 Against a weak base GST on ACs, large TVs, dishwashers 18% Since 22 Sep 2025 Cut from 28% CPI inflation 6.09% Oct 2026 Household budgets Voltas room AC volumes i +32% Jul–Sep 2026 AC demand Sources: MoSPI ; GST Council ; MoSPI ; Voltas, 6 Nov 2026. Jul–Sep 2025 was weak because buyers waited for the September 2025 GST cut, so this year's growth overstates the underlying pace."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Appliance makers earn on brand, distribution and mix; ACs peak in summer and festivals lift other products. Operating margin was 7.6% against 7.3%.",
+     "text": "Room ACs i . The most seasonal product; summer and heat waves drive sales. Large appliances. Refrigerators and washing machines; premium models earn more. Fans and small appliances. Steadier, with energy-efficiency rules lifting prices. Contract manufacturing i . Thin margins on volume."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an appliance maker",
+     "lead": "Read volumes and margins together, and allow for the season and the GST base effect.",
+     "text": "Check What it tells you Volume growth Demand EBITDA margin Pricing against costs Market share Competitive position Season Summer for ACs, festivals for others Local manufacturing Costs and supply Median P/E here is 52.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "5 of 12 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 21.9% below its high and moved −1.6% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 5 of 12 11 Dec 2026 Within 10% of 52-week high 1 of 12 11 Dec 2026 Median from 52-week high −21.9% Latest price Median 3-month move −1.6% Weekly closes Value-weighted 3 months +4.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is demand as strong as the 23% growth suggests? Part of it is the weak, pre-GST-cut quarter a year earlier.",
+     "text": "Supporting Pressuring AC volumes +32% at Voltas Weak year-ago base LG margin up to 9.5% Commodity costs Local plants coming Competition on price What would answer it: October–December sales, after the festive season."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 12 companies that reported, revenue rose 23.0% and net profit rose 27.3%. Profit grew at 8 of 12; the median company's sales grew 18.8%.",
+     "text": "Companies reported 12 of 12 Jul–Sep 2026 Revenue +23.0% ₹25,030 Cr combined Operating profit +29.9% Margin 7.6% (was 7.3%) Net profit +27.3% ₹1,065 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY LG Electronics India ₹7,380 Cr +19.5% +28.0% 9.5% ₹489 Cr +25.7% Voltas ₹2,707 Cr +15.3% +81.6% 4.7% ₹53 Cr +53.5% Blue Star ₹2,931 Cr +21.0% +10.4% 6.9% ₹124 Cr +25.2% Amber Enterprises India ₹2,627 Cr +59.5% +7.9% 3.8% ₹−80 Cr Loss V-Guard Industries ₹1,853 Cr +38.2% +53.7% 9.1% ₹112 Cr +71.0% Crompton Greaves Consumer Electricals ₹2,263 Cr +18.1% +29.2% 9.0% ₹119 Cr +67.7% Whirlpool Of India ₹1,873 Cr +13.7% – 2.1% ₹25 Cr −39.3% Eureka Forbes ₹888 Cr +15.1% – 12.9% ₹74 Cr +17.8% Bosch Home Comfort India ₹471 Cr +16.3% – -8.3% ₹−42 Cr Loss IFB Industries ₹1,576 Cr +15.0% – 5.8% ₹38 Cr −24.5% Symphony ₹275 Cr +68.7% – 13.1% ₹24 Cr +26.3% Singer India ₹185 Cr +34.3% +136.2% 5.4% ₹7 Cr +81.2% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 12 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "LG Electronics India is the largest at ₹1.19 lakh Cr, 43% of the group's value; the top five hold 84%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year LG Electronics India TVs, refrigerators, washing machines, ACs (LG) 1,19,002 61.0× 21.9% +19.5% +13.0% Voltas Air conditioners (Tata group) 40,709 88.0× 6.9% +15.3% −5.4% Blue Star Air conditioners and commercial cooling 35,958 68.1× 15.3% +21.0% +1.4% Amber Enterprises India Contract maker of AC parts and electronics 23,984 513.3× 1.1% +59.5% +10.1% V-Guard Industries Stabilisers, fans, water heaters 12,948 31.4× 16.0% +38.2% −9.9% Crompton Greaves Consumer Electricals Fans, pumps, lighting 12,856 – -5.8% +18.1% −23.6% Whirlpool Of India Refrigerators, washing machines 10,213 43.5× 5.6% +13.7% −11.6% Eureka Forbes Water purifiers and vacuum cleaners 7,591 40.1× 4.0% +15.1% −38.5% Bosch Home Comfort India Air conditioning (Bosch Home Comfort) 4,670 1575.5× 0.6% +16.3% – IFB Industries Washing machines and kitchen appliances 4,605 31.1× 13.8% +15.0% −29.5% Symphony SYMPHONY 3,559 – -23.7% +68.7% −41.0% Singer India SINGERIND 510 24.3× 11.4% +34.3% – Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 12 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.4% (−2.25 pts in a year) and domestic institutions 21.6% (+3.87 pts); promoters hold 58.3%.",
+     "text": "Foreign institutions 9.4% −2.25 pts in a year Domestic institutions 21.6% +3.87 pts in a year Promoters 58.3% −0.43 pts in a year Over the year, foreign investors added most at Whirlpool Of India (+1.39 pts); cut most at Amber Enterprises India (−9.99 pts); domestic institutions added most at Amber Enterprises India (+9.57 pts). Company Promoter Change Foreign Change Domestic Change LG Electronics India 85.00% 0.00 pts 2.60% −0.26 pts 8.79% +4.37 pts Voltas 30.30% 0.00 pts 16.94% −3.32 pts 38.52% +2.69 pts Blue Star 36.50% +0.02 pts 12.29% −3.76 pts 29.11% +3.79 pts Amber Enterprises India 38.09% −0.13 pts 20.61% −9.99 pts 29.77% +9.57 pts V-Guard Industries 53.21% −0.11 pts 13.02% +0.57 pts 21.62% −1.24 pts Crompton Greaves Consumer Electricals 0.00% 0.00 pts 19.20% −6.36 pts 65.80% +4.56 pts Whirlpool Of India 39.76% −11.24 pts 12.51% +1.39 pts 32.36% +3.86 pts Eureka Forbes 62.51% −0.05 pts 13.22% −0.50 pts 6.68% +0.30 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 12 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST rates and energy-efficiency labels shape appliance demand and prices.",
+     "text": "Rule What it does Source GST on ACs and large appliances Cut to 18% from 28% on 22 Sep 2025. GST Council Star labels Energy-efficiency ratings for ACs, refrigerators and fans. BEE"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A cool summer, commodity costs and price competition would show first.",
+     "text": "Risk The number that would show it early Weather AC sales Copper and steel Margins Competition Prices and share Imports of parts Supply costs"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 26 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did appliance sales jump? Partly real demand and partly a weak year-ago quarter, when buyers waited for the September 2025 GST cut. Who leads room ACs? Voltas, with a 17.4% share in the year to September 2026; Blue Star and LG follow. What is Amber? A contract maker of AC parts and electronics for other brands."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : IIP, October 2026 GST Council BEE Company results for Jul–Sep 2026: LG Electronics India, Voltas, Blue Star FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +23.0%, profit +27.3%. Source: FinLit. LG. Revenue +19.5%. Source: LG Electronics India. Voltas. Room AC volumes +32%. Source: Voltas. Output. IIP durables +21.4%. Source: MoSPI. Valuation. Median P/E 52.2×; median one-year return −10.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +23.0%, operating profit +29.9%, net profit +27.3% on a year earlier, across 12 companies; operating margin 7.6% against 7.3%.",
+     "text": "Revenue ₹25,030 Cr +23.0% YoY Operating profit ₹1,512 Cr +29.9% YoY Operating margin 7.6% was 7.3% Net profit ₹1,065 Cr +27.3% YoY Profit grew at 8 of 12 Year on year In a loss 2 of 12 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −14.6% and operating profit −27.1%. FinLit quarterly results data. Figures cover 12 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 12 companies side by side. ROE runs from -23.7% to 21.9%, median 6.2%; median P/E 52.2×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year LG Electronics India 1,19,002 61.0× 13.32× 36.9× 21.9% 27.0% 0.00 9.8% – +13.0% Voltas 40,709 88.0× 6.10× 41.5× 6.9% 12.2% 0.22 4.5% 13.8% −5.4% Blue Star 35,958 68.1× 10.44× 36.6× 15.3% 20.1% 0.14 7.5% 23.8% +1.4% Amber Enterprises India 23,984 513.3× 5.74× 26.5× 1.1% 7.2% 0.98 7.8% 32.1% +10.1% V-Guard Industries 12,948 31.4× 5.03× 19.3× 16.0% 19.8% 0.00 8.8% 17.0% −9.9% Crompton Greaves Consumer Electricals 12,856 – 4.10× 56.0× -5.8% 1.2% 0.00 10.2% 11.0% −23.6% Whirlpool Of India 10,213 43.5× 2.42× 16.7× 5.6% 7.3% 0.00 6.0% 6.4% −11.6% Eureka Forbes 7,591 40.1× 1.62× 21.9× 4.0% 4.7% 0.01 11.6% – −38.5% Bosch Home Comfort India 4,670 1575.5× 9.69× 64.2× 0.6% 3.6% 0.56 2.5% 10.4% – IFB Industries 4,605 31.1× 4.28× 12.8× 13.8% 16.6% 0.01 5.7% 14.9% −29.5% Symphony 3,559 – 6.33× – -23.7% -3.9% 0.04 11.0% 4.7% −41.0% Singer India 510 24.3× 2.77× 13.1× 11.4% 15.4% 0.00 2.7% 6.1% – FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 12 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 73% of the group's ₹98,249 Cr of annual revenue, against 84% of its market value. LG Electronics India sells the most (25%).",
+     "text": "LG is the largest by value; Voltas, Blue Star and LG lead room ACs; Crompton and V-Guard lead fans and small appliances. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr LG Electronics India 24,605 25.0% 1,685 6.8% 27.0% – Voltas 14,244 14.5% 376 2.6% 12.2% 13.8% Blue Star 12,402 12.6% 528 4.3% 20.1% 23.8% Amber Enterprises India 12,186 12.4% 178 1.5% 7.2% 32.1% Crompton Greaves Consumer Electricals 8,096 8.2% −242 -3.0% 1.2% 11.0% Whirlpool Of India 8,034 8.2% 294 3.7% 7.3% 6.4% V-Guard Industries 5,966 6.1% 308 5.2% 19.8% 17.0% IFB Industries 5,619 5.7% 144 2.6% 16.6% 14.9% Eureka Forbes 2,709 2.8% 163 6.0% 4.7% – Bosch Home Comfort India 2,699 2.7% −3 -0.1% 3.6% 10.4% Symphony 1,131 1.2% −141 -12.5% -3.9% 4.7% Singer India 557 0.6% 13 2.3% 15.4% 6.1% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 12 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "7 of 12 companies with a figure hold more cash than debt; median debt is 0.01× equity. Most stretched: Amber Enterprises India, with net debt 2.6× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE LG Electronics India 0.00× Net cash 27.0% 21.9% Voltas 0.22× 0.3× 12.2% 6.9% Blue Star 0.14× 0.3× 20.1% 15.3% Amber Enterprises India 0.98× 2.6× 7.2% 1.1% V-Guard Industries 0.00× Net cash 19.8% 16.0% Crompton Greaves Consumer Electricals 0.00× Net cash 1.2% -5.8% Whirlpool Of India 0.00× Net cash 7.3% 5.6% Eureka Forbes 0.01× Net cash 4.7% 4.0% Bosch Home Comfort India 0.56× 0.1× 3.6% 0.6% IFB Industries 0.01× Net cash 16.6% 13.8% Symphony 0.04× 0.8× -3.9% -23.7% Singer India 0.00× Net cash 15.4% 11.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 12 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 23%: ACs, the GST cut and premium products drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Room ACs i Seasonal demand Voltas volumes +32% GST cut Lower prices 18% from 28% Premium products Higher margins LG margin 9.5%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "LG plans to start making compressors and ACs at Sri City; Blue Star saw strong festive AC demand.",
+     "text": "Company What management said When LG Electronics India Sri City plant: compressor production from Oct–Dec 2026, ACs from Jan–Mar 2027. Results call, Nov 2026 Blue Star Strong room AC demand through the festive season; data-centre project pipeline. Results, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 52.2×, median P/B 5.38×, median EV/EBITDA 26.5×. Lowest P/B: Eureka Forbes (1.62×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield LG Electronics India 61.0× 13.32× 36.9× 0.00% Voltas 88.0× 6.10× 41.5× 0.32% Blue Star 68.1× 10.44× 36.6× 0.49% Amber Enterprises India 513.3× 5.74× 26.5× 0.00% V-Guard Industries 31.4× 5.03× 19.3× 0.50% Crompton Greaves Consumer Electricals – 4.10× 56.0× 1.50% Whirlpool Of India 43.5× 2.42× 16.7× 0.62% Eureka Forbes 40.1× 1.62× 21.9× 0.00% Bosch Home Comfort India 1575.5× 9.69× 64.2× 0.00% IFB Industries 31.1× 4.28× 12.8× 0.00% Symphony – 6.33× – 1.93% Singer India 24.3× 2.77× 13.1× 0.49% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.4% (−2.25 pts in a year) and domestic institutions 21.6% (+3.87 pts); promoters hold 58.3%.",
+     "text": "Over the year, foreign investors added most at Whirlpool Of India (+1.39 pts); cut most at Amber Enterprises India (−9.99 pts); domestic institutions added most at Amber Enterprises India (+9.57 pts). Company Promoter Change Foreign Change Domestic Change LG Electronics India 85.00% 0.00 pts 2.60% −0.26 pts 8.79% +4.37 pts Voltas 30.30% 0.00 pts 16.94% −3.32 pts 38.52% +2.69 pts Blue Star 36.50% +0.02 pts 12.29% −3.76 pts 29.11% +3.79 pts Amber Enterprises India 38.09% −0.13 pts 20.61% −9.99 pts 29.77% +9.57 pts V-Guard Industries 53.21% −0.11 pts 13.02% +0.57 pts 21.62% −1.24 pts Crompton Greaves Consumer Electricals 0.00% 0.00 pts 19.20% −6.36 pts 65.80% +4.56 pts Whirlpool Of India 39.76% −11.24 pts 12.51% +1.39 pts 32.36% +3.86 pts Eureka Forbes 62.51% −0.05 pts 13.22% −0.50 pts 6.68% +0.30 pts Bosch Home Comfort India 74.52% +0.27 pts 0.27% −0.76 pts 6.35% −0.20 pts IFB Industries 74.96% 0.00 pts 0.76% −0.16 pts 5.59% −0.63 pts Symphony 73.42% 0.00 pts 2.20% −3.78 pts 7.18% −1.66 pts Singer India 30.49% −0.27 pts 0.04% +0.04 pts 0.02% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 84% of the group's ₹2.77 lakh Cr; LG Electronics India alone holds 43%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year LG Electronics India 1,19,002 43.0% ₹24,605 Cr Voltas 40,709 14.7% ₹14,244 Cr Blue Star 35,958 13.0% ₹12,402 Cr Amber Enterprises India 23,984 8.7% ₹12,186 Cr V-Guard Industries 12,948 4.7% ₹5,966 Cr Crompton Greaves Consumer Electricals 12,856 4.6% ₹8,096 Cr Whirlpool Of India 10,213 3.7% ₹8,034 Cr Eureka Forbes 7,591 2.7% ₹2,709 Cr Bosch Home Comfort India 4,670 1.7% ₹2,699 Cr IFB Industries 4,605 1.7% ₹5,619 Cr Symphony 3,559 1.3% ₹1,131 Cr Singer India 510 0.2% ₹557 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 12 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −1.6%; over a year −10.7%, against +1.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high LG Electronics India −0.2% +5.8% +13.0% −4.5% Voltas +18.4% +9.3% −5.4% −21.9% Blue Star +11.7% +17.6% +1.4% −13.8% Amber Enterprises India +11.7% −2.9% +10.1% −24.2% V-Guard Industries −1.8% −8.2% −9.9% −16.9% Crompton Greaves Consumer Electricals −11.4% −16.8% −23.6% −35.7% Whirlpool Of India −3.9% +1.2% −11.6% −21.9% Eureka Forbes +6.9% −0.4% −38.5% −40.8% Bosch Home Comfort India −1.4% −4.2% – −15.6% IFB Industries +2.1% −12.9% −29.5% −34.0% Symphony −2.3% −14.3% −41.0% −46.4% Singer India −4.9% +12.2% – −17.6% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 12 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "LG Electronics India ₹1,19,002 Cr TVs, refrigerators, washing machines, ACs (LG) Jul–Sep 2026: revenue ₹7,380 Cr ( +19.5% ), operating profit ₹701 Cr ( +28.0% ), net profit ₹489 Cr ( +25.7% ). P/E 61.0×, ROE 21.9%, debt/equity 0.00, 1 year +13.0% . Open the company report Voltas ₹40,709 Cr Air conditioners (Tata group) Jul–Sep 2026: revenue ₹2,707 Cr ( +15.3% ), operating profit ₹128 Cr ( +81.6% ), net profit ₹53 Cr ( +53.5% ). P/E 88.0×, ROE 6.9%, debt/equity 0.22, 1 year −5.4% . Open the company report Blue Star ₹35,958 Cr Air conditioners and commercial cooling Jul–Sep 2026: revenue ₹2,931 Cr ( +21.0% ), operating profit ₹203 Cr ( +10.4% ), net profit ₹124 Cr ( +25.2% ). P/E 68.1×, ROE 15.3%, debt/equity 0.14, 1 year +1.4% . Open the company report Amber Enterprises India ₹23,984 Cr Contract maker of AC parts and electronics Jul–Sep 2026: revenue ₹2,627 Cr ( +59.5% ), operating profit ₹98 Cr ( +7.9% ), net profit ₹−80 Cr. P/E 513.3×, ROE 1.1%, debt/equity 0.98, 1 year +10.1% . Open the company report V-Guard Industries ₹12,948 Cr Stabilisers, fans, water heaters Jul–Sep 2026: revenue ₹1,853 Cr ( +38.2% ), operating profit ₹168 Cr ( +53.7% ), net profit ₹112 Cr ( +71.0% ). P/E 31.4×, ROE 16.0%, debt/equity 0.00, 1 year −9.9% . Open the company report Crompton Greaves Consumer Electricals ₹12,856 Cr Fans, pumps, lighting Jul–Sep 2026: revenue ₹2,263 Cr ( +18.1% ), operating profit ₹205 Cr ( +29.2% ), net profit ₹119 Cr ( +67.7% ). P/E –, ROE -5.8%, debt/equity 0.00, 1 year −23.6% . Open the company report Whirlpool Of India ₹10,213 Cr Refrigerators, washing machines Jul–Sep 2026: revenue ₹1,873 Cr ( +13.7% ), operating profit ₹40 Cr (–), net profit ₹25 Cr ( −39.3% ). P/E 43.5×, ROE 5.6%, debt/equity 0.00, 1 year −11.6% . Open the company report Eureka Forbes ₹7,591 Cr Water purifiers and vacuum cleaners Jul–Sep 2026: revenue ₹888 Cr ( +15.1% ), operating profit ₹115 Cr (–), net profit ₹74 Cr ( +17.8% ). P/E 40.1×, ROE 4.0%, debt/equity 0.01, 1 year −38.5% . Open the company report Bosch Home Comfort India ₹4,670 Cr Air conditioning (Bosch Home Comfort) Jul–Sep 2026: revenue ₹471 Cr ( +16.3% ), operating profit ₹−39 Cr (–), net profit ₹−42 Cr. P/E 1575.5×, ROE 0.6%, debt/equity 0.56, 1 year –. Open the company report IFB Industries ₹4,605 Cr Washing machines and kitchen appliances Jul–Sep 2026: revenue ₹1,576 Cr ( +15.0% ), operating profit ₹91 Cr (–), net profit ₹38 Cr ( −24.5% ). P/E 31.1×, ROE 13.8%, debt/equity 0.01, 1 year −29.5% . Open the company report Symphony ₹3,559 Cr . Jul–Sep 2026: revenue ₹275 Cr ( +68.7% ), operating profit ₹36 Cr (–), net profit ₹24 Cr ( +26.3% ). P/E –, ROE -23.7%, debt/equity 0.04, 1 year −41.0% . Open the company report Singer India ₹510 Cr Singer India Ltd. engages in the manufacturing and sale of sewing machines, household appliances, and consumer durables. Jul–Sep 2026: revenue ₹185 Cr ( +34.3% ), operating profit ₹10 Cr ( +136.2% ), net profit ₹7 Cr ( +81.2% ). P/E 24.3×, ROE 11.4%, debt/equity 0.00, 1 year –. Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A cool summer, commodity costs and price competition would show first.",
+     "text": "Risk Most exposed Why Weather Companies here AC sales Copper and steel Companies here Margins Competition Companies here Prices and share Imports of parts Companies here Supply costs"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "ACs look strongest; other appliances depend on festive demand and costs.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Room ACs Summer, GST cut Weather Volumes Large appliances Premium models Costs Margins Fans and small appliances Efficiency rules Competition Revenue Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; summer AC season from March.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Jan 2027 IIP, November · MoSPI Output. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did appliance sales jump? Partly real demand and partly a weak year-ago quarter, when buyers waited for the September 2025 GST cut. Who leads room ACs? Voltas, with a 17.4% share in the year to September 2026; Blue Star and LG follow. What is Amber? A contract maker of AC parts and electronics for other brands."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Room AC Split and window air conditioners for homes and shops, as distinct from large commercial cooling systems. Contract manufacturer A company that makes products, or their parts, for brands that sell them under their own names."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 12 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : IIP, October 2026 GST Council BEE Company results for Jul–Sep 2026: LG Electronics India, Voltas, Blue Star FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

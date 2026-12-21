@@ -254,7 +254,11 @@ async def test_the_route_serves_every_fortnight_with_its_status_and_says_dii_is_
     assert f["2026-11-30"]["status"] == "missing" and f["2026-11-30"]["reason"]                     # every missing fortnight carries its reason
     # task #749: the route lists the fortnights wanted as of the real date in India (build() uses today), not the refresh's 6 Dec: compare with the
     # same date, or the test breaks each time a new fortnight falls due (it did on 16 Dec 2026, 27 against 26)
-    assert all(x.get("reason") for x in d["fortnights"] if x["status"] != "ok") and len(d["fortnights"]) == len(F.wanted(datetime.now(F.IST).date()))
+    # 20 Dec 2026 (21 Dec in India): the route lists every fortnight the refresh stored (those wanted as of its 6 Dec) and every one wanted as of
+    # the real date, so as the window slides the old stored ones stay listed with their status (15 Nov 2025 here) beside the newly due ones;
+    # a count against today's window alone broke each time either end moved (27 against 26)
+    want = sorted(set(F.wanted(today)) | set(F.wanted(datetime.now(F.IST).date())), reverse=True)
+    assert all(x.get("reason") for x in d["fortnights"] if x["status"] != "ok") and [x["end"] for x in d["fortnights"]] == [e.isoformat() for e in want]
     assert d["dii"]["available"] is False and "not reported by sector" in d["dii"]["reason"] and d["coverage"]["reports"] == 2
     assert "not investment advice" in d["disclaimer"]
 
