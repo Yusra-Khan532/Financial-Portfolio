@@ -5,19 +5,19 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | Rank | Queue | Doc | Name | Level | Companies | Value (₹ Cr) | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | odd | `A-M-financial-services` | Financial Services | macro | 712 | 1,29,78,453 | deep |
-| 2 | even | `A-S-financial-services` | Financial Services | sector | 712 | 1,29,78,453 |  |
+| 2 | even | `A-S-financial-services` | Financial Services | sector | 712 | 1,29,78,453 | deep |
 | 3 | odd | `A-M-consumer-discretionary` | Consumer Discretionary | macro | 1500 | 86,11,766 | deep |
 | 4 | even | `A-I-financial-services--banks` | Banks | industry | 41 | 61,47,184 | deep |
 | 5 | odd | `A-M-industrials` | Industrials | macro | 1117 | 57,85,246 | deep |
-| 6 | even | `A-S-capital-goods` | Capital Goods | sector | 936 | 48,67,425 |  |
+| 6 | even | `A-S-capital-goods` | Capital Goods | sector | 936 | 48,67,425 | deep |
 | 7 | odd | `A-M-commodities` | Commodities | macro | 578 | 45,70,952 | deep |
-| 8 | even | `A-M-healthcare` | Healthcare | macro | 353 | 41,98,249 |  |
+| 8 | even | `A-M-healthcare` | Healthcare | macro | 353 | 41,98,249 | deep |
 | 9 | odd | `A-S-healthcare` | Healthcare | sector | 353 | 41,98,249 | deep |
-| 10 | even | `A-B-financial-services--banks--private-sector-bank` | Private Sector Bank | sub | 19 | 40,00,759 |  |
+| 10 | even | `A-B-financial-services--banks--private-sector-bank` | Private Sector Bank | sub | 19 | 40,00,759 | deep |
 | 11 | odd | `A-S-automobile-and-auto-components` | Automobile and Auto Components | sector | 212 | 36,13,545 | deep |
 | 12 | even | `A-I-financial-services--finance` | Finance | industry | 568 | 34,15,672 | deep |
 | 13 | odd | `A-I-healthcare--pharmaceuticals-biotechnology` | Pharmaceuticals & Biotechnology | industry | 233 | 32,89,356 | deep |
-| 14 | even | `A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals` | Pharmaceuticals | sub | 222 | 32,27,171 |  |
+| 14 | even | `A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals` | Pharmaceuticals | sub | 222 | 32,27,171 | deep |
 | 15 | odd | `A-M-energy` | Energy | macro | 68 | 32,00,794 | deep |
 | 16 | even | `A-S-oil-gas-consumable-fuels` | Oil, Gas & Consumable Fuels | sector | 68 | 32,00,794 |  |
 | 17 | odd | `A-M-information-technology` | Information Technology | macro | 308 | 31,03,702 | deep |

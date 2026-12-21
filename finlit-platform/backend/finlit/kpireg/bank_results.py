@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 from datetime import date, timedelta
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 READER = "bank-results-1"
 
@@ -115,13 +115,16 @@ def columns(found: Sequence[date]) -> Optional[List[date]]:
     return None
 
 
-def tokens(text: str) -> List[Optional[float]]:
-    """The figures of a ratio line after its label, one per column: a number (bracketed means negative), or None for "-", "NIL", "N.A.". Pure."""
-    out: List[Optional[float]] = []
+def tokens_pct(text: str) -> List[Tuple[Optional[float], bool]]:
+    """The figures of a line after its label, one per column, each with whether it was printed with "%": a number (bracketed means negative), or
+    (None, False) for "-", "NIL", "N.A.". Pure."""
+    out: List[Tuple[Optional[float], bool]] = []
     for m in _TOKEN.finditer(text or ""):
-        t = m.group(0).strip().rstrip("%").strip()
+        raw = m.group(0).strip()
+        pct = raw.endswith("%")
+        t = raw.rstrip("%").strip()
         if re.fullmatch(r"[-–—]|n\.?\s?a\.?|nil", t, re.I):
-            out.append(None)
+            out.append((None, False))
             continue
         neg = t.startswith("(")
         t = t.strip("() ").replace(",", "")
@@ -129,11 +132,16 @@ def tokens(text: str) -> List[Optional[float]]:
             v = float(t)
         except ValueError:
             continue
-        out.append(-abs(v) if neg else v)
+        out.append((-abs(v) if neg else v, pct))
     return out
 
 
-def _lines(page: str) -> List[str]:
+def tokens(text: str) -> List[Optional[float]]:
+    """The figures of a ratio line after its label, one per column: a number (bracketed means negative), or None for "-", "NIL", "N.A.". Pure."""
+    return [v for v, _ in tokens_pct(text)]
+
+
+def _lines(page: str, labels: Sequence[Tuple[str, "re.Pattern[str]", float, float]] = LABELS) -> List[str]:
     """The page's lines, a label line with no figure joined to the next line (a table cell wrapped by the PDF)."""
     raw = [re.sub(r"[ \t]+", " ", ln).strip() for ln in (page or "").splitlines()]
     raw = [ln for ln in raw if ln]
@@ -141,7 +149,7 @@ def _lines(page: str) -> List[str]:
     i = 0
     while i < len(raw):
         ln = raw[i]
-        if i + 1 < len(raw) and any(p.search(ln) for _, p, _, _ in LABELS) and not re.search(r"\d[\d,]*\.\d", ln):
+        if i + 1 < len(raw) and any(p.search(ln) for _, p, _, _ in labels) and not re.search(r"\d[\d,]*\.\d", ln):
             ln = f"{ln} {raw[i + 1]}"
             i += 1
         out.append(ln)
@@ -169,9 +177,18 @@ def _label_of(end: date) -> str:
     return f"Q{q} FY{fy % 100:02d}"
 
 
-def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
-    """The analytical ratios of one results filing: (values, checks). Each value: kpi, period, period_end, value, unit "%", basis, page, quote.
-    `checks` counts what was dropped and why. Pure: tested."""
+Label = Tuple[str, "re.Pattern[str]", float, float]
+
+
+def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], pairs: Sequence[Tuple[str, str]] = (),
+               skip: Optional[Callable[[str, str, Any], bool]] = None, convert: Optional[Callable[[str, float, bool], Optional[float]]] = None,
+               mode_of: Optional[Callable[[str, Optional[str]], Optional[str]]] = None,
+               basis_of: Optional[Callable[[str, str, Optional[str]], str]] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """The ratio lines of one results filing whose table has SEBI's column shape: (values, checks). Shared by every rule reader (banks, insurers,
+    ...). `labels`: (kpi, label pattern, low, high). `pairs`: (smaller, larger) that must agree. `skip(kpi, line, match)`: a line the label
+    matches but that is another figure. `convert(kpi, value, printed_with_percent)`: the value in the KPI's unit, or None to drop it. `mode_of`:
+    the block a line opens ("premium basis"), carried to the next lines. `basis_of(kpi, line, mode)`: the basis words added to the value. Each
+    step as in `read` below. Pure: tested."""
     checks: Dict[str, int] = {}
 
     def drop(why: str) -> None:
@@ -180,10 +197,10 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
     texts = [str(p or "") for p in pages]
     got: Dict[Tuple[str, date], Dict[str, Any]] = {}
     for n, page in enumerate(texts, 1):
-        lines = _lines(page)
-        if not any(p.search(ln) for ln in lines for _, p, _, _ in LABELS):
+        lines = _lines(page, labels)
+        if not any(p.search(ln) for ln in lines for _, p, _, _ in labels):
             continue
-        first = min((page.find(m.group(0)) for _, p, _, _ in LABELS for m in [p.search(page)] if m), default=len(page))
+        first = min((page.find(m.group(0)) for _, p, _, _ in labels for m in [p.search(page)] if m), default=len(page))
         cols = columns([d for _, d in dates_in(page[:first])])
         if cols is None and n > 1:
             cols = columns([d for _, d in dates_in(texts[n - 2])])
@@ -191,35 +208,40 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
             drop("no column dates")
             continue
         basis = _basis(page if n == 1 or "standalone" in page[:600].lower() or "consolidated" in page[:600].lower() else texts[n - 2])
+        mode: Optional[str] = None
         for ln in lines:
-            for kpi, pat, lo, hi in LABELS:
+            if mode_of:
+                mode = mode_of(ln, mode)
+            for kpi, pat, lo, hi in labels:
                 m = pat.search(ln)
-                if not m or (kpi == "cet1" and _TIER.search(ln[:m.end() + 5])) or (kpi == "car" and _TIER.search(ln)):
+                if not m or (skip and skip(kpi, ln, (m, mode))):
                     continue
-                vals = tokens(ln[m.end():])
+                vals = tokens_pct(ln[m.end():])
                 if len(vals) != len(cols):
                     drop(f"{kpi}: {len(vals)} figures for {len(cols)} columns")
                     break
-                for end, v in zip(cols[:3], vals[:3]):
+                for end, (v, pct) in zip(cols[:3], vals[:3]):
                     if v is None:
                         continue
                     if filed and end > filed:
                         drop(f"{kpi}: a period after the filing")
                         continue
+                    if convert:
+                        v = convert(kpi, v, pct)
+                        if v is None:
+                            drop(f"{kpi}: unit not clear")
+                            continue
                     if not (lo <= v <= hi):
                         drop(f"{kpi}: outside the plausible range")
                         continue
+                    extra = basis_of(kpi, ln, mode) if basis_of else ""
                     row = {"kpi": kpi, "period": _label_of(end), "period_end": end, "value": v, "unit": "%", "page": n,
-                           "quote": _ROMAN.sub("", ln)[:300], "basis": basis}
-                    if kpi == "roa":
-                        rb = _roa_basis(ln)
-                        row["basis"] = f"{basis}; {rb}" if rb else basis
+                           "quote": _ROMAN.sub("", ln)[:300], "basis": f"{basis}; {extra}" if extra else basis}
                     cur = got.get((kpi, end))
                     if cur is None or (cur["basis"].startswith("consolidated") and basis == "standalone"):
                         got[(kpi, end)] = row
                 break
-    # the pairs must agree: net NPA not above gross NPA, CET1 not above total capital adequacy
-    for small, big in (("nnpa", "gnpa"), ("cet1", "car")):
+    for small, big in pairs:
         for (k, end) in list(got):
             if k != small or (big, end) not in got:
                 continue
@@ -228,3 +250,16 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                 del got[(big, end)]
                 drop(f"{small} above {big}")
     return sorted(got.values(), key=lambda r: (r["kpi"], r["period_end"])), checks
+
+
+def _bank_skip(kpi: str, line: str, hit: Any) -> bool:
+    m = hit[0]
+    return (kpi == "cet1" and bool(_TIER.search(line[:m.end() + 5]))) or (kpi == "car" and bool(_TIER.search(line)))
+
+
+def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """The analytical ratios of one bank results filing: (values, checks). Each value: kpi, period, period_end, value, unit "%", basis, page,
+    quote. `checks` counts what was dropped and why. The pairs must agree: net NPA not above gross NPA, CET1 not above total capital adequacy.
+    Pure: tested."""
+    return read_table(pages, filed, LABELS, pairs=(("nnpa", "gnpa"), ("cet1", "car")), skip=_bank_skip,
+                      basis_of=lambda kpi, ln, mode: (_roa_basis(ln) or "") if kpi == "roa" else "")

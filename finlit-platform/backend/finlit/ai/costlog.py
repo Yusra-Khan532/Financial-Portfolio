@@ -155,6 +155,17 @@ def _router() -> APIRouter:
             body = {"features": [], "error": f"not read just now ({type(e).__name__})"}
         return Response(content=jsonx.dumps(body), media_type="application/json", headers=NO_STORE)
 
+    @r.get("/models")
+    async def get_models(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
+        """Task #848 (plan F7): FinLit's own trained models, each named by its SHA-256, with its eval and the features it may serve."""
+        from . import own_model
+        try:
+            async with request.app.state.store.pool.acquire() as conn:
+                body = {"models": await own_model.models(conn)}
+        except Exception as e:      # before migration 320
+            body = {"models": [], "error": f"not read just now ({type(e).__name__})"}
+        return Response(content=jsonx.dumps(body), media_type="application/json", headers=NO_STORE)
+
     @r.get("/pairs/export")
     async def export_pairs(request: Request, feature: str = Query("", max_length=40), verdict: str = Query("", max_length=12),
                            since: Optional[date] = None, ctx: Ctx = Depends(admin_ctx)):
