@@ -30,7 +30,7 @@ So one filing gives three quarters of a company's mix and, when printed, the ful
   (segment revenue / sum of the segments) never needs the unit.
 - **Basis**: one block per period. The consolidated block is preferred to the standalone one, because segments are managed for the group.
 
-## Storage (migration 328)
+## Storage (migration 330)
 
 - `company_segment_values`: one row per segment, period and document, holding the kind, the name as printed, the revenue as printed, the unit,
   the crore value, the share, the basis, how the sum was checked, the page and the quote.

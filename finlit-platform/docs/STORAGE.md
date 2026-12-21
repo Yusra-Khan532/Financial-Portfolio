@@ -82,8 +82,8 @@ Every change to what the server keeps is written here: what changed, what was re
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
-| `company_segment_values` (migration 328, task #889): a company's revenue by segment and by geography read by rules from each results filing's segment table, one row a segment, period and document, with its share, page, line, column date and basis | new table; about 16 rows (a few hundred bytes each) per results filing of a company with segments: at most the kept results filings (about 10,000) x 16, under 200,000 rows (about 60 MB at most) | the database | `DROP TABLE company_segment_values` (the job reads the filings again) |
-| `company_segment_reads` (migration 328): one row a results filing read by the segment reader (status, blocks not read and why) | new table, a few hundred bytes a document | the database | `DROP TABLE company_segment_reads` (every filing would be read again) |
+| `company_segment_values` (migration 330, task #889): a company's revenue by segment and by geography read by rules from each results filing's segment table, one row a segment, period and document, with its share, page, line, column date and basis | new table; about 16 rows (a few hundred bytes each) per results filing of a company with segments: at most the kept results filings (about 10,000) x 16, under 200,000 rows (about 60 MB at most) | the database | `DROP TABLE company_segment_values` (the job reads the filings again) |
+| `company_segment_reads` (migration 330): one row a results filing read by the segment reader (status, blocks not read and why) | new table, a few hundred bytes a document | the database | `DROP TABLE company_segment_reads` (every filing would be read again) |
 
 **21 Dec 2026, task #896** (for #896: the EPS each company reported in its own filings, kept beside the provider's figure: two new database tables and two new fields in the stored financials section, nothing removed or moved, the provider's EPS left as it is; created at the first deploy of this change, `worker migrate`; filled by the new `reported-eps` job, rules only, no model; docs/finlit-ai/REPORTED-EPS.md):
 
