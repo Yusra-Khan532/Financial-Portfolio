@@ -23,7 +23,7 @@ from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
 from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, Weight, calibrate
-from .schedule import fmt_ist, ist, shift_start
+from .schedule import fmt_ist, ist, market_open, shift_start
 
 log = logging.getLogger("finlit.jobs")
 TERM_GRACE_S = 20.0
@@ -59,7 +59,9 @@ STARVE_GRACE_H = 3.0
 # for a late job waiting for memory, and once running it is stopped for the next run-alone job (yields_to_move). On the 2 GB host a run-alone
 # world job is nearly always waiting, so it never had a turn. Jobs never stop: one that has not completed for NO_PROMISE_DUE_H (since its last
 # success, or since it was first seen) takes the run-alone turn itself and is not asked to give way to a run-alone or late job until it has
-# run. A deploy's drain still stops it (it is resumable and continues after the move).
+# run. A deploy's drain still stops it (it is resumable and continues after the move). Inside market hours (schedule.market_open: weekdays 09:15 to
+# 15:30 IST) none of this applies: what members see live (scores-live first of all) never waits on a long job with no promise (D16 and the coordinator,
+# 21 Dec 2026), so the job gives way there as before and has its turn outside them.
 NO_PROMISE_DUE_H = 48.0
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
@@ -387,8 +389,8 @@ class Supervisor:
     def no_promise_overdue(job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
         """Hours since a job that gives way (yields_to_move: no time promise, resumable, long) last completed, when that is more than
         NO_PROMISE_DUE_H (since it was first seen, when it never completed); None otherwise. Counted from the last success, so a run that was
-        stopped does not reset it. Pure: tested."""
-        if st is None or not yields_to_move(job):
+        stopped does not reset it. None inside market hours (the job gives way there as before). Pure: tested."""
+        if st is None or not yields_to_move(job) or market_open(now):
             return None
         since = st.last_success_at or st.first_seen_at
         if since is None:
