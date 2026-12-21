@@ -149,7 +149,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 143 | odd | `A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals` | Pesticides & Agrochemicals | sub | 34 | 1,32,736 || deep |
 | 144 | even | `A-B-capital-goods--industrial-products--plastic-products-industrial` | Plastic Products - Industrial | sub | 75 | 1,29,286 | deep |
 | 145 | odd | `A-B-capital-goods--industrial-products--other-industrial-products` | Other Industrial Products | sub | 56 | 1,26,610 || deep |
-| 146 | even | `A-I-media-entertainment-publication--entertainment` | Entertainment | industry | 88 | 1,21,934 |  |
+| 146 | even | `A-I-media-entertainment-publication--entertainment` | Entertainment | industry | 88 | 1,21,934 | deep |
 | 147 | odd | `A-B-services--commercial-services-supplies--diversified-commercial-services` | Diversified Commercial Services | sub | 169 | 1,19,459 || deep |
 | 148 | even | `A-B-capital-goods--industrial-manufacturing--ship-building-allied-services` | Ship Building & Allied Services | sub | 5 | 1,15,756 | deep |
 | 149 | odd | `A-B-information-technology--it-software--software-products` | Software Products | sub | 53 | 1,12,460 || deep |
@@ -157,7 +157,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 151 | odd | `A-B-textiles--textiles-apparels--garments-apparels` | Garments & Apparels | sub | 66 | 1,03,243 || deep |
 | 152 | even | `A-B-metals-mining--diversified-metals--diversified-metals` | Diversified Metals | sub | 5 | 1,02,254 |  |
 | 153 | odd | `A-I-metals-mining--diversified-metals` | Diversified Metals | industry | 5 | 1,02,254 || deep |
-| 154 | even | `A-B-consumer-services--retailing--internet-catalogue-retail` | Internet & Catalogue Retail | sub | 10 | 1,00,190 |  |
+| 154 | even | `A-B-consumer-services--retailing--internet-catalogue-retail` | Internet & Catalogue Retail | sub | 10 | 1,00,190 | deep |
 | 155 | odd | `A-B-services--transport-infrastructure--airport-airport-services` | Airport & Airport services | sub | 2 | 99,156 || deep |
 | 156 | even | `A-I-diversified--diversified` | Diversified | industry | 19 | 97,567 | deep |
 | 157 | odd | `A-M-diversified` | Diversified | macro | 19 | 97,567 || deep |
@@ -165,9 +165,9 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 159 | odd | `A-B-consumer-services--leisure-services--tour-travel-related-services` | Tour, Travel Related Services | sub | 23 | 90,541 || deep |
 | 160 | even | `A-B-diversified--diversified--diversified` | Diversified | sub | 16 | 89,698 |  |
 | 161 | odd | `A-B-healthcare--healthcare-services--healthcare-service-provider` | Healthcare Service Provider | sub | 38 | 87,504 || deep |
-| 162 | even | `A-B-consumer-services--leisure-services--restaurants` | Restaurants | sub | 16 | 85,677 |  |
+| 162 | even | `A-B-consumer-services--leisure-services--restaurants` | Restaurants | sub | 16 | 85,677 | deep |
 | 163 | odd | `A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries` | Depositories, Clearing Houses and Other Intermediaries | sub | 4 | 80,459 || deep |
-| 164 | even | `A-B-fast-moving-consumer-goods--food-products--dairy-products` | Dairy Products | sub | 17 | 79,107 |  |
+| 164 | even | `A-B-fast-moving-consumer-goods--food-products--dairy-products` | Dairy Products | sub | 17 | 79,107 | deep |
 | 165 | odd | `A-B-capital-goods--industrial-products--abrasives-bearings` | Abrasives & Bearings | sub | 8 | 78,601 | deep |
 | 166 | even | `A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories` | Telecom - Equipment & Accessories | sub | 17 | 74,276 |  |
 | 167 | odd | `A-I-telecommunication--telecom-equipment-accessories` | Telecom - Equipment & Accessories | industry | 17 | 74,276 | deep |
@@ -175,7 +175,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 169 | odd | `A-B-capital-goods--industrial-products--castings-forgings` | Castings & Forgings | sub | 28 | 67,332 | deep |
 | 170 | even | `A-B-chemicals--chemicals-petrochemicals--industrial-gases` | Industrial Gases | sub | 8 | 63,265 |  |
 | 171 | odd | `A-B-healthcare--pharmaceuticals-biotechnology--biotechnology` | Biotechnology | sub | 6 | 61,798 | deep |
-| 172 | even | `A-I-consumer-services--other-consumer-services` | Other Consumer Services | industry | 54 | 60,176 |  |
+| 172 | even | `A-I-consumer-services--other-consumer-services` | Other Consumer Services | industry | 54 | 60,176 | deep |
 | 173 | odd | `A-B-services--commercial-services-supplies--trading-distributors` | Trading & Distributors | sub | 212 | 59,488 | deep |
 | 174 | even | `A-B-capital-goods--industrial-products--electrodes-refractories` | Electrodes & Refractories | sub | 15 | 58,674 |  |
 | 175 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products` | Other Agricultural Products | sub | 86 | 54,990 | deep |
@@ -183,11 +183,11 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 177 | odd | `A-B-financial-services--capital-markets--financial-products-distributor` | Financial Products Distributor | sub | 5 | 54,604 | deep |
 | 178 | even | `A-B-healthcare--healthcare-equipment-supplies--medical-equipment-supplies` | Medical Equipment & Supplies | sub | 26 | 53,976 |  |
 | 179 | odd | `A-B-services--transport-services--shipping` | Shipping | sub | 14 | 52,548 | deep |
-| 180 | even | `A-B-consumer-durables--consumer-durables--footwear` | Footwear | sub | 15 | 50,732 |  |
+| 180 | even | `A-B-consumer-durables--consumer-durables--footwear` | Footwear | sub | 15 | 50,732 | deep |
 | 181 | odd | `A-B-oil-gas-consumable-fuels--gas--trading-gas` | Trading - Gas | sub | 1 | 49,447 |  |
-| 182 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar` | Sugar | sub | 39 | 49,362 |  |
+| 182 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar` | Sugar | sub | 39 | 49,362 | deep |
 | 183 | odd | `A-B-services--commercial-services-supplies--business-process-outsourcing-knowledge-process-outsourcing` | Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO) | sub | 18 | 47,177 |  |
-| 184 | even | `A-B-media-entertainment-publication--entertainment--media-entertainment` | Media & Entertainment | sub | 25 | 46,575 |  |
+| 184 | even | `A-B-media-entertainment-publication--entertainment--media-entertainment` | Media & Entertainment | sub | 25 | 46,575 | deep |
 | 185 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles` | Construction Vehicles | sub | 5 | 45,691 |  |
 | 186 | even | `A-B-healthcare--healthcare-services--healthcare-research-analytics-technology` | Healthcare Research, Analytics & Technology | sub | 11 | 45,402 |  |
 | 187 | odd | `A-B-consumer-services--other-consumer-services--e-learning` | E-Learning | sub | 11 | 42,743 |  |
@@ -197,7 +197,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 191 | odd | `A-I-utilities--other-utilities` | Other Utilities | industry | 29 | 37,551 |  |
 | 192 | even | `A-S-utilities` | Utilities | sector | 29 | 37,551 |  |
 | 193 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--lubricants` | Lubricants | sub | 10 | 36,212 |  |
-| 194 | even | `A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production` | TV Broadcasting & Software Production | sub | 20 | 35,233 |  |
+| 194 | even | `A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production` | TV Broadcasting & Software Production | sub | 20 | 35,233 | deep |
 | 195 | odd | `A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation` | Oil Storage & Transportation | sub | 3 | 35,200 |  |
 | 196 | even | `A-I-fast-moving-consumer-goods--household-products` | Household Products | industry | 20 | 32,248 |  |
 | 197 | odd | `A-B-chemicals--chemicals-petrochemicals--petrochemicals` | Petrochemicals | sub | 15 | 31,887 | deep |
