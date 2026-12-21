@@ -48,14 +48,16 @@ def test_the_file_holds_the_head_to_head_as_the_tasks_give_it():
     assert d["baseline"]["finlit"] == {"pass": 7, "partial": 9, "fail": 10} and d["baseline"]["iris"] == {"pass": 12, "partial": 9, "fail": 5}
     assert sum(d["baseline"]["finlit"].values()) == sum(d["baseline"]["iris"].values()) == d["baseline"]["prompts"] == 26
     ids = [p["id"] for p in d["prompts"]]
-    assert len(ids) == len(set(ids)) and len(ids) <= 26
+    assert len(ids) == len(set(ids))
+    # task #873: the owner's 30 industry prompts of 20 Dec (set "M6") are in the file too, counted apart; the 6 Dec head-to-head is at most 26
+    assert len([p for p in d["prompts"] if p.get("set") != "M6"]) <= 26
     assert {"Q5", "S4", "S2", "S10", "Q7", "S3", "T1", "T2", "Q9", "T4", "N3"} <= set(ids)
     by = {p["id"]: p for p in d["prompts"]}
     for k, q in VERBATIM.items():
         assert by[k]["prompt"] == q and by[k]["wording"].startswith("original")
     for p in d["prompts"]:
         assert p["wording"].startswith(("original", "from the task text")) and p["task"].startswith("#") and p["baseline"] in irischeck.VERDICTS
-        assert p["group"] in ("company", "market-wide")
+        assert p["group"] in ("company", "market-wide") or (p.get("set") == "M6" and p["group"] == "industry")   # task #873
         for pat in p.get("must", []) + p.get("must_not", []):
             re.compile(pat)
     assert d["rule"]["pass"] > d["rule"]["partial"] > 0

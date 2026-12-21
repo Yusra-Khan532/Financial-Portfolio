@@ -16,6 +16,8 @@ same run on its own:
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import asyncio
 import hashlib
 import json
@@ -144,6 +146,7 @@ def _host(settings) -> str:
     return hosts[0] if hosts else "localhost"
 
 
+@_ai_feature("h2h")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(settings, store, force: bool = False, now: Optional[datetime] = None) -> Dict[str, Any]:
     """One job run: the set when it is due (or `force`), else nothing. Returns what /api/mf/status and the job's log keep."""
     from . import check
@@ -160,8 +163,15 @@ async def run(settings, store, force: bool = False, now: Optional[datetime] = No
         return {"status": "failed", "ran": False, "reason": "no active administrator account to ask as"}
     keys = engines.keys(settings)
     eng = "claude" if keys.get("claude") else "openai" if keys.get("openai") else None
+    # Task #794 (F2, NO-API.md row 15): no model key, or outside AI switched off for the head-to-head, is not a failure (jobs never fail for a
+    # switch): the run is skipped with its reason, and stays due, so it runs on the first night a key and the mode allow it
     if not eng:
-        return {"status": "failed", "ran": False, "reason": "FinLit AI has no model key on this server"}
+        return {"status": "skipped", "ran": False, "reason": "FinLit AI has no Claude or ChatGPT key on this server; the set waits for one"}
+    from .. import ai_modes
+    await ai_modes.load(pool)
+    if not ai_modes.outside("h2h"):
+        return {"status": "skipped", "ran": False, "reason": f"outside AI is {ai_modes.mode_of('h2h')} for the head-to-head (Console > AI modes); "
+                                                           "the no-model answers are drilled nightly by ai-never-dead-end"}
     style = "v2" if await answer_v2_on(pool) else "v1"
     model = engines.model_of(eng, settings, await engines.setting(pool))
     rows = irischeck.rows()
@@ -195,7 +205,7 @@ async def public(pool) -> Dict[str, Any]:
     ok, why = await due(pool)
     out: Dict[str, Any] = {"job": JOB, "task": "#566", "set": {"hash": set_hash(), "prompts": len(irischeck.rows()),
                                                                 "inHeadToHead": irischeck.data()["baseline"]["prompts"]},
-                           "due": ok, "dueReason": why, "everyDays": EVERY_DAYS}
+                           "due": ok, "dueReason": why, "everyDays": EVERY_DAYS, "runs": irischeck.data().get("runs") or []}
     if not r:
         out["run"] = None
         return out
@@ -208,7 +218,7 @@ async def public(pool) -> Dict[str, Any]:
     out["prompts"] = [{k: p[k] for k in ("qid", "question", "group", "task", "wording", "baseline", "verdict", "score", "change", "notes")}
                       for p in b["prompts"]]
     out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
-                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"]}
+                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"]}
     return out
 
 

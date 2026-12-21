@@ -34,8 +34,8 @@ def test_every_row_names_its_target_and_status():
     assert r["name"] == "Cost" and r["target"] == SC.TARGETS["cost"] and r["lines"] == ["a", "b"]
     with pytest.raises(AssertionError):
         SC.row("cost", "great", "x")
-    # the plan's eight measures in its order, then the filing feed's daily count (task #773, plan C0) and the unanswered questions (task #771)
-    assert list(SC.TARGETS) == ["untraced", "correct", "pagehit", "h2h", "fresh", "coverage", "cost", "speed", "feed", "unanswered"] == list(SC.NAMES)
+    # the plan's eight measures in its order, then the filing feed's daily count (task #773, plan C0), the unanswered questions (task #771) and the data families (task #823, plan A8)
+    assert list(SC.TARGETS) == ["untraced", "correct", "pagehit", "h2h", "fresh", "coverage", "cost", "speed", "feed", "unanswered", "families"] == list(SC.NAMES)
 
 
 def test_figures_without_a_source_from_live_answers_and_the_answer_check():
@@ -185,11 +185,12 @@ async def _route_checks(app, run, facts):  # noqa: F811
     assert (f["run"], f["n"], f["correctPct"]) == (facts, 2, 50.0) and rows["correct"]["status"] == "short"
     assert rows["pagehit"]["status"] == "met" and rows["pagehit"]["numbers"]["within6Pct"] == 63.3
     assert rows["fresh"]["numbers"]["n"] >= 2 and rows["fresh"]["numbers"]["waiting"] >= 1
-    assert rows["coverage"]["numbers"]["deepIndustries"] == 5
+    from finlit.learn import pack
+    assert rows["coverage"]["numbers"]["deepIndustries"] == len(pack.deep_ids()) >= 5      # the pilots and every A3 batch
     assert rows["cost"]["numbers"]["answers"] == 3 and rows["cost"]["numbers"]["costUsd"] == pytest.approx(0.09)
     assert rows["cost"]["numbers"]["noModelPct"] == 70.0
     assert (rows["speed"]["numbers"]["firstN"], rows["speed"]["numbers"]["n"], rows["speed"]["numbers"]["firstMedian"]) == (2, 3, 1.4)
-    assert sum(body["counts"].values()) == 10                                  # the eight measures, the filing feed (task #773), unanswered (task #771)
+    assert sum(body["counts"].values()) == 11                                  # the eight measures, the filing feed (task #773), unanswered (task #771), the families (task #823)
     assert rows["feed"]["status"] in ("not_measured", "partial", "met", "short")
 
 

@@ -20,7 +20,9 @@ Pure functions, no model and no reading: a few milliseconds and well under 1 MB 
 from __future__ import annotations
 
 import bisect
+import hashlib
 import json
+from urllib.parse import quote
 import logging
 import math
 import re
@@ -48,8 +50,39 @@ SOURCE_NUM = re.compile(r"(?<![\w.])-?(?:" + _NUM + r")(?:[eE][-+]?\d+)?")
 YEAR = re.compile(r"(19|20)\d\d")
 DATE_AFTER = re.compile(r"^\s?(?:" + MONTHS + r")\b", re.I)
 DATE_BEFORE = re.compile(r"\b(?:" + MONTHS + r")\.?\s?$", re.I)   # a month, never "Margin" or "Market"
-TABLE_RULE = re.compile(r"^\s*\|?\s*:?-{2,}")
-LINK = re.compile(r"\]\([^)]*\)|https?://\S+")
+# a table's rule line ("|---|", "| :-- |", "---"). One optional "|" and the spaces after it in one group, so a line of spaces is read once, not once per
+# space (CodeQL polynomial-regex alert on #1800: "^\s*\|?\s*" let two runs of spaces share the same spaces)
+TABLE_RULE = re.compile(r"^\s*(?:\|\s*)?:?-{2,}")
+# a link's address (never a figure). The address stops at a space or a bracket, so text full of "](" is read once, not once per "](" (CodeQL
+# polynomial-regex alert on #1800: the figure check now also reads text built from a member's request)
+LINK = re.compile(r"\]\([^()\s]*\)|https?://\S+")
+
+
+def _after_mark(line: str) -> str:
+    r"""The line without its list number ("1."), bullet ("-", "*") or heading mark ("##") and the spaces after it, as the old pattern
+    r"^\s*(?:\d{1,2}\.|[-*]|#+)\s+" did, but by plain code that reads each character once (CodeQL polynomial-regex alert on #1800: the figure
+    check reads text built from a member's request, and a regex there took time growing with the square of a run of '#' or spaces). A mark
+    with no space after it ("-5%", "#1", "12.5") is not a mark. Pure: tested."""
+    n = len(line)
+    i = 0
+    while i < n and line[i].isspace():
+        i += 1
+    j = i
+    if j < n and line[j] in "-*":
+        j += 1
+    elif j < n and line[j] == "#":
+        while j < n and line[j] == "#":
+            j += 1
+    else:
+        while j < n and j - i < 2 and line[j].isdecimal():     # what \d reads
+            j += 1
+        if j == i or j >= n or line[j] != ".":
+            return line
+        j += 1
+    k = j
+    while k < n and line[k].isspace():
+        k += 1
+    return line[k:] if k > j else line
 
 
 def _value(num: str) -> float:
@@ -75,7 +108,7 @@ def figures_in(text: str) -> List[Dict[str, Any]]:
         marked = s.startswith(("- ", "* ", "#", "|")) or bool(re.match(r"^\d{1,2}\.\s", s))
         if lead_at is None and not marked:
             lead_at = i
-        body = re.sub(r"^\s*(?:\d{1,2}\.|[-*]|#+)\s+", "", line)        # the list number, bullet or heading mark of the line
+        body = _after_mark(line)                                          # the list number, bullet or heading mark of the line (one pass)
         for m in FIGURE.finditer(body):
             num = m.group("num")
             pre, post = (m.group("pre") or ""), (m.group("post") or "").strip().lower()
@@ -125,10 +158,54 @@ def scale_key(unit: str, money: bool) -> str:
     return key or ("money" if money else "")
 
 
+DOC_READS = ("search_documents", "read_company_document", "search_company_filings")
+
+
+def doc_pages(res: Any) -> List[Dict[str, Any]]:
+    """Task #840 (plan D7): the filing pages inside a document read's result, each {link, page, document, filed, text}, so a figure is traced to
+    its page and not only to the read. Any dict with a page number and its text counts; its link, document and date come from it or from the
+    nearest dict above it that has them. Pure: tested."""
+    try:
+        data = json.loads(res) if isinstance(res, str) else res
+    except (TypeError, ValueError):
+        return []
+    out: List[Dict[str, Any]] = []
+
+    def walk(x: Any, ctx: Dict[str, Any]) -> None:
+        if isinstance(x, dict):
+            here = {**ctx, **{k: x[k] for k in ("link", "document", "filed") if isinstance(x.get(k), str)}}
+            if isinstance(x.get("page"), int) and isinstance(x.get("text"), str) and here.get("link"):
+                out.append({"link": here["link"], "page": x["page"], "document": here.get("document") or "",
+                            "filed": here.get("filed") or "", "text": x["text"]})
+                return
+            for v in x.values():
+                walk(v, here)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, ctx)
+    walk(data, {})
+    return out
+
+
+def filing_id(link: str) -> str:
+    """The short id of a kept filing (the first 16 hex of its link's md5), as GET /api/filings/page and the /filing page read it. Pure: tested."""
+    return hashlib.md5((link or "").encode("utf-8")).hexdigest()[:16]  # nosec B324 - an id, not a secret
+
+
 class Sources:
-    """The numbers an answer read, with the read each came from, sorted once per scale for quick look-ups."""
+    """The numbers an answer read, with the read each came from, sorted once per scale for quick look-ups. A filing read is split into one read per
+    page (task #840, plan D7), so a figure found in it carries its document, date and page."""
 
     def __init__(self, reads: Sequence[Tuple[str, Dict[str, Any], Any]]):
+        expanded: List[Tuple[str, Dict[str, Any], Any]] = []
+        for name, args, res in reads:
+            pages = doc_pages(res) if name in DOC_READS else []
+            if pages:
+                expanded += [(name, {**(args or {}), "_link": p["link"], "_page": p["page"], "_doc": p["document"], "_filed": p["filed"]}, p["text"])
+                             for p in pages]
+            else:
+                expanded.append((name, args, res))
+        reads = expanded
         self.reads: List[Tuple[str, Dict[str, Any]]] = []
         vals: List[Tuple[float, int]] = []
         seen = 0
@@ -193,10 +270,16 @@ def check(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]], link_of=N
             found += 1
             name, args = src.reads[who]
             page = None
-            try:
-                page = link_of(name, args) if link_of else None
-            except Exception:
-                page = None
+            if args.get("_link"):            # task #840 (D7): the filing page itself, the figure to highlight in the address
+                from ..report_format import date_in
+                day = date_in(str(args.get("_filed") or "")[:10]) if args.get("_filed") else ""
+                label = ", ".join(x for x in (str(args.get("_doc") or "Filing"), day) if x) + f", p.{args['_page']}"
+                page = {"label": label[:80], "to": f"/filing/{filing_id(args['_link'])}/{int(args['_page'])}?f={quote(f['text'][:40], safe='')}"[:199]}
+            else:
+                try:
+                    page = link_of(name, args) if link_of else None
+                except Exception:
+                    page = None
             it["source"] = page or {"label": source_label(name, args)}
         elif not f["lead"] and not f["table"]:
             missing_lines.append(f["line"])

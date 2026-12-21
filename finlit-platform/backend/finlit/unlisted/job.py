@@ -3,8 +3,8 @@
 Each run, each step on its own (one failing never stops the next):
   1. the editor's register (register.json) and the checked per-industry files (files.py) into unlisted_company; the per-industry files' figures;
   2. every company compared with FinLit's listed universe (store.mark_listed): one listed now is never shown as unlisted;
-  3. each built source family, only when it is due on its own publication rhythm (FAMILIES: AMFI's quarter is checked weekly, TRAI's monthly
-     release every 3 days; a family whose last read failed is asked again the next night), at most one family started after --max-minutes;
+  3. each built source family, only when it is due on its own publication rhythm (BUILT: AMFI's quarter is checked weekly; TRAI's, GI Council's
+     and FADA's monthly releases every 3 days; a family whose last read failed is asked again the next night), none started after --max-minutes;
   4. the families not built yet are recorded with the reason (state not_built), so the Console and the scorecard never count them as covered.
 
 A changed or new figure flags its sub-industry and industry documents (unlisted_flag), as C1 flags a document whose figures moved.
@@ -23,7 +23,7 @@ from ..world.adapters.base import SourceError
 from ..world.adapters.http import Http
 from . import files as F
 from . import store as S
-from .readers import Reading, amfi, trai
+from .readers import Reading, amfi, fada, gic, sebi, trai
 
 log = logging.getLogger("finlit.unlisted.job")
 GAP_S = 2.0
@@ -41,25 +41,36 @@ class Family:
 BUILT = (
     Family("amfi", "quarterly: AMFI fills a quarter about a month after it ends; checked weekly (4 small JSON answers)", 7),
     Family("trai", "monthly: TRAI's subscription release, about 6 weeks after the month; checked every 3 days (one list page; the PDF only when new)", 3),
+    Family("gic", "monthly: the General Insurance Council's flash report, about 2 weeks after the month; checked every 3 days (one list page; the "
+                  "one-page PDF only when new)", 3),
+    Family("sebi", "on filing: SEBI's list of draft offer documents checked every 2 days; at most 3 new abridged prospectuses read a run, each "
+                   "once", 2),
+    Family("fada", "monthly: FADA's vehicle retail release, about a week after the month; checked every 3 days (the home page; the PDF only "
+                   "when new)", 3),
 )
 # The plan's other families (A12 list), each with why it has no reader in this step. Recorded every run as not_built; a later task builds them.
 NOT_BUILT = {
-    "listed_debt_results": ("quarterly", "results of companies with listed debt only: BSE's API refused an automated request (HTTP 403, 18 Dec 2026) and NSE "
-                            "refuses the AWS server; needs the relay's /fetch with per-company result parsing (follow-up task)"),
-    "offer_documents": ("on filing", "SEBI lists DRHP and RHP filings, but each offer document is a 300 to 600 page PDF whose financial tables need "
-                        "per-layout rules to quote reliably (follow-up task)"),
-    "rbi_bank_tables": ("yearly and quarterly", "RBI's bank-wise tables (Statistical Tables Relating to Banks) are yearly workbooks; DBIE gave no answer "
-                        "from a test machine (18 Dec 2026); follow-up task"),
-    "irdai": ("monthly", "IRDAI's insurer-wise monthly premium workbooks: layout to be measured over several months before figures are stored "
-              "(follow-up task)"),
-    "siam": ("monthly", "SIAM's maker-wise detail is sold by subscription; FinLit pays for no data (zero budget), so it is never read"),
-    "fada": ("monthly", "FADA's monthly retail release gives maker-wise registrations in PDF tables; parser and checks to be built (follow-up task)"),
-    "ppac_pngrb": ("monthly", "company-wise fuel and gas tables: sources to be measured (follow-up task)"),
-    "cea_grid_india": ("monthly", "company-wise power tables: sources to be measured (follow-up task)"),
-    "mca_master": ("yearly", "MCA's master data answered HTTP 403 to an automated request (18 Dec 2026) and its search asks for a captcha; FinLit never "
-                   "buys MCA documents; CINs come from the per-industry files until a free route is found"),
-    "annual_reports": ("yearly", "each company's own site: one rule set per report layout; follow-up task after the per-industry files name the sites"),
-    "rating_rationales": ("yearly", "CRISIL, ICRA, CARE, India Ratings, Acuité, Infomerics and Brickwork rationales: per-agency parsers (follow-up task)"),
+    "listed_debt_results": ("quarterly", "results of companies with listed debt only: BSE's API answered HTTP 403 to an automated request (18 Dec "
+                            "2026) and NSE refuses the AWS server. Free routes: (1) BSE and NSE through FinLit's relay (its /fetch already allows "
+                            "both exchanges); (2) the company's own site, where SEBI's LODR rules make a company with listed debt publish its "
+                            "results; (3) the rating agencies' rationales, which quote the latest results (family rating_rationales). Next task"),
+    "rbi_bank_tables": ("yearly and quarterly", "RBI's site answered FinLit's user agent with HTTP 418 for robots.txt (18 Dec 2026), so FinLit "
+                        "does not read it; DBIE gave no answer. Free routes for bank-wise figures: (1) each bank's own Basel III and quarterly "
+                        "disclosures on its own site (family annual_reports); (2) banks with listed debt (family listed_debt_results); "
+                        "(3) the rating agencies' rationales"),
+    "irdai": ("monthly", "IRDAI's robots.txt asks every automated reader to stay off the whole site (measured 18 Dec 2026), so FinLit never "
+              "reads it. Routes: the General Insurance Council's flash report (family gic, read) for non-life insurers; the Life Insurance "
+              "Council's new business figures for life insurers (its page loads them by script: to be measured)"),
+    "siam": ("monthly", "SIAM's maker-wise detail is sold by subscription; FinLit pays for no data (zero budget), so it is never read. "
+             "Route in use: FADA's maker-wise retail release (family fada, read)"),
+    "ppac_pngrb": ("monthly", "company-wise fuel and gas tables: sources to be measured (next task)"),
+    "cea_grid_india": ("monthly", "company-wise power tables: sources to be measured (next task)"),
+    "mca_master": ("yearly", "MCA's site answered HTTP 403 to an automated request (18 Dec 2026) and its search asks for a captcha; FinLit never "
+                   "buys MCA documents. Free routes for CIN and status: (1) the per-industry files (A12a), each from the company's own site or "
+                   "annual report, where the Companies Act makes every company print its CIN; (2) the company's annual report "
+                   "(family annual_reports); (3) the open government data portal's company master data, to be measured"),
+    "annual_reports": ("yearly", "each company's own site: one rule set per report layout; next task, after the per-industry files name the sites"),
+    "rating_rationales": ("yearly", "CRISIL, ICRA, CARE, India Ratings, Acuite, Infomerics and Brickwork rationales: per-agency parsers (next task)"),
 }
 
 
@@ -78,10 +89,16 @@ async def _listed_names(pool) -> Dict[str, str]:
 async def _store(pool, fam: Family, readings: List[Reading]) -> Dict[str, Any]:
     res: Dict[str, Any] = {"periods": [], "stored": 0, "same": 0, "changed": 0, "refused": [], "unmatched": [], "listed": []}
     for rd in readings:
+        if rd.cins:
+            res["cins"] = res.get("cins", 0) + await S.set_cins(pool, rd.cins)
         r = await S.put_figures(pool, rd.figures)
         for k in ("stored", "same", "changed"):
             res[k] += r[k]
         res["refused"] += r["refused"]
+        for doc in dict.fromkeys(d for d, _ in rd.totals):
+            t = await S.put_totals(pool, doc, [x for d, x in rd.totals if d == doc])
+            res["totals"] = res.get("totals", 0) + t["stored"] + t["changed"]
+            res["refused"] += [f"total {w}" for w in t["refused"]]
         res["unmatched"] += [u for u in rd.unmatched if u not in res["unmatched"]]
         res["listed"] += [u for u in rd.listed if u not in res["listed"]]
         res["periods"].append(rd.period)
@@ -118,6 +135,11 @@ async def run(store, max_minutes: float = 5.0, force: bool = False, families: Op
     now = datetime.now(timezone.utc)
     readers: Dict[str, Callable[[Optional[Dict[str, Any]]], Awaitable[List[Reading]]]] = {
         "amfi": lambda row: amfi.read(http, S.source_names(reg, "amfi"), S.listed_for(reg, "amfi", listed)),
+        "gic": lambda row: _one(gic.read(http, S.source_names(reg, "gic"), S.listed_for(reg, "gic", listed),
+                                         last_link=None if force else (row or {}).get("last_link"))),
+        "sebi": lambda row: _sebi(pool, http, reg, listed),
+        "fada": lambda row: _one(fada.read(http, S.source_names(reg, "fada"), S.listed_for(reg, "fada", listed),
+                                           last_link=None if force else (row or {}).get("last_link"))),
         "trai": lambda row: _one(trai.read(http, S.source_names(reg, "trai"), S.listed_for(reg, "trai", listed),
                                            last_link=None if force else (row or {}).get("last_link"))),
     }
@@ -149,6 +171,18 @@ async def run(store, max_minutes: float = 5.0, force: bool = False, families: Op
             await http.close()
     out["coverage"] = await S.coverage(pool)
     return out
+
+
+async def _sebi(pool, http, reg, listed) -> List[Reading]:
+    async with pool.acquire() as conn:
+        known = {r["link"] for r in await conn.fetch("SELECT DISTINCT link FROM unlisted_figure WHERE reader = 'sebi'")}
+        known |= set(await conn.fetchval("SELECT seen_links FROM unlisted_source WHERE family = 'sebi'") or [])
+    rd = await sebi.read(http, S.source_names(reg, "sebi"), S.listed_for(reg, "sebi", listed), known)
+    if rd.seen:
+        async with pool.acquire() as conn:
+            await conn.execute("INSERT INTO unlisted_source (family, rhythm, seen_links) VALUES ('sebi', 'on filing', $1) ON CONFLICT (family) DO UPDATE "
+                               "SET seen_links = (SELECT array_agg(DISTINCT x) FROM unnest(unlisted_source.seen_links || $1) AS x)", rd.seen)
+    return [rd]
 
 
 async def _one(coro: Awaitable[Reading]) -> List[Reading]:

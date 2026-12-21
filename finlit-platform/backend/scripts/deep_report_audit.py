@@ -127,16 +127,37 @@ def audit_numbers(doc: Dict[str, Any], facts: Any) -> List[str]:
     return bad
 
 
-def site_checks(doc: Dict[str, Any]) -> List[str]:
+def site_checks(doc: Dict[str, Any], facts: Any = None) -> List[str]:
+    """The site's pre-publish checks. Task #810: a link to an unlisted company's own site (its annual report, `site` in the unlisted file)
+    is its source by the rules of task #792, not a warning."""
+    from finlit.learn import unlisted as _u
+    own = {_u._host(c.get("site") or "") for c in ((facts or {}).get("unlisted") or {}).get("companies") or [] if c.get("site")}
     out = []
     for s in doc["sections"]:
         sec = dict(s, body_html=sanitize.clean(s.get("body_html") or ""), lead=sanitize.clean(s.get("lead") or ""))
         for i in checks.run_section(doc["doc_id"], sec):
+            m = re.search(r"official source: ([A-Za-z0-9.-]+)", i.what) if i.rule == "official_source" else None
+            if m and _u._on(m.group(1).lower().removeprefix("www."), tuple(h for h in own if h)):     # its own site or a part of it
+                continue
             out.append(f"{i.level}: {i.where}: {i.what} [{i.rule}]")
     return out
 
 
-def depth(doc: Dict[str, Any]) -> List[str]:
+def names_another_site(text: str, facts: Any = None) -> bool:
+    """A banned name (another site or its labels) in the text. A listed company of the group whose name only begins like one (IRIS RegTech
+    Solutions, Iris Clothings: their first two words begin the name as the fact file holds it) is a company, not that site (task #869, for
+    A3-odd's Software Products and Garments reports). Pure: tested."""
+    listed = [re.findall(r"[a-z0-9&]+", re.sub(r"\s+(ltd|limited)\.?$", "", str(c.get("name") or ""), flags=re.IGNORECASE).lower())
+              for c in (facts or {}).get("companies") or []]
+    plain = re.sub(r"<[^>]+>", " ", text or "")        # the words as read (a link's address is a stock symbol, not a site)
+    for m in BANNED_NAMES.finditer(plain):
+        after = re.findall(r"[a-z0-9&]+", plain[m.start():m.start() + 160].lower())
+        if not any(len(n) >= 2 and after[:2] == n[:2] for n in listed):
+            return True
+    return False
+
+
+def depth(doc: Dict[str, Any], facts: Any = None) -> List[str]:
     out = []
     keys = [s["key"] for s in doc["sections"]]
     out += [f"missing section {k}" for k in REQUIRED if k not in keys]
@@ -152,7 +173,7 @@ def depth(doc: Dict[str, Any]) -> List[str]:
         if need and have < need:
             out.append(f"{s['key']}: {have} words of prose (at least {need})")
     for s in doc["sections"]:
-        if BANNED_NAMES.search((s.get("body_html") or "") + (s.get("lead") or "")):
+        if names_another_site((s.get("body_html") or "") + " " + (s.get("lead") or ""), facts):
             out.append(f"{s['key']}: names another site or its labels")
     return out
 
@@ -187,7 +208,14 @@ SENTENCE = re.compile(r"(?:[^.!?]|[.!?](?=\d))+(?:[.!?](?!\d)|$)")       # a dec
 
 
 GENERIC = {"india", "indian", "state", "bank", "union", "central", "national", "global", "first", "united", "the", "small", "punjab", "western",
-           "eastern", "southern", "northern", "hindustan", "bharat", "national", "power", "infra", "cement", "motors", "auto", "tech", "software"}
+           "eastern", "southern", "northern", "hindustan", "bharat", "national", "power", "infra", "cement", "motors", "auto", "tech", "software",
+           "worth",      # task #776: "Worth ₹… it trades at …" is not Worth Peripherals
+           # A3 batch 1 (18 Dec 2026): ordinary words of a Finance, Capital Markets, Retailing or Electrical heading ("Investment" read as The
+           # Investment Trust of India)
+           "investment", "investments", "finance", "financial", "capital", "housing", "credit", "securities", "asset", "money", "fund", "home",
+           "general", "insurance", "energy", "electric", "electricals", "retail", "consumer", "paints", "industries", "holdings", "ventures",
+           "enterprises", "trust", "cables", "wires", "systems", "services",
+           "share"}      # task #824: "share" of value is not Share India Securities
 
 
 def _short(name: str) -> str:
@@ -217,7 +245,8 @@ def bases(doc: Dict[str, Any], facts: Any) -> List[str]:
     meth = text_of(next((s.get("body_html") or "" for s in secs if s["key"] == "meth"), ""))
 
     # point 1: what a lender's "revenue" is
-    if measures.is_lender(facts.get("industry") or ""):
+    ms = facts.get("measures") or {}
+    if measures.is_lender(facts.get("industry") or "") or ms.get("lender"):     # task #776: a sector or macro sector with banks in it too
         for s in secs:
             t = text_of((s.get("lead") or "") + " " + (s.get("body_html") or ""))
             for m in TOTAL_LABEL.finditer(t):
@@ -385,6 +414,112 @@ def depth_warnings(doc: Dict[str, Any], facts: Any) -> List[str]:
     return out
 
 
+def frozen_dates(doc: Dict[str, Any]) -> List[str]:
+    """Task #776: a sentence kept as written says the day it is of, "(prices of 18 Dec 2026)"; a live date mark there would move with the night
+    and make it read as current: an error."""
+    return [f"{s['key']}: a live date mark inside '(prices of …)' (the day a sentence kept as written is of never moves)"
+            for s in doc["sections"] if re.search(r'prices of <span class="lv"', (s.get("lead") or "") + (s.get("body_html") or ""))]
+
+
+# Task #869 (the owner's run of 20 Dec 2026: the Pharma report showed two median P/Es for the same 43 companies, 42.1x and 34.3x): a group median
+# that is live somewhere in a report (filled every night) must not also be written as a fixed figure of the same day elsewhere, or the night's fill
+# and the fixed copy disagree on the page. A sentence that keeps a ranking as written and also quotes the median must be split: the ranking stays
+# dated, the median is marked. A median of another source and another day, named with its date, is allowed.
+TWIN_MEASURES = {"median_pe_ttm": r"P/E", "median_pb": r"P/B", "median_dividend_yield": r"dividend yield", "median_return_1y": r"(?:one-year|1-year|year's) (?:return|move)"}
+_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+                                         "eighteen nineteen twenty".split())}
+_DAY = re.compile(r"\b(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d)\b")
+
+
+def frozen_twins(doc: Dict[str, Any], facts: Any) -> List[str]:
+    every = "".join((s.get("lead") or "") + (s.get("body_html") or "") for s in doc["sections"])
+    live = {k for k in TWIN_MEASURES if f'data-lv="a:{k}:' in every}
+    if not live:
+        return []
+    asof = str(facts.get("as_of") or "")[:10]
+    fact_day = None
+    if asof:
+        from datetime import date
+        d = date.fromisoformat(asof)
+        fact_day = f"{d.day} {d.strftime('%b')} {d.year}"
+    agg = facts.get("aggregate") or {}
+    same = {k: {float(v.replace(",", "")) for v in re.findall(rf'data-lv="a:{k}:[^"]*">([\d,.]+)<', every)} |
+               ({float(agg[k])} if isinstance(agg.get(k), (int, float)) else set()) for k in live}     # the live median as written, and the fact file's
+    groups = {agg.get(k) for k in ("with_pe_ttm", "with_pe", "companies_100cr_plus", "with_return_1y", "companies")} - {None}
+    out = []
+    for s in doc["sections"]:
+        for fld in ("lead", "body_html"):
+            h = re.sub(r"<table[\s\S]*?</table>", " ", s.get(fld) or "")                       # tables: their cells are checked by the live marks
+            fixed = text_of(re.sub(r'<span class="lv"[^>]*>[^<]*</span>', " # ", h))           # the text with every live figure taken out
+            for sent in re.split(r"(?<=[.;])\s+", fixed):
+                days = _DAY.findall(sent)
+                if days and fact_day and fact_day not in days:
+                    continue                                    # another day's figure, named with its date
+                counts = {int(c) if c.isdigit() else _WORDS[c.lower()] for c in
+                          re.findall(rf"\b(\d{{1,4}}|{'|'.join(_WORDS)})\s+(?:[\w&,'-]+\s+){{0,5}}?(?:companies|with|exchanges|banks|lenders|makers|insurers)\b", sent, re.I)}
+                if counts and groups and not counts & groups:
+                    continue                                    # the median of another group (a part of the industry), named with its count
+                for k in [x for x in TWIN_MEASURES if x in live]:
+                    m, num = TWIN_MEASURES[k], r"(\d[\d,]*(?:\.\d+)?)\s*(?:×|%|x\b)"
+                    hit = re.search(rf"\bmedian\s+(?:{m})\b[^.;\d#]{{0,25}}{num}", sent, re.I) or \
+                        re.search(rf"(?:{m})[^;#]{{0,80}}?\bmedian\b(?:\s+of)?\s+{num}", sent, re.I)
+                    if hit and any(abs(float(hit.group(1).replace(",", "")) - v) < 0.051 for v in same[k]):   # the same median, written again
+                        out.append(f"{s['key']}{'/lead' if fld == 'lead' else ''}: a fixed copy of the live {k} («{sent[:90]}»): mark it, or split the "
+                                   "sentence so the ranking stays dated and the median is live (task #869)")
+                        break
+    return out
+
+
+# Task #869 (the owner's run of 20 Dec 2026 read "RBI raised the repo rate by 0.5 points to . reprice first"): a figure missing from a sentence
+# shows as a word that needs a number followed by punctuation. Every section's text (as a reader sees it, tables included) is checked.
+_MISSING = re.compile(r"\b(?:to|by|of|at|from|was|were|is|are|rose|fell)\s+[.,;:)]", re.I)
+
+
+def missing_figures(doc: Dict[str, Any]) -> List[str]:
+    out = []
+    for s in doc["sections"]:
+        for fld in ("lead", "body_html"):
+            t = text_of(s.get(fld) or "")
+            for m in _MISSING.finditer(t):
+                out.append(f"{s['key']}{'/lead' if fld == 'lead' else ''}: a figure is missing: «{t[max(0, m.start() - 60):m.end() + 20]}» (task #869)")
+    return out
+
+
+DEEP_KEYS = {"overview", "demand", "money", "quarter", "peer", "profit", "bs", "drivers", "policy", "val", "risk", "watch", "cos", "meth"}
+
+
+def circular(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """Task #777: a fact file whose pack text is a deep report (the fact builder once read the deep report in place of the team's Full report)
+    lets a report's figures trace to its own words: an error. Rebuild the fact file (`--prices-from` keeps the day's prices)."""
+    full = ((facts.get("pack") or {}).get("full") or {}).get("sections") or []
+    if DEEP_KEYS <= {s.get("key") for s in full}:
+        return ["facts: the fact file's pack text is a deep report, not the team's Full report; rebuild it with scripts/deep_report_facts.py"]
+    return []
+
+
+def unlisted_rules(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """Task #792 (plan A12a): the unlisted file is valid (every figure with its value, unit, period, link on an allowed host and exact quote);
+    an unlisted company is never linked to a stock page and never carries a live (price) figure; the 'unlisted' aspect is covered only when the
+    fact file holds unlisted players."""
+    from finlit.learn import unlisted
+    u = facts.get("unlisted") or {}
+    out = [f"facts: {e}" for e in unlisted.validate(u)] if u.get("figures") else []
+    for s in doc["sections"]:
+        h = s.get("body_html") or ""
+        for block in re.split(r"(?=<h3)", h):
+            head = re.match(r"<h3[^>]*>([\s\S]*?)</h3>", block)
+            if not head:
+                continue
+            title = text_of(head.group(1))
+            for n in unlisted.names(u):
+                if n in title and (re.search(r'href="/stocks/', block) or re.search(r'data-lv="c:', block)):
+                    out.append(f"{s['key']}: the unlisted company {n!r} is linked to a stock page or carries a live price figure; link its source")
+    a = (doc.get("aspects") or {}).get("unlisted") or {}
+    if a.get("status") == "covered" and not u.get("figures"):
+        out.append("aspects: unlisted is covered but the fact file holds no unlisted players (docs/learn-deep/unlisted/<doc_id>.json)")
+    return out
+
+
 def nested(doc: Dict[str, Any]) -> List[str]:
     """A live figure mark inside another (the converter run twice over a marked report) fills wrongly: an error."""
     return [f"{s['key']}: a live figure mark inside another mark (run scripts/deep_report_live.py with --fresh)"
@@ -400,18 +535,23 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     facts_path = facts_path or (Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts" / f"{doc['doc_id']}.json")
     facts = json.loads(facts_path.read_text(encoding="utf-8"))
     errors, warns = [], []
-    for line in site_checks(doc):
+    for line in site_checks(doc, facts):
         (errors if line.startswith("error") else warns).append(line)
-    errors += depth(doc)
+    errors += depth(doc, facts)
+    errors += circular(doc, facts)
     errors += audit_numbers(doc, facts)
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
-    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc)
+    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + unlisted_rules(doc, facts) + frozen_twins(doc, facts) + missing_figures(doc)
     warns += depth_warnings(doc, facts)
+    from finlit.learn import aspects        # task #777 (plan A11): every applicable aspect accounted for, with its evidence or its reason
+    a_errors, cov = aspects.of_doc(doc)
+    errors += a_errors
     if not marks:
         warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
     stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
-             "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"])}
+             "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"]),
+             "aspects": f"{cov['covered']} of {cov['applicable']} covered ({cov['coverage_pct']}%), no data: {len(cov['no_data'])}"}
     return errors, warns, stats
 
 

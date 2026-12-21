@@ -1,0 +1,696 @@
+{
+ "doc_id": "A-B-metals-mining--ferrous-metals--iron-steel",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "amns",
+   "name": "ArcelorMittal Nippon Steel India Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "ArcelorMittal and Nippon Steel (joint venture)",
+   "what": "A flat steelmaker with its integrated plant at Hazira in Gujarat, owned jointly by ArcelorMittal and Nippon Steel; it was formed from the steel assets bought from the Essar group's former promoters.",
+   "aliases": [
+    "AM/NS India",
+    "AMNS India",
+    "ArcelorMittal Nippon Steel India"
+   ],
+   "site": null
+  },
+  {
+   "key": "rinl",
+   "name": "Rashtriya Ispat Nigam Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (Ministry of Steel)",
+   "what": "The government-owned steelmaker that runs the integrated Visakhapatnam Steel Plant in Andhra Pradesh, making long steel products such as wire rods, bars and structurals.",
+   "aliases": [
+    "RINL",
+    "Visakhapatnam Steel Plant",
+    "Vizag Steel"
+   ],
+   "site": null
+  },
+  {
+   "key": "ninl",
+   "name": "Neelachal Ispat Nigam Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tata Steel Limited (100%)",
+   "what": "A steel plant in Odisha, next to Tata Steel's Kalinganagar works, wholly owned by the listed Tata Steel since July 2022; its results are inside Tata Steel's consolidated results.",
+   "aliases": [
+    "NINL",
+    "Neelachal Ispat"
+   ],
+   "site": null
+  },
+  {
+   "key": "evonith",
+   "name": "Evonith Value Steel Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A flat steelmaker at Wardha in Maharashtra, formerly Uttam Value Steel and before that Lloyds Steel Industries, making hot-rolled coil through the electric arc furnace route with cold-rolled and galvanised lines.",
+   "aliases": [
+    "Evonith",
+    "Uttam Value Steel"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "amns",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (Brief Financials table, column 'FY2024 (Prov.)')",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 54604.86,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "54,604.86"
+  },
+  {
+   "company": "amns",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Brief Financials table, row 'PAT', column 'FY2024 (Prov.)')",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 7324.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "7,324.54"
+  },
+  {
+   "company": "amns",
+   "measure": "sales_volume",
+   "label": "Sales volume",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 7.34,
+   "unit": "million tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 1,
+   "quote": "Sales volume for FY24 (refers to the period April 01 to March 31) improved to 7.34 million tonne (MT)"
+  },
+  {
+   "company": "amns",
+   "measure": "ebitda_per_tonne",
+   "label": "Consolidated PBILDT (operating profit) per tonne",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 14174,
+   "unit": "rupees per tonne",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 1,
+   "quote": "consolidated PBILDT (Profit before interest, lease, depreciation and tax) has increased from Rs. 12,302/tonne in FY23 to Rs. 14,174/tonne in FY24"
+  },
+  {
+   "company": "amns",
+   "measure": "capacity",
+   "label": "Finished steel capacity",
+   "period": "as of 15 Oct 2024",
+   "period_end": "2024-10-15",
+   "value": 8.6,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "flat carbon steel manufacturer with 8.6 MTPA finished steel capacity"
+  },
+  {
+   "company": "amns",
+   "measure": "capacity_planned",
+   "label": "Finished steel capacity after the expansion under way, by FY27",
+   "period": "as of 15 Oct 2024",
+   "period_end": "2024-10-15",
+   "value": 15,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 1,
+   "quote": "capacity expansion from 8.6 MTPA to 15 MTPA (million tonnes per annum) of finished steel by FY27"
+  },
+  {
+   "company": "rinl",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (key financial indicators table, column 'H1 FY2026')",
+   "period": "H1 FY26 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 10209.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+   "page": 4,
+   "quote": "10,209.4"
+  },
+  {
+   "company": "rinl",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (key financial indicators table, row 'PAT', column 'H1 FY2026')",
+   "period": "H1 FY26 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": -1024.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+   "page": 4,
+   "quote": "-1,024.9"
+  },
+  {
+   "company": "rinl",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (key financial indicators table, column 'FY2025')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 18449.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+   "page": 4,
+   "quote": "18,449.4"
+  },
+  {
+   "company": "rinl",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (key financial indicators table, row 'PAT', column 'FY2025')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -1423.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+   "page": 4,
+   "quote": "-1,423.8"
+  },
+  {
+   "company": "rinl",
+   "measure": "capacity",
+   "label": "Crude (liquid) steel capacity",
+   "period": "as of 18 Dec 2025",
+   "period_end": "2025-12-18",
+   "value": 7.3,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+   "page": 2,
+   "quote": "with a crude steel capacity of 7.3 MTPA"
+  },
+  {
+   "company": "ninl",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials table, column 'FY2025 (A)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5701,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 4,
+   "quote": "5,701"
+  },
+  {
+   "company": "ninl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials table, row 'PAT', column 'FY2025 (A)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 329,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 4,
+   "quote": "329"
+  },
+  {
+   "company": "ninl",
+   "measure": "capacity",
+   "label": "Steelmaking capacity",
+   "period": "as of Sep 2025",
+   "period_end": "2025-09-14",
+   "value": 1.1,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 1,
+   "quote": "from existing 1.1 MTPA to 10 MTPA"
+  },
+  {
+   "company": "evonith",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (Brief Standalone Financials table, column 'March 31, 2025 (A)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3960.77,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131253_Evonith_Value_Steel_Limited.pdf",
+   "page": 4,
+   "quote": "3,960.77"
+  },
+  {
+   "company": "evonith",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (Brief Standalone Financials table, row 'PAT', column 'March 31, 2025 (A)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -209.64,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131253_Evonith_Value_Steel_Limited.pdf",
+   "page": 4,
+   "quote": "-209.64"
+  },
+  {
+   "company": "evonith",
+   "measure": "revenue_group",
+   "label": "Total operating income of the Evonith group, combined (Brief Combined Financials table, column 'March 31, 2025 (UA)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4963,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131253_Evonith_Value_Steel_Limited.pdf",
+   "page": 2,
+   "quote": "the group’s TOI moderated to ₹4,963 crore in FY25 from ₹5,125 crore in FY24"
+  },
+  {
+   "company": "evonith",
+   "measure": "capacity",
+   "label": "Steel melting shop capacity (electric arc furnace route)",
+   "period": "as of 30 Dec 2025",
+   "period_end": "2025-12-30",
+   "value": 1.08,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131253_Evonith_Value_Steel_Limited.pdf",
+   "page": 4,
+   "quote": "steel melting shop (SMS) to produce 1.08 million MTPA of steel through electric arc furnace (EAF) route"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "crude_steel_capacity",
+   "label": "India's annual crude steel capacity, all producers (Ministry of Steel, producer-wise table 1b)",
+   "period": "Apr-Oct 2026",
+   "value": 223.4,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "TOTAL 223.4 99.2 56.8 95.7"
+  },
+  {
+   "measure": "crude_steel_capacity_seven_large",
+   "label": "Annual crude steel capacity of the seven large producers (SAIL, RINL, NSL, TSL Group, AM/NS, JSL(JSPL), JSW Group)",
+   "period": "Apr-Oct 2026",
+   "value": 117.5,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Seven Large Producers 117.5 55.6 52.6 51.7"
+  },
+  {
+   "measure": "crude_steel_capacity_remaining",
+   "label": "Annual crude steel capacity of the remaining producers",
+   "period": "Apr-Oct 2026",
+   "value": 105.9,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "The Remaining producers 105.9 43.6 4.2 44.0"
+  },
+  {
+   "measure": "crude_steel_production",
+   "label": "Crude steel production, all producers",
+   "period": "Apr-Oct 2026",
+   "value": 99.2,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "TOTAL 223.4 99.2 56.8 95.7"
+  },
+  {
+   "measure": "crude_steel_production_seven_large",
+   "label": "Crude steel production of the seven large producers",
+   "period": "Apr-Oct 2026",
+   "value": 55.6,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Seven Large Producers 117.5 55.6 52.6 51.7"
+  },
+  {
+   "measure": "crude_steel_production_remaining",
+   "label": "Crude steel production of the remaining producers",
+   "period": "Apr-Oct 2026",
+   "value": 43.6,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "The Remaining producers 105.9 43.6 4.2 44.0"
+  },
+  {
+   "measure": "public_sector_share_capacity",
+   "label": "Public sector share of crude steel capacity",
+   "period": "Apr-Oct 2026",
+   "value": 13.8,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Public Sector Share (%) 13.8 15.5 29.2 13.5"
+  },
+  {
+   "measure": "public_sector_share_production",
+   "label": "Public sector share of crude steel production",
+   "period": "Apr-Oct 2026",
+   "value": 15.5,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Public Sector Share (%) 13.8 15.5 29.2 13.5"
+  },
+  {
+   "measure": "hot_metal_production",
+   "label": "Hot metal (blast furnace iron) production, all producers",
+   "period": "Apr-Oct 2026",
+   "value": 56.8,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "TOTAL 223.4 99.2 56.8 95.7"
+  },
+  {
+   "measure": "stainless_imports",
+   "label": "Stainless steel imports",
+   "period": "Apr-Oct 2026",
+   "value": 1005.3,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Import 199.6 37.0 439.8% 1005.3 413.2 143.3%"
+  },
+  {
+   "measure": "stainless_production",
+   "label": "Stainless steel production",
+   "period": "Apr-Oct 2026",
+   "value": 2457.5,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Production 326.8 372.1 -12.2% 2457.5 2576.8 -4.6%"
+  },
+  {
+   "measure": "finished_steel_imports_value",
+   "label": "Finished steel imports, value",
+   "period": "Apr-Oct 2026",
+   "value": 52493.7,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Rs Crore 8803.6 4027.4 118.6% 52493.7 35232.8 49.0%"
+  },
+  {
+   "measure": "cr_coil_price",
+   "label": "CR coil (0.63 mm) price, four-metro average with GST",
+   "period": "Nov 2026",
+   "value": 86890,
+   "unit": "rupees per tonne",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "CR Coil (0.63 mm) ₹ 84,972 ₹ 87,010 ₹ 86,890 -0.1% 36.9%"
+  },
+  {
+   "measure": "crude_steel_capacity_fy26",
+   "label": "India's crude steel capacity",
+   "period": "2025-26",
+   "value": 220.4,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 1,
+   "quote": "India’s crude steel capacity was 220.4 mt in 2025-26."
+  },
+  {
+   "measure": "crude_steel_production_fy26",
+   "label": "Crude steel production",
+   "period": "2025-26",
+   "value": 170.15,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 2,
+   "quote": "Crude steel production 120.29 127.20 144.30 152.18 170.15 56.33"
+  },
+  {
+   "measure": "crude_steel_production_fy22",
+   "label": "Crude steel production",
+   "period": "2021-22",
+   "value": 120.29,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 2,
+   "quote": "Crude steel production 120.29 127.20 144.30 152.18 170.15 56.33"
+  },
+  {
+   "measure": "finished_steel_consumption_fy26",
+   "label": "Finished steel consumption",
+   "period": "2025-26",
+   "value": 164.36,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 2,
+   "quote": "Finished Steel Consumption 105.75 119.89 136.29 152.13 164.36 55.95"
+  },
+  {
+   "measure": "finished_steel_consumption_fy22",
+   "label": "Finished steel consumption",
+   "period": "2021-22",
+   "value": 105.75,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 2,
+   "quote": "Finished Steel Consumption 105.75 119.89 136.29 152.13 164.36 55.95"
+  },
+  {
+   "measure": "finished_steel_imports_fy26",
+   "label": "Finished steel imports",
+   "period": "2025-26",
+   "value": 6524,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 4,
+   "quote": "Imports 4752 4669 6021 8320 9551 6524 2766"
+  },
+  {
+   "measure": "finished_steel_exports_fy26",
+   "label": "Finished steel exports",
+   "period": "2025-26",
+   "value": 6601,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 4,
+   "quote": "Export 10784 13494 6716 7487 4858 6601 2292"
+  },
+  {
+   "measure": "finished_steel_imports_fy25",
+   "label": "Finished steel imports",
+   "period": "2024-25",
+   "value": 9551,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 4,
+   "quote": "Imports 4752 4669 6021 8320 9551 6524 2766"
+  },
+  {
+   "measure": "finished_steel_exports_fy25",
+   "label": "Finished steel exports",
+   "period": "2024-25",
+   "value": 4858,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 4,
+   "quote": "Export 10784 13494 6716 7487 4858 6601 2292"
+  },
+  {
+   "measure": "sponge_iron_production_fy26",
+   "label": "Sponge iron production",
+   "period": "2025-26",
+   "value": 60.49,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 1,
+   "quote": "Sponge Iron 39.20 43.62 51.56 55.76 60.49 15.22**"
+  },
+  {
+   "measure": "crude_steel_production_prev",
+   "label": "Crude steel production, a year earlier (production overview table 1a)",
+   "period": "Apr-Oct 2025",
+   "value": 96.6,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Crude Steel 14.5 14.0 3.6 99.2 96.6 2.6 Hot Metal 8.3 8.1 2.5 56.8 55.3 2.7 Finished Steel 13.8 13.1 5.2 95.7 91.9 4.1"
+  },
+  {
+   "measure": "finished_steel_production",
+   "label": "Finished steel production (production overview table 1a)",
+   "period": "Apr-Oct 2026",
+   "value": 95.7,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Crude Steel 14.5 14.0 3.6 99.2 96.6 2.6 Hot Metal 8.3 8.1 2.5 56.8 55.3 2.7 Finished Steel 13.8 13.1 5.2 95.7 91.9 4.1"
+  },
+  {
+   "measure": "finished_steel_consumption_prev",
+   "label": "Finished steel consumption, a year earlier (demand table 2)",
+   "period": "Apr-Oct 2025",
+   "value": 92.4,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Finished Steel Consumption 14.4 13.4 7.5% 99.4 92.4 7.5%"
+  },
+  {
+   "measure": "finished_steel_imports_prev",
+   "label": "Finished steel imports, a year earlier (trade table 3a)",
+   "period": "Apr-Oct 2025",
+   "value": 3.8,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Imports Mt 0.76 0.46 65.8% 4.90 3.80 28.9%"
+  },
+  {
+   "measure": "finished_steel_exports_prev",
+   "label": "Finished steel exports, a year earlier (trade table 3a)",
+   "period": "Apr-Oct 2025",
+   "value": 3.45,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Exports Mt 0.44 0.64 -32.0% 3.98 3.45 15.5%"
+  },
+  {
+   "measure": "alloy_steel_consumption",
+   "label": "Alloy steel consumption (table 1d)",
+   "period": "Apr-Oct 2026",
+   "value": 7502.0,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Consumption 1166.4 854.6 36.5% 7502.0 5762.6 30.2%"
+  },
+  {
+   "measure": "stainless_consumption",
+   "label": "Stainless steel consumption (table 1e)",
+   "period": "Apr-Oct 2026",
+   "value": 3185.7,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "Consumption 566.0 360.1 57.2% 3185.7 2606.1 22.2%"
+  },
+  {
+   "measure": "export_share_uae",
+   "label": "Share of finished steel exports going to the UAE, the largest buyer (table 3b; then Vietnam 12.7, Italy 9.0, Belgium 8.4)",
+   "period": "Apr-Oct 2026",
+   "value": 13.9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "1 China 1.55 31.6 1 UAE 0.55 13.9 2 Korea 1.52 31.1 2 Vietnam 0.51 12.7 3 Japan 0.63 12.9 3 Italy 0.36 9.0 4 Indonesia 0.38 7.7 4 Belgium 0.34 8.4"
+  },
+  {
+   "measure": "import_share_hr_coil",
+   "label": "Share of finished steel imports that was HR coil or strip (table 3c)",
+   "period": "Apr-Oct 2026",
+   "value": 35.3,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "1 HR Coil/Strip 1.73 35.3 1 HR Coil/Strip 1.54 38.6"
+  },
+  {
+   "measure": "world_steel_use_per_capita",
+   "label": "World finished steel consumption per person, 2025 (World Steel Association, as quoted by the Ministry of Steel)",
+   "period": "2025",
+   "value": 209,
+   "unit": "kg",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 1,
+   "quote": "Per capita finished steel consumption in 2025 was 209 kg for world"
+  },
+  {
+   "measure": "green_steel_producers",
+   "label": "Steel producers issued Green Steel Certificates (Ministry of Steel)",
+   "period": "till Oct 2026",
+   "value": 112,
+   "unit": "producers",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+   "page": null,
+   "quote": "112 distinct steel producers have been issued Green Steel Certificates"
+  },
+  {
+   "measure": "india_crude_steel_2025",
+   "label": "India's crude steel production, calendar 2025 (World Steel Association, as quoted by the Ministry of Steel)",
+   "period": "2025",
+   "value": 164.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+   "page": 1,
+   "quote": "followed by India (164.9 MT)"
+  }
+ ]
+}

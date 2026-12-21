@@ -1,4 +1,5 @@
 import { JobsBanner } from "../components/JobsBanner";
+import { AiModes } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,6 +19,7 @@ import { FundFiles } from "../components/admin/FundFiles";
 import { MacroAdmin } from "../components/admin/MacroAdmin";
 import { BriefAdmin } from "../components/admin/BriefAdmin";
 import { MilestonesAdmin } from "../components/admin/MilestonesAdmin";
+import { WhatsAppAdmin } from "../components/admin/WhatsAppAdmin";
 import { NewsJournalAdmin } from "../components/admin/NewsJournalAdmin";   // task #535
 import { Monitoring } from "../components/admin/Monitoring";
 import { StorageAdmin } from "../components/admin/StorageAdmin";
@@ -28,6 +30,7 @@ import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
 import { KpiCoverage } from "../components/admin/KpiCoverage";   // task #763: industry KPIs from filings
+import { DeepAutoAdmin } from "../components/admin/DeepAutoAdmin";   // task #862: the deep reports the pipeline writes (A3-auto)
 import { AiScorecard } from "../components/admin/AiScorecard";   // task #761: the FinLit AI plan's eight measures
 import { OutsideAiCard } from "../components/admin/OutsideAi";   // task #780 (plan F0): every outside AI call, by feature
 import { LabAccess } from "../components/admin/LabAccess";
@@ -77,13 +80,16 @@ function Features() {
     onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.removeQueries({ queryKey: ["leadership"] }); toast(v.enabled ? "Switched on for everyone." : "Switched off: only administrators see it."); },
     onError: (e) => toast(msg(e)),
   });
-  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
+  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", ai_outside: "Outside AI models (off = every AI feature runs locally, no outside AI host is called; per feature: FinLit AI modes below)", broker_link: "Equity portfolio: link a broker to bring in holdings, read-only (Upstox first; needs BROKER_UPSTOX_API_KEY and _SECRET in the server's settings)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)", ask_trace: "FinLit AI: keep what each answer read for 30 days, so it can be replayed on the same data (about 12 KB an answer before sharing; /api/ask/trace/<id>)",
     // task #773 (FinLit AI plan C0): the filing feed's gap fill from NSE's own list, off until the team switches it on (20 Dec 2026)
+    // task #793 (FinLit AI plan C5, part 2): BSE's own announcement list for the companies FinLit lists only on BSE
+    filing_feed_bse: "Filing feed, BSE-only companies: BSE's own announcement list added where FinLit's feed lacks a filing of a company listed only on BSE",
     filing_feed_fill: "Filing feed gap fill: NSE's own announcement list added where FinLit's feed lacks a filing (switch on after Announcements moves to the FinLit Data platform)",
     // task #645 (Global Desk Part 16): the desk's release switches; what each releases is spelled out in Console > World health > Release switches
     world_company_stats: "Global Desk: company-level statistics (each company's betas and event figures; sector figures are shown without it)", world_alerts: "Global Desk: alerts (Part 19; nothing is sent before this is on)", world_public_metrics: "Global Desk: new public metrics (the impact engine v2's gold-set scores on /world/methodology)",
     // task #621 (phase 1 packs): each pack ships behind its own switch; off = admins only
-    p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)" };
+    p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)",
+    ai_cards_open: "FinLit AI: answer cards (no model) for visitors (3 a day) and the Free plan (30 a month); written answers stay paid" };
   if (q.isError) return null;
   return (
     <section className="card acct-c">
@@ -102,10 +108,10 @@ function Features() {
 export function Console() {
   useDocTitle("Admin console", "FinLit administrators: manage members, plans and the audit log.");
   const { user, ready, isAdmin } = useAuth();
-  type Tab = "users" | "requests" | "lab" | "content" | "data" | "storage" | "visitors" | "monitoring" | "macro" | "brief" | "history" | "journal" | "mail" | "source" | "world" | "names" | "rules" | "wcal" | "exposure" | "whealth" | "impact" | "ai" | "aiq" | "audit";
+  type Tab = "users" | "requests" | "lab" | "content" | "data" | "storage" | "visitors" | "monitoring" | "macro" | "brief" | "history" | "journal" | "mail" | "whatsapp" | "source" | "world" | "names" | "rules" | "wcal" | "exposure" | "whealth" | "impact" | "ai" | "aiq" | "audit";
   const [sp] = useSearchParams();   // task #281 round 7: /console?tab=data opens Data health directly (a link, or a browser assistant following steps)
   const asked = sp.get("tab");
-  const [tab, setTab] = useState<Tab>((["users", "requests", "lab", "content", "data", "storage", "visitors", "monitoring", "macro", "brief", "history", "journal", "mail", "source", "world", "names", "rules", "wcal", "exposure", "whealth", "impact", "ai", "aiq", "audit"] as Tab[]).includes(asked as Tab) ? (asked as Tab) : "requests");
+  const [tab, setTab] = useState<Tab>((["users", "requests", "lab", "content", "data", "storage", "visitors", "monitoring", "macro", "brief", "history", "journal", "mail", "whatsapp", "source", "world", "names", "rules", "wcal", "exposure", "whealth", "impact", "ai", "aiq", "audit"] as Tab[]).includes(asked as Tab) ? (asked as Tab) : "requests");
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fconsole" replace />;
   if (!isAdmin) return <div className="wrap state"><h1 className="ui-title">Administrators only</h1><p className="muted">This area is for the FinLit team.</p><Link className="btn" to="/dashboard">Back to your dashboard</Link></div>;
@@ -114,19 +120,20 @@ export function Console() {
     <div className="wrap console">
       <header className="dash-h"><div><div className="eyebrow">Admin</div><h1 className="ui-title">Console</h1><p className="muted">Members, plan requests and the audit trail. Blog posts and website enquiries are in the <Link to="/admin">content tools</Link> (no second sign-in).</p></div></header>
       <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18 }}>
-        {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["rules", "Driver rules"], ["wcal", "World calendar"], ["exposure", "Company exposure"], ["whealth", "World health"], ["impact", "Impact cards"], ["ai", "FinLit AI"], ["aiq", "AI quotas"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
+        {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["whatsapp", "WhatsApp"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["rules", "Driver rules"], ["wcal", "World calendar"], ["exposure", "Company exposure"], ["whealth", "World health"], ["impact", "Impact cards"], ["ai", "FinLit AI"], ["aiq", "AI quotas"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
       {tab === "requests" && <Requests />}
       {tab === "users" && <Users />}
       {tab === "lab" && <LabAccess />}
       {tab === "content" && <ContentAdmin />}
-      {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><FundChecksAdmin /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><NotifyList /></>}
+      {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><FundChecksAdmin /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><AiModes /><NotifyList /></>}
       {tab === "storage" && <StorageAdmin />}
       {tab === "visitors" && <VisitorsAdmin />}
       {tab === "monitoring" && <Monitoring />}
       {tab === "macro" && <MacroAdmin />}
       {tab === "brief" && <BriefAdmin />}
       {tab === "history" && <MilestonesAdmin />}
+      {tab === "whatsapp" && <WhatsAppAdmin />}
       {tab === "journal" && <NewsJournalAdmin />}
       {tab === "mail" && <MailAdmin />}
       {tab === "source" && <DataSourceAdmin />}
@@ -137,7 +144,7 @@ export function Console() {
       {tab === "exposure" && <ExposureAdmin />}
       {tab === "whealth" && <WorldHealthAdmin />}
       {tab === "impact" && <ImpactReviewAdmin />}
-      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><OutsideAiCard /><AnswerCheck /><KpiCoverage /></>}
+      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><OutsideAiCard /><AnswerCheck /><KpiCoverage /><DeepAutoAdmin /></>}
       {tab === "aiq" && <AiQuotasAdmin />}
       {tab === "audit" && <Audit />}
     </div>

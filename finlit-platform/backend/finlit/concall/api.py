@@ -12,6 +12,8 @@ POST /api/concalls/summary         the AI summary of a call, written once from i
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import base64
 import hashlib
 import json
@@ -327,6 +329,7 @@ async def _model(request: Request) -> str:
     return await claude_model_now(request)
 
 
+@_ai_feature("concall_summary")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str], name: str) -> str:
     from ..ask.api import client_for
     st = request.app.state.settings
