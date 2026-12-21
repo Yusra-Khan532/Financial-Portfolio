@@ -250,3 +250,17 @@ def test_deep_holders_measures_each_object_once_biggest_first():
     assert by["finlit._memtest.small"]["objects"] <= 2                # its dict (and key), the shared list already counted
     assert res["holders"][0]["name"] == "finlit._memtest.big" and res["objects"] > 0 and res["ms"] >= 0
     assert all({"name", "estMb", "mb", "objects", "capped"} == set(h) for h in res["holders"])
+
+
+def test_heavy_loaded_names_real_modules_only():
+    import types
+    real = types.ModuleType("numpy")
+    lazy = type("_LazyModule", (types.ModuleType,), {})("pandas")       # a lazymod placeholder never used: not loaded
+    mods = {"numpy": real, "pandas": lazy, "scipy": None, "json": types.ModuleType("json")}
+    assert webmem.heavy_loaded(mods) == ["numpy"]
+
+
+def test_the_hourly_snapshot_names_the_heavy_modules_and_counts_modules():
+    snap = webmem.snapshot(with_census=False)
+    assert isinstance(snap["heavy"], list) and all(n in webmem.HEAVY for n in snap["heavy"])
+    assert 100 < snap["modules"] <= len(sys.modules)                     # this test process has hundreds of modules

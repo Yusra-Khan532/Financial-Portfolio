@@ -251,6 +251,8 @@ def snapshot(now: Optional[float] = None, with_census: bool = True) -> Dict[str,
     if objects is not None:
         out["objects"] = objects
         out["censusMs"] = round((time.perf_counter() - t1) * 1000)
+    out["heavy"] = heavy_loaded()          # 21 Dec 2026: which heavy libraries a feature has loaded since the start (names only)
+    out["modules"] = len(sys.modules)
     try:                                   # where the memory lives (21 Dec 2026): smaps by kind and Python's pools, a few ms
         sm = breakdown()
         if sm is not None:                 # numbers only: /api/jobs/status shows these snapshots publicly, so the mapped files' names stay
@@ -504,3 +506,17 @@ def deep_holders(top: int = DEEP_TOP, limit: int = DEEP_LIMIT, modules: Optional
         out.append({"name": h["name"], "estMb": h["mb"], "mb": round(d["bytes"] / MB, 1), "objects": d["objects"], "capped": d["capped"]})
     out.sort(key=lambda r: -r["mb"])
     return {"holders": out, "objects": limit - budget[0], "ms": round((time.perf_counter() - t0) * 1000)}
+
+
+# ------------------------------------------------------------------ heavy libraries loaded since the start (21 Dec 2026, memory headroom)
+# The website starts at about 134 MB with the heavy libraries left out (#1730, #1733: loaded on first use, finlit/lazymod.py), yet it held about
+# 800 MB an hour later. Its hourly snapshots 10 and 70 minutes after a start showed functions 32k -> 69k and class descriptors 3.8k -> 9k while
+# every data cache stayed flat: modules imported after the start, by the first member who touches a feature, and never released. The snapshot now
+# names which of these are loaded (module names only; a placeholder from lazymod that was never used does not count) and how many modules there are.
+HEAVY = ("numpy", "pandas", "scipy", "sklearn", "onnxruntime", "tokenizers", "anthropic", "openai", "google.genai", "google.generativeai",
+         "reportlab", "pdfplumber", "matplotlib", "PIL", "lxml")
+
+
+def heavy_loaded(modules: Optional[Dict[str, Any]] = None) -> List[str]:
+    mods = sys.modules if modules is None else modules
+    return sorted(n for n in HEAVY if n in mods and mods[n] is not None and type(mods[n]).__name__ != "_LazyModule")
