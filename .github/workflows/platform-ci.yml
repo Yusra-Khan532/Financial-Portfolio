@@ -61,13 +61,19 @@ jobs:
       # on the live server they are needed, but in CI they kept compressing the tests' hypertables while the tests ran (thousands of
       # "compressing chunk ... failed" lines and lock waits in the job log), competing with the tests for the runner's 2 CPUs.
       # Switched off here only (ALTER SYSTEM needs a restart); the live database and the migrations are unchanged, and tests that compress explicitly still can.
-      - name: Test database without TimescaleDB background jobs
+      # CI speed (21 Dec 2026): the test database also skips waiting for the disk at every commit (fsync, synchronous_commit, full_page_writes off).
+      # A shard makes hundreds of thousands of commits (the own-embed test alone about 28,000), each waiting for a flush on the runner's cloud disk.
+      # Crash safety of a throwaway test database is not something any test checks; every query, transaction and constraint behaves the same.
+      # CI only: the live database and the migrations are unchanged.
+      - name: Test database without TimescaleDB background jobs or commit flushes
         working-directory: .
         run: |
-          docker exec "${{ job.services.postgres.id }}" psql -U finlit -d finlit_test -c "ALTER SYSTEM SET timescaledb.max_background_workers = 0"
+          docker exec "${{ job.services.postgres.id }}" psql -U finlit -d finlit_test -c "ALTER SYSTEM SET timescaledb.max_background_workers = 0" \
+            -c "ALTER SYSTEM SET fsync = off" -c "ALTER SYSTEM SET synchronous_commit = off" -c "ALTER SYSTEM SET full_page_writes = off"
           docker restart "${{ job.services.postgres.id }}"
           for i in $(seq 1 60); do docker exec "${{ job.services.postgres.id }}" pg_isready -U finlit -d finlit_test && break; sleep 1; done
-          docker exec "${{ job.services.postgres.id }}" psql -U finlit -d finlit_test -tAc "SHOW timescaledb.max_background_workers"
+          docker exec "${{ job.services.postgres.id }}" psql -U finlit -d finlit_test -tAc "SHOW timescaledb.max_background_workers" \
+            -c "SHOW fsync" -c "SHOW synchronous_commit" -c "SHOW full_page_writes"
       # --durations=30 lists the slowest tests in the log, so the next speed-up is chosen from measurements.
       # PYTEST_FILE_TIMINGS writes each file's seconds (tests/conftest.py); the artifact refreshes tests/ci_timings.json (scripts/ci_shards.py merge).
       - name: Backend tests (this shard's files)
