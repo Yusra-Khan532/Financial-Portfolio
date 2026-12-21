@@ -282,9 +282,10 @@ def test_a_question_for_a_meaning_stays_a_concept():
 
 def test_the_risk_patterns_stay_fast_on_long_runs_of_digits():
     import time
-    t = time.perf_counter()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t = time.thread_time()
     R.classify("beta " + "0" * 50_000 + " x")
-    assert time.perf_counter() - t < 1.0
+    assert time.thread_time() - t < 1.0
     assert "risk" in R.classify("beta of a 60 / 40 split") and "risk" in R.classify("volatility of 50 % in NIFBEES")
 
 

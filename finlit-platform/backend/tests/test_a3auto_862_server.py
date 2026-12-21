@@ -40,7 +40,12 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
     q = queue.queue()
     assert q and all(not queue.session_holds(r) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
     assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
-    assert all((r["queue"] == "odd" and r["rank"] > 143) or (r["queue"] == "even" and r["rank"] > 56) or r["queue"] == "auto" for r in q)
+    assert all((r["queue"] == "odd" and r["rank"] > 143) or r["queue"] == "auto" for r in q)
+    # 21 Dec 2026: every even rank is a hand writer's (data-even, A3-even-2 on FMCG, consumer services, media and durables, A12b's)
+    assert not [r for r in q if r["queue"] == "even"]
+    for rank in (86, 92, 96, 138, 142, 164, 182, 196, 214, 82, 108, 112, 154, 162, 172, 222, 146, 184, 194, 216, 218, 226, 132, 180, 198, 202, 212, 224):
+        row = next(r for r in queue.ranking() if r["rank"] == rank and r["queue"] == "even")
+        assert queue.session_holds(row) and row["doc_id"] not in {r["doc_id"] for r in q}
     assert [r for r in q if r["queue"] == "auto"] and all(r["rank"] >= 228 for r in q if r["queue"] == "auto")    # A3-extra, after the 227
     first = q[0]["doc_id"]
     assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
@@ -125,7 +130,7 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     r = await a.get("/api/admin/learn/deep-auto")
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
-    assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 56}
+    assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 226}
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 
@@ -168,3 +173,18 @@ def test_written_prose_keeps_the_quick_view_within_eight_to_twelve_minutes(frac)
     assert 8 <= auto.quick_minutes(AUTOS, doc) <= 12
     paras = [len(re.sub(r"<[^>]+>", " ", p).split()) for s in doc["sections"] for p in re.findall(r"<p>[\s\S]*?</p>", s["body_html"])]
     assert max(paras) <= 75                      # 70 words plus a handle's figure at most
+
+
+def test_a_sub_industry_whose_page_redirects_to_its_industry_is_never_queued_or_published():
+    """A14 and the coordinator (21 Dec 2026; tests/test_learn_890_deep_redirect.py): a single-child sub's page redirects to its industry, so
+    its report would sit unseen; the pipeline writes the industry's report instead."""
+    from finlit.learn import tree
+    subs = [d for d, n in tree.by_id().items() if n.get("canonical")]
+    assert subs
+    q = {r["doc_id"] for r in queue.queue()}
+    assert not q & set(subs)
+    ranked = {r["doc_id"] for r in queue.ranking()}
+    sub = next(d for d in subs if d in ranked and not queue.session_holds(next(r for r in queue.ranking() if r["doc_id"] == d)))
+    assert "redirects to its industry" in queue.why_not(sub)
+    assert queue.redirected(sub) == tree.by_id()[sub]["canonical"]
+    assert queue.redirected(AUTOS) is None

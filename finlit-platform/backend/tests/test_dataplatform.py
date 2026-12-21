@@ -378,8 +378,9 @@ async def test_switches_are_logged_and_undone_and_the_main_switch_respects_readi
 
 
 @pytest.mark.integration
-async def test_the_nightly_shadow_job_compares_every_stored_answer_and_counts_the_night(clean):
+async def test_the_nightly_shadow_job_compares_every_stored_answer_and_counts_the_night(clean, monkeypatch):
     s = _settings()
+    monkeypatch.setattr(dsrc, "SLICES", 1)                                              # one slice: every company in one night (for #899 the default is 4)
     await _modes(clean, dividends="shadow")
     for sym, amount in (("TCS", 24), ("INFY", 20), ("WIPRO", 1)):
         await _raw(clean, f"/dividend/{sym}", {}, {"data": [{"date": "2025-08-01", "amount": amount}]}, sym)
@@ -394,6 +395,41 @@ async def test_the_nightly_shadow_job_compares_every_stored_answer_and_counts_th
         n = await conn.fetchrow("SELECT compared, matched, failed, done FROM data_source_night WHERE dataset = 'dividends' AND source = 'night'")
     assert dict(n) == {"compared": 3, "matched": 1, "failed": 1, "done": True}
     assert (await dsrc.run_night(clean, s, max_minutes=5, pace=0))["compared"] == 0      # done for the night
+
+
+def test_the_slices_rotate_night_by_night_and_say_what_was_compared():
+    from datetime import date
+    assert [dsrc.slice_of(date(2026, 12, 21) + timedelta(days=i), 4) for i in range(6)] == [0, 1, 2, 3, 0, 1]
+    assert dsrc.slice_label({"slice": 2, "of": 4, "companies": 1450, "total": 5800}) == "slice 2 of 4, 1,450 companies"
+    assert dsrc.slice_label(None) is None
+
+
+@pytest.mark.integration
+async def test_a_night_compares_its_slice_only_and_the_slices_together_cover_every_company(clean, monkeypatch):
+    """For #899: a night was counted only when every company was compared, so the large datasets never finished one. Each night now compares one
+    of the disjoint slices (the first byte of md5 of the company), rotating, so the slices together cover every company; the Console says which."""
+    import hashlib
+    s = _settings()
+    monkeypatch.setattr(dsrc, "SLICES", 2)
+    async with clean.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", dsrc.META_SLICES)    # a label kept by an earlier test the same night
+    await _modes(clean, dividends="shadow")
+    syms = ["TCS", "INFY", "WIPRO", "HCLTECH", "TECHM", "LTIM"]
+    for sym in syms:
+        await _raw(clean, f"/dividend/{sym}", {}, {"data": [{"date": "2025-08-01", "amount": 24}]}, sym)
+    pf = Provider({}, default=(200, {"data": [{"date": "2025-08-01", "amount": 24}]}))
+    dp.PLATFORM_INNER["transport"] = pf.transport
+    k = dsrc.slice_of(dsrc.night_of(), 2)
+    mine = sorted(x for x in syms if hashlib.md5(x.encode()).digest()[0] % 2 == k)
+    other = sorted(x for x in syms if x not in mine)
+    assert sorted(mine + other) == sorted(syms)                                          # two nights cover every company, none twice
+    res = await dsrc.run_night(clean, s, max_minutes=5, pace=0)
+    assert (res["compared"], res["status"]) == (len(mine), "done")
+    assert sorted(r.url.path.rsplit("/", 1)[-1] for r in pf.seen) == mine
+    async with clean.pool.acquire() as conn:
+        ready = {x["dataset"]: x for x in await dsrc.readiness(conn)}
+    assert ready["dividends"]["lastSlice"] == f"slice {k + 1} of 2, {len(mine)} companies"
+    assert ready["dividends"]["nights"][0]["slice"] == ready["dividends"]["lastSlice"]
 
 
 @pytest.mark.integration

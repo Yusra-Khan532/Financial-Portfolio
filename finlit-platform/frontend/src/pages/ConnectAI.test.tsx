@@ -3,7 +3,10 @@
 // the limits and the disclaimer are there, and the page promises nothing it cannot keep (no advice words, no pretence of OAuth).
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+// 21 Dec 2026 (the owner): the page is for administrators only; everyone else gets "page not found"
+const auth = vi.hoisted(() => ({ ready: true, isAdmin: true }));
+vi.mock("../lib/auth", () => ({ useAuth: () => auth }));
 import { ConnectAIPage } from "./ConnectAI";
 import { MCP_DISCLAIMER, MCP_LIMITS, MCP_TOOLS, claudeCodeCommand, cursorConfig, mcpEndpoint } from "../lib/mcpTools";
 import { HEADER_MENUS } from "../lib/nav";
@@ -76,8 +79,26 @@ describe("Connect AI assistants page", () => {
     expect(within(section).getAllByText(/Using the FinLit tools/).length).toBe(1);
   });
 
-  it("is linked from the More menu", () => {
-    const item = HEADER_MENUS.find((m) => m.id === "more")!.cols.flat().flatMap((g) => g.items).find((i) => i.to === "/mcp");
-    expect(item?.label).toBe("Connect AI assistants");
+  it("is off the menus while it is for administrators only (21 Dec 2026)", () => {
+    const item = HEADER_MENUS.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).find((i) => i.to === "/mcp");
+    expect(item).toBeUndefined();
+  });
+
+  it("says it is for administrators only, and shows a visitor or a member the not-found page", () => {
+    const { container, unmount } = show();
+    expect(container.textContent).toContain("Administrators only.");
+    unmount();
+    auth.isAdmin = false;
+    try {
+      const v = show();
+      expect(v.container.textContent).not.toContain("Connect AI assistants");
+      expect(v.container.textContent).not.toContain("/mcp");
+      expect(v.container.querySelector(".ca-code")).toBeNull();
+    } finally { auth.isAdmin = true; }
+  });
+
+  it("shows nothing until the sign-in check has answered", () => {
+    auth.ready = false;
+    try { expect(show().container.textContent).toBe(""); } finally { auth.ready = true; }
   });
 });

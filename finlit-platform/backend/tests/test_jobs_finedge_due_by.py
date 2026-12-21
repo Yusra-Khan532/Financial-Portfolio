@@ -40,7 +40,8 @@ def test_the_live_capture_and_export_hold_until_finedge_ends():
     jobs = {j.name: j for j in build_jobs()}
     assert FINEDGE_ENDS == "2026-12-26T23:59:59+05:30"
     assert jobs["finedge-capture"].due_by == FINEDGE_ENDS and jobs["finedge-export"].due_by == FINEDGE_ENDS
-    assert sum(1 for j in jobs.values() if j.due_by) == 2
+    assert jobs["data-shadow"].due_by == FINEDGE_ENDS                                     # its four clean nights before FinEdge ends
+    assert sum(1 for j in jobs.values() if j.due_by) == 3
 
 
 async def _night_with_a_late_run_alone_job(now):

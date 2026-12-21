@@ -146,7 +146,8 @@ def test_for_doc_builds_each_chart_on_its_section():
     assert [c["id"] for c in got["by_section"]["quarter"]] == ["quarters"]
     assert [c["id"] for c in got["by_section"]["profit"]] == ["margins"]
     assert got["by_section"]["peer"][0]["x"] == ["Ultracemco Ltd", "Acc Ltd"]
-    assert "val" not in got["by_section"] and not got["notes"]          # cement has no NSE index of its own companies: no chart, nothing to explain
+    assert "val" not in got["by_section"] and "val" not in got["notes"]  # cement has no NSE index of its own companies: no chart, nothing to explain
+    assert set(got["notes"]) <= {"bs"}                                   # only the KPI trend may explain itself (its filings not read here)
 
 
 def test_for_doc_is_empty_for_a_doc_without_a_deep_report():
