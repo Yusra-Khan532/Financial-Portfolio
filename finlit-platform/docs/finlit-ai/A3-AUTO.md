@@ -125,6 +125,20 @@ Weekly, in the quiet hours:
 - A per-doc "questions answered" score on the panel and on the scorecard's coverage row; the weekly change posted on task #862. When the
   standard changes, the A3 sessions are told through the coordinator, so their reports gain the new aspects too.
 
+### The measure, built (21 Dec 2026)
+`learn/autowrite/coverage.py` scores every deep report Learn serves: the standard's questions for each applicable aspect (task #871's
+`aspect_meta.META`), answered when the aspect is covered with its evidence (the audit's own rule), and the question bank (596) counted by
+bucket. Each gap is a fact (the fact builder adds it), a rewrite (the writer's text was held or not written) or unaccounted (the audit
+already fails it). The Console panel shows the totals (`coverage`, kept an hour); `scripts/deep_coverage.py --out ... [--before ...]` is
+the weekly run, whose lines are posted on task #862.
+
+First run, 21 Dec 2026, 205 deep reports: 14,314 of 19,142 of the standard's questions answered (74.8%); every gap (2,414) is a fact, none a
+rewrite or unaccounted. The facts most often missing: insider and SAST trades (205 reports), ESG disclosures (192), working capital and
+cash conversion (173), energy, labour and logistics (157), organised against unorganised (153), government schemes (144), unit economics
+(143), capital spending (140), currency and interest rates (128), taxes and duties (127). Bank buckets no aspect answers: ALT 18, BND 24,
+CTY 35, EST 20, ETF 17, TRD 23 (bonds, countries, real estate, ETFs, trading and alternatives: not industry topics, so no new aspect is
+proposed for them).
+
 ## When it runs: the Sunday pass (the owner, 20 Dec 2026, 12:40 UTC)
 "Server jobs can build for Sunday. On Sunday our market is closed, so other things are closed too. Not much use of the services, the server is
 fairly free. So the job can be done there to update the documents, deep reports."
