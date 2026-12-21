@@ -7,8 +7,8 @@
 Never a doc a session is writing: the A3 sessions hold the odd ranks up to SESSION_RANKS["odd"] and the even ranks up to SESSION_RANKS["even"]
 (20 Dec 2026, 13:10 UTC: odd to 143, even to 56; HANDOVER and task #796; 21 Dec 2026, 06:00 UTC: even to 78, data-even taking ranks 58-72 and the spares 74-78; 21 Dec 2026, 07:30 UTC: every even rank to 226, the last, split between
 data-even and A3-even-2, with A12b's, so the pipeline writes no even rank unless the coordinator frees one; 21 Dec 2026, 12:00 UTC: odd 145-195 A3-odd and 197-225 A3-odd-2 but 219,
-named in SESSION_HOLDS; 21 Dec 2026, 22:05 UTC: the A3-extra ranks 246-263 of queue "auto" data-even's, also in SESSION_HOLDS), and any doc
-with a deep report on main. When a session takes more ranks, the
+named in SESSION_HOLDS; 21 Dec 2026, 22:08 UTC: the A3-extra ranks of queue "auto" too, 228-245 A3-even-2, 246-263 data-even, 264-273 A3-odd-2
+and 274-282 A12b, also in SESSION_HOLDS), and any doc with a deep report on main. When a session takes more ranks, the
 coordinator moves these numbers in a pull request. Rewrites (a C1 flag, a C2 line) come after the new docs, and only of docs the pipeline itself
 published: a session's report is rewritten by its session.
 """
@@ -25,8 +25,9 @@ from .. import pack, tree
 RANKING = Path(__file__).resolve().parents[1] / "data" / "a3_ranking.json"
 SESSION_RANKS = {"odd": 143, "even": 226}
 # ranks a named session holds above SESSION_RANKS (the coordinator, 21 Dec 2026, 12:00 UTC): (session, queue, first, last, ranks left to the pipeline)
-# 21 Dec 2026, 22:05 UTC (the coordinator): A3-extra ranks 246-263 (queue "auto") are hand-written by data-even, so the pipeline skips them
-SESSION_HOLDS = (("A3-odd", "odd", 145, 195, ()), ("A3-odd-2", "odd", 197, 225, (219,)), ("data-even", "auto", 246, 263, ()))
+# 21 Dec 2026, 22:08 UTC (the coordinator): every A3-extra rank (queue "auto", 228-282) is hand-written by a named session, so the pipeline skips them
+SESSION_HOLDS = (("A3-odd", "odd", 145, 195, ()), ("A3-odd-2", "odd", 197, 225, (219,)),
+                 ("A3-even-2", "auto", 228, 245, ()), ("data-even", "auto", 246, 263, ()), ("A3-odd-2", "auto", 264, 273, ()), ("A12b", "auto", 274, 282, ()))
 
 
 def holder(row: Dict[str, Any], ranks: Dict[str, int] = SESSION_RANKS, holds=SESSION_HOLDS) -> Optional[str]:
@@ -46,16 +47,17 @@ def ranking() -> List[Dict[str, Any]]:
             for r in json.loads(RANKING.read_text(encoding="utf-8"))["rows"]]
 
 
-def session_holds(row: Dict[str, Any], ranks: Dict[str, int] = SESSION_RANKS) -> bool:
-    return holder(row, ranks) is not None
+def session_holds(row: Dict[str, Any], ranks: Dict[str, int] = SESSION_RANKS, holds=SESSION_HOLDS) -> bool:
+    return holder(row, ranks, holds) is not None
 
 
 def queue(published: Iterable[str] = (), recent: Iterable[str] = (), rows: Optional[List[Dict[str, Any]]] = None,
-          ranks: Dict[str, int] = SESSION_RANKS, deep: Optional[Iterable[str]] = None) -> List[Dict[str, Any]]:
-    """The docs the pipeline may write next, in rank order, each with why it is in the queue ("new")."""
+          ranks: Dict[str, int] = SESSION_RANKS, deep: Optional[Iterable[str]] = None, holds=SESSION_HOLDS) -> List[Dict[str, Any]]:
+    """The docs the pipeline may write next, in rank order, each with why it is in the queue ("new"). Empty while every rank is a session's
+    (21 Dec 2026, 22:08 UTC: the A3-extra ranks too); `holds` lets a test ask the queue in a fixed state."""
     rows = ranking() if rows is None else rows
     skip: Set[str] = set(deep if deep is not None else pack.deep_ids()) | set(published) | set(recent)
-    return [dict(r, why="new") for r in rows if r["doc_id"] not in skip and r["status"] != "deep" and not session_holds(r, ranks)
+    return [dict(r, why="new") for r in rows if r["doc_id"] not in skip and r["status"] != "deep" and not session_holds(r, ranks, holds)
             and not redirected(r["doc_id"])]
 
 
