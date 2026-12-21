@@ -87,9 +87,11 @@ async def test_other_methods_are_untouched():
     assert (await site.get("/api/health")).json()["status"] == "up"
 
 
-async def test_the_real_app_answers_head_on_the_addresses_the_directory_checked():
+async def test_the_real_app_answers_head_on_the_addresses_the_directory_checked(monkeypatch):
+    # 21 Dec 2026: the MCP discovery file answers administrators only (finlit/mcp/server.py admin_allowed), so the check sends the admin key
+    monkeypatch.setenv("MCP_ADMIN_TOKEN", "t" * 32)
     app = create_app(Settings(environment="development"))
-    site = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://localhost")
+    site = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://localhost", headers={"authorization": "Bearer " + "t" * 32})
     for path in ("/api/ping", "/.well-known/mcp.json"):   # (/api/health reads the app's data store, which this test app does not start)
         get, head = await site.get(path), await site.head(path)
         assert get.status_code == 200, path
