@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-I-chemicals--chemicals-petrochemicals",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "hpl",
@@ -335,7 +335,7 @@
     "value": 4329.8,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141496",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/141496",
     "page": 3,
     "quote": "Operating income 4269.1 4329.8"
    },
@@ -348,7 +348,7 @@
     "value": 341.6,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141496",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/141496",
     "page": 3,
     "quote": "PAT 446.4 341.6"
    },
@@ -361,7 +361,7 @@
     "value": 382200,
     "unit": "tonnes a year",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141496",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/141496",
     "page": 2,
     "quote": "with a production capacity of 3,82,200 metric tonnes per annum (MTPA) and sales of 3,47,582 MT in FY2025"
    },
@@ -374,7 +374,7 @@
     "value": 347582,
     "unit": "tonnes",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141496",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/141496",
     "page": 2,
     "quote": "with a production capacity of 3,82,200 metric tonnes per annum (MTPA) and sales of 3,47,582 MT in FY2025"
    },
@@ -387,7 +387,7 @@
     "value": 73.7,
     "unit": "megawatts",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141496",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/141496",
     "page": 3,
     "quote": "generation power plants with a capacity to generate 73.7 MW units per annum."
    },
