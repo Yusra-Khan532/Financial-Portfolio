@@ -1324,6 +1324,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.connections", fromlist=["router"]).router)   # /api/connections: the connection map (task #811, D4)
     app.include_router(__import__("finlit.ai_modes", fromlist=["admin"]).admin)   # /api/admin/ai-modes: outside / local / off per AI feature (task #794, F2)
     app.include_router(__import__("finlit.ai.costlog", fromlist=["router"]).router)   # /api/admin/ai-costs: what the background AI features cost (12 Dec 2026)
+    app.include_router(__import__("finlit.ask.filingpage", fromlist=["router"]).router)   # task #840 (D7): GET /api/filings/{id}/{page}, a filing page from an answer's figure
     app.include_router(__import__("finlit.ask.opencards", fromlist=["router"]).router)   # task #827 (FinLit AI E1): POST /api/ask/card, answer cards for visitors and the Free plan
     app.include_router(__import__("finlit.ask.api", fromlist=["router"]).router)   # /api/ask: Ask FinLit AI, answered from FinLit's data (before the site-backend catch-all)   # POST /api/portfolio/page: the new Equity portfolio page figures (names only)
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
