@@ -245,14 +245,14 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 308,
-  "companies_100cr_plus": 187,
-  "total_value_cr": 1644525,
-  "total_value_text": "16,44,525",
+  "companies": 307,
+  "companies_100cr_plus": 186,
+  "total_value_cr": 1644124,
+  "total_value_text": "16,44,124",
   "top5_share_pct": 56.8,
   "top10_share_pct": 70.0,
-  "total_value_cr_with_overlap": 1645522,
-  "total_value_text_with_overlap": "16,45,522",
+  "total_value_cr_with_overlap": 1645121,
+  "total_value_text_with_overlap": "16,45,121",
   "overlap": [
    {
     "leave_out": "BUTTERFLY",
@@ -264,11 +264,11 @@
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 24.3,
   "median_pb": 2.9,
-  "median_roe": 11.5,
-  "median_roce": 15.5,
-  "median_operating_margin": 8.7,
-  "median_sales_cagr": 17.0,
-  "median_profit_cagr": 20.9,
+  "median_roe": 11.7,
+  "median_roce": 15.6,
+  "median_operating_margin": 8.6,
+  "median_sales_cagr": 17.1,
+  "median_profit_cagr": 21.0,
   "median_return_1y": -7.7,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
@@ -278,7 +278,7 @@
   "fell_1y": 94,
   "with_return_1y": 155,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 166,
+  "with_pe": 165,
   "pe_stored_differs": [
    {
     "symbol": "DIXON",
@@ -403,7 +403,7 @@
   ],
   "split": {
    "by": "NSE's basic industry (FinLit's classification table)",
-   "total": 308,
+   "total": 307,
    "rows": [
     {
      "label": "Gems, Jewellery And Watches",
@@ -768,9 +768,9 @@
     },
     {
      "label": "Plastic Products - Consumer",
-     "companies": 14,
-     "value_cr": 16253,
-     "value_text": "16,253",
+     "companies": 13,
+     "value_cr": 15852,
+     "value_text": "15,852",
      "share_of_value_pct": 1.0,
      "median_pe_ttm": 64.1,
      "with_pe_ttm": 2,
@@ -779,7 +779,6 @@
       "VIPIND",
       "NILKAMAL",
       "544670",
-      "WIMPLAST",
       "ESFL",
       "544812",
       "PILITA",
@@ -986,7 +985,16 @@
   },
   "quarter_profit_grew": 19,
   "quarter_profit_fell": 3,
-  "quarter_in_loss": 2
+  "quarter_in_loss": 2,
+  "no_longer_listed": [
+   {
+    "symbol": "WIMPLAST",
+    "into": "",
+    "why": "Wim Plast has not traded since 8 Jun 2026, its last close (₹334.15) in FinLit's prices; FinLit's stored history ends that day and its stored results stop at Oct-Dec 2025. The cause is not known here (the exchange archive refuses automated reads), so no merger or delisting is named; the provider's list still carries it, so FinLit's not-trading rule (#789) does not yet catch it.",
+    "source": "FinLit's own price store: /api/stocks/WIMPLAST (last close 2026-06-08, quote asOf empty) and /api/stocks/WIMPLAST/price-1Y (read 21 Dec 2026): https://finlitventures.com/api/stocks/WIMPLAST; found by A3-odd-2"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
  },
  "companies": [
   {
@@ -5377,39 +5385,6 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
-  },
-  {
-   "symbol": "WIMPLAST",
-   "isin": null,
-   "name": "Wim Plast Ltd",
-   "market_cap": 401.09,
-   "pe": 6.69,
-   "pb": 0.73,
-   "roe": 10.84,
-   "roce": 14.11,
-   "dividend_yield": 2.99,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 2.7,
-   "profit_cagr": 4.92,
-   "operating_margin": 20.29,
-   "return_1y": null,
-   "ret_3m": null,
-   "ret_6m": null,
-   "pct_from_high": 13.27,
-   "sector": "Consumer Durables",
-   "market_cap_text": "401",
-   "cls_macro": "Consumer Discretionary",
-   "cls_sector": "Consumer Durables",
-   "nse_sector": "Consumer Discretionary",
-   "cls_industry": "Consumer Durables",
-   "nse_industry": "Consumer Durables",
-   "basic_industry": "Plastic Products - Consumer",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,

@@ -51,10 +51,10 @@
     "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
    }
   ],
-  "companies": 1496,
-  "companies_100cr_plus": 845,
-  "total_value_cr": 8607779,
-  "total_value_text": "86,07,779",
+  "companies": 1495,
+  "companies_100cr_plus": 844,
+  "total_value_cr": 8607377,
+  "total_value_text": "86,07,377",
   "top5_share_pct": 22.7,
   "top10_share_pct": 35.5,
   "median_pe": 23.8,
@@ -63,7 +63,7 @@
   "median_roce": 13.4,
   "median_operating_margin": 9.4,
   "median_sales_cagr": 17.1,
-  "median_profit_cagr": 21.5,
+  "median_profit_cagr": 21.6,
   "median_return_1y": -7.8,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
@@ -73,7 +73,7 @@
   "fell_1y": 414,
   "with_return_1y": 706,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 727,
+  "with_pe": 726,
   "pe_stored_differs": [
    {
     "symbol": "BAJAJ-AUTO",
@@ -426,7 +426,7 @@
   ],
   "split": {
    "by": "NSE's sector (FinLit's classification table)",
-   "total": 1496,
+   "total": 1495,
    "rows": [
     {
      "label": "Automobile and Auto Components",
@@ -938,9 +938,9 @@
     },
     {
      "label": "Consumer Durables",
-     "companies": 307,
-     "value_cr": 1644531,
-     "value_text": "16,44,531",
+     "companies": 306,
+     "value_cr": 1644130,
+     "value_text": "16,44,130",
      "share_of_value_pct": 19.1,
      "median_pe_ttm": 40.4,
      "with_pe_ttm": 35,
@@ -1070,7 +1070,6 @@
       "KDGREEN",
       "PRIORITY",
       "ELIN",
-      "WIMPLAST",
       "FOCUS",
       "KKJEWELS",
       "NITYAS",
@@ -2060,8 +2059,8 @@
   "quarter_profit_grew": 19,
   "quarter_profit_fell": 4,
   "quarter_in_loss": 1,
-  "total_value_cr_with_overlap": 8610060,
-  "total_value_text_with_overlap": "86,10,060",
+  "total_value_cr_with_overlap": 8609659,
+  "total_value_text_with_overlap": "86,09,659",
   "overlap": [
    {
     "leave_out": "BUTTERFLY",
@@ -2094,7 +2093,16 @@
     "source": "CRISIL's rationale on Music Broadcast of 3 Jul 2025 ('linkages with the parent, Jagran Prakashan Ltd'): https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/MusicBroadcastLimited_July%2003_%202025_RR_371462.html (read 20 Dec 2026); FinLit shareholding data (promoter 74.05%, Sep 2026); found by A3 batch 7 (task #855)"
    }
   ],
-  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total."
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "no_longer_listed": [
+   {
+    "symbol": "WIMPLAST",
+    "into": "",
+    "why": "Wim Plast has not traded since 8 Jun 2026, its last close (₹334.15) in FinLit's prices; FinLit's stored history ends that day and its stored results stop at Oct-Dec 2025. The cause is not known here (the exchange archive refuses automated reads), so no merger or delisting is named; the provider's list still carries it, so FinLit's not-trading rule (#789) does not yet catch it.",
+    "source": "FinLit's own price store: /api/stocks/WIMPLAST (last close 2026-06-08, quote asOf empty) and /api/stocks/WIMPLAST/price-1Y (read 21 Dec 2026): https://finlitventures.com/api/stocks/WIMPLAST; found by A3-odd-2"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
  },
  "companies": [
   {
@@ -19872,39 +19880,6 @@
    "cls_industry": "Textiles & Apparels",
    "nse_industry": null,
    "basic_industry": "Other Textile Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
-  },
-  {
-   "symbol": "WIMPLAST",
-   "isin": null,
-   "name": "Wim Plast Ltd",
-   "market_cap": 401.09,
-   "pe": 6.69,
-   "pb": 0.73,
-   "roe": 10.84,
-   "roce": 14.11,
-   "dividend_yield": 2.99,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 2.7,
-   "profit_cagr": 4.92,
-   "operating_margin": 20.29,
-   "return_1y": null,
-   "ret_3m": null,
-   "ret_6m": null,
-   "pct_from_high": 13.27,
-   "sector": "Consumer Durables",
-   "market_cap_text": "401",
-   "cls_macro": "Consumer Discretionary",
-   "cls_sector": "Consumer Durables",
-   "nse_sector": null,
-   "cls_industry": "Consumer Durables",
-   "nse_industry": null,
-   "basic_industry": "Plastic Products - Consumer",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,

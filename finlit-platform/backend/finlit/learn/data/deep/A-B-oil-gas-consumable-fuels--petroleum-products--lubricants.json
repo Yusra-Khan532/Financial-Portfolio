@@ -1,0 +1,559 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--petroleum-products--lubricants",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/petroleum-products/lubricants",
+ "title": "Lubricants",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's ten listed lubricant companies and the large unlisted makers earn from engine and industrial oils: Castrol India's half of the value, the Jul–Sep 2026 results, base oil, crude and the rupee, and margins that moved in opposite directions.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--petroleum-products--lubricants.json",
+ "type": "full",
+ "questions": [
+  "Why did Castrol India's profit fall 22.6% in Jul–Sep 2026 when its revenue rose 27.3%?",
+  "How big is India's lubricant market, and is it growing?",
+  "Which large lubricant makers are not listed, and how big are they?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Lubricant companies make and market the oils and greases"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The chain runs from crude oil to base oil at a refinery"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the 10 companies in FinLit's data of 21 Dec 2026 are worth ₹35,900 Cr together"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "No official figure in FinLit's data gives the organised share"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "rose 11.7% to 8.51 million tonnes in October 2026"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "counts India's lubricant consumption at 5.0 million tonnes in FY26"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Valvoline Cummins meets 55-60% of its base oil needs through imports (ICRA)"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Castrol's own revenue peaked in Apr–Jun 2026"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Savita Oil's yearly margin fell from 12.2% in FY22 to 4.2% in FY25"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit holds no installed blending or base oil capacity, or its use, for the listed lubricant companies; India's finished lubricant production from PPAC is shown under demand instead, and capacity waits for the companies' filings (task #763)."
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Brent averaged USD 124.77 a barrel in October 2026"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's data does not split the lubricant companies' costs into power, staff, freight and packaging; it waits for the expense lines from filings (task #763)."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Castrol's yearly margin barely moved across five years"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Castrol's revenue from operations was ₹1,735 Cr"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "₹14.94 per litre sold"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Castrol India's yearly operating margin held between 23.3% and 25.4%"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements, receivable days or inventory days for the lubricant companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings."
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow lines or capital spending figures for the lubricant companies, so what they spend on new capacity is not shown; it waits for cash-flow data from filings."
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The median debt-to-equity across the companies worth ₹100 Cr or more is 0.0"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they earned revenue of ₹9,071 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Castrol India's operating margin was 23.7% in Jul–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at 5 of the 6 companies year on year"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "It said its Jan–Sep 2026 profit was still 8.6% higher"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Castrol India earns a return on equity of 53.0%"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Panama Petrochem more than doubled its revenue to ₹1,722 Cr"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so its share of their revenue fell"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no dated merger, demerger, acquisition or listing in the Lubricants sub-industry in the period covered; it waits for the exchanges' corporate-action filings."
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "its promoter, BP, held 51.00%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "earned operating income of ₹2,354.4 Cr and profit after tax of ₹200.8 Cr in FY25"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "a central excise duty on diesel of ₹7.80 a litre, effective 26 Mar 2026"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no central government scheme aimed at lubricants or base oil; it waits for scheme data from the ministries and the Budget."
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Crude oil carries a basic customs duty of ₹1 a tonne plus ₹50 a tonne"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Brent rose from USD 64.75 a barrel in October 2025 to USD 124.77 in October 2026"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the rupee weakened to 95.51 to the dollar in October 2026"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Castrol India trades at 18.7 times its last four quarters' profit"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more with a one-year return rose"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions raised their holding of Castrol India by 0.14 points"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "engines that need oil changed less often and smaller sumps"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; their disclosures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Most exposed per the data: Castrol, whose profit fell 22.6%"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "Castrol India reports its Oct–Dec quarter and full year in February 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "the nearest per-litre figure is Valvoline Cummins' operating profit of ₹14.94 per litre in FY25"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is one of the sub-industries of FinLit's Petroleum Products industry"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no split of the sub-industry's sales between automotive and industrial oils, or between lubricants, base oils and speciality oils, from filings or official data; it waits for segment figures from filings."
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Valvoline Cummins reaches customers through around 450 distributors"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions, energy, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of volumes, gross margins and realisations for five quarters cannot be shown; the measures FinLit holds are in the balance-sheet table."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "the six with full results"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 10 listed companies, all with full snapshots; there are no companies beyond the top 15 to name."
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed lubricant companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,900</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; Castrol India is <span class=\"lv\" data-lv=\"c:CASTROLIND:share_of_value_pct:1\">52.6</span>% of that, and the six with full results earned revenue of ₹9,071 Cr in Jul–Sep 2026, up 57.8% on a year earlier.",
+   "body_html": "<ul><li><b>One brand owner leads by value.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies of the Lubricants sub-industry are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,900</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a> alone is worth ₹<span class=\"lv\" data-lv=\"c:CASTROLIND:market_cap:0g\">18,893</span> Cr, <span class=\"lv\" data-lv=\"c:CASTROLIND:share_of_value_pct:1\">52.6</span>% of the total, and the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">92.0</span>%.</li><li><b>Revenue jumped in Jul–Sep 2026.</b> The six companies with five quarters of results earned revenue of ₹9,071 Cr, 57.8% more than in Jul–Sep 2025, and net profit attributable to shareholders of ₹971 Cr, up 100.7%; on the quarter before (Apr–Jun 2026) profit fell 27.4%.</li><li><b>Castrol went the other way.</b> Castrol India's revenue rose 27.3% to ₹1,735 Cr in Jul–Sep 2026 but its profit fell 22.6% to ₹176 Cr and its operating margin narrowed to 15.1% from 23.7%; the company named raw material costs and the rupee (results of 24 Oct 2026).</li><li><b>Three companies' margins widened.</b> Savita Oil's operating margin was 17.1% in Jul–Sep 2026 against 4.8% a year earlier, Panama Petrochem's 17.2% against 8.9% and Gandhar's 15.6% against 6.2%.</li><li><b>Demand: diesel up, lubricants down.</b> India used 5.0 million tonnes of lubricants in FY26 and made 1.5 million tonnes (PPAC); lubes and greases use fell 10.5% in Apr–Oct 2026 to 2,504 thousand tonnes, while diesel use rose 11.7% in October 2026.</li><li><b>Costs moved hard.</b> Brent crude averaged USD 124.77 a barrel in October 2026 against USD 64.75 a year earlier, and the rupee was 95.51 to the dollar, against 88.31 on average in FY26 (PPAC).</li><li><b>Shares mostly rose.</b> Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">8</span> companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">6</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; their median move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+58.1</span>%, and the median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">6</span> with four profitable quarters is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">8.2</span> times.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 285
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed lubricant companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,900</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and Castrol India is <span class=\"lv\" data-lv=\"c:CASTROLIND:share_of_value_pct:1\">52.6</span>% of that; India used 5.0 million tonnes of lubricants in FY26 and made 1.5 million tonnes.",
+   "body_html": "<p>Lubricant companies make and market the oils and greases that keep engines, gearboxes and machines running. A finished lubricant is mostly base oil, a refined oil made from crude, blended with additives that give it the properties an engine maker asks for. The team's notes describe Castrol India as selling engine oils for cars, bikes, trucks and tractors through workshops and shops, and industrial oils to factories. Its customers are therefore vehicle owners, the mechanics and garages who choose an oil for them, vehicle and machine makers who fill engines at the factory, and industrial buyers. FinLit's data does not describe the other companies' products; their figures show businesses with lower margins than Castrol's, and the snapshots describe each by what its figures show.</p><p><b>Value chain.</b> The chain runs from crude oil to base oil at a refinery, at home or abroad, then to the blender, which adds additives and packs the lubricant, and on through distributors and retailers to the garage, the fleet owner or the factory. Base oil is the main cost and follows crude and the rupee, the team's notes say. Valvoline Cummins, an unlisted maker, meets 55-60% of its base oil needs through imports, ICRA wrote on 28 Apr 2026, and sells through around 450 distributors and 55,000-60,000 retailers. The oil marketing companies, Indian Oil (Servo), HPCL and BPCL, sell lubricants as divisions inside their own results, which belong to the Refineries &amp; Marketing sub-industry, not to this one (see the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing\">Refineries &amp; Marketing report</a>).</p><p><b>Where this sub-industry sits.</b> Lubricants, with 10 listed companies in FinLit's data of 21 Dec 2026, is one of the sub-industries of FinLit's Petroleum Products industry, beside Refineries &amp; Marketing. Its <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,900</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, are the companies NSE classifies as lubricant makers; the refiners that make most of India's fuel sit in the other sub-industry. The <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/petroleum-products\">Petroleum Products industry report</a> covers the industry as a whole, with its refining and fuel retail; this report goes deeper into lubricants alone: the brand owners and the other companies, their margins, costs and balance sheets, and does not repeat that report.</p><p><b>Shape.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,900</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">8</span> are worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a>, majority owned by BP, is worth ₹<span class=\"lv\" data-lv=\"c:CASTROLIND:market_cap:0g\">18,893</span> Cr, <span class=\"lv\" data-lv=\"c:CASTROLIND:share_of_value_pct:1\">52.6</span>% of the total. <a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a> follows at ₹<span class=\"lv\" data-lv=\"c:GULFOILLUB:market_cap:0g\">5,414</span> Cr (<span class=\"lv\" data-lv=\"c:GULFOILLUB:share_of_value_pct:1\">15.1</span>%), then <a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a> at ₹<span class=\"lv\" data-lv=\"c:SOTL:market_cap:0g\">3,681</span> Cr, <a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a> at ₹<span class=\"lv\" data-lv=\"c:PANAMAPET:market_cap:0g\">2,677</span> Cr, <a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a> at ₹<span class=\"lv\" data-lv=\"c:GANDHAR:market_cap:0g\">2,377</span> Cr and <a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a> at ₹<span class=\"lv\" data-lv=\"c:VEEDOL:market_cap:0g\">2,287</span> Cr. Four small companies, GP Petroleums, Arabian Petroleum, Greenhitech Ventures and Sundrex Oil, make up the rest. Every median and count in this report is across the companies worth ₹100 Cr or more, each median over those with the figure, and no sum leaves a company out: no company here is inside another's results on FinLit's overlap list.</p><p><b>Concentration.</b> The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">92.0</span>% of the value and the ten <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%. By revenue the picture is flatter: in Jul–Sep 2026 Gandhar's ₹1,847 Cr was the largest, ahead of Castrol's ₹1,735 Cr, Panama's ₹1,722 Cr and Savita's ₹1,709 Cr. The market values Castrol's branded, high-margin sales far above the lower-margin sales of companies of similar size.</p><p><b>Parts and their weights.</b> NSE places all ten in one basic industry, so there is no official split below this sub-industry: the 10 companies in FinLit's data of 21 Dec 2026 are worth ₹35,900 Cr together, and the useful split is between the two brand-led lubricant marketers (Castrol and Gulf Oil, together worth more than two thirds of the value) and the other eight companies, which on FinLit's figures earn thinner margins. The table below gives every company's weight.</p><p><b>Organised and unorganised.</b> No official figure in FinLit's data gives the organised share of India's lubricant market of 5.0 million tonnes (FY26). ICRA described the industry on 28 Apr 2026 as a few large players, including the oil marketing companies, other relatively large players and a number of unorganised players, which limits pricing. The listed companies are only part of the market: the oil companies' brands and foreign-owned makers such as Valvoline Cummins, Shell and others sell beside them; Valvoline Cummins alone had operating income of ₹2,354.4 Cr in FY25.</p><p><b>Operating environment.</b> The year to December 2026 brought a steep rise in crude, a weaker rupee and busy trucks. Brent averaged USD 124.77 a barrel in October 2026, almost double the USD 64.75 of October 2025, and India's lubes and greases consumption was 10.5% lower in Apr–Oct 2026 than a year earlier. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">8</span> companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">6</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+58.1</span>%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Every listed company of the sub-industry by market value, 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Companies</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:market_cap:0g\">18,893</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:share_of_value_pct:1\">52.6</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:market_cap:0g\">5,414</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:share_of_value_pct:1\">15.1</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:market_cap:0g\">3,681</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:share_of_value_pct:1\">10.3</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:market_cap:0g\">2,677</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:share_of_value_pct:1\">7.5</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:market_cap:0g\">2,377</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:share_of_value_pct:1\">6.6</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:market_cap:0g\">2,287</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:share_of_value_pct:1\">6.4</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFPETRO\">GP Petroleums</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:market_cap:0g\">317</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:share_of_value_pct:1\">0.9</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARABIAN\">Arabian Petroleum</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:market_cap:0g\">170</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:share_of_value_pct:1\">0.5</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544163\">Greenhitech Ventures</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:market_cap:0g\">42</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:share_of_value_pct:1\">0.1</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOCL\">Sundrex Oil Company</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOCL:market_cap:0g\">42</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOCL:share_of_value_pct:1\">0.1</span></td></tr><tr><td><b>Total</b></td><td class=\"kd-r\"><b>10</b></td><td class=\"kd-r\"><b>35,900</b></td><td class=\"kd-r\"><b>100.0</b></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">10</span></td><td>21 Dec 2026</td><td>FinLit's classification table, NSE basic industry Lubricants</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,900</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>listed only; Castrol India <span class=\"lv\" data-lv=\"c:CASTROLIND:share_of_value_pct:1\">52.6</span>%</td></tr><tr><td>Lubricant consumption, India</td><td class=\"kd-r\">5.0 million t</td><td>FY26</td><td>4.6 million t in FY25 (PPAC)</td></tr><tr><td>Lubricant production, India</td><td class=\"kd-r\">1.5 million t</td><td>FY26</td><td>1.3 million t in FY25 (PPAC)</td></tr><tr><td>Lubes and greases use</td><td class=\"kd-r\">2,504 thousand t</td><td>Apr–Oct 2026</td><td>−10.5% on Apr–Oct 2025 (PPAC)</td></tr><tr><td>Diesel consumption</td><td class=\"kd-r\">8.51 million t</td><td>Oct 2026</td><td>+11.7%: trucks and machines in use</td></tr><tr><td>Brent crude</td><td class=\"kd-r\">USD 124.77 a barrel</td><td>Oct 2026</td><td>USD 64.75 in Oct 2025: base oil follows crude</td></tr><tr><td>Six companies' revenue</td><td class=\"kd-r\">₹9,071 Cr</td><td>Jul–Sep 2026</td><td>+57.8% on Jul–Sep 2025 (FinLit)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 793
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India used 5.0 million tonnes of lubricants in FY26, up from 4.6 million, but lubes and greases sales fell 10.5% in Apr–Oct 2026 to 2,504 thousand tonnes even as diesel use rose 11.7% in October 2026.",
+   "body_html": "<p>Lubricant demand follows how much engines and machines run. Every truck, bus, car, motorcycle, tractor and factory machine needs its oil changed after a set distance or number of hours, so the stock of vehicles, the kilometres they cover and the hours factories work set the base of demand. New vehicles add a first fill at the factory. Against that, engines that need oil changes less often and smaller sumps lower the oil each vehicle uses, ICRA noted on 28 Apr 2026, and an electric vehicle needs no engine oil at all.</p><p><b>The market's size.</b> PPAC, the petroleum ministry's data cell, counts India's lubricant consumption at 5.0 million tonnes in FY26, up from 4.6 million tonnes in FY25, and production of finished lubricants at 1.5 million tonnes, up from 1.3 million. In the first seven months of FY27 the picture turned: consumption was 2.5 million tonnes in Apr–Oct 2026 against 2.8 million a year earlier, while production rose to 1.0 million tonnes from 0.8 million. PPAC's monthly sales table, which counts lubes and greases together, shows 2,504 thousand tonnes in Apr–Oct 2026, 10.5% less than the 2,797 thousand tonnes of Apr–Oct 2025, and 410 thousand tonnes in October 2026, 1.1% less than the 415 thousand tonnes of October 2025. Lubes and greases were 1.9% of all petroleum products sold in Apr–Oct 2026. PPAC's tables do not say why the fall happened, and this report does not guess.</p><p><b>End markets.</b> The sub-industry has two broad segments. Automotive oils serve trucks, buses, cars, two-wheelers and tractors, and their demand follows fuel use. Diesel, the fuel of trucks, buses, tractors and machines, rose 11.7% to 8.51 million tonnes in October 2026 (PPAC's table writes 8,534 thousand tonnes, up 12.0%), and petrol, the fuel of cars and two-wheelers, rose 3.1%. Industrial oils serve factories, power plants and machinery; index of industrial production figures for October 2026 showed capital goods output up 22.5%.</p><p><b>The listed companies' sales.</b> The six companies with five quarters of results sold ₹9,071 Cr in Jul–Sep 2026 against ₹5,748 Cr a year earlier. Because revenue is rupees and not tonnes, this rise mixes volumes and prices: with Brent nearly doubling over the year and consumption falling, much of the rise in rupees can come from prices, but FinLit holds no company's volumes to separate the two. Castrol India's revenue rose 27.3% and Gulf Oil Lubricants' 45.7%.</p><p><b>Imports and exports.</b> India consumed 5.0 million tonnes of lubricants in FY26 and produced 1.5 million tonnes of finished lubricants, so most of what it uses is blended from base oil bought from refineries or brought in from abroad; PPAC's sales figures include imports by private companies. Valvoline Cummins meets 55-60% of its base oil needs through imports (ICRA), which ties its costs to world prices and the rupee. FinLit holds no official export figure for lubricants.</p><p><b>Capacity.</b> FinLit holds no installed blending or base oil capacity for the listed companies, so their use of capacity cannot be shown; India's finished lubricant production of 1.5 million tonnes in FY26 is the nearest official measure of what the country's plants turned out.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators for lubricants</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>What it tells you</th></tr></thead><tbody><tr><td>Lubricant consumption</td><td class=\"kd-r\">5.0 million t</td><td>FY26</td><td>the market's size; 4.6 million t in FY25</td></tr><tr><td>Lubricant production</td><td class=\"kd-r\">1.5 million t</td><td>FY26</td><td>finished lubricants made in India</td></tr><tr><td>Lubricant consumption</td><td class=\"kd-r\">2.5 million t</td><td>Apr–Oct 2026</td><td>2.8 million t in Apr–Oct 2025</td></tr><tr><td>Lubes and greases sales</td><td class=\"kd-r\">2,504 thousand t</td><td>Apr–Oct 2026</td><td>−10.5%; 1.9% of all products sold</td></tr><tr><td>Lubes and greases sales</td><td class=\"kd-r\">410 thousand t</td><td>Oct 2026</td><td>−1.1% on Oct 2025</td></tr><tr><td>Diesel consumption</td><td class=\"kd-r\">8.51 million t</td><td>Oct 2026</td><td>+11.7%: trucks, tractors, machines</td></tr><tr><td>Petrol consumption</td><td class=\"kd-r\">+3.1%</td><td>Oct 2026</td><td>cars and two-wheelers</td></tr><tr><td>IIP, capital goods</td><td class=\"kd-r\">+22.5%</td><td>Oct 2026</td><td>factory activity</td></tr><tr><td>All petroleum products</td><td class=\"kd-r\">1,34,179 thousand t</td><td>Apr–Oct 2026</td><td>−3.2% on Apr–Oct 2025</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 516
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Castrol India turned ₹1,735 Cr of Jul–Sep 2026 revenue into ₹262 Cr of operating profit, a 15.1% margin, and ₹176 Cr of profit attributable to shareholders; Valvoline Cummins earned ₹14.94 of operating profit per litre in FY25.",
+   "body_html": "<p>A lubricant company makes money on the gap between what it pays for base oil, additives and packaging and what customers pay for a finished, branded oil. Two patterns show in the figures. Castrol India and Gulf Oil Lubricants, which the team's notes describe as lubricant sellers, spend on brands, mechanics' loyalty and distribution, and earn a premium over their costs: the team's notes say mechanics and shops recommend trusted names, and premium car and bike oils earn more. The others, Savita Oil, Panama Petrochem, Gandhar Oil and GP Petroleums, earned yearly operating margins of 4.2% to 13.9% over FY22–FY26, thinner and more variable than Castrol's; FinLit's data does not describe their products.</p><p><b>Worked example: Castrol India, Jul–Sep 2026.</b> Castrol's revenue from operations was ₹1,735 Cr. After paying for base oil, additives, packaging, staff, advertising and its other operating costs, it kept an operating profit (EBITDA, before interest, depreciation, other income and tax) of ₹262 Cr, a margin of 15.1%. It added other income of ₹13 Cr, so its total income was ₹1,748 Cr. After depreciation, interest and tax, its net profit attributable to shareholders was ₹176 Cr, about one rupee in ten of revenue. A year earlier the same quarter turned ₹1,363 Cr of revenue into ₹322.8 Cr of operating profit (23.7%) and ₹228 Cr of profit. So revenue rose 27.3% while profit fell 22.6%: costs rose faster than prices, the company said, naming raw material costs and the rupee.</p><p><b>Worked example: a lower-margin company.</b> Panama Petrochem's revenue was ₹1,722 Cr in Jul–Sep 2026, almost as much as Castrol's, and it kept ₹295.7 Cr of operating profit, a margin of 17.2%, and ₹243 Cr of profit. A year earlier its margin was 8.9% on revenue of ₹773 Cr. Over FY22–FY26 its yearly margin ran between 8.8% and 13.9%, well below Castrol's 23.3% to 25.4%, the gap between the two patterns in these figures.</p><p><b>Price rises come after cost rises.</b> The team's notes put the mechanism plainly: base oil is the main cost, it follows crude and the rupee, and price rises come after cost rises, with a lag, so margins dip in between. Castrol's quarterly margin shows that pattern in Jul–Sep 2026; the three lower-margin companies' figures moved the other way, and FinLit's data does not say why.</p><p><b>Unit economics.</b> FinLit holds no listed company's volumes, so profit per litre cannot be worked out for them. One unlisted maker gives the figure: Valvoline Cummins earned an operating profit (OPBITDA) of ₹281.5 Cr in FY25, ₹14.94 per litre sold, on operating income of ₹2,354.4 Cr, a margin of 12.0% (ICRA, 28 Apr 2026). Its margin fell to 9.0% in Apr–Dec 2025.</p><p><b>Cash and dividends.</b> Castrol and Gulf Oil pay out much of their profit. Castrol India's dividend yield is <span class=\"lv\" data-lv=\"c:CASTROLIND:dividend_yield:2\">6.02</span>% and Gulf Oil Lubricants' <span class=\"lv\" data-lv=\"c:GULFOILLUB:dividend_yield:2\">4.67</span>% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, against a median of <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.0</span>% across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">8</span> companies worth ₹100 Cr or more.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Castrol India, Jul–Sep 2026: from revenue to profit</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026 ₹ Cr</th><th class=\"kd-r\">Jul–Sep 2025 ₹ Cr</th><th class=\"kd-r\">Share of revenue, Jul–Sep 2026</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">1,735</td><td class=\"kd-r\">1,363</td><td class=\"kd-r\">100%</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">262.0</td><td class=\"kd-r\">322.8</td><td class=\"kd-r\">15.1%</td></tr><tr><td>Other income</td><td class=\"kd-r\">13.4</td><td class=\"kd-r\">12.3</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">1,748</td><td class=\"kd-r\">1,375</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">176</td><td class=\"kd-r\">228</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Castrol, Gulf Oil and Veedol against the three lower-margin companies, Jul–Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Operating profit ₹ Cr</th><th class=\"kd-r\">Operating margin %</th><th class=\"kd-r\">Net profit ₹ Cr</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\">1,735</td><td class=\"kd-r\">262.0</td><td class=\"kd-r\">15.1</td><td class=\"kd-r\">176</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\">1,409</td><td class=\"kd-r\">163.5</td><td class=\"kd-r\">11.6</td><td class=\"kd-r\">115</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\">649</td><td class=\"kd-r\">60.1</td><td class=\"kd-r\">9.3</td><td class=\"kd-r\">49</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\">1,709</td><td class=\"kd-r\">291.7</td><td class=\"kd-r\">17.1</td><td class=\"kd-r\">212</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\">1,722</td><td class=\"kd-r\">295.7</td><td class=\"kd-r\">17.2</td><td class=\"kd-r\">243</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\">1,847</td><td class=\"kd-r\">287.7</td><td class=\"kd-r\">15.6</td><td class=\"kd-r\">175</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 487
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the six companies with full results earned revenue of ₹9,071 Cr, up 57.8%, and profit of ₹971 Cr, up 100.7%; profit grew at 5 and fell at 1, Castrol India.",
+   "body_html": "<p>Six of the ten companies have five quarters of results in FinLit's data: Castrol India, Gulf Oil Lubricants, Savita Oil, Panama Petrochem, Gandhar Oil and Veedol. Together they earned revenue of ₹9,071 Cr in Jul–Sep 2026, 57.8% more than the ₹5,748 Cr of Jul–Sep 2025 and 3.6% more than in Apr–Jun 2026. Net profit attributable to shareholders was ₹971 Cr, up 100.7% on a year earlier but 27.4% below the ₹1,338 Cr of Apr–Jun 2026. Their combined operating margin was 15.0%, against 11.8% a year earlier and 20.5% in Apr–Jun 2026. The other four companies are small: GP Petroleums has three quarters in FinLit's data, Sundrex Oil one (Apr–Jun 2025), and Arabian Petroleum and Greenhitech Ventures only yearly figures, so they are outside the sums.</p><p><b>Who grew and who fell.</b> Profit grew at 5 of the 6 companies year on year and fell at 1; none made a loss. The one that fell was the largest, Castrol India, whose profit dropped 22.6% to ₹176 Cr on revenue up 27.3%. The fastest rises were at the three lower-margin companies: Savita Oil's profit rose 422.0% to ₹212 Cr, Gandhar's 385.2% to ₹175 Cr and Panama Petrochem's 359.2% to ₹243 Cr, each from a low base a year earlier. Gulf Oil Lubricants' profit rose 34.9% to ₹115 Cr on revenue up 45.7%, and Veedol's 19.9% to ₹49 Cr on revenue up 27.5%. Panama's revenue rose the most, 122.7%.</p><p><b>What explains the spread.</b> The step came in Apr–Jun 2026. The six companies' revenue rose from ₹6,348 Cr in Jan–Mar 2026 to ₹8,754 Cr, and their margin from 11.8% to 20.5%, as the three lower-margin companies' margins jumped: Savita's from 5.3% to 24.6%, Panama's from 11.1% to 22.4% and Gandhar's from 5.8% to 16.2%. In Jul–Sep 2026 those margins eased but stayed far above a year earlier. Castrol's margin moved the other way, from 26.4% in Apr–Jun 2026 to 15.1%. The company named raw material costs and the rupee; the three lower-margin companies' figures do not come with a statement in FinLit's data, and the report does not guess why their margins widened while crude was rising.</p><p><b>Management's own words.</b> Castrol India gave no numeric guidance with its results of 24 Oct 2026. It said its Jan–Sep 2026 profit was still 8.6% higher than a year earlier, and that Jul–Sep was hurt by raw material costs and currency. Its financial year runs January to December, so Jul–Sep is its third quarter.</p><p><b>Seasonality.</b> Five quarters are too few to show a reliable season. In these figures the six companies' revenue was lowest in Jul–Sep 2025 (₹5,748 Cr) and rose in every quarter after; Castrol's own revenue peaked in Apr–Jun 2026 at ₹1,871 Cr and fell 7.3% in Jul–Sep 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The six companies' quarters (FinLit)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Operating margin %</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">5,748</td><td class=\"kd-r\">484</td><td class=\"kd-r\">11.8</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">6,011</td><td class=\"kd-r\">481</td><td class=\"kd-r\">11.8</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">6,348</td><td class=\"kd-r\">549</td><td class=\"kd-r\">11.8</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">8,754</td><td class=\"kd-r\">1,338</td><td class=\"kd-r\">20.5</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">9,071</td><td class=\"kd-r\">971</td><td class=\"kd-r\">15.0</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 against Jul–Sep 2025, by company</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY %</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\">1,735</td><td class=\"kd-r\"><span class=\"kd-up\">+27.3</span></td><td class=\"kd-r\">176</td><td class=\"kd-r\"><span class=\"kd-dn\">−22.6</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\">1,409</td><td class=\"kd-r\"><span class=\"kd-up\">+45.7</span></td><td class=\"kd-r\">115</td><td class=\"kd-r\"><span class=\"kd-up\">+34.9</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\">1,709</td><td class=\"kd-r\"><span class=\"kd-up\">+58.9</span></td><td class=\"kd-r\">212</td><td class=\"kd-r\"><span class=\"kd-up\">+422.0</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\">1,722</td><td class=\"kd-r\"><span class=\"kd-up\">+122.7</span></td><td class=\"kd-r\">243</td><td class=\"kd-r\"><span class=\"kd-up\">+359.2</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\">1,847</td><td class=\"kd-r\"><span class=\"kd-up\">+74.2</span></td><td class=\"kd-r\">175</td><td class=\"kd-r\"><span class=\"kd-up\">+385.2</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\">649</td><td class=\"kd-r\"><span class=\"kd-up\">+27.5</span></td><td class=\"kd-r\">49</td><td class=\"kd-r\"><span class=\"kd-up\">+19.9</span></td></tr><tr><td><b>Total, six companies</b></td><td class=\"kd-r\"><b>9,071</b></td><td class=\"kd-r\"><b>+57.8</b></td><td class=\"kd-r\"><b>971</b></td><td class=\"kd-r\"><b>+100.7</b></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 453
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Castrol India is worth ₹<span class=\"lv\" data-lv=\"c:CASTROLIND:market_cap:0g\">18,893</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:CASTROLIND:share_of_value_pct:1\">52.6</span>% of the sub-industry, with a 53.0% return on equity; the unlisted Valvoline Cummins earned operating income of ₹2,354.4 Cr in FY25.",
+   "body_html": "<p>The peer table shows all <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies in order of market value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Two groups stand out. Castrol India earns a return on equity of 53.0% and on capital employed of 69.9%, with an operating margin of 21.1% over the trailing year, figures no other company here comes near; the three lower-margin companies earn 25-41% on capital with margins of 11.5-16.5%. The small companies at the bottom earn less on their capital, except Arabian Petroleum, whose ROCE is 45.4% on a thin 5.3% margin.</p><p><b>Market-share moves.</b> FinLit holds no tonnage, so share is measured here by revenue. Among the six companies with full results, Castrol's revenue rose 27.3% year on year in Jul–Sep 2026 against 57.8% for the six together, so its share of their revenue fell; Panama Petrochem's rose 122.7% and Gandhar's 74.2%, so theirs rose. Over five years, Gulf Oil Lubricants' revenue grew 16.6% a year (FY22–FY26) against Castrol's 8.1%, narrowing the gap between the two brand owners: Gulf's revenue rose from ₹2,192 Cr in FY22 to ₹4,056 Cr in FY26, Castrol's from ₹4,192 Cr to ₹5,722 Cr.</p><p><b>Unlisted players.</b> The listed companies are not the whole market. Valvoline Cummins, a 50:50 joint venture of Valvoline International (an Aramco company) and Cummins India, earned operating income of ₹2,354.4 Cr and profit after tax of ₹200.8 Cr in FY25, more revenue than Veedol's ₹2,169 Cr in FY26; in Apr–Dec 2025 it earned ₹2,088.9 Cr and ₹132.1 Cr (ICRA, provisional). The lubricant divisions of Indian Oil, HPCL and BPCL report inside their parents' results, which belong to the Refineries &amp; Marketing sub-industry, and Shell sells lubricants in India too; FinLit holds no separate lubricant figures for them, so they are named but not sized. No unlisted figure is added to any listed sum, share or median.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The peers, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Sales growth 5-yr %</th><th class=\"kd-r\">1 year %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:market_cap:0g\">18,893</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:pe_ttm:1\">18.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:pb:2\">9.91</span></td><td class=\"kd-r\">53.0</td><td class=\"kd-r\">69.9</td><td class=\"kd-r\">21.1</td><td class=\"kd-r\">13.8</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:return_1y:1s\">+4.4</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:market_cap:0g\">5,414</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:pe_ttm:1\">13.4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:pb:2\">3.30</span></td><td class=\"kd-r\">24.7</td><td class=\"kd-r\">33.4</td><td class=\"kd-r\">12.7</td><td class=\"kd-r\">16.6</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:return_1y:1s\">−9.3</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:market_cap:0g\">3,681</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:pe_ttm:1\">6.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:pb:2\">1.71</span></td><td class=\"kd-r\">25.7</td><td class=\"kd-r\">34.9</td><td class=\"kd-r\">14.5</td><td class=\"kd-r\">10.4</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:return_1y:1s\">+54.3</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:market_cap:0g\">2,677</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:pe_ttm:1\">4.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:pb:2\">1.33</span></td><td class=\"kd-r\">33.1</td><td class=\"kd-r\">40.5</td><td class=\"kd-r\">16.5</td><td class=\"kd-r\">16.2</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:return_1y:1s\">+61.9</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:market_cap:0g\">2,377</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:pe_ttm:1\">5.4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:pb:2\">1.42</span></td><td class=\"kd-r\">25.9</td><td class=\"kd-r\">33.3</td><td class=\"kd-r\">11.5</td><td class=\"kd-r\">1.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:return_1y:1s\">+68.3</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:market_cap:0g\">2,287</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:pe_ttm:1\">10.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:pb:2\">2.06</span></td><td class=\"kd-r\">20.2</td><td class=\"kd-r\">21.5</td><td class=\"kd-r\">10.5</td><td class=\"kd-r\">11.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:return_1y:1s\">−19.5</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFPETRO\">GP Petroleums</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:market_cap:0g\">317</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:pb:2\">0.82</span></td><td class=\"kd-r\">11.5</td><td class=\"kd-r\">16.0</td><td class=\"kd-r\">8.7</td><td class=\"kd-r\">4.9</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:return_1y:1s\">+74.7</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARABIAN\">Arabian Petroleum</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:market_cap:0g\">170</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:pb:2\">1.94</span></td><td class=\"kd-r\">30.8</td><td class=\"kd-r\">45.4</td><td class=\"kd-r\">5.3</td><td class=\"kd-r\">25.4</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:return_1y:1s\">+98.8</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544163\">Greenhitech Ventures</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:market_cap:0g\">42</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:pb:2\">0.42</span></td><td class=\"kd-r\">0.7</td><td class=\"kd-r\">1.5</td><td class=\"kd-r\">8.3</td><td class=\"kd-r\">91.8</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:return_1y:1s\">−70.5</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOCL\">Sundrex Oil Company</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOCL:market_cap:0g\">42</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOCL:pb:2\">0.90</span></td><td class=\"kd-r\">11.9</td><td class=\"kd-r\">19.7</td><td class=\"kd-r\">9.7</td><td class=\"kd-r\">50.0</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted players: reported figures</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">Figure</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Valvoline Cummins</td><td>Operating income</td><td class=\"kd-r\">₹2,354.4 Cr</td><td>FY25</td><td>ICRA, 28 Apr 2026</td></tr><tr><td>Valvoline Cummins</td><td>Profit after tax</td><td class=\"kd-r\">₹200.8 Cr</td><td>FY25</td><td>ICRA, 28 Apr 2026</td></tr><tr><td>Valvoline Cummins</td><td>Operating income</td><td class=\"kd-r\">₹2,088.9 Cr</td><td>Apr–Dec 2025</td><td>ICRA (provisional)</td></tr><tr><td>Valvoline Cummins</td><td>Profit after tax</td><td class=\"kd-r\">₹132.1 Cr</td><td>Apr–Dec 2025</td><td>ICRA (provisional)</td></tr><tr><td>Valvoline Cummins</td><td>Operating margin</td><td class=\"kd-r\">12.0%</td><td>FY25</td><td>ICRA</td></tr><tr><td>Valvoline Cummins</td><td>Operating profit per litre</td><td class=\"kd-r\">₹14.94</td><td>FY25</td><td>ICRA</td></tr><tr><td>Valvoline Cummins</td><td>Distributors</td><td class=\"kd-r\">around 450</td><td>Apr 2026</td><td>ICRA</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 301
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Castrol India's operating margin fell to 15.1% in Jul–Sep 2026 from 23.7% a year earlier, while Savita Oil's rose to 17.1% from 4.8%; over five years Castrol's yearly margin held between 23.3% and 25.4%.",
+   "body_html": "<p><b>Five quarters.</b> Castrol India's operating margin was 23.7% in Jul–Sep 2025, 25.5% in Oct–Dec 2025, 21.3% in Jan–Mar 2026, 26.4% in Apr–Jun 2026 and 15.1% in Jul–Sep 2026, its lowest of the five. Gulf Oil Lubricants' stayed in a narrow band, from 11.6% to 13.0%, ending at its lowest, 11.6%. Veedol's ran 9.3-10.4% except for 16.1% in Apr–Jun 2026. The three lower-margin companies moved together and far: Savita Oil from 4.8% to 17.1%, Panama Petrochem from 8.9% to 17.2% and Gandhar from 6.2% to 15.6%, each with its peak in Apr–Jun 2026. As reported, Castrol named raw material costs and the rupee for its narrower margin; FinLit's data carries no statement from the others.</p><p><b>Margins over five years.</b> Castrol India's yearly operating margin held between 23.3% and 25.4% over the years FinLit labels FY22 to FY26 (Castrol's own year runs January to December), and its profit rose every year, from ₹758 Cr to ₹950 Cr. Gulf Oil's margin ran 11.4-13.0% and Veedol's 7.7-10.5%. The three lower-margin companies swung: Savita's margin fell from 12.2% in FY22 to 4.2% in FY25 before 5.6% in FY26, and its profit from ₹260 Cr to ₹113 Cr before ₹182 Cr; Panama's from 13.9% to 8.8% before 9.0%. Gandhar's ran 4.5-6.8% over FY24–FY26.</p><p><b>Raw materials and input costs.</b> Base oil, a derivative of crude oil, is the main raw material (ICRA on Valvoline Cummins). The crude price moved sharply over the year: Brent averaged USD 124.77 a barrel in October 2026 against USD 116.77 in September 2026 and USD 64.75 in October 2025, and the Indian Basket USD 119.91 in October 2026 against USD 70.99 on average in FY26 (PPAC). The wholesale price index rose 12.29% in October 2026, the team's notes record. FinLit holds no official base oil price series, so the cost is shown through crude.</p><p><b>Pricing power, as history.</b> Castrol's yearly margin barely moved across five years whatever crude did, which shows a brand that has passed costs on over a year; inside a single quarter it did not, falling from 26.4% to 15.1% in Jul–Sep 2026 as costs rose faster than prices. Valvoline Cummins' margin fell from 12.0% in FY25 to 9.0% in Apr–Dec 2025 (ICRA), and ICRA wrote that the industry's mix of large players and many unorganised ones limits pricing flexibility.</p><p><b>Entry barriers.</b> A new blender needs little capital compared with a refinery, which is why many unorganised players exist, but scale in branded oils rests on brands, approvals from engine makers and a dense distribution network. Valvoline Cummins reaches customers through around 450 distributors and 55,000-60,000 retailers, and pays royalties to Valvoline Inc. for its brand (ICRA). The returns show the moat of a brand: Castrol earns 69.9% on its capital employed against a median of 34.2% across the companies worth ₹100 Cr or more.</p><p><b>Energy, labour and logistics.</b> FinLit's data does not split the companies' costs into power, staff, freight and packaging, so these are not shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five quarters (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\">23.7</td><td class=\"kd-r\">25.5</td><td class=\"kd-r\">21.3</td><td class=\"kd-r\">26.4</td><td class=\"kd-r\">15.1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\">12.1</td><td class=\"kd-r\">13.0</td><td class=\"kd-r\">12.9</td><td class=\"kd-r\">12.5</td><td class=\"kd-r\">11.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\">4.8</td><td class=\"kd-r\">3.8</td><td class=\"kd-r\">5.3</td><td class=\"kd-r\">24.6</td><td class=\"kd-r\">17.1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\">8.9</td><td class=\"kd-r\">7.8</td><td class=\"kd-r\">11.1</td><td class=\"kd-r\">22.4</td><td class=\"kd-r\">17.2</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\">6.2</td><td class=\"kd-r\">5.1</td><td class=\"kd-r\">5.8</td><td class=\"kd-r\">16.2</td><td class=\"kd-r\">15.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\">10.4</td><td class=\"kd-r\">9.6</td><td class=\"kd-r\">10.3</td><td class=\"kd-r\">16.1</td><td class=\"kd-r\">9.3</td></tr><tr><td><b>Six companies</b></td><td class=\"kd-r\">11.8</td><td class=\"kd-r\">11.8</td><td class=\"kd-r\">11.8</td><td class=\"kd-r\">20.5</td><td class=\"kd-r\">15.0</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Net profit attributable to shareholders, five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\">228</td><td class=\"kd-r\">245</td><td class=\"kd-r\">242</td><td class=\"kd-r\">348</td><td class=\"kd-r\">176</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\">86</td><td class=\"kd-r\">76</td><td class=\"kd-r\">90</td><td class=\"kd-r\">123</td><td class=\"kd-r\">115</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\">41</td><td class=\"kd-r\">38</td><td class=\"kd-r\">47</td><td class=\"kd-r\">288</td><td class=\"kd-r\">212</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\">53</td><td class=\"kd-r\">46</td><td class=\"kd-r\">71</td><td class=\"kd-r\">309</td><td class=\"kd-r\">243</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\">36</td><td class=\"kd-r\">32</td><td class=\"kd-r\">41</td><td class=\"kd-r\">192</td><td class=\"kd-r\">175</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\">41</td><td class=\"kd-r\">44</td><td class=\"kd-r\">57</td><td class=\"kd-r\">78</td><td class=\"kd-r\">49</td></tr><tr><td><b>Total, six companies</b></td><td class=\"kd-r\">484</td><td class=\"kd-r\">481</td><td class=\"kd-r\">549</td><td class=\"kd-r\">1,338</td><td class=\"kd-r\">971</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly operating margin (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\">25.4</td><td class=\"kd-r\">23.3</td><td class=\"kd-r\">23.6</td><td class=\"kd-r\">23.8</td><td class=\"kd-r\">23.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\">13.0</td><td class=\"kd-r\">11.4</td><td class=\"kd-r\">12.8</td><td class=\"kd-r\">13.0</td><td class=\"kd-r\">12.7</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\">12.2</td><td class=\"kd-r\">9.2</td><td class=\"kd-r\">6.8</td><td class=\"kd-r\">4.2</td><td class=\"kd-r\">5.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\">13.9</td><td class=\"kd-r\">13.7</td><td class=\"kd-r\">10.8</td><td class=\"kd-r\">8.8</td><td class=\"kd-r\">9.0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">6.8</td><td class=\"kd-r\">4.5</td><td class=\"kd-r\">5.5</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\">9.6</td><td class=\"kd-r\">7.7</td><td class=\"kd-r\">8.7</td><td class=\"kd-r\">9.9</td><td class=\"kd-r\">10.5</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 489
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median debt-to-equity across the companies worth ₹100 Cr or more is 0.0 and the median ROCE 34.2%; Castrol India earns 69.9% on its capital, and Gulf Oil Lubricants, at 0.47 times equity, is the most indebted of the larger companies.",
+   "body_html": "<p><b>Debt.</b> The sub-industry carries very little debt. The median debt-to-equity across the companies worth ₹100 Cr or more is 0.0: Castrol India and Savita Oil have 0.00, Panama Petrochem and Veedol 0.03 and Gandhar 0.05. The most geared are Arabian Petroleum at 0.58 and Gulf Oil Lubricants at 0.47 times equity; Sundrex Oil has 0.38 and GP Petroleums 0.10. Valvoline Cummins, the unlisted joint venture, had total debt of 0.0 times its operating profit in FY25 (ICRA).</p><p><b>Returns on capital.</b> Castrol India's return on capital employed is 69.9% and its return on equity 53.0%, the highest here by far. Panama Petrochem earns 40.5% on capital, Savita Oil 34.9%, Gulf Oil 33.4% and Gandhar 33.3%; Veedol earns 21.5%. The median ROCE across the companies worth ₹100 Cr or more is 34.2% and the median ROE 25.8%. Greenhitech Ventures earns 1.5% on capital and 0.7% on equity.</p><p><b>Other income.</b> Gulf Oil Lubricants earned other income of ₹27 Cr in Jul–Sep 2026, about a sixth of its operating profit of ₹163.5 Cr, more than any other company here; Castrol earned ₹13 Cr and Savita ₹5 Cr, down from ₹33 Cr in Apr–Jun 2026.</p><p><b>Cash conversion and capital spending.</b> FinLit's fact file holds no cash-flow statements, receivable days or inventory days for these companies, so how much profit turns into cash, and how much each spends on new capacity, cannot be shown. ICRA noted that Valvoline Cummins had no major capex in the pipeline and paid sizeable dividends.</p><p><b>The sub-industry's own measures.</b> A lubricant company is judged by its volumes, its gross margin over base oil, its price increases, the premium share of its mix and its dividends, the team's notes say. FinLit holds none of the listed companies' volumes or gross margins yet; the nearest per-litre figure is Valvoline Cummins' operating profit of ₹14.94 per litre in FY25. The table below gives the balance-sheet measures FinLit holds for every company.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns (trailing year)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt/equity</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Dividend yield %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">53.0</td><td class=\"kd-r\">69.9</td><td class=\"kd-r\">21.1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:dividend_yield:2\">6.02</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\">0.47</td><td class=\"kd-r\">24.7</td><td class=\"kd-r\">33.4</td><td class=\"kd-r\">12.7</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:dividend_yield:2\">4.67</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">25.7</td><td class=\"kd-r\">34.9</td><td class=\"kd-r\">14.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:dividend_yield:2\">0.93</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\">0.03</td><td class=\"kd-r\">33.1</td><td class=\"kd-r\">40.5</td><td class=\"kd-r\">16.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:dividend_yield:2\">0.68</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\">0.05</td><td class=\"kd-r\">25.9</td><td class=\"kd-r\">33.3</td><td class=\"kd-r\">11.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:dividend_yield:2\">1.14</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\">0.03</td><td class=\"kd-r\">20.2</td><td class=\"kd-r\">21.5</td><td class=\"kd-r\">10.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:dividend_yield:2\">2.74</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFPETRO\">GP Petroleums</a></td><td class=\"kd-r\">0.10</td><td class=\"kd-r\">11.5</td><td class=\"kd-r\">16.0</td><td class=\"kd-r\">8.7</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:dividend_yield:2\">0.81</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARABIAN\">Arabian Petroleum</a></td><td class=\"kd-r\">0.58</td><td class=\"kd-r\">30.8</td><td class=\"kd-r\">45.4</td><td class=\"kd-r\">5.3</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:dividend_yield:2\">0.00</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544163\">Greenhitech Ventures</a></td><td class=\"kd-r\">0.09</td><td class=\"kd-r\">0.7</td><td class=\"kd-r\">1.5</td><td class=\"kd-r\">8.3</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:dividend_yield:2\">0.00</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOCL\">Sundrex Oil Company</a></td><td class=\"kd-r\">0.38</td><td class=\"kd-r\">11.9</td><td class=\"kd-r\">19.7</td><td class=\"kd-r\">9.7</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOCL:dividend_yield:2\">0.00</span></td></tr><tr><td><b>Median, 8 worth ₹100 Cr or more</b></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">25.8</td><td class=\"kd-r\">34.2</td><td class=\"kd-r\">12.1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.0</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 317
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Diesel use rose 11.7% in October 2026 while lubes and greases sales fell 10.5% in Apr–Oct 2026; fuel use, base oil costs, brands and engine technology drive this sub-industry, and margins have swung most at the three lower-margin companies.",
+   "body_html": "<h3>Vehicles on the road and kilometres driven</h3><p>Engine oil is replaced by distance, so fuel use is the closest official signal of lubricant demand. Diesel consumption rose 11.7% to 8.51 million tonnes in October 2026 and petrol 3.1%, the team's notes record from PPAC. Trucks, buses and tractors run on diesel and use larger sumps than cars, so diesel matters most to the automotive segment. Yet lubes and greases sales fell 10.5% in Apr–Oct 2026, so the two signals disagreed over the year; PPAC's tables do not say why. Revenue at the six companies with full results rose 57.8% in Jul–Sep 2026, a figure in rupees.</p><h3>Base oil, crude and the rupee</h3><p>Base oil follows crude and the rupee. Brent rose from USD 64.75 a barrel in October 2025 to USD 124.77 in October 2026, and the rupee weakened from 88.31 to the dollar on average in FY26 to 95.51 in October 2026 (PPAC). For a brand owner that raises prices with a lag, rising costs first squeeze margins: Castrol's fell to 15.1% in Jul–Sep 2026. Valvoline Cummins imports 55-60% of its base oil (ICRA), which shows how much of the cost is priced in dollars. The three lower-margin companies' margins widened over the same quarters, and the data does not say why.</p><h3>Brands, mix and distribution</h3><p>Mechanics and shops recommend trusted names, the team's notes say, and premium car and bike oils earn more. That is why Castrol India's yearly margin held between 23.3% and 25.4% over five years, and why Gulf Oil Lubricants grew its revenue 16.6% a year from FY22 to FY26, faster than Castrol's 8.1%. Valvoline Cummins' reach of around 450 distributors and 55,000-60,000 retailers, and its link to Cummins' engines, carried its steady volume growth, ICRA wrote on 28 Apr 2026. Distribution and brand spending are the main way these companies compete.</p><h3>Cycles, technology and electric vehicles</h3><p>Past cycles show up in the three lower-margin companies' margins: Savita Oil's yearly margin fell from 12.2% in FY22 to 4.2% in FY25 and Panama Petrochem's from 13.9% to 8.8%, before the jump of Apr–Jun 2026 to 24.6% and 22.4%. Castrol's barely moved, between 23.3% and 25.4%. The longer-term change is technology: engines that need oil changed less often and smaller sumps have slowed the industry's growth, and more electric vehicles could lower demand, ICRA noted, though it judged the effect on lubricant sales not material in the medium term. The team lists electric vehicles among the risks to long-term demand.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 413
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Diesel carries a central excise duty of ₹7.80 a litre from 26 Mar 2026 and crude a customs duty of ₹1 a tonne plus ₹50 of NCCD; no rule in FinLit's data is aimed at lubricants alone.",
+   "body_html": "<p>No rule in FinLit's data is aimed at lubricants alone in the year to December 2026; the measures that touch the sub-industry act through fuel, crude and the data the ministry publishes. The team's notes list four: fuel supply and oil imports (the Ministry of Petroleum and Natural Gas), monthly fuel consumption data (PPAC), lubricant standards (the Bureau of Indian Standards) and base oil imports (the Ministry of Commerce).</p><p><b>Duties on fuel and crude.</b> PPAC's table of duties as on 1 Nov 2026 shows a central excise duty on diesel of ₹7.80 a litre, effective 26 Mar 2026, and a basic customs duty of 2.50% on imported diesel. Crude oil carries a basic customs duty of ₹1 a tonne plus ₹50 a tonne of National Calamity Contingent Duty. Diesel's price shapes how much trucks and machines run, and so the oil they use; crude's cost passes into base oil. The table does not list lubricants or base oil, and FinLit holds no official GST or customs rate for them, so the duties on the product itself are not shown.</p><p><b>Standards.</b> Lubricant standards are set by the Bureau of Indian Standards, and engine makers set their own specifications, which a lubricant must meet to be approved for factory fill or recommended in a manual. FinLit holds no dated change to these standards in the period.</p><p><b>Disclosure.</b> Listed companies above SEBI's size threshold publish a business responsibility and sustainability report (BRSR) with their annual report; FinLit does not yet hold those reports for this sub-industry.</p><p><b>Schemes.</b> FinLit's file holds no central scheme aimed at lubricants or base oil.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Measures that touch the sub-industry</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Central excise duty on diesel, ₹7.80 a litre</td><td>Effective 26 Mar 2026</td><td>Diesel users; truck and machine use, hence automotive oil demand</td></tr><tr><td>Basic customs duty on diesel, 2.50%</td><td>As on 1 Nov 2026</td><td>Diesel importers</td></tr><tr><td>Customs duty on crude, ₹1 a tonne plus ₹50 a tonne NCCD</td><td>As on 1 Nov 2026</td><td>Refiners; the crude cost behind base oil</td></tr><tr><td>Monthly consumption data (PPAC)</td><td>October 2026 data, Nov 2026 snapshot</td><td>Everyone reading demand</td></tr><tr><td>Lubricant standards (BIS)</td><td>In force</td><td>All makers and blenders</td></tr><tr><td>Base oil imports (Ministry of Commerce)</td><td>In force</td><td>Blenders that import base oil, such as Valvoline Cummins (55-60% imported)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 266
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">6</span> profitable companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">8.2</span> times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and <span class=\"lv\" data-lv=\"a:rose_1y:0\">6</span> of <span class=\"lv\" data-lv=\"a:with_return_1y:0\">8</span> rose over the year, with a median move of <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+58.1</span>%.",
+   "body_html": "<p>The median P/E across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">6</span> companies worth ₹100 Cr or more with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">8.2</span> times, and the median price-to-book across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">8</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.8</span> times, on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/E here is the market value over the last four quarters' profit attributable to shareholders.</p><p><b>Against growth and returns (prices of 21 Dec 2026).</b> Castrol India trades at 18.7 times its last four quarters' profit of ₹1,010.9 Cr and 9.91 times book, the highest multiples here, beside the highest returns on capital (ROCE 69.9%) and a profit that fell 22.6% in Jul–Sep 2026. Gulf Oil Lubricants trades at 13.4 times, with revenue growth of 16.6% a year over five years. Veedol trades at 10.0 times. The three lower-margin companies trade at the lowest multiples: Savita Oil at 6.3 times, Gandhar at 5.4 and Panama Petrochem at 4.0, after their profits rose several times over in Apr–Jun and Jul–Sep 2026; GP Petroleums trades at 0.82 times book. The multiples therefore set the steady brand owners, Castrol and Gulf Oil, apart from the three lower-margin companies whose profits swing.</p><p><b>Index and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">6</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">8</span> companies worth ₹100 Cr or more with a one-year return rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+58.1</span>%. Gandhar rose <span class=\"lv\" data-lv=\"c:GANDHAR:return_1y:1s\">+68.3</span>%, Panama <span class=\"lv\" data-lv=\"c:PANAMAPET:return_1y:1s\">+61.9</span>% and Savita <span class=\"lv\" data-lv=\"c:SOTL:return_1y:1s\">+54.3</span>%, while Castrol moved <span class=\"lv\" data-lv=\"c:CASTROLIND:return_1y:1s\">+4.4</span>%, Gulf Oil <span class=\"lv\" data-lv=\"c:GULFOILLUB:return_1y:1s\">−9.3</span>% and Veedol <span class=\"lv\" data-lv=\"c:VEEDOL:return_1y:1s\">−19.5</span>%. Over three months Savita moved <span class=\"lv\" data-lv=\"c:SOTL:ret_3m:1s\">−20.5</span>% and is <span class=\"lv\" data-lv=\"c:SOTL:pct_from_high:1\">37.8</span>% below its 52-week high.</p><p><b>Ownership.</b> FinLit's shareholding data in the team's notes covers Castrol India: at 30 Sep 2026 its promoter, BP, held 51.00%, foreign institutions 10.42% and domestic institutions 13.32%.</p><p><b>Fund flows.</b> Over the year to 30 Sep 2026 foreign institutions raised their holding of Castrol India by 0.14 points and domestic institutions cut theirs by 1.63 points, while the promoter's stayed at 51.00% (0.00 points). FinLit holds no shareholding for the other companies in this file, so flows into the whole sub-industry are not shown.</p><p>The stored P/E of one company differs from this report's basis: Savita Oil's stored P/E is 6.66 where its P/E on the last four quarters is 6.29; this report uses the latter.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield %</th><th class=\"kd-r\">1 year %</th><th class=\"kd-r\">From 52-week high %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Castrol India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:pe_ttm:1\">18.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:pb:2\">9.91</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:dividend_yield:2\">6.02</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:return_1y:1s\">+4.4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CASTROLIND:pct_from_high:1\">6.0</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Gulf Oil Lubricants</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:pe_ttm:1\">13.4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:pb:2\">3.30</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:dividend_yield:2\">4.67</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:return_1y:1s\">−9.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFOILLUB:pct_from_high:1\">11.2</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOTL\">Savita Oil Technologies</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:pe_ttm:1\">6.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:pb:2\">1.71</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:dividend_yield:2\">0.93</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:return_1y:1s\">+54.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOTL:pct_from_high:1\">37.8</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Panama Petrochem</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:pe_ttm:1\">4.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:pb:2\">1.33</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:dividend_yield:2\">0.68</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:return_1y:1s\">+61.9</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PANAMAPET:pct_from_high:1\">26.2</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Gandhar Oil Refinery</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:pe_ttm:1\">5.4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:pb:2\">1.42</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:dividend_yield:2\">1.14</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:return_1y:1s\">+68.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANDHAR:pct_from_high:1\">24.0</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Veedol Corporation</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:pe_ttm:1\">10.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:pb:2\">2.06</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:dividend_yield:2\">2.74</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:return_1y:1s\">−19.5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEEDOL:pct_from_high:1\">23.7</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GULFPETRO\">GP Petroleums</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:pb:2\">0.82</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:dividend_yield:2\">0.81</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:return_1y:1s\">+74.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GULFPETRO:pct_from_high:1\">15.3</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARABIAN\">Arabian Petroleum</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:pb:2\">1.94</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:return_1y:1s\">+98.8</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARABIAN:pct_from_high:1\">1.5</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544163\">Greenhitech Ventures</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:pb:2\">0.42</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:return_1y:1s\">−70.5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544163:pct_from_high:1\">71.9</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOCL\">Sundrex Oil Company</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOCL:pb:2\">0.90</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOCL:dividend_yield:2\">0.00</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOCL:pct_from_high:1\">54.8</span></td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">8.2</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">1.8</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+58.1</span></td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Castrol India's shareholders, 30 Sep 2026</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share %</th><th class=\"kd-r\">Change in a year, points</th></tr></thead><tbody><tr><td>Promoter (BP)</td><td class=\"kd-r\">51.00</td><td class=\"kd-r\">0.00</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">10.42</td><td class=\"kd-r\">+0.14</td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">13.32</td><td class=\"kd-r\">−1.63</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 379
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Brent averaged USD 124.77 a barrel in October 2026 and the rupee 95.51 to the dollar: base oil costs, the rupee, falling volumes, competition and profit swings would show first, Castrol India most exposed to the cost squeeze.",
+   "body_html": "<h3>Base oil and crude prices</h3><p>Base oil is the main cost, and it follows crude: Brent averaged USD 124.77 a barrel in October 2026 against USD 64.75 a year earlier. A brand owner raises prices after costs rise, so a fast rise squeezes margins first, as Castrol India's fall to 15.1% in Jul–Sep 2026 showed. Most exposed per the data: Castrol, whose profit fell 22.6%, and Veedol and Gulf Oil, whose margins were 9.3% and 11.6% in that quarter. The three lower-margin companies' margins moved the other way over the same quarters and could move back.</p><h3>The rupee</h3><p>Imported base oil is priced in dollars, and the rupee weakened to 95.51 to the dollar in October 2026 from 88.31 on average in FY26 and 84.57 in FY25 (PPAC). Castrol named currency with raw material costs for its weaker Jul–Sep 2026. Valvoline Cummins imports 55-60% of its base oil (ICRA). FinLit holds no listed company's import share, so exposure is shown only through these statements.</p><h3>Falling lubricant volumes and electric vehicles</h3><p>India's lubes and greases sales fell 10.5% in Apr–Oct 2026, and lubricant consumption was 2.5 million tonnes against 2.8 million a year earlier (PPAC). Longer drain intervals and electric vehicles weigh on long-term demand, ICRA and the team's notes say. Most exposed: Castrol and Gulf Oil, whose sales the team's notes describe as engine oils and lubricants; FinLit's data does not show how much of the others' sales go to vehicles.</p><h3>Competition and pricing</h3><p>The industry has a few large players, the oil marketing companies and many unorganised players, which limits pricing, ICRA wrote on 28 Apr 2026. Castrol's revenue rose 27.3% in Jul–Sep 2026 against 45.7% at Gulf Oil and 122.7% at Panama Petrochem, so its share of the six's revenue fell. Most exposed: the highest-margin company, Castrol, with an operating margin of 21.1% over the trailing year against a median of 12.1%.</p><h3>Profit swings at the three lower-margin companies, and thin data at the small companies</h3><p>Savita Oil's yearly profit fell from ₹260 Cr in FY22 to ₹113 Cr in FY25 before rising, and its quarterly profit went from ₹47 Cr in Jan–Mar 2026 to ₹288 Cr in Apr–Jun 2026; such swings can reverse. The small companies report little: Sundrex Oil's last quarter in FinLit's data is Apr–Jun 2025, and Arabian Petroleum and Greenhitech Ventures have only yearly figures; Greenhitech's ROE is 0.7%.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 395
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PPAC's monthly lubes and greases figures (410 thousand tonnes in October 2026), Castrol India's results in February 2027 and the Union Budget on 1 Feb 2027 will show whether costs and volumes turn.",
+   "body_html": "<p>The next figures will show whether costs keep outrunning prices and whether lubricant volumes recover. PPAC publishes consumption every month, including lubes and greases; the October 2026 figures were 410 thousand tonnes, down 1.1%. Castrol India reports its Oct–Dec quarter and full year in February 2027, with its final dividend; its Jul–Sep margin was 15.1%. The other companies, whose financial years end in March, report Oct–Dec 2026 results in January and February 2027. The Union Budget on 1 Feb 2027 will set any change to fuel duties. Crude and the rupee move daily, and PPAC's monthly snapshot gives their averages; October 2026's Brent average was USD 124.77 a barrel and the rupee 95.51 to the dollar. Two further signals matter for the three lower-margin companies: whether their operating margins, 15.6-17.2% in Jul–Sep 2026 against 6.2-8.9% a year earlier, hold in Oct–Dec, and whether their revenue keeps rising as fast as the 74.2-122.7% of Jul–Sep. For the small companies, the next filings will show whether Sundrex Oil reports quarters after Apr–Jun 2025. None of these is a forecast: they are the numbers that will show where the sub-industry stands.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>PPAC consumption of lubes and greases, diesel and petrol</td><td>Volumes: 2,504 thousand t in Apr–Oct 2026, −10.5%</td><td>Every month</td></tr><tr><td>Castrol India's Oct–Dec 2026 and full-year results</td><td>Whether its 15.1% margin recovers after price rises</td><td>February 2027</td></tr><tr><td>Other companies' Oct–Dec 2026 results</td><td>Whether the three lower-margin companies' margins of 15.6-17.2% hold</td><td>January–February 2027</td></tr><tr><td>Brent and Indian Basket crude prices</td><td>Base oil cost; Brent USD 124.77 in Oct 2026</td><td>Daily; PPAC monthly</td></tr><tr><td>Rupee against the dollar</td><td>Imported base oil; 95.51 in Oct 2026</td><td>Daily</td></tr><tr><td>Union Budget</td><td>Fuel duties and taxes</td><td>1 Feb 2027</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 188
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Castrol India, worth ₹18,893 Cr (prices of 21 Dec 2026), earned ₹176 Cr in Jul–Sep 2026, down 22.6%, while Panama Petrochem earned ₹243 Cr, up 359.2%; the unlisted Valvoline Cummins earned operating income of ₹2,354.4 Cr in FY25.",
+   "body_html": "<p>Every one of the <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies has a snapshot below, in order of market value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, followed by the largest unlisted player. The sub-industry has fewer than 15 companies, so there are no further mid-size companies to name. Figures are FinLit's; results are for Jul–Sep 2026 against Jul–Sep 2025 unless named.</p><h3>Castrol India</h3><p>Majority owned by BP, Castrol sells engine oils for cars, bikes, trucks and tractors through workshops and shops, and industrial oils to factories, blending base oil with additives; its financial year runs January to December. Worth ₹<span class=\"lv\" data-lv=\"c:CASTROLIND:market_cap:0g\">18,893</span> Cr, <span class=\"lv\" data-lv=\"c:CASTROLIND:share_of_value_pct:1\">52.6</span>% of the sub-industry, it earned revenue of ₹1,735 Cr (+27.3%) and profit of ₹176 Cr (−22.6%), its operating margin down to 15.1% from 23.7% as raw material costs and the rupee rose, it said. Its Jan–Sep profit was still 8.6% higher. ROE 53.0%, ROCE 69.9%, no debt, dividend yield <span class=\"lv\" data-lv=\"c:CASTROLIND:dividend_yield:2\">6.02</span>%; P/E <span class=\"lv\" data-lv=\"c:CASTROLIND:pe_ttm:1\">18.7</span>, one year <span class=\"lv\" data-lv=\"c:CASTROLIND:return_1y:1s\">+4.4</span>%. Yearly profit rose every year from ₹758 Cr to ₹950 Cr. <a class=\"kd-lk2\" href=\"/stocks/CASTROLIND\">Open the company report</a>.</p><h3>Gulf Oil Lubricants</h3><p>The team's notes describe Gulf Oil Lubricants as selling lubricants and batteries. Worth ₹<span class=\"lv\" data-lv=\"c:GULFOILLUB:market_cap:0g\">5,414</span> Cr, it earned revenue of ₹1,409 Cr (+45.7%) and profit of ₹115 Cr (+34.9%) in Jul–Sep 2026, with an operating margin of 11.6%, the lowest of its five quarters. Its revenue grew 16.6% a year from ₹2,192 Cr in FY22 to ₹4,056 Cr in FY26, the fastest of the larger companies. It earns more other income than any peer, ₹27 Cr in the quarter, and carries the most debt of the larger companies, 0.47 times equity. ROE 24.7%, ROCE 33.4%; P/E <span class=\"lv\" data-lv=\"c:GULFOILLUB:pe_ttm:1\">13.4</span>, dividend yield <span class=\"lv\" data-lv=\"c:GULFOILLUB:dividend_yield:2\">4.67</span>%, one year <span class=\"lv\" data-lv=\"c:GULFOILLUB:return_1y:1s\">−9.3</span>%. <a class=\"kd-lk2\" href=\"/stocks/GULFOILLUB\">Open the company report</a>.</p><h3>Savita Oil Technologies</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:SOTL:market_cap:0g\">3,681</span> Cr, Savita Oil earned revenue of ₹1,709 Cr (+58.9%) and profit of ₹212 Cr (+422.0%) in Jul–Sep 2026. Its operating margin was 17.1% against 4.8% a year earlier, after 24.6% in Apr–Jun 2026; FinLit's data does not say why it widened. Over five years its yearly margin had fallen from 12.2% (FY22) to 4.2% (FY25), and its profit from ₹260 Cr to ₹113 Cr, before ₹182 Cr in FY26. No debt; ROE 25.7%, ROCE 34.9%. P/E <span class=\"lv\" data-lv=\"c:SOTL:pe_ttm:1\">6.3</span> (its stored P/E differs), one year <span class=\"lv\" data-lv=\"c:SOTL:return_1y:1s\">+54.3</span>%, three months <span class=\"lv\" data-lv=\"c:SOTL:ret_3m:1s\">−20.5</span>%. <a class=\"kd-lk2\" href=\"/stocks/SOTL\">Open the company report</a>.</p><h3>Panama Petrochem</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:PANAMAPET:market_cap:0g\">2,677</span> Cr, Panama Petrochem more than doubled its revenue to ₹1,722 Cr (+122.7%) in Jul–Sep 2026 and earned profit of ₹243 Cr (+359.2%), the most of any company here in the quarter. Its operating margin was 17.2% against 8.9%, after 22.4% in Apr–Jun 2026. Over FY22–FY26 its yearly margin ran between 8.8% and 13.9% and its revenue rose from ₹2,132 Cr to ₹3,064 Cr. Debt is 0.03 times equity; ROE 33.1%, ROCE 40.5%. P/E <span class=\"lv\" data-lv=\"c:PANAMAPET:pe_ttm:1\">4.0</span>, P/B <span class=\"lv\" data-lv=\"c:PANAMAPET:pb:2\">1.33</span>, one year <span class=\"lv\" data-lv=\"c:PANAMAPET:return_1y:1s\">+61.9</span>%. <a class=\"kd-lk2\" href=\"/stocks/PANAMAPET\">Open the company report</a>.</p><h3>Gandhar Oil Refinery</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:GANDHAR:market_cap:0g\">2,377</span> Cr, Gandhar Oil Refinery had the largest revenue in the sub-industry in Jul–Sep 2026, ₹1,847 Cr (+74.2%), and profit of ₹175 Cr (+385.2%). Its operating margin was 15.6% against 6.2%. FinLit holds three years of its yearly results: revenue of ₹4,113 Cr, ₹3,897 Cr and ₹4,241 Cr in FY24–FY26, with margins of 4.5-6.8%, so the recent quarters stand well above its history. Its sales grew only 1.5% a year over five years. Debt 0.05 times equity; ROE 25.9%. P/E <span class=\"lv\" data-lv=\"c:GANDHAR:pe_ttm:1\">5.4</span>, one year <span class=\"lv\" data-lv=\"c:GANDHAR:return_1y:1s\">+68.3</span>%. <a class=\"kd-lk2\" href=\"/stocks/GANDHAR\">Open the company report</a>.</p><h3>Veedol Corporation</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:VEEDOL:market_cap:0g\">2,287</span> Cr, Veedol earned revenue of ₹649 Cr (+27.5%) and profit of ₹49 Cr (+19.9%) in Jul–Sep 2026, with an operating margin of 9.3%, down from 16.1% in Apr–Jun 2026. Its yearly results are the steadiest after Castrol's: revenue rose from ₹1,536 Cr in FY22 to ₹2,169 Cr in FY26 and profit from ₹123 Cr to ₹192 Cr, with margins of 7.7-10.5%. Debt is 0.03 times equity; ROE 20.2%, ROCE 21.5%. P/E <span class=\"lv\" data-lv=\"c:VEEDOL:pe_ttm:1\">10.0</span>, dividend yield <span class=\"lv\" data-lv=\"c:VEEDOL:dividend_yield:2\">2.74</span>%, one year <span class=\"lv\" data-lv=\"c:VEEDOL:return_1y:1s\">−19.5</span>%. <a class=\"kd-lk2\" href=\"/stocks/VEEDOL\">Open the company report</a>.</p><h3>GP Petroleums</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:GULFPETRO:market_cap:0g\">317</span> Cr, GP Petroleums has three quarters in FinLit's data: revenue of ₹162.7 Cr, ₹230.3 Cr and ₹340.8 Cr from Jan–Mar to Jul–Sep 2026, and profit of ₹9.3 Cr, ₹20.6 Cr and ₹14.7 Cr. Its yearly revenue was ₹612 Cr in FY25 and ₹643 Cr in FY26, with profit of ₹26 Cr in each and an operating margin of 6.1% in FY26. Debt 0.10 times equity; ROE 11.5%, ROCE 16.0%. Without four quarters of results it has no P/E on this report's basis; P/B <span class=\"lv\" data-lv=\"c:GULFPETRO:pb:2\">0.82</span>, one year <span class=\"lv\" data-lv=\"c:GULFPETRO:return_1y:1s\">+74.7</span>%. <a class=\"kd-lk2\" href=\"/stocks/GULFPETRO\">Open the company report</a>.</p><h3>Arabian Petroleum</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:ARABIAN:market_cap:0g\">170</span> Cr, Arabian Petroleum has only yearly results in FinLit's data: revenue of ₹263 Cr, ₹285 Cr and ₹413 Cr in FY24–FY26 and profit of ₹7 Cr, ₹9 Cr and ₹11 Cr, with an operating margin of 4.2% in FY26, the thinnest here. Its revenue has grown 25.4% a year over five years. It is the most indebted company here, at 0.58 times equity; ROE 30.8%, ROCE 45.4%. Its one-year move of +98.8% is the largest rise in the sub-industry (prices of 21 Dec 2026). It is <span class=\"lv\" data-lv=\"c:ARABIAN:pct_from_high:1\">1.5</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/ARABIAN\">Open the company report</a>.</p><h3>Greenhitech Ventures</h3><p>Worth ₹42 Cr (prices of 21 Dec 2026), below the ₹100 Cr line used for medians, Greenhitech Ventures has yearly results only: revenue of ₹20 Cr in FY25 and ₹38 Cr in FY26, and profit of ₹2 Cr and ₹1 Cr, with an operating margin of 8.9% in FY26. It earns 0.7% on equity and 1.5% on capital employed, the lowest here. P/B <span class=\"lv\" data-lv=\"c:544163:pb:2\">0.42</span>, one year <span class=\"lv\" data-lv=\"c:544163:return_1y:1s\">−70.5</span>%. <a class=\"kd-lk2\" href=\"/stocks/544163\">Open the company report</a>.</p><h3>Sundrex Oil Company</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:SOCL:market_cap:0g\">42</span> Cr, Sundrex Oil's latest quarter in FinLit's data is Apr–Jun 2025, with revenue of ₹19.2 Cr and profit of ₹1.9 Cr; its yearly revenue rose from ₹49 Cr in FY24 to ₹69 Cr and ₹111 Cr, and profit from ₹3 Cr to ₹6 Cr, with a 7.5% operating margin in FY26. Debt 0.38 times equity; ROE 11.9%. It has no one-year return in FinLit's data; over three months it moved <span class=\"lv\" data-lv=\"c:SOCL:ret_3m:1s\">+9.1</span>%. <a class=\"kd-lk2\" href=\"/stocks/SOCL\">Open the company report</a>.</p><h3>Valvoline Cummins (unlisted)</h3><p>A 50:50 joint venture of Valvoline International Inc. (an Aramco company) and Cummins India, Valvoline Cummins distributes and markets Valvoline automotive lubricants, transmission fluid, gear oil, hydraulic lubricants, greases and cooling system products, made at its own plant at Ambernath, Maharashtra. ICRA calls it one of the leading players in the industry. It earned operating income of ₹2,354.4 Cr in FY25 against ₹2,256.6 Cr in FY24, profit after tax of ₹200.8 Cr and an operating margin of 12.0%, ₹14.94 of operating profit per litre; in Apr–Dec 2025 it earned ₹2,088.9 Cr and ₹132.1 Cr (provisional), at a 9.0% margin. It sells through around 450 distributors and 55,000-60,000 retailers and imports 55-60% of its base oil. It has no share price, so no market value or P/E. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682\">ICRA rating rationale, 28 Apr 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1162
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "8 short answers, each with a figure from this report: Castrol India's profit fell 22.6% in Jul–Sep 2026 while the six companies' profit rose 100.7%.",
+   "body_html": "<details><summary>What do lubricant companies do, and who are the biggest?</summary><p>They blend base oil with additives into engine and industrial oils, or refine and sell base and speciality oils. By value, Castrol India is the largest, worth ₹18,893 Cr, 52.6% of the sub-industry's ₹35,900 Cr, followed by Gulf Oil Lubricants and Savita Oil (prices of 21 Dec 2026).</p></details><details><summary>How did the sub-industry do in Jul–Sep 2026?</summary><p>The six companies with full results earned revenue of ₹9,071 Cr, up 57.8% on a year earlier, and profit attributable to shareholders of ₹971 Cr, up 100.7%. Profit grew at 5 of the 6; only Castrol India's fell, by 22.6%.</p></details><details><summary>Why did Castrol's profit fall when its revenue rose?</summary><p>Castrol said raw material costs and the rupee rose faster than it could raise prices: its revenue rose 27.3% to ₹1,735 Cr but its operating margin fell to 15.1% from 23.7%. Its Jan–Sep 2026 profit was still 8.6% higher than a year earlier.</p></details><details><summary>How big is India's lubricant market, and is it growing?</summary><p>PPAC counts consumption at 5.0 million tonnes in FY26, up from 4.6 million in FY25, against production of 1.5 million tonnes. In Apr–Oct 2026 lubes and greases sales fell 10.5% to 2,504 thousand tonnes.</p></details><details><summary>What drives costs and margins here?</summary><p>Base oil, made from crude, is the main cost, and part of it is imported: Valvoline Cummins imports 55-60%. Brent averaged USD 124.77 a barrel in October 2026 against USD 64.75 a year earlier, and the rupee was 95.51 to the dollar. Brand owners raise prices with a lag, so margins dip in between.</p></details><details><summary>Which companies carry debt, and which earn the most on capital?</summary><p>The median debt-to-equity across the companies worth ₹100 Cr or more is 0.0; Arabian Petroleum (0.58) and Gulf Oil (0.47) carry the most. Castrol earns 69.9% on its capital employed against a median of 34.2%.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">6</span> companies worth ₹100 Cr or more with a profit over the last four quarters is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">8.2</span> times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Castrol India's is <span class=\"lv\" data-lv=\"c:CASTROLIND:pe_ttm:1\">18.7</span> and Panama Petrochem's <span class=\"lv\" data-lv=\"c:PANAMAPET:pe_ttm:1\">4.0</span>.</p></details><details><summary>Which big lubricant makers are not listed, and do electric vehicles matter?</summary><p>Valvoline Cummins, a joint venture of Valvoline and Cummins India, earned operating income of ₹2,354.4 Cr in FY25; the oil companies' brands sit inside Indian Oil, HPCL and BPCL. ICRA wrote that electric vehicles could moderate lubricant demand but judged the effect not material in the medium term (28 Apr 2026).</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 413
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms, from base oil and additives to drain interval and operating margin, explained in plain English.",
+   "body_html": "<dl><dt>Base oil</dt><dd>The refined oil that makes up most of a lubricant; additives are blended in. Its price follows crude oil and the rupee.</dd><dt>Additives</dt><dd>Chemicals blended into base oil to give a lubricant the properties an engine or machine needs, such as cleaning or resisting heat.</dd><dt>Blending</dt><dd>Mixing base oil and additives into a finished lubricant and packing it.</dd><dt>Automotive and industrial oils</dt><dd>Oils for vehicle engines and gearboxes, and oils for factory machines, power equipment and processes.</dd><dt>Drain interval</dt><dd>The distance or hours after which an engine's oil is changed; a longer interval means less oil sold per vehicle.</dd><dt>Revenue</dt><dd>Revenue from operations (sales); other income such as interest on cash is not in it.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Operating margin</dt><dd>Operating profit as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests, the basis earnings per share is quoted on.</dd><dt>Price-to-earnings (P/E)</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit after depreciation as a share of the capital the business uses, debt and equity together.</dd><dt>PPAC</dt><dd>The Petroleum Planning and Analysis Cell of the petroleum ministry, which publishes India's fuel production and consumption figures.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 216
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; lubricant consumption, crude prices and the rupee from PPAC; Valvoline Cummins from ICRA's rating rationale of 28 Apr 2026.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 10 listed companies in FinLit's data of 21 Dec 2026 that FinLit's classification table (NSE Indices, July 2023) places in the Lubricants sub-industry of the Petroleum Products industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">8</span> companies worth ₹100 Cr or more, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">6</span> companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). Savita Oil's stored P/E (6.66) differs from its P/E on this basis (6.29); the report quotes the latter. A dash means FinLit holds no figure or no four quarters of results.</li><li>Quarter sums cover the six companies with five quarters of results: Castrol India, Gulf Oil Lubricants, Savita Oil, Panama Petrochem, Gandhar Oil and Veedol. No company is inside another's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice. Castrol India's financial year runs January to December; FinLit labels its years FY22 to FY26 like the others'.</li><li>Sundrex Oil's quarterly results in FinLit's data stop at Apr–Jun 2025, and Arabian Petroleum and Greenhitech Ventures have only yearly results; all three still have market values, so they stay in the counts.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for all ten).</li><li>Castrol India's results statement, the diesel, petrol, CPI, WPI and IIP figures and the shareholding are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named.</li><li><b>Unlisted players</b>: Valvoline Cummins' figures are from its published ICRA rating rationale, each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; it has no share price, so no market value, P/E or return is given, and it is left out of every listed-only sum, share and median. Official industry totals (lubricant consumption and production, crude prices, the rupee and duties) are from PPAC's tables.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the Petroleum Products industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/petroleum-products\">Petroleum Products industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">PPAC, Snapshot of India's Oil &amp; Gas data</a>, Nov 2026 (October 2026 data): lubricant production and consumption, crude prices, the rupee, duties</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682\">ICRA rating rationale on Valvoline Cummins</a>, 28 Apr 2026</li><li>Castrol India's results for Jul–Sep 2026 (24 Oct 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in\">PPAC</a>: petroleum products consumption, October 2026, through the team's notes of 11 Dec 2026</li><li>MoSPI (CPI, IIP) and the Office of the Economic Adviser (WPI), October 2026, through the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow statements, receivable days or inventory days for the lubricant companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings.</li><li><b>Capital spending</b>: FinLit's fact file holds no cash-flow lines or capital spending figures for the lubricant companies, so what they spend on new capacity is not shown; it waits for cash-flow data from filings.</li><li><b>Capacity and its use</b>: FinLit holds no installed blending or base oil capacity, or its use, for the listed lubricant companies; India's finished lubricant production from PPAC is shown under demand instead, and capacity waits for the companies' filings (task #763).</li><li><b>Energy, labour and logistics</b>: FinLit's data does not split the lubricant companies' costs into power, staff, freight and packaging; it waits for the expense lines from filings (task #763).</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's file holds no dated merger, demerger, acquisition or listing in the Lubricants sub-industry in the period covered; it waits for the exchanges' corporate-action filings.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit's file holds no central government scheme aimed at lubricants or base oil; it waits for scheme data from the ministries and the Budget.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; their disclosures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions, energy, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of volumes, gross margins and realisations for five quarters cannot be shown; the measures FinLit holds are in the balance-sheet table.</li><li><b>Product split within the industry</b>: FinLit's file holds no split of the sub-industry's sales between automotive and industrial oils, or between lubricants, base oils and speciality oils, from filings or official data; it waits for segment figures from filings.</li><li><b>Named mid-size companies</b>: The sub-industry has only 10 listed companies, all with full snapshots; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1005
+  }
+ ]
+}

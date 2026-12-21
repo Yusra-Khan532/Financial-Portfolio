@@ -29,9 +29,110 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-I-utilities--other-utilities.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-I-utilities--other-utilities",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "reel",
+    "name": "Ramky Enviro Engineers Limited",
+    "cin": null,
+    "basic_industry": "Waste Management",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "KKR & Co., which acquired 59.50% in FY19 (as CareEdge's rationale of 3 Jul 2020 states)",
+    "what": "An unlisted environment management company, set up in 1994, that handles municipal solid waste, industrial waste and bio-medical waste in India and abroad, and executes projects on EPC, BOT and BOOT terms.",
+    "aliases": [
+     "REEL",
+     "Ramky Enviro"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "reel",
+    "measure": "operating_income",
+    "label": "Total operating income (consolidated, provisional)",
+    "period": "FY2020 (Apr 2019-Mar 2020)",
+    "period_end": "2020-03-31",
+    "value": 2517.46,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "Total Operating Income 1,795.11 2,259.60 2,517.46"
+   },
+   {
+    "company": "reel",
+    "measure": "operating_income",
+    "label": "Total operating income (consolidated), the year before",
+    "period": "FY2019 (Apr 2018-Mar 2019)",
+    "period_end": "2019-03-31",
+    "value": 2259.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "Total Operating Income 1,795.11 2,259.60 2,517.46"
+   },
+   {
+    "company": "reel",
+    "measure": "pbildt",
+    "label": "PBILDT (operating profit before interest, lease rentals, depreciation and tax), provisional",
+    "period": "FY2020 (Apr 2019-Mar 2020)",
+    "period_end": "2020-03-31",
+    "value": 670.47,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "PBILDT 626.90 550.68 670.47"
+   },
+   {
+    "company": "reel",
+    "measure": "pat",
+    "label": "Profit after tax (provisional)",
+    "period": "FY2020 (Apr 2019-Mar 2020)",
+    "period_end": "2020-03-31",
+    "value": 250.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "PAT 174.73 155.08 250.50"
+   },
+   {
+    "company": "reel",
+    "measure": "pat",
+    "label": "Profit after tax, the year before",
+    "period": "FY2019 (Apr 2018-Mar 2019)",
+    "period_end": "2019-03-31",
+    "value": 155.08,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "PAT 174.73 155.08 250.50"
+   },
+   {
+    "company": "reel",
+    "measure": "kkr_stake",
+    "label": "Share held by KKR & Co.",
+    "period": "FY2019 (acquired)",
+    "period_end": "2019-03-31",
+    "value": 59.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 1,
+    "quote": "The ratings factors in acquisition of major shareholding in REEL (59.50%) by KKR & Co.",
+    "brackets": "share"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],

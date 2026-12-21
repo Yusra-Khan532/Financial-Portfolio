@@ -29,9 +29,257 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-fast-moving-consumer-goods--food-products--other-food-products.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-B-fast-moving-consumer-goods--food-products--other-food-products",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "synthite",
+    "name": "Synthite Industries Private Limited",
+    "cin": null,
+    "basic_industry": "Other Food Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Kerala company that makes spice oleoresins, essential oils, seasonings and other spice-derived ingredients, offering over 500 products, and is India's largest producer and exporter of spice oils and oleoresins.",
+    "aliases": [
+     "Synthite"
+    ],
+    "site": null
+   },
+   {
+    "key": "aachi",
+    "name": "Aachi Group (Aachi Masala Foods Private Limited and group companies)",
+    "cin": null,
+    "basic_industry": "Other Food Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Chennai food group that sells masala products, instant mixes, pickles, spices, turmeric powder, wheat flour, oil and ghee through its dealership network, from five plants in and around Chennai.",
+    "aliases": [
+     "Aachi",
+     "Aachi Masala"
+    ],
+    "site": null
+   },
+   {
+    "key": "jaybharat",
+    "name": "Jay Bharat Spices Private Limited",
+    "cin": null,
+    "basic_industry": "Other Food Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An Odisha company that makes spice powders, masalas, papads and pasta under the Bharat Masala brand.",
+    "aliases": [
+     "Bharat Masala",
+     "JBSPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "synthite",
+    "measure": "revenue",
+    "label": "Revenue (consolidated)",
+    "period": "FY2019 (Apr 2018-Mar 2019)",
+    "period_end": "2019-03-31",
+    "value": 1482,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/Synthite%20Industries%20Private%20Limited_September_24_2020_RR202010050109.html",
+    "page": null,
+    "quote": "Revenue Rs crore 1482 1611"
+   },
+   {
+    "company": "synthite",
+    "measure": "revenue",
+    "label": "Revenue (consolidated), the year before",
+    "period": "FY2018 (Apr 2017-Mar 2018)",
+    "period_end": "2018-03-31",
+    "value": 1611,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/Synthite%20Industries%20Private%20Limited_September_24_2020_RR202010050109.html",
+    "page": null,
+    "quote": "Revenue Rs crore 1482 1611"
+   },
+   {
+    "company": "synthite",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2019 (Apr 2018-Mar 2019)",
+    "period_end": "2019-03-31",
+    "value": 103,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/Synthite%20Industries%20Private%20Limited_September_24_2020_RR202010050109.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 103 113"
+   },
+   {
+    "company": "synthite",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated), the year before",
+    "period": "FY2018 (Apr 2017-Mar 2018)",
+    "period_end": "2018-03-31",
+    "value": 113,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/Synthite%20Industries%20Private%20Limited_September_24_2020_RR202010050109.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 103 113"
+   },
+   {
+    "company": "synthite",
+    "measure": "export_share",
+    "label": "Share of India's exports of spice oils and oleoresins",
+    "period": "as stated in the rationale of 24 Sep 2020",
+    "period_end": "2020-09-24",
+    "value": 50,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/Synthite%20Industries%20Private%20Limited_September_24_2020_RR202010050109.html",
+    "page": null,
+    "quote": "The company, which accounts for almost 50% of Indian exports of these commodities, derives 70-75% of revenue from the overseas market."
+   },
+   {
+    "company": "aachi",
+    "measure": "operating_income",
+    "label": "Operating income (Aachi Group, consolidated by ICRA, unaudited)",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 1914.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/130527",
+    "page": 4,
+    "quote": "Operating income (OI) 1,634.4 1,914.1"
+   },
+   {
+    "company": "aachi",
+    "measure": "operating_income",
+    "label": "Operating income (Aachi Group, consolidated by ICRA, audited), the year before",
+    "period": "FY2023 (Apr 2022-Mar 2023)",
+    "period_end": "2023-03-31",
+    "value": 1634.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/130527",
+    "page": 4,
+    "quote": "Operating income (OI) 1,634.4 1,914.1"
+   },
+   {
+    "company": "aachi",
+    "measure": "pat",
+    "label": "Profit after tax (Aachi Group, consolidated by ICRA, unaudited)",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 42.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/130527",
+    "page": 4,
+    "quote": "PAT 40.7 42.9"
+   },
+   {
+    "company": "aachi",
+    "measure": "pat",
+    "label": "Profit after tax (Aachi Group), the year before",
+    "period": "FY2023 (Apr 2022-Mar 2023)",
+    "period_end": "2023-03-31",
+    "value": 40.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/130527",
+    "page": 4,
+    "quote": "PAT 40.7 42.9"
+   },
+   {
+    "company": "aachi",
+    "measure": "capacity",
+    "label": "Installed processing capacity (chilli powder, coriander powder and mixed spices)",
+    "period": "as stated in the rationale of 16 Oct 2024",
+    "period_end": "2024-10-16",
+    "value": 280,
+    "unit": "metric tonnes per day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/130527",
+    "page": 3,
+    "quote": "total installed processing capacity of 280 metric tonnes per day (MTPD) for chilli powder"
+   },
+   {
+    "company": "jaybharat",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 663.44,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JayBharatSpicesPrivateLimited_April%2016_%202026_RR_391446.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 663.44 | 604.01"
+   },
+   {
+    "company": "jaybharat",
+    "measure": "operating_income",
+    "label": "Operating income, the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 604.01,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JayBharatSpicesPrivateLimited_April%2016_%202026_RR_391446.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 663.44 | 604.01"
+   },
+   {
+    "company": "jaybharat",
+    "measure": "pat",
+    "label": "Reported profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 7.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JayBharatSpicesPrivateLimited_April%2016_%202026_RR_391446.html",
+    "page": null,
+    "quote": "Reported profit after tax | Rs crore | 7.70 | 5.89"
+   },
+   {
+    "company": "jaybharat",
+    "measure": "pat",
+    "label": "Reported profit after tax, the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 5.89,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JayBharatSpicesPrivateLimited_April%2016_%202026_RR_391446.html",
+    "page": null,
+    "quote": "Reported profit after tax | Rs crore | 7.70 | 5.89"
+   },
+   {
+    "company": "jaybharat",
+    "measure": "capacity",
+    "label": "Installed capacity for grinding and processing spices",
+    "period": "as stated in the rationale of 16 Apr 2026",
+    "period_end": "2026-04-16",
+    "value": 28080,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JayBharatSpicesPrivateLimited_April%2016_%202026_RR_391446.html",
+    "page": null,
+    "quote": "JBSPL has an installed capacity of 28080 MT of grinding and processing of spices"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],

@@ -1,0 +1,561 @@
+{
+ "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles",
+ "path": "/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles/construction-vehicles",
+ "title": "Construction Vehicles",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's five listed construction equipment makers and the unlisted leaders JCB India and Tata Hitachi earn from roads, mines, defence and rail: BEML and ACE, the Jul–Sep 2026 results, registrations, steel costs and debt.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles.json",
+ "type": "full",
+ "questions": [
+  "Why did BEML's profit fall 30.6% in Jul–Sep 2026 when its revenue rose 42.0%?",
+  "Who leads India's construction equipment market, and how much of it is listed?",
+  "How much of ACE's 82.4% profit rise was a one-off?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Construction vehicle makers build the machines that dig, lift, load and haul"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from steel makers and component suppliers"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "run from BEML's mining, defence and rail equipment to ACE's cranes"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "JCB India had 3,656, a 53.89% share"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "So the two largest hold most of the value, and the five"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "coal output rose 23.1% in October 2026"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Dealers registered 49,111 machines in Apr–Nov 2026"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "about 35% of Tata Hitachi's raw material consumption was imported in FY2026"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "January to March is the strong quarter."
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "BEML's revenue fell to ₹3,899 Cr in FY23 from ₹4,337 Cr in FY22"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no installed capacity or utilisation figures for the construction equipment makers, and the filings read for this report give none; it waits for capacity figures from filings."
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Wholesale prices rose 12.29% in October 2026"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no split of the makers' costs into power, fuel, staff and freight, and the filings read for this report do not give it; it waits for cost lines from filings."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Tata Hitachi's operating margin stayed near 12%, at 11.9% in FY26 against 12.8%"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations was ₹886 Cr, 19.1% more than"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's file holds units registered and revenue, but not the average selling price of a machine or the profit per machine as the companies report them, and the report does not work them out; it waits for the makers' own per-unit figures."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "ACE's operating margin rose every year, from 9.3% in FY22"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Tata Hitachi cut its net working capital to 7% of operating income in FY2026 from 12% in FY2025"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Tata Hitachi plans capital spending of ₹180-200 Cr in FY2027"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "carries debt of 1.61 times its equity, the most stretched balance sheet here"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they earned revenue of ₹2,772 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "ACE's operating margin was 14.6%, 15.2%, 16.7%, 15.0% and 15.1%"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at 3 of the 5 companies and fell at 1"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "ACE guided FY27 revenue growth of 18–20%"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "trades at 121.4 times its last four quarters' earnings"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Ajax Engineering (₹7,446 Cr) is the mid-size maker"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "ACE's share of wheeled machines slipped to 9.35% in November 2026 from 9.70%"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "booking a ₹50 Cr gain in Jul–Sep 2026"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "held 54.03% of BEML"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "earned operating income of ₹5,612.0 Cr in FY26"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "raised the repo rate by a further 50 basis points to 6.00% in early December 2026"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no central government scheme aimed at construction equipment makers with official figures; it waits for ministry data on schemes that touch the sub-industry."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure on the GST and customs duties that apply to construction equipment; it waits for GST Council, CBIC and Budget data."
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "99.82% of wheeled construction machines registered in November 2026 ran on diesel"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the repo rate rose to 6.00% in early December 2026"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "BEML trades at 121.4 times earnings and 7.03 times book"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "TIL fell 25.95% and Brady"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "by 1.91 points to 8.46% at ACE"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "the transition to CEV-V emission norms for engines favours excavators over backhoe loaders"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "its quarterly margin swung from 15.1% to 0.2%"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "ACE registered 634 wheeled machines in November 2026"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Construction Vehicles is one of the basic industries NSE uses inside the Agricultural, Commercial &amp; Construction Vehicles industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "excavators are over 80% of revenue"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Tata Hitachi had 51 dealers and over 310 service outlets"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of volumes, selling prices, EV share and exports for five quarters cannot be shown; FADA's registrations for one month are in the text and the KPI table of the balance sheet section."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Revenue up by almost a third."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 5 listed companies, each with its own full snapshot; there are no companies beyond the top 15 to name."
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts 5 listed construction vehicle makers worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">44,811</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; their Jul–Sep 2026 revenue rose 30.8% to ₹2,772 Cr and net profit attributable to shareholders 45.6% to ₹247 Cr.",
+   "body_html": "<ul><li><b>Five listed makers.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies in the Construction Vehicles sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">44,811</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a> is worth ₹<span class=\"lv\" data-lv=\"c:BEML:market_cap:0g\">19,869</span> Cr, <span class=\"lv\" data-lv=\"c:BEML:share_of_value_pct:1\">44.3</span>% of the total, and <a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a> ₹<span class=\"lv\" data-lv=\"c:ACE:market_cap:0g\">15,737</span> Cr, <span class=\"lv\" data-lv=\"c:ACE:share_of_value_pct:1\">35.1</span>%.</li><li><b>Revenue up by almost a third.</b> The five earned revenue of ₹2,772 Cr in Jul–Sep 2026, 30.8% more than a year earlier, and net profit attributable to shareholders of ₹247 Cr, up 45.6%; the operating margin was 10.0% against 10.8%.</li><li><b>BEML sold more but earned less.</b> BEML's revenue rose 42.0% to ₹1,192 Cr while its profit fell 30.6% to ₹33 Cr; its order book was ₹21,388 Cr at 30 Sep 2026.</li><li><b>ACE's profit jumped, partly one-off.</b> Action Construction Equipment's profit rose 82.4% to ₹164 Cr, including a ₹50 Cr gain on moving its heavy-crane business into a joint venture; its profit before tax and one-offs rose 34.9%.</li><li><b>Registrations grew.</b> Dealers registered 6,784 wheeled construction machines in November 2026, 15.81% more than a year earlier, and 49,111 in Apr–Nov 2026, up 6.61% (FADA).</li><li><b>The market leader is unlisted.</b> JCB India had 53.89% of November's wheeled registrations; ACE had 9.35% and Ajax Engineering 6.24%. Tata Hitachi, also unlisted, earned operating income of ₹5,612.0 Cr in FY26.</li><li><b>Shares mostly rose.</b> Of the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+9.5</span>% and the median P/E is 30.9 across the 4 with four quarters of profit.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 246
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts 5 listed construction vehicle makers worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">44,811</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, of which BEML is <span class=\"lv\" data-lv=\"c:BEML:share_of_value_pct:1\">44.3</span>% and Action Construction Equipment <span class=\"lv\" data-lv=\"c:ACE:share_of_value_pct:1\">35.1</span>%; dealers registered 49,111 wheeled machines in Apr–Nov 2026.",
+   "body_html": "<p>Construction vehicle makers build the machines that dig, lift, load and haul on building sites, roads, mines and factories: excavators, backhoe loaders, dump trucks, cranes, wheel loaders, forklifts and concrete equipment. Their customers are road and building contractors, mining companies, ports and factories, equipment rental firms, and the government, which buys machines for mines, defence and railways. Most machines are bought on loans, so finance companies and banks sit close to the customer.</p><p>The value chain runs from steel makers and component suppliers, including imported engines and hydraulics, to the equipment maker, which assembles the machine, to dealers who sell, finance and service it, and to the contractor or miner who uses it. After the sale the maker keeps earning from spare parts and service, a steadier and higher-margin business than the machine itself (the team's notes).</p><p><b>Where this sub-industry sits.</b> Construction Vehicles is one of the basic industries NSE uses inside the Agricultural, Commercial &amp; Construction Vehicles industry, beside commercial vehicles, tractors and the dealers of all three, and holds <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies in FinLit's data of 21 Dec 2026. The <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles\">Agricultural, Commercial &amp; Construction Vehicles industry report</a> covers the industry as a whole; this report goes deeper into construction and mining equipment: its demand, its makers' results, its unlisted leaders and each listed company, and does not repeat that report.</p><p><b>Shape and concentration.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">44,811</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and all 5 are worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a>, majority owned by the government, makes mining dump trucks and earthmovers, defence vehicles and metro and rail coaches; it is worth ₹<span class=\"lv\" data-lv=\"c:BEML:market_cap:0g\">19,869</span> Cr, <span class=\"lv\" data-lv=\"c:BEML:share_of_value_pct:1\">44.3</span>% of the total. <a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a>, India's largest maker of pick-and-carry cranes, which also sells forklifts and farm machines, is worth ₹<span class=\"lv\" data-lv=\"c:ACE:market_cap:0g\">15,737</span> Cr, <span class=\"lv\" data-lv=\"c:ACE:share_of_value_pct:1\">35.1</span>%. <a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Ajax Engineering</a> is worth ₹<span class=\"lv\" data-lv=\"c:AJAXENGG:market_cap:0g\">7,446</span> Cr (<span class=\"lv\" data-lv=\"c:AJAXENGG:share_of_value_pct:1\">16.6</span>%), <a class=\"kd-lk2\" href=\"/stocks/TIL\">TIL</a>, a crane maker, ₹<span class=\"lv\" data-lv=\"c:TIL:market_cap:0g\">1,615</span> Cr (<span class=\"lv\" data-lv=\"c:TIL:share_of_value_pct:1\">3.6</span>%) and <a class=\"kd-lk2\" href=\"/stocks/505690\">Brady &amp; Morris Engineering</a> ₹<span class=\"lv\" data-lv=\"c:505690:market_cap:0\">144</span> Cr (<span class=\"lv\" data-lv=\"c:505690:share_of_value_pct:1\">0.3</span>%). So the two largest hold most of the value, and the five, the whole sub-industry, hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%. No company is inside another's results on FinLit's overlap list, so every sum counts each company once.</p><p><b>Parts and their weights.</b> NSE uses one basic industry for the group, so there is no official split below it: the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies in FinLit's data of 21 Dec 2026 run from BEML's mining, defence and rail equipment to ACE's cranes and Ajax's concrete machines. The split that matters most is between listed and unlisted makers, and here most of the market is unlisted.</p><p><b>Organised and listed shares.</b> FADA, the dealers' association, counts every wheeled construction machine registered at India's transport offices. Of the 6,784 registered in November 2026, JCB India had 3,656, a 53.89% share; ACE had 634 (9.35%) and Ajax 423 (6.24%); Escorts Kubota's construction equipment arm, listed but outside this sub-industry, 395 (5.82%); and the unlisted Bull Machines, Tata Hitachi, Case New Holland, Caterpillar, Doosan Bobcat and Schwing Stetter between 4.41% and 1.34% each. Makers with less than 1% each had 734 machines between them. BEML's mining machines and many excavators are not in these registrations, which cover wheeled machines only.</p><p><b>Product split.</b> No official figure splits the sub-industry's revenue by machine. The companies show where the money is: at Tata Hitachi, excavators are over 80% of revenue (ICRA, 27 Jul 2026); JCB's 53.89% of wheeled registrations rests on backhoe loaders; ACE's on pick-and-carry cranes; BEML's revenue mixes mining, defence and rail equipment, with an order book of ₹21,388 Cr at 30 Sep 2026.</p><p><b>Operating environment.</b> Building and mining were busy in late 2026: cement output rose 15.4%, steel 7.3% and coal 23.1% in October 2026, and capital goods output 22.5% (the team's notes). Of the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+9.5</span>%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">5</span></td><td>21 Dec 2026</td><td>FinLit's classification table, NSE basic industry Construction Vehicles</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">44,811</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>BEML is <span class=\"lv\" data-lv=\"c:BEML:share_of_value_pct:1\">44.3</span>%</td></tr><tr><td>Wheeled construction equipment registered</td><td class=\"kd-r\">6,784</td><td>Nov 2026</td><td>+15.81% on November 2025 (FADA)</td></tr><tr><td>Wheeled construction equipment registered</td><td class=\"kd-r\">49,111</td><td>Apr–Nov 2026</td><td>+6.61% on a year earlier (FADA)</td></tr><tr><td>JCB India's share of registrations</td><td class=\"kd-r\">53.89%</td><td>Nov 2026</td><td>the unlisted market leader</td></tr><tr><td>Five companies' revenue</td><td class=\"kd-r\">₹2,772 Cr</td><td>Jul–Sep 2026</td><td>+30.8% on Jul–Sep 2025 (FinLit)</td></tr><tr><td>BEML order book</td><td class=\"kd-r\">₹21,388 Cr</td><td>30 Sep 2026</td><td>defence, rail and mining orders</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 654
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Dealers registered 49,111 wheeled construction machines in Apr–Nov 2026, 6.61% more than a year earlier, and 6,784 in November 2026 (+15.81%); cement output rose 15.4% and coal 23.1% in October 2026.",
+   "body_html": "<p><b>Market size.</b> The nearest official measure of the market is FADA's count of wheeled construction equipment registered at 1,469 of India's 1,470 transport offices. Dealers registered 49,111 machines in Apr–Nov 2026, 6.61% more than the 46,068 of Apr–Nov 2025. In November 2026 they registered 6,784, up 15.81% from 5,858 a year earlier but down 8.74% from 7,434 in October 2026. FADA describes the month as infrastructure-led. This count leaves out machines that are not registered for the road, such as large mining trucks and excavators moved on trailers, so it understates the whole market; FinLit holds no official figure for it in value.</p><p><b>End markets.</b> Demand comes from four places. Roads and buildings use backhoe loaders, excavators and cranes; cement output, a guide to building activity, rose 15.4% in October 2026 and steel 7.3%. Mining uses dump trucks, excavators and loaders; coal output rose 23.1% in October 2026, and ICRA notes healthy demand from the mining segment for Tata Hitachi in FY2026. Defence and railways buy from BEML, whose order book of ₹21,388 Cr at 30 Sep 2026 covers defence, rail and mining. Factories, warehouses and ports buy cranes and forklifts from ACE and TIL. Capital goods output, which includes these machines, rose 22.5% in October 2026 (the team's notes).</p><p><b>Exports and imports.</b> FinLit holds no official trade figure for construction equipment. Imports matter on the cost side: about 35% of Tata Hitachi's raw material consumption was imported in FY2026, and ICRA names competition from Chinese makers as a pressure on the domestic industry. Tata Hitachi is also building exports and contract manufacturing within its Japanese parent's group.</p><p><b>Capacity.</b> FinLit's file holds no installed capacity or utilisation figures for these makers; Tata Hitachi makes its machines at two plants, Dharwad and Kharagpur (ICRA). How busy the makers are shows instead in their results: the five listed makers' revenue rose 30.8% in Jul–Sep 2026, and Tata Hitachi's machine volumes rose 9% in FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Wheeled construction equipment registered</td><td class=\"kd-r\">6,784 (+15.81%)</td><td>Nov 2026</td><td>FADA</td></tr><tr><td>Wheeled construction equipment registered</td><td class=\"kd-r\">49,111 (+6.61%)</td><td>Apr–Nov 2026</td><td>FADA</td></tr><tr><td>Cement output</td><td class=\"kd-r\">+15.4%</td><td>Oct 2026</td><td>Office of the Economic Adviser</td></tr><tr><td>Coal output</td><td class=\"kd-r\">+23.1%</td><td>Oct 2026</td><td>Office of the Economic Adviser</td></tr><tr><td>Steel output</td><td class=\"kd-r\">+7.3%</td><td>Oct 2026</td><td>Office of the Economic Adviser</td></tr><tr><td>Capital goods output (IIP)</td><td class=\"kd-r\">+22.5%</td><td>Oct 2026</td><td>MoSPI</td></tr><tr><td>BEML order book</td><td class=\"kd-r\">₹21,388 Cr</td><td>30 Sep 2026</td><td>BEML, 5 Nov 2026</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Wheeled construction equipment registrations by maker, November 2026</caption><thead><tr><th>Maker</th><th class=\"kd-r\">Nov 2026</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Nov 2025</th><th class=\"kd-r\">Share</th></tr></thead><tbody><tr><td>JCB India (unlisted)</td><td class=\"kd-r\">3,656</td><td class=\"kd-r\">53.89%</td><td class=\"kd-r\">3,407</td><td class=\"kd-r\">58.16%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a></td><td class=\"kd-r\">634</td><td class=\"kd-r\">9.35%</td><td class=\"kd-r\">568</td><td class=\"kd-r\">9.70%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Ajax Engineering</a></td><td class=\"kd-r\">423</td><td class=\"kd-r\">6.24%</td><td class=\"kd-r\">300</td><td class=\"kd-r\">5.12%</td></tr><tr><td>Escorts Kubota, construction equipment (listed elsewhere)</td><td class=\"kd-r\">395</td><td class=\"kd-r\">5.82%</td><td class=\"kd-r\">306</td><td class=\"kd-r\">5.22%</td></tr><tr><td>Bull Machines (unlisted)</td><td class=\"kd-r\">299</td><td class=\"kd-r\">4.41%</td><td class=\"kd-r\">120</td><td class=\"kd-r\">2.05%</td></tr><tr><td>Tata Hitachi (unlisted)</td><td class=\"kd-r\">190</td><td class=\"kd-r\">2.80%</td><td class=\"kd-r\">110</td><td class=\"kd-r\">1.88%</td></tr><tr><td>Case New Holland (unlisted)</td><td class=\"kd-r\">133</td><td class=\"kd-r\">1.96%</td><td class=\"kd-r\">108</td><td class=\"kd-r\">1.84%</td></tr><tr><td>Caterpillar India (unlisted)</td><td class=\"kd-r\">128</td><td class=\"kd-r\">1.89%</td><td class=\"kd-r\">125</td><td class=\"kd-r\">2.13%</td></tr><tr><td>Doosan Bobcat India (unlisted)</td><td class=\"kd-r\">101</td><td class=\"kd-r\">1.49%</td><td class=\"kd-r\">49</td><td class=\"kd-r\">0.84%</td></tr><tr><td>Schwing Stetter India (unlisted)</td><td class=\"kd-r\">91</td><td class=\"kd-r\">1.34%</td><td class=\"kd-r\">64</td><td class=\"kd-r\">1.09%</td></tr><tr><td>Others (under 1% each)</td><td class=\"kd-r\">734</td><td class=\"kd-r\">10.82%</td><td class=\"kd-r\">701</td><td class=\"kd-r\">11.97%</td></tr><tr><td>Total</td><td class=\"kd-r\">6,784</td><td class=\"kd-r\">100.00%</td><td class=\"kd-r\">5,858</td><td class=\"kd-r\">100.00%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 322
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Action Construction Equipment turned ₹886 Cr of Jul–Sep 2026 revenue into ₹134 Cr of operating profit, a 15.1% margin, and ₹164 Cr of net profit attributable to shareholders, helped by a ₹50 Cr one-off gain.",
+   "body_html": "<p>An equipment maker earns a margin on each machine it sells and more on the spare parts and service that follow for years after (the team's notes). Machines are sold to contractors, miners, rental firms and the government, usually through dealers who also arrange finance. The maker's main cost is steel and bought-in components such as engines and hydraulics; steel costs are passed on in prices with a lag. Government orders, such as BEML's defence vehicles and metro coaches, come as large contracts executed over several quarters, so revenue can jump in the quarter a batch is delivered.</p><p>Two shapes of business sit in this sub-industry. Volume makers such as ACE and Ajax sell many standard machines through dealers and earn steady margins on scale. Project makers such as BEML build to order for the government and large miners, so their revenue follows deliveries and their margins can swing widely from quarter to quarter.</p><p><b>A worked example: Action Construction Equipment, Jul–Sep 2026.</b> Revenue from operations was ₹886 Cr, 19.1% more than the ₹744 Cr of Jul–Sep 2025. After steel, components, staff and other operating costs, operating profit (EBITDA, before interest, depreciation, other income and tax) was ₹134 Cr, up 22.9%, an operating margin of 15.1% against 14.6%. Other income was ₹46.1 Cr, which includes a ₹50 Cr gain the company booked on moving its heavy-crane business into a joint venture, so total income was ₹932 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹164 Cr, up 82.4%. Without the one-off, the company said its profit before tax rose 34.9% to ₹167 Cr (its results of 12 Nov 2026).</p><p><b>A project maker: BEML.</b> BEML's revenue was ₹1,192 Cr in Jul–Sep 2026, up 42.0%, but its operating profit was ₹79 Cr, a 6.7% margin, and its net profit attributable to shareholders ₹33 Cr, down 30.6%. In the quarter before, Apr–Jun 2026, it lost ₹27 Cr on revenue of ₹820 Cr; in Jan–Mar 2026 it earned ₹180 Cr on ₹1,794 Cr. Its net margin was 3.3% in FY26, against ACE's 12.7% (the team's notes).</p><p><b>An unlisted maker: Tata Hitachi.</b> Tata Hitachi earned operating income of ₹5,612.0 Cr in FY26 and a profit of ₹403.5 Cr, with an operating margin of 11.9%, steadied by its spare parts and service revenue (ICRA).</p><p><b>Unit economics.</b> FinLit's file holds units registered and revenue, but not the average price of a machine or the profit per machine as the companies report them, and the report does not work them out (see the method).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Action Construction Equipment</th><th class=\"kd-r\">BEML</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">886</td><td class=\"kd-r\">1,192</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">133.9</td><td class=\"kd-r\">79.4</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">6.7%</td></tr><tr><td>Other income</td><td class=\"kd-r\">46.1</td><td class=\"kd-r\">6.5</td></tr><tr><td>Total income</td><td class=\"kd-r\">932</td><td class=\"kd-r\">1,198</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">164</td><td class=\"kd-r\">33</td></tr><tr><td>Profit growth on a year earlier</td><td class=\"kd-r\"><span class=\"kd-up\">+82.4%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−30.6%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 419
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 5 listed companies earned revenue of ₹2,772 Cr in Jul–Sep 2026, 30.8% more than a year earlier and 25.2% more than in Apr–Jun 2026; net profit attributable to shareholders rose 45.6% to ₹247 Cr.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies have Jul–Sep 2026 results in FinLit's data. Together they earned revenue of ₹2,772 Cr, up 30.8% from ₹2,119 Cr in Jul–Sep 2025 and 25.2% from ₹2,214 Cr in Apr–Jun 2026. Net profit attributable to shareholders was ₹247 Cr, up 45.6% on a year earlier and 73.4% on the quarter before, when it was ₹143 Cr. The operating margin was 10.0%, against 10.8% a year earlier and 8.4% in Apr–Jun 2026. Part of the profit rise is ACE's one-off gain of ₹50 Cr.</p><p><b>Who grew and who fell.</b> Profit grew at 3 of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">5</span> companies and fell at 1; 1 made a loss. ACE's profit rose 82.4%, Ajax's 30.3% and Brady &amp; Morris's 2.1%; BEML's fell 30.6%; TIL lost ₹1.5 Cr, a smaller loss than the ₹7.7 Cr of a year earlier. Revenue grew at four of the five: TIL's by 146.5% to ₹193 Cr, BEML's by 42.0%, ACE's by 19.1% and Ajax's by 9.5%; Brady &amp; Morris's rose 8.0% to ₹14 Cr.</p><p><b>What explains the spread.</b> BEML's revenue jumped but its operating margin fell to 6.7% from 8.7%, so profit fell; its results do not say why in the figures FinLit holds, and the team's notes frame it as the quarter's question. ACE's margin edged up to 15.1% and its other income added the one-off. Ajax's margin rose slightly, to 10.6% from 10.2%, while its other income grew to ₹19.8 Cr from ₹10.1 Cr. TIL moved closer to break-even as its revenue more than doubled.</p><p><b>Seasonality.</b> January to March is the strong quarter. In FinLit's five quarters, revenue was highest in Jan–Mar 2026 at ₹3,708 Cr, against ₹2,119 Cr to ₹2,772 Cr in the others, and profit too, at ₹377 Cr; the operating margin was 15.4% in that quarter against 7.4% to 10.8% in the others. BEML's revenue of ₹1,794 Cr and Ajax's of ₹758 Cr in Jan–Mar 2026 were their highest, the pattern of deliveries bunched before the financial year ends in March. Apr–Jun is usually the weakest.</p><p><b>Management's own words.</b> ACE guided FY27 revenue growth of 18–20%, keeping margins through mix and pricing (its results call of 13 Nov 2026). BEML reported an order book of ₹21,388 Cr at 30 Sep 2026 (its results of 5 Nov 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter: the five listed companies (₹ Cr)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">YoY</th><th class=\"kd-r\">QoQ</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">2,119</td><td class=\"kd-r\">2,214</td><td class=\"kd-r\">2,772</td><td class=\"kd-r\"><span class=\"kd-up\">+30.8%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+25.2%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">170</td><td class=\"kd-r\">143</td><td class=\"kd-r\">247</td><td class=\"kd-r\"><span class=\"kd-up\">+45.6%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+73.4%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">10.8%</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Company by company, Jul–Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit attributable ₹ Cr</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a></td><td class=\"kd-r\">1,192</td><td class=\"kd-r\"><span class=\"kd-up\">+42.0%</span></td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">33</td><td class=\"kd-r\"><span class=\"kd-dn\">−30.6%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a></td><td class=\"kd-r\">886</td><td class=\"kd-r\"><span class=\"kd-up\">+19.1%</span></td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">164</td><td class=\"kd-r\"><span class=\"kd-up\">+82.4%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Ajax Engineering</a></td><td class=\"kd-r\">487</td><td class=\"kd-r\"><span class=\"kd-up\">+9.5%</span></td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">51</td><td class=\"kd-r\"><span class=\"kd-up\">+30.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIL\">TIL</a></td><td class=\"kd-r\">193</td><td class=\"kd-r\"><span class=\"kd-up\">+146.5%</span></td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.5</span></td><td class=\"kd-r\">loss</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/505690\">Brady &amp; Morris Engineering</a></td><td class=\"kd-r\">14</td><td class=\"kd-r\"><span class=\"kd-up\">+8.0%</span></td><td class=\"kd-r\">5.9%</td><td class=\"kd-r\">0.5</td><td class=\"kd-r\"><span class=\"kd-up\">+2.1%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 375
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "BEML is worth ₹<span class=\"lv\" data-lv=\"c:BEML:market_cap:0g\">19,869</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:BEML:share_of_value_pct:1\">44.3</span>% of the sub-industry, and trades at <span class=\"lv\" data-lv=\"c:BEML:pe_ttm:1\">121.4</span> times earnings; the unlisted JCB India had 53.89% of November 2026's wheeled registrations.",
+   "body_html": "<p>The peer table shows all <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies in order of market value. <a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a> trades at <span class=\"lv\" data-lv=\"c:BEML:pe_ttm:1\">121.4</span> times its last four quarters' earnings of ₹163.72 Cr, with an ROE of 5.7% and an ROCE of 6.81%; its sales grew 4.11% a year on average over five years. <a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a> trades at 30.8 times its ₹511.05 Cr, with an ROE of 22.49%, an ROCE of 30.31% and five-year sales growth of 21.73%, the highest returns here (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Ajax Engineering</a> trades at <span class=\"lv\" data-lv=\"c:AJAXENGG:pe_ttm:1\">31.1</span> times, with an ROE of 15.94% and no debt. <a class=\"kd-lk2\" href=\"/stocks/TIL\">TIL</a> has no P/E because it lost ₹24.46 Cr over the four quarters, and carries debt of 1.61 times its equity. <a class=\"kd-lk2\" href=\"/stocks/505690\">Brady &amp; Morris Engineering</a> trades at 30.0 times its small profit of ₹4.82 Cr.</p><p><b>Who gained share.</b> In FinLit's results ACE earned ₹3,280 Cr in FY26, just below its ₹3,327 Cr of FY25, while BEML's revenue rose to ₹4,351 Cr from ₹4,022 Cr and Ajax's to ₹2,103 Cr from ₹2,074 Cr. In FADA's registrations ACE's share of wheeled machines slipped to 9.35% in November 2026 from 9.70% a year earlier, while Ajax's rose to 6.24% from 5.12%. JCB India's share fell to 53.89% from 58.16%, and Bull Machines' rose to 4.41% from 2.05%.</p><p><b>The unlisted players.</b> The largest makers of construction equipment in India have no Indian share price. JCB India registered 3,656 wheeled machines in November 2026, more than every listed maker together. Tata Hitachi, owned 60% by Japan's Hitachi Construction Machinery and about 40% by Tata Motors, earned operating income of ₹5,612.0 Cr in FY26, more than BEML's revenue of ₹4,351 Cr, and a profit of ₹403.5 Cr. The listed makers compete with them and with Caterpillar and Komatsu (the team's notes). None of the unlisted figures is added to any listed total.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table: the listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a></td><td class=\"kd-r\">19,869</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BEML:share_of_value_pct:1\">44.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BEML:pe_ttm:1\">121.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BEML:pb:2\">7.03</span>×</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\">6.81%</td><td class=\"kd-r\">5.86%</td><td class=\"kd-r\">4.11%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:BEML:return_1y:2s\">+45.03</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a></td><td class=\"kd-r\">15,737</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACE:share_of_value_pct:1\">35.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACE:pe_ttm:1\">30.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACE:pb:2\">7.16</span>×</td><td class=\"kd-r\">22.49%</td><td class=\"kd-r\">30.31%</td><td class=\"kd-r\">17.57%</td><td class=\"kd-r\">21.73%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ACE:return_1y:2s\">+49.25</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Ajax Engineering</a></td><td class=\"kd-r\">7,446</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AJAXENGG:share_of_value_pct:1\">16.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AJAXENGG:pe_ttm:1\">31.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AJAXENGG:pb:2\">4.93</span>×</td><td class=\"kd-r\">15.94%</td><td class=\"kd-r\">21.13%</td><td class=\"kd-r\">14.6%</td><td class=\"kd-r\">21.49%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:AJAXENGG:return_1y:2s\">+9.47</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIL\">TIL</a></td><td class=\"kd-r\">1,615</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIL:share_of_value_pct:1\">3.6</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIL:pb:2\">5.34</span>×</td><td class=\"kd-r\"><span class=\"kd-dn\">−8.23%</span></td><td class=\"kd-r\">3.96%</td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\">0.63%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:TIL:return_1y:2s\">−25.95</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/505690\">Brady &amp; Morris Engineering</a></td><td class=\"kd-r\">144</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:505690:share_of_value_pct:1\">0.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:505690:pe_ttm:1\">30.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:505690:pb:2\">2.53</span>×</td><td class=\"kd-r\">8.89%</td><td class=\"kd-r\">12.85%</td><td class=\"kd-r\">9.64%</td><td class=\"kd-r\">13.93%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:505690:return_1y:2s\">−30.04</span>%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted players: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Operating income ₹ Cr</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th class=\"kd-r\">Wheeled registrations, Nov 2026</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>JCB India</td><td>J.C. Bamford Excavators (UK)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">3,656 (53.89%)</td><td>Nov 2026</td><td>FADA</td></tr><tr><td>Tata Hitachi Construction Machinery</td><td>Hitachi Construction Machinery 60%, Tata Motors about 40%</td><td class=\"kd-r\">5,612.0</td><td class=\"kd-r\">403.5</td><td class=\"kd-r\">190 (2.80%)</td><td>FY26; Nov 2026</td><td>ICRA, 27 Jul 2026; FADA</td></tr><tr><td>Bull Machines</td><td>private</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">299 (4.41%)</td><td>Nov 2026</td><td>FADA</td></tr><tr><td>Case New Holland Construction Equipment (India)</td><td>CNH group</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">133 (1.96%)</td><td>Nov 2026</td><td>FADA</td></tr><tr><td>Caterpillar India</td><td>Caterpillar Inc. (US)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">128 (1.89%)</td><td>Nov 2026</td><td>FADA</td></tr></tbody></table></div><p><small>Unlisted companies have no share price, so no market value, P/E or return; they are left out of every listed-only sum, share and median. Tata Hitachi's figures are standalone and provisional, as its rating agency gives them.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 338
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The five makers' operating margin was 10.0% in Jul–Sep 2026 against 10.8% a year earlier; over five years ACE's yearly margin rose from 9.3% in FY22 to 15.4% in FY26, while BEML's fell to 6.9% in FY26 from 12.6%.",
+   "body_html": "<p><b>Five quarters.</b> The leaders' margins tell two stories. ACE's operating margin was 14.6%, 15.2%, 16.7%, 15.0% and 15.1% over the five quarters to Jul–Sep 2026, steady as its revenue moved between ₹744 Cr and ₹1,029 Cr. BEML's swung from 8.7% to 0.3%, 15.1%, 0.2% and 6.7%: it made losses attributable to shareholders of ₹22 Cr in Oct–Dec 2025 and ₹27 Cr in Apr–Jun 2026, and profits of ₹180 Cr in Jan–Mar 2026 and ₹33 Cr in Jul–Sep 2026. Ajax's margin ran between 10.2% and 15.1%; TIL's rose from 0.1% to 6.5% as its revenue grew. For the five together the margin was 10.8%, 7.4%, 15.4%, 8.4% and 10.0%.</p><p><b>Five years.</b> On yearly figures ACE's operating margin rose every year, from 9.3% in FY22 to 10.2%, 13.8%, 15.2% and 15.4% in FY26, as its revenue doubled from ₹1,630 Cr to ₹3,327 Cr in FY25 and its profit rose from ₹105 Cr to ₹415 Cr in FY26. BEML's margin rose from 7.1% in FY22 to 12.6% in FY25, then fell to 6.9% in FY26, when its profit halved to ₹142 Cr from ₹293 Cr on revenue of ₹4,351 Cr. Ajax's margin was 15.3% in FY25 and 12.6% in FY26. TIL lost money at the operating level from FY22 to FY24, with margins of −186.2%, −128.3% and −113.7%, before small positive margins of 3.9% and 1.4% in FY25 and FY26.</p><p><b>Raw materials and input costs.</b> Steel and bought-in components are most of a machine's cost; at Tata Hitachi raw materials are the majority of the cost structure and about 35% of them were imported in FY2026 (ICRA). Wholesale prices rose 12.29% in October 2026 (the team's notes), and ICRA notes elevated steel prices in Jan–Mar 2026 and elevated commodity costs since January 2026.</p><p><b>Pricing power.</b> The leaders have held margins through cost swings. Tata Hitachi's operating margin stayed near 12%, at 11.9% in FY26 against 12.8%, despite elevated steel prices in Jan–Mar 2026, aided by cost cutting and spare parts and service revenue, ICRA says. ACE's margin rose through FY22 to FY26 while steel costs moved, and its management said it would keep margins through mix and pricing. BEML, selling to government buyers on contracts, has had the widest swings.</p><p><b>Entry barriers.</b> A new maker needs a dealer and service network, a brand that buyers and lenders trust, and the technology for engines that meet emission rules. Tata Hitachi had 51 dealers and over 310 service outlets at the end of FY2026 (ICRA); JCB India's 53.89% share of wheeled registrations shows how far scale has concentrated the market. Imported components (about 35% of Tata Hitachi's raw materials) and foreign technology partners are common; government orders such as BEML's need defence and rail approvals.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters: operating margin</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a></td><td class=\"kd-r\">8.7%</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">0.2%</td><td class=\"kd-r\">6.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a></td><td class=\"kd-r\">14.6%</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">15.0%</td><td class=\"kd-r\">15.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Ajax Engineering</a></td><td class=\"kd-r\">10.2%</td><td class=\"kd-r\">10.3%</td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">12.5%</td><td class=\"kd-r\">10.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIL\">TIL</a></td><td class=\"kd-r\">0.1%</td><td class=\"kd-r\">1.7%</td><td class=\"kd-r\">9.1%</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\">6.5%</td></tr><tr><td>All five</td><td class=\"kd-r\">10.8%</td><td class=\"kd-r\">7.4%</td><td class=\"kd-r\">15.4%</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">10.0%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five years: revenue, profit and margin of the leaders</caption><thead><tr><th>Company and measure</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>BEML revenue ₹ Cr</td><td class=\"kd-r\">4,337</td><td class=\"kd-r\">3,899</td><td class=\"kd-r\">4,054</td><td class=\"kd-r\">4,022</td><td class=\"kd-r\">4,351</td></tr><tr><td>BEML op. margin</td><td class=\"kd-r\">7.1%</td><td class=\"kd-r\">9.3%</td><td class=\"kd-r\">10.9%</td><td class=\"kd-r\">12.6%</td><td class=\"kd-r\">6.9%</td></tr><tr><td>BEML net profit attributable ₹ Cr</td><td class=\"kd-r\">129</td><td class=\"kd-r\">158</td><td class=\"kd-r\">282</td><td class=\"kd-r\">293</td><td class=\"kd-r\">142</td></tr><tr><td>ACE revenue ₹ Cr</td><td class=\"kd-r\">1,630</td><td class=\"kd-r\">2,160</td><td class=\"kd-r\">2,914</td><td class=\"kd-r\">3,327</td><td class=\"kd-r\">3,280</td></tr><tr><td>ACE op. margin</td><td class=\"kd-r\">9.3%</td><td class=\"kd-r\">10.2%</td><td class=\"kd-r\">13.8%</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">15.4%</td></tr><tr><td>ACE net profit attributable ₹ Cr</td><td class=\"kd-r\">105</td><td class=\"kd-r\">172</td><td class=\"kd-r\">328</td><td class=\"kd-r\">409</td><td class=\"kd-r\">415</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 450
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Ajax Engineering has no debt and ACE's debt is 0.06 times equity, while TIL's is 1.61 times; BEML's net debt was 1.0 times a year's operating profit, and Tata Hitachi cut its debt to ₹86 Cr.",
+   "body_html": "<p><b>Debt.</b> Most makers here carry little debt. Ajax has none, ACE's debt is 0.06 times its equity and Brady &amp; Morris's 0.1 times; BEML's is 0.22 times and its net debt was 1.0 times a year's operating profit in December 2026 (the team's notes). TIL, which lost money over the last four quarters, carries debt of 1.61 times its equity, the most stretched balance sheet here. Across the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies the median debt to equity is 0.1. Among unlisted makers, Tata Hitachi reduced its total debt to about ₹86 Cr at 31 Mar 2026, all of it lease liabilities, from ₹310.5 Cr a year earlier, and its interest coverage rose to 18.9 times (ICRA).</p><p><b>Returns.</b> ACE's ROCE is 30.31% and Ajax's 21.13%; Brady &amp; Morris's 12.85%, BEML's 6.81% and TIL's 3.96%. The median ROCE across the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies is 12.8% and the median ROE 8.9%.</p><p><b>Working capital and cash.</b> Equipment makers tie up money in stocks of steel, parts and finished machines, and in payments due from customers; government buyers can pay late, which the team's notes name as a risk for BEML. Tata Hitachi cut its net working capital to 7% of operating income in FY2026 from 12% in FY2025, which let its free cash and liquid investments rise to ₹231 Cr at 31 Mar 2026 even after paying a dividend of about ₹220 Cr (ICRA). FinLit's file holds no cash-flow statement for the listed makers, so their cash conversion is not shown.</p><p><b>Capital spending.</b> Tata Hitachi plans capital spending of ₹180-200 Cr in FY2027, funded from its own cash (ICRA). FinLit's file holds no capital spending figures for the listed makers.</p><p><b>The sub-industry's own measures.</b> The autos family's measures are volumes by segment, average selling price, EV share and exports. FinLit holds volumes from FADA's registrations: ACE registered 634 wheeled machines in November 2026 and Ajax 423, against 568 and 300 a year earlier. The EV share is negligible: 99.82% of wheeled construction machines registered in November 2026 ran on diesel. BEML's order book of ₹21,388 Cr at 30 Sep 2026 is its own measure of future revenue. Average selling prices and exports are not in FinLit's file, and a table of each company's KPIs for five quarters waits for FinLit's Industry KPI registry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns (FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a></td><td class=\"kd-r\">0.22</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\">6.81%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BEML:dividend_yield:2\">0.74</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a></td><td class=\"kd-r\">0.06</td><td class=\"kd-r\">22.49%</td><td class=\"kd-r\">30.31%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACE:dividend_yield:2\">0.16</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Ajax Engineering</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">15.94%</td><td class=\"kd-r\">21.13%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AJAXENGG:dividend_yield:1\">0.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIL\">TIL</a></td><td class=\"kd-r\">1.61</td><td class=\"kd-r\"><span class=\"kd-dn\">−8.23%</span></td><td class=\"kd-r\">3.96%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIL:dividend_yield:1\">0.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/505690\">Brady &amp; Morris Engineering</a></td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">8.89%</td><td class=\"kd-r\">12.85%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:505690:dividend_yield:1\">0.0</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry's own measures (KPIs)</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">Figure</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Action Construction Equipment</td><td>Wheeled machines registered</td><td class=\"kd-r\">634 (568 a year earlier)</td><td>Nov 2026</td><td>FADA</td></tr><tr><td>Ajax Engineering</td><td>Wheeled machines registered</td><td class=\"kd-r\">423 (300 a year earlier)</td><td>Nov 2026</td><td>FADA</td></tr><tr><td>BEML</td><td>Order book</td><td class=\"kd-r\">₹21,388 Cr</td><td>30 Sep 2026</td><td>BEML, 5 Nov 2026</td></tr><tr><td>Tata Hitachi (unlisted)</td><td>Machine sales volume growth</td><td class=\"kd-r\">9% (industry 3%)</td><td>FY26</td><td>ICRA</td></tr><tr><td>All makers</td><td>Diesel share of wheeled registrations</td><td class=\"kd-r\">99.82%</td><td>Nov 2026</td><td>FADA</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 376
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The five makers' revenue rose 30.8% in Jul–Sep 2026 as cement output grew 15.4% and coal 23.1% in October: infrastructure, mining, defence and rail orders and new emission rules drive the sub-industry.",
+   "body_html": "<h3>Infrastructure and building</h3><p>Roads, buildings, metros and ports are the largest users of construction machines. Cement output rose 15.4% and steel 7.3% in October 2026, and wheeled construction equipment registrations rose 15.81% in November 2026, which FADA calls infrastructure-led. ICRA expects Tata Hitachi's revenue to be supported by improving infrastructure execution, a recovery in road project awards and sustained mechanisation. ACE, whose cranes and backhoe loaders serve building sites, guided FY27 revenue growth of 18–20%.</p><h3>Mining, defence and rail</h3><p>Mining buys the largest machines: coal output rose 23.1% in October 2026, and healthy mining demand helped Tata Hitachi's operating income grow about 12% to ₹5,612.0 Cr in FY26. BEML's order book of ₹21,388 Cr at 30 Sep 2026 spans mining, defence and rail; its revenue rose 42.0% in Jul–Sep 2026 as deliveries came through. Defence vehicles and metro coaches are ordered by the government in large batches, so this demand moves with budgets.</p><h3>Cycles: what past swings show</h3><p>The business is cyclical, rating agencies stress, because it follows government spending and mining. History in FinLit's data shows it: BEML's revenue fell to ₹3,899 Cr in FY23 from ₹4,337 Cr in FY22 and did not pass that level until FY26, while its margin swung from 7.1% to 12.6% and back to 6.9%. TIL lost ₹431 Cr in FY22 and ₹91 Cr in FY23. ACE, by contrast, grew revenue every year from FY22 to FY25. Five years is one run of figures, not a full cycle, and it shows that the project makers' results swing more than the volume makers'.</p><h3>Deals, emission rules and new technology</h3><p>Ownership and products are changing. ACE moved its heavy-crane business into a joint venture, booking a ₹50 Cr gain in Jul–Sep 2026 (its results of 12 Nov 2026). Hitachi Construction Machinery raised its stake in Tata Hitachi to 60% in March 2010 and plans to rebrand from Hitachi to LANDCROS from 1 Apr 2027, a change ICRA calls a monitorable. ICRA also notes that the transition to CEV-V emission norms for engines favours excavators over backhoe loaders. Electric machines are not yet a factor: 99.82% of wheeled construction machines registered in November 2026 ran on diesel (FADA). Competition from Chinese makers is the other change ICRA names, and imported components, about 35% of Tata Hitachi's raw materials, tie the makers to world supply chains and prices. Tata Hitachi is building exports and contract manufacturing within its Japanese parent's group to spread its sales beyond India.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 409
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Reserve Bank raised the repo rate by 50 basis points to 6.00% in early December 2026, FADA noted, making machine loans dearer; CEV-V emission norms for construction equipment engines shape which machines sell.",
+   "body_html": "<p>Construction equipment is shaped more by public spending and engine rules than by price controls. Industrial output figures come from MoSPI and core industries from the Office of the Economic Adviser; the Ministry of Defence orders defence vehicles, many from BEML; and the Ministry of Road Transport sets the emission standards for construction equipment engines (the team's notes).</p><p><b>Emission rules.</b> India's construction equipment engines move to the CEV-V emission norms. ICRA's rationale of 27 Jul 2026 on Tata Hitachi notes that the transition favours excavators over backhoe loaders, which helps makers strong in excavators, such as Tata Hitachi, whose excavators are over 80% of revenue. Engines that meet the new norms cost more, and makers pass part of that on in prices.</p><p><b>Interest rates.</b> Most machines are bought on loans. FADA's release for November 2026 notes that the Reserve Bank raised the repo rate by a further 50 basis points to 6.00% in early December 2026, making vehicle loans dearer for finance-dependent buyers. FADA covers construction equipment with other vehicles; contractors and small fleet owners, who buy ACE's and Ajax's machines on credit, feel rate rises first.</p><p><b>Public spending.</b> Government capital spending on roads, railways, metros and defence drives demand. The Union Budget on 1 Feb 2027 will set the next year's spending.</p><p><b>Schemes and taxes.</b> FinLit's file holds no official figure on a scheme aimed at construction equipment, or on the GST and customs duties that apply to it; see the method.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Repo rate raised by 50 basis points to 6.00%</td><td>early Dec 2026 (FADA)</td><td>buyers who finance machines; ACE, Ajax and dealers</td></tr><tr><td>CEV-V emission norms for construction equipment engines</td><td>noted by ICRA, 27 Jul 2026</td><td>every maker; favours excavators over backhoe loaders</td></tr><tr><td>Hitachi to LANDCROS rebranding</td><td>1 Apr 2027</td><td>Tata Hitachi</td></tr><tr><td>Defence procurement</td><td>Ministry of Defence</td><td>BEML</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>public spending on roads, rail, defence and mining</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 243
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is 30.9 across the 4 companies with four quarters of profit; BEML trades at <span class=\"lv\" data-lv=\"c:BEML:pe_ttm:1\">121.4</span> times earnings and ACE at 30.8 times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and 3 of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">5</span> stocks rose over the year.",
+   "body_html": "<p><b>Medians.</b> Across the 4 companies with four quarters of profit in FinLit's data, the median P/E is 30.9, the market value over the last four quarters' profit attributable to shareholders. Across the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies the median P/B is 5.3 and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%.</p><p><b>The leaders against their growth and returns.</b> BEML trades at <span class=\"lv\" data-lv=\"c:BEML:pe_ttm:1\">121.4</span> times earnings and <span class=\"lv\" data-lv=\"c:BEML:pb:2\">7.03</span> times book; its four-quarter profit of ₹163.72 Cr is small against its value, after its profit halved in FY26, and its ROE is 5.7%. ACE trades at 30.8 times earnings and 7.16 times book, with profit growth of 39.06% a year on average over five years and an ROE of 22.49%. Ajax trades at 31.1 times with an ROE of 15.94%. So BEML's multiple sits well above its peers' while its returns are the lowest of the profitable makers. The team's notes give EV/EBITDA multiples of 52.9 for BEML and 21.3 for ACE in December 2026. FinLit describes the multiples and their comparison; it gives no view on whether any is high or low.</p><p><b>Index and breadth.</b> Of the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+9.5</span>%. ACE rose 49.25%, BEML 45.03% and Ajax 9.47%; TIL fell 25.95% and Brady &amp; Morris 30.04%.</p><p><b>Ownership and flows.</b> At 30 Sep 2026 the government, BEML's promoter, held 54.03% of BEML, and ACE's promoters 65.42% of ACE, both unchanged in a year. Foreign institutions cut their holdings, by 0.56 points to 5.26% at BEML and by 1.91 points to 8.46% at ACE; domestic institutions added 2.99 points at BEML, to 21.52%, and 1.23 points at ACE, to 3.05% (FinLit shareholding data).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BEML:pe_ttm:1\">121.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BEML:pb:2\">7.03</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BEML:dividend_yield:2\">0.74</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:BEML:return_1y:2s\">+45.03</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−8.43%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACE:pe_ttm:1\">30.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACE:pb:2\">7.16</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACE:dividend_yield:2\">0.16</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ACE:return_1y:2s\">+49.25</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−6.08%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Ajax Engineering</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AJAXENGG:pe_ttm:1\">31.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AJAXENGG:pb:2\">4.93</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AJAXENGG:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:AJAXENGG:return_1y:2s\">+9.47</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−9.27%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TIL\">TIL</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIL:pb:2\">5.34</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TIL:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:TIL:return_1y:2s\">−25.95</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−33.09%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/505690\">Brady &amp; Morris Engineering</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:505690:pe_ttm:1\">30.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:505690:pb:2\">2.53</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:505690:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:505690:return_1y:2s\">−30.04</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−38.27%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership at 30 Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BEML\">BEML</a></td><td class=\"kd-r\">54.03%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">5.26%</td><td class=\"kd-r\"><span class=\"kd-dn\">−0.56 pts</span></td><td class=\"kd-r\">21.52%</td><td class=\"kd-r\"><span class=\"kd-up\">+2.99 pts</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACE\">Action Construction Equipment</a></td><td class=\"kd-r\">65.42%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">8.46%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.91 pts</span></td><td class=\"kd-r\">3.05%</td><td class=\"kd-r\"><span class=\"kd-up\">+1.23 pts</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 286
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "BEML lost money in two of the last five quarters and TIL carries debt of 1.61 times equity: slower public spending, payment delays, steel costs, rates and competition would show first.",
+   "body_html": "<p>Five risks would show first in the figures. Each names the companies most exposed per the data on this page.</p><h3>Slower infrastructure and mining spending</h3><p>Demand follows government capital spending and mining activity, which ICRA calls inherently cyclical. Registrations fell 8.74% from October to November 2026 even as they rose on a year earlier. BEML, whose order book of ₹21,388 Cr depends on government buyers, and ACE, whose cranes follow building activity, are the most exposed listed companies; Brady &amp; Morris, whose revenue fell 19.6% from the quarter before, shows how quickly small makers feel a slowdown. The number to watch: core industries' cement and coal output.</p><h3>Execution and payments</h3><p>Government contracts pay on delivery and can pay late, tying up working capital (the team's notes). BEML is the most exposed: its quarterly margin swung from 15.1% to 0.2% between Jan–Mar and Apr–Jun 2026, and it lost ₹27 Cr in Apr–Jun 2026. The number that would show it: BEML's margin and order execution in Oct–Dec 2026.</p><h3>Steel and component costs</h3><p>Steel and components are most of the cost, and wholesale prices rose 12.29% in October 2026. ICRA expects inflation to press Tata Hitachi's margin to 10.5%-11.0% in FY2027. ACE (15.1% margin) and Ajax (10.6%) are exposed if they cannot pass costs on; BEML, with a 6.7% margin, has least room. The number that would show it: each quarter's operating margin.</p><h3>Interest rates and the rupee</h3><p>Higher rates raise the cost of the loans buyers use: the repo rate rose to 6.00% in early December 2026, FADA noted. TIL, with debt of 1.61 times equity, is the most exposed listed company to its own borrowing costs. A weaker rupee raises the cost of imported engines and hydraulics, about 35% of Tata Hitachi's raw materials; Tata Hitachi has hedged its currency exposure since December 2025, ICRA says.</p><h3>Competition</h3><p>Competition is intense, from global makers and from Chinese makers, ICRA says. JCB India had 53.89% of wheeled registrations in November 2026; ACE's share slipped to 9.35% from 9.70% while Bull Machines' rose to 4.41% from 2.05%. ACE and Ajax, which sell standard wheeled machines, are the listed makers most exposed to price competition.</p><p><b>Sustainability disclosures.</b> Listed companies of size file a business responsibility and sustainability report (BRSR) under SEBI's rules; FinLit does not yet hold those reports, so no emissions or safety figure is given here (see the method).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 396
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Core industries for November around 21 Dec 2026, FADA's December registrations, the Oct–Dec 2026 results by 14 Feb 2027 and the Union Budget on 1 Feb 2027 will show whether November's 15.81% registration growth holds.",
+   "body_html": "<p>The numbers and dates below will show where the sub-industry is heading. None is a forecast; each is a release FinLit will read when it comes.</p><p><b>Activity.</b> The core industries figures for November 2026 are due around 21 Dec 2026: cement rose 15.4% and coal 23.1% in October. FADA's registrations for December 2026 will show whether November's 15.81% rise in wheeled construction equipment holds after the repo rate rose to 6.00%.</p><p><b>Results.</b> The Oct–Dec 2026 results are due by 14 Feb 2027. For BEML, whether its operating margin, 6.7% in Jul–Sep 2026, improves as its ₹21,388 Cr order book is executed; for ACE, whether volumes support its FY27 guidance of 18–20% growth without the one-off gain of Jul–Sep 2026; for TIL, whether it reaches a profit after a loss of ₹1.5 Cr.</p><p><b>Policy and money.</b> The Union Budget on 1 Feb 2027 sets public spending on roads, railways, defence and mining. Wholesale inflation, 12.29% in October 2026, shows the pressure on steel costs.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Core industries: cement, steel, coal (November 2026)</td><td>building and mining activity</td><td>Around 21 Dec 2026</td></tr><tr><td>FADA wheeled construction equipment registrations (December 2026)</td><td>machines sold to users</td><td>Early Jan 2027</td></tr><tr><td>Oct–Dec 2026 results</td><td>revenue, margins and profit attributable to shareholders</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>public capital spending</td><td>1 Feb 2027</td></tr><tr><td>WPI inflation (12.29% in October 2026)</td><td>steel and component costs</td><td>Monthly</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 163
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "BEML, worth ₹<span class=\"lv\" data-lv=\"c:BEML:market_cap:0g\">19,869</span> Cr (prices of 21 Dec 2026), earned ₹33 Cr attributable to shareholders in Jul–Sep 2026; among unlisted makers, Tata Hitachi earned ₹5,612.0 Cr of operating income in FY26.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies by market value on 21 Dec 2026, in order (prices of 21 Dec 2026), then the largest unlisted makers. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025 unless stated; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Every listed company has a snapshot, so there is no table of the next largest; Ajax Engineering (₹7,446 Cr) is the mid-size maker and TIL and Brady &amp; Morris the smallest. Unlisted makers have no share price, so no market value, P/E or return is given for them, and none is added to any listed figure.</p><h3>1. BEML</h3><p>Majority owned by the government (54.03%), BEML makes mining dump trucks and earthmovers, defence vehicles and metro and rail coaches. Worth ₹<span class=\"lv\" data-lv=\"c:BEML:market_cap:0g\">19,869</span> Cr, <span class=\"lv\" data-lv=\"c:BEML:share_of_value_pct:1\">44.3</span>% of the sub-industry. Revenue rose 42.0% to ₹1,192 Cr, operating profit 8.6% to ₹79 Cr at a 6.7% margin, and net profit attributable to shareholders fell 30.6% to ₹33 Cr; its order book was ₹21,388 Cr at 30 Sep 2026. FY26 revenue was ₹4,351 Cr and profit ₹142 Cr, half FY25's ₹293 Cr. It trades at <span class=\"lv\" data-lv=\"c:BEML:pe_ttm:1\">121.4</span> times earnings and <span class=\"lv\" data-lv=\"c:BEML:pb:2\">7.03</span> times book, with an ROE of 5.7%; the stock <span class=\"lv\" data-lv=\"w:c:BEML:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:BEML:return_1y:2\">45.03</span>% over the year. What stands out: losses in two of the last five quarters despite a large order book. <a class=\"kd-lk2\" href=\"/stocks/BEML\">Open the BEML company report</a>.</p><h3>2. Action Construction Equipment</h3><p>India's largest maker of pick-and-carry cranes, which also sells forklifts and farm machines; its promoters hold 65.42%. Worth ₹<span class=\"lv\" data-lv=\"c:ACE:market_cap:0g\">15,737</span> Cr, <span class=\"lv\" data-lv=\"c:ACE:share_of_value_pct:1\">35.1</span>% of the sub-industry. Revenue rose 19.1% to ₹886 Cr, operating profit 22.9% to ₹134 Cr at a 15.1% margin, and net profit attributable to shareholders 82.4% to ₹164 Cr, including a ₹50 Cr gain on moving its heavy-crane business into a joint venture. It registered 634 wheeled machines in November 2026, a 9.35% share. It trades at <span class=\"lv\" data-lv=\"c:ACE:pe_ttm:1\">30.8</span> times earnings, with an ROE of 22.49% and an ROCE of 30.31%; the stock <span class=\"lv\" data-lv=\"w:c:ACE:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ACE:return_1y:2\">49.25</span>% over the year. What stands out: its yearly margin rose every year from 9.3% in FY22 to 15.4% in FY26. <a class=\"kd-lk2\" href=\"/stocks/ACE\">Open the Action Construction Equipment company report</a>.</p><h3>3. Ajax Engineering</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:AJAXENGG:market_cap:0g\">7,446</span> Cr, <span class=\"lv\" data-lv=\"c:AJAXENGG:share_of_value_pct:1\">16.6</span>% of the sub-industry. FADA's registrations show it selling wheeled construction machines: 423 in November 2026, a 6.24% share, up from 300 and 5.12% a year earlier. Revenue rose 9.5% to ₹487 Cr, its operating margin was 10.6% and net profit attributable to shareholders rose 30.3% to ₹51 Cr, helped by other income of ₹19.8 Cr. Its yearly revenue rose from ₹1,173 Cr in FY23 to ₹2,103 Cr in FY26. It trades at <span class=\"lv\" data-lv=\"c:AJAXENGG:pe_ttm:1\">31.1</span> times earnings, has no debt and an ROE of 15.94%; the stock <span class=\"lv\" data-lv=\"w:c:AJAXENGG:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AJAXENGG:return_1y:2\">9.47</span>% over the year. The fact file does not describe its products further. <a class=\"kd-lk2\" href=\"/stocks/AJAXENGG\">Open the Ajax Engineering company report</a>.</p><h3>4. TIL</h3><p>A maker of cranes and port equipment (the team's notes). Worth ₹<span class=\"lv\" data-lv=\"c:TIL:market_cap:0g\">1,615</span> Cr, <span class=\"lv\" data-lv=\"c:TIL:share_of_value_pct:1\">3.6</span>% of the sub-industry. Revenue rose 146.5% to ₹193 Cr in Jul–Sep 2026, its operating margin was 6.5% and it lost ₹1.5 Cr, against a loss of ₹7.7 Cr a year earlier; over the last four quarters it lost ₹24.46 Cr. Its yearly revenue rose from ₹44 Cr in FY23 to ₹323 Cr in FY26, after losses of ₹431 Cr in FY22 and ₹91 Cr in FY23. It trades at <span class=\"lv\" data-lv=\"c:TIL:pb:2\">5.34</span> times book, with debt of 1.61 times equity; the stock <span class=\"lv\" data-lv=\"w:c:TIL:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:TIL:return_1y:2\">25.95</span>% over the year and is <span class=\"lv\" data-lv=\"c:TIL:pct_from_high:2\">33.09</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/TIL\">Open the TIL company report</a>.</p><h3>5. Brady &amp; Morris Engineering</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:505690:market_cap:0\">144</span> Cr, <span class=\"lv\" data-lv=\"c:505690:share_of_value_pct:1\">0.3</span>% of the sub-industry, the smallest company here. Revenue rose 8.0% to ₹14 Cr in Jul–Sep 2026, with an operating margin of 5.9% and a profit of ₹0.5 Cr; its yearly revenue rose from ₹47 Cr in FY22 to ₹90 Cr in FY25, then fell to ₹73 Cr in FY26, when its profit fell to ₹6 Cr from ₹24 Cr. It trades at 30.0 times its last four quarters' earnings of ₹4.82 Cr and 2.53 times book; the stock fell 30.04% over the year. The fact file does not describe its products, so this snapshot gives what the figures show. <a class=\"kd-lk2\" href=\"/stocks/505690\">Open the Brady &amp; Morris Engineering company report</a>.</p><h3>JCB India (unlisted)</h3><p>The Indian company of the British maker J.C. Bamford Excavators, which sells backhoe loaders and other wheeled construction equipment. It is the largest seller in FADA's registrations by far: 3,656 wheeled machines in November 2026, a 53.89% share, against 3,407 and 58.16% a year earlier. That one month's registrations were more than those of all the listed makers and the other unlisted makers in the table together. FinLit holds no revenue or profit figure for it from an allowed source. <a class=\"kd-lk2\" href=\"https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf\">Read FADA's vehicle retail data for November 2026</a>.</p><h3>Tata Hitachi Construction Machinery (unlisted)</h3><p>A joint venture of Japan's Hitachi Construction Machinery (60%) and Tata Motors (about 40%), which began as Tata Engineering's construction equipment division in 1961. It leads India's hydraulic excavator market; excavators are over 80% of its revenue, made at Dharwad and Kharagpur. Its operating income rose about 12% to ₹5,612.0 Cr in FY26 (provisional) from ₹5,024.4 Cr, its machine volumes 9% against 3% for the industry, and its profit to ₹403.5 Cr from ₹370.4 Cr, at an 11.9% operating margin. It had 51 dealers and over 310 service outlets, debt of about ₹86 Cr and free cash of ₹231 Cr at 31 Mar 2026. It registered 190 wheeled machines in November 2026. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501\">Read the ICRA rating rationale of 27 Jul 2026</a>.</p><h3>Bull Machines, Caterpillar India and other unlisted makers</h3><p>The rest of FADA's maker-wise table is unlisted. Bull Machines registered 299 wheeled machines in November 2026, a 4.41% share, more than double its 120 a year earlier. Case New Holland Construction Equipment (India) registered 133 (1.96%), Caterpillar India 128 (1.89%), Doosan Bobcat India 101 (1.49%) and Schwing Stetter (India) 91 (1.34%). Makers with under 1% each registered 734 machines. Caterpillar and Komatsu also compete in mining machines, which are not in these registrations (the team's notes). FinLit holds no revenue or profit figures for these makers from an allowed source. <a class=\"kd-lk2\" href=\"https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf\">Read FADA's vehicle retail data for November 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1035
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report: the five makers' revenue rose 30.8% in Jul–Sep 2026 and wheeled registrations 15.81% in November 2026.",
+   "body_html": "<details><summary>How did construction equipment makers do in Jul–Sep 2026?</summary><p>The 5 listed makers earned revenue of ₹2,772 Cr, up 30.8%, and net profit attributable to shareholders of ₹247 Cr, up 45.6%. BEML's revenue rose 42.0% while its profit fell 30.6%; ACE's profit rose 82.4%.</p></details><details><summary>Why did ACE's profit jump?</summary><p>It includes a ₹50 Cr one-off gain on moving its heavy-crane business into a joint venture. Without one-offs, its profit before tax rose 34.9% to ₹167 Cr (its results of 12 Nov 2026).</p></details><details><summary>What does BEML make, and why did it earn less?</summary><p>Mining and construction machines, defence vehicles, and metro and rail coaches. Its revenue rose 42.0% to ₹1,192 Cr but its operating margin fell to 6.7% from 8.7%; its order book was ₹21,388 Cr at 30 Sep 2026.</p></details><details><summary>Who leads the market?</summary><p>JCB India, which is unlisted, had 53.89% of the 6,784 wheeled construction machines registered in November 2026 (FADA). ACE had 9.35% and Ajax Engineering 6.24%; Tata Hitachi leads in excavators.</p></details><details><summary>How big is the market, and is it growing?</summary><p>Dealers registered 49,111 wheeled construction machines in Apr–Nov 2026, 6.61% more than a year earlier, and 6,784 in November 2026, up 15.81% (FADA). Cement output rose 15.4% and coal 23.1% in October 2026.</p></details><details><summary>Which large makers are not listed?</summary><p>JCB India, Tata Hitachi (operating income ₹5,612.0 Cr in FY26), Bull Machines, Caterpillar India, Case New Holland, Doosan Bobcat and Schwing Stetter. Their figures come from FADA and a rating rationale; they have no share price.</p></details><details><summary>How are the listed makers valued?</summary><p>The median P/E is 30.9 across the 4 with four quarters of profit; BEML trades at <span class=\"lv\" data-lv=\"c:BEML:pe_ttm:1\">121.4</span> times earnings and ACE at 30.8 times. Of the 5 stocks, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell over the year; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+9.5</span>%.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 294
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms, from backhoe loader and pick-and-carry crane to order book and CEV-V emission norms, explained in plain English.",
+   "body_html": "<dl><dt>Backhoe loader</dt><dd>A wheeled machine with a digging arm at the back and a loading bucket at the front, the most common construction machine in India.</dd><dt>Hydraulic excavator</dt><dd>A tracked or wheeled digging machine with a boom, arm and bucket driven by hydraulics, used in construction and mining.</dd><dt>Pick-and-carry crane</dt><dd>A mobile crane that lifts a load and drives with it, used on Indian building sites and factories.</dd><dt>Wheeled construction equipment (CE)</dt><dd>Construction machines registered to run on roads, which FADA counts each month.</dd><dt>FADA</dt><dd>The Federation of Automobile Dealers Associations, which publishes monthly vehicle registrations by maker.</dd><dt>Order book</dt><dd>The value of orders a company has won but not yet delivered.</dd><dt>CEV-V emission norms</dt><dd>India's emission standards for construction equipment vehicle engines, stage V.</dd><dt>Spares and service</dt><dd>Parts and maintenance sold after a machine, a steadier source of income for makers.</dd><dt>Net working capital (NWC)</dt><dd>Stocks and money due from customers, less money owed to suppliers: the cash tied up in running the business.</dd><dt>Repo rate</dt><dd>The rate at which the Reserve Bank lends to banks; it sets the cost of machine loans.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after the share belonging to minority holders of subsidiaries; the profit earnings per share is quoted on.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 232
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; registrations from FADA's November 2026 release; unlisted makers from FADA and an ICRA rating rationale.",
+   "body_html": "<ul><li>Company figures are FinLit data for the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies FinLit's classification table (NSE Indices, July 2023) places in the Construction Vehicles sub-industry of the Agricultural, Commercial &amp; Construction Vehicles industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies worth ₹100 Cr or more, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. ACE's Jul–Sep 2026 profit includes a ₹50 Cr one-off gain, as the company stated; FinLit works out no adjusted figure itself.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the 4 companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). A dash means the company lost money over the four quarters.</li><li>Quarter sums cover all five listed companies, each with five quarters of results in FinLit's data. No company is inside another's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for it).</li><li>BEML's order book, ACE's one-off gain, profit before tax and guidance, TIL's business, the core industries, IIP, CPI and WPI figures, the EV/EBITDA and net debt multiples and the competitor names are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named; they cite BEML's results of 5 Nov 2026 and ACE's of 12 Nov 2026.</li><li><b>Registrations</b> are FADA's retail registrations of wheeled construction equipment, gathered from 1,469 of 1,470 transport offices with the Ministry of Road Transport and Highways; they leave out machines not registered for the road.</li><li><b>Unlisted makers</b>: figures from FADA's maker-wise table and Tata Hitachi's published credit rating rationale (ICRA, a SEBI-registered rating agency), each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; they have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share and median.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles\">Agricultural, Commercial &amp; Construction Vehicles industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf\">FADA, vehicle retail data for November 2026</a>, collated on 4 Dec 2026: registrations by category and by maker</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501\">ICRA rating rationale on Tata Hitachi Construction Machinery Company Private Limited</a>, 27 Jul 2026</li><li>BEML's results (5 Nov 2026), Action Construction Equipment's results (12 Nov 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: core industries, October 2026 (released 20 Nov 2026), and WPI, through the team's notes of 11 Dec 2026</li><li>MoSPI: IIP and CPI, October 2026, through the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Capacity and its use</b>: FinLit's file holds no installed capacity or utilisation figures for the construction equipment makers, and the filings read for this report give none; it waits for capacity figures from filings.</li><li><b>Energy, labour and logistics</b>: FinLit's fact file holds no split of the makers' costs into power, fuel, staff and freight, and the filings read for this report do not give it; it waits for cost lines from filings.</li><li><b>Unit economics</b>: FinLit's file holds units registered and revenue, but not the average selling price of a machine or the profit per machine as the companies report them, and the report does not work them out; it waits for the makers' own per-unit figures.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit's file holds no central government scheme aimed at construction equipment makers with official figures; it waits for ministry data on schemes that touch the sub-industry.</li><li><b>Taxes and duties</b>: FinLit's file holds no official figure on the GST and customs duties that apply to construction equipment; it waits for GST Council, CBIC and Budget data.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of volumes, selling prices, EV share and exports for five quarters cannot be shown; FADA's registrations for one month are in the text and the KPI table of the balance sheet section.</li><li><b>Named mid-size companies</b>: The sub-industry has only <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, each with its own full snapshot; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 952
+  }
+ ]
+}

@@ -29,9 +29,430 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "isprl",
+    "name": "Indian Strategic Petroleum Reserves Limited",
+    "cin": "U63023DL2004PLC126973",
+    "basic_industry": "Oil Storage & Transportation",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Oil Industry Development Board (wholly owned subsidiary); not inside any listed company's results",
+    "what": "Built and runs India's strategic crude oil reserves in underground rock caverns at Visakhapatnam, Mangalore and Padur, and leases part of them to oil companies.",
+    "aliases": [
+     "ISPRL",
+     "Indian Strategic Petroleum Reserves"
+    ],
+    "site": "isprlindia.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "isprl",
+    "measure": "storage_capacity",
+    "label": "Strategic crude oil storage built under Phase I (5.33 million tonnes)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 5.33,
+    "unit": "million tonnes",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 14,
+    "quote": "ISPRL completed the construction of crude oil underground rock caverns with 5.33 MMT capacity at three locations namely Visakhapatnam (1.33 MMT) in Andhra Pradesh and Mangalore (1.5 MMT) & Padur (2.5 MMT) in Karnataka."
+   },
+   {
+    "company": "isprl",
+    "measure": "storage_capacity_padur",
+    "label": "Padur caverns (2.5 million tonnes, four caverns of 0.625 each)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 2.5,
+    "unit": "million tonnes",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 22,
+    "quote": "Padur project was commissioned in December, 2018, the largest project undertaken by ISPRL, featuring a total storage capacity of 2.5 (MMT), distributed evenly across four caverns of 0.625 MMT each."
+   },
+   {
+    "company": "isprl",
+    "measure": "storage_capacity_vizag",
+    "label": "Visakhapatnam caverns (1.33 million tonnes)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 1.33,
+    "unit": "million tonnes",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 14,
+    "quote": "ISPRL completed the construction of crude oil underground rock caverns with 5.33 MMT capacity at three locations namely Visakhapatnam (1.33 MMT) in Andhra Pradesh and Mangalore (1.5 MMT) & Padur (2.5 MMT) in Karnataka."
+   },
+   {
+    "company": "isprl",
+    "measure": "storage_capacity_mangalore",
+    "label": "Mangalore caverns (1.5 million tonnes)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 1.5,
+    "unit": "million tonnes",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 14,
+    "quote": "ISPRL completed the construction of crude oil underground rock caverns with 5.33 MMT capacity at three locations namely Visakhapatnam (1.33 MMT) in Andhra Pradesh and Mangalore (1.5 MMT) & Padur (2.5 MMT) in Karnataka."
+   },
+   {
+    "company": "isprl",
+    "measure": "planned_capacity_chandikhol",
+    "label": "Phase II strategic reserve at Chandikhol, Odisha, in-principle approval (4.0 million tonnes)",
+    "period": "6 Jan 2025",
+    "period_end": "2025-01-06",
+    "value": 4.0,
+    "unit": "million tonnes",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 29,
+    "quote": "Govt. of Odisha in the 38th High Level Clearance Authority (HLCA) meeting held on 6th January, 2025 given \"In Principle\" approval to set up SPR of 4.0 MMT at Chandikhol."
+   },
+   {
+    "company": "isprl",
+    "measure": "adnoc_crude_stored",
+    "label": "Crude filled by ADNOC in a Mangalore cavern in 2018 (about 5.8 million barrels)",
+    "period": "2018",
+    "period_end": "2018-12-31",
+    "value": 5.8,
+    "unit": "million barrels",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 14,
+    "quote": "As per the agreement, ADNOC filled approx. 5.8 Million Barrels of crude in ISPRL’s Mangalore cavern in the year 2018."
+   },
+   {
+    "company": "isprl",
+    "measure": "planned_capacity_rajasthan_salt",
+    "label": "Salt cavern under study in Rajasthan (detailed feasibility report for 5.625 million tonnes)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 5.625,
+    "unit": "million tonnes",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 30,
+    "quote": "Preparation of DFR for creating Salt Cavern of 5.625 MMT capacity in Rajasthan along with feasibility of having Gas Storage. DFR is in advanced stage of preparation."
+   },
+   {
+    "company": "isprl",
+    "measure": "revenue",
+    "label": "Revenue from operations, FY25 (₹5,030.93 lakh, ₹50.3 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5030.93,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 59,
+    "quote": "Revenue from Operations 24 5,030.93 1,047.74"
+   },
+   {
+    "company": "isprl",
+    "measure": "revenue_prev",
+    "label": "Revenue from operations, FY24 (₹1,047.74 lakh)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1047.74,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 59,
+    "quote": "Revenue from Operations 24 5,030.93 1,047.74"
+   },
+   {
+    "company": "isprl",
+    "measure": "total_income",
+    "label": "Total income, FY25 (₹18,554.08 lakh)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 18554.08,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 59,
+    "quote": "Total Income 18,554.08 15,580.72"
+   },
+   {
+    "company": "isprl",
+    "measure": "net_profit",
+    "label": "Profit (loss) for the year, FY25 (a loss of ₹4,950.47 lakh, ₹49.5 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -4950.47,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 59,
+    "quote": "Profit / (Loss) for the year (4,950.47) (8,864.58)"
+   },
+   {
+    "company": "isprl",
+    "measure": "net_profit_prev",
+    "label": "Profit (loss) for the year, FY24 (a loss of ₹8,864.58 lakh)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -8864.58,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf",
+    "page": 59,
+    "quote": "Profit / (Loss) for the year (4,950.47) (8,864.58)"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "crude_pipeline_length",
+    "label": "Crude oil pipeline network, 1 Nov 2026 (10,443 km)",
+    "period": "1 Nov 2026",
+    "value": 10443,
+    "unit": "km",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "Crude Oil Length (KM) 1,284 1,196 688 1,017 5,322 937 10,443 | Cap (MMTPA) 60.6 9.0 10.7 11.3 63.8 7.8 163.1"
+   },
+   {
+    "measure": "crude_pipeline_capacity",
+    "label": "Crude oil pipeline capacity, 1 Nov 2026 (163.1 million tonnes a year)",
+    "period": "1 Nov 2026",
+    "value": 163.1,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "Crude Oil Length (KM) 1,284 1,196 688 1,017 5,322 937 10,443 | Cap (MMTPA) 60.6 9.0 10.7 11.3 63.8 7.8 163.1"
+   },
+   {
+    "measure": "product_pipeline_length",
+    "label": "Product pipeline network, 1 Nov 2026 (24,864 km)",
+    "period": "1 Nov 2026",
+    "value": 24864,
+    "unit": "km",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "Products Length (KM) 654 13,347 3,025 5,439 2,399 24,864 | Cap (MMTPA) 5.5 80.6 25.2 41.2 10.2 162.7"
+   },
+   {
+    "measure": "product_pipeline_capacity",
+    "label": "Product pipeline capacity, 1 Nov 2026 (162.7 million tonnes a year)",
+    "period": "1 Nov 2026",
+    "value": 162.7,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "Products Length (KM) 654 13,347 3,025 5,439 2,399 24,864 | Cap (MMTPA) 5.5 80.6 25.2 41.2 10.2 162.7"
+   },
+   {
+    "measure": "pol_terminals",
+    "label": "POL terminals and depots, 1 Nov 2026 (314; IOCL 124, BPCL 81, HPCL 81)",
+    "period": "1 Nov 2026",
+    "value": 314,
+    "unit": "terminals and depots",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 25,
+    "quote": "POL Terminal/ Depots (Nos.) 124 81 81 18 3 7 314"
+   },
+   {
+    "measure": "pol_terminals_iocl",
+    "label": "POL terminals and depots of Indian Oil, 1 Nov 2026 (124)",
+    "period": "1 Nov 2026",
+    "value": 124,
+    "unit": "terminals and depots",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 25,
+    "quote": "POL Terminal/ Depots (Nos.) 124 81 81 18 3 7 314"
+   },
+   {
+    "measure": "crude_imports",
+    "label": "Crude oil imports, FY26 (246.6 million tonnes)",
+    "period": "FY26",
+    "value": 246.6,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Crude oil imports MMT 243.2 246.6 21.0 23.3 142.8 146.6"
+   },
+   {
+    "measure": "crude_imports_fy25",
+    "label": "Crude oil imports, FY25 (243.2 million tonnes)",
+    "period": "FY25",
+    "value": 243.2,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Crude oil imports MMT 243.2 246.6 21.0 23.3 142.8 146.6"
+   },
+   {
+    "measure": "crude_imports_apr_oct",
+    "label": "Crude oil imports, Apr-Oct 2026 (146.6 million tonnes; 142.8 a year earlier)",
+    "period": "Apr-Oct 2026",
+    "value": 146.6,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Crude oil imports MMT 243.2 246.6 21.0 23.3 142.8 146.6"
+   },
+   {
+    "measure": "pol_imports",
+    "label": "Petroleum product imports, FY26 (46.8 million tonnes)",
+    "period": "FY26",
+    "value": 46.8,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Petroleum products (POL) imports* MMT 50.9 46.8 4.1 2.4 29.8 15.1"
+   },
+   {
+    "measure": "pol_imports_apr_oct",
+    "label": "Petroleum product imports, Apr-Oct 2026 (15.1 million tonnes; 29.8 a year earlier)",
+    "period": "Apr-Oct 2026",
+    "value": 15.1,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Petroleum products (POL) imports* MMT 50.9 46.8 4.1 2.4 29.8 15.1"
+   },
+   {
+    "measure": "pol_exports",
+    "label": "Petroleum product exports, FY26 (61.5 million tonnes)",
+    "period": "FY26",
+    "value": 61.5,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Petroleum products (POL) export MMT 65.1 61.5 5.1 5.4 37.1 32.1"
+   },
+   {
+    "measure": "product_consumption",
+    "label": "Petroleum products consumption, FY26 (241.6 million tonnes)",
+    "period": "FY26",
+    "value": 241.6,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "3 Consumption of petroleum products* MMT 239.2 241.6 20.0 20.5 138.7 134.2"
+   },
+   {
+    "measure": "product_consumption_apr_oct",
+    "label": "Petroleum products consumption, Apr-Oct 2026 (134.2 million tonnes; 138.7 a year earlier)",
+    "period": "Apr-Oct 2026",
+    "value": 134.2,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "3 Consumption of petroleum products* MMT 239.2 241.6 20.0 20.5 138.7 134.2"
+   },
+   {
+    "measure": "import_dependency",
+    "label": "Import dependency of crude oil on consumption basis, FY26 (88.6%)",
+    "period": "FY26",
+    "value": 88.6,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 9,
+    "quote": "Import dependency of crude oil (on consumption basis) % 88.3 88.6 89.1 88.7 88.4 88.1"
+   },
+   {
+    "measure": "lpg_consumption_oct",
+    "label": "LPG consumption, October 2026 (2,518 thousand tonnes, -12.3%)",
+    "period": "Oct 2026",
+    "value": 2518,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "LPG 2871 2518 12.3 -12.3 19090 16212 -15.1 12.1"
+   },
+   {
+    "measure": "lpg_consumption_apr_oct",
+    "label": "LPG consumption, Apr-Oct 2026 (16,212 thousand tonnes, -15.1%)",
+    "period": "Apr-Oct 2026",
+    "value": 16212,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "LPG 2871 2518 12.3 -12.3 19090 16212 -15.1 12.1"
+   },
+   {
+    "measure": "hsd_consumption_oct",
+    "label": "Diesel (HSD) consumption, October 2026 (8,534 thousand tonnes, +12.0%)",
+    "period": "Oct 2026",
+    "value": 8534,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "HSD 7620 8534 41.6 12.0 53298 56472 6.0 42.1"
+   },
+   {
+    "measure": "crude_processed",
+    "label": "All-India crude oil processed, FY26 (272.0 million tonnes)",
+    "period": "FY26",
+    "value": 272.0,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "All India (MMT) 267.1 268.6 272.0 22.5 22.2 24.1 156.6 155.3 160.0"
+   },
+   {
+    "measure": "brent_price",
+    "label": "Average Brent crude price, October 2026 (USD 124.77 a barrel; USD 64.75 in October 2025)",
+    "period": "Oct 2026",
+    "value": 124.77,
+    "unit": "US dollars a barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 5,
+    "quote": "The average Brent crude oil price stood at USD 124.77/bbl during October 2026, compared to USD 116.77/bbl in September 2026 and USD 64.75/bbl in October 2025."
+   },
+   {
+    "measure": "exchange_rate",
+    "label": "Rupees per US dollar, October 2026 (95.51; FY26 88.31)",
+    "period": "Oct 2026",
+    "value": 95.51,
+    "unit": "rupees per US dollar",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Exchange (Rs./$) 84.57 88.31 95.51"
+   },
+   {
+    "measure": "crude_customs",
+    "label": "Basic customs duty on crude oil (Rs 1 a tonne plus Rs 50 a tonne National Calamity Contingent Duty)",
+    "period": "1 Nov 2026",
+    "value": 1,
+    "unit": "rupees a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Crude Oil Rs.1/MT+ Rs.50/-MT as NCCD"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],

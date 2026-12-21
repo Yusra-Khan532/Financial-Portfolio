@@ -176,6 +176,13 @@ OVERLAP: List[Dict[str, str]] = [
      "source": "Indian Oil's Integrated Annual Report 2025-26, 'Our group business portfolio' ('CHENNAI PETROLEUM CORPORATION LTD. (CPCL) "
                "Subsidiary (51.89% Holding)'): https://iocl.com/uploads/Integrated-Annual-Report-2025-26/corporate-overview/our-group-business-portfolio.html "
                "(read 20 Dec 2026)"},
+    {"leave_out": "AEGISVOPAK", "inside": "AEGISLOG",
+     "why": "Aegis Vopak Terminals is controlled and consolidated by Aegis Logistics (44.71% after its June 2025 listing, management "
+            "control kept): Aegis Logistics' consolidated results and its market value include Aegis Vopak's.",
+     "source": "Aegis Logistics' Annual Report 2024-25, Directors' Report ('the shareholding of the Company in Aegis Vopak Terminals Limited "
+               "has been diluted from 50.10% to 44.71% ... The Company will continue to have management control over AVTL and further the "
+               "accounts of the AVTL will continue to be consolidated with the Company'): "
+               "https://aegisindia.com/wp-content/uploads/2025/07/Aegis-AR-2024-25_C2C_Final.pdf (read 21 Dec 2026)"},
     {"leave_out": "INDUSTOWER", "inside": "BHARTIARTL",
      "why": "Indus Towers is a subsidiary of Bharti Airtel (its promoter holds 51.26%): Airtel's consolidated results and its market value "
             "include Indus Towers'.",
@@ -246,6 +253,12 @@ GONE: List[Dict[str, str]] = [
             "reads, so the amalgamation itself is not quoted here.",
      "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): "
                "https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"},
+    {"symbol": "WIMPLAST", "into": "",
+     "why": "Wim Plast has not traded since 8 Jun 2026, its last close (₹334.15) in FinLit's prices; FinLit's stored history ends that day and "
+            "its stored results stop at Oct-Dec 2025. The cause is not known here (the exchange archive refuses automated reads), so no "
+            "merger or delisting is named; the provider's list still carries it, so FinLit's not-trading rule (#789) does not yet catch it.",
+     "source": "FinLit's own price store: /api/stocks/WIMPLAST (last close 2026-06-08, quote asOf empty) and /api/stocks/WIMPLAST/price-1Y "
+               "(read 21 Dec 2026): https://finlitventures.com/api/stocks/WIMPLAST; found by A3-odd-2"},
     {"symbol": "IEL", "into": "IBULLSLTD",
      "why": "Indiabulls Enterprises has not traded since 27 Oct 2025, its last close in FinLit's prices (no stored results); the exchange's notice "
             "of its amalgamation (record date 28 Oct 2025) sits on the exchange archive, which refuses automated reads, so the amalgamation "
