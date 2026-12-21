@@ -496,6 +496,11 @@ company's symbol and name from FinLit's company list (`/api/stocks/search-index`
 does not know is said to be a saved code FinLit could not match. What the member saved (`symbols`) is unchanged. Tests:
 `backend/tests/test_ask_watchlist_names_867.py`.
 
+- A name that is two listed companies since a demerger (the owner's signed-in check, 21 Dec 2026: "What changed for Tata Motors this quarter?"
+  was answered for TMCV alone, without saying so). `companies.ALIASES` maps "tata motors" to both TMPV and TMCV, and `companies.demerger_note`
+  adds to the question's note: cover both, each in its own part, or say which one; name the company beside every figure. A question that names
+  one of them ("commercial vehicles", "passenger vehicles", JLR) reads that one with no note. Tests: `backend/tests/test_ask_demerged_867.py`.
+
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
 "Anything new in my holdings?", "what changed in my portfolio this week", "kya naya hai mere stocks mein", "what's new for me?" (and the panel's
