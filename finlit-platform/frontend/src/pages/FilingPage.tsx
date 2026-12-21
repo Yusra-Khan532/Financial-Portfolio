@@ -17,12 +17,36 @@ export function figureDigits(f: string): string | null {
   return m && m[0].replace(/[,.]/g, "").length >= 2 ? m[0] : null;
 }
 
-/** The page's sentences, each marked when it holds the figure (with or without its thousands commas). Pure: tested. */
+const LONG = 240;    // a passage longer than this (a slide's table read as one run of words) is narrowed to the words around the figure
+const AROUND = 10;  // words kept on each side of the figure in a narrowed passage
+
+/** The page's sentences (each printed line apart), each marked when it holds the figure (with or without its thousands commas). A long passage
+ * with no sentence breaks, as a slide's table reads, is marked only in the words around the figure, never as a whole (the owner, 22 Dec 2026:
+ * CENTRALBK's presentation p.9 marked the whole page for 2.39). The parts, joined with spaces, are the page's words in order. Pure: tested. */
 export function markSentences(text: string, figure: string | null): { s: string; hit: boolean }[] {
-  const parts = (text || "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9₹(])/);
   const d = figure ? figureDigits(figure) : null;
   const plain = d ? d.replace(/,/g, "") : null;
-  return parts.filter(Boolean).map((s) => ({ s, hit: !!d && (s.includes(d) || (!!plain && s.replace(/,/g, "").includes(plain))) }));
+  const has = (s: string) => !!d && (s.includes(d) || (!!plain && s.replace(/,/g, "").includes(plain)));
+  const out: { s: string; hit: boolean }[] = [];
+  const lines = (text || "").split(/\n+/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+  for (const line of lines) {
+    for (const s of line.split(/(?<=[.!?])\s+(?=[A-Z0-9₹(])/).filter(Boolean)) {
+      if (!has(s) || s.length <= LONG) { out.push({ s, hit: has(s) }); continue; }
+      const words = s.split(" ");
+      const at = words.map((w, i) => (has(w) ? i : -1)).filter((i) => i >= 0);
+      if (!at.length) { out.push({ s, hit: true }); continue; }      // the figure spans words: the passage stays marked
+      let start = 0;
+      for (const i of at) {
+        if (i < start) continue;                                      // already inside the window before
+        const a = Math.max(start, i - AROUND), b = Math.min(words.length, i + AROUND + 1);
+        if (a > start) out.push({ s: words.slice(start, a).join(" "), hit: false });
+        out.push({ s: words.slice(a, b).join(" "), hit: true });
+        start = b;
+      }
+      if (start < words.length) out.push({ s: words.slice(start).join(" "), hit: false });
+    }
+  }
+  return out;
 }
 
 export function FilingPage() {
