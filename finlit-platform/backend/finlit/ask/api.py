@@ -466,6 +466,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if cd is not None:
         n_c = await quota.used(store.pool, ctx.user_id, month, kind)
         await served(store, "computed", checking, card=1, card_ms=int((time.monotonic() - started) * 1000))
+        await figure_speed(store, time.monotonic() - started, checking)
 
         async def card_answer() -> AsyncIterator[bytes]:
             subj = cd.get("subject")
@@ -1074,6 +1075,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             return
         await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started, first_seconds=first)
         await served(store, "fresh", figures=m["figures"], cited=m["citedFigures"])
+        if m["figures"]:
+            await figure_speed(store, time.monotonic() - started)
         personal = any(t.startswith("get_my_") for t in result["tools"])
         # "aligned with the web pages" (task #218): the FinLit pages this answer read, as links under it; the companies read before the model started count first
         links = pages.page_links([("get_company_card", {"symbol": s}) for s in want[:READ_FIRST]] + list(result.get("calls") or []))
@@ -1421,6 +1424,26 @@ async def served(store, path: str, checking: bool = False, **counts: int) -> Non
             for f, v in counts.items():
                 if v:
                     p.hincrby(k, f, int(v))
+            p.expire(k, 120 * 86400)
+            await p.execute()
+    except Exception:   # nosec B110 - a counter must never break an answer
+        pass
+
+
+FIG_SPEED_KEY = "ask:figspeed:{day}"     # the upgrade plan's "figure answer speed p50 under 10 s": seconds of each answer that carries figures
+FIG_SPEED_KEEP = 2000                     # answers kept a day (the scorecard reads the last 7 days)
+
+
+async def figure_speed(store, seconds: float, checking: bool = False) -> None:
+    """One answer with figures (a fresh answer with a figure line, or an answer card), its seconds to the whole answer, for the scorecard's speed
+    row against the upgrade plan's target (half within 10 s). Test questions are not counted; never breaks an answer."""
+    if checking:
+        return
+    try:
+        k = FIG_SPEED_KEY.format(day=datetime.now(service.IST).date().isoformat())
+        async with store.redis.pipeline(transaction=False) as p:
+            p.lpush(k, round(float(seconds), 2))
+            p.ltrim(k, 0, FIG_SPEED_KEEP - 1)
             p.expire(k, 120 * 86400)
             await p.execute()
     except Exception:   # nosec B110 - a counter must never break an answer
