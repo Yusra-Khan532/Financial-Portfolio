@@ -4,10 +4,10 @@ A3-odd measured live at 04:00 UTC: NBFC 4 of 25, financial institutions 2 of 9, 
 import json
 
 import pytest
+from test_integration import make_settings, store  # noqa: F401
 
 from finlit import snapshot, worker
 from finlit.finedge import FinEdgeClient
-from test_integration import make_settings, store  # noqa: F401
 
 pytestmark = pytest.mark.integration
 
