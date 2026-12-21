@@ -167,7 +167,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 161 | odd | `A-B-healthcare--healthcare-services--healthcare-service-provider` | Healthcare Service Provider | sub | 38 | 87,504 || deep |
 | 162 | even | `A-B-consumer-services--leisure-services--restaurants` | Restaurants | sub | 16 | 85,677 | deep |
 | 163 | odd | `A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries` | Depositories, Clearing Houses and Other Intermediaries | sub | 4 | 80,459 || deep |
-| 164 | even | `A-B-fast-moving-consumer-goods--food-products--dairy-products` | Dairy Products | sub | 17 | 79,107 |  |
+| 164 | even | `A-B-fast-moving-consumer-goods--food-products--dairy-products` | Dairy Products | sub | 17 | 79,107 | deep |
 | 165 | odd | `A-B-capital-goods--industrial-products--abrasives-bearings` | Abrasives & Bearings | sub | 8 | 78,601 |  |
 | 166 | even | `A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories` | Telecom - Equipment & Accessories | sub | 17 | 74,276 |  |
 | 167 | odd | `A-I-telecommunication--telecom-equipment-accessories` | Telecom - Equipment & Accessories | industry | 17 | 74,276 |  |
