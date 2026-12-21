@@ -1,0 +1,210 @@
+{
+ "doc_id": "A-I-fast-moving-consumer-goods--household-products",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "verdant_stationery",
+   "name": "Verdant Stationery",
+   "cin": null,
+   "basic_industry": "Stationary",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private limited company incorporated in 2006 and headquartered in Andhra Pradesh that makes paper-based stationery (notebooks, school stationery, art materials, kits and office supplies) in an integrated plant of about 5.74 acres; it supplies state education departments under the Samagra Shiksha Abhiyan and does a significant portion of the conversion manufacturing for ITC's Classmate notebook brand; it holds 100% of Dinakar Process Private Limited since FY25.",
+   "aliases": [
+    "Verdant Stationery Private Limited",
+    "VSPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "maharaj_soaps",
+   "name": "Maharaj Soaps Industry",
+   "cin": null,
+   "basic_industry": "Household Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private limited company incorporated on 29 September 2009 and headquartered in Davangere, Karnataka, that makes detergent soaps, washing powders, liquid detergents, dish wash bars and phenyls under the brands Shashi and Savaal; Karnataka accounts for over 80% of its revenue.",
+   "aliases": [
+    "Maharaj Soaps Industry Private Limited",
+    "MSIPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "verdant_stationery",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 163.56,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "Total Operating Income 163.56"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "ebitda",
+   "label": "EBITDA, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 32.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "EBITDA 32.40"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 17.64,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "PAT 17.64"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "debt",
+   "label": "Total debt, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "as on 31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 64.02,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "Total Debt 64.02"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 148.97,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "Total Operating Income 85.89 148.97"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 85.89,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "Total Operating Income 85.89 148.97"
+  },
+  {
+   "company": "maharaj_soaps",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 113.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+   "page": 5,
+   "quote": "Total Operating Income 134.90 113.00"
+  },
+  {
+   "company": "maharaj_soaps",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 134.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+   "page": 5,
+   "quote": "Total Operating Income 134.90 113.00"
+  },
+  {
+   "company": "maharaj_soaps",
+   "measure": "ebitda",
+   "label": "EBITDA, standalone (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 10.85,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+   "page": 5,
+   "quote": "EBITDA 18.11 10.85"
+  },
+  {
+   "company": "maharaj_soaps",
+   "measure": "revenue",
+   "label": "Revenue generated, standalone (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+   "period": "Apr 2025–Feb 2026 (11M FY2026)",
+   "period_end": "2026-02-28",
+   "value": 90.99,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+   "page": 3,
+   "quote": "In 11MFY26, the company generated Rs 90.99 crore, approximately 11% lower than the previous year, reflecting continued raw material shortages."
+  },
+  {
+   "company": "maharaj_soaps",
+   "measure": "debt_to_ebitda",
+   "label": "Total debt to EBITDA, times (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 7.24,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+   "page": 3,
+   "quote": "The Total Debt /EBITDA stood at 7.24 times in FY25 as against 3.97 times in FY24 due to decline in the EBITDA and increase in the total debt."
+  },
+  {
+   "company": "maharaj_soaps",
+   "measure": "operating_cycle_days",
+   "label": "Operating cycle, days (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 116,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+   "page": 3,
+   "quote": "In FY25, the operating cycle stood at 116 days, comprising a collection period of 54 days, inventory holding of 133 days, and creditor period of 72 days."
+  },
+  {
+   "company": "maharaj_soaps",
+   "measure": "collection_days",
+   "label": "Collection period, days (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 54,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+   "page": 3,
+   "quote": "In FY25, the operating cycle stood at 116 days, comprising a collection period of 54 days, inventory holding of 133 days, and creditor period of 72 days."
+  }
+ ],
+ "totals": []
+}

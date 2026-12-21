@@ -24,6 +24,7 @@ from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
 from .normalize.common import parse_date
+from .normalize import sanity   # task #789: unit slips, negative revenue, a stale newest quarter
 from .normalize.glossary import describe
 from .report_format import day_text
 
@@ -141,7 +142,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     fallback_val, fallback_notes = _fallback_valuation(market_cap, pl, pl_q, bs, cf, {k for k, v in provider_val.items() if v is not None})
     computed.update({k: v for k, v in fallback_val.items() if v is not None})
     dividends_fy = events.dividends_by_fiscal_year(actions)
-    fy = (pl.get("periods") or [None])[-1]
+    # task #907: "the latest year" is the newest year that is not blanked as a copy of an earlier one (FY26 equal to FY25 -> FY25), so a margin
+    # worked out from FY25's figures is never labelled FY26
+    fy = statements.last_filled_period(pl) or (pl.get("periods") or [None])[-1]
     computed["dividend_payout"] = _payout(dividends_fy, pl, fy)
     years = computed.get("sales_cagr_years")
     derived_periods = {
@@ -171,6 +174,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
     ratio_view.pop("_pe_loss", None)
+    sanity.blank_ratio_view(ratio_view, pl)   # task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
@@ -192,7 +196,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "statement": statement,
         "isBank": lender,
         "priceAsOf": history["t"][-1] if history["t"] else None,
-        "fundamentalsAsOf": (pl.get("periods") or [None])[-1],
+        "fundamentalsAsOf": fy,
+        # task #907: periods shown blank because their figures equal an earlier period's (normalize/duplicates.py): each with its reason
+        "duplicatePeriods": [{"table": t, **b} for t, tbl in (("yearly pl", pl), ("yearly bs", bs), ("yearly cf", cf), ("quarterly pl", pl_q))
+                             for b in tbl.get("blanked") or []],
         # Cross-checks of the statements against their own components (empty when everything ties out), see normalize/statements.py
         "plReconcile": statements.reconcile(pl_rows),
         "epsSignRepaired": pl.get("epsSignRepaired") or [],
@@ -201,6 +208,11 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "sourceDisagreements": bundle.get("_reconcile") or [],
         # Years where consolidated and standalone revenue differ by more than 1% (the worker fetches the other basis when it can)
         "basisGaps": statements.basis_gaps(pl_rows, _rows(bundle.get("pl_annual_standalone"))) if statement == "consolidated" and bundle.get("pl_annual_standalone") else [],
+        # task #789 (data faults): figures shown blank with their reason (a likely unit slip), periods noted "negative revenue as reported by the
+        # company" (their ratios blank, normalize/sanity.py), and a newest stored quarter three or more quarters behind the results due (null when current)
+        "withheldFigures": [{"table": t, **e} for t, tbl in (("yearly", pl), ("quarterly", pl_q)) for e in tbl.get("withheld") or []],
+        "flaggedFigures": [{"table": t, **e} for t, tbl in (("yearly", pl), ("quarterly", pl_q)) for e in tbl.get("flagged") or []],
+        "staleQuarters": sanity.stale_quarters(pl_q, ((now or datetime.now(timezone.utc)) + timedelta(hours=5, minutes=30)).date()),
     }
     choice = bundle.get("basisChoice")
     if choice:   # consolidated statements were out of date: every figure on the report is from the standalone ones, said in plain words

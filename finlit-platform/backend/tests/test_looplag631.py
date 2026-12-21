@@ -27,6 +27,18 @@ async def test_a_held_loop_is_reported_with_its_stack(caplog):
     assert len(free) == 1 and float(free[0].split("after ")[1].split(" s")[0]) >= 0.5
 
 
+async def test_a_watch_whose_loop_has_ended_reports_nothing_later(caplog):
+    """21 Dec 2026 (#2042): an app watch left by an earlier test (its loop gone, stop() never called) reported its own missing beat as "event loop
+    blocked for 2.9 s" with whatever stack the thread ran next, a second warning in the test above. A watch whose beat task has ended stops."""
+    caplog.set_level(logging.WARNING, logger="finlit.looplag")
+    w = LoopWatch(beat=0.05, warn=0.3).start()
+    w._task.cancel()                        # the beat ends as when its loop goes away, without stop()
+    await asyncio.sleep(0.8)                # well past warn: before, the watch reported a 0.3 s+ "stall" here
+    assert not w._thread.is_alive()
+    assert not [r for r in caplog.records if r.name == "finlit.looplag"]
+    w.stop()
+
+
 async def test_a_free_loop_says_nothing(caplog):
     caplog.set_level(logging.WARNING, logger="finlit.looplag")
     w = LoopWatch(beat=0.05, warn=0.3).start()

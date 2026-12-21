@@ -255,7 +255,7 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: A
     if not (SINGLE_ROUTE if single_route is None else single_route):
         for sym in rest:            # no single-company call: a company the batch left out is named, never counted as having no results
             not_stored[sym] = "not in FinLit's stored copies when the file was built (single-company calls are off)"
-        return out, failed, not_stored
+        return _guarded(out), failed, not_stored
     for sym in rest:
         try:
             got = fetch_json(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials", sleep=sleep)
@@ -269,7 +269,21 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: A
         elif st is False:
             not_stored[sym] = ("not stored at build time: FinLit's copy of its statements was being prepared "
                                f"({(got or {}).get('status') or 'no statements in the answer'})")
-    return out, {s: w for s, w in failed.items() if s not in out}, not_stored
+    return _guarded(out), {s: w for s, w in failed.items() if s not in out}, not_stored
+
+
+def _guarded(out: Dict[str, Any]) -> Dict[str, Any]:
+    """Task #907: a period whose figures equal an earlier period's is blank with its reason, also when the site read is older than the check (the
+    route serves it guarded since #907); no quarter, growth rate or four-quarter profit below is worked out from it."""
+    from finlit.normalize.duplicates import guard_financials
+    return {k: (guard_financials(v)[0] if isinstance(v, dict) and not v.get("error") else v) for k, v in out.items()}
+
+
+def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The periods shown blank in one company's financials (task #907), as the facts file names them."""
+    from finlit.normalize.duplicates import blanked_of
+    return [{k: b.get(k) for k in ("table", "period", "sameAs", "reason")} for b in blanked_of(f)]
+
 
 def q_rows(f: Dict[str, Any]) -> Any:
     q = ((f.get("quarterly") or {}).get("pl") or {})
@@ -595,6 +609,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         if len(yrev) == 5 and yrev[0] and yrev[-1] and yrev[0] > 0:
             item["revenue_cagr_4y_pct"] = round(((yrev[-1] / yrev[0]) ** (1 / 4) - 1) * 100, 1)
         item["ttm_net_profit"], item["pe_ttm"] = c["ttm_net_profit"], c["pe_ttm"]
+        if blanked_periods(f):
+            item["blanked"] = blanked_periods(f)
         results.append(item)
 
     left = {e["leave_out"] for e in overlap}

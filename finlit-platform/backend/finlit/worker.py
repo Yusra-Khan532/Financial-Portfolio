@@ -102,6 +102,38 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
     return sections
 
 
+def refused_periods(sections: dict) -> dict:
+    """Task #907, the ingest check: every period this load refused because its figures equal an earlier period's of the same table (the later one
+    is the copy; normalize/duplicates.py). The period is stored blank with its reason in the financials section (`blanked`), never served with
+    figures, and named here, so the run's row in ingest_runs (errors.duplicatePeriods) and the bulk runs' summaries (refusedPeriods) count it.
+    The provider's raw answer is kept as received."""
+    from .normalize.duplicates import blanked_of, describe
+    found = blanked_of((sections or {}).get("financials"))
+    if found:
+        log.warning("refused %d period(s) copying an earlier one: %s", len(found), "; ".join(describe(found)))
+    return {"duplicatePeriods": describe(found)} if found else {}
+
+
+class RefusedCount:
+    """Task #907: the periods a bulk run refused as copies of an earlier period (refused_periods), for the run's summary: how many periods, in how
+    many companies, and the first few named."""
+    SHOWN = 20
+
+    def __init__(self) -> None:
+        self.periods, self.companies, self.named = 0, 0, []
+
+    def add(self, r: dict) -> None:
+        n = int(r.get("refusedPeriods") or 0)
+        if n:
+            self.periods += n
+            self.companies += 1
+            for line in ((r.get("errors") or {}).get("duplicatePeriods") or [])[: max(0, self.SHOWN - len(self.named))]:
+                self.named.append(f"{r.get('symbol')} {line}")
+
+    def summary(self) -> dict:
+        return {"refusedPeriods": self.periods, "refusedCompanies": self.companies, **({"refusedNamed": self.named} if self.named else {})}
+
+
 async def _after_load(store: Store, symbol: str, statement: str) -> None:
     try:
         await store.redis.delete(f"pending:{symbol}:{statement}")   # whoever was waiting on this report asks again now
@@ -179,7 +211,7 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
         prof = sections["summary"]["profile"]
         await store.set_company_meta(symbol, prof.get("sector"), prof.get("industry"), prof.get("website"))
         status = "ok" if checks["status"] == "ok" else "warnings"
-        errors = {**(bundle.get("errors") or {}), **({"quality": checks["issues"]} if checks["issues"] else {})}
+        errors = {**(bundle.get("errors") or {}), **({"quality": checks["issues"]} if checks["issues"] else {}), **refused_periods(sections)}
     except DataRejected as exc:
         log.warning("ingest %s rejected by quality gate: %s", symbol, exc.issues)
         status, errors = "rejected", {"quality": exc.issues}
@@ -191,7 +223,7 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
     duration = int((time.perf_counter() - started) * 1000)
     await store.log_run(symbol, statement, status, client.calls - calls_before, duration, errors)
     log.info("ingest %s %s %s in %d ms (%d calls)", symbol, statement, status, duration, client.calls - calls_before)
-    return {"symbol": symbol, "status": status, "ms": duration, "errors": errors}
+    return {"symbol": symbol, "status": status, "ms": duration, "errors": errors, "refusedPeriods": len(errors.get("duplicatePeriods") or [])}
 
 
 # ---------------------------------------------------------------- a report somebody is waiting for: key numbers first, the rest after
@@ -233,7 +265,7 @@ async def ingest_essential(client: FinEdgeClient, store: Store, symbol: str, sta
         prof = sections["summary"]["profile"]
         await store.set_company_meta(symbol, prof.get("sector"), prof.get("industry"), prof.get("website"))
         status = "ok" if checks["status"] == "ok" else "warnings"
-        errors = {**(bundle.get("errors") or {}), **({"quality": checks["issues"]} if checks["issues"] else {})}
+        errors = {**(bundle.get("errors") or {}), **({"quality": checks["issues"]} if checks["issues"] else {}), **refused_periods(sections)}
     except DataRejected as exc:
         log.warning("ingest %s rejected by quality gate: %s", symbol, exc.issues)
         status, errors, bundle = "rejected", {"quality": exc.issues}, None
@@ -247,7 +279,7 @@ async def ingest_essential(client: FinEdgeClient, store: Store, symbol: str, sta
     duration = int((time.perf_counter() - started) * 1000)
     await store.log_run(symbol, statement, "partial" if bundle else status, client.calls - calls_before, duration, errors)
     log.info("ingest %s %s first paint %s in %d ms (%d calls)", symbol, statement, status, duration, client.calls - calls_before)
-    return {"symbol": symbol, "status": status, "ms": duration, "errors": errors, "retry": retry}, bundle
+    return {"symbol": symbol, "status": status, "ms": duration, "errors": errors, "retry": retry, "refusedPeriods": len(errors.get("duplicatePeriods") or [])}, bundle
 
 
 async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statement: str, bundle: dict, warm_peers: int = 5) -> dict:
@@ -269,7 +301,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
         except Exception:
             log.exception("coverage not recorded for %s", symbol)
         status = "ok" if checks["status"] == "ok" else "warnings"
-        errors = {**(bundle.get("errors") or {}), **({"quality": checks["issues"]} if checks["issues"] else {})}
+        errors = {**(bundle.get("errors") or {}), **({"quality": checks["issues"]} if checks["issues"] else {}), **refused_periods(sections)}
         if warm_peers:
             await warm_peers_of(store, sections, warm_peers)
     except DataRejected as exc:
@@ -281,7 +313,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
     duration = int((time.perf_counter() - started) * 1000)
     await store.log_run(symbol, statement, status, client.calls - calls_before, duration, errors)
     log.info("ingest %s %s rest %s in %d ms (%d calls)", symbol, statement, status, duration, client.calls - calls_before)
-    return {"symbol": symbol, "status": status, "ms": duration, "errors": errors}
+    return {"symbol": symbol, "status": status, "ms": duration, "errors": errors, "refusedPeriods": len(errors.get("duplicatePeriods") or [])}
 
 
 async def warm_peers_of(store: Store, sections: dict, n: int = 5) -> int:
@@ -366,6 +398,36 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
             m["value"] = cap
 
 
+def fallback_not_older(new_as_of: Optional[str], held_as_of: Optional[str]) -> bool:
+    """For #899: may a fallback quote (asked when Dhan has no plausible price) be written over the quote held? Only when its trade time is known
+    and not older than the held quote's (a held quote with no time gives way). A fallback with no time, or one that cannot be read, never is. Pure: tested."""
+    from datetime import datetime as _dt
+    if not new_as_of:
+        return False
+    if not held_as_of:
+        return True
+    try:
+        return _dt.fromisoformat(str(new_as_of)) >= _dt.fromisoformat(str(held_as_of))
+    except (TypeError, ValueError):
+        return False
+
+
+PRUNE_KEEP_DEFAULT = 2500
+
+
+def prune_keep(env) -> int:
+    """How many top-ranked companies prune always keeps (for #899, 21 Dec 2026). It was INGEST_LIMIT (500 on the server): every company beyond the
+    500 that nobody opened lately lost its stored report, 484 of the top 2,500 had none, and the nightly ingest and the on-demand lane rebuilt them
+    only for prune to drop them again. Prune's own setting PRUNE_KEEP, else PRUNE_KEEP_DEFAULT, never below INGEST_LIMIT (the nightly ingest's set,
+    which stays as it is). Pure: tested."""
+    def num(name: str) -> int:
+        try:
+            return int(env.get(name) or 0)
+        except (TypeError, ValueError):
+            return 0
+    return max(num("PRUNE_KEEP") or PRUNE_KEEP_DEFAULT, num("INGEST_LIMIT"))
+
+
 async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[List[Tuple[str, str]]] = None, dhan_client=None,
                          budget_s: Optional[float] = None) -> int:
     """Patch the live quote into each summary without re-fetching fundamentals.
@@ -446,6 +508,11 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             try:
                 live = market.quote(await client.get("/quote", {"symbol": symbol}, timeout=5), symbol)
             except FinEdgeError:
+                return
+            if old.get("price") and not fallback_not_older(live.get("asOf"), old.get("asOf")):
+                # for #899 (21 Dec 2026): after FinEdge ends on 26 Dec the fallback may be FinLit's frozen copy or an old platform snapshot, a real-looking
+                # but older price; it is never written over the price held (stale with its own time is right, an older price is wrong)
+                log.warning("quote fallback for %s is not newer than the price held (%s vs %s); kept", symbol, live.get("asOf"), old.get("asOf"))
                 return
         if not live.get("price"):
             return
@@ -736,6 +803,7 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
+    refused = RefusedCount()
     deadline = time.monotonic() + max_minutes * 60 if max_minutes is not None else None
     tried = 0
     for i in range(0, len(pending), chunk):
@@ -750,12 +818,13 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
                 skipped += 1
                 continue
             done[r["status"]] = done.get(r["status"], 0) + 1
+            refused.add(r)
         tried += len(batch) - skipped
         log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
     lenders_after = await _lenders_pending(store, statement, limit)
     fin_after = await _count(store, "financials_missing", statement, limit)
-    out = {**done, "tried": tried, "waiting": len(pending) - tried}
+    out = {**done, "tried": tried, "waiting": len(pending) - tried, **refused.summary()}
     if fin_before is not None:
         out["financialsMissing"] = {"before": fin_before, "after": fin_after}
         log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
@@ -816,14 +885,16 @@ async def refresh_short_history(client: FinEdgeClient, store: Store, days: float
     kw = {"deadline": deadline, "company_timeout_s": INGEST_COMPANY_TIMEOUT_S} if deadline is not None else {}
     done: dict = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0, "skipped": 0}
     results = await ingest_many(client, store, [(r["symbol"], r["statement"]) for r in due], parallel=parallel, **kw) if due else []
+    refused = RefusedCount()
     for r in results:
         done[r["status"]] = done.get(r["status"], 0) + 1
+        refused.add(r)
         if r["status"] != "skipped":
             log.info("%-14s %-7s %6s ms  %s", r["symbol"], r["status"], r.get("ms", ""), r.get("errors") or r.get("error") or "")
     if results:
         await store.invalidate_search()
     waiting = done.pop("skipped")
-    return {"due": len(due), **done, "waiting": waiting}
+    return {"due": len(due), **done, "waiting": waiting, **refused.summary()}
 
 
 SCORE_COMPANY_TIMEOUT_S = 150.0   # one company (~21 provider calls) never holds score-all longer than this (as results_run.COMPANY_TIMEOUT_S)
@@ -838,6 +909,7 @@ async def score_all(client: FinEdgeClient, store: Store, limit: int = 1500, days
     pending = await store.slim_pending(days, limit)
     log.info("score-all: %d companies to score", len(pending))
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
+    refused = RefusedCount()
     deadline = time.monotonic() + max_minutes * 60
     tried = 0
     for i in range(0, len(pending), chunk):
@@ -852,13 +924,14 @@ async def score_all(client: FinEdgeClient, store: Store, limit: int = 1500, days
                 skipped += 1
                 continue
             done[r["status"]] = done.get(r["status"], 0) + 1
+            refused.add(r)
         tried += len(batch) - skipped
         log.info("score-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
     try:
         await store.invalidate_search()
     except Exception:
         pass
-    return {**done, "tried": tried, "waiting": len(pending) - tried}
+    return {**done, "tried": tried, "waiting": len(pending) - tried, **refused.summary()}
 
 
 async def results_candidates(store: Store, today: Optional[date] = None, max_age_days: int = 4, with_dates: bool = False) -> List:
@@ -1205,7 +1278,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sa.add_argument("--parallel", type=int, default=2)
     sub.add_parser("stored-coverage", help="measure how many of the top 1,000 and 2,500 companies have their report stored (shown on /api/jobs/status)")
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
-    p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: INGEST_LIMIT, else 500)")
+    p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: PRUNE_KEEP, else 2500, never below INGEST_LIMIT)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
@@ -2945,7 +3018,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             elif args.cmd == "prune":
                 from .jobs.reasons import PARTIAL_EXIT
                 from .mf import record_run as prune_record
-                keep = args.keep or int(os.getenv("INGEST_LIMIT") or 0) or 500
+                keep = args.keep or prune_keep(os.environ)
                 try:
                     res = await store.prune(keep)
                 except Exception as exc:
