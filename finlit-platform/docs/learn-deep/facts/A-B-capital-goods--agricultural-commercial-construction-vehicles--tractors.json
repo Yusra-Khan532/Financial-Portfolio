@@ -634,6 +634,19 @@
    },
    {
     "company": "tafe",
+    "measure": "domestic_share_of_volume",
+    "label": "Share of tractor volume sold in India (TAFE-TMTL combine)",
+    "period": "9 Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 94,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "The TAFE-TMTL combine derives about 94% of its tractor volumes from th e domestic market"
+   },
+   {
+    "company": "tafe",
     "measure": "export_share_of_volume",
     "label": "Exports' share of tractor volumes",
     "period": "FY25",
