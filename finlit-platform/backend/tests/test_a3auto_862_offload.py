@@ -182,3 +182,20 @@ async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept
         assert r["status"] == "held" and r["run_id"] == "run1" and held["facts"][0].startswith("companies")
         await conn.execute("DELETE FROM deep_auto_doc")
         await conn.execute("DELETE FROM doc_facts WHERE doc_id = $1", AUTOS)
+
+
+async def test_an_empty_week_is_exported_as_nothing_so_the_runner_skips_before_loading_the_model(monkeypatch):
+    # B7's #1943 contract: an export with "nothing" is recorded as skipped by client.run, never an empty "ok" read as the week's results
+    import gzip as _gz
+    monkeypatch.setattr(DT, "plan", lambda conn, limit=DT.MAX_DOCS: _done([]))
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None))[0]))
+    assert body["docs"] == [] and "queue is empty" in body["nothing"]
+    monkeypatch.setattr(DT, "plan", lambda conn, limit=DT.MAX_DOCS: _done([{"doc_id": AUTOS, "mode": "shadow"}]))
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None))[0]))
+    assert body["docs"] and "nothing" not in body
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None, limit=0))[0]))      # the server's reduced run: unchanged
+    assert body["mode"] == "none" and "nothing" not in body
+
+
+async def _done(v):
+    return v
