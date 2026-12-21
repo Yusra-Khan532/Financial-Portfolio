@@ -1,0 +1,334 @@
+{
+ "doc_id": "A-B-utilities--other-utilities--multi-utilities",
+ "industry": "Other Utilities",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:13:08+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Multi Utilities",
+  "column": "basic_industry",
+  "value": "Multi Utilities",
+  "industry": "Other Utilities",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "No shareholding filing of these companies is in FinLit's data yet.",
+  "source": "https://finlitventures.com/api/industry-facts/ownership?level=sub&name=Multi%20Utilities"
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Utilities": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -4.0,
+      "equityHoldingsCr": 2467.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": -52.0,
+      "equityHoldingsCr": 2443.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 15.0,
+      "equityHoldingsCr": 2823.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -27.0,
+      "equityHoldingsCr": 2529.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -34.0,
+      "equityHoldingsCr": 2725.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -33.0,
+      "equityHoldingsCr": 2971.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -135.0,
+    "netCrSumText": "−135",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 1,
+    "soldIn": 5,
+    "holdingsCrLatest": 2467.0,
+    "holdingsChangeCr": -504.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Utilities sector, of which Multi Utilities is a part; never quote them as Multi Utilities's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-utilities--other-utilities--multi-utilities",
+  "checked_on": "2026-12-21",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "ss_commissioned_mva_mar2026",
+    "label": "Substations of 220 kV and above commissioned in March 2026, all sectors (CEA)",
+    "period": "Mar 2026",
+    "value": 21605,
+    "unit": "MVA",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+    "page": 1,
+    "quote": "Grand Total 21605"
+   },
+   {
+    "measure": "ss_commissioned_mva_mar2026_central",
+    "label": "Substations of 220 kV and above commissioned in March 2026, central sector (CEA)",
+    "period": "Mar 2026",
+    "value": 12500,
+    "unit": "MVA",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+    "page": 1,
+    "quote": "Total of CENTRAL SECTOR 12500"
+   },
+   {
+    "measure": "ss_commissioned_mva_mar2026_state",
+    "label": "Substations of 220 kV and above commissioned in March 2026, state sector (CEA)",
+    "period": "Mar 2026",
+    "value": 7605,
+    "unit": "MVA",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+    "page": 1,
+    "quote": "Total of STATE SECTOR 7605"
+   },
+   {
+    "measure": "ss_commissioned_mva_mar2026_private",
+    "label": "Substations of 220 kV and above commissioned in March 2026, private sector (CEA)",
+    "period": "Mar 2026",
+    "value": 1500,
+    "unit": "MVA",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+    "page": 1,
+    "quote": "Total of PRIVATE SECTOR 1500"
+   },
+   {
+    "measure": "rdss_outlay",
+    "label": "Revamped Distribution Sector Scheme: outlay (RDSS guidelines issued by REC, the nodal agency, 22 Sep 2023)",
+    "period": "Scheme period",
+    "value": 303758,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://ipds.gov.in/webappdocs/RDSS_Docs/RDSS_Guidelines_dt_22_Sep_2023.pdf",
+    "page": 7,
+    "quote": "Scheme will have an outlay of Rs.3,03,758 crore with an estimated GBS from Central Government of Rs.97,631 crore"
+   },
+   {
+    "measure": "rdss_central_gbs",
+    "label": "Revamped Distribution Sector Scheme: estimated gross budgetary support from the Central Government (RDSS guidelines, REC, 22 Sep 2023)",
+    "period": "Scheme period",
+    "value": 97631,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://ipds.gov.in/webappdocs/RDSS_Docs/RDSS_Guidelines_dt_22_Sep_2023.pdf",
+    "page": 7,
+    "quote": "Scheme will have an outlay of Rs.3,03,758 crore with an estimated GBS from Central Government of Rs.97,631 crore"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 1,
+  "companies_100cr_plus": 1,
+  "total_value_cr": 1316,
+  "total_value_text": "1,316",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 8.1,
+  "median_pb": 3.2,
+  "median_roe": 40.3,
+  "median_roce": 49.6,
+  "median_operating_margin": 11.9,
+  "median_sales_cagr": 47.0,
+  "median_profit_cagr": 53.4,
+  "median_return_1y": -29.9,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 0,
+  "fell_1y": 1,
+  "with_return_1y": 1,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": []
+ },
+ "companies": [
+  {
+   "symbol": "544291",
+   "isin": "INE0VN801010",
+   "name": "Rajesh Power Services Ltd",
+   "market_cap": 1316.34,
+   "pe": 8.06,
+   "pb": 3.25,
+   "roe": 40.29,
+   "roce": 49.58,
+   "dividend_yield": 0.14,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 47.0,
+   "profit_cagr": 53.37,
+   "operating_margin": 11.92,
+   "return_1y": -29.89,
+   "ret_3m": -3.35,
+   "ret_6m": -15.5,
+   "pct_from_high": 41.24,
+   "sector": "Utilities",
+   "market_cap_text": "1,316",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Multi Utilities",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 100.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "544291",
+   "error": "RuntimeError"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Rajesh Power Services, the only listed member, grew revenue 46% to ₹929 Cr in Apr–Sep 2026; it reports half-yearly, and FinLit holds no figures for it.",
+     "text": "Listed companies 1 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned The listed company Rajesh Power Services Power T&D contractor Results covered Apr–Sep 2026 Half year, reported 3 Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Rajesh Power's Apr–Sep 2026 revenue rose 46% to ₹929 Cr and profit 35% to ₹79 Cr; its order book is about ₹4,000 Cr.",
+     "text": "3 Nov Rajesh Power Services : Apr–Sep 2026 revenue ₹929 Cr (+46%); profit ₹79.2 Cr (+35%); order book about ₹4,000 Cr."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Here, a company that builds and maintains power lines and substations for state power companies.",
+     "text": "Rajesh Power Services is an EPC contractor in power T&D i : it builds substations and lines for state transmission and distribution companies, mostly in Gujarat. It reports results every six months, not every quarter, so its latest figures cover Apr–Sep 2026."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 1 multi-utility company; FinLit keeps it without a sub-industry and holds no figures for it, as it reports half-yearly.",
+     "text": "The listed company, Apr–Sep 2026 (half year) Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Rajesh Power Services ₹929 Cr for Apr–Sep, +46% ₹79.2 Cr, +35% Power T&D contractor 3 Nov Source: Rajesh Power Services results, 3 Nov 2026, on BSE. Figures are for the half year, as the company does not report quarters. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Rajesh Power's order book of about ₹4,000 Cr is mostly in Gujarat; capital goods output rose 22.5% in October 2026.",
+     "text": "Measure Latest Period What it tells you Rajesh Power revenue ₹929 Cr (+46%) Apr–Sep 2026 Execution Rajesh Power order book About ₹4,000 Cr Nov 2026 Work to come Capital goods output (IIP) +22.5% Oct 2026 Equipment Core industries: steel +7.3% Oct 2026 Materials Sources: Rajesh Power Services; MoSPI ; Office of the Economic Adviser (AIR) ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "A T&D i contractor earns on fixed-price contracts from state utilities, paid in stages; collecting cash on time matters as much as winning orders.",
+     "text": "Contracts. Substations and lines for utilities. Stage payments. Paid as work is done. Materials. The largest cost. Collections. State utilities can pay late."
+    },
+    {
+     "key": "read",
+     "title": "How to read a power T&D contractor",
+     "lead": "T&D contractors are best judged on order book, execution, margins and cash collection.",
+     "text": "Check What it tells you Order book Work to come Execution Revenue growth Margins Pricing Collections Cash flow State mix Concentration"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can Rajesh Power widen beyond Gujarat? Most of its orders are there, and it expects other states to rise to about a fifth.",
+     "text": "Supporting Pressuring Order book about ₹4,000 Cr Gujarat concentration Power demand rising Collection delays New states Execution risk What would answer it: order wins outside Gujarat."
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Rajesh Power aims for positive cash flow this year and expects its share of orders outside Gujarat to rise to about 20%.",
+     "text": "Company What management said When Rajesh Power Services Targeting positive cash flow for the year; non-Gujarat share of orders to rise toward about 20%. Results call, 2 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Grid investment schemes and state utility budgets drive orders.",
+     "text": "Rule What it does Source Power Grid and distribution schemes. Ministry of Power Data Power supply data. CEA Budget Power sector spending. Union Budget Output Capital goods. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Late payments, one-state concentration and material costs would show first.",
+     "text": "Risk The number that would show it early Late payments Cash One-state concentration Orders Material costs Margins Execution Revenue"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Rajesh Power's Oct–Mar results with its full-year accounts by May 2027; the Union Budget on 1 Feb 2027.",
+     "text": "Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Rajesh Power do in Apr–Sep 2026? Revenue +46% to ₹929 Cr; profit +35% to ₹79.2 Cr. Why are there no quarterly figures? It reports every six months. What is T&D? The lines and substations that carry power."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Power CEA Rajesh Power Services results for Apr–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

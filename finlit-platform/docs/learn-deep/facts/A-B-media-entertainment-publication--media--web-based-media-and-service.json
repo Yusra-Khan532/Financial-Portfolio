@@ -1,0 +1,1304 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--media--web-based-media-and-service",
+ "industry": "Media",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:11:48+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Web based media and service",
+  "column": "basic_industry",
+  "value": "Web based media and service",
+  "industry": "Media",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Web based media and service",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "544435",
+    "name": "Adcounty Media India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Jun 2025 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544735",
+    "name": "Novus Loyalty Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ONMOBILE",
+    "name": "OnMobile Global Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PELATRO",
+    "name": "Pelatro Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2026 to Sep 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 0,
+    "rose": 0,
+    "fell": 0,
+    "held": 0,
+    "medianChange": null,
+    "noData": 4
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 0,
+    "rose": 0,
+    "fell": 0,
+    "held": 0,
+    "medianChange": null,
+    "noData": 4
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 0,
+    "rose": 0,
+    "fell": 0,
+    "held": 0,
+    "medianChange": null,
+    "noData": 4
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 0,
+    "rose": 0,
+    "fell": 0,
+    "held": 0,
+    "medianChange": null,
+    "noData": 4
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 3,
+    "withPledge": 0,
+    "ofWithFigures": 1,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "why": "no company with both quarters and a market value"
+   },
+   "fii": {
+    "why": "no company with both quarters and a market value"
+   },
+   "dii": {
+    "why": "no company with both quarters and a market value"
+   },
+   "public": {
+    "why": "no company with both quarters and a market value"
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Media, Entertainment & Publication": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 326.0,
+      "equityHoldingsCr": 12814.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 154.0,
+      "equityHoldingsCr": 12697.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 612.0,
+      "equityHoldingsCr": 13136.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": 140.0,
+      "equityHoldingsCr": 11409.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": 252.0,
+      "equityHoldingsCr": 11084.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 31.0,
+      "equityHoldingsCr": 10616.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 1515.0,
+    "netCrSumText": "1,515",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 6,
+    "soldIn": 0,
+    "holdingsCrLatest": 12814.0,
+    "holdingsChangeCr": 2198.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Media, Entertainment & Publication sector, of which Web based media and service is a part; never quote them as Web based media and service's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-media-entertainment-publication--media--web-based-media-and-service",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "comviva",
+    "name": "Comviva Technologies Limited",
+    "cin": null,
+    "basic_industry": "Web based media and service",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Tech Mahindra Limited, which holds 99.99% of its equity shares at 31 March 2026 and is its sole promoter (Comviva Technologies Annual Report 2025-26); Tech Mahindra is listed and is not in this sub-industry",
+    "what": "A provider of mobility solutions and a part of the Mahindra Group, whose offerings fall into financial solutions, digital systems and growth marketing, spanning digital financial services, customer value management, messaging and broadband solutions and digital lifestyle services (its Annual Report 2025-26).",
+    "aliases": [
+     "Comviva"
+    ],
+    "site": "comviva.com"
+   },
+   {
+    "key": "onmobile_spain",
+    "name": "OnMobile Global Spain, S.L.U.",
+    "cin": null,
+    "basic_industry": "Web based media and service",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "OnMobile Global (listed, in this sub-industry), which holds 100% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+    "what": "A subsidiary of OnMobile Global incorporated in Spain, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+    "aliases": [
+     "OnMobile Global Spain S.L."
+    ],
+    "site": "onmobile.com"
+   },
+   {
+    "key": "onmo_inc",
+    "name": "ONMO, Inc.",
+    "cin": null,
+    "basic_industry": "Web based media and service",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "OnMobile Global (listed, in this sub-industry), which holds 98.82% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+    "what": "A subsidiary of OnMobile Global incorporated in the USA, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+    "aliases": [],
+    "site": "onmobile.com"
+   },
+   {
+    "key": "onmobile_sa",
+    "name": "OnMobile Global South Africa (RF) (PTY) Ltd.",
+    "cin": null,
+    "basic_industry": "Web based media and service",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "OnMobile Global (listed, in this sub-industry), which holds 87.72% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+    "what": "A subsidiary of OnMobile Global incorporated in South Africa, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+    "aliases": [
+     "OnMobile Global South Africa"
+    ],
+    "site": "onmobile.com"
+   },
+   {
+    "key": "onmobile_sg",
+    "name": "OnMobile Singapore Pte. Ltd.",
+    "cin": null,
+    "basic_industry": "Web based media and service",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "OnMobile Global (listed, in this sub-industry), which holds 100% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+    "what": "A subsidiary of OnMobile Global incorporated in Singapore, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+    "aliases": [
+     "OnMobile Singapore"
+    ],
+    "site": "onmobile.com"
+   },
+   {
+    "key": "onmobile_bd",
+    "name": "OnMobile Bangladesh Private Limited",
+    "cin": null,
+    "basic_industry": "Web based media and service",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "OnMobile Global (listed, in this sub-industry), which holds 100% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+    "what": "A subsidiary of OnMobile Global incorporated in Bangladesh, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+    "aliases": [
+     "OnMobile Bangladesh"
+    ],
+    "site": "onmobile.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "comviva",
+    "measure": "revenue",
+    "label": "Sales, consolidated, FY26 (₹16,722 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 16722,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "On consolidated basis, your Company’s sales increased to Rs. 16,722 million for the Financial Year 2025-26 as against Rs. 14,834 million in the previous year, recording an increase of 12.73%."
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue",
+    "label": "Sales, consolidated, FY25 (₹14,834 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+    "period": "FY25 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 14834,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "On consolidated basis, your Company’s sales increased to Rs. 16,722 million for the Financial Year 2025-26 as against Rs. 14,834 million in the previous year, recording an increase of 12.73%."
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue_growth",
+    "label": "Growth in consolidated sales, FY26 over FY25 (12.73%) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 12.73,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "On consolidated basis, your Company’s sales increased to Rs. 16,722 million for the Financial Year 2025-26 as against Rs. 14,834 million in the previous year, recording an increase of 12.73%."
+   },
+   {
+    "company": "comviva",
+    "measure": "net_profit",
+    "label": "Net profit, consolidated, FY26 (₹1,402 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1402,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "Your Company’s net profits increased to Rs. 1,402 million for the Financial Year 2025- 26 as against Rs. 1,052 million in the previous year, recording an increase of 33.27%."
+   },
+   {
+    "company": "comviva",
+    "measure": "net_profit",
+    "label": "Net profit, consolidated, FY25 (₹1,052 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+    "period": "FY25 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1052,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "Your Company’s net profits increased to Rs. 1,402 million for the Financial Year 2025- 26 as against Rs. 1,052 million in the previous year, recording an increase of 33.27%."
+   },
+   {
+    "company": "comviva",
+    "measure": "ebitda",
+    "label": "EBITDA, consolidated, FY26 (₹3,541 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3541,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "The EBITDA on a consolidated basis for the Financial Year 2025-26 was increased to Rs.3,541 million, as compared to Rs. 2,924 million in the previous year, recording an increase of 21.17%."
+   },
+   {
+    "company": "comviva",
+    "measure": "ebitda",
+    "label": "EBITDA, consolidated, FY25 (₹2,924 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+    "period": "FY25 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2924,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "The EBITDA on a consolidated basis for the Financial Year 2025-26 was increased to Rs.3,541 million, as compared to Rs. 2,924 million in the previous year, recording an increase of 21.17%."
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue",
+    "label": "Sales, standalone, FY26 (₹12,062 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 12062,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "On standalone basis, your Company’s sales increased to Rs. 12,062 million for the Financial Year 2025-26 as against Rs. 10,827 million in the previous year, recording an increase of 11.41%."
+   },
+   {
+    "company": "onmobile_spain",
+    "measure": "revenue",
+    "label": "Turnover, FY26 (₹2,211.12 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2211.12,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 59,
+    "quote": "24 OnMobile Global 1 EUR = INR 81.90 1,559.16 3,349.38 1,708.33 2,211.12 0.00 84.64 22.78 61.86 100%"
+   },
+   {
+    "company": "onmobile_spain",
+    "measure": "net_profit",
+    "label": "Profit or loss after taxation, FY26 (₹61.86 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 61.86,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 59,
+    "quote": "24 OnMobile Global 1 EUR = INR 81.90 1,559.16 3,349.38 1,708.33 2,211.12 0.00 84.64 22.78 61.86 100%"
+   },
+   {
+    "company": "onmo_inc",
+    "measure": "revenue",
+    "label": "Turnover, FY26 (₹65.60 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 65.6,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 58,
+    "quote": "4 ONMO, Inc. 1 USD = INR 1,569.29 -587.01 2,784.11 1,801.83 65.60 0.00 -340.59 0.00 -340.59 98.82%"
+   },
+   {
+    "company": "onmo_inc",
+    "measure": "net_profit",
+    "label": "Profit or loss after taxation, FY26 (₹-340.59 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": -340.59,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 58,
+    "quote": "4 ONMO, Inc. 1 USD = INR 1,569.29 -587.01 2,784.11 1,801.83 65.60 0.00 -340.59 0.00 -340.59 98.82%"
+   },
+   {
+    "company": "onmobile_sa",
+    "measure": "revenue",
+    "label": "Turnover, FY26 (₹557.81 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 557.81,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 59,
+    "quote": "22 OnMobile Global 1 ZAR = INR 0.00 63.33 312.50 249.17 557.81 0.00 12.03 2.37 9.66 87.72%"
+   },
+   {
+    "company": "onmobile_sa",
+    "measure": "net_profit",
+    "label": "Profit or loss after taxation, FY26 (₹9.66 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 9.66,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 59,
+    "quote": "22 OnMobile Global 1 ZAR = INR 0.00 63.33 312.50 249.17 557.81 0.00 12.03 2.37 9.66 87.72%"
+   },
+   {
+    "company": "onmobile_sg",
+    "measure": "revenue",
+    "label": "Turnover, FY26 (₹422.74 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 422.74,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 58,
+    "quote": "1 OnMobile Singapore 1 SGD = INR 126.56 118.55 612.33 367.22 422.74 0.00 22.48 3.80 18.68 100%"
+   },
+   {
+    "company": "onmobile_sg",
+    "measure": "net_profit",
+    "label": "Profit or loss after taxation, FY26 (₹18.68 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 18.68,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 58,
+    "quote": "1 OnMobile Singapore 1 SGD = INR 126.56 118.55 612.33 367.22 422.74 0.00 22.48 3.80 18.68 100%"
+   },
+   {
+    "company": "onmobile_bd",
+    "measure": "revenue",
+    "label": "Turnover, FY26 (₹316.55 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 316.55,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 58,
+    "quote": "13 OnMobile Bangladesh 1 BDT = INR 5.09 181.59 609.59 422.90 316.55 0.07 48.91 19.07 29.84 100%"
+   },
+   {
+    "company": "onmobile_bd",
+    "measure": "net_profit",
+    "label": "Profit or loss after taxation, FY26 (₹29.84 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 29.84,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+    "page": 58,
+    "quote": "13 OnMobile Bangladesh 1 BDT = INR 5.09 181.59 609.59 422.90 316.55 0.07 48.91 19.07 29.84 100%"
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue_by_geography",
+    "label": "Revenue from customers in Africa, consolidated, FY26 (₹8,899 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 8899,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 135,
+    "quote": "Africa 8,899 6,886"
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue_by_geography",
+    "label": "Revenue from customers in India, consolidated, FY26 (₹2,377 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2377,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 135,
+    "quote": "India 2,377 2,475"
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue_by_geography",
+    "label": "Revenue from customers in America, consolidated, FY26 (₹2,070 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2070,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 135,
+    "quote": "America 2,070 2,069"
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue_by_geography",
+    "label": "Revenue from customers in Rest of the World, consolidated, FY26 (₹3,376 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3376,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 135,
+    "quote": "Rest of the World 3,376 3,404"
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue_by_geography",
+    "label": "Revenue from customers in India, consolidated, FY25 (₹2,475 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY25 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2475,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 135,
+    "quote": "India 2,377 2,475"
+   },
+   {
+    "company": "comviva",
+    "measure": "cash_from_operations",
+    "label": "Cash generated from operations, consolidated, FY26 (₹4,089 million), before taxes paid (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 4089,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 113,
+    "quote": "Cash generated from operations 4,089 3,467"
+   },
+   {
+    "company": "comviva",
+    "measure": "operating_cash_flow",
+    "label": "Net cash generated from operating activities, consolidated, FY26 (₹2,557 million) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2557,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 113,
+    "quote": "Net cash generated from operating activities (I) 2,557 2,367"
+   },
+   {
+    "company": "comviva",
+    "measure": "operating_cash_flow",
+    "label": "Net cash generated from operating activities, consolidated, FY25 (₹2,367 million) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY25 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2367,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 113,
+    "quote": "Net cash generated from operating activities (I) 2,557 2,367"
+   },
+   {
+    "company": "comviva",
+    "measure": "capex",
+    "label": "Purchase of property, plant and equipment and intangible assets, consolidated, FY26 (₹125 million, an outflow) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 125,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 113,
+    "quote": "Purchase of property, plant and equipment and intangible assets (125) (172)",
+    "brackets": "figure"
+   },
+   {
+    "company": "comviva",
+    "measure": "capex",
+    "label": "Purchase of property, plant and equipment and intangible assets, consolidated, FY25 (₹172 million, an outflow) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY25 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 172,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 113,
+    "quote": "Purchase of property, plant and equipment and intangible assets (125) (172)",
+    "brackets": "figure"
+   },
+   {
+    "company": "comviva",
+    "measure": "employee_cost",
+    "label": "Employee benefits expense, consolidated, FY26 (₹5,819 million) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 5819,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 111,
+    "quote": "Employee benefits expense 19 5,819 5,614"
+   },
+   {
+    "company": "comviva",
+    "measure": "employee_cost",
+    "label": "Employee benefits expense, consolidated, FY25 (₹5,614 million) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+    "period": "FY25 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 5614,
+    "unit": "₹ million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 111,
+    "quote": "Employee benefits expense 19 5,819 5,614"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "internet_subscribers",
+    "label": "Total internet subscribers in India, end of June 2026 (1,114.17 million) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+    "period": "30 Jun 2026",
+    "value": 1114.17,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+    "page": 5,
+    "quote": "Total Internet Subscribers 1,114.17 million"
+   },
+   {
+    "measure": "internet_subscribers_growth",
+    "label": "Change in total internet subscribers over the previous quarter, Apr-Jun 2026 (1.96%) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+    "period": "Apr-Jun 2026",
+    "value": 1.96,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+    "page": 5,
+    "quote": "% change over previous quarter 1.96%"
+   },
+   {
+    "measure": "wireless_internet_subscribers",
+    "label": "Wireless (fixed and mobile) access internet subscribers, end of June 2026 (1066.43 million) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+    "period": "30 Jun 2026",
+    "value": 1066.43,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+    "page": 5,
+    "quote": "Wireless (Fixed+Mobile) Access Internet Subscribers 1066.43 million"
+   },
+   {
+    "measure": "telephone_subscribers",
+    "label": "Total telephone subscribers, end of June 2026 (1,348.08 million) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+    "period": "30 Jun 2026",
+    "value": 1348.08,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+    "page": 8,
+    "quote": "1,330.58 million at the end of March 2026 to 1,348.08 million at the"
+   },
+   {
+    "measure": "wireless_arpu",
+    "label": "Monthly average revenue per user (ARPU) of wireless service, Apr-Jun 2026 (₹187.12) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+    "period": "Apr-Jun 2026",
+    "value": 187.12,
+    "unit": "₹ a month",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+    "page": 8,
+    "quote": "from ₹184.91 in quarter ending March 2026 to ₹187.12 in quarter ending June 2026"
+   },
+   {
+    "measure": "telecom_agr",
+    "label": "Adjusted gross revenue (AGR) of the telecom services sector during Apr-Jun 2026 (₹88,796 crore) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+    "period": "Apr-Jun 2026",
+    "value": 88796,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+    "page": 5,
+    "quote": "Adjusted Gross Revenue (AGR) during the quarter ₹88,796 crore"
+   },
+   {
+    "measure": "gst_rate",
+    "label": "GST (IGST) rate on telecommunications, broadcasting and information supply services, heading 9984 (ii) (18%) (GST Council, GST rates of services, rate table uploaded Feb 2024, read 21 Dec 2026; the rate as that table prints it, later amendments not checked)",
+    "period": "rate table of Feb 2024",
+    "value": 18,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/gstservicerates.pdf",
+    "page": 33,
+    "quote": "22 Heading 9984 (ii) Telecommunications, 9 9 18"
+   },
+   {
+    "measure": "gst_rate",
+    "label": "GST (IGST) rate on other professional, technical and business services, heading 9983 (ii), which takes in advertising services other than print space (18%) (GST Council, GST rates of services, rate table uploaded Feb 2024, read 21 Dec 2026; the rate as that table prints it, later amendments not checked)",
+    "period": "rate table of Feb 2024",
+    "value": 18,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/gstservicerates.pdf",
+    "page": 32,
+    "quote": "21 Heading 9983 (ii) Other professional, technical and 9 9 18"
+   },
+   {
+    "measure": "gst_rate",
+    "label": "GST (IGST) rate on selling of space for advertisement in print media, heading 9983 (i) (5%) (GST Council, GST rates of services, rate table uploaded Feb 2024, read 21 Dec 2026; the rate as that table prints it, later amendments not checked)",
+    "period": "rate table of Feb 2024",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/gstservicerates.pdf",
+    "page": 32,
+    "quote": "21 Heading 9983 (i) Selling of space for advertisement 2.5 2.5 5"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 1334,
+  "total_value_text": "1,334",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 19.6,
+  "median_pb": 2.6,
+  "median_roe": 17.0,
+  "median_roce": 18.7,
+  "median_operating_margin": 14.1,
+  "median_sales_cagr": 26.3,
+  "median_profit_cagr": 101.9,
+  "median_return_1y": -19.5,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 0,
+  "fell_1y": 3,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": []
+ },
+ "companies": [
+  {
+   "symbol": "ONMOBILE",
+   "isin": "INE809I01019",
+   "name": "OnMobile Global Ltd",
+   "market_cap": 496.14,
+   "pe": null,
+   "pb": 0.86,
+   "roe": -12.3,
+   "roce": -8.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": -1.28,
+   "profit_cagr": null,
+   "operating_margin": -8.1,
+   "return_1y": -19.47,
+   "ret_3m": -2.38,
+   "ret_6m": -9.96,
+   "pct_from_high": 44.51,
+   "sector": "Web based media and service",
+   "market_cap_text": "496",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Web based media and service",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 37.2
+  },
+  {
+   "symbol": "PELATRO",
+   "isin": "INE0VG601013",
+   "name": "Pelatro Ltd",
+   "market_cap": 369.85,
+   "pe": 19.58,
+   "pb": 3.82,
+   "roe": 21.6,
+   "roce": 17.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 58.02,
+   "profit_cagr": null,
+   "operating_margin": 18.26,
+   "return_1y": -4.39,
+   "ret_3m": -9.24,
+   "ret_6m": 12.5,
+   "pct_from_high": 13.72,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "370",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Web based media and service",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 27.7
+  },
+  {
+   "symbol": "544735",
+   "isin": "INE1TFS01019",
+   "name": "Novus Loyalty Ltd",
+   "market_cap": 324.68,
+   "pe": 28.62,
+   "pb": 5.27,
+   "roe": 15.09,
+   "roce": 19.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 28.82,
+   "profit_cagr": 156.48,
+   "operating_margin": 9.96,
+   "return_1y": null,
+   "ret_3m": 2.45,
+   "ret_6m": 44.52,
+   "pct_from_high": 12.18,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "325",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Web based media and service",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 24.3
+  },
+  {
+   "symbol": "544435",
+   "isin": "INE0W1601012",
+   "name": "Adcounty Media India Ltd",
+   "market_cap": 142.88,
+   "pe": 7.03,
+   "pb": 1.33,
+   "roe": 18.88,
+   "roce": 24.88,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 23.74,
+   "profit_cagr": 47.27,
+   "operating_margin": 26.2,
+   "return_1y": -47.89,
+   "ret_3m": -27.11,
+   "ret_6m": -40.18,
+   "pct_from_high": 58.44,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "143",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Web based media and service",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.7
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ONMOBILE",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "PELATRO",
+   "name": "Pelatro Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    26.7,
+    38.4,
+    39.1,
+    40.2
+   ],
+   "operating_profit": [
+    5.8,
+    8.2,
+    6.1,
+    7.9
+   ],
+   "net_profit": [
+    3.6,
+    3.8,
+    6.1,
+    5.4
+   ],
+   "other_income": [
+    0.5,
+    0.4,
+    3.0,
+    0.2
+   ],
+   "total_income": [
+    27.2,
+    38.7,
+    42.1,
+    40.5
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    55,
+    86,
+    138
+   ],
+   "net_profit_yearly": [
+    -2,
+    12,
+    18
+   ],
+   "operating_profit_yearly": [
+    null,
+    16,
+    26
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    19.0,
+    18.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544735",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "544435",
+   "name": "Adcounty Media India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Jun 2026"
+   ],
+   "revenue": [
+    21.0,
+    25.3
+   ],
+   "operating_profit": [
+    6.6,
+    6.5
+   ],
+   "net_profit": [
+    5.2,
+    5.1
+   ],
+   "other_income": [
+    0.6,
+    0.6
+   ],
+   "total_income": [
+    21.6,
+    25.9
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    70,
+    86
+   ],
+   "net_profit_yearly": [
+    14,
+    20
+   ],
+   "operating_profit_yearly": [
+    null,
+    25
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    28.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Just Dial's revenue rose 13% in Jul–Sep 2026, but profit fell 10% on lower other income; FinLit has not yet assigned companies here.",
+     "text": "Listed companies 4 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Just Dial Local search Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Just Dial's revenue rose 13.1% to ₹343 Cr and operating profit 4%, but profit fell 9.7% as other income dropped.",
+     "text": "19 Oct Just Dial : revenue ₹343 Cr (+13.1%); operating profit ₹91 Cr (+4.1%), a 26.4% margin; profit ₹108 Cr against ₹119 Cr. 19 Oct Paid campaigns rose 5.2% to 6.57 lakh; listings rose 12.2% to 5.74 crore; unique visitors were 19.8 crore in the quarter."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run websites and apps for information, listings and services, earning from advertisers and paying businesses.",
+     "text": "Just Dial runs a local search i service by app, web and phone, listing millions of businesses that pay to appear higher. It is owned by Reliance Retail. Its profit includes a large interest income on its cash, so profit can move differently from the business."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 4 companies here; FinLit keeps them without a sub-industry. Just Dial, the largest, is checked against its reported results.",
+     "text": "Main listed web media company, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Just Dial ₹343 Cr, +13.1% ₹108 Cr, −9.7% Local search and listings 19 Oct Sources: Just Dial results, 19 Oct 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Just Dial had 19.8 crore unique visitors and 6.57 lakh paid campaigns in Jul–Sep 2026, up 5.2%.",
+     "text": "Measure Latest Period What it tells you Just Dial revenue ₹343 Cr (+13.1%) Jul–Sep 2026 Paying businesses Paid campaigns 6.57 lakh (+5.2%) Sep 2026 Advertisers Business listings 5.74 crore (+12.2%) Sep 2026 Supply Unique visitors 19.8 crore Jul–Sep 2026 Users Other income ₹55 Cr (₹73 Cr a year earlier) Jul–Sep 2026 Why profit fell Source: Just Dial results, 19 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Local search i sites earn subscriptions from businesses that pay to be shown to users; once the platform is built, extra revenue costs little.",
+     "text": "Paid listings. Businesses pay for visibility. Users. Free to search; traffic brings advertisers. Sales force. Staff sell subscriptions to small businesses. Cash. Large cash balances earn interest."
+    },
+    {
+     "key": "read",
+     "title": "How to read a web media company",
+     "lead": "Read paid campaigns, revenue growth, operating margin and other income first.",
+     "text": "Check What it tells you Paid campaigns Paying customers Revenue growth Pricing and volume Operating margin Core profit Other income Interest on cash Traffic Users"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is Just Dial's core business growing? Revenue rose 13.1% and operating profit 4%, though profit fell on lower other income.",
+     "text": "Supporting Pressuring Revenue +13.1% Operating margin slipping Listings +12.2% Competition from map and search apps Large cash pile Other income falling What would answer it: revenue and operating margin in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 13%: paid campaigns, pricing, traffic and other income drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Paid campaigns Businesses paying +5.2% Pricing Revenue per campaign Rising Traffic Unique visitors 19.8 crore Other income Interest on cash Lower"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Just Dial gave no numeric guidance with its results.",
+     "text": "Company What management said When Just Dial Revenue +13.1%, operating profit +4.1%; no numeric guidance. Results, 19 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Online platform rules, data protection and consumer law shape web media.",
+     "text": "Rule What it does Source Digital IT rules and data protection. Ministry of Electronics and IT Consumer protection Rules on online listings and ads. Department of Consumer Affairs Telecom Internet users. TRAI Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Competition from big platforms, slower small business spending and data rules would show first.",
+     "text": "Risk The number that would show it early Platform competition Traffic Small business spending Paid campaigns Data rules Costs Interest rates Other income"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Just Dial do in Jul–Sep 2026? Revenue +13.1% to ₹343 Cr; profit −9.7% to ₹108 Cr. Why did profit fall? Other income, mostly interest on cash, fell to ₹55 Cr from ₹73 Cr. What is local search? Finding nearby businesses online."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Electronics and IT TRAI Just Dial results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,553 @@
+{
+ "doc_id": "A-B-realty--realty--real-estate-related-services",
+ "path": "/learn/sectors/realty/realty/real-estate-related-services",
+ "title": "Real Estate related services",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "India's listed property-services firms (property data, brokerage, consulting): what they earn, the one company with five quarters of results, their balance sheets and prices, and the unlisted Anarock, from FinLit data and filings.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-realty--realty--real-estate-related-services.json",
+ "type": "full",
+ "questions": [
+  "Which is the largest property-services company, listed or unlisted?",
+  "How do property brokers like Justo Realfintech and Homesfy Realty make money?",
+  "Why does FinLit hold so few quarterly results for this group?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "firms that serve the property market without building it"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the firms in this group stand between the developer and the buyer"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The largest five hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Real Estate related services is one of the 3 NSE sub-industries of the Realty industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "gave 50.17% of its FY26 revenue from operations"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Transaction Advisory (selling homes for developers) gave ₹4,424.53 million, 50.17%"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹0.5 Cr"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "on homes sold with a gross transaction value of ₹156,412.30 million"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "employee benefits expense was 55.55% of revenue from operations in FY26"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Its revenue from operations was ₹0.5 Cr in Jul–Sep 2026, 206.7% more"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "its count of companies whose quarterly profit grew or fell holds none"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jan–Mar 2026 was the largest quarter for revenue"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the real estate market continues to remain subdued in certain segments in India"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "P E Analytics combines the largest value with an ROE of 17.97%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Justo Realfintech gained ground on Homesfy Realty in FY26"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Anarock reported revenue from operations of ₹8,818.98 million in FY26"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin was −126.7% in Jul–Sep 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "operating margin turned to 15.9%"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the two brokers' margins followed their revenue"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Starting a brokerage needs little capital"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The median of the 4 companies worth ₹100 Cr or more is 0.0"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Anarock's trade receivables were ₹4,642.09 million at March 31, 2026"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "gross transaction value of homes sold of ₹156,412.30 million in FY26, area leased of 3.57 million sq ft"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Justo Realfintech's revenue fell from ₹71 Cr in FY23 to ₹59 Cr in FY24"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "kept building capabilities in GIS, BIM and digital project monitoring"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "signed a Refund and Settlement Agreement on 27 March 2026"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Real Estate (Regulation and Development) Act, 2016 (RERA)"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "The median P/B of the 4 companies worth ₹100 Cr or more is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "1 of the 4 companies worth ₹100 Cr or more rose and 2 fell"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Landmark Property Development's promoters held 64.86%"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "FPIs put a net ₹1,129 Cr into Realty"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Homesfy Realty's revenue fell from ₹59 Cr in FY25 to ₹40 Cr in FY26 and it lost ₹20 Cr"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "extending the date to 31 March 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "the mark of a recent listing. Its five-year sales growth is 74.5%"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "the largest five hold"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so Real Estate related services has no parts below it to split by; its companies are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body publishes the organised and unorganised shares of India's property brokerage, data and consulting market in the sources this report could read; the housing ministry's site, which keeps the RERA count of registered agents, refused FinLit's reader on 21 Dec 2026"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report hold no official figure for the size or growth of India's property brokerage, data and consulting market, and the housing ministry's site refused FinLit's reader on 21 Dec 2026; the figures given are the companies' own"
+  },
+  "capacity": {
+   "status": "not_applicable",
+   "reason": "These are service firms without plants or installed capacity; their scale shows in revenue and, for Anarock, in the area it leased and managed, given in the balance sheet section"
+  },
+  "inputs": {
+   "status": "not_applicable",
+   "reason": "These are service firms that buy no raw materials; their main cost is staff, covered under energy, labour and logistics in How companies here make money"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's results data do not yet hold the companies' cash-flow statements, so their capital spending is not measured"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures for these companies; they come with plan A10"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "No central scheme aimed at property brokerage, data or consulting services was found in the sources this report could read; the housing ministry's and PIB's sites refused FinLit's reader, so no scheme or amount is given"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "The GST rate on brokerage, consulting and data services is not given: the GST Council's services rate schedule read on 21 Dec 2026 is an undated file whose host is not on FinLit's list of official sources, and no CBIC notice was read for this report"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report hold no official figure on global property markets or foreign buyers that would show how they move this group; foreign portfolio flows into the Realty sector are under Valuation in context"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "The RBI raised the policy repo rate by 50 bps to 6.00%"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "made the Business Responsibility and Sustainability Report (BRSR) mandatory from 2022-23"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures, so no emissions, energy, water or safety figures are given; they come with the companies' filings (plan A2)"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet for the realty family, and the fact file's kpis say there is no KPI list for this industry yet, so FinLit holds no five-quarter KPI rows per company; the operating figures it does hold, from Anarock's offer document, are in the balance sheet section"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 9 listed companies in FinLit's data of 21 Dec 2026, fewer than the 15 this aspect looks beyond, so no company comes after the top 15; every listed company has its own snapshot"
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed property-services companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">859</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; only Landmark Property Development has five quarters of results in FinLit's stored data, with Jul–Sep 2026 revenue of ₹0.5 Cr.",
+   "body_html": "<p><b>What FinLit's data hold, and what they do not.</b> This is a very small sub-industry and its data are thin. FinLit holds market values, ratios and price moves for all <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies in Real Estate related services (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), but quarterly results for only one of them, <a class=\"kd-lk2\" href=\"/stocks/LPDC\">Landmark Property Development</a>. FinLit's stored data hold no quarterly results for P E Analytics, Madala Holdings, Black Opal Consultants, Justo Realfintech, Rudrabhishek Enterprises, Homesfy Realty (whose only stored quarter is Apr–Jun 2022), Rap Corp and Shricon Industries, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. Yearly results are held for three companies: Landmark Property Development (FY22 to FY26), Justo Realfintech (FY23 to FY26) and Homesfy Realty (FY24 to FY26). Shareholding filings for both of the last two quarters are held for one company. No official figure for the size of India's property-services market is in this report's sources, so the report says so where it would use one. The largest unlisted player found in an allowed source, Anarock Property Consultants, is described from its draft offer document filed with SEBI.</p>\n<ol class=\"kd-kf\"><li><b>Size.</b> <span><span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">859</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">84.0</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/PROPEQUITY\">P E Analytics</a> alone <span class=\"lv\" data-lv=\"c:PROPEQUITY:share_of_value_pct:1\">24.1</span>%. Source: FinLit data.</span></li><li><b>One company's quarter.</b> <span>Landmark Property Development's revenue was ₹0.5 Cr in Jul–Sep 2026, up 206.7% on a year earlier and down 62.6% on Apr–Jun 2026; its net profit attributable to shareholders was ₹0.2 Cr, after ₹7.0 Cr in Apr–Jun 2026, when other income was ₹8.1 Cr. Source: FinLit results data.</span></li><li><b>A broker's growth.</b> <span><a class=\"kd-lk2\" href=\"/stocks/544542\">Justo Realfintech</a>'s revenue rose from ₹82 Cr in FY25 to ₹92 Cr in FY26 and its net profit from ₹15 Cr to ₹19 Cr; <a class=\"kd-lk2\" href=\"/stocks/HOMESFY\">Homesfy Realty</a>'s revenue fell from ₹59 Cr to ₹40 Cr and it lost ₹20 Cr in FY26. Source: FinLit results data.</span></li><li><b>Prices.</b> <span>Of the 4 companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose over the year and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell (3 have a one-year price history); their median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−37.5</span>%. Source: FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</span></li><li><b>Little debt.</b> <span>The median debt to equity of the 4 companies worth ₹100 Cr or more is 0.0; the highest in the group is Shricon Industries' 0.3. Source: FinLit data.</span></li><li><b>The unlisted leader.</b> <span>Unlisted Anarock Property Consultants reported revenue from operations of ₹8,818.98 million and profit of ₹932.18 million in FY26, with 2,192 permanent employees (draft red herring prospectus dated September 30, 2026).</span></li><li><b>Foreign money in Realty.</b> <span>Foreign portfolio investors put a net ₹1,129 Cr into the whole Realty sector in the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026 (NSDL); NSDL does not report this sub-industry on its own.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 469
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Real Estate related services holds <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">859</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: firms that serve the property market without building it; P E Analytics holds <span class=\"lv\" data-lv=\"c:PROPEQUITY:share_of_value_pct:1\">24.1</span>% of that value.",
+   "body_html": "<p>This sub-industry is made up of firms that serve the property market without building it. FinLit's report of 11 Dec 2026 describes three kinds of work: data and research, brokerage and marketing, and property services. P E Analytics sells property market data; Justo Realfintech and Homesfy Realty work as property brokers and marketers for developers, earning a commission on each unit they sell. Rudrabhishek Enterprises, in its own annual report for 2024-25, describes itself as an integrated real estate and infrastructure consultant: urban planning, GIS mapping, building information modelling (BIM), project management, civil design and the execution of engineering, procurement and construction (EPC) contracts, for private developers and government agencies. Landmark Property Development, a Dalmia Group company, says in its annual report for 2025-26 that it is engaged in real estate development and also provides advisory and consultancy services; its income in that year came from selling ready flats and plots. FinLit's sources for this report do not describe what Madala Holdings, Black Opal Consultants, Rap Corp or Shricon Industries do beyond the sub-industry they are placed in, so they are described only by their figures. The customers are developers (who pay brokers and marketers to sell their projects), home buyers, lenders and investors (who buy data and research), and government bodies (which hire planners and consultants).</p>\n<p><b>The value chain.</b> A developer buys land, wins approvals and builds; the firms in this group stand between the developer and the buyer, or beside the developer. Brokers and marketers find buyers for new projects and are paid by the developer when a sale is made. Data firms sell research on prices, launches and unsold stock to developers, lenders and funds. Consultants plan and manage projects for a fee. Anarock's draft offer document lists its clients as real estate developers, corporate occupiers, retail brands, government bodies, financial institutions, private equity funds, sovereign funds and other institutional investors, and describes a relationship that can begin with land acquisition or a capital raise, move to an exclusive sales mandate and project management, and end with leasing, post-sales service or technology. Its model, it says, does not involve developing property, buying land or holding inventory, and marketing spending and channel-partner brokerage in its home sales are generally borne by the developer, so they do not pass through its revenue.</p>\n<p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">859</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Only 4 are worth ₹100 Cr or more: P E Analytics (₹<span class=\"lv\" data-lv=\"c:PROPEQUITY:market_cap:0\">207</span> Cr, 24.1% of the value), Madala Holdings (₹<span class=\"lv\" data-lv=\"c:532344:market_cap:0\">189</span> Cr, 22.0%), Black Opal Consultants (₹<span class=\"lv\" data-lv=\"c:544972:market_cap:0\">122</span> Cr, 14.2%) and Justo Realfintech (₹<span class=\"lv\" data-lv=\"c:544542:market_cap:0\">113</span> Cr, 13.1%). The largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">84.0</span>% of the value and the largest ten, which here is every company, <span class=\"lv\" data-lv=\"a:top10_share_pct:0\">100</span>%. Shricon Industries is worth ₹<span class=\"lv\" data-lv=\"c:508961:market_cap:0\">10</span> Cr. It was the smallest by value on prices of 21 Dec 2026. The group is concentrated in the sense that a few companies hold most of its value, but every company in it is a micro-cap.</p>\n<p><b>Where it sits in its industry.</b> Real Estate related services is one of the 3 NSE sub-industries of the Realty industry, beside Residential, Commercial Projects (the developers) and Real Estate Investment Trusts (REITs); at ₹859 Cr it is a very small part of the industry's value. The developers who are this group's clients are covered in the <a href=\"/learn/sectors/realty/realty/residential-commercial-projects\">Residential, Commercial Projects report</a>, and the industry as a whole in the <a href=\"/learn/sectors/realty/realty\">Realty industry report</a>; this report does not repeat them. A sub-industry is NSE's lowest level of classification, so this one has no further parts to split it into.</p>\n<p><b>The split by service.</b> FinLit holds no split of the listed group's revenue by service. The one split in a filing read for this report is Anarock's: its Transaction Advisory segment, which sells homes for developers, gave 50.17% of its FY26 revenue from operations, Leasing and Investment Advisory 34.79%, and Management Services, started in November 2025, 10.11%. That is one unlisted firm's mix, not the sub-industry's.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Real Estate related services in figures (FinLit data of 21 Dec 2026 unless dated)</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td>9</td><td>21 Dec 2026</td><td>All micro-caps</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">859</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>A very small part of the Realty industry</td></tr><tr><td>Worth ₹100 Cr or more</td><td>4</td><td>21 Dec 2026</td><td>The base of the medians</td></tr><tr><td>Largest five's share of value</td><td>84.0%</td><td>21 Dec 2026</td><td>Value sits in a few names</td></tr><tr><td>Companies with five quarters of results</td><td>1</td><td>Jul–Sep 2026</td><td>Quarter sums are one company's</td></tr><tr><td>Median ROE, companies worth ₹100 Cr or more</td><td>15.2%</td><td>21 Dec 2026</td><td>Over those with the figure</td></tr><tr><td>Median debt to equity, same group</td><td>0.0</td><td>21 Dec 2026</td><td>Little borrowing</td></tr><tr><td>FPI net investment in the Realty sector</td><td>₹1,129 Cr</td><td>16–30 Sep to 1–15 Dec 2026</td><td>The whole sector, not this group (NSDL)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 667
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Demand comes from home sales and new project launches: Anarock's Transaction Advisory segment, which sells homes for developers, gave 50.17% of its FY26 revenue of ₹8,818.98 million.",
+   "body_html": "<p>The income of a property-services firm follows the property market. FinLit's report of 11 Dec 2026 puts it simply: their income follows home sales and new project launches, and fewer launches mean less income. A broker earns a commission on each unit sold, so a quarter with few launches is a quarter with little to sell. Data firms earn subscriptions, which move less with each quarter but still depend on developers and lenders being willing to pay for research. Consultants and planners depend on the number of projects being planned, public and private.</p>\n<p><b>Segments, as one firm reports them.</b> No official source in this report's reach splits India's property-services market by segment. The clearest picture in a filing read for this report comes from Anarock's draft red herring prospectus (dated September 30, 2026). Its revenue from operations was ₹8,818.98 million in FY26. Of that, Transaction Advisory (selling homes for developers) gave ₹4,424.53 million, 50.17%; Leasing and Investment Advisory (land acquisition, investment banking, valuation, and leasing offices and shops) ₹3,068.31 million, 34.79%; and Management Services (project management and fit-outs), which began on November 1, 2025, ₹891.66 million, 10.11%, for five months. Transaction Advisory's share was 63.07% in FY25 and 70.38% in FY24, so the firm's reliance on home sales fell as leasing and investment advice grew: that segment's revenue rose from ₹1,227.25 million in FY24 to ₹3,068.31 million in FY26.</p>\n<p><b>What the homes business moves.</b> Anarock reports the gross transaction value of homes it sold, the price of the homes it helped sell, at ₹156,412.30 million in FY26, against ₹139,340.38 million in FY25 and ₹140,377.28 million in FY24. Its area leased was 3.57 million sq ft in FY26, 2.97 million in FY25 and 3.27 million in FY24. These are one firm's figures, not the market's, but they show the scale at which a large services firm works: the homes it helps sell are worth many times its own revenue. Anarock's clients reach well beyond home buyers: developers, corporate occupiers, retail brands, banks and NBFCs, private equity and sovereign funds, government bodies and individuals. It operated in 15 cities in India at March 31, 2026, together with home sales in Dubai.</p>\n<p><b>The listed companies.</b> The listed group's yearly revenue in FinLit's data shows demand from the side of small firms. Justo Realfintech's revenue was ₹71 Cr in FY23, ₹59 Cr in FY24, ₹82 Cr in FY25 and ₹92 Cr in FY26. Homesfy Realty's was ₹62 Cr in FY24, ₹59 Cr in FY25 and ₹40 Cr in FY26. Landmark Property Development's, which comes from selling its own flats and plots, was ₹7 Cr in FY26 against ₹1 Cr in FY25. The two brokers moved in opposite directions in the same two years, so their revenue reflects each firm's own mandates as much as the market.</p>\n<p><b>Market size.</b> FinLit's sources for this report hold no official figure for the size or growth of India's property brokerage, data and consulting market, and no official count of all the firms in it; the figures above are companies' own.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Anarock's revenue from operations by segment, ₹ million (draft red herring prospectus, 30 Sep 2026)</caption><thead><tr><th>Segment</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">Share of FY26</th></tr></thead><tbody><tr><td>Transaction Advisory</td><td class=\"kd-r\">3,583.99</td><td class=\"kd-r\">4,156.22</td><td class=\"kd-r\">4,424.53</td><td class=\"kd-r\">50.17%</td></tr><tr><td>Leasing and Investment Advisory</td><td class=\"kd-r\">1,227.25</td><td class=\"kd-r\">2,123.63</td><td class=\"kd-r\">3,068.31</td><td class=\"kd-r\">34.79%</td></tr><tr><td>Management Services</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">891.66</td><td class=\"kd-r\">10.11%</td></tr><tr><td><b>Revenue from operations (all segments)</b></td><td class=\"kd-r\">5,092.34</td><td class=\"kd-r\">6,589.48</td><td class=\"kd-r\">8,818.98</td><td class=\"kd-r\">100%</td></tr></tbody></table></div><p><small>The rows shown do not add up to the total: Anarock's smaller technology and corporate segments are left out. Source: Anarock Property Consultants' draft red herring prospectus, page 25.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 531
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Brokers earn a commission on each unit sold and data firms earn subscriptions; in Jul–Sep 2026 Landmark Property Development turned ₹0.5 Cr of revenue into an operating loss of ₹0.2 Cr and a net profit of ₹0.2 Cr.",
+   "body_html": "<p>The firms here earn in four ways, in the words of FinLit's report of 11 Dec 2026: commissions (a share of each sale), subscriptions (for property data and research), marketing fees (campaigns for developers), and all of it tied to the launch cycle. A broker such as Justo Realfintech or Homesfy Realty is paid by the developer when a unit is sold; the cost of selling, staff, advertising and offices, comes first. A data firm such as P E Analytics sells access to its research; once the data are built, each new subscriber adds revenue at little extra cost, which is why such a business can earn a high margin. A consultant such as Rudrabhishek Enterprises is paid by the assignment and, where it takes on EPC contracts, also carries construction costs.</p>\n<p><b>A worked example.</b> Only one company has quarterly results in FinLit's stored data, so the worked example is Landmark Property Development's Jul–Sep 2026 quarter. Its revenue from operations, the sales of its main business, was ₹0.5 Cr. Its operating costs were larger, leaving an operating loss of ₹0.2 Cr, a margin of −47.8%. Other income, income outside the main business such as interest on cash, was ₹0.5 Cr, so its total income was ₹0.5 Cr. After depreciation, interest and tax, its net profit attributable to shareholders was ₹0.2 Cr. The quarter shows how a very small firm's profit can come from outside its main business: in Apr–Jun 2026 its other income was ₹8.1 Cr against revenue of ₹1.2 Cr, and its net profit was ₹7.0 Cr.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Landmark Property Development, Jul–Sep 2026, ₹ Cr (FinLit results data)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">What it is</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">0.5</td><td class=\"kd-r\">Sales of flats, plots and services</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">−0.2</td><td class=\"kd-r\">Revenue less operating costs</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">−47.8%</td><td class=\"kd-r\">Operating profit over revenue</td></tr><tr><td>Other income</td><td class=\"kd-r\">0.5</td><td class=\"kd-r\">Income outside the main business</td></tr><tr><td>Total income</td><td class=\"kd-r\">0.5</td><td class=\"kd-r\">Revenue plus other income</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">After depreciation, interest and tax</td></tr></tbody></table></div><p><b>What a large firm's economics look like.</b> Anarock's filing gives the figures a small firm's results cannot. Its home sales work mostly on exclusive mandates from developers, it says, and the developer generally bears the marketing spending and the brokerage paid to channel partners, the smaller brokers who bring buyers. In FY26 its Transaction Advisory segment earned revenue of ₹4,424.53 million on homes sold with a gross transaction value of ₹156,412.30 million: the fee is a small slice of the home's price. Staff are the main cost of the business: employee benefits expense was 55.55% of revenue from operations in FY26, against 60.94% in FY25 and 59.64% in FY24, and it had 2,192 permanent employees at March 31, 2026. Its EBITDA, profit before interest, tax, depreciation and amortisation, was ₹1,508.19 million in FY26, and its profit for the year ₹932.18 million, a PAT margin of 10.57%, up from 8.82% in FY24.</p>\n<p><b>Unit economics in the listed group.</b> FinLit does not hold any listed company's units sold, commission rates or revenue per employee. FinLit's trailing ratios show the spread of business models: P E Analytics' operating margin is 38.34% and Shricon Industries' 38.7%, while Madala Holdings' is −59.59% and Homesfy Realty's −37.26% (FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The median operating margin of the 4 companies worth ₹100 Cr or more is 24.6%, over those with the figure.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 486
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the quarter's sums are one company's: Landmark Property Development's revenue was ₹0.5 Cr, up 206.7% on a year earlier and down 62.6% on Apr–Jun 2026.",
+   "body_html": "<p>The quarter's sums in FinLit's data cover one company. FinLit's stored data hold no quarterly results for P E Analytics, Madala Holdings, Black Opal Consultants, Justo Realfintech, Rudrabhishek Enterprises, Homesfy Realty (whose only stored quarter is Apr–Jun 2022), Rap Corp and Shricon Industries, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. The sums for Jul–Sep 2026 are therefore Landmark Property Development's own figures, and they say nothing about how the sub-industry as a whole did.</p>\n<p><b>Landmark Property Development.</b> Its revenue from operations was ₹0.5 Cr in Jul–Sep 2026, 206.7% more than the ₹0.1 Cr of Jul–Sep 2025 and 62.6% less than the ₹1.2 Cr of Apr–Jun 2026. Its operating loss was ₹0.2 Cr, its other income ₹0.5 Cr and its net profit attributable to shareholders ₹0.2 Cr, against about nil a year earlier. Because its profit a year earlier was about nil against ₹0.2 Cr in Jul–Sep 2026, FinLit works out no growth rate for it, and its count of companies whose quarterly profit grew or fell holds none. Over the last four quarters, Oct–Dec 2025 to Jul–Sep 2026, its net profit attributable to shareholders was ₹8.67 Cr, most of it from Apr–Jun 2026.</p>\n<p><b>What explains the swings.</b> The company's revenue comes from selling its own flats and plots, so it moves with each sale; its annual report for 2025-26 says it continues to focus on the sale and monetisation of its existing inventory of plots and flats. In Apr–Jun 2026 its other income was ₹8.1 Cr, larger than its revenue in any of the five quarters, and its total income ₹9.3 Cr. FinLit's results data do not say what that other income was, so this report does not guess.</p>\n<p><b>The other companies.</b> FinLit's Quick view of 11 Dec 2026 showed Madala Holdings' Jul–Sep 2026 revenue at ₹4 Cr, up 13.3% on a year earlier, with a loss of ₹6 Cr; those figures are not in FinLit's stored results used for this report's sums, so they are given here as that page's and are not added to anything. P E Analytics, Justo Realfintech and Homesfy Realty had no Jul–Sep 2026 figures in FinLit's data on 11 Dec 2026 either. For Justo Realfintech and Homesfy Realty, FinLit holds yearly results to FY26 (see Profitability and margins).</p>\n<p><b>Seasonality.</b> One company's five quarters cannot show a seasonal pattern for the group. In Landmark Property Development's series, Jan–Mar 2026 was the largest quarter for revenue, ₹5.8 Cr, with an operating margin of 25.2%; the two Jul–Sep quarters were the smallest, ₹0.1 Cr and ₹0.5 Cr. Brokers' revenue in general follows launches, which FinLit's data do not hold by quarter.</p>\n<p><b>Management's own words.</b> In its annual report for 2025-26 (the AGM notice is dated 21 Aug 2026), Landmark Property Development's directors wrote that \"the real estate market continues to remain subdued in certain segments in India\", and that the company continues to focus on selling its existing inventory. Rudrabhishek Enterprises' annual report for 2024-25 says the company obtained the licence of investment manager for ImpactR SM REIT, a small and medium REIT under the SEBI framework it dates to March 2024. Anarock's draft offer document of September 30, 2026 says its results have been disproportionately affected by the cyclicality of the residential real estate market, which its Transaction Advisory segment serves.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Landmark Property Development, five quarters, ₹ Cr (FinLit results data; the sub-industry's quarter sums are this company's)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>Revenue</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">1.6</td><td class=\"kd-r\">5.8</td><td class=\"kd-r\">1.2</td><td class=\"kd-r\">0.5</td></tr><tr><td>Operating profit</td><td class=\"kd-r\">−0.2</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">1.4</td><td class=\"kd-r\">−0.0</td><td class=\"kd-r\">−0.2</td></tr><tr><td>Other income</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">8.1</td><td class=\"kd-r\">0.5</td></tr><tr><td>Total income</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">1.9</td><td class=\"kd-r\">6.0</td><td class=\"kd-r\">9.3</td><td class=\"kd-r\">0.5</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">about nil</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">1.3</td><td class=\"kd-r\">7.0</td><td class=\"kd-r\">0.2</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">−126.7%</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\">25.2%</td><td class=\"kd-r\">−2.4%</td><td class=\"kd-r\">−47.8%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 559
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The largest listed name on prices of 21 Dec 2026 was P E Analytics; unlisted Anarock's FY26 revenue of ₹8,818.98 million is larger than the latest yearly revenues of the three listed companies with yearly results together.",
+   "body_html": "<p>The table shows all <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies. Market values, shares of value, P/B and one-year moves are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/E is on the report's basis, the market value over the last four quarters' profit attributable to shareholders, and exists only for Landmark Property Development, the one company with four quarters of results in FinLit's stored data. ROE, ROCE, operating margin and five-year sales growth are FinLit's trailing ratios, worked out on their own basis.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed property-services companies, 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth, 5 yrs</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PROPEQUITY\">P E Analytics</a></td><td class=\"kd-r\">207</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:share_of_value_pct:1\">24.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:pb:2\">2.13</span>×</td><td class=\"kd-r\">18.0%</td><td class=\"kd-r\">23.3%</td><td class=\"kd-r\">38.3%</td><td class=\"kd-r\">27.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:return_1y:1s\">+1.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/532344\">Madala Holdings</a></td><td class=\"kd-r\">189</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:share_of_value_pct:1\">22.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:pb:2\">1.63</span>×</td><td class=\"kd-r\">−5.8%</td><td class=\"kd-r\">−5.0%</td><td class=\"kd-r\">−59.6%</td><td class=\"kd-r\">−6.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:return_1y:1s\">−47.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544972\">Black Opal Consultants</a></td><td class=\"kd-r\">122</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544972:share_of_value_pct:1\">14.2</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544972:pb:2\">3.75</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">74.5%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544542\">Justo Realfintech</a></td><td class=\"kd-r\">113</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:share_of_value_pct:1\">13.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:pb:2\">0.90</span>×</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">22.2%</td><td class=\"kd-r\">24.6%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:return_1y:1s\">−37.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/REPL\">Rudrabhishek Enterprises</a></td><td class=\"kd-r\">91</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:share_of_value_pct:1\">10.5</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:pb:2\">0.64</span>×</td><td class=\"kd-r\">−10.4%</td><td class=\"kd-r\">−8.4%</td><td class=\"kd-r\">−16.0%</td><td class=\"kd-r\">2.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:return_1y:1s\">−61.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LPDC\">Landmark Property Development</a></td><td class=\"kd-r\">74</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:share_of_value_pct:1\">8.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:pe_ttm:1\">8.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:pb:2\">1.52</span>×</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\">21.2%</td><td class=\"kd-r\">58.6%</td><td class=\"kd-r\">48.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:return_1y:1s\">−22.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HOMESFY\">Homesfy Realty</a></td><td class=\"kd-r\">35</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:share_of_value_pct:1\">4.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:pb:2\">1.08</span>×</td><td class=\"kd-r\">−44.6%</td><td class=\"kd-r\">−43.2%</td><td class=\"kd-r\">−37.3%</td><td class=\"kd-r\">−19.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:return_1y:1s\">−34.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531583\">Rap Corp</a></td><td class=\"kd-r\">20</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:share_of_value_pct:1\">2.3</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:pb:2\">0.34</span>×</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">36.7%</td><td class=\"kd-r\">19,280%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:return_1y:1s\">−23.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/508961\">Shricon Industries</a></td><td class=\"kd-r\">10</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:share_of_value_pct:1\">1.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:pb:2\">1.27</span>×</td><td class=\"kd-r\">24.6%</td><td class=\"kd-r\">24.7%</td><td class=\"kd-r\">38.7%</td><td class=\"kd-r\">52.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:return_1y:1s\">−49.7</span>%</td></tr></tbody></table></div>\n<p><b>What the table shows.</b> P E Analytics combines the largest value with an ROE of 17.97%, an ROCE of 23.26% and an operating margin of 38.34%, and it is the only one of the 4 companies worth ₹100 Cr or more whose shares rose over the year (prices of 21 Dec 2026). Landmark Property Development has the highest operating margin, 58.61%, though its yearly results show losses until FY26. Shricon Industries, the smallest, has the highest ROE, 24.59%. Madala Holdings, Rudrabhishek Enterprises and Homesfy Realty have negative returns on equity. Rap Corp's five-year sales growth of 19,280% reflects a very small starting figure, not a large business: its value is ₹<span class=\"lv\" data-lv=\"c:531583:market_cap:0\">20</span> Cr. Black Opal Consultants has no ROE, ROCE, margin or one-year move in FinLit's data; it has a P/B of 3.75×, the highest in the group (prices of 21 Dec 2026).</p>\n<p><b>Shares of revenue.</b> FinLit holds yearly revenue for three companies only, so a full market-share table cannot be built. Among the two brokers, Justo Realfintech's revenue grew from ₹82 Cr in FY25 to ₹92 Cr in FY26 while Homesfy Realty's fell from ₹59 Cr to ₹40 Cr, so Justo Realfintech gained ground on Homesfy Realty in FY26.</p>\n<p><b>The unlisted players.</b> The largest unlisted player of this sub-industry found in an allowed source is Anarock Property Consultants, an IPO candidate that calls itself a foreign owned and controlled company under India's FDI rules; it filed its draft red herring prospectus with SEBI (dated September 30, 2026). Anarock reported revenue from operations of ₹8,818.98 million in FY26, against ₹6,589.48 million in FY25 and ₹5,092.34 million in FY24, a compound growth of 31.60% a year, and a profit for the year of ₹932.18 million in FY26. Its FY26 revenue is larger than the latest yearly revenues of the three listed companies with yearly results in FinLit's data put together (₹92 Cr, ₹40 Cr and ₹7 Cr). Unlisted firms get no market value, P/E or return here: they have no share price. Other large private firms in property brokerage and consulting publish no figures in the sources this report may use, so they are not shown.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted player found, reported figures</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>Anarock Property Consultants</td><td>Revenue from operations, ₹ million</td><td class=\"kd-r\">5,092.34</td><td class=\"kd-r\">6,589.48</td><td class=\"kd-r\">8,818.98</td><td class=\"kd-r\"><a href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf\">DRHP, 30 Sep 2026, p. 39</a></td></tr><tr><td>Anarock Property Consultants</td><td>Profit for the year, ₹ million</td><td class=\"kd-r\">449.39</td><td class=\"kd-r\">607.76</td><td class=\"kd-r\">932.18</td><td class=\"kd-r\"><a href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf\">DRHP, p. 39</a></td></tr><tr><td>Anarock Property Consultants</td><td>EBITDA, ₹ million</td><td class=\"kd-r\">856.08</td><td class=\"kd-r\">921.20</td><td class=\"kd-r\">1,508.19</td><td class=\"kd-r\"><a href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf\">DRHP, p. 156</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 434
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Margins swing widely in small firms: Landmark Property Development's yearly operating margin went from −1,865.9% in FY23 to 15.9% in FY26, and Homesfy Realty's from 2.7% in FY25 to −49.8% in FY26.",
+   "body_html": "<p><b>Five quarters.</b> Landmark Property Development is the only company with five quarters in FinLit's stored data. Its operating margin was −126.7% in Jul–Sep 2025, 5.0% in Oct–Dec 2025, 25.2% in Jan–Mar 2026, −2.4% in Apr–Jun 2026 and −47.8% in Jul–Sep 2026. Its net profit attributable to shareholders was positive in four of the five quarters, but in the latest two it rested on other income: ₹8.1 Cr in Apr–Jun 2026 and ₹0.5 Cr in Jul–Sep 2026, against operating losses. When revenue is a few crore a quarter or less, a single sale or a single cost decides the margin.</p>\n<p><b>Five years.</b> FinLit holds yearly results for three companies. Landmark Property Development lost money in FY23, FY24 and FY25 (net losses of ₹7 Cr, ₹12 Cr and ₹4 Cr) and earned ₹1 Cr in FY26, when its revenue rose to ₹7 Cr and its operating margin turned to 15.9%. Justo Realfintech stayed profitable in every year FinLit holds: net profit of ₹15 Cr in FY23, ₹7 Cr in FY24, ₹15 Cr in FY25 and ₹19 Cr in FY26, with an operating margin of 30.1% in FY26. Homesfy Realty's operating margin fell from 2.7% in FY25 to −49.8% in FY26 as revenue fell from ₹59 Cr to ₹40 Cr, and it lost ₹20 Cr. Anarock's PAT margin rose from 8.82% in FY24 to 9.22% in FY25 and 10.57% in FY26.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly revenue, net profit attributable to shareholders and operating margin (FinLit results data)</caption><thead><tr><th>Company and line</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Landmark Property Development, revenue ₹ Cr</td><td class=\"kd-r\">1</td><td class=\"kd-r\">0</td><td class=\"kd-r\">1</td><td class=\"kd-r\">1</td><td class=\"kd-r\">7</td></tr><tr><td>Landmark Property Development, net profit ₹ Cr</td><td class=\"kd-r\">0</td><td class=\"kd-r\">−7</td><td class=\"kd-r\">−12</td><td class=\"kd-r\">−4</td><td class=\"kd-r\">1</td></tr><tr><td>Landmark Property Development, op. margin</td><td class=\"kd-r\">−144.3%</td><td class=\"kd-r\">−1,865.9%</td><td class=\"kd-r\">−901.5%</td><td class=\"kd-r\">−355.6%</td><td class=\"kd-r\">15.9%</td></tr><tr><td>Justo Realfintech, revenue ₹ Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">71</td><td class=\"kd-r\">59</td><td class=\"kd-r\">82</td><td class=\"kd-r\">92</td></tr><tr><td>Justo Realfintech, net profit ₹ Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">15</td><td class=\"kd-r\">7</td><td class=\"kd-r\">15</td><td class=\"kd-r\">19</td></tr><tr><td>Homesfy Realty, revenue ₹ Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">62</td><td class=\"kd-r\">59</td><td class=\"kd-r\">40</td></tr><tr><td>Homesfy Realty, net profit ₹ Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">3</td><td class=\"kd-r\">1</td><td class=\"kd-r\">−20</td></tr><tr><td>Homesfy Realty, op. margin</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">2.7%</td><td class=\"kd-r\">−49.8%</td></tr></tbody></table></div>\n<p><b>Pricing power.</b> No listed company's filings in FinLit's data give its commission rates, so who sets prices cannot be measured directly. What the history shows is that the two brokers' margins followed their revenue: Justo Realfintech's net profit roughly halved to ₹7 Cr in FY24 when revenue fell to ₹59 Cr, and Homesfy Realty went from a profit of ₹1 Cr to a loss of ₹20 Cr when revenue fell to ₹40 Cr. Costs here are mostly staff and marketing, which do not fall as fast as revenue. Anarock's employee benefits expense was 55.55% of revenue from operations in FY26.</p>\n<p><b>Entry barriers.</b> Starting a brokerage needs little capital: Shricon Industries is worth ₹<span class=\"lv\" data-lv=\"c:508961:market_cap:0\">10</span> Cr, and the median debt to equity of the 4 companies worth ₹100 Cr or more is 0.0. The barrier is registration: under the Real Estate (Regulation and Development) Act, 2016 (RERA), anyone who introduces buyers and sellers of a unit in a registered project for a fee is a real estate agent and must register with the state's real estate regulatory authority before facilitating a sale. Each state sets its own forms, fees, validity and renewal, so a firm selling in many states needs many registrations; Anarock applied to Goa's authority on November 14, 2025 and was still awaiting approval when it filed its draft offer document. In Maharashtra, from May 1, 2023, only agents with a valid MahaRERA certificate of competency can apply for registration or renewal (a MahaRERA order of 2023). Scale, developers' trust and data built over years are the harder barriers; Anarock's own filing says its platform took significant time, expertise and investment to build, but FinLit holds no figure that measures such barriers across the group.</p>\n<p><b>Input costs.</b> These are service firms: they buy no raw materials, and their main cost is staff, covered above.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 533
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The group borrows little: the median debt to equity of the 4 companies worth ₹100 Cr or more is 0.0, and the highest in the group is Shricon Industries' 0.3; Anarock's year-end receivables were 52.64% of FY26 revenue.",
+   "body_html": "<p><b>Debt.</b> FinLit's trailing ratios show a group that runs on equity. P E Analytics, Madala Holdings, Landmark Property Development, Homesfy Realty and Rap Corp have debt to equity of 0.0; Justo Realfintech's is 0.12, Rudrabhishek Enterprises' 0.26 and Shricon Industries' 0.3. FinLit holds no debt figure for Black Opal Consultants. The median of the 4 companies worth ₹100 Cr or more is 0.0. A services firm needs offices, staff and working capital rather than plants, and Anarock describes its own business as asset-light and fee-based, with its day-to-day capital needs mainly working capital for people and technology. Low borrowing also means interest costs are not what moves these firms' profits.</p>\n<p><b>Returns on capital.</b> The median ROE of the 4 companies worth ₹100 Cr or more is 15.2% and the median ROCE 22.2%, each over those with the figure. Shricon Industries (ROE 24.59%), P E Analytics (17.97%), Landmark Property Development (17.85%) and Justo Realfintech (15.2%) earn positive returns; Madala Holdings (−5.83%), Rudrabhishek Enterprises (−10.38%) and Homesfy Realty (−44.64%) are losing money on their equity. Rap Corp's ROE is 2.05%.</p>\n<p><b>Cash conversion and receivables.</b> FinLit's results data do not yet hold the listed companies' cash-flow statements or receivables. The filing read for this report shows why receivables matter to the business: a broker is paid by developers after sales or milestones, and Anarock's trade receivables were ₹4,642.09 million at March 31, 2026, 52.64% of its FY26 revenue from operations, against 47.96% a year earlier and 54.42% at March 31, 2024. In Anarock's own words, delays or defaults by clients could lengthen working-capital cycles. Its top 10 clients gave 27.57% of revenue from operations in FY26. Landmark Property Development's case is different: its annual report for 2025-26 records an amount owed to it by Eterna Living under a Refund and Settlement Agreement of 27 March 2026, with repayment extended by its board (see What to watch next).</p>\n<p><b>The sub-industry's own measures.</b> The measures that matter for a property-services firm are the value of homes sold through it, the area it leases or manages and the money it collects from developers. FinLit's Industry KPI registry does not yet hold them for any listed company. Anarock's filing reports them: gross transaction value of homes sold of ₹156,412.30 million in FY26, area leased of 3.57 million sq ft and total area managed of 57.13 million sq ft (draft red herring prospectus, page 157).</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet measures, FinLit data of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">P/B</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PROPEQUITY\">P E Analytics</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">18.0%</td><td class=\"kd-r\">23.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:pb:2\">2.13</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/532344\">Madala Holdings</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">−5.8%</td><td class=\"kd-r\">−5.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:pb:2\">1.63</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544972\">Black Opal Consultants</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544972:pb:2\">3.75</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544542\">Justo Realfintech</a></td><td class=\"kd-r\">0.12</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">22.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:pb:2\">0.90</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/REPL\">Rudrabhishek Enterprises</a></td><td class=\"kd-r\">0.26</td><td class=\"kd-r\">−10.4%</td><td class=\"kd-r\">−8.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:pb:2\">0.64</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LPDC\">Landmark Property Development</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\">21.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:pb:2\">1.52</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HOMESFY\">Homesfy Realty</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">−44.6%</td><td class=\"kd-r\">−43.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:pb:2\">1.08</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531583\">Rap Corp</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:pb:2\">0.34</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/508961\">Shricon Industries</a></td><td class=\"kd-r\">0.30</td><td class=\"kd-r\">24.6%</td><td class=\"kd-r\">24.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:pb:2\">1.27</span>×</td></tr><tr><td><b>Median, 4 companies worth ₹100 Cr or more</b></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">22.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">1.9</span>×</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Anarock's working capital and clients (draft red herring prospectus, pages 26-27)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Trade receivables at year end, ₹ million</td><td class=\"kd-r\">2,771.29</td><td class=\"kd-r\">3,159.99</td><td class=\"kd-r\">4,642.09</td></tr><tr><td>Receivables as a share of revenue from operations</td><td class=\"kd-r\">54.42%</td><td class=\"kd-r\">47.96%</td><td class=\"kd-r\">52.64%</td></tr><tr><td>Top 10 clients' share of revenue from operations</td><td class=\"kd-r\">31.07%</td><td class=\"kd-r\">24.03%</td><td class=\"kd-r\">27.57%</td></tr></tbody></table></div><p>Capital spending is not measured here: FinLit's results data do not yet hold the companies' cash-flow statements.</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 414
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Home sales and launches drive this group's income: Justo Realfintech's revenue rose from ₹59 Cr in FY24 to ₹92 Cr in FY26, while Homesfy Realty's fell from ₹62 Cr to ₹40 Cr over the same years.",
+   "body_html": "<h3>Home sales and launches</h3><p>A broker's revenue is a share of what it sells, so the number of projects developers launch and the homes buyers take up set the ceiling on its income. FinLit's report of 11 Dec 2026 says the firms' income follows home sales and new project launches. The listed brokers show how differently two firms can fare: Justo Realfintech's revenue rose from ₹59 Cr in FY24 to ₹92 Cr in FY26, while Homesfy Realty's fell from ₹62 Cr to ₹40 Cr. Anarock's gross transaction value of homes sold rose to ₹156,412.30 million in FY26 from ₹139,340.38 million in FY25. The developers' own bookings are in the Residential, Commercial Projects report.</p>\n<h3>Past cycles in the figures</h3><p>FinLit's yearly results are short, but they show the swings. Justo Realfintech's revenue fell from ₹71 Cr in FY23 to ₹59 Cr in FY24 and its net profit from ₹15 Cr to ₹7 Cr, before both recovered to ₹92 Cr and ₹19 Cr by FY26. Landmark Property Development lost money in each of FY23, FY24 and FY25 and earned ₹1 Cr in FY26 as it sold more of its flats and plots. Anarock's Transaction Advisory segment revenue moved little between FY25 and FY26, ₹4,156.22 million to ₹4,424.53 million, while its leasing and investment advice grew faster. Anarock's filing says its results have been disproportionately affected by the cyclicality of the residential market.</p>\n<h3>Data, planning and technology</h3><p>Part of the group sells knowledge rather than transactions. P E Analytics sells property market data, a subscription business whose operating margin is 38.34% (FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Rudrabhishek Enterprises' annual report for 2024-25 says it kept building capabilities in GIS, BIM and digital project monitoring, and formed separate subsidiaries for government consultancy, defence design and geo-engineering. Anarock says it has run its own customer relationship platform since 2017 and built predictive and generative AI tools on its customer data for leads, site visits and bookings; it also runs Anacity, a building-management platform, and a channel-partner platform as their own segments. Technology lets a broker reach buyers online and lets a data firm sell to more clients at little extra cost.</p>\n<h3>Deals and new listings</h3><p>The group's corporate actions in the filings read for this report are few and dated. Anarock filed its draft red herring prospectus with SEBI (dated September 30, 2026) for an offer of fresh shares and an offer for sale, and acquired a controlling interest in DSP Design Associates, an architecture and design firm, after March 31, 2026, its filing says. Landmark Property Development's members approved, at an extraordinary general meeting on 12 March 2026, cancelling its remaining space booking arrangement with Eterna Living, and the company signed a Refund and Settlement Agreement on 27 March 2026. Black Opal Consultants has no one-year price history in FinLit's data of 21 Dec 2026, the mark of a recent listing. Rudrabhishek Enterprises holds an SM REIT investment manager's licence, a route into managing smaller rent-earning property it describes in its 2024-25 annual report.</p>\n<p><b>The world.</b> FinLit's sources for this report hold no official figure on global property markets or foreign buyers that would show how they move this group. Anarock's filing says its Middle East operations focus on residential home sales in Dubai, including resales; foreign portfolio flows into the Realty sector are under Valuation in context.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 556
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Under RERA (2016) every broker who sells units in a registered project must register with the state authority; in Maharashtra, from May 1, 2023, only agents with a MahaRERA certificate of competency can register or renew.",
+   "body_html": "<p>The main law for this group is the Real Estate (Regulation and Development) Act, 2016 (RERA). It set up a Real Estate Regulatory Authority in each state and union territory. Under RERA a \"real estate agent\" includes anyone who, for a fee, negotiates on behalf of a party or introduces prospective buyers and sellers of a plot, apartment or building in a project that must be registered, and that includes property dealers, brokers and middlemen by whatever name. Such an agent must register with the authority before facilitating a sale, keep books of account and records, avoid unfair trade practices such as false claims about a project, and help buyers get the documents they are entitled to at booking. RERA sets a daily penalty for an agent who fails to comply with sections 9 and 10. These rules apply to Justo Realfintech and Homesfy Realty as brokers and marketers, and to Anarock's Transaction Advisory business; they are set out in the key regulations section of Anarock's draft offer document.</p>\n<p>Each state adds its own rules. Maharashtra's rules of 2017 cover the registration of projects and agents, and under a MahaRERA order of 2023 all agents must be registered with MahaRERA before facilitating transactions; from May 1, 2023, only agents who hold a valid MahaRERA certificate of competency can apply for registration or renewal. A broker's fees can also be hit by its clients' regulatory position: Anarock's filing says delays in project registration, regulatory action against a developer or a suspended project can affect its fees. Leases of more than a year must be registered under the Registration Act of 1908 and stamp duty, set by each state, applies to property documents under the Indian Stamp Act: both matter to firms that lease offices and shops for clients.</p>\n<p>SEBI's framework for small and medium REITs (SM REITs), which Rudrabhishek Enterprises dates to March 2024 in its annual report for 2024-25, created a new kind of fund manager for smaller rent-earning properties; Rudrabhishek holds such a licence.</p><p><b>Rates and taxes.</b> Home loan rates, which move home sales, follow the RBI's policy rate: at its Monetary Policy Committee meeting of December 2 to 4, 2026, the RBI raised the policy repo rate by 50 bps to 6.00% and kept a stance of calibrated tightening (press release of 4 Dec 2026). FinLit's sources for this report hold no GST rate for brokerage, consulting or data services that it can quote: the GST Council's services rate schedule read on 21 Dec 2026 is an undated file, and its host is not on FinLit's list of official sources, so no rate is given. No central scheme aimed at property services was found in the sources this report could read; the housing ministry's and PIB's sites refused FinLit's reader.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules that matter (as set out in the filings read for this report)</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Real Estate (Regulation and Development) Act: agents must register before facilitating sales</td><td>2016</td><td>Brokers and marketers: Justo Realfintech, Homesfy Realty, Anarock</td></tr><tr><td>Maharashtra RERA rules on registration of projects and agents</td><td>2017</td><td>Brokers selling in Maharashtra</td></tr><tr><td>MahaRERA order of 2023: only agents with a certificate of competency can register or renew</td><td>From May 1, 2023</td><td>Brokers selling in Maharashtra</td></tr><tr><td>SEBI framework for small and medium REITs</td><td>March 2024 (as Rudrabhishek dates it)</td><td>Rudrabhishek Enterprises, as an SM REIT investment manager</td></tr><tr><td>Registration Act: leases of more than a year must be registered</td><td>1908</td><td>Leasing advisers and their clients</td></tr><tr><td>RBI repo rate raised by 50 bps to 6.00%</td><td>December 2 to 4, 2026</td><td>Home buyers' loan costs, and through them brokers' sales</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 462
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/B of the 4 companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.9</span>× on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and their median one-year move <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−37.5</span>%; only Landmark Property Development has a P/E on the report's basis, 8.5×.",
+   "body_html": "<p><b>P/E.</b> This report uses one P/E basis: the market value over the last four quarters' profit attributable to shareholders. Only Landmark Property Development has four quarters of results in FinLit's stored data, so it is the only company with a P/E here: 8.5× its last four quarters' earnings of ₹8.67 Cr, most of which came from Apr–Jun 2026. No median P/E can be given: none of the 4 companies worth ₹100 Cr or more has four quarters of results in FinLit's stored data.</p>\n<p><b>P/B.</b> The median P/B of the 4 companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.9</span>×. Across all the companies, P/B runs from 0.34× at Rap Corp to 3.75× at Black Opal Consultants (prices of 21 Dec 2026). Justo Realfintech and Rudrabhishek Enterprises trade below their book value, at 0.9× and 0.64× (prices of 21 Dec 2026); P E Analytics trades at 2.13×. A P/B describes what the market pays for each rupee of net worth; it is read beside the return on that net worth, which for Justo Realfintech is an ROE of 15.2% and for Rudrabhishek Enterprises −10.38%.</p>\n<p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, 1 of the 4 companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; Black Opal Consultants has no one-year price history. Their median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−37.5</span>%. P E Analytics moved +1.18%, Justo Realfintech −37.55% and Madala Holdings −47.63%. Among the smaller companies, Rudrabhishek Enterprises fell 61.38%, Shricon Industries 49.74%, Homesfy Realty 34.64%, Rap Corp 23.19% and Landmark Property Development 22.78%. Every company with a one-year move except P E Analytics fell. Shricon Industries is <span class=\"lv\" data-lv=\"c:508961:pct_from_high:2\">71.76</span>% below its high of the past year and Rudrabhishek Enterprises <span class=\"lv\" data-lv=\"c:REPL:pct_from_high:2\">64.75</span>% (prices of 21 Dec 2026). No company paid a dividend in the trailing year: every dividend yield is 0.0%.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Prices and multiples, 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">Below high of the past year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PROPEQUITY\">P E Analytics</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:pb:2\">2.13</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:ret_3m:1s\">−1.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:ret_6m:2s\">−20.45</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:return_1y:1s\">+1.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PROPEQUITY:pct_from_high:1\">29.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/532344\">Madala Holdings</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:pb:2\">1.63</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:ret_3m:1s\">−38.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:ret_6m:1s\">−36.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:return_1y:1s\">−47.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:532344:pct_from_high:1\">46.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544972\">Black Opal Consultants</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544972:pb:2\">3.75</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544972:pct_from_high:1\">44.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544542\">Justo Realfintech</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:pb:2\">0.90</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:ret_3m:1s\">−40.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:ret_6m:1s\">−30.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:return_1y:1s\">−37.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544542:pct_from_high:1\">51.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/REPL\">Rudrabhishek Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:pb:2\">0.64</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:ret_3m:1s\">−22.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:ret_6m:1s\">−26.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:return_1y:1s\">−61.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:REPL:pct_from_high:1\">64.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LPDC\">Landmark Property Development</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:pb:2\">1.52</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:ret_3m:1s\">−20.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:ret_6m:1s\">−18.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:return_1y:1s\">−22.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LPDC:pct_from_high:1\">39.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HOMESFY\">Homesfy Realty</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:pb:2\">1.08</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:ret_3m:1s\">−7.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:ret_6m:1s\">+1.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:return_1y:1s\">−34.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HOMESFY:pct_from_high:1\">39.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531583\">Rap Corp</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:pb:2\">0.34</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:ret_3m:1s\">−10.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:ret_6m:1s\">−24.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:return_1y:1s\">−23.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531583:pct_from_high:1\">26.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/508961\">Shricon Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:pb:2\">1.27</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:ret_3m:2s\">−61.25</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:ret_6m:2s\">−72.55</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:return_1y:1s\">−49.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:508961:pct_from_high:1\">71.8</span>%</td></tr></tbody></table></div>\n<p><b>Ownership.</b> FinLit holds shareholding filings for both Jun 2026 and Sep 2026 for one company. Landmark Property Development's promoters held 64.86% at the end of Sep 2026, unchanged from Jun 2026; foreign institutions held 0.0%, domestic institutions 0.13% and retail and other holders 35.01%. For the other companies FinLit has no shareholding filing yet or no Jun 2026 filing, so ownership changes cannot be shown. Of the 5 companies with a pledge figure, none has promoter shares pledged. Mutual funds alone are not yet in FinLit's data.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shareholding of Landmark Property Development, % (exchange filings, as stored by FinLit)</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Jun 2026</th><th class=\"kd-r\">Sep 2026</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">64.86</td><td class=\"kd-r\">64.86</td></tr><tr><td>Foreign institutions (FII/FPI)</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td></tr><tr><td>Domestic institutions (DII)</td><td class=\"kd-r\">0.13</td><td class=\"kd-r\">0.13</td></tr><tr><td>Retail and others</td><td class=\"kd-r\">35.01</td><td class=\"kd-r\">35.01</td></tr></tbody></table></div>\n<p><b>Fund flows.</b> NSDL reports foreign portfolio investment by sector only, so these figures are the whole Realty sector's, of which Real Estate related services is a small part, never this group's own. FPIs put a net ₹1,129 Cr into Realty over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 4 fortnights and selling in 2; the latest fortnight, 1–15 Dec 2026, brought ₹679 Cr. Their Realty holdings were worth ₹1,31,164 Cr on 15 Dec 2026, ₹15,561 Cr more than at the end of Sep 2026, a change that includes price moves. No official source reports domestic institutions' flows by sector.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 496
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Slower home sales, late developer payments and very small size are the main risks: Homesfy Realty lost ₹20 Cr in FY26 as revenue fell to ₹40 Cr, and Anarock's receivables were 52.64% of FY26 revenue.",
+   "body_html": "<h3>Slower home sales and launches</h3><p>A broker's income is a share of sales, so fewer launches or slower sales cut revenue first. FinLit's report of 11 Dec 2026 names home sales as the first risk, shown early in commissions. The most exposed are the brokers: Homesfy Realty's revenue fell from ₹59 Cr in FY25 to ₹40 Cr in FY26 and it lost ₹20 Cr, and Justo Realfintech's net profit fell to ₹7 Cr in FY24 when its revenue dipped to ₹59 Cr. Anarock's Transaction Advisory segment gave 50.17% of its FY26 revenue.</p>\n<h3>Late payments from developers</h3><p>Brokers and consultants are paid by developers, often after sales or milestones, so a developer in trouble can delay the cash. The report of 11 Dec 2026 names developer payments as a risk shown early in cash. Anarock's trade receivables were ₹4,642.09 million at March 31, 2026, 52.64% of its FY26 revenue, and its filing warns that client delays or defaults could lengthen working-capital cycles. FinLit does not yet hold the listed companies' receivables, so their exposure cannot be ranked.</p>\n<h3>Very small size</h3><p>Every company here is a micro-cap, and small size means volatile results and thin trading. Landmark Property Development's quarterly revenue ran from ₹0.1 Cr to ₹5.8 Cr within five quarters, and its operating margin from −126.7% to 25.2%. Shricon Industries is worth ₹<span class=\"lv\" data-lv=\"c:508961:market_cap:0\">10</span> Cr and Rap Corp ₹<span class=\"lv\" data-lv=\"c:531583:market_cap:0\">20</span> Cr; Shricon's shares fell 72.55% over six months and Madala Holdings' 38.37% over three (prices of 21 Dec 2026). With so few figures, one event can move a company's results for a year.</p>\n<h3>Interest rates and demand</h3><p>Higher home loan rates make homes harder to afford and slow sales, which reaches brokers' commissions; the report of 11 Dec 2026 lists interest rates as a risk shown in demand. This group borrows little (the median debt to equity of the 4 companies worth ₹100 Cr or more is 0.0, and the highest is 0.3), so rates reach it through its clients rather than its own interest bill. The rupee matters little to firms that sell services in India. The RBI raised the policy repo rate by 50 bps to 6.00% at its meeting of December 2 to 4, 2026; the brokers, whose income rests on home sales, are the most exposed to dearer home loans, and the data and consulting firms less so.</p>\n<h3>Losses, regulation and thin data</h3><p>Three companies lose money on their equity: Homesfy Realty (ROE −44.64%), Rudrabhishek Enterprises (−10.38%) and Madala Holdings (−5.83%), and Madala Holdings' operating margin is −59.59% (FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Brokers also carry a registration risk: RERA (2016) requires registration in each state they sell in. For eight of the companies FinLit has no recent quarterly results, so a turn in their business will not show until their results reach FinLit's data. SEBI's circular of May 10, 2021 made the Business Responsibility and Sustainability Report (BRSR) mandatory from 2022-23 for the top 1000 listed companies by market capitalisation; FinLit does not yet hold a BRSR for any company in this group, so their sustainability disclosures and measures are not described.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 518
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Landmark Property Development's refund from Eterna Living, which its board agreed on 12 August 2026 to let run to 31 March 2027 is the clearest dated item ahead; NSDL's FPI figures for Realty follow each fortnight.",
+   "body_html": "<p>The numbers and dates below show where the group is heading; none is a forecast. For most of the companies, the first thing to watch is simply whether their quarterly results reach FinLit's data, which would let the next report compare them.</p>\n<p>Landmark Property Development's annual report for 2025-26 says Eterna Living agreed to refund an outstanding amount under a Refund and Settlement Agreement of 27 March 2026, originally by 26 September 2026; on a letter of 11 August 2026 from Eterna, the board approved on 12 August 2026 extending the date to 31 March 2027 subject to members' approval at the AGM called for 21 September 2026. Whether and when the balance is paid will show in the company's results. Anarock's offer, filed in a draft dated September 30, 2026, would bring the largest firm of this sub-industry to the market if it goes ahead; its final prospectus would carry later figures.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Landmark Property Development's Oct–Dec 2026 results</td><td>The next quarter of the only company with a five-quarter series</td><td>After the quarter ending Dec 2026</td></tr><tr><td>Eterna Living's refund to Landmark Property Development</td><td>Cash the company is owed under its 27 March 2026 agreement</td><td>By 31 March 2027 if members approve</td></tr><tr><td>Results of the other eight companies in FinLit's data</td><td>Would allow quarter sums for the whole group</td><td>Each results season</td></tr><tr><td>Anarock's offer documents</td><td>Later figures for the largest unlisted player</td><td>After the draft of 30 Sep 2026</td></tr><tr><td>RBI Monetary Policy Committee meeting</td><td>The policy repo rate behind home loan rates, 6.00% after December</td><td>February 3 to 5, 2027</td></tr><tr><td>NSDL fortnightly FPI figures for Realty</td><td>Foreign money into the sector (not this group alone)</td><td>Every fortnight; last read 1–15 Dec 2026</td></tr></tbody></table></div><p>Insider and substantial-acquisition (SAST) trades are not shown: FinLit does not yet hold those exchange disclosures.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 169
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Every one of the <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies has a snapshot, from P E Analytics at ₹<span class=\"lv\" data-lv=\"c:PROPEQUITY:market_cap:0\">207</span> Cr to Shricon Industries at ₹<span class=\"lv\" data-lv=\"c:508961:market_cap:0\">10</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), then the unlisted Anarock, whose FY26 revenue was ₹8,818.98 million.",
+   "body_html": "<p>Every listed company has a snapshot, from the largest by value, then the largest unlisted player. Market values, ratios and price moves are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results are FinLit results data where held. Where FinLit's sources do not say what a company does, the snapshot describes only its figures.</p><h3>P E Analytics</h3><p>P E Analytics sells property market data, FinLit's report of 11 Dec 2026 says: research on property markets sold to clients by subscription. It is worth ₹<span class=\"lv\" data-lv=\"c:PROPEQUITY:market_cap:0\">207</span> Cr, a <span class=\"lv\" data-lv=\"c:PROPEQUITY:share_of_value_pct:1\">24.1</span>% share of value. FinLit's trailing ratios show an ROE of 17.97%, an ROCE of 23.26%, an operating margin of 38.34% and no debt; its sales grew 26.97% a year and its profit 21.53% a year over five years. It trades at <span class=\"lv\" data-lv=\"c:PROPEQUITY:pb:2\">2.13</span>× book value. Its shares moved <span class=\"lv\" data-lv=\"c:PROPEQUITY:return_1y:2s\">+1.18</span>% over the year and <span class=\"lv\" data-lv=\"c:PROPEQUITY:ret_6m:2s\">−20.45</span>% over six months. Over the year it was the only one of the 4 companies worth ₹100 Cr or more whose shares rose (prices of 21 Dec 2026). FinLit's stored data hold no quarterly results for it, so it has no P/E on the report's basis. <a class=\"kd-lk2\" href=\"/stocks/PROPEQUITY\">Open the company report</a></p><h3>Madala Holdings</h3><p>Madala Holdings is worth ₹<span class=\"lv\" data-lv=\"c:532344:market_cap:0\">189</span> Cr, a <span class=\"lv\" data-lv=\"c:532344:share_of_value_pct:1\">22.0</span>% share of value. FinLit's report of 11 Dec 2026 calls it a small holding company; FinLit's sources do not describe its business further. FinLit's Quick view of that date showed Jul–Sep 2026 revenue of ₹4 Cr, up 13.3%, and a loss of ₹6 Cr; FinLit's stored results used for this report hold no quarters for it. Its trailing ratios are weak: an operating margin of −59.59%, an ROE of −5.83%, sales down 6.14% a year over five years. It has no debt and a P/B of <span class=\"lv\" data-lv=\"c:532344:pb:2\">1.63</span>×. Its shares <span class=\"lv\" data-lv=\"w:c:532344:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:532344:return_1y:2\">47.63</span>% over the year; over three months they <span class=\"lv\" data-lv=\"w:c:532344:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:532344:ret_3m:2\">38.37</span>%. <a class=\"kd-lk2\" href=\"/stocks/532344\">Open the company report</a></p><h3>Black Opal Consultants</h3><p>Black Opal Consultants is worth ₹<span class=\"lv\" data-lv=\"c:544972:market_cap:0\">122</span> Cr, a <span class=\"lv\" data-lv=\"c:544972:share_of_value_pct:1\">14.2</span>% share of value. FinLit's sources for this report do not describe its business, and FinLit holds no ROE, ROCE, operating margin, debt figure or one-year price move for it, the mark of a recent listing. Its five-year sales growth is 74.5% a year and its profit growth 92.14% a year in FinLit's data. It trades at 3.75× book value, the highest P/B in the group, and is 44.9% below its high of the past year (prices of 21 Dec 2026). FinLit's stored data hold no quarterly results for it, so it is not in the quarter sums and has no P/E on the report's basis. <a class=\"kd-lk2\" href=\"/stocks/544972\">Open the company report</a></p><h3>Justo Realfintech</h3><p>Justo Realfintech works as a property broker and marketer for developers, FinLit's report of 11 Dec 2026 says. It is worth ₹<span class=\"lv\" data-lv=\"c:544542:market_cap:0\">113</span> Cr, a <span class=\"lv\" data-lv=\"c:544542:share_of_value_pct:1\">13.1</span>% share of value. FinLit holds its yearly results: revenue of ₹71 Cr in FY23, ₹59 Cr in FY24, ₹82 Cr in FY25 and ₹92 Cr in FY26, and net profit attributable to shareholders of ₹15 Cr, ₹7 Cr, ₹15 Cr and ₹19 Cr; its FY26 operating profit was ₹28 Cr, a 30.1% margin. Its ROE is 15.2% and debt to equity 0.12. It trades at <span class=\"lv\" data-lv=\"c:544542:pb:1\">0.9</span>× book, below its net worth. Its shares <span class=\"lv\" data-lv=\"w:c:544542:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:544542:return_1y:2\">37.55</span>% over the year. No quarterly results are stored for it. <a class=\"kd-lk2\" href=\"/stocks/544542\">Open the company report</a></p><h3>Rudrabhishek Enterprises</h3><p>Rudrabhishek Enterprises calls itself an integrated real estate and infrastructure consultant in its annual report for 2024-25: urban planning, GIS, BIM, project management and design, and EPC contracts for private and government clients, with subsidiaries for government consultancy, defence design and geo-engineering, and an SM REIT investment manager's licence. It is worth ₹<span class=\"lv\" data-lv=\"c:REPL:market_cap:0\">91</span> Cr, a <span class=\"lv\" data-lv=\"c:REPL:share_of_value_pct:1\">10.5</span>% share of value. Its trailing ratios show an operating margin of −16.02%, an ROE of −10.38% and debt to equity of 0.26. It trades at <span class=\"lv\" data-lv=\"c:REPL:pb:2\">0.64</span>× book. Its shares fell 61.38% over the year, the largest fall in the group, and are 64.75% below their high (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/REPL\">Open the company report</a></p><h3>Landmark Property Development</h3><p>Landmark Property Development, a Dalmia Group company, is engaged in real estate development and advisory and consultancy services, its annual report for 2025-26 says; its income came from selling ready flats and plots. It is worth ₹74 Cr, an 8.6% share of value, and is the only company with five quarters of results in FinLit's stored data. In Jul–Sep 2026 its revenue was ₹0.5 Cr, up 206.7%, with an operating loss of ₹0.2 Cr and net profit attributable to shareholders of ₹0.2 Cr. Its last four quarters' profit was ₹8.67 Cr, so it trades at 8.5× earnings; its FY26 revenue was ₹7 Cr and net profit ₹1 Cr, after three loss-making years. Promoters held 64.86% in Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/LPDC\">Open the company report</a></p><h3>Homesfy Realty</h3><p>Homesfy Realty works as a property broker and marketer for developers, FinLit's report of 11 Dec 2026 says. It is worth ₹<span class=\"lv\" data-lv=\"c:HOMESFY:market_cap:0\">35</span> Cr, a <span class=\"lv\" data-lv=\"c:HOMESFY:share_of_value_pct:1\">4.0</span>% share of value. FinLit holds its yearly results: revenue of ₹62 Cr in FY24, ₹59 Cr in FY25 and ₹40 Cr in FY26; net profit attributable to shareholders of ₹3 Cr, ₹1 Cr and a loss of ₹20 Cr; an operating margin of 2.7% in FY25 and −49.8% in FY26. Its only stored quarter is Apr–Jun 2022 (revenue ₹12.4 Cr, profit ₹1.4 Cr). Its ROE is −44.64%, the lowest in the group; it has no debt and a P/B of 1.08× (prices of 21 Dec 2026). Its shares <span class=\"lv\" data-lv=\"w:c:HOMESFY:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:HOMESFY:return_1y:2\">34.64</span>% over the year but <span class=\"lv\" data-lv=\"w:c:HOMESFY:ret_6m:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:HOMESFY:ret_6m:2\">1.03</span>% over six months. <a class=\"kd-lk2\" href=\"/stocks/HOMESFY\">Open the company report</a></p><h3>Rap Corp</h3><p>Rap Corp is worth ₹<span class=\"lv\" data-lv=\"c:531583:market_cap:0\">20</span> Cr, a <span class=\"lv\" data-lv=\"c:531583:share_of_value_pct:1\">2.3</span>% share of value. FinLit's sources for this report do not describe its business. FinLit's trailing ratios show an operating margin of 36.72%, an ROE of 2.05% and no debt; its five-year sales growth of 19,280% a year comes from a very small starting figure. It trades at 0.34× book value, the lowest P/B in the group (prices of 21 Dec 2026). Its shares <span class=\"lv\" data-lv=\"w:c:531583:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:531583:return_1y:2\">23.19</span>% over the year and are 25.99% below their high. FinLit's stored data hold no results for it, so it is not in the quarter sums and has no P/E on the report's basis. <a class=\"kd-lk2\" href=\"/stocks/531583\">Open the company report</a></p><h3>Shricon Industries</h3><p>Shricon Industries is worth ₹<span class=\"lv\" data-lv=\"c:508961:market_cap:0\">10</span> Cr, a <span class=\"lv\" data-lv=\"c:508961:share_of_value_pct:1\">1.1</span>% share of value. On prices of 21 Dec 2026 it was the smallest company here. FinLit's sources for this report do not describe its business. Its trailing ratios are the strongest on returns: an ROE of 24.59%, an ROCE of 24.72% and an operating margin of 38.7%, with five-year sales growth of 52.79% and profit growth of 144.92% a year, and debt to equity of 0.3, the highest in the group. It trades at <span class=\"lv\" data-lv=\"c:508961:pb:2\">1.27</span>× book. Its shares <span class=\"lv\" data-lv=\"w:c:508961:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:508961:return_1y:2\">49.74</span>% over the year; over six months they <span class=\"lv\" data-lv=\"w:c:508961:ret_6m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:508961:ret_6m:2\">72.55</span>%, and they are 71.76% below their high. FinLit's stored data hold no results for it. <a class=\"kd-lk2\" href=\"/stocks/508961\">Open the company report</a></p><h3>Anarock Property Consultants (unlisted)</h3><p>Anarock is an independent real estate advisory and services firm, its draft red herring prospectus says: Transaction Advisory (selling new homes for developers, mostly on exclusive mandates), Leasing and Investment Advisory, Management Services and technology solutions, for developers, occupiers, lenders, funds, government bodies and individuals. It filed the draft with SEBI (dated September 30, 2026) and calls itself a foreign owned and controlled company. Its revenue from operations grew from ₹5,092.34 million in FY24 to ₹8,818.98 million in FY26, and its profit for the year from ₹449.39 million to ₹932.18 million; EBITDA was ₹1,508.19 million in FY26. The homes it helped sell in FY26 had a gross transaction value of ₹156,412.30 million, and it managed 57.13 million sq ft. It had 2,192 permanent employees in 15 cities at March 31, 2026. Its year-end receivables were 52.64% of FY26 revenue. It has no share price, so no market value or multiple is given. <a href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf\">Source: Anarock's draft red herring prospectus on SEBI's site</a></p>\n<p>The sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies, fewer than the 15 that a mid-size list looks beyond, so every company has its own snapshot above.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1358
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Seven short answers with figures: who is in the group, how it earns, the latest quarter, the largest firms listed and unlisted, debt, valuation and the rules for brokers.",
+   "body_html": "<details><summary>Who is in this group and how big is it?</summary><p><span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies that serve the property market without building it: property data, brokerage and marketing, consulting and property services. Together they are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">859</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); P E Analytics was the largest at ₹207 Cr (prices of 21 Dec 2026). The largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">84.0</span>% of the value.</p></details><details><summary>How do these companies make money?</summary><p>Brokers such as Justo Realfintech and Homesfy Realty earn a commission from developers on each unit sold; data firms such as P E Analytics earn subscriptions; consultants such as Rudrabhishek Enterprises earn fees per assignment. Staff are the main cost: at unlisted Anarock, employee benefits were 55.55% of FY26 revenue from operations.</p></details><details><summary>How did the group do in Jul–Sep 2026, and why are its data thin?</summary><p>FinLit's stored data hold quarterly results for one company only, Landmark Property Development, so the quarter's sums are its own: revenue of ₹0.5 Cr, up 206.7% on a year earlier, and net profit attributable to shareholders of ₹0.2 Cr. The other eight companies are very small and their quarterly results are not yet in FinLit's stored data, so they are not in the quarter sums.</p></details><details><summary>Which is the biggest property-services company, listed or unlisted?</summary><p>Among listed companies, P E Analytics, worth ₹<span class=\"lv\" data-lv=\"c:PROPEQUITY:market_cap:0\">207</span> Cr. The largest unlisted firm found in an allowed source, Anarock Property Consultants, reported FY26 revenue from operations of ₹8,818.98 million and profit of ₹932.18 million in its draft offer document of September 30, 2026; it is not listed and has no market value.</p></details><details><summary>Do these companies carry much debt?</summary><p>Very little. The median debt to equity of the 4 companies worth ₹100 Cr or more is 0.0; the highest in the group is Shricon Industries' 0.3, then Rudrabhishek Enterprises' 0.26 and Justo Realfintech's 0.12.</p></details><details><summary>What is the group's P/E and how did the shares do?</summary><p>Only Landmark Property Development has a P/E on the report's basis, 8.5× its last four quarters' earnings, so no median P/E can be given. The median P/B of the 4 companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.9</span>×, and their median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−37.5</span>%: <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p></details><details><summary>Which rules apply to property brokers?</summary><p>The Real Estate (Regulation and Development) Act, 2016 requires every agent who sells units in a registered project to register with the state's authority first, keep records and avoid unfair trade practices. In Maharashtra, from May 1, 2023, only agents with a MahaRERA certificate of competency can register or renew.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 432
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms explain this report, from RERA and a real estate agent to gross transaction value, P/B and the report's single P/E basis.",
+   "body_html": "<dl><dt>Real estate agent (broker)</dt><dd>Under RERA, anyone who for a fee negotiates for a party or introduces buyers and sellers of a unit in a registered project; property dealers and middlemen are included.</dd><dt>RERA</dt><dd>The Real Estate (Regulation and Development) Act, 2016, which set up a real estate regulator in each state and requires projects and agents to register.</dd><dt>Commission</dt><dd>The share of a sale a broker is paid, usually by the developer, when a unit is sold.</dd><dt>Gross transaction value (GTV)</dt><dd>The total price of the homes a broker helped sell in a period; the broker's revenue is a small share of it.</dd><dt>Revenue from operations</dt><dd>Sales of the main business; other income is not in it.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest on cash, dividends or gains.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated net profit after minority interests: the basis earnings per share is quoted on.</dd><dt>P/E (price to earnings)</dt><dd>In this report, the market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>P/B (price to book)</dt><dd>The market value divided by the company's net worth (book value).</dd><dt>Trade receivables</dt><dd>Money customers owe for services already delivered; for a broker, what developers have yet to pay.</dd><dt>Draft red herring prospectus (DRHP)</dt><dd>The draft offer document a company files with SEBI before an IPO, with its audited figures and risks.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 242
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data read on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, with results to Jul–Sep 2026 for one company; the unlisted Anarock's figures come from its draft red herring prospectus filed with SEBI, dated 30 Sep 2026.",
+   "body_html": "<p><b>What the figures cover.</b> The sub-industry is the <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies FinLit's classification table places in Real Estate related services, a basic industry of the Realty industry (NSE Indices' classification, July 2023): 9 companies in FinLit's data of 21 Dec 2026. Market values, shares of value, ratios (P/B, ROE, ROCE, debt to equity, operating margin, dividend yield, five-year growth) and price moves are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Medians and the counts of stocks that rose or fell cover the 4 companies worth ₹100 Cr or more, each median over those with the figure. No company here is inside another's results: none is a listed parent or listed subsidiary of another in FinLit's data, so nothing is left out of the sums, and none is on FinLit's list of listings that no longer trade. FinLit's Quick view of 11 Dec 2026 also named Standard Industries as a member; FinLit's classification table of 21 Dec 2026 does not place it in this sub-industry, so it is not counted here.</p>\n<p><b>Companies without results.</b> FinLit's stored data hold no quarterly results for P E Analytics, Madala Holdings, Black Opal Consultants, Justo Realfintech, Rudrabhishek Enterprises, Homesfy Realty (whose only stored quarter is Apr–Jun 2022), Rap Corp and Shricon Industries, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. Justo Realfintech and Homesfy Realty have yearly results in FinLit's data (to FY26), which the report uses. Madala Holdings' Jul–Sep 2026 figures are quoted from FinLit's Quick view of 11 Dec 2026 and are not added to any sum. FinLit's sources for this report do not describe what Madala Holdings (beyond \"a small holding company\"), Black Opal Consultants, Rap Corp or Shricon Industries do, so their snapshots give only their figures; the descriptions of P E Analytics, Justo Realfintech and Homesfy Realty come from FinLit's report of 11 Dec 2026, and those of Rudrabhishek Enterprises and Landmark Property Development from their annual reports.</p>\n<p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), worked out by FinLit the same way for every company. Only Landmark Property Development has four quarters in FinLit's stored data, so no median P/E is given. The screener's own P/E, which can be the data provider's figure of another date, is not used.</p>\n<p><b>Results.</b> Quarterly and yearly results are FinLit results data, consolidated where the company reports consolidated figures. Revenue is revenue from operations; other income is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA). <b>Net profit</b> is the consolidated net profit attributable to shareholders, after minority interests: the basis EPS is quoted on. Quarter labels name the quarter's months: Jul–Sep 2026 is the quarter that ended in September 2026. A figure shown as \"about nil\" rounds to zero at one decimal.</p>\n<p><b>The unlisted player.</b> Anarock Property Consultants' figures are from its draft red herring prospectus, restated consolidated figures in ₹ million as the document prints them, each with its page; its profit is profit for the year as the document gives it, not a figure attributable to shareholders. Its segment rows in the demand table leave out its small technology and corporate segments. Unlisted figures are never added to the listed sums or medians, and never given a market value or multiple. No other unlisted property-services firm's figures were found in the sources this report may use (offer documents on SEBI, companies' own annual reports, regulators' tables): rating agencies' rationales were not open to this report. Industry figures and market shares that Anarock's document takes from a report it commissioned from a private research firm are not used.</p>\n<p><b>Foreign portfolio flows.</b> NSDL reports FPI investment by sector only; the figures are the Realty sector's, never this sub-industry's own. Net investment is what FPIs bought minus what they sold; holdings are market values, so their change includes price moves.</p>\n<h4>Sources</h4><ul>\n<li>Anarock Property Consultants: <a href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf\">draft red herring prospectus dated September 30, 2026</a> (pages 25-27, 39, 156-157, 254-255 and the key regulations section), listed on <a href=\"https://www.sebi.gov.in/filings/public-issues/oct-2026/anarock-property-consultants-limited-drhp_104988.html\">SEBI's draft offer documents page, 5 Oct 2026</a>.</li>\n<li>Landmark Property Development: <a href=\"https://archives.nseindia.com/annual_reports/AR_30647_LPDC_2025_2026_A_20637419_26082026142437.pdf\">annual report 2025-26 with the AGM notice dated 21 Aug 2026</a>, filed with NSE on 26 Aug 2026.</li>\n<li>Rudrabhishek Enterprises: <a href=\"https://archives.nseindia.com/annual_reports/AR_27998_REPL_2024_2025_A_11702795_01092025111153.pdf\">annual report 2024-25</a>, filed with NSE on 1 Sep 2025.</li>\n<li>Foreign portfolio investment: <a href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL fortnightly sector-wise FPI data, fortnight to 15 Dec 2026</a>, with the earlier fortnights from 16–30 Sep 2026.</li>\n<li>RBI policy rate: <a href=\"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\">Monetary Policy Statement, resolution of the MPC, press release of 4 Dec 2026</a>.</li><li>BRSR rule: <a href=\"https://www.sebi.gov.in/sebi_data/attachdocs/may-2021/1620655793598.pdf\">SEBI circular on business responsibility and sustainability reporting, May 10, 2021</a>.</li><li>FinLit data: market values, ratios and price moves of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding filings to Sep 2026; FinLit's Quick view of this sub-industry of 11 Dec 2026.</li>\n</ul>\n<p>FinLit describes the sub-industry and makes no forecast and no recommendation.</p>\n<h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so Real Estate related services has no parts below it to split by; its companies are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised</b>: No regulator or industry body publishes the organised and unorganised shares of India's property brokerage, data and consulting market in the sources this report could read; the housing ministry's site, which keeps the RERA count of registered agents, refused FinLit's reader on 21 Dec 2026</li><li><b>Market size and growth</b>: FinLit's sources for this report hold no official figure for the size or growth of India's property brokerage, data and consulting market, and the housing ministry's site refused FinLit's reader on 21 Dec 2026; the figures given are the companies' own</li><li><b>Capacity and its use</b>: These are service firms without plants or installed capacity; their scale shows in revenue and, for Anarock, in the area it leased and managed, given in the balance sheet section</li><li><b>Raw materials and input costs</b>: These are service firms that buy no raw materials; their main cost is staff, covered under energy, labour and logistics in How companies here make money</li><li><b>Capital spending</b>: FinLit's results data do not yet hold the companies' cash-flow statements, so their capital spending is not measured</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures for these companies; they come with plan A10</li><li><b>Government schemes</b>: No central scheme aimed at property brokerage, data or consulting services was found in the sources this report could read; the housing ministry's and PIB's sites refused FinLit's reader, so no scheme or amount is given</li><li><b>Taxes and duties</b>: The GST rate on brokerage, consulting and data services is not given: the GST Council's services rate schedule read on 21 Dec 2026 is an undated file whose host is not on FinLit's list of official sources, and no CBIC notice was read for this report</li><li><b>The world</b>: FinLit's sources for this report hold no official figure on global property markets or foreign buyers that would show how they move this group; foreign portfolio flows into the Realty sector are under Valuation in context</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures, so no emissions, energy, water or safety figures are given; they come with the companies' filings (plan A2)</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet for the realty family, and the fact file's kpis say there is no KPI list for this industry yet, so FinLit holds no five-quarter KPI rows per company; the operating figures it does hold, from Anarock's offer document, are in the balance sheet section</li><li><b>Named mid-size companies</b>: The sub-industry has 9 listed companies in FinLit's data of 21 Dec 2026, fewer than the 15 this aspect looks beyond, so no company comes after the top 15; every listed company has its own snapshot</li><li><b>Exports and imports</b>: homes and offices are sold in India; foreign tenants of offices are under end markets</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1368
+  }
+ ]
+}
