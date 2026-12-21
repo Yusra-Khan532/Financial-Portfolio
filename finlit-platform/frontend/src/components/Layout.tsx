@@ -1,4 +1,5 @@
 import { AdminViewStrip } from "./AdminViewSwitch";
+import { LOCKUP_DARK, lockupWidth } from "./brandLogo";
 import { ExtensionBanner } from "./ExtensionBanner";
 import { Suspense, lazy, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
 import { initDepth } from "../lib/depth";
@@ -57,10 +58,10 @@ const FOOT: { title: string; items: { to: string; label: string }[] }[] = [
   { title: "Mutual funds and Workspace", items: once([...pick("funds"), { to: "/fund-score-screener", label: "Mutual Fund Score screener" }, { to: "/funds/compare", label: "Compare mutual funds" }, ...pick("mine")]) },
 ];
 
-/** Task #553: the footer's logo is the lockup (01-logo/finlit-lockup-dark.svg, byte for byte): the footer is dark in both themes, so the version with the
- *  light words is the one with the contrast. */
+/** Task #553: the footer's logo is the lockup (finlit-lockup-dark.svg; task #900: made from the team's PNGs): the footer is dark in both themes, so the
+ *  version with the light words is the one with the contrast. 48 px high (40 on the home page), its width from the file's width : height. */
 function FootLogo({ small = false }: { small?: boolean }) {
-  return <img className={"flh-flogo" + (small ? " is-small" : "")} src="/brand/finlit-lockup-dark.svg" alt="FinLit Ventures" width={small ? 132 : 159} height={small ? 40 : 48} loading="lazy" decoding="async" />;
+  return <img className={"flh-flogo" + (small ? " is-small" : "")} src={LOCKUP_DARK} alt="FinLit Ventures" width={lockupWidth(small ? 40 : 48)} height={small ? 40 : 48} loading="lazy" decoding="async" />;
 }
 
 /** The home page's footer: the logo, one line, the disclosure and the main links. Every other page keeps the full footer. Task #553: "Pricing" reads "Plans". */
