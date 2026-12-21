@@ -1,0 +1,3909 @@
+{
+ "doc_id": "A-B-metals-mining--ferrous-metals--ferro-silica-manganese",
+ "industry": "Ferrous Metals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:42:53+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Ferro & Silica Manganese",
+  "column": "basic_industry",
+  "value": "Ferro & Silica Manganese",
+  "industry": "Ferrous Metals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-metals-mining--ferrous-metals--ferro-silica-manganese",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "berry",
+    "name": "Berry Alloys Limited",
+    "cin": null,
+    "basic_industry": "Ferro & Silica Manganese",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes ferro alloys, mainly silico manganese, in submerged arc furnaces of about 81 MVA at Bobbili in Vizianagaram district, Andhra Pradesh, near the Vizag port, and sells to steelmakers in India and abroad (ICRA, 30 Dec 2025).",
+    "aliases": [
+     "Berry Alloys",
+     "BAL"
+    ],
+    "site": null
+   },
+   {
+    "key": "gfpl",
+    "name": "Gajanan Ferro Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Ferro & Silica Manganese",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Berry Alloys Limited, which holds 54.34% (ICRA, 31 Dec 2025)",
+    "what": "Makes silico manganese in two 5-MVA furnaces at Dhalbumgarh near Jamshedpur and supplies public sector steelmakers such as RINL and SAIL; a subsidiary of Berry Alloys (ICRA, 31 Dec 2025).",
+    "aliases": [
+     "Gajanan Ferro",
+     "GFPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "facor",
+    "name": "Ferro Alloys Corporation Limited",
+    "cin": null,
+    "basic_industry": "Ferro & Silica Manganese",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Vedanta Ltd, which holds 100% since September 2020 (Crisil, 20 Jun 2024)",
+    "what": "Makes high-carbon ferro chrome in Odisha from its own chrome ore mines, with a 100 MW coal-based captive power plant; owned by Vedanta since it bought the company under the insolvency code in September 2020 (Crisil, 20 Jun 2024).",
+    "aliases": [
+     "FACOR",
+     "Ferro Alloys Corporation"
+    ],
+    "site": null
+   },
+   {
+    "key": "hira",
+    "name": "Hira Ferro Alloys Limited",
+    "cin": null,
+    "basic_industry": "Ferro & Silica Manganese",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Godawari Power & Ispat Ltd, which held 91.83% on 31 Mar 2024 (Crisil, 7 Jan 2025)",
+    "what": "Makes manganese-based ferro alloys at Raipur, Chhattisgarh, with 82 MW of its own power capacity, 52 MW of it solar; delisted from the Bombay Stock Exchange in July 2014 (Crisil, 7 Jan 2025).",
+    "aliases": [
+     "Hira Ferro Alloys",
+     "HFAL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "berry",
+    "measure": "revenue",
+    "label": "Operating income, standalone",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2053.1,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "Operating income 1689.3 2053.1 1270.7"
+   },
+   {
+    "company": "berry",
+    "measure": "revenue",
+    "label": "Operating income, standalone",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1689.3,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "Operating income 1689.3 2053.1 1270.7"
+   },
+   {
+    "company": "berry",
+    "measure": "revenue_h1",
+    "label": "Operating income, standalone, six months (provisional)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 1270.7,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "Operating income 1689.3 2053.1 1270.7"
+   },
+   {
+    "company": "berry",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 80.3,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "PAT 31.4 80.3 109.5"
+   },
+   {
+    "company": "berry",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 31.4,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "PAT 31.4 80.3 109.5"
+   },
+   {
+    "company": "berry",
+    "measure": "net_profit_h1",
+    "label": "Profit after tax, standalone, six months (provisional)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 109.5,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "PAT 31.4 80.3 109.5"
+   },
+   {
+    "company": "berry",
+    "measure": "op_margin",
+    "label": "Operating margin (OPBDIT/OI), standalone",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 6.7,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "OPBDIT/OI 3.9% 6.7% 9.8%"
+   },
+   {
+    "company": "berry",
+    "measure": "op_margin",
+    "label": "Operating margin (OPBDIT/OI), standalone",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 3.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "OPBDIT/OI 3.9% 6.7% 9.8%"
+   },
+   {
+    "company": "berry",
+    "measure": "op_margin_h1",
+    "label": "Operating margin (OPBDIT/OI), standalone, six months (provisional)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 9.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "OPBDIT/OI 3.9% 6.7% 9.8%"
+   },
+   {
+    "company": "berry",
+    "measure": "revenue_consolidated",
+    "label": "Operating income, consolidated with Gajanan Ferro",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2435,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "the consolidated operating income increasing to Rs. 2,435 crore in FY2025 from Rs. 2,055 crore in FY2024"
+   },
+   {
+    "company": "berry",
+    "measure": "revenue_consolidated",
+    "label": "Operating income, consolidated with Gajanan Ferro",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 2055,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "the consolidated operating income increasing to Rs. 2,435 crore in FY2025 from Rs. 2,055 crore in FY2024"
+   },
+   {
+    "company": "berry",
+    "measure": "capacity",
+    "label": "Installed capacity",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2.16,
+    "unit": "lakh tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "with the installed capacity rising to 2.16 lakh MT in FY2025 from 1.32 lakh MT in"
+   },
+   {
+    "company": "berry",
+    "measure": "capacity",
+    "label": "Installed capacity",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 1.32,
+    "unit": "lakh tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "with the installed capacity rising to 2.16 lakh MT in FY2025 from 1.32 lakh MT in"
+   },
+   {
+    "company": "berry",
+    "measure": "export_share",
+    "label": "Exports as a share of sales",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 53,
+    "unit": "per cent (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "with exports contributing ~53% of the sales in H1 FY2026 compared to ~41% in FY2025"
+   },
+   {
+    "company": "berry",
+    "measure": "export_share",
+    "label": "Exports as a share of sales",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 41,
+    "unit": "per cent (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "with exports contributing ~53% of the sales in H1 FY2026 compared to ~41% in FY2025"
+   },
+   {
+    "company": "berry",
+    "measure": "realisation",
+    "label": "Weighted average realisation per tonne",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 84000,
+    "unit": "₹ per tonne (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "The weighted average realisation increased to ~Rs. 84,000/MT in H1 FY2026"
+   },
+   {
+    "company": "berry",
+    "measure": "furnace_capacity",
+    "label": "Submerged electric arc furnace capacity",
+    "period": "Dec 2025",
+    "period_end": "2025-12-30",
+    "value": 81,
+    "unit": "MVA (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 4,
+    "quote": "submerged electrical arc furnace capacity of ~81 MVA with nine furnaces of 9 MVA each"
+   },
+   {
+    "company": "berry",
+    "measure": "captive_power_planned",
+    "label": "Captive power block being built (33 MW waste heat, 12 MW CFBC)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-30",
+    "value": 45,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "the 45-MW captive power block (33-MW WHRB and 12-MW CFBC)"
+   },
+   {
+    "company": "berry",
+    "measure": "export_countries",
+    "label": "Countries exported to",
+    "period": "Dec 2025",
+    "period_end": "2025-12-30",
+    "value": 35,
+    "unit": "countries (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 3,
+    "quote": "The company is currently exporting to around 35 countries."
+   },
+   {
+    "company": "berry",
+    "measure": "utilisation",
+    "label": "Capacity utilisation",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 100,
+    "unit": "per cent (above)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "(>100% in FY2025 and in H1 FY2026)"
+   },
+   {
+    "company": "berry",
+    "measure": "value_added_share",
+    "label": "Value-added products as a share of sales",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 20,
+    "unit": "per cent (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 2,
+    "quote": "which accounted for ~20% of the total sales during the period"
+   },
+   {
+    "company": "berry",
+    "measure": "realisation_growth",
+    "label": "Rise in average realisation",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 4,
+    "unit": "per cent (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140038",
+    "page": 1,
+    "quote": "The average realisation improved by ~4% in H1 FY2026"
+   },
+   {
+    "company": "gfpl",
+    "measure": "term_loan",
+    "label": "Sanctioned term loan for the expansion",
+    "period": "Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 250,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 3,
+    "quote": "being funded through a sanctioned term loan of Rs. 250 crore"
+   },
+   {
+    "company": "gfpl",
+    "measure": "furnaces",
+    "label": "Furnaces at Dhalbumgarh (two of 5 MVA each)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 5,
+    "unit": "MVA each",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 4,
+    "quote": "The company installed two 5-MVA furnaces at Dhalbumgarh"
+   },
+   {
+    "company": "gfpl",
+    "measure": "furnace_new",
+    "label": "New ferro alloy furnace in the expansion",
+    "period": "Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 21,
+    "unit": "MVA",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 2,
+    "quote": "the 21-MVA ferro-alloy furnace, and the 33-MW WHRB and 12-MW CFBC-based captive power plants"
+   },
+   {
+    "company": "gfpl",
+    "measure": "whrb_power",
+    "label": "Waste-heat recovery power plant in the expansion",
+    "period": "Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 33,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 2,
+    "quote": "the 21-MVA ferro-alloy furnace, and the 33-MW WHRB and 12-MW CFBC-based captive power plants"
+   },
+   {
+    "company": "gfpl",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 382.0,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 4,
+    "quote": "Operating income 366.2 382.0 191.9"
+   },
+   {
+    "company": "gfpl",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 366.2,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 4,
+    "quote": "Operating income 366.2 382.0 191.9"
+   },
+   {
+    "company": "gfpl",
+    "measure": "revenue_h1",
+    "label": "Operating income, six months (provisional)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 191.9,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 4,
+    "quote": "Operating income 366.2 382.0 191.9"
+   },
+   {
+    "company": "gfpl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 4.0,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 4,
+    "quote": "PAT 26.0 4.0 8.1"
+   },
+   {
+    "company": "gfpl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 26.0,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 4,
+    "quote": "PAT 26.0 4.0 8.1"
+   },
+   {
+    "company": "gfpl",
+    "measure": "power_cost_share",
+    "label": "Power as a share of production cost",
+    "period": "Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 30,
+    "unit": "per cent (nearly)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 2,
+    "quote": "With power expenses forming nearly 30% of production cost historically"
+   },
+   {
+    "company": "gfpl",
+    "measure": "capex",
+    "label": "Capital spending on the expansion project, FY2026 and FY2027",
+    "period": "FY2026-FY2027",
+    "period_end": "2027-03-31",
+    "value": 380,
+    "unit": "₹ crore (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 3,
+    "quote": "The capital expenditure for the expansion project is expected to be around Rs. 380 crore over FY2026 and FY2027"
+   },
+   {
+    "company": "gfpl",
+    "measure": "stake_parent",
+    "label": "Berry Alloys' stake",
+    "period": "Feb 2025",
+    "period_end": "2025-02-28",
+    "value": 54.34,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140093",
+    "page": 2,
+    "quote": "which holds a 54.34% stake"
+   },
+   {
+    "company": "facor",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 809,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "Revenue and earnings before interest, taxes, depreciation, and amortisation margin were Rs 809 crore and around 14.2% during fiscal 2024, against Rs 768 crore and 19.4%, respectively, for fiscal 2023."
+   },
+   {
+    "company": "facor",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 768,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "Revenue and earnings before interest, taxes, depreciation, and amortisation margin were Rs 809 crore and around 14.2% during fiscal 2024, against Rs 768 crore and 19.4%, respectively, for fiscal 2023."
+   },
+   {
+    "company": "facor",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 14.2,
+    "unit": "per cent (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "Revenue and earnings before interest, taxes, depreciation, and amortisation margin were Rs 809 crore and around 14.2% during fiscal 2024, against Rs 768 crore and 19.4%, respectively, for fiscal 2023."
+   },
+   {
+    "company": "facor",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 19.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "Revenue and earnings before interest, taxes, depreciation, and amortisation margin were Rs 809 crore and around 14.2% during fiscal 2024, against Rs 768 crore and 19.4%, respectively, for fiscal 2023."
+   },
+   {
+    "company": "facor",
+    "measure": "net_profit",
+    "label": "Profit after tax (Crisil-adjusted)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 207,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 207 253"
+   },
+   {
+    "company": "facor",
+    "measure": "net_profit",
+    "label": "Profit after tax (Crisil-adjusted)",
+    "period": "FY2022",
+    "period_end": "2022-03-31",
+    "value": 253,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 207 253"
+   },
+   {
+    "company": "facor",
+    "measure": "capacity",
+    "label": "Ferro chrome production capacity",
+    "period": "Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 140000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "FACOR’s total production capacity has increased to 1,40,000 tonne per annum"
+   },
+   {
+    "company": "facor",
+    "measure": "chrome_ore_capacity",
+    "label": "Chrome ore mining capacity",
+    "period": "Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 250000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "Increase in mining capacity from 150,000 tonne/annum to 250,000 tonne/annum, post takeover by Vedanta"
+   },
+   {
+    "company": "facor",
+    "measure": "captive_power",
+    "label": "Captive power plant",
+    "period": "Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 100,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "The company also has a captive power plant with capacity of 100 megawatt (MW)."
+   },
+   {
+    "company": "facor",
+    "measure": "acquisition_cost",
+    "label": "Vedanta's cost of acquiring FACOR under the Insolvency and Bankruptcy Code",
+    "period": "Sep 2020",
+    "period_end": "2020-09-30",
+    "value": 398,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "Vedanta acquired FACOR in September 2020, under the Insolvency and Bankruptcy Code, for a total cost of Rs 398 crore"
+   },
+   {
+    "company": "facor",
+    "measure": "realisation",
+    "label": "Average realisation per tonne",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 177000,
+    "unit": "₹ per tonne (over)",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "with average realisations of over Rs 177,000/tonne, against Rs 228,000/tonne in fiscal 2023"
+   },
+   {
+    "company": "facor",
+    "measure": "realisation",
+    "label": "Average realisation per tonne",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 228000,
+    "unit": "₹ per tonne",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "with average realisations of over Rs 177,000/tonne, against Rs 228,000/tonne in fiscal 2023"
+   },
+   {
+    "company": "facor",
+    "measure": "utilisation",
+    "label": "Capacity utilisation",
+    "period": "Jun 2024",
+    "period_end": "2024-06-20",
+    "value": 90,
+    "unit": "per cent (over)",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "maintain superior capacity utilisation of over 90%, as against the industry average of around 85%"
+   },
+   {
+    "company": "facor",
+    "measure": "export_share",
+    "label": "Exports as a share of revenue",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 15,
+    "unit": "per cent (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/FerroAlloysCorporationLimited_June%2020_%202024_RR_346247.html",
+    "page": null,
+    "quote": "with exports accounting for ~15% of revenue during fiscal 2023"
+   },
+   {
+    "company": "hira",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 356,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "operating income moderated by ~20% to Rs 356 crore in fiscal 2024 (compared with Rs 455 crore in fiscal 2023)"
+   },
+   {
+    "company": "hira",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 455,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "operating income moderated by ~20% to Rs 356 crore in fiscal 2024 (compared with Rs 455 crore in fiscal 2023)"
+   },
+   {
+    "company": "hira",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 8,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 8 22"
+   },
+   {
+    "company": "hira",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 22,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 8 22"
+   },
+   {
+    "company": "hira",
+    "measure": "revenue_h1",
+    "label": "Operating income, six months",
+    "period": "Apr-Sep 2024",
+    "period_end": "2024-09-30",
+    "value": 260,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "reporting operating income of Rs 260 crore in first half of fiscal 2025, compared with Rs 167 crore during the first half of fiscal 2024"
+   },
+   {
+    "company": "hira",
+    "measure": "revenue_h1",
+    "label": "Operating income, six months",
+    "period": "Apr-Sep 2023",
+    "period_end": "2023-09-30",
+    "value": 167,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "reporting operating income of Rs 260 crore in first half of fiscal 2025, compared with Rs 167 crore during the first half of fiscal 2024"
+   },
+   {
+    "company": "hira",
+    "measure": "op_margin",
+    "label": "Operating margin",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 9,
+    "unit": "per cent (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "The operating margin increased to approximately 9% in fiscal 2024, from 6.5% in fiscal 2023"
+   },
+   {
+    "company": "hira",
+    "measure": "op_margin",
+    "label": "Operating margin",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 6.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "The operating margin increased to approximately 9% in fiscal 2024, from 6.5% in fiscal 2023"
+   },
+   {
+    "company": "hira",
+    "measure": "capacity",
+    "label": "Manganese alloy capacity",
+    "period": "Jan 2025",
+    "period_end": "2025-01-07",
+    "value": 60500,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "has capacity of 60,500 tonne per annum (TPA)"
+   },
+   {
+    "company": "hira",
+    "measure": "captive_power",
+    "label": "Power generation capacity (52 MW solar, 20 MW thermal, 8.5 MW biomass, 1.5 MW wind)",
+    "period": "Jan 2025",
+    "period_end": "2025-01-07",
+    "value": 82,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "HFAL also has power generation capacity of 82 MW (52 MW solar"
+   },
+   {
+    "company": "hira",
+    "measure": "capex",
+    "label": "Capital spending on a 52 MW solar plant, FY2023 and FY2024",
+    "period": "FY2023-FY2024",
+    "period_end": "2024-03-31",
+    "value": 265,
+    "unit": "₹ crore (about)",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "HFAL had undertaken capital expenditure (capex) of ~Rs 265 crore during fiscals 2023 and 2024"
+   },
+   {
+    "company": "hira",
+    "measure": "stake_parent",
+    "label": "Godawari Power & Ispat's stake",
+    "period": "Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 91.83,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HiraFerroAlloysLimited_January%2007_%202025_RR_359899.html",
+    "page": null,
+    "quote": "GPIL held 91.83% stake in HFAL (as on March 31, 2024)"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "capacity_total",
+    "label": "Installed capacity of India's ferro alloys industry, bulk and noble (IFAPA, in IBM's yearbook)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 5150000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "Total 5150000"
+   },
+   {
+    "measure": "capacity_bulk",
+    "label": "Installed capacity of bulk ferro alloys (IFAPA)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 5100000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "Bulk Ferroalloys: 5100000"
+   },
+   {
+    "measure": "capacity_manganese",
+    "label": "Installed capacity of manganese alloys (IFAPA)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 3160000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "Manganese alloys 3160000"
+   },
+   {
+    "measure": "capacity_chrome",
+    "label": "Installed capacity of chrome alloys (IFAPA)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 1690000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "Chrome alloys 1690000"
+   },
+   {
+    "measure": "capacity_ferrosilicon",
+    "label": "Installed capacity of ferrosilicon (IFAPA)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 250000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "Ferrosilicon 250000"
+   },
+   {
+    "measure": "capacity_noble",
+    "label": "Installed capacity of noble ferro alloys (IFAPA)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 50000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "Noble Ferroalloys 50000"
+   },
+   {
+    "measure": "power_share_low",
+    "label": "Share of production cost spent on power, low end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 40,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "Ferroalloys Industry spends 40 to 70% production cost on power consumption."
+   },
+   {
+    "measure": "power_share_high",
+    "label": "Share of production cost spent on power, high end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 70,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "Ferroalloys Industry spends 40 to 70% production cost on power consumption."
+   },
+   {
+    "measure": "power_per_tonne_low",
+    "label": "Power used per tonne of ferro alloys, low end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 3000,
+    "unit": "kWh a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "The power consumption per tonne of ferroalloys production in the country varied from 3,000 to 12,000 kWh."
+   },
+   {
+    "measure": "power_per_tonne_high",
+    "label": "Power used per tonne of ferro alloys, high end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 12000,
+    "unit": "kWh a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 2,
+    "quote": "The power consumption per tonne of ferroalloys production in the country varied from 3,000 to 12,000 kWh."
+   },
+   {
+    "measure": "power_simn_low",
+    "label": "Power used per tonne of silico manganese, low end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 4750,
+    "unit": "kWh a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 3,
+    "quote": "Around 4,750 to 5,250 kWh power is consumed to produce one tonne of silicomanganese."
+   },
+   {
+    "measure": "power_simn_high",
+    "label": "Power used per tonne of silico manganese, high end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 5250,
+    "unit": "kWh a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 3,
+    "quote": "Around 4,750 to 5,250 kWh power is consumed to produce one tonne of silicomanganese."
+   },
+   {
+    "measure": "chrome_ore_per_tonne",
+    "label": "Chrome ore needed per tonne of ferro chrome",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 2.5,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 4,
+    "quote": "Around 2.5 tonnes chrome ore with an estimated power consumption of 4,500 kWh is required to produce one tonne of ferrochrome."
+   },
+   {
+    "measure": "power_fecr",
+    "label": "Power used per tonne of ferro chrome",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 4500,
+    "unit": "kWh a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 4,
+    "quote": "Around 2.5 tonnes chrome ore with an estimated power consumption of 4,500 kWh is required to produce one tonne of ferrochrome."
+   },
+   {
+    "measure": "power_fesi_low",
+    "label": "Power used per tonne of ferrosilicon, low end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 9000,
+    "unit": "kWh a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 4,
+    "quote": "A very high consumption of power, i.e., 9,000 to 10,000 kWh is required to produce one tonne of ferrosilicon."
+   },
+   {
+    "measure": "power_fesi_high",
+    "label": "Power used per tonne of ferrosilicon, high end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 10000,
+    "unit": "kWh a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 4,
+    "quote": "A very high consumption of power, i.e., 9,000 to 10,000 kWh is required to produce one tonne of ferrosilicon."
+   },
+   {
+    "measure": "chrome_in_stainless_low",
+    "label": "Chrome content needed in stainless steel, low end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 17,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 4,
+    "quote": "17–23% of chrome content is required"
+   },
+   {
+    "measure": "chrome_in_stainless_high",
+    "label": "Chrome content needed in stainless steel, high end",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 23,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 4,
+    "quote": "17–23% of chrome content is required"
+   },
+   {
+    "measure": "production_simn",
+    "label": "India's silico manganese production (partial coverage, JPC data in IBM's MSMP)",
+    "period": "FY2020",
+    "value": 320593,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 5,
+    "quote": "Silicomanganese 320593 329295 349414"
+   },
+   {
+    "measure": "production_simn",
+    "label": "India's silico manganese production (partial coverage, JPC data in IBM's MSMP)",
+    "period": "FY2021",
+    "value": 329295,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 5,
+    "quote": "Silicomanganese 320593 329295 349414"
+   },
+   {
+    "measure": "production_simn",
+    "label": "India's silico manganese production (partial coverage, JPC data in IBM's MSMP)",
+    "period": "FY2022",
+    "value": 349414,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 5,
+    "quote": "Silicomanganese 320593 329295 349414"
+   },
+   {
+    "measure": "production_fecr",
+    "label": "India's ferro chrome production (partial coverage, JPC data in IBM's MSMP)",
+    "period": "FY2020",
+    "value": 921000,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 5,
+    "quote": "Ferrochrome 921000 868000 1113000"
+   },
+   {
+    "measure": "production_fecr",
+    "label": "India's ferro chrome production (partial coverage, JPC data in IBM's MSMP)",
+    "period": "FY2021",
+    "value": 868000,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 5,
+    "quote": "Ferrochrome 921000 868000 1113000"
+   },
+   {
+    "measure": "production_fecr",
+    "label": "India's ferro chrome production (partial coverage, JPC data in IBM's MSMP)",
+    "period": "FY2022",
+    "value": 1113000,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 5,
+    "quote": "Ferrochrome 921000 868000 1113000"
+   },
+   {
+    "measure": "exports_qty",
+    "label": "India's exports of ferro alloys",
+    "period": "FY2022",
+    "value": 2537463,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "exports of ferroalloys (total) increased by 38% to 25,37,463 tonnes in 2021-22 from 18,43,322 tonnes in the previous year"
+   },
+   {
+    "measure": "exports_qty",
+    "label": "India's exports of ferro alloys",
+    "period": "FY2021",
+    "value": 1843322,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "exports of ferroalloys (total) increased by 38% to 25,37,463 tonnes in 2021-22 from 18,43,322 tonnes in the previous year"
+   },
+   {
+    "measure": "exports_growth",
+    "label": "Growth in exports of ferro alloys by quantity",
+    "period": "FY2022",
+    "value": 38,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "exports of ferroalloys (total) increased by 38% to 25,37,463 tonnes in 2021-22 from 18,43,322 tonnes in the previous year"
+   },
+   {
+    "measure": "exports_value",
+    "label": "India's exports of ferro alloys by value",
+    "period": "FY2022",
+    "value": 27124,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "ferroalloys exports also increased to 27,124 crore in 2021-22 from 12,773 crore in 2020-21"
+   },
+   {
+    "measure": "exports_value",
+    "label": "India's exports of ferro alloys by value",
+    "period": "FY2021",
+    "value": 12773,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "ferroalloys exports also increased to 27,124 crore in 2021-22 from 12,773 crore in 2020-21"
+   },
+   {
+    "measure": "export_share_simn",
+    "label": "Silico manganese share of ferro alloy exports by quantity",
+    "period": "FY2022",
+    "value": 44,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "ferro-silicomanganese (44%), ferrochrome (29%) ferromanganese (25%) and ferrosilicon (1%)",
+    "brackets": "share"
+   },
+   {
+    "measure": "export_share_fecr",
+    "label": "Ferro chrome share of ferro alloy exports by quantity",
+    "period": "FY2022",
+    "value": 29,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "ferro-silicomanganese (44%), ferrochrome (29%) ferromanganese (25%) and ferrosilicon (1%)",
+    "brackets": "share"
+   },
+   {
+    "measure": "export_share_femn",
+    "label": "Ferro manganese share of ferro alloy exports by quantity",
+    "period": "FY2022",
+    "value": 25,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "ferro-silicomanganese (44%), ferrochrome (29%) ferromanganese (25%) and ferrosilicon (1%)",
+    "brackets": "share"
+   },
+   {
+    "measure": "export_share_china",
+    "label": "China's share of India's ferro alloy exports",
+    "period": "FY2022",
+    "value": 12,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "Exports were mainly to China (12%), UAE, Japan & Italy (9% each)",
+    "brackets": "share"
+   },
+   {
+    "measure": "exports_fecr",
+    "label": "India's exports of ferro chrome",
+    "period": "FY2022",
+    "value": 753389,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "All Countries 720539 49939983 753389 76899138"
+   },
+   {
+    "measure": "exports_fecr",
+    "label": "India's exports of ferro chrome",
+    "period": "FY2021",
+    "value": 720539,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "All Countries 720539 49939983 753389 76899138"
+   },
+   {
+    "measure": "exports_fecr_china",
+    "label": "India's exports of ferro chrome to China",
+    "period": "FY2022",
+    "value": 299949,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 19,
+    "quote": "China 362570 24871853 299949 31187711"
+   },
+   {
+    "measure": "exports_femn",
+    "label": "India's exports of ferro manganese",
+    "period": "FY2022",
+    "value": 638850,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 20,
+    "quote": "All Countries 335229 23997006 638850 74044066"
+   },
+   {
+    "measure": "exports_simn",
+    "label": "India's exports of ferro-silico-manganese",
+    "period": "FY2022",
+    "value": 1112950,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 21,
+    "quote": "All Countries 764747 50326047 1112950 113600728"
+   },
+   {
+    "measure": "imports_qty",
+    "label": "India's imports of ferro alloys (IBM)",
+    "period": "FY2022",
+    "value": 608617,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 24,
+    "quote": "Imports of ferroalloys (total) increased by 44% to 6,08,617 tonnes in 2021-22 from 4,21,980 tonnes in the previous year"
+   },
+   {
+    "measure": "imports_qty",
+    "label": "India's imports of ferro alloys (IBM)",
+    "period": "FY2021",
+    "value": 421980,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 24,
+    "quote": "Imports of ferroalloys (total) increased by 44% to 6,08,617 tonnes in 2021-22 from 4,21,980 tonnes in the previous year"
+   },
+   {
+    "measure": "imports_value",
+    "label": "India's imports of ferro alloys by value",
+    "period": "FY2022",
+    "value": 12334,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 24,
+    "quote": "the ferroalloys imports also increased to 12,334 crore in 2021-22"
+   },
+   {
+    "measure": "import_share_feni",
+    "label": "Ferronickel share of ferro alloy imports by quantity",
+    "period": "FY2022",
+    "value": 41,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 24,
+    "quote": "imports of ferronickel accounted for about (41%) followed by Ferrosilicon (35%)",
+    "brackets": "share"
+   },
+   {
+    "measure": "import_share_fesi",
+    "label": "Ferrosilicon share of ferro alloy imports by quantity",
+    "period": "FY2022",
+    "value": 35,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 24,
+    "quote": "imports of ferronickel accounted for about (41%) followed by Ferrosilicon (35%)",
+    "brackets": "share"
+   },
+   {
+    "measure": "import_share_indonesia",
+    "label": "Indonesia's share of India's ferro alloy imports",
+    "period": "FY2022",
+    "value": 36,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 24,
+    "quote": "Imports were mainly from Indonesia (36%), followed by Bhutan 25%)",
+    "brackets": "share"
+   },
+   {
+    "measure": "import_share_bhutan",
+    "label": "Bhutan's share of India's ferro alloy imports",
+    "period": "FY2022",
+    "value": 25,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 24,
+    "quote": "Imports were mainly from Indonesia (36%), followed by Bhutan 25%)",
+    "brackets": "share"
+   },
+   {
+    "measure": "world_china",
+    "label": "China's ferro alloy production",
+    "period": "2021",
+    "value": 36000,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 14,
+    "quote": "The production of ferroalloys in China during 2021 was 36,000 thousand tonnes"
+   },
+   {
+    "measure": "world_south_africa",
+    "label": "South Africa's ferro alloy production",
+    "period": "2021",
+    "value": 3478,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 14,
+    "quote": "production of ferroalloys in South Africa during 2021 was 3,478 thousand tonnes"
+   },
+   {
+    "measure": "world_kazakhstan",
+    "label": "Kazakhstan's ferro chrome production",
+    "period": "2021",
+    "value": 1704,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 14,
+    "quote": "Kazakhstan reported production of 1,704 thousand tonnes of ferrochrome during 2021"
+   },
+   {
+    "measure": "plant_imfa_1",
+    "label": "IMFA: HC ferro chrome / charge chrome plant capacity (listed)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 62500,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 11,
+    "quote": "Indian Metals & Ferro Alloys Ltd, HC ferrochrome/ Cr: 60% 62,500"
+   },
+   {
+    "measure": "plant_imfa_2",
+    "label": "IMFA, Therubali: ferrosilicon capacity (listed)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 61000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 11,
+    "quote": "Indian Metals & Ferro Alloys Ltd, Ferrosilicon Si: 70-75%, 61,000"
+   },
+   {
+    "measure": "plant_imfa_3",
+    "label": "IMFA, Therubali: HC ferro chrome capacity (listed)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 116400,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 11,
+    "quote": "(IMFA), Therubali, Distt Rayagada. HC ferrochrome Cr: 60% 1,16,400"
+   },
+   {
+    "measure": "plant_maithan_vizag",
+    "label": "Maithan Alloys, Visakhapatnam: ferro alloy capacity (listed)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 120000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 7,
+    "quote": "Maithan Alloys Ltd, Ferroalloy NA 1,20,000 (Total)"
+   },
+   {
+    "measure": "plant_maithan_meghalaya",
+    "label": "Maithan Alloys, Ri Bhoi (Meghalaya): ferro manganese capacity (listed)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 28000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 10,
+    "quote": "Maithan Alloys Ltd, Ferromanganese NA 28,000"
+   },
+   {
+    "measure": "plant_maithan_burdwan",
+    "label": "Maithan Alloys, Burdwan: ferro manganese, silico manganese and ferro chrome capacity (listed)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 94600,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 13,
+    "quote": "Maithan Alloys Ltd, Ferromanganese NA 94,600"
+   },
+   {
+    "measure": "plant_facor_alloys",
+    "label": "Facor Alloys, Garividi (Andhra Pradesh): ferro alloy capacity, for all ferro alloys (listed)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 72500,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 6,
+    "quote": "FACOR Alloys Ltd, HC ferromanganese Mn: 70-80%, C:6-8%, 72,500"
+   },
+   {
+    "measure": "plant_indsil",
+    "label": "Indsil Hydro Power & Manganese, Palakkad: silico manganese capacity (listed)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 14400,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 9,
+    "quote": "INDSIL Hydro Power & Silicomanganese Mn: 55% (min.), 14,400"
+   },
+   {
+    "measure": "plant_facor_ibm",
+    "label": "Ferro Alloys Corporation, Randia: HC ferro chrome / charge chrome capacity",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 75000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 10,
+    "quote": "Ferro Alloys Corporation Ltd, HC ferrochrome/ Cr: 60-64%, Si: 3-4%, 75,000"
+   },
+   {
+    "measure": "plant_hira_ibm",
+    "label": "Hira Ferro Alloys, Urla: HC ferro manganese and silico manganese capacity",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 61500,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 7,
+    "quote": "61,500"
+   },
+   {
+    "measure": "plant_sandur_femn",
+    "label": "Sandur Manganese & Iron Ores: HC ferro manganese capacity (listed, outside this sub-industry)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 29100,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 9,
+    "quote": "Sandur Manganese & Iron Ores Ltd, HC ferromanganese NA 29,100"
+   },
+   {
+    "measure": "plant_sandur_simn",
+    "label": "Sandur Manganese & Iron Ores: silico manganese capacity",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 36000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 9,
+    "quote": "Silicomanganese 36,000"
+   },
+   {
+    "measure": "plant_sal",
+    "label": "SAL Steel, Gandhidham: silico manganese capacity (listed, Sponge Iron sub-industry)",
+    "period": "IMYB 2022 (Dec 2023)",
+    "value": 61890,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125740266613ce4a2db19Ferro_alloys_2022.pdf",
+    "page": 8,
+    "quote": "Sal Steel Ltd, Silicomangenese NA 61890"
+   },
+   {
+    "measure": "imports_jpc",
+    "label": "India's imports of ferro alloys (JPC, '000 tonnes)",
+    "period": "FY2022",
+    "value": 600,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 195,
+    "quote": "Ferro-Alloys 600 344 516 606 260"
+   },
+   {
+    "measure": "imports_jpc",
+    "label": "India's imports of ferro alloys (JPC, '000 tonnes)",
+    "period": "FY2023",
+    "value": 344,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 195,
+    "quote": "Ferro-Alloys 600 344 516 606 260"
+   },
+   {
+    "measure": "imports_jpc",
+    "label": "India's imports of ferro alloys (JPC, '000 tonnes)",
+    "period": "FY2024",
+    "value": 516,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 195,
+    "quote": "Ferro-Alloys 600 344 516 606 260"
+   },
+   {
+    "measure": "imports_jpc",
+    "label": "India's imports of ferro alloys (JPC, '000 tonnes)",
+    "period": "FY2025",
+    "value": 606,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 195,
+    "quote": "Ferro-Alloys 600 344 516 606 260"
+   },
+   {
+    "measure": "imports_jpc",
+    "label": "India's imports of ferro alloys (JPC, '000 tonnes)",
+    "period": "Apr-Dec 2025",
+    "value": 260,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 195,
+    "quote": "Ferro-Alloys 600 344 516 606 260"
+   },
+   {
+    "measure": "moil_mn_share",
+    "label": "MOIL share of India's manganese ore production (listed)",
+    "period": "2025-26",
+    "value": 47,
+    "unit": "per cent (around)",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 50,
+    "quote": "is the largest producer of manganese ore in the country with share of around ~ 47% in domestic production"
+   },
+   {
+    "measure": "moil_femn_capacity",
+    "label": "MOIL ferro manganese plant capacity (listed)",
+    "period": "2025-26",
+    "value": 12000,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "A ferro manganese plant having present capacity of 12,000 MTPA is set-up by MOIL"
+   },
+   {
+    "measure": "moil_femn_production",
+    "label": "MOIL ferro manganese production (listed)",
+    "period": "FY2022",
+    "value": 10245,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Ferro Manganese 10245 8660 10163 12000 7541"
+   },
+   {
+    "measure": "moil_femn_production",
+    "label": "MOIL ferro manganese production (listed)",
+    "period": "FY2023",
+    "value": 8660,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Ferro Manganese 10245 8660 10163 12000 7541"
+   },
+   {
+    "measure": "moil_femn_production",
+    "label": "MOIL ferro manganese production (listed)",
+    "period": "FY2024",
+    "value": 10163,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Ferro Manganese 10245 8660 10163 12000 7541"
+   },
+   {
+    "measure": "moil_femn_production",
+    "label": "MOIL ferro manganese production (listed)",
+    "period": "FY2025",
+    "value": 12000,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Ferro Manganese 10245 8660 10163 12000 7541"
+   },
+   {
+    "measure": "moil_femn_production",
+    "label": "MOIL ferro manganese production (listed)",
+    "period": "Apr-Dec 2025",
+    "value": 7541,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Ferro Manganese 10245 8660 10163 12000 7541"
+   },
+   {
+    "measure": "moil_mn_production",
+    "label": "MOIL manganese ore production (listed)",
+    "period": "FY2022",
+    "value": 12.31,
+    "unit": "lakh tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Manganese Ore (Lakh Metric 12.31 13.02 17.56 18.03 14.21"
+   },
+   {
+    "measure": "moil_mn_production",
+    "label": "MOIL manganese ore production (listed)",
+    "period": "FY2023",
+    "value": 13.02,
+    "unit": "lakh tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Manganese Ore (Lakh Metric 12.31 13.02 17.56 18.03 14.21"
+   },
+   {
+    "measure": "moil_mn_production",
+    "label": "MOIL manganese ore production (listed)",
+    "period": "FY2024",
+    "value": 17.56,
+    "unit": "lakh tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Manganese Ore (Lakh Metric 12.31 13.02 17.56 18.03 14.21"
+   },
+   {
+    "measure": "moil_mn_production",
+    "label": "MOIL manganese ore production (listed)",
+    "period": "FY2025",
+    "value": 18.03,
+    "unit": "lakh tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Manganese Ore (Lakh Metric 12.31 13.02 17.56 18.03 14.21"
+   },
+   {
+    "measure": "moil_mn_production",
+    "label": "MOIL manganese ore production (listed)",
+    "period": "Apr-Dec 2025",
+    "value": 14.21,
+    "unit": "lakh tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 51,
+    "quote": "Manganese Ore (Lakh Metric 12.31 13.02 17.56 18.03 14.21"
+   },
+   {
+    "measure": "pli_outlay",
+    "label": "PLI scheme for specialty steel: financial outlay (approved July 2021)",
+    "period": "Jul 2021",
+    "value": 6322,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 7,
+    "quote": "Specialty Steel was approved by the Union Cabinet with a financial outlay of `6,322 crore in July"
+   },
+   {
+    "measure": "pli12_rate_low",
+    "label": "PLI 1.2 incentive rate, low end (launched 4 Nov 2025)",
+    "period": "Nov 2025",
+    "value": 4,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 7,
+    "quote": "Incentive rates range from 4% to 15%"
+   },
+   {
+    "measure": "pli12_rate_high",
+    "label": "PLI 1.2 incentive rate, high end",
+    "period": "Nov 2025",
+    "value": 15,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 7,
+    "quote": "Incentive rates range from 4% to 15%"
+   },
+   {
+    "measure": "pli_committed",
+    "label": "PLI specialty steel: committed investment so far",
+    "period": "2025-26",
+    "value": 43874,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 8,
+    "quote": "So far, the PLI Scheme has attracted a committed investment of `43,874 crore"
+   },
+   {
+    "measure": "qco_suspended",
+    "label": "Standards suspended from the steel Quality Control Order (2025 amendment)",
+    "period": "2025",
+    "value": 55,
+    "unit": "standards",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 8,
+    "quote": "suspended QCO enforcement for 55 standards"
+   },
+   {
+    "measure": "qco_3yr",
+    "label": "Steel QCO standards suspended for three years",
+    "period": "2025",
+    "value": 42,
+    "unit": "standards",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 8,
+    "quote": "42 standards for three years and 13 standards relating to Specialty Steel under PLI 1.2 for one year"
+   },
+   {
+    "measure": "qco_1yr",
+    "label": "Specialty steel QCO standards suspended for one year",
+    "period": "2025",
+    "value": 13,
+    "unit": "standards",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 8,
+    "quote": "42 standards for three years and 13 standards relating to Specialty Steel under PLI 1.2 for one year"
+   },
+   {
+    "measure": "pli12_subcats",
+    "label": "Product sub-categories covered by PLI 1.2",
+    "period": "Nov 2025",
+    "value": 22,
+    "unit": "sub-categories",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 7,
+    "quote": "The scheme covers 22 product sub-categories"
+   },
+   {
+    "measure": "green_units",
+    "label": "Steel units awarded green steel certification under the Taxonomy of Green Steel",
+    "period": "31 Dec 2025",
+    "value": 58,
+    "unit": "units",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 29,
+    "quote": "As on December 31, 2025, 58 steel units have been awarded green steel certification"
+   },
+   {
+    "measure": "green_output",
+    "label": "Green steel production of the certified units",
+    "period": "31 Dec 2025",
+    "value": 9.1,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 29,
+    "quote": "accounting for a consolidated green steel production of 9.1"
+   },
+   {
+    "measure": "jsl_melt",
+    "label": "Jindal Stainless: annual melt capacity it is ramping up to (listed)",
+    "period": "FY2027",
+    "value": 4.2,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "page": 59,
+    "quote": "ramping up its facilities to reach 4.2 million tonnes of annual melt capacity in FY 27"
+   },
+   {
+    "measure": "crude_steel",
+    "label": "India's crude steel production",
+    "period": "Apr-Oct 2026",
+    "value": 99.1,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 1,
+    "quote": "The production of Crude Steel for April-October 2026 is 99.1 million tonnes (Mt) (2.6%"
+   },
+   {
+    "measure": "crude_steel_growth",
+    "label": "Growth in crude steel production on Apr-Oct 2025",
+    "period": "Apr-Oct 2026",
+    "value": 2.6,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 1,
+    "quote": "The production of Crude Steel for April-October 2026 is 99.1 million tonnes (Mt) (2.6%"
+   },
+   {
+    "measure": "steel_consumption",
+    "label": "India's finished steel consumption",
+    "period": "Apr-Oct 2026",
+    "value": 99.3,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 1,
+    "quote": "The consumption of Finished Steel for April-October 2026 is 99.3 million tonnes (Mt) (7.5%"
+   },
+   {
+    "measure": "steel_consumption_growth",
+    "label": "Growth in finished steel consumption",
+    "period": "Apr-Oct 2026",
+    "value": 7.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 1,
+    "quote": "The consumption of Finished Steel for April-October 2026 is 99.3 million tonnes (Mt) (7.5%"
+   },
+   {
+    "measure": "moil_mn_aprOct",
+    "label": "MOIL manganese ore production (listed)",
+    "period": "Apr-Oct 2026",
+    "value": 11.64,
+    "unit": "lakh tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 9,
+    "quote": "Manganese Ore 1.6 1.81 2.04 27.50 12.71 11.04 11.64 5.43 Production"
+   },
+   {
+    "measure": "moil_mn_aprOct_growth",
+    "label": "Growth in MOIL manganese ore production",
+    "period": "Apr-Oct 2026",
+    "value": 5.43,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 9,
+    "quote": "Manganese Ore 1.6 1.81 2.04 27.50 12.71 11.04 11.64 5.43 Production"
+   },
+   {
+    "measure": "moil_mn_oct",
+    "label": "MOIL manganese ore production (listed)",
+    "period": "Oct 2026",
+    "value": 2.04,
+    "unit": "lakh tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 9,
+    "quote": "Manganese Ore 1.6 1.81 2.04 27.50 12.71 11.04 11.64 5.43 Production"
+   },
+   {
+    "measure": "moil_sales_growth",
+    "label": "Growth in MOIL manganese ore sales",
+    "period": "Apr-Oct 2026",
+    "value": 9.65,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 9,
+    "quote": "Manganese Ore 0.89 1.64 0.97 8.99 -40.85 7.98 8.75 9.65 Sales"
+   },
+   {
+    "measure": "coking_coal_sep",
+    "label": "HCC coking coal price, f.o.b. Australia",
+    "period": "Sep 2026",
+    "value": 278,
+    "unit": "US$ a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 5,
+    "quote": "prices reached US$278 per tonne in September 2026"
+   },
+   {
+    "measure": "coking_coal_oct",
+    "label": "HCC coking coal price, f.o.b. Australia",
+    "period": "Oct 2026",
+    "value": 268,
+    "unit": "US$ a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://www.steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20Oct%202026.pdf",
+    "page": 5,
+    "quote": "Prices eased slightly to US$268 per tonne in October 2026"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 13,
+  "companies_100cr_plus": 6,
+  "total_value_cr": 9044,
+  "total_value_text": "9,044",
+  "top5_share_pct": 93.5,
+  "top10_share_pct": 98.8,
+  "median_pe": 9.0,
+  "median_pb": 1.7,
+  "median_roe": 9.7,
+  "median_roce": 9.7,
+  "median_operating_margin": 6.9,
+  "median_sales_cagr": 6.0,
+  "median_profit_cagr": 13.4,
+  "median_return_1y": -19.0,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 4.9,
+  "with_pe_ttm": 3,
+  "rose_1y": 1,
+  "fell_1y": 5,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 5,
+  "pe_stored_differs": [
+   {
+    "symbol": "VISACHROME",
+    "pe_stored": 0.38,
+    "pe_ttm": 0.43,
+    "differs_pct": -11.6
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    1293.7,
+    1339.7,
+    1494.2,
+    1622.7,
+    1661.5
+   ],
+   "net_profit": [
+    -49.6,
+    191.3,
+    1110.9,
+    594.8,
+    203.0
+   ],
+   "revenue_text": [
+    "1,294",
+    "1,340",
+    "1,494",
+    "1,623",
+    "1,662"
+   ],
+   "net_profit_text": [
+    "−50",
+    "191",
+    "1,111",
+    "595",
+    "203"
+   ],
+   "revenue_yoy_pct": 28.4,
+   "revenue_qoq_pct": 2.4,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": -65.9,
+   "op_margin_pct": [
+    11.5,
+    14.9,
+    17.9,
+    22.8,
+    18.7
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "IMFA",
+   "isin": "INE919H01018",
+   "name": "Indian Metals & Ferro Alloys Ltd",
+   "market_cap": 5157.47,
+   "pe": 8.97,
+   "pb": 1.72,
+   "roe": 19.14,
+   "roce": 22.51,
+   "dividend_yield": 1.31,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 8.91,
+   "profit_cagr": 20.5,
+   "operating_margin": 23.31,
+   "return_1y": -31.33,
+   "ret_3m": -23.38,
+   "ret_6m": -33.45,
+   "pct_from_high": 42.93,
+   "sector": "Ferro & Silica Manganese",
+   "market_cap_text": "5,157",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": 574.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.97,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 57.0
+  },
+  {
+   "symbol": "MAITHANALL",
+   "isin": "INE683C01011",
+   "name": "Maithan Alloys Ltd",
+   "market_cap": 2409.41,
+   "pe": 4.91,
+   "pb": 0.53,
+   "roe": 10.77,
+   "roce": 12.81,
+   "dividend_yield": 2.06,
+   "debt_to_equity": 0.14,
+   "sales_cagr": 6.05,
+   "profit_cagr": 13.44,
+   "operating_margin": 25.03,
+   "return_1y": -10.85,
+   "ret_3m": -17.98,
+   "ret_6m": -27.16,
+   "pct_from_high": 31.6,
+   "sector": "Ferro & Silica Manganese",
+   "market_cap_text": "2,409",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": 492.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.89,
+   "pe_stored_vs_ttm_pct": 0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 26.6
+  },
+  {
+   "symbol": "VISACHROME",
+   "isin": "INE286H01012",
+   "name": "Visa Chrome Ltd",
+   "market_cap": 442.18,
+   "pe": 0.38,
+   "pb": null,
+   "roe": null,
+   "roce": -1368.55,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -10.47,
+   "profit_cagr": null,
+   "operating_margin": -3.68,
+   "return_1y": -36.83,
+   "ret_3m": 0.8,
+   "ret_6m": -26.93,
+   "pct_from_high": 46.76,
+   "sector": "Metals & Mining",
+   "market_cap_text": "442",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": 1034.55,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 0.43,
+   "pe_stored_vs_ttm_pct": -11.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 4.9
+  },
+  {
+   "symbol": "544510",
+   "isin": "INE346R01013",
+   "name": "Nilachal Carbo Metalicks Ltd",
+   "market_cap": 225.84,
+   "pe": 30.92,
+   "pb": 2.07,
+   "roe": 9.65,
+   "roce": 13.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 8.88,
+   "return_1y": -14.12,
+   "ret_3m": -27.66,
+   "ret_6m": -2.05,
+   "pct_from_high": 39.07,
+   "sector": "Metals & Mining",
+   "market_cap_text": "226",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "JAINAM",
+   "isin": "INE02KC01010",
+   "name": "Jainam Ferro Alloys (I) Ltd",
+   "market_cap": 222.51,
+   "pe": 28.09,
+   "pb": 1.31,
+   "roe": 4.68,
+   "roce": 6.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 4.21,
+   "profit_cagr": 10.39,
+   "operating_margin": 4.95,
+   "return_1y": -23.95,
+   "ret_3m": -12.04,
+   "ret_6m": -25.62,
+   "pct_from_high": 39.1,
+   "sector": "Metals & Mining",
+   "market_cap_text": "223",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "532362",
+   "isin": "INE099E01016",
+   "name": "Nagpur Power & Industries Ltd",
+   "market_cap": 165.27,
+   "pe": null,
+   "pb": 2.13,
+   "roe": -2.66,
+   "roce": 1.03,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 22.93,
+   "profit_cagr": null,
+   "operating_margin": 1.1,
+   "return_1y": 50.63,
+   "ret_3m": -27.62,
+   "ret_6m": -11.75,
+   "pct_from_high": 41.27,
+   "sector": "Metals & Mining",
+   "market_cap_text": "165",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "SHYAMCENT",
+   "isin": "INE979R01011",
+   "name": "Shyam Century Ferrous Ltd",
+   "market_cap": 94.42,
+   "pe": null,
+   "pb": 0.58,
+   "roe": -3.24,
+   "roce": -4.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -29.39,
+   "profit_cagr": null,
+   "operating_margin": -60.57,
+   "return_1y": -30.33,
+   "ret_3m": -12.85,
+   "ret_6m": -13.36,
+   "pct_from_high": 34.94,
+   "sector": "Ferro & Silica Manganese",
+   "market_cap_text": "94",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": -5.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "OWAIS",
+   "isin": "INE0R8M01017",
+   "name": "Owais Metal & Mineral Processing Ltd",
+   "market_cap": 76.0,
+   "pe": 46.06,
+   "pb": 0.76,
+   "roe": -19.28,
+   "roce": -19.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.21,
+   "sales_cagr": 23.62,
+   "profit_cagr": null,
+   "operating_margin": -3215.54,
+   "return_1y": -84.71,
+   "ret_3m": -45.29,
+   "ret_6m": -63.45,
+   "pct_from_high": 86.07,
+   "sector": "Metals & Mining",
+   "market_cap_text": "76",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "522165",
+   "isin": "INE867D01018",
+   "name": "Indsil Hydro Power & Manganese Ltd",
+   "market_cap": 75.04,
+   "pe": 12.38,
+   "pb": 0.37,
+   "roe": 3.01,
+   "roce": 4.02,
+   "dividend_yield": 2.22,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -26.06,
+   "profit_cagr": 11.59,
+   "operating_margin": 5.5,
+   "return_1y": -38.88,
+   "ret_3m": -32.28,
+   "ret_6m": -36.07,
+   "pct_from_high": 42.44,
+   "sector": "Metals & Mining",
+   "market_cap_text": "75",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": 5.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.65,
+   "pe_stored_vs_ttm_pct": -2.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "513005",
+   "isin": "INE114E01013",
+   "name": "Chrome Silicon Ltd",
+   "market_cap": 64.1,
+   "pe": null,
+   "pb": 6.05,
+   "roe": -78.99,
+   "roce": -7.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.48,
+   "sales_cagr": -52.11,
+   "profit_cagr": -15.19,
+   "operating_margin": -73.93,
+   "return_1y": -8.67,
+   "ret_3m": -3.23,
+   "ret_6m": -1.96,
+   "pct_from_high": 32.24,
+   "sector": "Metals & Mining",
+   "market_cap_text": "64",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": -8.77,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "532656",
+   "isin": "INE828G01013",
+   "name": "Facor Alloys Ltd",
+   "market_cap": 50.45,
+   "pe": 4.18,
+   "pb": 0.44,
+   "roe": 10.6,
+   "roce": 22.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": -60.01,
+   "profit_cagr": 101.3,
+   "operating_margin": -477.72,
+   "return_1y": -8.16,
+   "ret_3m": -8.8,
+   "ret_6m": -21.99,
+   "pct_from_high": 34.52,
+   "sector": "Metals & Mining",
+   "market_cap_text": "50",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": 12.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.17,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "IMPEXFERRO",
+   "isin": "INE691G01015",
+   "name": "Impex Ferro Tech Ltd",
+   "market_cap": 38.34,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 12.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -55.02,
+   "profit_cagr": -23.8,
+   "operating_margin": -641.29,
+   "return_1y": 140.88,
+   "ret_3m": -21.86,
+   "ret_6m": 72.33,
+   "pct_from_high": 32.4,
+   "sector": "Ferro & Silica Manganese",
+   "market_cap_text": "38",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "QVCEL",
+   "isin": "INE0KZF01015",
+   "name": "QVC Exports Ltd",
+   "market_cap": 23.15,
+   "pe": 6.0,
+   "pb": 0.49,
+   "roe": 8.17,
+   "roce": 23.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.35,
+   "sales_cagr": 22.73,
+   "profit_cagr": -58.04,
+   "operating_margin": 2.5,
+   "return_1y": -22.55,
+   "ret_3m": -2.85,
+   "ret_6m": -8.47,
+   "pct_from_high": 29.35,
+   "sector": "Metals & Mining",
+   "market_cap_text": "23",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Ferro & Silica Manganese",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "IMFA",
+   "name": "Indian Metals & Ferro Alloys Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    718.6,
+    702.8,
+    763.3,
+    960.5,
+    968.2
+   ],
+   "operating_profit": [
+    138.3,
+    164.3,
+    159.1,
+    281.3,
+    234.9
+   ],
+   "net_profit": [
+    97.5,
+    131.5,
+    103.2,
+    192.3,
+    147.7
+   ],
+   "other_income": [
+    15.8,
+    21.7,
+    5.9,
+    12.9,
+    5.4
+   ],
+   "total_income": [
+    734.5,
+    724.6,
+    769.2,
+    973.4,
+    973.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.7,
+   "revenue_qoq_pct": 0.8,
+   "net_profit_yoy_pct": 51.5,
+   "op_margin_pct": [
+    19.2,
+    23.4,
+    20.8,
+    29.3,
+    24.3
+   ],
+   "revenue_text": [
+    "719",
+    "703",
+    "763",
+    "960",
+    "968"
+   ],
+   "net_profit_text": [
+    "97",
+    "131",
+    "103",
+    "192",
+    "148"
+   ],
+   "other_income_text": [
+    "16",
+    "22",
+    "6",
+    "13",
+    "5"
+   ],
+   "total_income_text": [
+    "734",
+    "725",
+    "769",
+    "973",
+    "974"
+   ],
+   "total_income_yoy_pct": 32.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2603,
+    2676,
+    2780,
+    2565,
+    2826
+   ],
+   "net_profit_yearly": [
+    507,
+    226,
+    395,
+    379,
+    424
+   ],
+   "operating_profit_yearly": [
+    810,
+    488,
+    587,
+    530,
+    587
+   ],
+   "op_margin_yearly_pct": [
+    31.1,
+    18.3,
+    21.1,
+    20.7,
+    20.8
+   ],
+   "revenue_cagr_4y_pct": 2.1,
+   "ttm_net_profit": 574.72,
+   "pe_ttm": 8.97
+  },
+  {
+   "symbol": "MAITHANALL",
+   "name": "Maithan Alloys Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    490.8,
+    490.3,
+    559.2,
+    539.5,
+    556.8
+   ],
+   "operating_profit": [
+    32.1,
+    55.4,
+    106.3,
+    90.8,
+    86.8
+   ],
+   "net_profit": [
+    -121.0,
+    88.9,
+    -70.4,
+    393.0,
+    81.1
+   ],
+   "other_income": [
+    -153.5,
+    75.5,
+    -159.0,
+    417.2,
+    -39.8
+   ],
+   "total_income": [
+    337.4,
+    565.8,
+    400.2,
+    956.7,
+    517.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.4,
+   "revenue_qoq_pct": 3.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    6.5,
+    11.3,
+    19.0,
+    16.8,
+    15.6
+   ],
+   "revenue_text": [
+    "491",
+    "490",
+    "559",
+    "540",
+    "557"
+   ],
+   "net_profit_text": [
+    "−121",
+    "89",
+    "−70",
+    "393",
+    "81"
+   ],
+   "other_income_text": [
+    "−153",
+    "76",
+    "−159",
+    "417",
+    "−40"
+   ],
+   "total_income_text": [
+    "337",
+    "566",
+    "400",
+    "957",
+    "517"
+   ],
+   "total_income_yoy_pct": 53.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2992,
+    2885,
+    1729,
+    1806,
+    2173
+   ],
+   "net_profit_yearly": [
+    818,
+    499,
+    349,
+    630,
+    434
+   ],
+   "operating_profit_yearly": [
+    1068,
+    586,
+    114,
+    177,
+    259
+   ],
+   "op_margin_yearly_pct": [
+    35.7,
+    20.3,
+    6.6,
+    9.8,
+    11.9
+   ],
+   "revenue_cagr_4y_pct": -7.7,
+   "ttm_net_profit": 492.56,
+   "pe_ttm": 4.89
+  },
+  {
+   "symbol": "VISACHROME",
+   "name": "Visa Chrome Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    75.8,
+    145.0,
+    171.0,
+    120.4,
+    135.4
+   ],
+   "operating_profit": [
+    -8.6,
+    -0.9,
+    6.5,
+    5.1,
+    -6.6
+   ],
+   "net_profit": [
+    -20.2,
+    -16.5,
+    1082.6,
+    -9.6,
+    -21.9
+   ],
+   "other_income": [
+    3.2,
+    0.2,
+    1.0,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    79.1,
+    145.1,
+    172.0,
+    120.5,
+    135.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 78.5,
+   "revenue_qoq_pct": 12.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -11.3,
+    -0.6,
+    3.8,
+    4.2,
+    -4.8
+   ],
+   "revenue_text": [
+    "76",
+    "145",
+    "171",
+    "120",
+    "135"
+   ],
+   "net_profit_text": [
+    "−20",
+    "−17",
+    "1,083",
+    "−10",
+    "−22"
+   ],
+   "other_income_text": [
+    "3",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "79",
+    "145",
+    "172",
+    "120",
+    "136"
+   ],
+   "total_income_yoy_pct": 71.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1118,
+    657,
+    670,
+    566,
+    562
+   ],
+   "net_profit_yearly": [
+    -87,
+    1660,
+    -72,
+    -517,
+    1050
+   ],
+   "operating_profit_yearly": [
+    18,
+    9,
+    5,
+    31,
+    14
+   ],
+   "op_margin_yearly_pct": [
+    1.6,
+    1.3,
+    0.8,
+    5.5,
+    2.4
+   ],
+   "revenue_cagr_4y_pct": -15.8,
+   "ttm_net_profit": 1034.55,
+   "pe_ttm": 0.43
+  },
+  {
+   "symbol": "544510",
+   "name": "Nilachal Carbo Metalicks Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "JAINAM",
+   "name": "Jainam Ferro Alloys (I) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2023",
+    "Mar 2024",
+    "Sep 2024"
+   ],
+   "revenue": [
+    99.3,
+    90.6,
+    114.5
+   ],
+   "operating_profit": [
+    6.0,
+    -0.7,
+    11.5
+   ],
+   "net_profit": [
+    5.3,
+    0.0,
+    8.0
+   ],
+   "other_income": [
+    2.7,
+    2.6,
+    2.3
+   ],
+   "total_income": [
+    102.0,
+    93.2,
+    116.8
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    190,
+    222,
+    206
+   ],
+   "net_profit_yearly": [
+    5,
+    10,
+    7
+   ],
+   "operating_profit_yearly": [
+    5,
+    14,
+    9
+   ],
+   "op_margin_yearly_pct": [
+    2.8,
+    6.5,
+    4.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532362",
+   "name": "Nagpur Power & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SHYAMCENT",
+   "name": "Shyam Century Ferrous Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7.2,
+    0.8,
+    0.1,
+    0.3,
+    0.4
+   ],
+   "operating_profit": [
+    -1.1,
+    -9.8,
+    -1.0,
+    -2.4,
+    -1.3
+   ],
+   "net_profit": [
+    0.8,
+    -6.1,
+    0.2,
+    -0.8,
+    1.5
+   ],
+   "other_income": [
+    3.0,
+    1.8,
+    1.6,
+    2.5,
+    4.1
+   ],
+   "total_income": [
+    10.2,
+    2.6,
+    1.8,
+    2.8,
+    4.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -94.9,
+   "revenue_qoq_pct": 12.1,
+   "net_profit_yoy_pct": 92.5,
+   "op_margin_pct": [
+    -14.5,
+    -1161.9,
+    -700.0,
+    -733.3,
+    -345.9
+   ],
+   "revenue_text": [
+    "7",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "1",
+    "−6",
+    "0",
+    "−1",
+    "2"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "2",
+    "2",
+    "4"
+   ],
+   "total_income_text": [
+    "10",
+    "3",
+    "2",
+    "3",
+    "4"
+   ],
+   "total_income_yoy_pct": -56.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    207,
+    181,
+    138,
+    113,
+    22
+   ],
+   "net_profit_yearly": [
+    57,
+    27,
+    1,
+    -9,
+    -9
+   ],
+   "operating_profit_yearly": [
+    74,
+    33,
+    -4,
+    -13,
+    -17
+   ],
+   "op_margin_yearly_pct": [
+    35.7,
+    18.3,
+    -2.6,
+    -11.1,
+    -73.8
+   ],
+   "revenue_cagr_4y_pct": -42.7,
+   "ttm_net_profit": -5.21,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "OWAIS",
+   "name": "Owais Metal & Mineral Processing Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "522165",
+   "name": "Indsil Hydro Power & Manganese Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2024",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    30.1,
+    36.3,
+    37.8,
+    39.6,
+    37.0
+   ],
+   "operating_profit": [
+    -0.4,
+    3.8,
+    1.1,
+    5.2,
+    -1.8
+   ],
+   "net_profit": [
+    -1.1,
+    3.9,
+    1.1,
+    5.0,
+    -4.1
+   ],
+   "other_income": [
+    4.1,
+    0.7,
+    1.2,
+    0.8,
+    0.6
+   ],
+   "total_income": [
+    34.2,
+    37.0,
+    39.0,
+    40.4,
+    37.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Mar 2024, Dec 2025, Mar 2026, Jun 2026, Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": -6.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1.3,
+    10.4,
+    2.9,
+    13.2,
+    -4.9
+   ],
+   "revenue_text": [
+    "30",
+    "36",
+    "38",
+    "40",
+    "37"
+   ],
+   "net_profit_text": [
+    "−1",
+    "4",
+    "1",
+    "5",
+    "−4"
+   ],
+   "other_income_text": [
+    "4",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "34",
+    "37",
+    "39",
+    "40",
+    "38"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY20",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    518,
+    208,
+    177,
+    117,
+    152
+   ],
+   "net_profit_yearly": [
+    -42,
+    96,
+    -9,
+    -10,
+    15
+   ],
+   "operating_profit_yearly": [
+    -11,
+    34,
+    17,
+    -2,
+    15
+   ],
+   "op_margin_yearly_pct": [
+    -2.1,
+    16.3,
+    9.6,
+    -1.3,
+    10.0
+   ],
+   "revenue_cagr_4y_pct": -26.4,
+   "ttm_net_profit": 5.93,
+   "pe_ttm": 12.65
+  },
+  {
+   "symbol": "513005",
+   "name": "Chrome Silicon Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.3,
+    0.5,
+    0.5,
+    1.7,
+    0.2
+   ],
+   "operating_profit": [
+    -5.5,
+    -5.2,
+    -1.1,
+    -4.3,
+    -0.3
+   ],
+   "net_profit": [
+    -3.0,
+    -2.1,
+    -2.6,
+    -2.2,
+    -1.9
+   ],
+   "other_income": [
+    4.2,
+    4.8,
+    0.5,
+    3.9,
+    0.2
+   ],
+   "total_income": [
+    4.5,
+    5.3,
+    0.5,
+    5.6,
+    0.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -17.2,
+   "revenue_qoq_pct": -86.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1903.4,
+    -966.7,
+    -248.9,
+    -248.9,
+    -137.5
+   ],
+   "revenue_text": [
+    "0",
+    "1",
+    "0",
+    "2",
+    "0"
+   ],
+   "net_profit_text": [
+    "−3",
+    "−2",
+    "−3",
+    "−2",
+    "−2"
+   ],
+   "other_income_text": [
+    "4",
+    "5",
+    "0",
+    "4",
+    "0"
+   ],
+   "total_income_text": [
+    "5",
+    "5",
+    "0",
+    "6",
+    "0"
+   ],
+   "total_income_yoy_pct": -90.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    92,
+    176,
+    90,
+    73,
+    1
+   ],
+   "net_profit_yearly": [
+    0,
+    3,
+    -5,
+    -88,
+    -10
+   ],
+   "operating_profit_yearly": [
+    2,
+    1,
+    -15,
+    -82,
+    -12
+   ],
+   "op_margin_yearly_pct": [
+    2.3,
+    0.6,
+    -16.5,
+    -111.8,
+    -1153.3
+   ],
+   "revenue_cagr_4y_pct": -67.2,
+   "ttm_net_profit": -8.77,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532656",
+   "name": "Facor Alloys Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.0,
+    0.3,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "operating_profit": [
+    -6.0,
+    -3.9,
+    -2.1,
+    -1.2,
+    -2.0
+   ],
+   "net_profit": [
+    -3.7,
+    -4.4,
+    -2.1,
+    22.1,
+    -3.5
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.3,
+    0.2
+   ],
+   "total_income": [
+    1.1,
+    0.3,
+    0.3,
+    0.6,
+    0.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -47.1,
+   "revenue_qoq_pct": 86.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -584.3,
+    -1455.6,
+    -1653.8,
+    -410.3,
+    -370.4
+   ],
+   "revenue_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "net_profit_text": [
+    "−4",
+    "−4",
+    "−2",
+    "22",
+    "−3"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "0",
+    "0",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": -35.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    257,
+    321,
+    154,
+    0,
+    1
+   ],
+   "net_profit_yearly": [
+    17,
+    8,
+    -20,
+    -50,
+    -15
+   ],
+   "operating_profit_yearly": [
+    4,
+    1,
+    -23,
+    -12,
+    -18
+   ],
+   "op_margin_yearly_pct": [
+    1.7,
+    0.2,
+    -14.7,
+    -7335.3,
+    -1204.8
+   ],
+   "revenue_cagr_4y_pct": -72.5,
+   "ttm_net_profit": 12.1,
+   "pe_ttm": 4.17
+  },
+  {
+   "symbol": "IMPEXFERRO",
+   "name": "Impex Ferro Tech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2023",
+    "Mar 2024",
+    "Jun 2024",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    0.6,
+    24.5,
+    0.2,
+    1.0,
+    0.0
+   ],
+   "operating_profit": [
+    -2.0,
+    -30.2,
+    0.1,
+    -0.2,
+    -0.1
+   ],
+   "net_profit": [
+    -3.5,
+    -20.5,
+    -1.6,
+    -0.9,
+    -1.8
+   ],
+   "other_income": [
+    0.0,
+    11.3,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "total_income": [
+    0.6,
+    35.8,
+    0.2,
+    1.0,
+    0.0
+   ],
+   "latest_quarter": "Jun 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Dec 2023, Mar 2024, Jun 2024, Mar 2026, Jun 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": -99.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -360.0,
+    -123.3,
+    38.1,
+    -18.2,
+    -1500.0
+   ],
+   "revenue_text": [
+    "1",
+    "24",
+    "0",
+    "1",
+    "0"
+   ],
+   "net_profit_text": [
+    "−4",
+    "−20",
+    "−2",
+    "−1",
+    "−2"
+   ],
+   "other_income_text": [
+    "0",
+    "11",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "36",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1
+   ],
+   "net_profit_yearly": [
+    -6
+   ],
+   "operating_profit_yearly": [
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -67.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "QVCEL",
+   "name": "QVC Exports Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    359,
+    440
+   ],
+   "net_profit_yearly": [
+    8,
+    3
+   ],
+   "operating_profit_yearly": [
+    10,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    2.7,
+    1.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "13 listed companies; FinLit covers 2, worth ₹0.08 lakh Cr. IMFA's profit rose 51% in Jul–Sep 2026 on 17.5% higher ferro chrome volumes; Maithan returned to profit after a year-ago loss. The median stock trades at 7.1× earnings and is down 21% in a year.",
+     "text": "Companies 13 2 with full data Total market value ₹7,715 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +51.5% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 7.1× Companies with a profit Median 1-year move −21.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "IMFA's profit rose 51% as ferro chrome volumes rose 17.5%; Maithan earned ₹84 Cr after a loss a year earlier.",
+     "text": "4 Nov IMFA : revenue ₹968 Cr (+34.7%); profit ₹149 Cr (+50.6%); ferro chrome sold 81,998 tonnes against 69,765. 5 Nov Maithan Alloys : revenue ₹557 Cr (+13.4%); profit ₹84 Cr after a loss a year earlier, but far below ₹393 Cr in Apr–Jun. 20 Nov Steel output rose 7.3% in October 2026. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of ferro alloys i : ferro chrome for stainless steel and manganese alloys for ordinary steel.",
+     "text": "IMFA is India's largest integrated ferro chrome maker, with its own chrome ore mines and power plant in Odisha; most output is exported to stainless steelmakers. Maithan Alloys makes ferro manganese, silico manganese and ferro silicon, and also holds large financial investments. Both depend on steel demand and cheap power, since smelting uses a lot of electricity. Who does what Company What it does Indian Metals & Ferro Alloys Ferro chrome Maithan Alloys Manganese and silicon alloys"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Two companies make up this group. IMFA makes ferro chrome for stainless steel; Maithan makes manganese alloys for ordinary steel.",
+     "text": "By what they make Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Ferro chrome Indian Metals & Ferro Alloys ₹0.05 lakh Cr +34.7% ₹148 Cr +51.5% Manganese and silicon alloys Maithan Alloys ₹0.02 lakh Cr +13.5% ₹81 Cr – Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Ferro alloy makers, Jul–Sep 2026, as reported Company Revenue Profit What drove it Reported IMFA ₹968 Cr, +34.7% ₹149 Cr, +50.6% Ferro chrome volume +17.5% 4 Nov Maithan Alloys ₹557 Cr, +13.4% ₹84 Cr, from a loss Investment results swing profit 5 Nov Sources: company results, Nov 2026, on NSE ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Steel output rose 7.3% in October 2026; IMFA sold 17.5% more ferro chrome in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Steel output +7.3% Oct 2026 Manganese alloy demand IMFA ferro chrome sold 81,998 tonnes (+17.5%) Jul–Sep 2026 Stainless demand IMFA revenue ₹968 Cr (+34.7%) Jul–Sep 2026 Volumes and prices Maithan revenue ₹557 Cr (+13.4%) Jul–Sep 2026 Manganese alloys Capital goods output (IIP) +22.5% Oct 2026 Steel users Sources: Office of the Economic Adviser (AIR) ; MoSPI ; company results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Ferro alloy i makers earn the gap between alloy prices and ore, coke and power costs; owning mines and a power plant keeps costs low.",
+     "text": "Alloy prices. Set globally, often by Chinese and South African supply. Ore. Chrome or manganese ore; IMFA mines its own. Power. Smelting uses huge amounts of electricity. Exports. Much of India's ferro chrome is sold abroad."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a ferro alloy company",
+     "lead": "Read volumes, price per tonne, power cost and ore security first; for Maithan, separate investment gains.",
+     "text": "Check What it tells you Volumes Demand Price per tonne Global market Power cost Main expense Ore security Captive mines Other income Investment gains Median P/E here is 7.1×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 2 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 36.5% below its high and moved −24.4% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 0 of 2 11 Dec 2026 Within 10% of 52-week high 0 of 2 11 Dec 2026 Median from 52-week high −36.5% Latest price Median 3-month move −24.4% Weekly closes Value-weighted 3 months −24.4% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is IMFA's growth from volume or price? Volumes rose 17.5% and revenue 34.7%, so prices also helped.",
+     "text": "Supporting Pressuring Volumes +17.5% Global prices can fall Captive ore and power Expansion execution Steel output +7.3% Chinese supply What would answer it: ferro chrome prices and volumes in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 26.1% and net profit rose 51.5%. Profit grew at 1 of 2; the median company's sales grew 24.1%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +26.1% ₹1,525 Cr combined Net profit +51.5% ₹148 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Indian Metals & Ferro Alloys ₹968 Cr +34.7% – 24.3% ₹148 Cr +51.5% Maithan Alloys ₹557 Cr +13.4% – 15.6% ₹81 Cr From a loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 13 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. Maithan Alloys lost money in Jul–Sep 2025, and FinLit does not store year-ago losses, so it shows no profit change for Maithan."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Indian Metals & Ferro Alloys is the largest at ₹5,314 Cr, 69% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Indian Metals & Ferro Alloys Ferro chrome 5,314 9.2× 19.1% +34.7% −28.5% Maithan Alloys Manganese and silicon alloys 2,401 4.9× 10.8% +13.4% −13.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 13 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 2.2% (−0.78 pts in a year) and domestic institutions 0.6% (+0.41 pts); promoters hold 63.8%.",
+     "text": "Foreign institutions 2.2% −0.78 pts in a year Domestic institutions 0.6% +0.41 pts in a year Promoters 63.8% 0.00 pts in a year Over the year, cut most at Indian Metals & Ferro Alloys (−0.81 pts); domestic institutions added most at Indian Metals & Ferro Alloys (+0.62 pts). Company Promoter Change Foreign Change Domestic Change Indian Metals & Ferro Alloys 58.69% 0.00 pts 2.88% −0.81 pts 0.84% +0.62 pts Maithan Alloys 74.96% 0.00 pts 0.70% −0.71 pts 0.00% −0.07 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Mining leases, power tariffs and steel demand shape ferro alloy makers.",
+     "text": "Rule What it does Source Mining Chrome and manganese ore leases. Ministry of Mines Steel policy Steel demand and policy. Ministry of Steel Industrial output Core industries. Office of the Economic Adviser (AIR) Trade Exports and duties. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Falling alloy prices, power costs and weak steel demand would show first.",
+     "text": "Risk The number that would show it early Alloy prices Revenue Power costs Margins Steel demand Volumes Investment swings Maithan profit"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 13 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did IMFA do in Jul–Sep 2026? Revenue +34.7% to ₹968 Cr; profit +50.6% to ₹149 Cr. Why does Maithan's profit swing so much? It holds large financial investments, whose gains and losses move its profit. What are ferro alloys? Iron mixed with chrome, manganese or silicon, used to make steel."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser (AIR) : core industries, October 2026 Ministry of Mines IMFA and Maithan Alloys results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +26.1%, profit +51.5%. Source: FinLit. IMFA. Profit +50.6%. Source: IMFA. Volumes. Ferro chrome +17.5%. Source: IMFA. Steel. Output +7.3% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 7.1×; median one-year return −21.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +26.1%, net profit +51.5% on a year earlier, across 2 companies.",
+     "text": "Revenue ₹1,525 Cr +26.1% YoY Net profit ₹148 Cr +51.5% YoY Profit grew at 1 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 FinLit quarterly results data. Figures cover 2 companies of the 13 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 10.8% to 19.1%, median 15.0%; median P/E 7.1×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Indian Metals & Ferro Alloys 5,314 9.2× 1.77× 7.0× 19.1% 22.5% 0.40 20.8% 8.9% −28.5% Maithan Alloys 2,401 4.9× 0.53× 4.1× 10.8% 12.8% 0.14 11.9% 6.0% −13.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 13 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹4,999 Cr of annual revenue. Indian Metals & Ferro Alloys sells the most (57%).",
+     "text": "IMFA competes with Tata Steel's ferro alloys unit and South African, Kazakh and Chinese producers; Maithan with other manganese alloy makers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Indian Metals & Ferro Alloys 2,826 56.5% 424 15.0% 22.5% 8.9% Maithan Alloys 2,173 43.5% 434 20.0% 12.8% 6.0% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 13 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 2 companies with a figure hold more cash than debt; median debt is 0.27× equity. Most stretched: Indian Metals & Ferro Alloys, with net debt 1.5× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Indian Metals & Ferro Alloys 0.40× 1.5× 22.5% 19.1% Maithan Alloys 0.14× 0.7× 12.8% 10.8% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 13 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "IMFA's profit rose 51%: steel demand, alloy prices, power costs and ore drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Stainless steel Ferro chrome Volumes +17.5% Steel Manganese alloys +7.3% output Power Captive plants Costs Ore Mines Security"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "IMFA approved new spending on chrome ore mining and low-carbon ferro chrome; neither company gave numeric guidance.",
+     "text": "Company What management said When IMFA New capex approved for chrome ore mining and low-carbon ferro chrome; greenfield ferro chrome plant at Kalinganagar cleared to operate in July 2026. Results call, Nov 2026 Maithan Alloys No numeric guidance. Results, 5 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 7.1×, median P/B 1.15×, median EV/EBITDA 5.5×. Lowest P/B: Maithan Alloys (0.53×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Indian Metals & Ferro Alloys 9.2× 1.77× 7.0× 1.27% Maithan Alloys 4.9× 0.53× 4.1× 2.06% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 2.2% (−0.78 pts in a year) and domestic institutions 0.6% (+0.41 pts); promoters hold 63.8%.",
+     "text": "Over the year, cut most at Indian Metals & Ferro Alloys (−0.81 pts); domestic institutions added most at Indian Metals & Ferro Alloys (+0.62 pts). Company Promoter Change Foreign Change Domestic Change Indian Metals & Ferro Alloys 58.69% 0.00 pts 2.88% −0.81 pts 0.84% +0.62 pts Maithan Alloys 74.96% 0.00 pts 0.70% −0.71 pts 0.00% −0.07 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Indian Metals & Ferro Alloys holds 69% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Indian Metals & Ferro Alloys 5,314 68.9% ₹2,826 Cr Maithan Alloys 2,401 31.1% ₹2,173 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 13 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −24.4%; over a year −21.2%, against −23.9% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Indian Metals & Ferro Alloys −11.7% −24.4% −28.5% −41.2% Maithan Alloys −0.5% −24.4% −13.9% −31.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Indian Metals & Ferro Alloys ₹5,314 Cr Ferro chrome Jul–Sep 2026: revenue ₹968 Cr ( +34.7% ), operating profit ₹235 Cr (–), net profit ₹148 Cr ( +51.5% ). P/E 9.2×, ROE 19.1%, debt/equity 0.40, 1 year −28.5% . Open the company report Maithan Alloys ₹2,401 Cr Manganese and silicon alloys Jul–Sep 2026: revenue ₹557 Cr ( +13.4% ), operating profit ₹87 Cr (–), net profit ₹81 Cr. P/E 4.9×, ROE 10.8%, debt/equity 0.14, 1 year −13.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Falling alloy prices, power costs and weak steel demand would show first.",
+     "text": "Risk Most exposed Why Alloy prices Companies here Revenue Power costs Companies here Margins Steel demand Companies here Volumes Investment swings Companies here Maithan profit"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand follows steel; profits depend on prices and power.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Ferro chrome Stainless steel Global prices Volumes Manganese alloys Steel Ore costs Margins Low-carbon alloys Green steel New Premium Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries for November around 21 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 21 Dec 2026 Core industries for November · Office of the Economic Adviser Steel, cement. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did IMFA do in Jul–Sep 2026? Revenue +34.7% to ₹968 Cr; profit +50.6% to ₹149 Cr. Why does Maithan's profit swing so much? It holds large financial investments, whose gains and losses move its profit. What are ferro alloys? Iron mixed with chrome, manganese or silicon, used to make steel."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Ferro alloys Iron mixed with chrome, manganese or silicon; steelmakers add them to make steel stronger or stainless."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 13 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser (AIR) : core industries, October 2026 Ministry of Mines IMFA and Maithan Alloys results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

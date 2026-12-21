@@ -43,10 +43,20 @@ Every family not built is recorded every run with its reason (`unlisted_source`,
   10 a host a run, conditional requests where the source allows them; no outside AI model.
 - No member data.
 
+## Where the unlisted companies show (part 4, task #806)
+
+| Where | How |
+|---|---|
+| Public routes | `/api/unlisted/search?q=`, `/api/unlisted/company/<key>`, `/api/unlisted/industry/<doc_id>` (the companies and the industry's official totals, for the fact builder) and `/api/unlisted/coverage`; the same answer for everyone, `public, max-age=600`; every answer says an unlisted company has no share price, so no market value, P/E, P/B or return |
+| FinLit AI | the tool `get_unlisted_company` (docs/ASK-AI.md "Unlisted companies"): names the company as unlisted, gives each figure with its period and source, carries the rule that forbids a price-based figure or an estimate |
+| The Learn search | `/api/learn/search` lists matching unlisted companies after the listed ones, each opening its industry document, its line starting "Unlisted (<ownership>)" (the hub tags it Company, like a listed one) |
+| The Global Desk's entity names | the `world-entities` job adds each unlisted company as `unl:<key>` (kind company; never `co:`, so nothing treats it as a stock), with its names of two words or more only ("Kia India", never "Kia"; "Toyota Kirloskar Motor", never "Toyota"); a name a listed company or the curated file gives keeps its owner |
+| The scorecard | Console > FinLit AI > Scorecard, the Coverage row: two lines (companies, documents, companies with figures, current figures and the newest period; the source families read and not built) and `numbers.unlisted` |
+| A8's coverage table | reads `/api/unlisted/coverage` (or `store.coverage`) when it is built (step A8) |
+
 ## Next (each its own task linked to #790)
 
 1. More readers: listed-debt results (through the relay), the Life Insurance Council, rating rationales, annual reports; the full RHP's
    restated tables when a company is close to listing.
-2. FinLit AI's search and entity names, the Learn search and the industry pages include the unlisted companies (an answer names one as unlisted,
-   with source and period; never a market value, P/E, P/B or return); A8's coverage table and the scorecard count them (`store.coverage`); the
-   deep report fact builder reads `figures_for_doc` with the per-industry file as its fallback.
+2. The deep report fact builder (A12a / C1) reads `/api/unlisted/industry/<doc_id>` or `figures_for_doc`, with the per-industry file as its
+   fallback; the industry pages show the unlisted players; A8's coverage table reads `/api/unlisted/coverage`.
