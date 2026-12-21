@@ -23,7 +23,7 @@ from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
 from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, Weight, calibrate
-from .schedule import fmt_ist, ist, shift_start
+from .schedule import fmt_ist, ist, market_open, shift_start
 
 log = logging.getLogger("finlit.jobs")
 TERM_GRACE_S = 20.0
@@ -66,6 +66,9 @@ STARVE_GRACE_H = 3.0
 # success, or since it was first seen) takes the run-alone turn itself and is not asked to give way to a run-alone or late job until it has
 # run. A deploy's drain still stops it (it is resumable and continues after the move).
 NO_PROMISE_DUE_H = 48.0
+# 21 Dec 2026 (for #881; D16 and the coordinator): inside market hours (schedule.market_open: weekdays 09:15 to 15:30 IST) what members see live,
+# scores-live first of all, never waits on a long job with no promise. There an overdue job (above) still steps aside for a run-alone job, does not
+# take the run-alone turn itself and gives way to a late job, as before; it keeps its starved place, so it takes the next turn once that job has run.
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -315,7 +318,7 @@ class Supervisor:
             for name in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]:
                 if name != job.name and self.jobs[name].group == job.group:
                     return f"waiting for {name} (one {job.group} job at a time)"
-        overdue = self.no_promise_overdue(job, plan.states.get(job.name), now) is not None      # task #899: it has given way for days
+        overdue = self.no_promise_overdue(job, plan.states.get(job.name), now) is not None and not market_open(now)   # #899; never in market hours
         late = self._late_memory_wait(plan, now) if yields_to_move(job) and not overdue else None
         if late:
             # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
@@ -496,7 +499,7 @@ class Supervisor:
             plan.yield_for = alone.name
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) 
-                               and not self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) for r in live):
+                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)) for r in live):
             return []
         return live
 
@@ -635,6 +638,18 @@ class Supervisor:
         if self.weight_mb(job) > free_mb - reserved["mb"]:
             return f" (this job needs about {self.weight_mb(job)} MB, {max(0, int(free_mb - reserved['mb']))} MB free)"
         return ""
+
+    def alone_names(self) -> List[str]:
+        """The jobs that run alone now (for the deploy gate, #881): a running job heavier than the most this container has had free with no job running,
+        and the job whose run-alone wait has begun (it starts within ALONE_SETTLE_S). Empty before the first idle reading."""
+        most = self.idle_max_mb()
+        if most is None:
+            return []
+        names = [r.job.name for r in self.running.values() if self.weight_mb(r.job) > most]
+        claim = self._alone_claim
+        if claim and claim not in self.running and claim in self._alone_since and claim not in names:
+            names.append(claim)
+        return sorted(names)
 
     def outstanding_mb(self) -> int:
         """Memory the running jobs are still expected to take: for each, its effective weight minus the peak it has reached so far (never below 0)."""
@@ -1042,7 +1057,8 @@ class Supervisor:
             await self.signals.heartbeat(now, {"pid": __import__("os").getpid(), "ticks": self.ticks, "running": sorted(self.running), "startedAt": self.started_at.timestamp(),
                                                "dbOk": self.db_ok, "lastError": self.last_error, "version": _version(),
                                                "runningSince": {n: r.started.timestamp() for n, r in self.running.items()},
-                                               "capacityMb": _capacity_mb()})   # this container's memory limit: the status page judges "can never start here" by it
+                                               "capacityMb": _capacity_mb(),   # this container's memory limit: the status page judges "can never start here" by it
+                                               "alone": self.alone_names()})   # for #881: the deploy gate waits for these as for a long job
         except Exception:   # nosec B110 - the heartbeat is best effort; the loop goes on
             pass
         if self.every_cycle is not None and (self._cycle_task is None or self._cycle_task.done()):

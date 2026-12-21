@@ -13,6 +13,7 @@ from test_jobs_fair_turn import TURN_S, _late_world, world
 from test_jobs_supervisor import NOON, audit, light, make, settle
 
 IDLE = 350          # the live memoryGate.idleFreeMb at 22:21 UTC on 20 Dec
+NIGHT = NOON + timedelta(hours=12)    # 00:00 IST, outside market hours (the 48-hour rule gives way inside them, for #881)
 
 
 def shadow(**kw):
@@ -21,9 +22,9 @@ def shadow(**kw):
     return audit("data-shadow", 89, interval_min=10, sla=Sla("none"), resumable=True, max_runtime_min=55, **kw)
 
 
-async def _not_done_since(sup, hours, name="data-shadow"):
-    at = NOON - timedelta(hours=hours)
-    await sup.state.save(JobState(job=name, first_seen_at=NOON - timedelta(days=10), last_attempt_at=at, last_success_at=at))
+async def _not_done_since(sup, hours, name="data-shadow", now=NIGHT):
+    at = now - timedelta(hours=hours)
+    await sup.state.save(JobState(job=name, first_seen_at=now - timedelta(days=10), last_attempt_at=at, last_success_at=at))
 
 
 # the gate's free memory on the live host, a minute apart: it swings with the website's own use (MemAvailable less the host reserve)
@@ -51,7 +52,7 @@ async def test_a_no_promise_job_overdue_for_days_completes_a_run_among_the_late_
     """Fails on the old rules: data-shadow started once, was stopped for the next run-alone world job, and (its last attempt now recent, no
     longer starved) waited behind the world jobs for the rest of the night without completing."""
     worlds = ["world-cluster", "world-tag", "world-news", "world-gdelt"]
-    sup, clock = make([world(n, 21 + i) for i, n in enumerate(worlds)] + [shadow()], free=IDLE)
+    sup, clock = make([world(n, 21 + i) for i, n in enumerate(worlds)] + [shadow()], free=IDLE, now=NIGHT)
     for n in worlds:
         await _late_world(sup, n)
     await _not_done_since(sup, 68)
@@ -63,7 +64,7 @@ async def test_a_no_promise_job_overdue_for_days_completes_a_run_among_the_late_
 
 async def test_once_it_runs_it_is_not_stopped_for_the_next_run_alone_job():
     worlds = ["world-cluster", "world-tag"]
-    sup, clock = make([world(n, 21 + i) for i, n in enumerate(worlds)] + [shadow()], free=IDLE)
+    sup, clock = make([world(n, 21 + i) for i, n in enumerate(worlds)] + [shadow()], free=IDLE, now=NIGHT)
     for n in worlds:
         await _late_world(sup, n)
     await _not_done_since(sup, 68)
@@ -85,7 +86,7 @@ async def test_once_it_runs_it_is_not_stopped_for_the_next_run_alone_job():
 
 async def test_a_no_promise_job_that_ran_recently_still_gives_way_as_before():
     worlds = ["world-cluster"]
-    sup, clock = make([world(n) for n in worlds] + [shadow()], free=IDLE)
+    sup, clock = make([world(n) for n in worlds] + [shadow()], free=IDLE, now=NIGHT)
     await _late_world(sup)
     await _not_done_since(sup, 1)                                     # done an hour ago: not starved, not overdue, the old rules
     plan = await sup.plan()
@@ -101,3 +102,28 @@ def test_overdue_counts_from_the_last_success_not_the_last_attempt():
     assert not Supervisor.no_promise_overdue(light("x", sla=Sla("hours", 30)), stopped, NOON)       # a job with a promise: the late rules
     never = JobState(job=j.name, first_seen_at=NOON - timedelta(hours=NO_PROMISE_DUE_H + 1))
     assert Supervisor.no_promise_overdue(j, never, NOON)
+
+
+async def _twenty_five_minutes(now):
+    sup, clock = make([world("scores-live", 4), shadow()], free=IDLE, now=now)
+    await _late_world(sup, "scores-live")
+    await _not_done_since(sup, 68, now=now)
+    plans = []
+    for _ in range(25):
+        await settle(sup, clock, 60)
+        for h in sup.runner.handles:
+            h.touch()                                                     # each run reports progress
+        plans.append(await sup.plan())
+    return sup, plans
+
+
+async def test_inside_market_hours_an_overdue_job_steps_aside_for_the_live_run_alone_job_and_keeps_its_starved_place():
+    """For #881 (D16 and the coordinator, 21 Dec 2026): what members see live never waits on a long job with no promise (live, 21 Dec 00:00 UTC:
+    own-embed paused for scores-live). At 12:00 IST on a weekday the overdue job is paused for the run-alone job as before, and stays starved so it
+    has the next turn; at night it keeps running (the 48-hour rule)."""
+    day, plans = await _twenty_five_minutes(NOON)                           # Friday 12:00 IST
+    assert day.runner.started[:2] == ["data-shadow", "scores-live"] and day.runner.of("data-shadow").terminated
+    waiting = [p for p in plans if "data-shadow" not in day.running and "data-shadow" in p.blocked]
+    assert waiting and all("data-shadow" in p.starved for p in waiting)     # it keeps its starved place while it waits
+    night, _ = await _twenty_five_minutes(NIGHT)
+    assert night.runner.started == ["data-shadow"] and not night.runner.of("data-shadow").terminated
