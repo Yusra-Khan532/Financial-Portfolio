@@ -170,6 +170,36 @@ async def test_the_job_stops_by_itself_when_the_server_is_short_of_memory(store,
     assert enc.calls == 0 and await OV.has_work(store)                                       # nothing was run; the next night continues
 
 
+async def _learn_rows(store):
+    async with store.pool.acquire() as conn:
+        return [tuple(r) for r in await conn.fetch("SELECT ref, win, model, sha, emb FROM own_vectors WHERE src = 'learn' AND model = $1 "
+                                                   "ORDER BY ref, win", FakeEncoder.version)]
+
+
+@pg
+async def test_kept_learn_vectors_equal_a_fresh_rebuild(store, monkeypatch):
+    """The proof behind _clean(keep_learn_vectors=True) (CI speed, 22 Dec 2026): the Learn vectors a test keeps from earlier tests, topped up by
+    OV.run, are row for row and byte for byte the vectors a rebuild from no vectors makes (ref, window, model, embed_sha, vector bytes), and every
+    Learn piece has one. If FakeEncoder or OV.run ever stopped being deterministic, or OV.run stopped remaking a changed piece, this fails."""
+    enc = FakeEncoder()
+    monkeypatch.setattr(OV, "encoder", lambda: enc)
+    await _clean(store, keep_learn_vectors=True)
+    await _learn(store, "T759:full#bs~1", "Deposits and loans of the banks; GNPA fell")
+    await OV.run(store, enc=enc, free=lambda: 4000, limit=100_000)           # tops up what earlier tests kept (makes all if this test runs alone)
+    await _clean(store, keep_learn_vectors=True)                               # keeps T759's vector although its piece is removed here
+    await _learn(store, "T759:full#bs~1", "Rewritten: capex guidance of the banks")   # ... and comes back changed: its kept vector must be remade
+    await OV.run(store, enc=enc, free=lambda: 4000, limit=100_000)
+    kept = await _learn_rows(store)
+    await _clean(store)                                                         # nothing kept: the rebuild from no vectors
+    await _learn(store, "T759:full#bs~1", "Rewritten: capex guidance of the banks")
+    await OV.run(store, enc=enc, free=lambda: 4000, limit=100_000)
+    fresh = await _learn_rows(store)
+    async with store.pool.acquire() as conn:
+        pieces = await conn.fetchval("SELECT count(*) FROM ai_piece")
+    assert kept and kept == fresh
+    assert len({r[0] for r in fresh}) == pieces
+
+
 @pg
 async def test_the_retrieval_tests_pages_are_made_first(store, monkeypatch):
     await _clean(store, keep_learn_vectors=True)
