@@ -461,6 +461,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         try:      # task #780 (plan F0): the outside calls of the last seconds, written before the website stops
             from .ai import ledger as _ledger
             await _ledger.flush()
+            from .ai import pairs as _pairs
+            await _pairs.flush()
         except Exception:   # nosec B110 - never blocks a shutdown
             pass
         if pages_keep:
