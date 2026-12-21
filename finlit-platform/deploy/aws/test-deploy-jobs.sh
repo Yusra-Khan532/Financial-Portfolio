@@ -22,6 +22,7 @@ case "\$args" in
   *" ps -q --status running jobs"*) [ -e "$T/running" ] && echo abc123; exit 0 ;;
   *"deploy-gate check"*) echo "gate check" >> "$T/calls"; echo "\$args" > "$T/gate_args"; cat "$T/gate_answer"; exit 0 ;;
   *"deploy-gate release"*) echo "gate release" >> "$T/calls"; exit 0 ;;
+  "inspect -f {{.State.StartedAt}} abc123") cat "$T/started" 2>/dev/null; exit 0 ;;
   *" up "*) echo "up \${args##* up }" >> "$T/calls"; touch "$T/running"; exit 0 ;;
 esac
 exit 0
@@ -109,5 +110,12 @@ echo nine-c > "$P/backend/finlit/worker.py"; git -C "$SRC" add -A; git -C "$SRC"
 reset; bash "$D" jobs >/dev/null 2>&1
 case "$(cat "$T/gate_args")" in *"--urgent"*) r=0 ;; *) r=1 ;; esac; ok "a commit marked [jobs-urgent] since the last move: the gate is told" "0" "$r"
 rm -f "$FINLIT_HOME/state/jobs_commit"; reset; bash "$D" jobs >/dev/null 2>&1
-case "$(cat "$T/gate_args")" in *"--urgent"*) r=1 ;; *) r=0 ;; esac; ok "no recorded last move: never urgent (the safe side)" "0" "$r"
+case "$(cat "$T/gate_args")" in *"--urgent"*) r=1 ;; *) r=0 ;; esac; ok "no recorded last move and no start time known: never urgent (the safe side)" "0" "$r"
+# 10. no recorded last move (the first move after the record began, 21 Dec 2026): the commits since the jobs container started are searched
+date -u -d '-1 hour' +%Y-%m-%dT%H:%M:%S.123456789Z > "$T/started"
+rm -f "$FINLIT_HOME/state/jobs_commit"; reset; bash "$D" jobs >/dev/null 2>&1
+case "$(cat "$T/gate_args")" in *"--urgent"*) r=0 ;; *) r=1 ;; esac; ok "no recorded move: a [jobs-urgent] merged since the container started tells the gate" "0" "$r"
+date -u -d '+1 hour' +%Y-%m-%dT%H:%M:%S.123456789Z > "$T/started"
+rm -f "$FINLIT_HOME/state/jobs_commit"; reset; bash "$D" jobs >/dev/null 2>&1
+case "$(cat "$T/gate_args")" in *"--urgent"*) r=1 ;; *) r=0 ;; esac; ok "no recorded move: a [jobs-urgent] from before the container started does not" "0" "$r"
 exit $fail
