@@ -1,0 +1,278 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--cycles",
+ "checked_on": "2026-12-22",
+ "companies": [
+  {
+   "key": "hero_cycles",
+   "name": "Hero Cycles Limited",
+   "cin": null,
+   "basic_industry": "Cycles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A bicycle maker incorporated in 1956, the flagship of the Late O.P. Munjal branch of the Hero Group, with plants in Ludhiana (Punjab), Bihta (Bihar) and Ghaziabad (Uttar Pradesh), which ICRA describes as the largest maker of bicycles in the world (ICRA, 30 Oct 2023).",
+   "aliases": [
+    "Hero Cycles",
+    "HCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "firefox_bikes",
+   "name": "Firefox Bikes Private Limited",
+   "cin": null,
+   "basic_industry": "Cycles",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Hero Cycles Limited",
+   "what": "A wholly owned subsidiary of Hero Cycles that sells premium and mass-premium bicycles, bought in India and abroad, through about 700 dealers; Hero Cycles bought it in 2015 (ICRA, 30 Oct 2023).",
+   "aliases": [
+    "Firefox Bikes",
+    "Firefox"
+   ],
+   "site": null
+  },
+  {
+   "key": "hero_ecotech",
+   "name": "Hero Ecotech Limited",
+   "cin": null,
+   "basic_industry": "Cycles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Ludhiana bicycle maker of the Hero Eco group (chairman Vijay Munjal), which took over a cycle division of Hero Cycles in February 2011 and sells its own brand Kross in India and makes bicycles for export brands (CareEdge, 6 Aug 2024).",
+   "aliases": [
+    "Hero Ecotech"
+   ],
+   "site": null
+  },
+  {
+   "key": "avon_cycles",
+   "name": "Avon Cycles Limited",
+   "cin": null,
+   "basic_industry": "Cycles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Ludhiana bicycle and bicycle-component maker incorporated in 1951 and run by the Pahwa family, selling to state governments for school children, to dealers and, through its subsidiary Avon Newage Cycles, premium bicycles to Europe (CareEdge, 6 Sep 2024).",
+   "aliases": [
+    "Avon Cycles"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "hero_cycles",
+   "measure": "capacity",
+   "label": "Bicycle manufacturing capacity (ICRA, 30 Oct 2023) (read 22 Dec 2026 04:10 IST)",
+   "period": "as of Oct 2023",
+   "period_end": "2023-10-30",
+   "value": 65,
+   "unit": "lakh bicycles a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=123229",
+   "page": 3,
+   "quote": "The company has a manufacturing capacity of 65 lakh bicycles per year"
+  },
+  {
+   "company": "firefox_bikes",
+   "measure": "operating_income",
+   "label": "Operating income, standalone (ICRA, 30 Oct 2023) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2023 (Apr 2022–Mar 2023), provisional",
+   "period_end": "2023-03-31",
+   "value": 79.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=123229",
+   "page": 4,
+   "quote": "Operating income 139.1 79.0"
+  },
+  {
+   "company": "firefox_bikes",
+   "measure": "operating_income",
+   "label": "Operating income, standalone (ICRA, 30 Oct 2023) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2022 (Apr 2021–Mar 2022)",
+   "period_end": "2022-03-31",
+   "value": 139.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=123229",
+   "page": 4,
+   "quote": "Operating income 139.1 79.0"
+  },
+  {
+   "company": "firefox_bikes",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (ICRA, 30 Oct 2023) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2023 (Apr 2022–Mar 2023), provisional",
+   "period_end": "2023-03-31",
+   "value": -14.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=123229",
+   "page": 4,
+   "quote": "PAT 9.9 -14.7"
+  },
+  {
+   "company": "hero_ecotech",
+   "measure": "operating_income",
+   "label": "Total operating income, standalone (CareEdge, 6 Aug 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024), unaudited",
+   "period_end": "2024-03-31",
+   "value": 485.27,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202408130840_Hero_Ecotech_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 395.67 485.27 208.26"
+  },
+  {
+   "company": "hero_ecotech",
+   "measure": "operating_income",
+   "label": "Total operating income, standalone (CareEdge, 6 Aug 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2023 (Apr 2022–Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 395.67,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202408130840_Hero_Ecotech_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 395.67 485.27 208.26"
+  },
+  {
+   "company": "hero_ecotech",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (CareEdge, 6 Aug 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024), unaudited",
+   "period_end": "2024-03-31",
+   "value": 7.84,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202408130840_Hero_Ecotech_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 9.90 7.84 NA"
+  },
+  {
+   "company": "hero_ecotech",
+   "measure": "combined_operating_income",
+   "label": "Total operating income, Hero Ecotech and Hero Exports combined (CareEdge, 6 Aug 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024), unaudited",
+   "period_end": "2024-03-31",
+   "value": 585.26,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202408130840_Hero_Ecotech_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 480.81 585.26 231.26"
+  },
+  {
+   "company": "hero_ecotech",
+   "measure": "capacity",
+   "label": "Installed bicycle capacity (CareEdge, 6 Aug 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "as of Aug 2024",
+   "period_end": "2024-08-06",
+   "value": 15,
+   "unit": "lakh bicycles a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202408130840_Hero_Ecotech_Limited.pdf",
+   "page": 4,
+   "quote": "Hero Ecotech has an installed capacity to manufacture 15 lakh bicycles per annum."
+  },
+  {
+   "company": "avon_cycles",
+   "measure": "operating_income",
+   "label": "Total operating income, consolidated (CareEdge, 6 Sep 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024), unaudited",
+   "period_end": "2024-03-31",
+   "value": 1156.73,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202409130958_Avon_Cycles_Limited.pdf",
+   "page": 2,
+   "quote": "The company has recorded growth of 32% in the total operating income, which stood at Rs.1156.73 crore in FY24 (UA) (PY: Rs.878.09 crore)."
+  },
+  {
+   "company": "avon_cycles",
+   "measure": "operating_income",
+   "label": "Total operating income, consolidated (CareEdge, 6 Sep 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2023 (Apr 2022–Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 878.09,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202409130958_Avon_Cycles_Limited.pdf",
+   "page": 2,
+   "quote": "The company has recorded growth of 32% in the total operating income, which stood at Rs.1156.73 crore in FY24 (UA) (PY: Rs.878.09 crore)."
+  },
+  {
+   "company": "avon_cycles",
+   "measure": "operating_income_growth",
+   "label": "Growth in total operating income, consolidated (CareEdge, 6 Sep 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2024 against FY2023",
+   "period_end": "2024-03-31",
+   "value": 32,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202409130958_Avon_Cycles_Limited.pdf",
+   "page": 2,
+   "quote": "The company has recorded growth of 32% in the total operating income, which stood at Rs.1156.73 crore in FY24 (UA) (PY: Rs.878.09 crore)."
+  },
+  {
+   "company": "avon_cycles",
+   "measure": "operating_margin",
+   "label": "PBILDT (operating) margin (CareEdge, 6 Sep 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024), unaudited",
+   "period_end": "2024-03-31",
+   "value": 7.34,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202409130958_Avon_Cycles_Limited.pdf",
+   "page": 2,
+   "quote": "The PBILDT margin of the company remained relatively stable and improved by 74 bps at 7.34% in FY24 (PY: 6.60%)."
+  },
+  {
+   "company": "avon_cycles",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (CareEdge, 6 Sep 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024), unaudited",
+   "period_end": "2024-03-31",
+   "value": 74.47,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202409130958_Avon_Cycles_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 58.31 74.47 9.10"
+  },
+  {
+   "company": "avon_cycles",
+   "measure": "institutional_sales_share",
+   "label": "Share of revenue from institutional (government) sales (CareEdge, 6 Sep 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "as of Sep 2024",
+   "period_end": "2024-09-06",
+   "value": 50,
+   "unit": "% of revenue (more than)",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202409130958_Avon_Cycles_Limited.pdf",
+   "page": 2,
+   "quote": "The company derives major share of its revenue from the institutional sales (more than 50%) whereby maximum number of cycles are bought by Tamil Nadu and West Bengal government, who in turn provide it to the school children for improving literacy rates."
+  },
+  {
+   "company": "avon_cycles",
+   "measure": "capacity",
+   "label": "Bicycle manufacturing capacity, Ludhiana plant (CareEdge, 6 Sep 2024) (read 22 Dec 2026 04:10 IST)",
+   "period": "as of Sep 2024",
+   "period_end": "2024-09-06",
+   "value": 10000,
+   "unit": "bicycles a day (more than)",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202409130958_Avon_Cycles_Limited.pdf",
+   "page": 3,
+   "quote": "capacity of manufacturing more than 10,000 bicycles a day"
+  }
+ ]
+}

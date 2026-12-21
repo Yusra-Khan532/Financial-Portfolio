@@ -1,0 +1,566 @@
+{
+ "doc_id": "A-B-consumer-services--other-consumer-services--food-storage-facilities",
+ "industry": "Other Consumer Services",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:19:48+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Food Storage Facilities",
+  "column": "basic_industry",
+  "value": "Food Storage Facilities",
+  "industry": "Other Consumer Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "No shareholding filing of these companies is in FinLit's data yet.",
+  "source": "https://finlitventures.com/api/industry-facts/ownership?level=sub&name=Food%20Storage%20Facilities"
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Consumer Services": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 8587.0,
+      "equityHoldingsCr": 349194.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 6489.0,
+      "equityHoldingsCr": 330829.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 6519.0,
+      "equityHoldingsCr": 316296.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -662.0,
+      "equityHoldingsCr": 289957.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -1931.0,
+      "equityHoldingsCr": 287273.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 1911.0,
+      "equityHoldingsCr": 289584.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 20913.0,
+    "netCrSumText": "20,913",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 4,
+    "soldIn": 2,
+    "holdingsCrLatest": 349194.0,
+    "holdingsChangeCr": 59610.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Consumer Services sector, of which Food Storage Facilities is a part; never quote them as Food Storage Facilities's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-services--other-consumer-services--food-storage-facilities",
+  "checked_on": "2026-12-22",
+  "companies": [
+   {
+    "key": "cwc",
+    "name": "Central Warehousing Corporation",
+    "cin": null,
+    "basic_industry": "Food Storage Facilities",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Ministry of Consumer Affairs, Food and Public Distribution)",
+    "what": "A statutory corporation set up in 1957, now under the Warehousing Corporations Act, 1962, that provides scientific storage for agricultural produce and other notified commodities in its warehouses, along with container freight stations, railside warehouses and pest control services (Department of Food and Public Distribution, Annual Report 2025-26).",
+    "aliases": [
+     "CWC"
+    ],
+    "site": "cewacor.nic.in"
+   }
+  ],
+  "figures": [
+   {
+    "company": "cwc",
+    "measure": "turnover",
+    "label": "Turnover (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2776.88,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2024-25 2776.88 711.60 88.14 71.96 160.10"
+   },
+   {
+    "company": "cwc",
+    "measure": "profit_before_tax",
+    "label": "Profit before tax (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 711.6,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2024-25 2776.88 711.60 88.14 71.96 160.10"
+   },
+   {
+    "company": "cwc",
+    "measure": "turnover",
+    "label": "Turnover (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2024 (Apr 2023–Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 2303.81,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2023-24 2303.81 590.36 91.94 75.17 167.11"
+   },
+   {
+    "company": "cwc",
+    "measure": "profit_before_tax",
+    "label": "Profit before tax (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2024 (Apr 2023–Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 590.36,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2023-24 2303.81 590.36 91.94 75.17 167.11"
+   },
+   {
+    "company": "cwc",
+    "measure": "turnover",
+    "label": "Turnover (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2023 (Apr 2022–Mar 2023)",
+    "period_end": "2023-03-31",
+    "value": 2117.35,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2022-23 2117.35 446.79 87.85 71.82 159.67"
+   },
+   {
+    "company": "cwc",
+    "measure": "profit_before_tax",
+    "label": "Profit before tax (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2023 (Apr 2022–Mar 2023)",
+    "period_end": "2023-03-31",
+    "value": 446.79,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2022-23 2117.35 446.79 87.85 71.82 159.67"
+   },
+   {
+    "company": "cwc",
+    "measure": "turnover",
+    "label": "Turnover (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2022 (Apr 2021–Mar 2022)",
+    "period_end": "2022-03-31",
+    "value": 2232.2,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2021-22 2232.20 589.73 77.76 63.49 141.25"
+   },
+   {
+    "company": "cwc",
+    "measure": "profit_before_tax",
+    "label": "Profit before tax (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2022 (Apr 2021–Mar 2022)",
+    "period_end": "2022-03-31",
+    "value": 589.73,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2021-22 2232.20 589.73 77.76 63.49 141.25"
+   },
+   {
+    "company": "cwc",
+    "measure": "turnover",
+    "label": "Turnover (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2021 (Apr 2020–Mar 2021)",
+    "period_end": "2021-03-31",
+    "value": 2168.13,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2020-21 2168.13 565.55 72.38 59.09 131.47"
+   },
+   {
+    "company": "cwc",
+    "measure": "profit_before_tax",
+    "label": "Profit before tax (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2021 (Apr 2020–Mar 2021)",
+    "period_end": "2021-03-31",
+    "value": 565.55,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "2020-21 2168.13 565.55 72.38 59.09 131.47"
+   },
+   {
+    "company": "cwc",
+    "measure": "turnover",
+    "label": "Turnover, nine months (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 2587.1,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "For Current Financial year FY 2025-26, the CWC has achieved the turnover of `2587.10 Crore and PBT of `718.19 (upto December, 2025)"
+   },
+   {
+    "company": "cwc",
+    "measure": "profit_before_tax",
+    "label": "Profit before tax, nine months (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 718.19,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "For Current Financial year FY 2025-26, the CWC has achieved the turnover of `2587.10 Crore and PBT of `718.19 (upto December, 2025)"
+   },
+   {
+    "company": "cwc",
+    "measure": "warehouses",
+    "label": "Warehouses operated (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "as of 31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 881,
+    "unit": "warehouses",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 155,
+    "quote": "As of 31st December, 2025, CWC is operating 881 warehouses with a total storage capacity of 151.68 lakh MT"
+   },
+   {
+    "company": "cwc",
+    "measure": "storage_capacity",
+    "label": "Total storage capacity (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "as of 31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 151.68,
+    "unit": "lakh tonnes",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 155,
+    "quote": "As of 31st December, 2025, CWC is operating 881 warehouses with a total storage capacity of 151.68 lakh MT"
+   },
+   {
+    "company": "cwc",
+    "measure": "installed_capacity",
+    "label": "Installed storage capacity, own and hired (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "as of 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 161.78,
+    "unit": "lakh tonnes",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 156,
+    "quote": "31.03.2025 92.68 62.05 161.78"
+   },
+   {
+    "company": "cwc",
+    "measure": "installed_capacity_hired",
+    "label": "Installed storage capacity, hired (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "as of 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 62.05,
+    "unit": "lakh tonnes",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 156,
+    "quote": "31.03.2025 92.68 62.05 161.78"
+   },
+   {
+    "company": "cwc",
+    "measure": "avg_operational_capacity",
+    "label": "Average operational capacity, total (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 128.5,
+    "unit": "lakh tonnes",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 156,
+    "quote": "2024-25 90.24 78.01 86 38.26 37.42 98 128.50 115.43 90"
+   },
+   {
+    "company": "cwc",
+    "measure": "capacity_utilisation",
+    "label": "Capacity utilisation, total (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 90,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 156,
+    "quote": "2024-25 90.24 78.01 86 38.26 37.42 98 128.50 115.43 90"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "cold_storage_facilities",
+    "label": "Cold storage facilities in India, all types (NCCD, Energy Transition in Cold Chain Infrastructure, Sep 2025) (read 22 Dec 2026 04:08 IST)",
+    "period": "as of May 2024",
+    "value": 8698,
+    "unit": "facilities",
+    "source_kind": "regulator_table",
+    "link": "https://nccd.gov.in/uploads/ET_in_cold_chain_sector_in_India_v8_3bfe3b8148.pdf",
+    "page": 18,
+    "quote": "As of May 2024, India has 8,698 cold storage facilities of various types. These facilities provide a total capacity of 395 lakh metric tonne"
+   },
+   {
+    "measure": "cold_storage_capacity",
+    "label": "Cold storage capacity in India (NCCD, Sep 2025) (read 22 Dec 2026 04:08 IST)",
+    "period": "as of May 2024",
+    "value": 395,
+    "unit": "lakh tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://nccd.gov.in/uploads/ET_in_cold_chain_sector_in_India_v8_3bfe3b8148.pdf",
+    "page": 18,
+    "quote": "As of May 2024, India has 8,698 cold storage facilities of various types. These facilities provide a total capacity of 395 lakh metric tonne"
+   },
+   {
+    "measure": "potato_share_of_cold_storage",
+    "label": "Potatoes' share of cold storage capacity (NCCD, Sep 2025) (read 22 Dec 2026 04:08 IST)",
+    "period": "as reported Sep 2025",
+    "value": 75,
+    "unit": "% of capacity (over)",
+    "source_kind": "regulator_table",
+    "link": "https://nccd.gov.in/uploads/ET_in_cold_chain_sector_in_India_v8_3bfe3b8148.pdf",
+    "page": 20,
+    "quote": "Potatoes dominate India’s cold chain infrastructure, occupying over 75% of cold storage capacity."
+   },
+   {
+    "measure": "private_share_of_cold_chain",
+    "label": "Privately owned share of India's cold chain infrastructure (NCCD, Sep 2025) (read 22 Dec 2026 04:08 IST)",
+    "period": "as reported Sep 2025",
+    "value": 95,
+    "unit": "% (more than)",
+    "source_kind": "regulator_table",
+    "link": "https://nccd.gov.in/uploads/ET_in_cold_chain_sector_in_India_v8_3bfe3b8148.pdf",
+    "page": 20,
+    "quote": "more than 95% of India’s cold chain infrastructure is privately owned, either through proprietorship or cooperatives"
+   },
+   {
+    "measure": "potato_production",
+    "label": "Potato production in India (NCCD, citing MoAFW Horticulture Statistics at a Glance 2021) (read 22 Dec 2026 04:08 IST)",
+    "period": "2021",
+    "value": 56.1,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://nccd.gov.in/uploads/ET_in_cold_chain_sector_in_India_v8_3bfe3b8148.pdf",
+    "page": 20,
+    "quote": "with 56.1 million metric tonnes produced and a production value of INR 513 billion in 2021"
+   },
+   {
+    "measure": "swc_warehouses",
+    "label": "Warehouses of the 19 State Warehousing Corporations (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "as of 31 Dec 2025",
+    "value": 2356,
+    "unit": "warehouses",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "As of 31st December, 2025 these SWCs are operating 2356 warehouses with a total storage capacity of 566.79 Lakh MT."
+   },
+   {
+    "measure": "swc_capacity",
+    "label": "Storage capacity of the 19 State Warehousing Corporations (Department of Food and Public Distribution, Annual Report 2025-26) (read 22 Dec 2026 04:08 IST)",
+    "period": "as of 31 Dec 2025",
+    "value": 566.79,
+    "unit": "lakh tonnes",
+    "source_kind": "annual_report",
+    "link": "https://dfpd.gov.in/WriteReadData/AnnualRecordUploadDocuments/43bf089b-73cc-4329-aeb6-c883d2f2ea55_Food%20AR%202025-26%20English.pdf",
+    "page": 158,
+    "quote": "As of 31st December, 2025 these SWCs are operating 2356 warehouses with a total storage capacity of 566.79 Lakh MT."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 1,
+  "companies_100cr_plus": 0,
+  "total_value_cr": 9,
+  "total_value_text": "9",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": null,
+  "median_pb": null,
+  "median_roe": null,
+  "median_roce": null,
+  "median_operating_margin": null,
+  "median_sales_cagr": null,
+  "median_profit_cagr": null,
+  "median_return_1y": null,
+  "median_dividend_yield": null,
+  "median_debt_to_equity": null,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 0,
+  "fell_1y": 0,
+  "with_return_1y": 0,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 0,
+  "pe_stored_differs": []
+ },
+ "companies": [
+  {
+   "symbol": "543927",
+   "isin": "INE04Z101016",
+   "name": "Asian Warehousing Ltd",
+   "market_cap": 9.37,
+   "pe": 41.89,
+   "pb": 0.34,
+   "roe": 0.82,
+   "roce": 2.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": -0.73,
+   "profit_cagr": 10.6,
+   "operating_margin": 39.41,
+   "return_1y": -34.75,
+   "ret_3m": -21.52,
+   "ret_6m": -29.53,
+   "pct_from_high": 40.19,
+   "sector": "Consumer Services",
+   "market_cap_text": "9",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "Food Storage Facilities",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 100.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "543927",
+   "error": "RuntimeError"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "One small listed company sits in food storage; most cold stores are private and local, and FinLit holds no figures for this group.",
+     "text": "Listed companies 1 In the exchanges' classification Confirmed in FinLit 0 Nothing to total Who takes part Cold stores Mostly private, local Data Thin Small listed members"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Firms that run cold stores and warehouses for potatoes, fruit, vegetables and other food.",
+     "text": "Most food storage in India is local: cold stores rent space to farmers and traders, mainly for potatoes. Larger cold chain i operators that also transport goods are covered under logistics. The Food Processing Ministry part-funds new cold storage through its schemes."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 1 food storage company, a small one; FinLit keeps it without a sub-industry and holds no figures for it.",
+     "text": "FinLit has not yet confirmed which listed companies sit here, so this page names none and shows no figures. Listed cold-chain logistics firms are covered under Logistics Solution Provider."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Cold stores earn rent per bag or tonne for the season; cold chain i firms also charge for transport and handling.",
+     "text": "Storage rent. Per bag or tonne, per season. Utilisation. Full stores earn more. Power. The largest running cost. Harvests. A big crop fills stores."
+    },
+    {
+     "key": "read",
+     "title": "How to read a cold store",
+     "lead": "Cold stores are best judged on capacity, utilisation, power costs and crop size.",
+     "text": "Check What it tells you Capacity Scale Utilisation Revenue Power cost Margins Crop size Demand Debt Strength"
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The Food Processing Ministry part-funds cold chain projects; state power tariffs set running costs.",
+     "text": "Rule What it does Source Food processing Cold chain schemes. Ministry of Food Processing Industries Power Power policy. Ministry of Power Prices Food inflation. MoSPI Tax GST on storage. GST rates (PIB)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Poor harvests, power costs and low utilisation would show first.",
+     "text": "Risk The number that would show it early Harvests Demand Power costs Margins Utilisation Revenue Small size Volatile results"
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Who is in this group? One small listed cold store company. What is the cold chain? Refrigerated storage and transport for food and medicines. Who funds new cold stores? Partly the Ministry of Food Processing Industries."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official sources; FinLit holds no figures for this group.",
+     "text": "Ministry of Food Processing Industries Company filings on the exchanges Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

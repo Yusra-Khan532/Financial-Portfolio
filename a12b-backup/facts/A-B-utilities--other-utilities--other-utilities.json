@@ -1,0 +1,603 @@
+{
+ "doc_id": "A-B-utilities--other-utilities--other-utilities",
+ "industry": "Other Utilities",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:18:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Other Utilities",
+  "column": "basic_industry",
+  "value": "Other Utilities",
+  "industry": "Other Utilities",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Other Utilities",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-18",
+  "companies": [
+   {
+    "symbol": "539098",
+    "name": "Filtra Consultants & Engineers Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "539225",
+    "name": "Jiya Eco-products Ltd",
+    "holders": {
+     "promoter": {
+      "from": 95.0,
+      "to": 95.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 5.0,
+      "to": 5.0,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 1
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 1
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 1
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 1
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 1,
+    "withPledge": 0,
+    "ofWithFigures": 1,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 95.0,
+    "to": 95.0,
+    "change": 0.0,
+    "companies": 1
+   },
+   "fii": {
+    "from": 0.0,
+    "to": 0.0,
+    "change": 0.0,
+    "companies": 1
+   },
+   "dii": {
+    "from": 0.0,
+    "to": 0.0,
+    "change": 0.0,
+    "companies": 1
+   },
+   "public": {
+    "from": 5.0,
+    "to": 5.0,
+    "change": 0.0,
+    "companies": 1
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Utilities": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -4.0,
+      "equityHoldingsCr": 2467.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": -52.0,
+      "equityHoldingsCr": 2443.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 15.0,
+      "equityHoldingsCr": 2823.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -27.0,
+      "equityHoldingsCr": 2529.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -34.0,
+      "equityHoldingsCr": 2725.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -33.0,
+      "equityHoldingsCr": 2971.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -135.0,
+    "netCrSumText": "−135",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 1,
+    "soldIn": 5,
+    "holdingsCrLatest": 2467.0,
+    "holdingsChangeCr": -504.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Utilities sector, of which Other Utilities is a part; never quote them as Other Utilities's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-utilities--other-utilities--other-utilities.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 2,
+  "companies_100cr_plus": 0,
+  "total_value_cr": 60,
+  "total_value_text": "60",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": null,
+  "median_pb": null,
+  "median_roe": null,
+  "median_roce": null,
+  "median_operating_margin": null,
+  "median_sales_cagr": null,
+  "median_profit_cagr": null,
+  "median_return_1y": null,
+  "median_dividend_yield": null,
+  "median_debt_to_equity": null,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 0,
+  "fell_1y": 0,
+  "with_return_1y": 0,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 0,
+  "pe_stored_differs": []
+ },
+ "companies": [
+  {
+   "symbol": "539098",
+   "isin": "INE541R01019",
+   "name": "Filtra Consultants & Engineers Ltd",
+   "market_cap": 60.0,
+   "pe": 23.79,
+   "pb": 2.48,
+   "roe": 10.41,
+   "roce": 11.82,
+   "dividend_yield": 3.65,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.46,
+   "profit_cagr": 23.25,
+   "operating_margin": 3.6,
+   "return_1y": -21.83,
+   "ret_3m": -18.93,
+   "ret_6m": 8.29,
+   "pct_from_high": 36.37,
+   "sector": "Utilities",
+   "market_cap_text": "60",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Other Utilities",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 99.6
+  },
+  {
+   "symbol": "539225",
+   "isin": "INE023S01024",
+   "name": "Jiya Eco-products Ltd",
+   "market_cap": 0.26,
+   "pe": 0.02,
+   "pb": null,
+   "roe": null,
+   "roce": 1076.73,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": 1.26,
+   "operating_margin": -3911.28,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Utilities",
+   "market_cap_text": "0",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Other Utilities",
+   "ttm_net_profit": 14.55,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 0.02,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "539098",
+   "name": "Filtra Consultants & Engineers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    74,
+    91,
+    100,
+    87,
+    98
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    4,
+    3,
+    4
+   ],
+   "operating_profit_yearly": [
+    4,
+    4,
+    4,
+    4,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    5.5,
+    4.9,
+    4.5,
+    4.7,
+    4.8
+   ],
+   "revenue_cagr_4y_pct": 7.2,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539225",
+   "name": "Jiya Eco-products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    null,
+    null,
+    null,
+    null
+   ],
+   "operating_profit": [
+    0.0,
+    -0.0,
+    -0.3,
+    -0.2,
+    -0.1
+   ],
+   "net_profit": [
+    0.0,
+    -0.0,
+    14.9,
+    -0.2,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": -700.0,
+   "op_margin_pct": [
+    20.0,
+    null,
+    null,
+    null,
+    null
+   ],
+   "revenue_text": [
+    "0",
+    null,
+    null,
+    null,
+    null
+   ],
+   "net_profit_text": [
+    "0",
+    "−0",
+    "15",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -100.0,
+   "years": [
+    "FY19",
+    "FY20",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    170,
+    77,
+    null,
+    0,
+    null
+   ],
+   "net_profit_yearly": [
+    14,
+    -1,
+    -1,
+    -1,
+    15
+   ],
+   "operating_profit_yearly": [
+    27,
+    6,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    15.6,
+    7.3,
+    null,
+    -1166.7,
+    null
+   ],
+   "ttm_net_profit": 14.55,
+   "pe_ttm": 0.02
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Two micro-cap firms sit here, the largest worth well under ₹100 Cr. Data here is thin: the listed members are micro-caps, and FinLit holds no quarterly figures for them.",
+     "text": "Listed companies 2 In the exchanges' classification Confirmed in FinLit 0 Nothing to total Largest listed name Filtra Consultants Utility equipment Data Thin Micro-caps; no FinLit figures"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "A catch-all group for small utility-related firms that fit no other utilities sub-industry.",
+     "text": "The listed members, such as Filtra Consultants, are very small. Larger utility service i companies — power, gas, water — are covered in their own sub-industries. With so little data, this page mainly points to those."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 2 companies here, both micro-caps; FinLit keeps them without a sub-industry and holds no figures for them.",
+     "text": "Data here is thin: the listed members are micro-caps, and FinLit holds no quarterly figures for them. Water companies are covered under Water Supply & Management, and power under Power and its sub-industries."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Firms here earn on contracts or equipment sold to utility i operators and industry.",
+     "text": "Contracts. Projects for utilities. Equipment. Sales to industry. Services. Maintenance. Small size. Results swing widely."
+    },
+    {
+     "key": "read",
+     "title": "How to read a small utility firm",
+     "lead": "Small utility firms are best judged on orders, revenue trend, receivables and cash.",
+     "text": "Check What it tells you Orders Work to come Revenue trend Demand Receivables Payments Cash Survival Clients Concentration"
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Public spending on power, water and gas networks decides how much work reaches small utility firms.",
+     "text": "Rule What it does Source Power Power policy. Ministry of Power Budget Infrastructure spending. Union Budget Output Core industries. Office of the Economic Adviser (AIR) Tax GST rates. GST rates (PIB)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Few orders, late payments and small size would show first.",
+     "text": "Risk The number that would show it early Orders Revenue Late payments Cash Small size Volatile results Competition Pricing"
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Who is in this group? Two micro-caps, such as Filtra Consultants. Why is data thin? FinLit holds no figures for them. Where are water companies covered? Under Water Supply & Management."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official sources; FinLit holds no figures for these companies.",
+     "text": "Ministry of Power Company filings on the exchanges Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}
