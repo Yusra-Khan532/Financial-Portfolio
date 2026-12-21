@@ -824,6 +824,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 note = (note + "\n" if note else "") + pnote
             if own:                           # task #868: FinLit's own report first
                 note = (note + "\n" if note else "") + own[1]
+            dnote = companies.demerger_note(question) if kind == "question" else ""
+            if dnote:                         # task #867: a name that is two listed companies since a demerger (Tata Motors)
+                note = (note + "\n" if note else "") + dnote
             wnote = world_ai.note(question, body.page) if world_open else ""
             if wnote:                         # Part 20: the desk's tools, its citations and its wording, after the cached prefix
                 note = (note + "\n" if note else "") + wnote
