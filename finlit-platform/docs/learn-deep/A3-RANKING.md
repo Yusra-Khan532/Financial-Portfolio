@@ -209,7 +209,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 203 | odd | `A-I-forest-materials--paper-forest-jute-products` | Paper, Forest & Jute Products | industry | 63 | 24,781 | deep |
 | 204 | even | `A-S-forest-materials` | Forest Materials | sector | 63 | 24,781 | deep |
 | 205 | odd | `A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition` | Film Production, Distribution & Exhibition | sub | 38 | 24,445 | deep |
-| 206 | even | `A-B-financial-services--finance--microfinance-institutions` | Microfinance Institutions | sub | 5 | 24,097 |  |
+| 206 | even | `A-B-financial-services--finance--microfinance-institutions` | Microfinance Institutions | sub | 5 | 24,097 | deep |
 | 207 | odd | `A-B-fast-moving-consumer-goods--food-products--animal-feed` | Animal Feed | sub | 7 | 22,762 | deep |
 | 208 | even | `A-B-forest-materials--paper-forest-jute-products--paper-paper-products` | Paper & Paper Products | sub | 54 | 22,756 | deep |
 | 209 | odd | `A-I-information-technology--it-hardware` | IT - Hardware | industry | 28 | 21,984 | deep |
