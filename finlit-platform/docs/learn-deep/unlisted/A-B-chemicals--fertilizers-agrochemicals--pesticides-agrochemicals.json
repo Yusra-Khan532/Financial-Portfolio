@@ -1,0 +1,448 @@
+{
+ "doc_id": "A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "gharda",
+   "name": "Gharda Chemicals Limited",
+   "cin": null,
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A privately held maker of agrochemicals from intermediates and technicals to formulations, with plants at Dombivli, Sayakha, Lote, Panoli and Ankleshwar, selling in more than 90 countries; it also makes pigments, polymers, plant nutrients and veterinary drugs.",
+   "aliases": [
+    "Gharda"
+   ],
+   "site": null
+  },
+  {
+   "key": "indofil",
+   "name": "Indofil Industries Limited",
+   "cin": null,
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ownership": [
+    "private"
+   ],
+   "parent": "K.K. Modi Group",
+   "what": "A K.K. Modi group company that makes fungicides, insecticides and herbicides, both technicals and formulations, at three plants at Dahej, and sells in over 120 countries; a major maker of the fungicide mancozeb.",
+   "aliases": [
+    "Indofil"
+   ],
+   "site": null
+  },
+  {
+   "key": "willowood",
+   "name": "Willowood Chemicals Limited",
+   "cin": null,
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Willowood Group",
+   "what": "The Indian company of the Hong Kong-based Willowood group, making and selling insecticides, herbicides, fungicides and other crop protection products, with an active-ingredient plant at Dahej through a subsidiary.",
+   "aliases": [
+    "Willowood"
+   ],
+   "site": null
+  },
+  {
+   "key": "tropical",
+   "name": "Tropical Agrosystem (India) Private Limited",
+   "cin": null,
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A closely held Chennai-based seller of pesticides, bio-pesticides and plant nutrients to farmers, with more than 320 formulations registered with the Central Insecticides Board and plants at Chennai, Loni and Sikandrabad.",
+   "aliases": [
+    "Tropical Agrosystem",
+    "TAIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "fmcindia",
+   "name": "FMC India Private Limited",
+   "cin": null,
+   "basic_industry": "Pesticides & Agrochemicals",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "FMC Agricultural Products International GmbH",
+   "what": "The Indian crop protection subsidiary of the FMC group; listed Crystal Crop Protection announced in 2026 that it would buy all of it.",
+   "aliases": [
+    "FMC India"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "gharda",
+   "measure": "revenue",
+   "label": "Operating income (CRISIL key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3619,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+   "page": null,
+   "quote": "reported a healthy revenue recovery of 20% to Rs. 3,619 crores in fiscal 2025, up from Rs. 3,004 crore in fiscal 2024"
+  },
+  {
+   "company": "gharda",
+   "measure": "net_profit",
+   "label": "Profit after tax (CRISIL key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 132,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+   "page": null,
+   "quote": "Profit after tax Rs crore 132 40"
+  },
+  {
+   "company": "gharda",
+   "measure": "revenue_h1",
+   "label": "Revenue, Apr-Sep 2025 (CRISIL, H1 FY2026)",
+   "period": "H1 FY26",
+   "period_end": "2025-09-30",
+   "value": 2048,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+   "page": null,
+   "quote": "In the first half of fiscal 2026, the company's revenues further increased by 14.5% to Rs. 2,048 crore"
+  },
+  {
+   "company": "gharda",
+   "measure": "export_share",
+   "label": "Exports as a share of sales, FY2025",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 57,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+   "page": null,
+   "quote": "Exports, which accounted for 57% of sales, registered a strong recovery of 36% in fiscal 2025"
+  },
+  {
+   "company": "indofil",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3325.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+   "page": 4,
+   "quote": "Operating income 3,069.6 3,325.3"
+  },
+  {
+   "company": "indofil",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 381.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+   "page": 4,
+   "quote": "PAT 274.0 381.8"
+  },
+  {
+   "company": "indofil",
+   "measure": "op_margin",
+   "label": "OPBDIT/OI, consolidated (ICRA, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 16.7,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+   "page": 4,
+   "quote": "OPBDIT/OI 14.6% 16.7%"
+  },
+  {
+   "company": "indofil",
+   "measure": "mancozeb_share",
+   "label": "Mancozeb technical and formulations as a share of revenue, FY2025",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 43,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+   "page": 1,
+   "quote": "Mancozeb technical and its formulations (accounting for ~43% of the revenues in FY2025)"
+  },
+  {
+   "company": "willowood",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2075.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+   "page": 4,
+   "quote": "Operating income 1,797.7 2075.4 1,742.5"
+  },
+  {
+   "company": "willowood",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 28.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+   "page": 4,
+   "quote": "PAT 6.5 28.2 69.6"
+  },
+  {
+   "company": "willowood",
+   "measure": "revenue_9m",
+   "label": "Operating income, consolidated, Apr-Dec 2025, provisional (ICRA, 9M FY2026)",
+   "period": "9M FY26",
+   "period_end": "2025-12-31",
+   "value": 1742.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+   "page": 4,
+   "quote": "Operating income 1,797.7 2075.4 1,742.5"
+  },
+  {
+   "company": "willowood",
+   "measure": "net_profit_9m",
+   "label": "Profit after tax, consolidated, Apr-Dec 2025, provisional (ICRA, 9M FY2026)",
+   "period": "9M FY26",
+   "period_end": "2025-12-31",
+   "value": 69.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+   "page": 4,
+   "quote": "PAT 6.5 28.2 69.6"
+  },
+  {
+   "company": "willowood",
+   "measure": "kharif_share",
+   "label": "Kharif season sales as a share of revenue (over)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 70,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+   "page": 2,
+   "quote": "seasonal concentration with sales during the kharif season contributing to over 70% of its total revenue"
+  },
+  {
+   "company": "willowood",
+   "measure": "china_sourcing_share",
+   "label": "Share of active ingredients procured from China (lower end of 65-70%)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 65,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142745",
+   "page": 2,
+   "quote": "The supplier concentration risk is also high with 65-70% of the active ingredients (AIs) procured from China."
+  },
+  {
+   "company": "tropical",
+   "measure": "revenue",
+   "label": "Operating income (CRISIL key financial indicators, FY2026, provisional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1800,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+   "page": null,
+   "quote": "In fiscal 2026, TAIPL’s revenue grew by 6% on-year to Rs. 1,800 crore"
+  },
+  {
+   "company": "tropical",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (CRISIL key financial indicators, FY2026, provisional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 185,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+   "page": null,
+   "quote": "Reported profit after tax (PAT) Rs crore 185 133"
+  },
+  {
+   "company": "tropical",
+   "measure": "op_margin",
+   "label": "Operating profitability, FY2026",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 15.5,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+   "page": null,
+   "quote": "Operating profitability improved to 15.5% in fiscal 2026, from 11.9% in fiscal 2025"
+  },
+  {
+   "company": "tropical",
+   "measure": "receivable_days",
+   "label": "Receivables, days, 31 Mar 2026",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 134,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+   "page": null,
+   "quote": "Receivables remained at similar levels of 134 days as on March 31, 2026"
+  },
+  {
+   "company": "tropical",
+   "measure": "revenue_q1",
+   "label": "Revenue, Apr-Jun 2026 (Q1 FY2027)",
+   "period": "Q1 FY27",
+   "period_end": "2026-06-30",
+   "value": 551,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+   "page": null,
+   "quote": "reporting a 7% increase in revenue to Rs. 551 crore"
+  },
+  {
+   "company": "fmcindia",
+   "measure": "acquisition_consideration",
+   "label": "Amount of Crystal Crop Protection's announced acquisition of FMC India",
+   "period": "2026",
+   "period_end": "2026-05-20",
+   "value": 2268,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CrystalCropProtectionLimited_May%2020_%202026_RR_396241.html",
+   "page": null,
+   "quote": "impact of additional debt availed to fund the Rs. 2268 crore acquisition of FMC India Private Limited"
+  },
+  {
+   "company": "fmcindia",
+   "measure": "skus",
+   "label": "Products (SKUs) in FMC India's portfolio (over)",
+   "period": "2026",
+   "period_end": "2026-05-20",
+   "value": 300,
+   "unit": "SKUs",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CrystalCropProtectionLimited_May%2020_%202026_RR_396241.html",
+   "page": null,
+   "quote": "FMC India has a portfolio of over 300 SKUs with 21 new products under development"
+  },
+  {
+   "company": "fmcindia",
+   "measure": "farmers",
+   "label": "Farmers in FMC India's customer base (over, million)",
+   "period": "2026",
+   "period_end": "2026-05-20",
+   "value": 11,
+   "unit": "million farmers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CrystalCropProtectionLimited_May%2020_%202026_RR_396241.html",
+   "page": null,
+   "quote": "a customer based of over 11 million farmers"
+  },
+  {
+   "company": "gharda",
+   "measure": "us_revenue_share",
+   "label": "Share of revenue from the US (over)",
+   "period": "H1 FY26",
+   "period_end": "2025-09-30",
+   "value": 35,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GhardaChemicalsLimited_January%2009_%202026_RR_385669.html",
+   "page": null,
+   "quote": "although the company derives over 35% of its revenues from the US, most of its products (except for 2-3) are exempt from tariffs"
+  },
+  {
+   "company": "indofil",
+   "measure": "domestic_credit_days",
+   "label": "Credit extended to domestic customers (about, days)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 90,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+   "page": 3,
+   "quote": "IIL generally extends credit of ~90 days to its domestic customers, whereas overseas customers usually take 270 days to make payments."
+  },
+  {
+   "company": "indofil",
+   "measure": "overseas_credit_days",
+   "label": "Time overseas customers usually take to pay (days)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 270,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140533",
+   "page": 3,
+   "quote": "IIL generally extends credit of ~90 days to its domestic customers, whereas overseas customers usually take 270 days to make payments."
+  },
+  {
+   "company": "tropical",
+   "measure": "biopesticide_share",
+   "label": "Bio-pesticide products as a share of revenue (about)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 14,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+   "page": null,
+   "quote": "TAIPL continues to generate ~85% and ~14% revenue from pesticide and bio-pesticide products, respectively"
+  },
+  {
+   "company": "tropical",
+   "measure": "registered_formulations",
+   "label": "Formulations registered with the Central Insecticide Board (over)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 320,
+   "unit": "formulations",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TropicalAgrosystemIndiaPrivateLimited_July%2027_%202026_RR_400919.html",
+   "page": null,
+   "quote": "It has 320+ formulations registered with Central Insecticide Board (CIB)"
+  },
+  {
+   "company": "fmcindia",
+   "measure": "products_in_development",
+   "label": "New products under development",
+   "period": "2026",
+   "period_end": "2026-05-20",
+   "value": 21,
+   "unit": "products",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CrystalCropProtectionLimited_May%2020_%202026_RR_396241.html",
+   "page": null,
+   "quote": "FMC India has a portfolio of over 300 SKUs with 21 new products under development"
+  }
+ ]
+}

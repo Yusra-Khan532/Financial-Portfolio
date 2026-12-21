@@ -1,0 +1,301 @@
+{
+ "doc_id": "A-B-healthcare--healthcare-services--healthcare-service-provider",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "indiraivf",
+   "name": "Indira IVF Hospital",
+   "cin": null,
+   "basic_industry": "Healthcare Service Provider",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs a chain of fertility centres offering IVF, IUI and allied infertility treatments, with 186 centres across India as of July 2025 (ICRA).",
+   "aliases": [
+    "Indira IVF Hospital Limited",
+    "Indira IVF"
+   ],
+   "site": null
+  },
+  {
+   "key": "agilus",
+   "name": "Agilus Diagnostics",
+   "cin": null,
+   "basic_industry": "Healthcare Service Provider",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Fortis Healthcare (about 57.7% at July 2023, per CRISIL Ratings)",
+   "what": "The diagnostics arm of the Fortis group, formerly SRL, offering pathology and imaging services through over 410 labs (including joint ventures) in India (CRISIL Ratings, July 2023).",
+   "aliases": [
+    "Agilus Diagnostics Limited",
+    "Agilus Diagnostics Ltd",
+    "SRL Limited"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "indiraivf",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1604.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 4,
+   "quote": "Operating income 1,476.4 1,604.5"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1476.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 4,
+   "quote": "Operating income 1,476.4 1,604.5"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 297.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 4,
+   "quote": "PAT 266.2 297.8"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "op_margin",
+   "label": "Operating margin, OPBDIT over operating income (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 33.4,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 4,
+   "quote": "OPBDIT/OI 34.5% 33.4%"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "ivf_cycles",
+   "label": "IVF cycles performed (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 42622,
+   "unit": "cycles",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 1,
+   "quote": "While the number of IVF cycles stagnated in FY2025 at 42,622 compared to 42,484 in FY2024 (a YoY growth of 0.3%)"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "centres",
+   "label": "Operational centres (ICRA)",
+   "period": "July 2025",
+   "period_end": "2025-07-31",
+   "value": 186,
+   "unit": "centres",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 1,
+   "quote": "As of July 2025, the company had 186 operational centres (compared to 165 in March 2025)"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "debt_to_ebitda",
+   "label": "Total debt to operating profit (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 0.8,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 4,
+   "quote": "Total debt/OPBDIT (times) 1.2 0.8"
+  },
+  {
+   "company": "agilus",
+   "measure": "revenue",
+   "label": "Reported operating income (CRISIL Ratings)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 1347,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "Reported operating income Rs crore 1,347 1,605"
+  },
+  {
+   "company": "agilus",
+   "measure": "revenue",
+   "label": "Reported operating income (CRISIL Ratings)",
+   "period": "FY2022",
+   "period_end": "2022-03-31",
+   "value": 1605,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "Reported operating income Rs crore 1,347 1,605"
+  },
+  {
+   "company": "agilus",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (CRISIL Ratings)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 117,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "Reported profit after tax (PAT) Rs crore 117 555"
+  },
+  {
+   "company": "agilus",
+   "measure": "labs",
+   "label": "Labs, including joint ventures (CRISIL Ratings)",
+   "period": "July 2023",
+   "period_end": "2023-07-21",
+   "value": 410,
+   "unit": "labs",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "manages over 410 labs (including joint ventures) with over 3,700 customer touch points in India"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "ivf_cycles",
+   "label": "IVF cycles performed (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 42484,
+   "unit": "cycles",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 1,
+   "quote": "While the number of IVF cycles stagnated in FY2025 at 42,622 compared to 42,484 in FY2024 (a YoY growth of 0.3%)"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "realisation_per_cycle",
+   "label": "Realisation per IVF cycle (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 3.7,
+   "unit": "rupees lakh",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 1,
+   "quote": "majorly supported by improvement in realisation per cycle to around Rs. 3.7 lakh in FY2025 from Rs. 3.5 lakh in FY2024 (a YoY growth of 7.2%)"
+  },
+  {
+   "company": "indiraivf",
+   "measure": "centres",
+   "label": "Operational centres (ICRA)",
+   "period": "March 2025",
+   "period_end": "2025-03-31",
+   "value": 165,
+   "unit": "centres",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+   "page": 1,
+   "quote": "As of July 2025, the company had 186 operational centres (compared to 165 in March 2025)"
+  },
+  {
+   "company": "agilus",
+   "measure": "covid_test_share",
+   "label": "Covid and Covid-related tests, share of revenue (CRISIL Ratings)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 4,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "owing to decline in Covid and Covid-related tests, which accounted for just 4% of the topline in fiscal 2023 against 28% earlier"
+  },
+  {
+   "company": "agilus",
+   "measure": "south_india_share",
+   "label": "Share of revenue from South India (CRISIL Ratings)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 28,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "geographical diversity improved with the share of South India at 28% in fiscal 2023 against ~10% in fiscal 2021"
+  },
+  {
+   "company": "agilus",
+   "measure": "parent_stake",
+   "label": "Fortis Healthcare's stake (CRISIL Ratings)",
+   "period": "July 2023",
+   "period_end": "2023-07-21",
+   "value": 57.7,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "Currently, FHL owns ~57.7% stake in Agilus"
+  },
+  {
+   "company": "agilus",
+   "measure": "acquisition_cost",
+   "label": "Amount paid for the pathology business of RK Diagnostics, effective July 2022 (CRISIL Ratings)",
+   "period": "July 2022",
+   "period_end": "2022-07-31",
+   "value": 11,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "Agilus acquired the pathology business of RK Diagnostics (effective since July 2022) for Rs 11 crore (goodwill of Rs 10 crore)"
+  },
+  {
+   "company": "agilus",
+   "measure": "international_share",
+   "label": "Share of revenue from Middle East subsidiaries (CRISIL Ratings)",
+   "period": "July 2023",
+   "period_end": "2023-07-21",
+   "value": 2,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "It also has international presence through subsidiaries in the Middle East, which account for around 2% of the overall revenue"
+  },
+  {
+   "company": "agilus",
+   "measure": "customer_touch_points",
+   "label": "Customer touch points in India (CRISIL Ratings)",
+   "period": "July 2023",
+   "period_end": "2023-07-21",
+   "value": 3700,
+   "unit": "touch points",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+   "page": null,
+   "quote": "manages over 410 labs (including joint ventures) with over 3,700 customer touch points in India"
+  }
+ ]
+}

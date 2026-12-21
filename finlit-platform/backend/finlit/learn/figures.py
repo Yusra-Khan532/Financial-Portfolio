@@ -29,7 +29,7 @@ import html
 import logging
 import re
 import statistics
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
@@ -183,8 +183,38 @@ async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -
         scored = _num(r.pop("ttm_scored", None))
         r["ttm_net_profit"] = scored if scored is not None else ttm.get(r["symbol"])
     stamps = [r["updated_at"] for r in rows if r.get("updated_at")]
-    as_of = max(stamps).date().isoformat() if stamps else None
+    as_of = figures_day(max(stamps) if stamps else None, await _last_trade(conn, [r["symbol"] for r in rows]))
     return {"as_of": as_of, "source": SOURCE, "group": group_of(rows), "companies": companies_of(rows)}
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+async def _last_trade(conn, symbols: List[str]) -> Optional[datetime]:
+    """When the newest price of the group's own companies traded (listing_quotes.traded_at), or None when the list holds none of them. The
+    group's companies only: one stale row of another listing must not date every group's figures (it dated Banks 30 Oct in a test run)."""
+    if not symbols:
+        return None
+    try:
+        async with conn.transaction():          # a savepoint: a failed read leaves the rest of the night's work untouched
+            return await conn.fetchval("SELECT max(traded_at) FROM listing_quotes WHERE symbol = ANY($1::text[])", symbols)
+    except Exception:       # noqa: BLE001
+        log.warning("learn figures: the last trade time was not read; the figures' date is the scores' date", exc_info=True)
+        return None
+
+
+def figures_day(updated: Optional[datetime], traded: Optional[datetime]) -> Optional[str]:
+    """Task #869 (the owner's run of 20 Dec 2026: the Quick view said 18 Dec, the Full report 20 Dec, for the same prices): the date of the
+    figures is the day their prices traded (India time), not the day the scores were last worked out (a weekend run re-stamps Friday's prices
+    with Sunday). The scores' own date when no trade time is stored; never a later day than the scores were worked out. Pure: tested."""
+    def ist(t: datetime) -> date:
+        return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).astimezone(IST).date()
+    if updated is None:
+        return None
+    day = ist(updated)
+    if traded is not None:
+        day = min(day, ist(traded))
+    return day.isoformat()
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ writing a figure

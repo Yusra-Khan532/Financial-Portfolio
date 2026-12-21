@@ -1,0 +1,748 @@
+{
+ "doc_id": "A-I-capital-goods--aerospace-defense",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "mil",
+   "name": "Munitions India Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (100%), under the Department of Defence Production, Ministry of Defence",
+   "what": "Makes small, medium and large calibre ammunition, naval ammunition, mortar and aerial bombs, grenades, propellants, tank ammunition, rockets, explosives and pyrotechnics for the army, navy, air force and paramilitary forces, and exports them; it took over 12 production units of the erstwhile Ordnance Factory Board on 1 Oct 2021.",
+   "aliases": [
+    "Munitions India",
+    "MIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "avnl",
+   "name": "Armoured Vehicles Nigam Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (100%), under the Department of Defence Production, Ministry of Defence",
+   "what": "Designs, makes and maintains armoured, security and logistics vehicles for the defence forces, among them battle tanks, infantry combat vehicles, trawls and naval guns, at five units carved out of the erstwhile Ordnance Factory Board; headquartered at Avadi, Chennai.",
+   "aliases": [
+    "Armoured Vehicles Nigam",
+    "AVNL"
+   ],
+   "site": "avnl.co.in"
+  },
+  {
+   "key": "yil",
+   "name": "Yantra India Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (100%), under the Department of Defence Production, Ministry of Defence",
+   "what": "Makes ammunition hardware such as shells for tank guns, mortars, rockets and air-dropped bombs, cartridge cases, assault bridges and air drop platforms at eight units carved out of the erstwhile Ordnance Factory Board; based in Nagpur.",
+   "aliases": [
+    "Yantra India",
+    "YIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "iol",
+   "name": "India Optel Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (100%), under the Department of Defence Production, Ministry of Defence",
+   "what": "Makes electro-optical sensors, weapon sights and communication equipment for the army and other defence companies at three units in Dehradun and Chandigarh carved out of the erstwhile Ordnance Factory Board.",
+   "aliases": [
+    "India Optel",
+    "IOL"
+   ],
+   "site": null
+  },
+  {
+   "key": "brahmos",
+   "name": "BrahMos Aerospace Private Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "government",
+    "foreign_owned"
+   ],
+   "parent": "A joint venture of India's Defence Research and Development Organisation (DRDO, 50.5%) and NPO Mashinostroyeniya of Russia (NPOM, 49.5%)",
+   "what": "Designs, develops, makes and markets the BrahMos supersonic cruise missile systems and their ground-handling equipment, repair and training, for the Indian armed forces and for export.",
+   "aliases": [
+    "BrahMos Aerospace",
+    "BrahMos",
+    "BAPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "tasl",
+   "name": "Tata Advanced Systems Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons (wholly owned subsidiary; Tata Sons is not listed)",
+   "what": "The aerospace and defence arm of the Tata group, incorporated in 2007, working in aero-structures, missile and radar systems and sub-systems, command and control systems, unmanned aerial systems, optronic systems and homeland security.",
+   "aliases": [
+    "Tata Advanced Systems",
+    "TASL"
+   ],
+   "site": null
+  },
+  {
+   "key": "kssl",
+   "name": "Kalyani Strategic Systems Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bharat Forge Limited (listed), whose wholly owned subsidiary it is; its results are inside Bharat Forge's consolidated results",
+   "what": "The defence arm of the Kalyani group, incorporated in 2010, making artillery systems, protected vehicles, armoured vehicle upgrades, ammunition, air defence solutions, small arms and marine products.",
+   "aliases": [
+    "Kalyani Strategic Systems",
+    "KSSL"
+   ],
+   "site": null
+  },
+  {
+   "key": "sagar",
+   "name": "Sagar Defence Engineering Private Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A defence technology company incorporated in May 2015 that designs, develops and makes unmanned and autonomous systems for maritime, aerial, underwater and land use, for customers such as the Indian Navy, the Coast Guard and DRDO.",
+   "aliases": [
+    "Sagar Defence Engineering",
+    "Sagar Defence",
+    "SDEPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "mil",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Consolidated Financials, audited) (read 20 Dec 2026 20:14 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 8264.21,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 7,256.33 8,264.21"
+  },
+  {
+   "company": "mil",
+   "measure": "revenue_prev",
+   "label": "Total operating income, FY24 (Brief Consolidated Financials, audited) (read 20 Dec 2026 20:14 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 7256.33,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 7,256.33 8,264.21"
+  },
+  {
+   "company": "mil",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Consolidated Financials, audited) (read 20 Dec 2026 20:14 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 839.87,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 558.81 839.87"
+  },
+  {
+   "company": "mil",
+   "measure": "order_book",
+   "label": "Unexecuted order book, about (read 20 Dec 2026 20:14 IST)",
+   "period": "August 2025",
+   "period_end": "2025-08-31",
+   "value": 30000,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+   "page": 2,
+   "quote": "The company's unexecuted order book as of August 2025, stood at ~₹30,000 crore, which includes export orders worth ₹6000"
+  },
+  {
+   "company": "mil",
+   "measure": "export_revenue",
+   "label": "Revenue from exports, about 38% of revenue (read 20 Dec 2026 20:14 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3082,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+   "page": 2,
+   "quote": "In FY25, ₹3082 crore (~38%) of the revenue is contributed by the export market"
+  },
+  {
+   "company": "avnl",
+   "measure": "revenue",
+   "label": "Revenue from operations (Board's Report, Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4984.29,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.avnl.co.in/files/inline-documents/avnl_annual_rpt_stat.pdf",
+   "page": 1,
+   "quote": "During the year, the Company achieved the Revenue from Operations of ₹4984.29 crore as compared to the previous year ₹ 4663.16 crore."
+  },
+  {
+   "company": "avnl",
+   "measure": "revenue_prev",
+   "label": "Revenue from operations, FY24 (Board's Report, Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 4663.16,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.avnl.co.in/files/inline-documents/avnl_annual_rpt_stat.pdf",
+   "page": 1,
+   "quote": "During the year, the Company achieved the Revenue from Operations of ₹4984.29 crore as compared to the previous year ₹ 4663.16 crore."
+  },
+  {
+   "company": "avnl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Board's Report, Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 334.93,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.avnl.co.in/files/inline-documents/avnl_annual_rpt_stat.pdf",
+   "page": 1,
+   "quote": "Proﬁt/ (Loss) After Tax (PAT) 334.93 605.07"
+  },
+  {
+   "company": "avnl",
+   "measure": "net_profit_prev",
+   "label": "Profit after tax, FY24 (Board's Report, Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 605.07,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.avnl.co.in/files/inline-documents/avnl_annual_rpt_stat.pdf",
+   "page": 1,
+   "quote": "Proﬁt/ (Loss) After Tax (PAT) 334.93 605.07"
+  },
+  {
+   "company": "avnl",
+   "measure": "order_book",
+   "label": "Unexecuted order book (read 20 Dec 2026 20:17 IST)",
+   "period": "31 Jan 2026",
+   "period_end": "2026-01-31",
+   "value": 36662.4,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142236",
+   "page": 2,
+   "quote": "an unexecuted order book of Rs. 36,662.4 crore"
+  },
+  {
+   "company": "avnl",
+   "measure": "capacity",
+   "label": "Installed capacity (read 20 Dec 2026 20:17 IST)",
+   "period": "As on 8 Apr 2026",
+   "period_end": "2026-04-08",
+   "value": 140,
+   "unit": "vehicles a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142236",
+   "page": 4,
+   "quote": "with installed capacity to manufacture 140 vehicles per annum"
+  },
+  {
+   "company": "yil",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, audited) (read 20 Dec 2026 20:14 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 2822.14,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131030_Yantra_India_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 2,391.01 2,822.14"
+  },
+  {
+   "company": "yil",
+   "measure": "revenue_prev",
+   "label": "Total operating income, FY23 (Brief Financials, audited) (read 20 Dec 2026 20:14 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 2391.01,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131030_Yantra_India_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 2,391.01 2,822.14"
+  },
+  {
+   "company": "yil",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, audited) (read 20 Dec 2026 20:14 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 425.56,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131030_Yantra_India_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 42.40 425.56"
+  },
+  {
+   "company": "yil",
+   "measure": "order_book",
+   "label": "Unexecuted order book, about (read 20 Dec 2026 20:14 IST)",
+   "period": "September 2024",
+   "period_end": "2024-09-30",
+   "value": 2800,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131030_Yantra_India_Limited.pdf",
+   "page": 2,
+   "quote": "The company's unexecuted order book in September 2024 stood at ~₹2800 crore, including export orders worth ₹1200 crore."
+  },
+  {
+   "company": "iol",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, unaudited) (read 20 Dec 2026 20:15 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1381.94,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202407130749_India_Optel_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,083.57 1,381.94"
+  },
+  {
+   "company": "iol",
+   "measure": "revenue_prev",
+   "label": "Total operating income, FY23 (Brief Financials, audited) (read 20 Dec 2026 20:15 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 1083.57,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202407130749_India_Optel_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,083.57 1,381.94"
+  },
+  {
+   "company": "iol",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, unaudited) (read 20 Dec 2026 20:15 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 203.02,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202407130749_India_Optel_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 236.39 203.02"
+  },
+  {
+   "company": "iol",
+   "measure": "order_book",
+   "label": "Unexecuted order book (read 20 Dec 2026 20:15 IST)",
+   "period": "1 Apr 2024",
+   "period_end": "2024-04-01",
+   "value": 6793,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202407130749_India_Optel_Limited.pdf",
+   "page": 2,
+   "quote": "As on April 01, 2024, the unexecuted order book stood at ₹6,793 crore"
+  },
+  {
+   "company": "brahmos",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3498.96,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410141051_BrahMos_Aerospace_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 3,363.46 3,498.96"
+  },
+  {
+   "company": "brahmos",
+   "measure": "revenue_prev",
+   "label": "Total operating income, FY23 (Brief Financials, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 3363.46,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410141051_BrahMos_Aerospace_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 3,363.46 3,498.96"
+  },
+  {
+   "company": "brahmos",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 524.27,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410141051_BrahMos_Aerospace_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 386.00 524.27"
+  },
+  {
+   "company": "brahmos",
+   "measure": "order_book",
+   "label": "Order book, about (read 20 Dec 2026 20:16 IST)",
+   "period": "31 Jul 2024",
+   "period_end": "2024-07-31",
+   "value": 29625,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410141051_BrahMos_Aerospace_Private_Limited.pdf",
+   "page": 2,
+   "quote": "BAPL had a healthy order book of ~₹29,625 crore as on July 31, 2024"
+  },
+  {
+   "company": "tasl",
+   "measure": "revenue",
+   "label": "Revenue (Key Financial Indicators, TASL consolidated) (read 20 Dec 2026 20:15 IST)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 2982,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataAdvancedSystemsLimited_July%2007,%202022_RR_291040.html",
+   "page": null,
+   "quote": "Revenue Rs crore 2982 1694"
+  },
+  {
+   "company": "tasl",
+   "measure": "revenue_prev",
+   "label": "Revenue, FY21 (Key Financial Indicators, TASL consolidated) (read 20 Dec 2026 20:15 IST)",
+   "period": "FY21",
+   "period_end": "2021-03-31",
+   "value": 1694,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataAdvancedSystemsLimited_July%2007,%202022_RR_291040.html",
+   "page": null,
+   "quote": "Revenue Rs crore 2982 1694"
+  },
+  {
+   "company": "tasl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Key Financial Indicators, TASL consolidated) (read 20 Dec 2026 20:15 IST)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 81,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataAdvancedSystemsLimited_July%2007,%202022_RR_291040.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 81 (82)"
+  },
+  {
+   "company": "kssl",
+   "measure": "revenue",
+   "label": "Operating income (Key financial indicators, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1559.9,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+   "page": 4,
+   "quote": "Operating income (OI) 1722.6 1559.9"
+  },
+  {
+   "company": "kssl",
+   "measure": "revenue_prev",
+   "label": "Operating income, FY25 (Key financial indicators, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1722.6,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+   "page": 4,
+   "quote": "Operating income (OI) 1722.6 1559.9"
+  },
+  {
+   "company": "kssl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Key financial indicators, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 91.4,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+   "page": 4,
+   "quote": "PAT 254.1 91.4"
+  },
+  {
+   "company": "kssl",
+   "measure": "net_profit_prev",
+   "label": "Profit after tax, FY25 (Key financial indicators, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 254.1,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+   "page": 4,
+   "quote": "PAT 254.1 91.4"
+  },
+  {
+   "company": "kssl",
+   "measure": "order_book",
+   "label": "Standalone order book, about (read 20 Dec 2026 20:16 IST)",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 10771,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+   "page": 1,
+   "quote": "The company’s standalone order book position stood at around Rs. 10,771 crore as on June 30, 2026"
+  },
+  {
+   "company": "sagar",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 100.97,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121049_Sagar_Defence_Engineering_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 38.82 100.97"
+  },
+  {
+   "company": "sagar",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, audited) (read 20 Dec 2026 20:16 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 33.34,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121049_Sagar_Defence_Engineering_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 3.46 33.34"
+  },
+  {
+   "company": "sagar",
+   "measure": "order_book",
+   "label": "Order book (read 20 Dec 2026 20:16 IST)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 2730,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121049_Sagar_Defence_Engineering_Private_Limited.pdf",
+   "page": 2,
+   "quote": "As on September 30, 2025, SDEPL has an order book position of ₹2,730 crore"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "vop_total",
+   "label": "Value of defence production, all makers (Ministry of Defence Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY24",
+   "value": 127434,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+  },
+  {
+   "measure": "vop_dpsu",
+   "label": "Value of defence production, defence PSUs (excluding the new DPSUs) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY24",
+   "value": 74434,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+  },
+  {
+   "measure": "vop_new_dpsu",
+   "label": "Value of defence production, the seven new DPSUs (erstwhile OFB) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY24",
+   "value": 19551,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+  },
+  {
+   "measure": "vop_non_dpsu",
+   "label": "Value of defence production, other public makers (non-DPSUs) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY24",
+   "value": 6774,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+  },
+  {
+   "measure": "vop_private",
+   "label": "Value of defence production, private companies (read 20 Dec 2026 20:13 IST)",
+   "period": "FY24",
+   "value": 26675,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+  },
+  {
+   "measure": "vop_total_fy21",
+   "label": "Value of defence production, all makers (read 20 Dec 2026 20:13 IST)",
+   "period": "FY21",
+   "value": 84643,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2020-21 46711.00 14635.00 6029.00 17268.00 84643.00"
+  },
+  {
+   "measure": "vop_new_dpsu_fy21",
+   "label": "Value of defence production, the new DPSUs (erstwhile OFB) (read 20 Dec 2026 20:13 IST)",
+   "period": "FY21",
+   "value": 14635,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2020-21 46711.00 14635.00 6029.00 17268.00 84643.00"
+  },
+  {
+   "measure": "vop_private_fy21",
+   "label": "Value of defence production, private companies (read 20 Dec 2026 20:13 IST)",
+   "period": "FY21",
+   "value": 17268,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2020-21 46711.00 14635.00 6029.00 17268.00 84643.00"
+  },
+  {
+   "measure": "vop_dpsu_fy21",
+   "label": "Value of defence production, defence PSUs (read 20 Dec 2026 20:13 IST)",
+   "period": "FY21",
+   "value": 46711,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "2020-21 46711.00 14635.00 6029.00 17268.00 84643.00"
+  },
+  {
+   "measure": "exports_fy25",
+   "label": "Defence exports (read 20 Dec 2026 20:13 IST)",
+   "period": "FY25",
+   "value": 23622,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 109,
+   "quote": "Export value 10746 9116 8435 12815 15920 21083 23622"
+  },
+  {
+   "measure": "exports_fy24",
+   "label": "Defence exports (read 20 Dec 2026 20:13 IST)",
+   "period": "FY24",
+   "value": 21083,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 109,
+   "quote": "Export value 10746 9116 8435 12815 15920 21083 23622"
+  },
+  {
+   "measure": "exports_fy19",
+   "label": "Defence exports (read 20 Dec 2026 20:13 IST)",
+   "period": "FY19",
+   "value": 10746,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 109,
+   "quote": "Export value 10746 9116 8435 12815 15920 21083 23622"
+  },
+  {
+   "measure": "pil_items",
+   "label": "Items on the five positive indigenisation lists of the DPSUs (read 20 Dec 2026 20:13 IST)",
+   "period": "Annual Report 2024-25",
+   "value": 5012,
+   "unit": "items",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "Five Positive lndigenisation Lists (PlLs) consisting of 5012 critical items of DPSUs have been notified by DDP, of which 3025 items have been indigenised."
+  },
+  {
+   "measure": "pil_indigenised",
+   "label": "Of those items, indigenised (read 20 Dec 2026 20:13 IST)",
+   "period": "Annual Report 2024-25",
+   "value": 3025,
+   "unit": "items",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "Five Positive lndigenisation Lists (PlLs) consisting of 5012 critical items of DPSUs have been notified by DDP, of which 3025 items have been indigenised."
+  },
+  {
+   "measure": "defence_licences",
+   "label": "Defence industrial licences (read 20 Dec 2026 20:13 IST)",
+   "period": "Dec 2024",
+   "value": 728,
+   "unit": "licences",
+   "source_kind": "regulator_table",
+   "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+   "page": 110,
+   "quote": "Defence Licenses increased from 215 licenses in 2014 to 728 licenses in Dec 2024."
+  }
+ ]
+}

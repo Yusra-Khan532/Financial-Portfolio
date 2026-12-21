@@ -230,3 +230,15 @@ def test_the_nsdl_rows_carry_their_release_as_source():
     r = b["sectors"]["Financial Services"]["fortnights"][0]
     assert r["src"] == {"doc": "NSDL, FPI investment by sector, 16–30 Nov 2026", "url": "https://www.fpi.nsdl.co.in/2026-11-30.html",
                         "page": None, "date": "2026-11-30", "kind": "official"}
+
+
+def test_refresh_adds_the_ownership_block_alone(tmp_path, monkeypatch):
+    facts = _facts()
+    old = {"industry": "Banks", "as_of": "18 Dec 2026", "group": {"level": "industry", "value": "Banks"}, "companies": [{"symbol": "AAA", "market_cap": 1}],
+           "aggregate": {"pe": 1}}
+    p = tmp_path / "f.json"
+    p.write_text(json.dumps(old), encoding="utf-8")
+    monkeypatch.setattr(facts, "ownership_of", lambda base, level, name, cos, as_of: {"status": "ok", "level": level, "name": name, "asOf": as_of})
+    new = facts.refresh(p, "https://x", ["ownership"])
+    assert new["ownership"] == {"status": "ok", "level": "industry", "name": "Banks", "asOf": "18 Dec 2026"}
+    assert {k: v for k, v in new.items() if k not in ("ownership", "refreshed")} == old

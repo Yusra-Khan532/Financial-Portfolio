@@ -26,7 +26,6247 @@
   "pe": "market value divided by the last four quarters' profit attributable to shareholders"
  },
  "kpis": {
-  "status": "not available: /api/kpis/industry/banks answered 401 (task #763 not live, or the route needs a sign-in)"
+  "status": "ok",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/public-sector-bank",
+  "registry": [
+   {
+    "id": "casa",
+    "name": "CASA ratio",
+    "definition": "Current and savings account deposits as a share of total deposits, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The share of deposits on which the bank pays little or no interest; a change shows a shift in the bank's cost of funds.",
+    "whenNotFiled": "CASA is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks print it in the investor presentation or press release, and some smaller banks print it in neither.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "nim",
+    "name": "Net interest margin",
+    "definition": "Net interest income as a share of average interest-earning assets (or of average total assets, as the bank states), annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "What the bank earns on its loans and investments above what it pays on deposits and borrowings; each bank states its own base, so a bank is first read against its own past.",
+    "whenNotFiled": "NIM is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks print it in the investor presentation, each on its own base.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "gnpa",
+    "name": "Gross NPA",
+    "definition": "Gross non-performing assets as a % of gross advances, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The share of the loan book on which interest or principal is overdue for more than 90 days, before provisions.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's (the filing not kept or not read yet), never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "nnpa",
+    "name": "Net NPA",
+    "definition": "Net non-performing assets (after provisions) as a % of net advances, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Bad loans still on the books after the provisions set aside for them.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's, never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "pcr",
+    "name": "Provision coverage ratio",
+    "definition": "Provisions held against NPAs as a % of gross NPAs, at the end of the quarter (with or without technical write-offs, as the bank states).",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "How much of the bad loans is already covered by provisions; banks differ on whether written-off loans are counted.",
+    "whenNotFiled": "PCR is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks print it in the investor presentation, stating whether it includes technical write-offs.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "credit_cost",
+    "name": "Credit cost",
+    "definition": "Provisions for loan losses in the period as a % of average advances, annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "What bad loans cost the bank in the period, against the size of its loan book.",
+    "whenNotFiled": "Credit cost is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks that print it do so in the presentation or the call, each on its own base, and FinLit does not work it out for a bank that does not.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "car",
+    "name": "Capital adequacy ratio (CRAR)",
+    "definition": "Total capital as a % of risk-weighted assets under Basel III, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The bank's capital cushion against its risk-weighted loans and investments; RBI sets the minimum.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's, never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "cet1",
+    "name": "CET1 ratio",
+    "definition": "Common equity tier 1 capital as a % of risk-weighted assets under Basel III, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The core part of the capital cushion: equity and reserves, without bonds counted as capital.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's, never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "roa",
+    "name": "Return on assets",
+    "definition": "Net profit as a % of average total assets; the results filing says whether the quarter's figure is annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Profit earned on everything the bank holds; the basis (annualised or for the quarter alone) is shown with each figure.",
+    "whenNotFiled": "Every listed bank must print it in its results filing (SEBI's format for a bank's quarterly results (its analytical ratios)); a blank here is FinLit's, never the bank's.",
+    "requiredByFormat": true,
+    "appliesTo": []
+   },
+   {
+    "id": "roe",
+    "name": "Return on equity",
+    "definition": "Net profit as a % of average net worth, annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "Profit earned on the shareholders' money in the bank.",
+    "whenNotFiled": "RoE is not in SEBI's format for a bank's quarterly results (its analytical ratios); banks print it in the investor presentation, and FinLit does not work it out for a bank that does not.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   }
+  ],
+  "note": "Five of the ten KPIs are in SEBI's format for a bank's quarterly results (its analytical ratios), which every listed bank must file each quarter: capital adequacy, CET1, gross and net NPA and return on assets. The other five (CASA, NIM, PCR, credit cost, RoE) are the bank's own disclosures, in its investor presentation or press release, and each bank states its own base.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "casa",
+    "label": "CASA ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "nim",
+    "label": "Net interest margin",
+    "unit": "%"
+   },
+   {
+    "measure": "gnpa",
+    "label": "Gross NPA",
+    "unit": "%"
+   },
+   {
+    "measure": "nnpa",
+    "label": "Net NPA",
+    "unit": "%"
+   },
+   {
+    "measure": "pcr",
+    "label": "Provision coverage ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "credit_cost",
+    "label": "Credit cost",
+    "unit": "%"
+   },
+   {
+    "measure": "car",
+    "label": "Capital adequacy ratio (CRAR)",
+    "unit": "%"
+   },
+   {
+    "measure": "cet1",
+    "label": "CET1 ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "roa",
+    "label": "Return on assets",
+    "unit": "%"
+   },
+   {
+    "measure": "roe",
+    "label": "Return on equity",
+    "unit": "%"
+   }
+  ],
+  "companies": [
+   {
+    "symbol": "CENTRALBK",
+    "values": {
+     "casa": {
+      "measure": "casa",
+      "label": "CASA ratio",
+      "value": 44.65,
+      "unit": "%",
+      "asPrinted": "44.65%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 11,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "nim": {
+      "measure": "nim",
+      "label": "Net interest margin",
+      "value": 3.01,
+      "unit": "%",
+      "asPrinted": "3.01%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 11,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "gnpa": {
+      "measure": "gnpa",
+      "label": "Gross NPA",
+      "value": 2.39,
+      "unit": "%",
+      "asPrinted": "2.39%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 9,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "nnpa": {
+      "measure": "nnpa",
+      "label": "Net NPA",
+      "value": 0.31,
+      "unit": "%",
+      "asPrinted": "0.31%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 9,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "pcr": {
+      "measure": "pcr",
+      "label": "Provision coverage ratio",
+      "value": 97.16,
+      "unit": "%",
+      "asPrinted": "97.16%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 16,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "credit_cost": {
+      "measure": "credit_cost",
+      "label": "Credit cost",
+      "value": 0.47,
+      "unit": "%",
+      "asPrinted": "0.47%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 15,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "car": {
+      "measure": "car",
+      "label": "Capital adequacy ratio (CRAR)",
+      "value": 17.68,
+      "unit": "%",
+      "asPrinted": "17.68%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 6,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "cet1": {
+      "measure": "cet1",
+      "label": "CET1 ratio",
+      "value": 15.97,
+      "unit": "%",
+      "asPrinted": "15.97%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 6,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "roa": {
+      "measure": "roa",
+      "label": "Return on assets",
+      "value": 1.03,
+      "unit": "%",
+      "asPrinted": "1.03%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 9,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     },
+     "roe": {
+      "measure": "roe",
+      "label": "Return on equity",
+      "value": 15.5,
+      "unit": "%",
+      "asPrinted": "15.5%",
+      "period": "Q2 FY27",
+      "basis": null,
+      "source": "filing",
+      "reader": "filing",
+      "document": {
+       "kind": "Investor presentation",
+       "filed": "2026-12-07",
+       "page": 15,
+       "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+      }
+     }
+    }
+   }
+  ],
+  "table": [
+   {
+    "symbol": "BANKBARODA",
+    "name": "Bank Of Baroda",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026163504_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026170431_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026164019_presentationfinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026165413_presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026163504_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026170431_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026164019_presentationfinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026165413_presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026162256_SEFINALRESULTS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026165710_SERESULTS1.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026163340_SEFINALQ4NEW.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026164920_NewfinalQ3.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026162256_SEFINALRESULTS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026165710_SERESULTS1.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026163340_SEFINALQ4NEW.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026164920_NewfinalQ3.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026163504_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026170431_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026164019_presentationfinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026165413_presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026163504_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026170431_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026164019_presentationfinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026165413_presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026162256_SEFINALRESULTS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026165710_SERESULTS1.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026163340_SEFINALQ4NEW.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026164920_NewfinalQ3.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026162256_SEFINALRESULTS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026165710_SERESULTS1.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026163340_SEFINALQ4NEW.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026164920_NewfinalQ3.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026162256_SEFINALRESULTS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026165710_SERESULTS1.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026163340_SEFINALQ4NEW.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026164920_NewfinalQ3.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026163504_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_24072026170431_SEPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_08052026164019_presentationfinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-30",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30012026165413_presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "BANKINDIA",
+    "name": "Bank Of India",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026171023_presentationQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_08092026171721_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_15052026162852_BOI_Q4TRANSCIPT.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026165327_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026171023_presentationQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_08092026171721_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_15052026162852_BOI_Q4TRANSCIPT.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026165327_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026170215_resultsQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_24072026165502_Boardresults30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026163815_Q3FY26Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026170215_resultsQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_24072026165502_Boardresults30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026163815_Q3FY26Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026171023_presentationQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_08092026171721_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_15052026162852_BOI_Q4TRANSCIPT.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026165327_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026171023_presentationQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_08092026171721_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_15052026162852_BOI_Q4TRANSCIPT.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026165327_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026170215_resultsQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_24072026165502_Boardresults30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026163815_Q3FY26Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026170215_resultsQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_24072026165502_Boardresults30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026163815_Q3FY26Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026170215_resultsQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_24072026165502_Boardresults30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026163815_Q3FY26Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 23 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-23",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_23102026171023_presentationQ2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-08",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA6_08092026171721_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_15052026162852_BOI_Q4TRANSCIPT.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-21",
+        "link": "https://nsearchives.nseindia.com/corporate/BANKINDIA5_21012026165327_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "CANBK",
+    "name": "Canara Bank",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026121259_LettertoSE14102026IPsD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121606_LettertoSEIP30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026131648_LettertoSE11052026IP.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026131234_LettertoSEIP290102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026121259_LettertoSE14102026IPsD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121606_LettertoSEIP30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026131648_LettertoSE11052026IP.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026131234_LettertoSEIP290102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026120739_LettertoSE14102026fs.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121113_Outcomefinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026130600_LettertoSEOutcome11052026FinalSd.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026125804_LettertoSE29012026Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026120739_LettertoSE14102026fs.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121113_Outcomefinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026130600_LettertoSEOutcome11052026FinalSd.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026125804_LettertoSE29012026Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026121259_LettertoSE14102026IPsD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121606_LettertoSEIP30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026131648_LettertoSE11052026IP.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026131234_LettertoSEIP290102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026121259_LettertoSE14102026IPsD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121606_LettertoSEIP30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026131648_LettertoSE11052026IP.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026131234_LettertoSEIP290102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026120739_LettertoSE14102026fs.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121113_Outcomefinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026130600_LettertoSEOutcome11052026FinalSd.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026125804_LettertoSE29012026Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026120739_LettertoSE14102026fs.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121113_Outcomefinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026130600_LettertoSEOutcome11052026FinalSd.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026125804_LettertoSE29012026Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026120739_LettertoSE14102026fs.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121113_Outcomefinal.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026130600_LettertoSEOutcome11052026FinalSd.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026125804_LettertoSE29012026Sd.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026121259_LettertoSE14102026IPsD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-27",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_27072026121606_LettertoSEIP30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-11",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_11052026131648_LettertoSE11052026IP.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CANBK_29012026131234_LettertoSEIP290102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "CENTRALBK",
+    "name": "Central Bank Of India",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 44.65,
+       "unit": "%",
+       "asPrinted": "44.65%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 11,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "50.58 50.39 50.02 48.91 47.30 46.83 44.65"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30092026131148_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026181548_Final_SE_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17012026183851_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 3.01,
+       "unit": "%",
+       "asPrinted": "3.01%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 11,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "3.21 3.47 3.40 3.40 3.07 2.89 3.01"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30092026131148_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026181548_Final_SE_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17012026183851_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 2.39,
+       "unit": "%",
+       "asPrinted": "2.39%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 9,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "2.39% Gross NPA % 62 bps"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17072026131402_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026180705_Final_Financial_Result_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_16012026135257_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 0.31,
+       "unit": "%",
+       "asPrinted": "0.31%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 9,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "0.31% Net NPA % 17 bps"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17072026131402_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026180705_Final_Financial_Result_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_16012026135257_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 97.16,
+       "unit": "%",
+       "asPrinted": "97.16%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 16,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "86.69 92.48 93.58 96.54 95.97 97.16"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30092026131148_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026181548_Final_SE_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17012026183851_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 0.47,
+       "unit": "%",
+       "asPrinted": "0.47%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 15,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "Credit Cost(%) 1.40 1.80 1.50 1.10 0.52 0.45 0.47"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30092026131148_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026181548_Final_SE_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17012026183851_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 17.68,
+       "unit": "%",
+       "asPrinted": "17.68%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 6,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "CRAR 13.01 13.51 13.84 13.84 13.33 13.56 14.12 15.08 17.02 17.91 17.68"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17072026131402_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026180705_Final_Financial_Result_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_16012026135257_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 15.97,
+       "unit": "%",
+       "asPrinted": "15.97%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 6,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "CET 1 11.06 11.53 11.48 11.48 11.41 11.62 12.11 12.46 14.73 15.61 15.97"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17072026131402_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026180705_Final_Financial_Result_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_16012026135257_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 1.03,
+       "unit": "%",
+       "asPrinted": "1.03%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 9,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "1.03% ROA 2 bps"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17072026131402_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026180705_Final_Financial_Result_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_16012026135257_Final_SE_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": 15.5,
+       "unit": "%",
+       "asPrinted": "15.5%",
+       "basis": null,
+       "reader": "filing",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-07",
+        "page": 15,
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_07122026153050_Final_SE_Corporate_Presentation.pdf"
+       },
+       "quote": "ROE (%) 4.49 6.42 9.53 12.48 13.00* 14.24 15.50"
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30092026131148_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_30042026181548_Final_SE_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/CENTRALBK_17012026183851_Final_SE_Corporate_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "INDIANB",
+    "name": "Indian Bank",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026142033_SE_Presentation30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_19082026193733_SE_Analyst_Presentation19082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026150943_SE_Presentation_29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026144500_SE_Presentation22012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026142033_SE_Presentation30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_19082026193733_SE_Analyst_Presentation19082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026150943_SE_Presentation_29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026144500_SE_Presentation22012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026125328_SE_Q2_FY27Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_10072026123406_SE_Q1FY27_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026135814_SE_Result29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026132733_SE_Q3FY26_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026125328_SE_Q2_FY27Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_10072026123406_SE_Q1FY27_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026135814_SE_Result29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026132733_SE_Q3FY26_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026142033_SE_Presentation30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_19082026193733_SE_Analyst_Presentation19082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026150943_SE_Presentation_29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026144500_SE_Presentation22012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026142033_SE_Presentation30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_19082026193733_SE_Analyst_Presentation19082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026150943_SE_Presentation_29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026144500_SE_Presentation22012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026125328_SE_Q2_FY27Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_10072026123406_SE_Q1FY27_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026135814_SE_Result29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026132733_SE_Q3FY26_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026125328_SE_Q2_FY27Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_10072026123406_SE_Q1FY27_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026135814_SE_Result29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026132733_SE_Q3FY26_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026125328_SE_Q2_FY27Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_10072026123406_SE_Q1FY27_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026135814_SE_Result29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026132733_SE_Q3FY26_Result.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_15102026142033_SE_Presentation30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_19082026193733_SE_Analyst_Presentation19082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_29042026150943_SE_Presentation_29042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-22",
+        "link": "https://nsearchives.nseindia.com/corporate/INDIANB_22012026144500_SE_Presentation22012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "IOB",
+    "name": "Indian Overseas Bank",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026161138_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026153744_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_30042026142848_FINAL_IOB_PERFORMANCE_ANALYSIS_Q4_FY_26.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_14012026142024_IOB_Performance_Analysis_Q3_FY_2025-26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026161138_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026153744_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_30042026142848_FINAL_IOB_PERFORMANCE_ANALYSIS_Q4_FY_26.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_14012026142024_IOB_Performance_Analysis_Q3_FY_2025-26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026123033_FINAL_SIGNED_RESULTS_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026130413_UPLOADING.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_29042026124541_FINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-13",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_05022026180801_FINAL_FOR_UPLOAD_2.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026123033_FINAL_SIGNED_RESULTS_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026130413_UPLOADING.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_29042026124541_FINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-13",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_05022026180801_FINAL_FOR_UPLOAD_2.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026161138_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026153744_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_30042026142848_FINAL_IOB_PERFORMANCE_ANALYSIS_Q4_FY_26.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_14012026142024_IOB_Performance_Analysis_Q3_FY_2025-26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026161138_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026153744_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_30042026142848_FINAL_IOB_PERFORMANCE_ANALYSIS_Q4_FY_26.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_14012026142024_IOB_Performance_Analysis_Q3_FY_2025-26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026123033_FINAL_SIGNED_RESULTS_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026130413_UPLOADING.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_29042026124541_FINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-13",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_05022026180801_FINAL_FOR_UPLOAD_2.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026123033_FINAL_SIGNED_RESULTS_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026130413_UPLOADING.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_29042026124541_FINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-13",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_05022026180801_FINAL_FOR_UPLOAD_2.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026123033_FINAL_SIGNED_RESULTS_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026130413_UPLOADING.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-29",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_29042026124541_FINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-13",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_05022026180801_FINAL_FOR_UPLOAD_2.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_26102026161138_investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-20",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_20072026153744_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-30",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_30042026142848_FINAL_IOB_PERFORMANCE_ANALYSIS_Q4_FY_26.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/IOB_14012026142024_IOB_Performance_Analysis_Q3_FY_2025-26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "MAHABANK",
+    "name": "Bank Of Maharashtra",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026152651_LettertoSE_InvestorPresentation26102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-07",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_07092026225744_LettertoSE_Investor_Presentation_07092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026151810_LettertoSE_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026143355_Letter_to_SE-_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026152651_LettertoSE_InvestorPresentation26102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-07",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_07092026225744_LettertoSE_Investor_Presentation_07092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026151810_LettertoSE_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026143355_Letter_to_SE-_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026151843_Financial_Results_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_10072026141218_LettertoSE_Outcome_of_Board_10072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026150229_Financial_Results_20042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026141445_BoardMeetingOutcome_13012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026151843_Financial_Results_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_10072026141218_LettertoSE_Outcome_of_Board_10072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026150229_Financial_Results_20042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026141445_BoardMeetingOutcome_13012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026152651_LettertoSE_InvestorPresentation26102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-07",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_07092026225744_LettertoSE_Investor_Presentation_07092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026151810_LettertoSE_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026143355_Letter_to_SE-_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026152651_LettertoSE_InvestorPresentation26102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-07",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_07092026225744_LettertoSE_Investor_Presentation_07092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026151810_LettertoSE_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026143355_Letter_to_SE-_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026151843_Financial_Results_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_10072026141218_LettertoSE_Outcome_of_Board_10072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026150229_Financial_Results_20042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026141445_BoardMeetingOutcome_13012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026151843_Financial_Results_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_10072026141218_LettertoSE_Outcome_of_Board_10072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026150229_Financial_Results_20042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026141445_BoardMeetingOutcome_13012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026151843_Financial_Results_30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-10",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_10072026141218_LettertoSE_Outcome_of_Board_10072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026150229_Financial_Results_20042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026141445_BoardMeetingOutcome_13012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_26102026152651_LettertoSE_InvestorPresentation26102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-07",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_07092026225744_LettertoSE_Investor_Presentation_07092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-20",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_20042026151810_LettertoSE_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-13",
+        "link": "https://nsearchives.nseindia.com/corporate/MAHABANK_13012026143355_Letter_to_SE-_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "PNB",
+    "name": "Punjab National Bank",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162720_Intimation_AnalystPresentation_16102026_DS_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19082026130438_Intimation_presentation_19082026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026133509_Intimation_Analyst_Presentation_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026141119_Intimation_Analyst_Presentation_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162720_Intimation_AnalystPresentation_16102026_DS_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19082026130438_Intimation_presentation_19082026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026133509_Intimation_Analyst_Presentation_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026141119_Intimation_Analyst_Presentation_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162335_Intimation_Outcome_Board_Meeting_16102026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_18072026123354_Intimation_Outcome_of_Board_Meeting_18072026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026125705_Intimation_Outcome_of_Board_Meeting_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026185953_Intimation_Outcome_Board_Meeting_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162335_Intimation_Outcome_Board_Meeting_16102026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_18072026123354_Intimation_Outcome_of_Board_Meeting_18072026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026125705_Intimation_Outcome_of_Board_Meeting_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026185953_Intimation_Outcome_Board_Meeting_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162720_Intimation_AnalystPresentation_16102026_DS_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19082026130438_Intimation_presentation_19082026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026133509_Intimation_Analyst_Presentation_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026141119_Intimation_Analyst_Presentation_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162720_Intimation_AnalystPresentation_16102026_DS_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19082026130438_Intimation_presentation_19082026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026133509_Intimation_Analyst_Presentation_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026141119_Intimation_Analyst_Presentation_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162335_Intimation_Outcome_Board_Meeting_16102026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_18072026123354_Intimation_Outcome_of_Board_Meeting_18072026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026125705_Intimation_Outcome_of_Board_Meeting_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026185953_Intimation_Outcome_Board_Meeting_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162335_Intimation_Outcome_Board_Meeting_16102026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_18072026123354_Intimation_Outcome_of_Board_Meeting_18072026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026125705_Intimation_Outcome_of_Board_Meeting_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026185953_Intimation_Outcome_Board_Meeting_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162335_Intimation_Outcome_Board_Meeting_16102026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_18072026123354_Intimation_Outcome_of_Board_Meeting_18072026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026125705_Intimation_Outcome_of_Board_Meeting_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026185953_Intimation_Outcome_Board_Meeting_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162720_Intimation_AnalystPresentation_16102026_DS_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19082026130438_Intimation_presentation_19082026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-05",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_05052026133509_Intimation_Analyst_Presentation_05052026_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-19",
+        "link": "https://nsearchives.nseindia.com/corporate/pnb2_19012026141119_Intimation_Analyst_Presentation_19012026_0001_DS.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "PSB",
+    "name": "Punjab & Sind Bank",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026195921_bsense17102026ppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-01",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_01092026160410_bsense01092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026221411_bsenseppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026210302_bsense17012026pptrect.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026195921_bsense17102026ppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-01",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_01092026160410_bsense01092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026221411_bsenseppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026210302_bsense17012026pptrect.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026183717_bsense17102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_18072026174927_bsense18072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026185109_bsense27042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026153524_bsense17012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026183717_bsense17102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_18072026174927_bsense18072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026185109_bsense27042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026153524_bsense17012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026195921_bsense17102026ppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-01",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_01092026160410_bsense01092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026221411_bsenseppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026210302_bsense17012026pptrect.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026195921_bsense17102026ppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-01",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_01092026160410_bsense01092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026221411_bsenseppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026210302_bsense17012026pptrect.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026183717_bsense17102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_18072026174927_bsense18072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026185109_bsense27042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026153524_bsense17012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026183717_bsense17102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_18072026174927_bsense18072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026185109_bsense27042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026153524_bsense17012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026183717_bsense17102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-18",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_18072026174927_bsense18072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026185109_bsense27042026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026153524_bsense17012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 17 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17102026195921_bsense17102026ppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-09-01",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_01092026160410_bsense01092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-27",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_27042026221411_bsenseppt.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/PSB_17012026210302_bsense17012026pptrect.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SBIN",
+    "name": "State Bank Of India",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026134157_AnalystMeet_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026134157_AnalystMeet_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026134649_FR_DSC.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026134346_FR.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026140049_Results_Q4_080526.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026133016_FR_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026134649_FR_DSC.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026134346_FR.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026140049_Results_Q4_080526.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026133016_FR_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026134157_AnalystMeet_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026134157_AnalystMeet_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026134649_FR_DSC.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026134346_FR.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026140049_Results_Q4_080526.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026133016_FR_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026134649_FR_DSC.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026134346_FR.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026140049_Results_Q4_080526.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026133016_FR_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026134649_FR_DSC.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026134346_FR.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026140049_Results_Q4_080526.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026133016_FR_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-08",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-07",
+        "link": "https://nsearchives.nseindia.com/corporate/SBIN_07022026134157_AnalystMeet_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "UCOBANK",
+    "name": "UCO Bank",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_02112026105716_NSEBSEIP02112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-30",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_30072026124124_NSEBSETRANSCRIPT30072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_28012026145320_NSEBSETRANSCRIPTQ3FY26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_02112026105716_NSEBSEIP02112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-30",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_30072026124124_NSEBSETRANSCRIPT30072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_28012026145320_NSEBSETRANSCRIPTQ3FY26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_15102026131612_NSEFRSEpt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-22",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_22072026163711_PPT30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-25",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_25042026201129_NSEBSEPPTFINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_17012026155846_PPTNSEBSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_15102026131612_NSEFRSEpt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-22",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_22072026163711_PPT30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-25",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_25042026201129_NSEBSEPPTFINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_17012026155846_PPTNSEBSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_02112026105716_NSEBSEIP02112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-30",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_30072026124124_NSEBSETRANSCRIPT30072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_28012026145320_NSEBSETRANSCRIPTQ3FY26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_02112026105716_NSEBSEIP02112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-30",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_30072026124124_NSEBSETRANSCRIPT30072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_28012026145320_NSEBSETRANSCRIPTQ3FY26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_15102026131612_NSEFRSEpt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-22",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_22072026163711_PPT30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-25",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_25042026201129_NSEBSEPPTFINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_17012026155846_PPTNSEBSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_15102026131612_NSEFRSEpt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-22",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_22072026163711_PPT30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-25",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_25042026201129_NSEBSEPPTFINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_17012026155846_PPTNSEBSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_15102026131612_NSEFRSEpt.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-22",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_22072026163711_PPT30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-25",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_25042026201129_NSEBSEPPTFINAL.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-17",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_17012026155846_PPTNSEBSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_02112026105716_NSEBSEIP02112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-30",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_30072026124124_NSEBSETRANSCRIPT30072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/UCOBANK_28012026145320_NSEBSETRANSCRIPTQ3FY26.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "UNIONBANK",
+    "name": "Union Bank Of India",
+    "basicIndustry": "Public Sector Bank",
+    "kpis": {
+     "casa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026122926_Presentation_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-21",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_21082026111941_21082026_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026131503_Presentation_31032026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026130554_Presentation_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nim": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026122926_Presentation_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-21",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_21082026111941_21082026_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026131503_Presentation_31032026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026130554_Presentation_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026120305_Results_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_15072026121126_RESULT_JUNE2026_.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026124803_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026124434_Results_Dec_2025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026120305_Results_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_15072026121126_RESULT_JUNE2026_.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026124803_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026124434_Results_Dec_2025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026122926_Presentation_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-21",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_21082026111941_21082026_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026131503_Presentation_31032026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026130554_Presentation_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "credit_cost": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026122926_Presentation_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-21",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_21082026111941_21082026_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026131503_Presentation_31032026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026130554_Presentation_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026120305_Results_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_15072026121126_RESULT_JUNE2026_.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026124803_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026124434_Results_Dec_2025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "cet1": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026120305_Results_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_15072026121126_RESULT_JUNE2026_.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026124803_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026124434_Results_Dec_2025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026120305_Results_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_15072026121126_RESULT_JUNE2026_.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026124803_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026124434_Results_Dec_2025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "roe": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 19 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-19",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_19102026122926_Presentation_Sept2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-21",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_21082026111941_21082026_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-23",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_23042026131503_Presentation_31032026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-14",
+        "link": "https://nsearchives.nseindia.com/corporate/UNIONBANK_14012026130554_Presentation_31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 12,
+   "cells": 600,
+   "filled": 10,
+   "notFilled": 590,
+   "companiesWithAValue": 1,
+   "asOf": "2026-12-21"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
  "unlisted": {
   "doc_id": "A-B-financial-services--banks--public-sector-bank",
@@ -3000,5 +9240,8 @@
     }
    ]
   }
+ },
+ "refreshed": {
+  "kpis": "2026-12-21T05:38:45+00:00"
  }
 }
