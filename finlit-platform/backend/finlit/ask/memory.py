@@ -550,9 +550,33 @@ async def has_recent(pool, user_id: str) -> bool:
             "AND asked_at >= now() - make_interval(secs => $3))", user_id, SINCE_AFTER.total_seconds(), SINCE_WITHIN.total_seconds()))
 
 
-async def match(pool, user_id: str, topic: Tuple[str, str, str, str]) -> Tuple[Optional[Dict[str, Any]], str]:
+# Task #867 (the owner's check of 22 Dec 2026): "what did the RBI decide on rates?" opened with a "Since you last asked" line about an earlier RBI
+# question on lending and capital rules. A broad subject (the economy, the market, all funds or sectors) holds every question about it under one
+# topic key, so for one of those the earlier question must also be about the same thing: its words, less the subject's own and the small ones,
+# share at least half of the shorter question's (and one at the least). A company, a fund or a sector is specific enough with its key alone.
+BROAD = ("all", "india")
+_SAME_STOP = _CONCEPT_STOP | set("""rbi reserve bank india indian india's economy economic market markets nifty sensex now latest today current currently
+recent recently new update updates its has have had been give show me tell say says said will would should could much many any some there their
+than then also just more most less over under into from year years month months week weeks quarter""".split())
+
+
+def _content_words(text: str) -> set:
+    words = (w.replace("/", "") for w in _WORDS.findall((text or "").lower()))
+    return {w[:-1] if len(w) > 4 and w.endswith("s") else w for w in words if len(w) > 2 and w not in _SAME_STOP}
+
+
+def same_question(a: str, b: str) -> bool:
+    """Two questions on a broad subject are about the same thing (see above). Pure: tested."""
+    wa, wb = _content_words(a), _content_words(b)
+    if not wa or not wb:
+        return False
+    return len(wa & wb) >= max(1, -(-min(len(wa), len(wb)) // 2))
+
+
+async def match(pool, user_id: str, topic: Tuple[str, str, str, str], question: str = "") -> Tuple[Optional[Dict[str, Any]], str]:
     """The earlier answer this question repeats: the same topic key (subject and intent), a "strong" match. The same subject with another intent is
-    no match since task #867 (it is counted as "weak_other_question"). Only when the newest row of the subject was asked at least 1 hour ago (asked
+    no match since task #867 (it is counted as "weak_other_question"); on a broad subject the earlier question must also be the same one in its
+    words (same_question). Only when the newest row of the subject was asked at least 1 hour ago (asked
     10 minutes ago, the member has just read it) and the matched row at most 30 days ago. Returns (row or None, the reason)."""
     key, sk, sid, _ = topic
     async with pool.acquire() as conn:
@@ -568,6 +592,8 @@ async def match(pool, user_id: str, topic: Tuple[str, str, str, str]) -> Tuple[O
     if newest["recent"]:
         return None, "recent"
     strong = by.get(True)
+    if strong is not None and sid in BROAD and not same_question(question, strong["question"]):
+        return None, "weak_other_question"          # task #867: the economy's key alone is not the same question (see same_question)
     if strong is not None:
         return _match_row(strong, "strong"), "strong"
     # Task #867 (the owner's member run of 20 Dec 2026): a "since you last asked" line about another question on the same subject (asked about
