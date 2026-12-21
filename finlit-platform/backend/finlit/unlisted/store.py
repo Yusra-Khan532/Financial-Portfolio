@@ -84,7 +84,21 @@ def site_url(site: Optional[str]) -> Optional[str]:
     return s if re.match(r"https?://", s, re.I) else "https://" + s.lstrip("/")
 
 
+# Brickwork Ratings' rationales are served from bcrisp.in, not brickworkratings.com (A3-auto checked all 32 links on brickworkratings.com, 21 Dec
+# 2026). That host is allowed for a rating rationale only, only over https, and only at the rationale page itself: nothing else on bcrisp.in.
+BRICKWORK_RATIONALE = re.compile(r"^/BLRHTML/HTMLDocument/ViewRatingRationale(?:Initial|Review)$")
+
+
+def brickwork_rationale(link: str) -> bool:
+    """A Brickwork rationale page: https://bcrisp.in/BLRHTML/HTMLDocument/ViewRatingRationale{Initial,Review}?id=<id>, nothing else."""
+    u = urlsplit(link or "")
+    return (u.scheme == "https" and (u.hostname or "").lower() == "bcrisp.in" and bool(BRICKWORK_RATIONALE.match(u.path))
+            and bool(re.fullmatch(r"id=[A-Za-z0-9_\-]+", u.query or "")))
+
+
 def host_ok(link: str, kind: str, website: Optional[str] = None) -> bool:
+    if kind == "rating_rationale" and brickwork_rationale(link):
+        return True
     host = (urlsplit(link).hostname or "").lower()
     host = host[4:] if host.startswith("www.") else host
     allowed = HOSTS.get(kind, ())
