@@ -1116,6 +1116,10 @@ tools) or the Nifty IT vs USD/INR correlation (no rupee series). Two read-only t
   the beta working ("0.4 x 1.272 + 0.3 x 0.954 + 0.3 x 0.747 = 1.019"), and with `compare_with` the second set of weights and the difference. An
   index can be a holding with negative weights on its members, so "the Nifty 50 with 5% moved from TCS, Infosys and HCLTech into SBI, Bank of
   Baroda and PNB" is `NIF50 100, TCS/INFY/HCLTECH -1.67, SBIN/BANKBARODA/PNB +1.67`.
+- The member's own portfolio (task #867, the owner's check of 22 Dec 2026: the answer said its risk "cannot be measured yet" and used five
+  names): up to 25 shares (`risk.MY_MAX_HOLDINGS`, the largest by value; weights given by hand stay at 12). With no quantities saved, each share
+  with a price is weighted equally and the result's notes say so ("not the member's own amounts; each share's beta and volatility are its own");
+  only when no share has a price is the risk said to be unworkable. Tests: `backend/tests/test_ask_563.py`.
 - Every result states its `basis`: lookback (6m, 1y default, 2y, 3y), frequency (daily default, or weekly by each ISO week's last close), the
   first and last dates, the number of returns and the as-of date (the last date every series shares). Share prices: `/api/stocks/{s}/price`
   (NSE closes adjusted for splits and bonuses; three years on daily candles with `grain=daily`). The sums: simple returns on the shared dates,
