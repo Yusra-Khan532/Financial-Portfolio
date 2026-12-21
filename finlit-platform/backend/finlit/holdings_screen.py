@@ -12,8 +12,11 @@ What it reads (nothing is fetched from a provider, no job is added):
     `promoter_pledged_percent` (% of promoter shares pledged) and `locked_in_percent` (% of all shares under lock-in), two separate figures, so a
     lock-in is never counted as a pledge. Non-disposal undertakings and other encumbrances are not in FinLit's data and are never counted.
 
-Mutual funds alone are not stored: FinLit keeps the filings' domestic institutions (DII) total, which holds mutual funds, insurers, banks and
-pension funds. A condition on `mf` is therefore not applied, and the answer says so (it never puts the DII figure under a mutual fund label).
+Mutual funds (task #892): each company's own Mutual Funds line of its shareholding pattern (Table III, Institutions (Domestic) > Mutual Funds),
+read from the filing by the nightly `mf-holdings` job and kept as its own series (finlit/mfholdings/; alt_point `shp_mf:<SYMBOL>`). DII keeps
+counting mutual funds as before. A condition on `mf` is applied when at least one company of the screen has both quarters' mutual fund figures;
+a company without them is listed under noData with the reason. When no company has them, the condition is not applied and the answer says so
+(notApplied), showing DII under its own name: never the DII figure under a mutual fund label.
 
 Blanks always say why, never 0: a company with no filing for a quarter is listed under `noData` with the reason ("new listing: first filing Dec
 2025", "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)", "pledge figures not fetched yet"). A category a company's filings never show
@@ -31,6 +34,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import jsonx
 from fastapi import APIRouter, Query, Request, Response
 
+from .mfholdings import switch as mf_switch
 from .screener.catalog import INDEX_LISTS
 
 log = logging.getLogger("finlit.holdings_screen")
@@ -52,15 +56,22 @@ HOLDERS: Dict[str, Tuple[str, Tuple[Optional[str], str]]] = {
     "government": ("Government", ("series", "government")),
     "pledge": ("Promoter shares pledged (% of promoter shares)", ("structure", "promoter_pledged_percent")),
     "lock_in": ("Shares under lock-in (% of all shares)", ("structure", "locked_in_percent")),
-    "mf": ("Mutual funds", (None, "")),
+    "mf": ("Mutual funds (shareholding pattern Table III: Institutions (Domestic) > Mutual Funds; counted inside DII)", ("mf", "")),
 }
 ALIASES = {"promoters": "promoter", "fpi": "fii", "fiis": "fii", "foreign": "fii", "diis": "dii", "domestic": "dii", "retail": "public",
            "govt": "government", "pledged": "pledge", "pledges": "pledge", "lockin": "lock_in", "locked_in": "lock_in", "mutual_funds": "mf",
            "mutual_fund": "mf", "mfs": "mf"}
-MF_WHY = ("FinLit stores the filings' domestic institutions (DII) total, which holds mutual funds, insurers, banks and pension funds together; "
-          "mutual funds alone are not in FinLit's data yet, so this condition was not applied. The DII figure is shown instead, under its own name.")
+MF_WHY = ("FinLit has not yet read the Mutual Funds line of the shareholding pattern for both quarters of any company in this screen, so this "
+          "condition was not applied. The domestic institutions (DII) total, which holds mutual funds, insurers, banks and pension funds "
+          "together, is shown instead, under its own name; it is not a mutual fund figure.")
+MF_OFF_WHY = ("FinLit reads each company's mutual fund line from its shareholding patterns, but those figures are not yet checked against "
+              "the filings, so this condition was not applied. The domestic institutions (DII) total, which holds mutual funds, insurers, banks "
+              "and pension funds together, is shown instead, under its own name; it is not a mutual fund figure.")
+MF_NOTE = ("Mutual funds: each company's own Mutual Funds line of its quarterly shareholding pattern (Table III, Institutions (Domestic) > Mutual "
+           "Funds), read from the filing; mutual funds stay counted inside DII. A company whose mutual fund figures FinLit has not read for both "
+           "quarters is listed under noData with the reason, never as 0.")
 SOURCE = ("Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of "
-          "finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly "
+          "finlitventures.com/stocks/<symbol>; mutual funds from the filings' own Mutual Funds line, task #892); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly "
           "ownership job; index members from NSE Indices' published constituent lists")
 ENCUMBRANCE_NOTE = ("Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never "
                     "counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.")
@@ -234,12 +245,24 @@ def structure_pair(st: Optional[dict], why_missing: Optional[str], key: str, a: 
     return (va, vb), None
 
 
-def pair_of(holder: str, own: Optional[dict], st: Optional[dict], st_why: Optional[str], a, b):
+def mf_pair(mf: Optional[dict], a: Tuple[int, int], b: Tuple[int, int]) -> Tuple[Optional[Tuple[float, float]], Optional[str]]:
+    """The Mutual Funds line at quarter a and b (task #892), or why there is no pair: a quarter not read is never 0."""
+    if not mf or not mf.get("periods"):
+        return None, "no mutual fund figure read from this company's shareholding patterns yet"
+    ia, ib = _at(mf["periods"], a), _at(mf["periods"], b)
+    if ia is None or ib is None:
+        return None, f"no mutual fund figure read from the {quarter_label(a if ia is None else b)} shareholding pattern yet"
+    return (_num(mf["values"][ia]), _num(mf["values"][ib])), None
+
+
+def pair_of(holder: str, own: Optional[dict], st: Optional[dict], st_why: Optional[str], a, b, mf: Optional[dict] = None):
     where, key = HOLDERS[holder][1]
     if where == "series":
         return series_pair(own, key, a, b)
     if where == "structure":
         return structure_pair(st, st_why, key, a, b)
+    if where == "mf":
+        return mf_pair(mf, a, b)
     return None, MF_WHY
 
 
@@ -266,13 +289,19 @@ def _median(xs: List[float]) -> Optional[float]:
 
 
 def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict], structs: Dict[str, Tuple[Optional[dict], Optional[str]]],
-           conditions: List[Dict[str, Any]], a: Tuple[int, int], b: Tuple[int, int], *, show: Sequence[str] = (), limit: int = 50) -> Dict[str, Any]:
-    """The screen itself (pure): every company of `universe` against every applied condition, between quarter a (older) and b (newer)."""
-    applied = [c for c in conditions if HOLDERS[c["holder"]][1][0]]
-    skipped = [c for c in conditions if not HOLDERS[c["holder"]][1][0]]
+           conditions: List[Dict[str, Any]], a: Tuple[int, int], b: Tuple[int, int], *, show: Sequence[str] = (), limit: int = 50,
+           mfs: Optional[Dict[str, dict]] = None, mf_off: bool = False) -> Dict[str, Any]:
+    """The screen itself (pure): every company of `universe` against every applied condition, between quarter a (older) and b (newer).
+    `mfs`: the mutual fund series by symbol (task #892); with no company having both quarters, a condition on mf is not applied.
+    `mf_off`: the switch MF_HOLDINGS_SERVE is off (finlit/mfholdings/switch.py): mf is not applied and the reason says not yet checked."""
+    mfs = {} if mf_off else (mfs or {})
+    mf_ready = not mf_off and any(mf_pair(mfs.get(s), a, b)[0] is not None for s in universe)
+    usable = lambda h: bool(HOLDERS[h][1][0]) and (h != "mf" or mf_ready)   # noqa: E731
+    applied = [c for c in conditions if usable(c["holder"])]
+    skipped = [c for c in conditions if not usable(c["holder"])]
     shown: List[str] = []
     for h in [*(c["holder"] for c in applied), *(["dii"] if skipped else []), *show]:
-        if h not in shown and HOLDERS[h][1][0]:
+        if h not in shown and usable(h):
             shown.append(h)
     if not shown:
         shown = ["promoter", "fii", "dii"]
@@ -284,7 +313,7 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
         figs: Dict[str, Any] = {}
         why = None
         for h in shown:
-            pair, reason = pair_of(h, own, st, st_why, a, b)
+            pair, reason = pair_of(h, own, st, st_why, a, b, mfs.get(sym))
             if pair is None:
                 figs[h] = None
                 if h in (c["holder"] for c in applied) and why is None:
@@ -301,7 +330,7 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
             continue
         row: Dict[str, Any] = {"symbol": sym, "name": names.get(sym) or sym}
         for h in shown:
-            row[h] = figs[h] if figs[h] is not None else "no figure: " + (pair_of(h, own, st, st_why, a, b)[1] or "not on file")
+            row[h] = figs[h] if figs[h] is not None else "no figure: " + (pair_of(h, own, st, st_why, a, b, mfs.get(sym))[1] or "not on file")
         matches.append(row)
     if applied:
         lead = applied[0]
@@ -316,7 +345,7 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
     return {
         "quarters": {"from": quarter_label(a), "to": quarter_label(b), "compared": f"{quarter_label(a)} to {quarter_label(b)}"},
         "conditions": [words(c) for c in applied] or ["none: every company with figures is listed, the largest move first"],
-        "notApplied": [{"condition": words(c), "why": MF_WHY} for c in skipped],
+        "notApplied": [{"condition": words(c), "why": MF_OFF_WHY if mf_off else MF_WHY} for c in skipped],
         "columns": {h: HOLDERS[h][0] for h in shown},
         "columnFormat": "[older quarter %, newer quarter %, change in percentage points]",
         "universe": len(universe), "checked": checked, "matched": len(matches), "notMatched": missed,
@@ -329,7 +358,7 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
 
 
 # ---------------------------------------------------------------------------------------------- the data
-async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, dict], Dict[str, Tuple[Optional[dict], Optional[str]]], Optional[str], Optional[str]]:
+async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, dict], Dict[str, Tuple[Optional[dict], Optional[str]]], Optional[str], Optional[str], Dict[str, dict]]:
     """(members, names, stored ownership by symbol, (pledge/lock-in structure, why missing) by symbol, the index list's refresh date, the newest
     shareholding read date). Three reads: the members with their names, their ownership sections, their kept ownership structures."""
     async with pool.acquire() as conn:
@@ -358,13 +387,20 @@ async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, di
                 structs[r["symbol"]] = (st if isinstance(st, dict) else None, why)
         except Exception as exc:   # the pledge part is optional: every other holder still screens
             log.warning("ownership structures not read: %s", type(exc).__name__)
+        mfs: Dict[str, dict] = {}
+        try:       # task #892: the mutual fund series read from the filings (optional: every other holder still screens)
+            from .mfholdings import job as mf_job
+            if mf_switch.serving():      # off: the stored figures are not yet checked, so none is read for the screen
+                mfs = await mf_job.series_for(conn, syms)
+        except Exception as exc:
+            log.warning("mutual fund series not read: %s", type(exc).__name__)
         listed = None
         try:
             got = await conn.fetchval("SELECT last_success_at FROM job_state WHERE job = 'indices'")
             listed = got.date().isoformat() if got else None
         except Exception:   # nosec B110 - the date is a note; the screen does not depend on it
             pass
-    return syms, names, owns, structs, listed, newest.date().isoformat() if newest else None
+    return syms, names, owns, structs, listed, newest.date().isoformat() if newest else None, mfs
 
 
 def _reply(request: Request, payload: Dict[str, Any], started: float, status: int = 200) -> Response:
@@ -393,7 +429,7 @@ async def ownership_screen(request: Request, index: str = Query(..., max_length=
     except ScreenError as e:
         return _reply(request, {"detail": str(e)}, started, 400)
     store = request.app.state.store
-    syms, names, owns, structs, listed, read = await load(store.pool, code)
+    syms, names, owns, structs, listed, read, mfs = await load(store.pool, code)
     label = INDEX_LISTS[code][0]
     if not syms:
         return _reply(request, {"detail": f"The members of the {label} have not been loaded on this server yet (the nightly index job loads them)."}, started, 503)
@@ -405,12 +441,15 @@ async def ownership_screen(request: Request, index: str = Query(..., max_length=
         a = previous_quarter(b)
     if a >= b:
         return _reply(request, {"detail": f"The first quarter ({quarter_label(a)}) must be before the second ({quarter_label(b)})."}, started, 400)
-    out = screen(syms, names, owns, structs, conds, a, b, show=extra, limit=limit)
+    out = screen(syms, names, owns, structs, conds, a, b, show=extra, limit=limit, mfs=mfs,
+                 mf_off=not mf_switch.serving())
     notes = [f"Index members: the {label} as NSE Indices lists it today" + (f" (list refreshed {listed})" if listed else "")
              + "; FinLit keeps today's list only, so a company that joined or left the index since the quarter end is screened by today's list.",
              ZERO_NOTE, DESCRIBE_NOTE]
     if any(h in ("pledge", "lock_in") for h in [*(c["holder"] for c in conds), *extra]):
         notes.insert(1, ENCUMBRANCE_NOTE)
+    if "mf" in out["columns"]:
+        notes.insert(1, MF_NOTE)
     payload = {"index": {"code": code, "name": label, "members": len(syms), "listRefreshed": listed}, **out,
                "asOf": f"shareholding filings for the quarter ended {out['quarters']['to']}" + (f", as stored by FinLit on {read}" if read else ""),
                "source": SOURCE, "notes": notes}

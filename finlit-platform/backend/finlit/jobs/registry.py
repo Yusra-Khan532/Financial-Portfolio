@@ -158,6 +158,26 @@ def _doc_hours_next(t: datetime) -> datetime:
 DOC_HOURS = TimeRule(_doc_hours, _doc_hours_next, "starts only off-peak: every night 21:30 to 08:30 IST, and all of Saturday and Sunday")
 
 
+# Task #892 (20 Dec 2026): the owner's quiet gap, 21:30 to 23:00 IST every day: after the evening's results and before the night's chain (and the
+# sector job's weekend nights, from Saturday 23:00). The jobs host is starved (every job runs alone, #881), so a light reader that may wait for
+# the night goes here. A run that does not finish continues the next evening (the job is resumable and keeps every filing it handled).
+QUIET_GAP_HOURS = ((21, 30), (23, 0))
+
+
+def _quiet_gap(t: datetime) -> bool:
+    return QUIET_GAP_HOURS[0] <= (t.hour, t.minute) < QUIET_GAP_HOURS[1]
+
+
+def _quiet_gap_next(t: datetime) -> datetime:
+    if _quiet_gap(t):
+        return t
+    start = t.replace(hour=QUIET_GAP_HOURS[0][0], minute=QUIET_GAP_HOURS[0][1], second=0, microsecond=0)
+    return start if start >= t else start + timedelta(days=1)
+
+
+QUIET_GAP = TimeRule(_quiet_gap, _quiet_gap_next, "starts only in the quiet gap, every day from 21:30 to 23:00 IST")
+
+
 # Task #773 (FinLit AI plan C0): the filing-feed check asks FinEdge and the data platform for the day's announcements every evening hour, from 16:00
 # (after the close) to 02:00 IST, and once from 08:00 to 09:00 (the night's late filings); never in market hours, never in the sector job's hours.
 def _feed_check_hours(t: datetime) -> bool:
@@ -344,6 +364,7 @@ BREADTH_WEIGHT_MB = 400        # the sector job's prepare stage (panel memory-ma
 ROTATION_SETS_WEIGHT_MB = 600   # measured on big_fixture.py's real-size folder (2,820 stocks): 459 MB at its peak and 98 s on a busy machine (the industry rotation as the sector job builds it, the four size groups, then 300 one-stock groups at a time); 600 leaves a margin
 LEARNING_WEIGHT_MB = 200       # task #821: the learning loop's measured peak (docs/JOBS.md row "learning-loop")
 UNLISTED_WEIGHT_MB = 200       # task #791: the unlisted job's measured peak (docs/JOBS.md row "unlisted")
+MF_HOLDINGS_WEIGHT_MB = 180    # task #892: the mf-holdings job's measured peak, 131 MB a usual run and 166 MB with 60 files near the 6 MB cap (docs/JOBS.md row "mf-holdings")
 FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: set FUND_LOADS_ENABLED=1 in /opt/finlit/.env.aws and restart", wants="1", default="1", forced=True)
 
 
@@ -862,6 +883,17 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "filings already in the feed, newest first, each PDF fetched once from the exchange's archive (one request at a time with a pause, "
                  "robots.txt obeyed) and read by rules; a row is kept only when the form's own sum agrees (held before +/- traded = held after); "
                  "150 a run, none started after 10 min; a file that fails is tried again after 3, 9 and 27 days (finlit/insider/)"),
+        # task #892: mutual funds apart from DII, from each company's own quarterly shareholding pattern (Table III, Institutions (Domestic) > Mutual
+        # Funds). Light: one small file in memory at a time, only the first pages read; once a day in the quiet gap (21:30 to 23:00 IST), a small
+        # declared weight; resumable: every filing handled is kept (alt_source shp_mf/YYYY-MM), the next evening continues where it stopped.
+        Job("mf-holdings", ("refresh-mf-holdings", "--max-minutes", "8", "--limit", "60"), priority=47, max_runtime_min=12, weight_mb=MF_HOLDINGS_WEIGHT_MB,
+            stall_min=10, interval_min=20 * 60, time_rule=QUIET_GAP, sla=Sla("hours", 50), resumable=True, catchup=True, max_attempts=3,
+            deploy_hold_exempt=True,
+            what="Mutual funds apart from DII (task #892): the Mutual Funds line of each company's quarterly shareholding pattern (SEBI LODR "
+                 "Regulation 31, Table III), from the shareholding-pattern filings already in the feed, newest first; each file fetched once from "
+                 "the exchange (robots.txt read first and obeyed, one request at a time with a pause, the first 401/403/429 or bot challenge stops "
+                 "that host for the run, no retry, no relay), read by rules and kept only when its own sums agree, with its link, quarter end and "
+                 "read date (alt_point shp_mf:<SYMBOL>; DII keeps counting mutual funds); 60 a run, none started after 8 min (finlit/mfholdings/)"),
         Job("feed-sort", ("feed-sort", "--max-minutes", "20"), priority=45, max_runtime_min=30, weight_mb=120, stall_min=20,
             windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True,
             what="News & filings sorting (task #309): when the feed's sorting rules change (feed.SORT_RULES), re-sorts every stored filing once into result / "

@@ -7,8 +7,10 @@ list. This tool reads the site's own route, as the member (ask/gateway.py), like
     screen_shareholding(index, from?, to?, conditions?, show?, limit?)    GET /api/ownership/screen (finlit/holdings_screen.py)
 
 Each condition is {holder, change_above | change_below | now_above | now_below}; the route says which quarters were compared, the source and the
-as-of date, lists every company it could not check with the reason ("no filing / new listing ..."), never as 0, and says that a condition on
-mutual funds alone is not applied (FinLit keeps the DII total, which holds mutual funds)."""
+as-of date, lists every company it could not check with the reason ("no filing / new listing ..."), never as 0. Mutual funds (task #892) are
+each company's own Mutual Funds line of its shareholding pattern, read from the filing and still counted inside DII; a company whose mutual
+fund figures are not read yet is listed with that reason, and when none of the screen's companies has them the condition is said to be not
+applied, with DII shown under its own name."""
 
 from __future__ import annotations
 
@@ -27,7 +29,8 @@ CONDITION = {
     "properties": {
         "holder": {"type": "string", "enum": HOLDER_KEYS,
                    "description": "promoter; fii (foreign institutions, FII/FPI); dii (domestic institutions: mutual funds, insurers, banks, pension "
-                                  "funds); mf (mutual funds alone: NOT stored, the result says so and shows DII); public (retail and others); "
+                                  "funds); mf (mutual funds alone: the Mutual Funds line of each company's shareholding pattern, read from the "
+                                  "filing, also counted inside DII; a company not read yet is listed with that reason); public (retail and others); "
                                   "government; pledge (% of promoter shares pledged); lock_in (% of all shares under lock-in)"},
         "change_above": {"type": "number", "description": "Newer quarter minus older, in percentage points, above this (rose more than 1 pt: 1)"},
         "change_below": {"type": "number", "description": "Change below this (fell more than 1 pt: -1)"},
@@ -79,6 +82,9 @@ async def screen_shareholding(gw: Gateway, a: Dict[str, Any]) -> Out:
     notes = list(d.pop("notes", []) or [])
     notes.append("Say which quarters were compared, the source and the as-of date; list the companies not checked with their reason (never as 0); "
                  "if a condition was not applied (notApplied), say so first and never put the DII figure under a mutual fund label.")
+    if "mf" in (d.get("columns") or {}):
+        notes.append("The mf column is mutual funds alone, from each company's own shareholding pattern; answer the mutual fund question with it, "
+                     "and name DII only as DII.")
     return Out(d, as_of=d.get("asOf"), source=d.pop("source", None) or SOURCE, routes=["/api/ownership/screen"], notes=notes)
 
 
@@ -88,6 +94,7 @@ TOOLS = [
          "owns them: promoters, FII/FPI, DII, retail, government, promoter pledge and lock-in, from FinLit's stored quarterly shareholding filings. "
          "Use it for any question across many companies about ownership moves, e.g. 'Nifty 50 stocks where FPI fell more than 1 pt from Jun to Sep "
          "2026', 'Nifty 500 promoter pledge up more than 5 pts', 'FII change in Nifty IT stocks' (no condition: every member with its change). "
-         "Mutual funds alone are not stored (they are inside DII): the result says so.", PROPS, screen_shareholding, ["index"]),
+         "Mutual funds alone (mf) come from each company's own shareholding pattern; companies not read yet are listed with the reason.",
+         PROPS, screen_shareholding, ["index"]),
 ]
 DOING = {"screen_shareholding": "Screening the index by shareholding"}

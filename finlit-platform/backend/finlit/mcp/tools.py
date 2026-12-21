@@ -7,7 +7,7 @@ import asyncio
 import json
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
-from typing import Any, Awaitable, Callable, Dict, List, Optional
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
 from .gateway import Gateway, ToolError
@@ -193,12 +193,35 @@ async def get_ratios(gw: Gateway, a: Dict[str, Any]) -> Out:
                as_of=(r.get("meta") or {}).get("generatedAt"), routes=[f"/api/stocks/{sym}/ratios"], notes=notes + ([f"Periods covered include: {sorted(set(periods))[:6]}"] if periods else []))
 
 
+MF_KEEP = 8   # quarters of the mutual fund series returned
+
+
+def _mutual_funds(sym: str, m: Optional[Dict[str, Any]]) -> Tuple[Dict[str, Any], List[str]]:
+    """Task #892: mutual funds apart from DII (the filing's own Mutual Funds line) for the tool's answer, and the notes that keep the answer to
+    the question asked: a mutual fund question is answered with this series, never with DII; when it is missing, that is said plainly."""
+    if m and m.get("quarters"):
+        q = [{k: x.get(k) for k in ("quarter", "periodEnd", "value", "filed", "readAt", "link")} for x in m["quarters"][:MF_KEEP]]
+        return ({"label": m.get("label"), "unit": m.get("unit"), "quarters": q, "change": m.get("change"), "countedIn": m.get("countedIn")},
+                ["mutualFunds is mutual funds alone, each quarter from the company's own shareholding pattern (with its link and read date); it is "
+                 "also counted inside dii. For a question about mutual funds answer with mutualFunds and name its quarter; name dii only as DII."])
+    why = (m or {}).get("missing") or f"FinLit has no mutual fund figure for {sym} yet."
+    return ({"label": "Mutual funds", "quarters": [], "missing": why},
+            [f"No mutual fund figure is shown for {sym}: {why} If the question is about mutual funds, say this first and plainly; DII may be shown "
+             "only under its own name (domestic institutions together: mutual funds, insurers, banks, pension funds), never as mutual funds."])
+
+
 async def get_shareholding(gw: Gateway, a: Dict[str, Any]) -> Out:
     sym = clean_symbol(a["symbol"])
     o = await _section(gw, sym, "ownership")
     notes = [] if o.get("latest") else ["No shareholding pattern is available for this company."]
+    try:
+        m = await gw.json(f"/api/ownership/mutual-funds/{sym}", subject=f"Mutual fund holdings of {sym}")
+    except ToolError:
+        m = None
+    mf, mf_notes = _mutual_funds(sym, m)
     return Out({"symbol": sym, "unit": "% of shares", "periods": o.get("periods"), "series": o.get("series"), "latest": o.get("latest"),
-                "comparedWith": o.get("comparedWith")}, as_of=o.get("asOf"), routes=[f"/api/stocks/{sym}/ownership"], notes=notes)
+                "comparedWith": o.get("comparedWith"), "mutualFunds": mf}, as_of=o.get("asOf"),
+               routes=[f"/api/stocks/{sym}/ownership", f"/api/ownership/mutual-funds/{sym}"], notes=notes + mf_notes)
 
 
 RANGES = ((31, "1M"), (183, "6M"), (366, "1Y"), (1096, "3Y"), (1827, "5Y"))
@@ -530,7 +553,8 @@ def build_tools() -> List[Tool]:
              {**sym, "period": {"type": "string", "enum": ["quarterly", "annual"], "default": "annual", "description": "quarterly or annual"},
               "limit": lim(8, 20, "How many of the latest periods to return")}, get_financials, ["symbol"]),
         Tool("get_ratios", "Financial ratios", "Margins, returns (ROE, ROCE) and the other ratios the FinLit website shows to a visitor, with the period each one is for, plus a short history.", sym, get_ratios, ["symbol"]),
-        Tool("get_shareholding", "Shareholding pattern", "Share of promoters, foreign institutions, domestic institutions, government and the public over recent quarters.", sym, get_shareholding, ["symbol"]),
+        Tool("get_shareholding", "Shareholding pattern", "Share of promoters, foreign institutions, domestic institutions (DII), government and the public over recent quarters, "
+             "and mutual funds alone (inside DII), from the company's own shareholding pattern where FinLit has read it, with each filing's link.", sym, get_shareholding, ["symbol"]),
         Tool("get_price_history", "Price history", "Daily or weekly open, high, low, close and volume. Beyond about one year only weekly candles are stored.",
              {**sym, "days": {"type": "integer", "minimum": 5, "maximum": 1825, "default": 90, "description": "How many calendar days back, up to 1825"},
               "interval": {"type": "string", "enum": ["daily", "weekly"], "default": "daily", "description": "daily or weekly"}}, get_price_history, ["symbol"]),

@@ -1147,17 +1147,22 @@ screens a whole index, through one public route that reads what FinLit already s
   provider's ownership structure kept by the nightly `ownership-insights` job. Pledge and lock-in are two separate figures, so a lock-in (for
   example a strategic investor's after a share issue) is never counted as a pledge; non-disposal undertakings and other encumbrances are not in
   FinLit's data and are never counted.
-- **Mutual funds alone are not stored**: FinLit keeps the filings' domestic institutions total (DII: mutual funds, insurers, banks, pension
-  funds). A condition on `mf` is listed under `notApplied` with the reason, the DII figure is shown under its own name, and the tool's note tells
-  the model never to put DII under a mutual fund label.
+- **Mutual funds** (task #892, 20 Dec 2026; was "not stored"): each company's own Mutual Funds line of its shareholding pattern (Table III,
+  Institutions (Domestic) > Mutual Funds), read from the filing by the `mf-holdings` job and still counted inside DII (docs/OWNERSHIP.md "Mutual
+  funds apart from DII"). A condition on `mf` is applied when a company of the screen has both quarters' figures; a company without them is under
+  `noData` with the reason; when none has them it is listed under `notApplied`, the DII figure is shown under its own name, and the tool's note
+  tells the model never to put DII under a mutual fund label. For one company, `get_shareholding` carries the series as `mutualFunds` (or
+  `missing` with the reason, and a note to say so first); a question such as "how did mutual fund holding in HDFC Bank change?" is routed to the
+  shareholding tools (kind `holdings`), not the fund tools ("which mutual funds hold HDFC Bank?" stays a fund question).
 - **Blanks say why, never 0**: "no filing / new listing: first filing Sep 2026", "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)",
   "no shareholding filing in FinLit's data yet", "pledge and lock-in figures not fetched for this company yet" (or the provider's reason kept by the
   ownership job). A category a company's filings never show (no promoter group, as at ITC) is 0% of the filing, a real figure.
 - **Routing**: a question about ownership moves across many companies (`routing._HOLDINGS` with an index or list word) is the kind `holdings`;
   "MF ownership rose" there names a holder, so it is not a fund question. The note names `screen_shareholding` first, then NSE, BSE, Trendlyne
   and Moneycontrol.
-- The tool list changed once, on purpose (`test_ask_sectors.TOOLS_SHA256`); the system prompt is unchanged.
-- Tests: `backend/tests/test_holdings_screen_561.py` (fixture: six Nifty 50 companies' last six quarters, read from the live site on 6 Dec 2026).
+- The tool list changed once, on purpose (`test_ask_sectors.TOOLS_SHA256`); the system prompt is unchanged. Task #892 changed it again (the `mf`
+  holder's text in `screen_shareholding` and `get_shareholding`'s description), also on purpose: `TOOLS_SHA256` and `OPEN_SHA256`.
+- Tests: `backend/tests/test_holdings_screen_561.py`, `backend/tests/test_mf_holdings_892.py` (fixture: six Nifty 50 companies' last six quarters, read from the live site on 6 Dec 2026).
 
 ## The chat panel's UI review (task #628, the team's PDF of 8 Dec 2026, 14 issues)
 
