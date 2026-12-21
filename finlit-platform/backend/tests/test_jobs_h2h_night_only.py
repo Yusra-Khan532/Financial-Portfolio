@@ -32,3 +32,13 @@ def test_the_quiet_nights_rule():
     assert ok(2026, 12, 21, 21, 30) and ok(2026, 12, 22, 8, 29) and ok(2026, 12, 20, 2, 0)
     assert not ok(2026, 12, 21, 8, 30) and not ok(2026, 12, 21, 12, 29) and not ok(2026, 12, 20, 14, 0)     # every day, weekends too
     assert QUIET_NIGHTS.next_start(in_ist(MON_DAY)) == in_ist(ist(2026, 12, 21, 21, 30))
+
+
+def test_discovery_runs_only_at_night_too():
+    """Its measured peak is 720 MB, so it runs alone; at 13:42 IST on 21 Dec it was next in line for the run-alone turn in market hours."""
+    job = {j.name: j for j in build_jobs()}["discovery"]
+    assert job.time_rule is QUIET_NIGHTS
+    st = lambda now: JobState(job="discovery", first_seen_at=now - timedelta(days=10), last_attempt_at=now - timedelta(hours=2),   # noqa: E731
+                              last_success_at=now - timedelta(hours=8))
+    assert not evaluate(job, st(MON_DAY), Ctx(now=MON_DAY, probes={"discovery": True})).due
+    assert evaluate(job, st(MON_NIGHT), Ctx(now=MON_NIGHT, probes={"discovery": True})).due
