@@ -109,8 +109,20 @@ def shown(v: Dict[str, Any]) -> str:
     pre, post = _UNIT_SHOWN.get(str(v.get("unit") or "").lower(), ("", f" {v.get('unit')}" if v.get("unit") else ""))
     body = f"{pre}{fmt(num)}{post}" if num is not None else str(v.get("value"))
     d = v.get("document") or {}
-    cite = (f"[{d.get('kind')}, {d.get('filed')}, p.{d.get('page')}]" if v.get("source") == "filing" else "[FinLit, the yearly statements]")
+    cite = (cited(f"{d.get('kind')}, {d.get('filed')}, p.{d.get('page')}", d.get("link"), d.get("page")) if v.get("source") == "filing"
+            else "[FinLit, the yearly statements]")
     return f"{body} ({v.get('period')}) {cite}"
+
+
+def cited(label: str, link: Any, page: Any = None) -> str:
+    """A source as the report writes it: "[label](link#page=N)", a link the answer panel draws (components/AnswerText), opening the filing at
+    its page; "[label]" when FinLit holds no https address for it. Pure: tested."""
+    url = str(link or "").strip()
+    if not re.fullmatch(r"https://[^\s()\[\]<>\"']+", url):
+        return f"[{label}]"
+    if isinstance(page, int) and page > 0 and "#" not in url:
+        url += f"#page={page}"
+    return f"[{label}]({url})"
 
 
 def _env(text: Any) -> Dict[str, Any]:
@@ -195,7 +207,8 @@ def article_lines(arts: Sequence[Dict[str, Any]], per: int = 3) -> List[str]:
             for p in pts:
                 if n >= per * 3:
                     break
-                out.append(f"- {sec}: {p['point']} [{a.get('document')}, {a.get('filed')}, p.{p['page']}]")
+                label = f"{a.get('document')}, {a.get('filed')}, p.{p['page']}"
+                out.append(f"- {sec}: {p['point']} {cited(label, a.get('link'), p.get('page'))}")
                 n += 1
     return out
 

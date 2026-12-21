@@ -6,7 +6,9 @@ import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 export type Band = { key: "strong" | "healthy" | "mixed" | "watch" | "insufficient"; label: string };
 export type Meta = { symbol: string; statement: "consolidated" | "standalone"; generatedAt: string; version: number; scoreModel: string; /** key numbers stored, the ownership / peers / segments / announcements blocks still being fetched */ partial?: boolean; pendingParts?: string[] };
 export type Series = (number | null)[];
-export type Table = { unit: string; period: string; periods: string[]; periodEnds: string[]; rows: Record<string, Series> };
+/** Task #907: a period shown blank because its figures were exactly an earlier period's (the later one is the copy); its column is null. */
+export type BlankedPeriod = { period: string; periodEnd?: string | null; sameAs?: string | null; sameAsEnd?: string | null; rule?: string; reason: string };
+export type Table = { unit: string; period: string; periods: string[]; periodEnds: string[]; rows: Record<string, Series>; blanked?: BlankedPeriod[] };
 
 export type Profile = {
   symbol: string; name: string; nse: string | null; bse: string | null; sector: string | null; industry: string | null;
