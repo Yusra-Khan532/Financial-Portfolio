@@ -85,6 +85,14 @@ Every change to what the server keeps is written here: what changed, what was re
 | `company_segment_values` (migration 330, task #889): a company's revenue by segment and by geography read by rules from each results filing's segment table, one row a segment, period and document, with its share, page, line, column date and basis | new table; about 16 rows (a few hundred bytes each) per results filing of a company with segments: at most the kept results filings (about 10,000) x 16, under 200,000 rows (about 60 MB at most) | the database | `DROP TABLE company_segment_values` (the job reads the filings again) |
 | `company_segment_reads` (migration 330): one row a results filing read by the segment reader (status, blocks not read and why) | new table, a few hundred bytes a document | the database | `DROP TABLE company_segment_reads` (every filing would be read again) |
 
+**21 Dec 2026, task #907** (for #907: a period whose figures are exactly an earlier period's is served blank with its reason, `docs/DUPLICATE-PERIODS.md`; no table, no migration, nothing removed or moved, the provider's raw answers in `finedge_raw` left exactly as they are):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The stored `financials` section (`snapshots` and its Redis copy) gains a `blanked` list in a table that holds a copy (`yearly.pl`, `yearly.bs`, `yearly.cf`, `quarterly.pl`), and the copy's column is stored null | written at each report build from the deploy on; a few hundred bytes in about 2% of companies; reports built before keep their row unchanged and are blanked when read (`store.get_section`, `screener/compute`) until the nightly refresh rebuilds them | the database and Redis, as before | remove the `duplicates` call from `normalize/statements._table` and `store._guarded`; the next build stores the figures again (they were never removed from `finedge_raw`) |
+| The stored `summary` section's `dataQuality` gains `duplicatePeriods` | added field only, the same entries | the database and Redis, as before | as above |
+| `ingest_runs.errors` gains `duplicatePeriods` (one line per refused period) | added key in the existing jsonb column; rows are pruned after 30 days as before | the database | as above |
+
 **21 Dec 2026, task #896** (for #896: the EPS each company reported in its own filings, kept beside the provider's figure: two new database tables and two new fields in the stored financials section, nothing removed or moved, the provider's EPS left as it is; created at the first deploy of this change, `worker migrate`; filled by the new `reported-eps` job, rules only, no model; docs/finlit-ai/REPORTED-EPS.md):
 
 | What | Done | Where it is now | Undo |
