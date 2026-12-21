@@ -191,7 +191,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 185 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles` | Construction Vehicles | sub | 5 | 45,691 |  |
 | 186 | even | `A-B-healthcare--healthcare-services--healthcare-research-analytics-technology` | Healthcare Research, Analytics & Technology | sub | 11 | 45,402 | deep |
 | 187 | odd | `A-B-consumer-services--other-consumer-services--e-learning` | E-Learning | sub | 11 | 42,743 |  |
-| 188 | even | `A-B-chemicals--chemicals-petrochemicals--carbon-black` | Carbon Black | sub | 2 | 39,768 |  |
+| 188 | even | `A-B-chemicals--chemicals-petrochemicals--carbon-black` | Carbon Black | sub | 2 | 39,768 | deep |
 | 189 | odd | `A-B-fast-moving-consumer-goods--food-products--other-food-products` | Other Food Products | sub | 45 | 39,664 |  |
 | 190 | even | `A-B-metals-mining--non-ferrous-metals--copper` | Copper | sub | 4 | 38,471 |  |
 | 191 | odd | `A-I-utilities--other-utilities` | Other Utilities | industry | 29 | 37,551 |  |
