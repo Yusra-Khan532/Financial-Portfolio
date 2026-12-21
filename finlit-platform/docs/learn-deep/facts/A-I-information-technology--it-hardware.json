@@ -29,9 +29,378 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-I-information-technology--it-hardware.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-I-information-technology--it-hardware",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "ingram",
+    "name": "Ingram Micro India Private Limited",
+    "cin": null,
+    "basic_industry": "Computers Hardware & Equipments",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Ingram Micro Inc., US (subsidiary, per ICRA's rationale of 27 Nov 2025)",
+    "what": "Distributes computer systems, components, peripherals and printers, networking, storage, software and mobile phones from over 100 hardware makers and software publishers to more than 15,000 technology solution providers across India (ICRA, 27 Nov 2025).",
+    "aliases": [
+     "Ingram Micro India",
+     "IMIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "supertron",
+    "name": "Supertron Electronics Private Limited",
+    "cin": null,
+    "basic_industry": "Computers Hardware & Equipments",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Distributes IT hardware such as desktops, laptops, monitors, hard drives, printers and servers from Dell, Acer, Lenovo, Samsung and Seagate through over 12,000 dealers in more than 950 cities and towns (ICRA, 30 May 2025).",
+    "aliases": [
+     "Supertron Electronics",
+     "SEPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "inflow",
+    "name": "Inflow Technologies Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Computers Hardware & Equipments",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Savex Technologies Private Limited (wholly owned subsidiary, per ICRA's rationale of 15 Jul 2026)",
+    "what": "Distributes IT products, hardware and software licences in information security, networking and application software for over 70 technology vendors through 19 branches and more than 3,000 channel partners (ICRA, 15 Jul 2026).",
+    "aliases": [
+     "Inflow Technologies",
+     "ITPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "acer",
+    "name": "Acer India (Pvt) Ltd.",
+    "cin": null,
+    "basic_industry": "Computers Hardware & Equipments",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Acer Inc. (100% subsidiary, per ICRA's rationale of 10 Mar 2026)",
+    "what": "Supplies personal computers, tablets, laptops, notebooks, monitors and interactive flat panels in India as the 100% subsidiary of Acer Inc. (ICRA, 10 Mar 2026).",
+    "aliases": [
+     "Acer India",
+     "AIPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "ingram",
+    "measure": "revenue",
+    "label": "Operating income (revenue from operations), audited, ICRA rationale of 27 Nov 2025 (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 43050.4,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139270",
+    "page": 4,
+    "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
+   },
+   {
+    "company": "ingram",
+    "measure": "revenue_prev",
+    "label": "Operating income (revenue from operations), audited, FY24 (read 21 Dec 2026)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 40206.3,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139270",
+    "page": 4,
+    "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
+   },
+   {
+    "company": "ingram",
+    "measure": "net_profit",
+    "label": "Profit after tax, audited (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 484.6,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139270",
+    "page": 4,
+    "quote": "PAT 515.1 484.6"
+   },
+   {
+    "company": "ingram",
+    "measure": "net_profit_prev",
+    "label": "Profit after tax, audited, FY24 (read 21 Dec 2026)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 515.1,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139270",
+    "page": 4,
+    "quote": "PAT 515.1 484.6"
+   },
+   {
+    "company": "ingram",
+    "measure": "operating_margin",
+    "label": "Operating profit before depreciation, interest and tax over operating income (OPBDIT/OI) (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1.8,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139270",
+    "page": 4,
+    "quote": "OPBDIT/OI 2.0% 1.8%"
+   },
+   {
+    "company": "ingram",
+    "measure": "top_vendors_share",
+    "label": "Share of revenue from Apple, HP, Cisco, Lenovo and Dell together (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 72,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139270",
+    "page": 2,
+    "quote": "high with Apple, Hewlett-Packard (HP), Cisco, Lenovo and Dell collectively generating around 72% of revenues in FY2025. The"
+   },
+   {
+    "company": "ingram",
+    "measure": "import_share_of_purchases",
+    "label": "Share of purchases made as imports (read 21 Dec 2026)",
+    "period": "FY25 rationale (27 Nov 2025)",
+    "period_end": "2025-11-27",
+    "value": 10,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139270",
+    "page": 3,
+    "quote": "around 10% of the purchases in the form of imports. Thus, a part of its procurement takes place in foreign currency. While this"
+   },
+   {
+    "company": "supertron",
+    "measure": "revenue",
+    "label": "Operating income, standalone, audited, ICRA rationale of 30 May 2025 (read 21 Dec 2026)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 6730.4,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+    "page": 4,
+    "quote": "Operating income 5,181.5 6,730.4 6,979.5 5,188.5 6,749.3"
+   },
+   {
+    "company": "supertron",
+    "measure": "revenue_provisional",
+    "label": "Operating income, standalone, provisional (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6979.5,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+    "page": 4,
+    "quote": "Operating income 5,181.5 6,730.4 6,979.5 5,188.5 6,749.3"
+   },
+   {
+    "company": "supertron",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, audited (read 21 Dec 2026)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 97.5,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+    "page": 4,
+    "quote": "PAT 84.3 97.5 89.5 84.7 98.3"
+   },
+   {
+    "company": "supertron",
+    "measure": "top_vendors_share",
+    "label": "Share of revenue from its top five vendors, provisional (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 74,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+    "page": 3,
+    "quote": "around 74% (75% in FY2023) of SEPL’s revenue in FY2025 (P), among which Dell alone contributed 21%. This exposes the"
+   },
+   {
+    "company": "supertron",
+    "measure": "dell_share",
+    "label": "Share of revenue from Dell, provisional (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 21,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+    "page": 3,
+    "quote": "around 74% (75% in FY2023) of SEPL’s revenue in FY2025 (P), among which Dell alone contributed 21%. This exposes the"
+   },
+   {
+    "company": "inflow",
+    "measure": "revenue",
+    "label": "Operating income, consolidated, audited, ICRA rationale of 15 Jul 2026 (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5967.6,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144228",
+    "page": 4,
+    "quote": "Operating income (OI) 5,967.6 7,986.0"
+   },
+   {
+    "company": "inflow",
+    "measure": "revenue_provisional",
+    "label": "Operating income, consolidated, provisional (read 21 Dec 2026)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7986.0,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144228",
+    "page": 4,
+    "quote": "Operating income (OI) 5,967.6 7,986.0"
+   },
+   {
+    "company": "inflow",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, audited (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 174.8,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144228",
+    "page": 4,
+    "quote": "PAT 174.8 205.1"
+   },
+   {
+    "company": "inflow",
+    "measure": "net_profit_provisional",
+    "label": "Profit after tax, consolidated, provisional (read 21 Dec 2026)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 205.1,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144228",
+    "page": 4,
+    "quote": "PAT 174.8 205.1"
+   },
+   {
+    "company": "inflow",
+    "measure": "operating_margin",
+    "label": "OPBDIT over operating income, provisional (read 21 Dec 2026)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4.0,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144228",
+    "page": 4,
+    "quote": "OPBDIT/OI 4.2% 4.0%"
+   },
+   {
+    "company": "acer",
+    "measure": "revenue",
+    "label": "Operating income, standalone, audited, ICRA rationale of 10 Mar 2026 (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6076.2,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141473",
+    "page": 3,
+    "quote": "Operating income 5011.8 6076.2"
+   },
+   {
+    "company": "acer",
+    "measure": "revenue_prev",
+    "label": "Operating income, standalone, audited, FY24 (read 21 Dec 2026)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 5011.8,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141473",
+    "page": 3,
+    "quote": "Operating income 5011.8 6076.2"
+   },
+   {
+    "company": "acer",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, audited (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 61.1,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141473",
+    "page": 3,
+    "quote": "PAT 68.1 61.1"
+   },
+   {
+    "company": "acer",
+    "measure": "operating_margin",
+    "label": "OPBDITA over operating income (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1.3,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141473",
+    "page": 3,
+    "quote": "OPBDITA/OI 0.9% 1.3%"
+   },
+   {
+    "company": "acer",
+    "measure": "revenue_cagr",
+    "label": "Revenue growth a year, FY21 to FY25 (CAGR) (read 21 Dec 2026)",
+    "period": "FY21-FY25",
+    "period_end": "2025-03-31",
+    "value": 53,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141473",
+    "page": 1,
+    "quote": "revenues to Rs. 6,076 crore in FY2025, registering a CAGR of 53% over FY2021-FY2025."
+   },
+   {
+    "company": "ingram",
+    "measure": "apple_share",
+    "label": "Share of sales from Apple, its largest vendor (read 21 Dec 2026)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 43,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139270",
+    "page": 3,
+    "quote": "share of Apple among its vendors was the highest at around 43% in FY2025. The business also remains vulnerable to changes"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],
