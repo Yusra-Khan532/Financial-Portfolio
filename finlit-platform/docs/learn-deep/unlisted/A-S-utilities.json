@@ -1,0 +1,208 @@
+{
+ "doc_id": "A-S-utilities",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "mwmpl",
+   "name": "Mathura Wastewater Management Private Limited",
+   "cin": null,
+   "basic_industry": "Water Supply & Management",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Triveni Engineering & Industries Limited (wholly owned)",
+   "what": "A special purpose vehicle that built and runs sewage treatment plants in Mathura, Uttar Pradesh, under the hybrid annuity public private partnership model, part of the National Mission for Clean Ganga.",
+   "aliases": [
+    "Mathura Wastewater Management",
+    "Mathura Wastewater",
+    "MWMPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "mwmpl",
+   "measure": "revenue",
+   "label": "Operating income, standalone, provisional (Key financial indicators) (read 22 Dec 2026 00:10 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 25.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 4,
+   "quote": "Operating income 26.7 26.5 25.1"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "revenue_prev",
+   "label": "Operating income, standalone, audited, a year earlier (read 22 Dec 2026 00:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 26.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 4,
+   "quote": "Operating income 26.7 26.5 25.1"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, provisional (read 22 Dec 2026 00:10 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 12.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 4,
+   "quote": "PAT 2.9 2.9 12.7"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "net_profit_prev",
+   "label": "Profit after tax, standalone, audited, a year earlier (read 22 Dec 2026 00:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 4,
+   "quote": "PAT 2.9 2.9 12.7"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "op_margin",
+   "label": "Operating profit (OPBDIT) as a share of operating income (read 22 Dec 2026 00:10 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 63.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 4,
+   "quote": "OPBDIT/OI 53.3% 50.2% 63.2%"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "stp_capacity",
+   "label": "New sewage treatment plant at the Masani zone (MLD) (read 22 Dec 2026 00:10 IST)",
+   "period": "Jun 2026",
+   "period_end": "2026-06-08",
+   "value": 30,
+   "unit": "million litres a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 3,
+   "quote": "The scope of work includes the development of a 30-million litre per day (MLD) sewage treatment plant (STP) at the Masani zone"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "ro_capacity",
+   "label": "Tertiary treatment RO plant supplying the Mathura refinery (MLD) (read 22 Dec 2026 00:10 IST)",
+   "period": "Jun 2026",
+   "period_end": "2026-06-08",
+   "value": 20,
+   "unit": "million litres a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 3,
+   "quote": "development of a 20-MLD Trans Yamuna Tertiary Treatment RO plant"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "annuities",
+   "label": "Number of equal quarterly annuities under the concession (read 22 Dec 2026 00:10 IST)",
+   "period": "Concession",
+   "period_end": "2026-06-08",
+   "value": 60,
+   "unit": "annuities",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 2,
+   "quote": "MWMPL will be receiving 60 equal quarterly annuities, totalling 60% of the EPC cost"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "annuity_share_of_epc",
+   "label": "Share of the EPC cost paid as annuities (read 22 Dec 2026 00:10 IST)",
+   "period": "Concession",
+   "period_end": "2026-06-08",
+   "value": 60,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 2,
+   "quote": "MWMPL will be receiving 60 equal quarterly annuities, totalling 60% of the EPC cost"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "operating_period",
+   "label": "Operational period of the concession (years) (read 22 Dec 2026 00:10 IST)",
+   "period": "Concession",
+   "period_end": "2026-06-08",
+   "value": 15,
+   "unit": "years",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 2,
+   "quote": "and an inflation-adjusted O&M cost bid over a 15-year operational period from NMCG/UPJN"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "annuity_interest_spread",
+   "label": "Interest on residual annuities: bank rate plus (percentage points) (read 22 Dec 2026 00:10 IST)",
+   "period": "Concession",
+   "period_end": "2026-06-08",
+   "value": 3,
+   "unit": "percentage points",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 2,
+   "quote": "along with interest on the residual annuities payable (at bank rate + 3%)"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "interest_share_of_inflow",
+   "label": "Share of a HAM project's operating-period inflow from interest on annuities (around) (read 22 Dec 2026 00:10 IST)",
+   "period": "Jun 2026",
+   "period_end": "2026-06-08",
+   "value": 30,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 2,
+   "quote": "around 30% of the total inflow (including capital expenditure (capex) annuity, interest, O&M payments and power charges"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "parent_funding",
+   "label": "Equity and subordinated loan put in by Triveni Engineering during construction (read 22 Dec 2026 00:10 IST)",
+   "period": "Construction phase",
+   "period_end": "2026-06-08",
+   "value": 33.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 2,
+   "quote": "TEIL infused Rs. 33.5 crore in the form of equity"
+  },
+  {
+   "company": "mwmpl",
+   "measure": "term_loan",
+   "label": "Rated long-term term loan (read 22 Dec 2026 00:10 IST)",
+   "period": "8 Jun 2026",
+   "period_end": "2026-06-08",
+   "value": 74.48,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143493",
+   "page": 1,
+   "quote": "74.48 74.48 [ICRA]AA(CE) (Stable); reaffirmed"
+  }
+ ],
+ "totals": []
+}

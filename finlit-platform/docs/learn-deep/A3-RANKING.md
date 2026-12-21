@@ -195,7 +195,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 189 | odd | `A-B-fast-moving-consumer-goods--food-products--other-food-products` | Other Food Products | sub | 45 | 39,664 |  |
 | 190 | even | `A-B-metals-mining--non-ferrous-metals--copper` | Copper | sub | 4 | 38,471 | deep |
 | 191 | odd | `A-I-utilities--other-utilities` | Other Utilities | industry | 29 | 37,551 |  |
-| 192 | even | `A-S-utilities` | Utilities | sector | 29 | 37,551 |  |
+| 192 | even | `A-S-utilities` | Utilities | sector | 29 | 37,551 | deep |
 | 193 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--lubricants` | Lubricants | sub | 10 | 36,212 |  |
 | 194 | even | `A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production` | TV Broadcasting & Software Production | sub | 20 | 35,233 |  |
 | 195 | odd | `A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation` | Oil Storage & Transportation | sub | 3 | 35,200 |  |
