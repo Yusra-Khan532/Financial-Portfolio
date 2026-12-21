@@ -23764,7 +23764,7 @@
  },
  "unlisted": {
   "doc_id": "A-M-commodities",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "wonder",
@@ -24233,6 +24233,32 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
     "page": 1,
     "quote": "from existing 1.1 MTPA to 10 MTPA"
+   },
+   {
+    "company": "amns",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (Key Financial Indicators table, column 2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 52236,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ArcelormittalNipponSteelIndiaPrivateLimited_June%2018_%202026_RR_398639.html",
+    "page": null,
+    "quote": "Operating income Rs crore 52,236 54,605"
+   },
+   {
+    "company": "amns",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Key Financial Indicators table, column 2025)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2445,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ArcelormittalNipponSteelIndiaPrivateLimited_June%2018_%202026_RR_398639.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 2,445 7,325"
    }
   ],
   "totals": [],

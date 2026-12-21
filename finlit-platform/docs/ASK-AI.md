@@ -148,6 +148,7 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
 | 1 `engine` | the engine the Console's switch chose | always first |
 | 2 `standin` / `retry` | the next engine of the fallback order (`ask/engine.py` `answer()`); with no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after 1.5 s | a provider error, a refusal with no text, an empty answer, a deadline with no text, a reply that is **only a working note, a plan or a timeout message** (task #866, reason `working_note`), and a failure **after the first words** (the half answer is cleared with `replace ""` and the stand-in writes it whole). Nothing new starts after 50 s (`STANDIN_BY`) |
 | 3 `data` | an answer **without any model** from FinLit's own data: the B3 answer cards when they are in (`ladder.card_hook`), else the figures this answer already read (company cards: name, sector, price, 52-week range, key figures with their periods, returns, FinLit Prism on a plan that has it; FinLit Learn pieces with their cite and link), else quick reads made now (the companies named, Learn's pieces on the question's words; no outside API), all within 12 s | every engine failed, or rung 2 had no time |
+| 3 `own` | **our own writer's kept answer** (task #814 part 2, FinLit AI plan F6): the answer the free runner's model wrote last night to this very question (word for word once case, spaces and punctuation are set aside; never a near question), every figure traced to FinLit's data read as the Free plan sees it, checked for advice again when served; it ends with `engine: "finlit-own"`, `fallback: "own"` and the label "Written by FinLit's own model from FinLit's data · every figure checked" | after the B3 cards, before the figures; **only once its gate is open** (14 straight days scored by the drill at least equal to outside mode on at least 20 questions, `ownwriter.live_ready`) and for an answer kept within 36 hours; the gate and the answers are read at most every 10 minutes |
 | 4 `have` | "what FinLit has on this": FinLit holds no figure that answers it, why that can be, nothing guessed, and the FinLit pages with the nearest figures (the companies named, the pages the question's words point to, Learn) | rung 3 found nothing to show |
 | `none` | a real dead end | the scorecard's target is 0 |
 
@@ -1258,6 +1259,19 @@ not get a card (advice, why, outlook, another country, a filing period, a questi
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
 
+## Proof you can open: a figure opens its filing page (task #840, FinLit AI plan D7, part 1)
+
+B4's figure check (`ask/figcheck.py`) now splits each filing read (`read_company_document`, `search_documents`, `search_company_filings`) into its
+pages, so a figure found in a filing carries its document, filing date and page ("Results filing, 17 Oct 2026, p.7") and links to
+`/filing/<id>/<page>?f=<the figure>` (`id`: the first 16 hex of the filing link's md5, `figcheck.filing_id`; indexed by migration 315). That page
+(`pages/FilingPage.tsx`) shows the page as FinLit read it from the company's file (`GET /api/filings/{id}/{page}`, `ask/filingpage.py`, public, kept
+an hour), the sentences holding the figure marked and the first scrolled into view, the next and previous pages, and the exchange's own file opened
+at that page. A figure from any other read links where it did before. Part 2 (same task): with the Console switch "ask_trace" on (migration 316, **off** by default), each written answer keeps what it read
+(`ask/replay.py`): filing pages as references (the kept filing's link and page), every other read as one compressed copy shared by sha256, the
+member's own lists never (no member id is kept either); `done` carries the answer's `trace` id, and `GET /api/ask/trace/<id>` (administrators)
+shows the answer, the data it read and its figures checked again on that data (`same`: the check gives what it gave then). Kept 30 days, pruned
+as answers are written (at most hourly). Measured read sizes and the growth estimate: docs/STORAGE.md, 18 Dec 2026, task #840.
+
 ## Answer cards for visitors and the Free plan (task #827, FinLit AI plan E1, 18 Dec 2026)
 
 The B3 cards above, opened to visitors (not signed in) and to the plans without written answers (Free, Mutual Fund + ETF, Equity Portfolio),
@@ -1336,7 +1350,7 @@ is said on its own row only.
 | Right page in the first 6 | the weekly retrieval test (`run:eval-doc-search`), the best way and every way |
 | Head-to-head | the newest run of the head-to-head set (`/api/jobs/ai-h2h-check`) against the other AI's 6 Dec counts; part measured while the set holds 13 of the 26 prompts |
 | Freshness | minutes from a filing reaching FinLit (`feed_items.created_at`) to its pages being searchable (`document_pages.passages_at`), filings read in 30 days |
-| Coverage | the deep reports (5 industries), companies with a deep document (0: step A4), companies named in the Learn pieces |
+| Coverage | first, documents live and fresh by kind (UPGRADE-PLAN 5c: 600 by 31 Jan 2027, about 2,500 once A4 covers every listed company): industry deep reports (live, a current Full report, re-synced by `learn-docs` within 30 h, no written figure moved without a published rewrite), company documents (A4, built within 30 h), economy and index documents (live, re-synced within 30 h, and the `macro` or `indices` job inside its data window from `ask/coverage.py`), tool documents (live, re-synced within 30 h); scheme (A6) and world (A7) documents show as not built yet. Then the deep reports (5 industries), companies with a deep document (0: step A4), companies named in the Learn pieces |
 | Cost | rupees per fresh answer (`ask_cost_log`, at FBIL's reference rate from the world data) and the share of answers served without a model (`ask:served:<day>`, new) |
 | Speed | seconds to the first words (`ask_cost_log.first_seconds`, new) and to the whole answer; the answer cards' seconds (task #767, `card_ms`) |
 

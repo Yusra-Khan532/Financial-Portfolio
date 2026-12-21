@@ -78,8 +78,10 @@ def build(rows: List[Dict[str, Any]], opens: Dict[str, bool], moved: Optional[Di
             item["figures_gone"] = [f for f in old if f not in new][:MAX_FIGS]
             item["more_new"] = max(0, len([f for f in new if f not in old]) - MAX_FIGS)
             item["more_gone"] = max(0, len([f for f in old if f not in new]) - MAX_FIGS)
-        else:
+        elif r["section_key"] in opens:
             item["locked"] = True
+        # a section this view does not carry (the Quick view leaves the company snapshots, glossary and method to the Full report, step e): its
+        # name and day only, neither its figures nor a lock
         out_secs.append(item)
     earlier = len({r["section_key"] for r in changed + added if _day(r["as_of"]) != latest})
     mv = moved or {}
