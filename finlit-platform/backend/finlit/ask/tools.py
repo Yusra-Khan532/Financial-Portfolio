@@ -21,6 +21,7 @@ from . import risk as R   # task #563: index and USD/INR series, portfolio risk
 from . import passages as DP     # task #615: every kept company document searched by keywords and meaning (search_documents)
 from . import site_pages as SP   # task #614: every other FinLit page, read as the member (read_finlit_page)
 from . import world as W         # Global Desk Part 20 (task #649): the desk's tools, offered only while the desk is open to the member
+from . import companies as C     # task #867: names for the codes a member saved
 from . import myexposure as MX   # task #769 (plan D1): the member's holdings joined with results, disclosed exposures and filings
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
@@ -77,8 +78,22 @@ async def get_my_watchlists(gw: Gateway, a: Dict[str, Any]) -> Out:
     state = await gw.json("/api/me/state", subject="Your saved lists")
     wl = (state or {}).get("watchlist") or {}
     lists = [{"name": x.get("name"), "symbols": x.get("symbols") or x.get("items") or []} for x in wl.get("lists") or []]
-    return Out({"lists": lists}, source=SOURCE_MINE, routes=["/api/me/state"],
-               notes=[] if lists else ["The member has no watchlists on FinLit yet."])
+    if not lists:
+        return Out({"lists": lists}, source=SOURCE_MINE, routes=["/api/me/state"], notes=["The member has no watchlists on FinLit yet."])
+    # Task #867 (point 3, the owner's member run of 20 Dec 2026): a saved BSE code reached the answer as "532124 (a BSE code)". Each saved code now
+    # comes with its company's symbol and name from FinLit's company list, so an answer names the company, never the code.
+    codes = list(dict.fromkeys(str(s) for x in lists for s in x["symbols"] if s))
+    try:
+        named = await C.names_of(gw, codes)
+    except Exception:
+        named = {}
+    for x in lists:
+        x["companies"] = [{"code": str(s), **({"symbol": named[str(s)][0], "name": named[str(s)][1]} if str(s) in named else {})} for s in x["symbols"] if s]
+    notes = ["Name each company by its name (companies[].name), never by its code."]
+    unknown = [c for c in codes if c not in named]
+    if unknown:
+        notes.append(f"FinLit's company list does not know {', '.join(unknown[:5])}: say it is a saved code FinLit could not match to a listed company.")
+    return Out({"lists": lists}, source=SOURCE_MINE, routes=["/api/me/state", "/api/stocks/search-index"], notes=notes)
 
 
 # ------------------------------------------------------------------ the company page, as the member sees it (task #211 rework, 18 Nov 2026)
@@ -186,6 +201,7 @@ MINE = [
 TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, *R.TOOLS, SP.tool()]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
 TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's filing history by period
 TOOLS.insert(TOOLS.index(F.TOOL), DP.tool())          # task #615: search every kept document, before the filing history and the whole-document read
+TOOLS.insert(TOOLS.index(R.TOOLS[0]), __import__("finlit.schemes", fromlist=["tool"]).tool())   # task #825 (plan A6): central government schemes from official releases
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 BY_NAME.update(W.BY_NAME)        # Part 20: callable by name (a closed desk answers with its closed line); listed only while the desk is open
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")
@@ -198,13 +214,18 @@ DOING = {"search_documents": "Searching the company documents", "search_stocks":
          "get_data_freshness": "Checking how fresh the data is", "get_my_portfolio": "Reading your portfolio", "get_my_funds": "Reading your mutual funds",
          "get_my_watchlists": "Reading your watchlists", "get_my_exposure": "Joining your holdings with FinLit's data", "get_company_card": "Reading the company page", "get_finlit_prism": "Reading FinLit Prism",
          "get_company_section": "Reading the company page", **P.DOING, **S.DOING, **H.DOING, **R.DOING,
-         "search_company_filings": "Reading the filing history", **W.DOING}   # task #560; Part 20: the Global Desk's tools
+         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", **W.DOING}   # task #560; Part 20: the Global Desk's tools
 
 
 # The web, for what FinLit's data does not hold (founder, 18 Nov 2026: answer every question, as Claude does, in a few simple lines). Run by the provider;
 # at most two searches an answer keeps it fast and its cost small, and the location makes results Indian first.
+# Task #867 (point 4, the owner's member run of 20 Dec 2026): an answer cited "UltraTech presentation, via Multibagg". FinLit never takes a text, a
+# table or a figure from a competitor, and never cites one: the web search never reads a competitor's site (one fixed list, so the tool list stays
+# byte for byte the same for every question), and shape.competitors() takes any competitor credit or link out of every answer, whichever engine
+# wrote it. Add a domain here (and its name to shape.COMPETITOR_NAMES) to keep another competitor out.
+COMPETITOR_DOMAINS = ["multibagg.ai", "multibagg.com", "multibagg.in"]
 WEB_SEARCH = {"type": "web_search_20250305", "name": "web_search", "max_uses": 2,
-              "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}}
+              "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}, "blocked_domains": COMPETITOR_DOMAINS}
 
 
 def definitions(world: Optional[bool] = None) -> List[Dict[str, Any]]:

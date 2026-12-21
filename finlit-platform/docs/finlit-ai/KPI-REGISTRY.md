@@ -1,0 +1,50 @@
+# The Industry KPI registry (task #887, UPGRADE-PLAN.md L1a)
+
+The registry says, for each NSE industry, which KPIs it is judged by, and gives every listed company of the industry a row per KPI for the last five
+quarters. Each cell is either a figure with its document, page, date and the line it was copied from, or no figure with its reason. Never 0.00 for a
+figure not filed; never a figure worked out by FinLit. Describes the companies' filings; not a recommendation.
+
+## Where it lives
+| Part | File | What |
+|---|---|---|
+| The registry | `backend/finlit/kpireg/registry.py` | per industry: NSE levels; per KPI: name, definition, unit, filed in, how read, reason when not filed, whether the regulator's format requires it |
+| Rule readers (no model) | `backend/finlit/kpireg/bank_results.py` | banks: the analytical ratios of the SEBI results format (CRAR, CET1, % gross NPA, % net NPA, RoA), 3 quarters per filing |
+| The model reader (task #763) | `backend/finlit/ask/kpis.py` | presentations and calls (CASA, NIM, PCR, credit cost, RoE...), table `company_kpis`; local rules for it: task #805 (PR #1798) |
+| Table, reasons, job, routes | `backend/finlit/kpireg/service.py` | job `kpi-registry`; `GET /api/kpi-registry`, `/industry/{name or slug}`, `/company/{symbol}` (public, the same for everyone) |
+| Storage | migration 324: `kpi_rule_values`, `kpi_rule_reads` | apart from `company_kpis`, so the model job never removes rule values |
+
+## The reasons a cell is blank
+| Code | Meaning |
+|---|---|
+| `due` | the quarter's results are not due yet (45 days after a quarter, 60 after 31 March) |
+| `no_document` | FinLit keeps no results filing, presentation or call transcript of the company for the quarter |
+| `not_kept` | the KPI is printed in a document FinLit does not keep for that quarter (CASA is in the presentation; only the results filing is kept) |
+| `not_read` | the document is kept but not read for its KPIs yet |
+| `not_printed` | read, and not printed (with the registry's reason); for a KPI the regulator's format requires, the blank is FinLit's (the line could not be read) |
+
+## Row format (for the report table, the company page, B3's answer cards, A14's charts and D10's alerts; agreed with B3 on 20 Dec)
+- **One vocabulary:** a KPI id is the measure key of `company_kpis` (`ask/kpis.py`: casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe);
+  the industry key is the one `kpis.INDUSTRY` uses (banks).
+- `/api/kpi-registry/company/{symbol}` gives `company.kpis[<kpi id>]`, five quarters, newest first. A filed cell:
+  `{id, kpi, label, quarter, periodEnd, period, periodKind: quarter, value, valueText ("1.24%"), unit (% | cr), basis (standalone | consolidated;
+  annualised | not annualised), source (rules | filing), status: filed, checked: true, updatedAt, document: {kind, filed, page, link, title}, quote}`.
+  A blank cell: `{kpi, label, quarter, periodEnd, value: null, status: not_filed, reason, why, document?}`.
+- `id` is `rules:<kpi_rule_values.id>` or `filing:<company_kpis.id>`, stable while the row stands.
+- Every value kept is checked: a rule value is the line copied from its page; a model value passed task #763's check (quote and figure on the
+  cited page).
+- `/api/kpi-registry/industry/{slug}` gives the same per company, plus `coverage` (cells, filled, notFilled, byReason, byKpi, companiesWithAValue)
+  and the registry's KPI definitions (`kpis`: id, name, definition, unit, filedIn, howRead, whenNotFiled, requiredByFormat).
+- Inside the backend, the same through `finlit.kpireg.service.industry_table(conn, ...)` and `company_table(conn, symbol)`. Rows are stored in
+  `kpi_rule_values` (migration 324) and `company_kpis` (migration 253).
+
+## Industries
+| Industry (NSE) | Levels | KPIs | Source of figures |
+|---|---|---|---|
+| Banks | Banks; Private Sector Bank, Public Sector Bank, Other Bank | casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe | rules (results filing: car, cet1, gnpa, nnpa, roa); task #763 reader (the rest) |
+| IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india | task #763 reader (presentations, calls) |
+| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | task #763 reader |
+| Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | task #763 reader |
+| Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
+
+Next, one pull request each with its coverage measured: Insurance, NBFC/HFC, Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
+Airlines, Hotels, Retail.

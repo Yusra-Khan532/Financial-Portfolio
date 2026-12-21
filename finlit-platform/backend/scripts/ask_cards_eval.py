@@ -11,6 +11,8 @@ Runs against a database the Learn loader has written (doc, doc_section, ai_piece
 Every card is checked: each figure on it (a number with or without a unit) must appear in what the card was built from (the Glossary entry, the
 section's own text, or the company routes' values formatted the house way); a card with any figure not found counts as untraced. --show prints
 that many cards for reading (the correctness sample: does the card answer the question it was given?).
+A calculation card (task #767 follow-up) is checked another way: its result is worked out again month by month or by bisection (simulate())
+and must match to 0.05%; the parsing of the question's figures is checked by reading every such card.
 Two plans: the tier a Free member sees (free pieces) and the tier Gold and Platinum see (free and paid)."""
 from __future__ import annotations
 
@@ -61,6 +63,66 @@ def traced(card_text: str, source_text: str) -> List[str]:
         if not any(abs(round(v, d) - x) < 1e-9 or abs(round(abs(v), d) - abs(x)) < 1e-9 for v in vals):
             miss.append(f)
     return miss
+
+
+def simulate(calc: Dict[str, Any]) -> Optional[float]:
+    """A calculation card's result worked out a second, independent way: month by month or year by year, and by bisection instead of the
+    closed formula. The card counts as traced only when its result matches this to 0.05%."""
+    sh, x = calc["shape"], calc["inputs"]
+
+    def solve(f, lo=-0.99, hi=5.0):            # f increasing in r
+        for _ in range(300):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if f(mid) < 0 else (lo, mid)
+        return (lo + hi) / 2
+
+    def grow(p, r, n):
+        v = p
+        for _ in range(int(n)):
+            v *= 1 + r
+        return v
+    if sh == "sip":
+        bal = 0.0
+        for _ in range(int(x["years"]) * 12):
+            bal = (bal + x["p"]) * (1 + x["rate"] / 1200)
+        return bal
+    if sh == "emi":
+        def left(pay):
+            b = x["p"]
+            for _ in range(int(x["years"]) * 12):
+                b = b * (1 + x["rate"] / 1200) - pay
+            return -b
+        return solve(left, 0, x["p"])
+    if sh in ("cagr", "deal"):
+        return 100 * solve(lambda r: grow(x["start"], r, x["years"]) - x["end"])
+    if sh == "pv":
+        return solve(lambda v: grow(v, x["rate"] / 100, x["years"]) - x["fv"], 0, x["fv"])
+    if sh == "lump":
+        return grow(x["p"], x["rate"] / 100, x["years"])
+    if sh == "double":
+        return solve(lambda t: (1 + x["rate"] / 100) ** t - 2, 0, 200)
+    if sh == "recover":
+        left_ = 100 - x["loss"]
+        return 100 * solve(lambda g: left_ * (1 + g) - 100, 0, 1000)
+    if sh == "real":
+        basket_then, basket_now, money_now = 100.0, 100 * (1 + x["inflation"] / 100), 100 * (1 + x["nominal"] / 100)
+        return 100 * (money_now / basket_now * basket_then / 100 - 1)
+    if sh == "ytm":
+        def gap(y):
+            return -(sum(x["coupon"] / (1 + y) ** t for t in range(1, int(x["years"]) + 1)) + 100 / (1 + y) ** x["years"] - x["price"])
+        return 100 * solve(gap, -0.5, 1.0)
+    if sh == "duration":
+        return x["duration"] * x["change"] * (-1 if x["up"] else 1)
+    return None
+
+
+def calc_ok(card: Dict[str, Any]) -> List[str]:
+    """[] when the card's result matches the independent working, else the reason."""
+    want = simulate(card["calc"])
+    got = card["calc"]["result"]
+    if want is None or abs(want - got) > max(1e-6, abs(want) * 5e-4):
+        return [f"result {got} vs independent {want}"]
+    return []
 
 
 class NoCache:
@@ -199,7 +261,7 @@ async def main() -> None:
                 hit += 1
                 by_intent[intent][0] += 1
                 kinds[c["kind"]] = kinds.get(c["kind"], 0) + 1
-                miss = traced(c["text"], await source_of_card(conn, gw, c))
+                miss = calc_ok(c) if c["kind"] == "calc" else traced(c["text"], await source_of_card(conn, gw, c))
                 if miss:
                     bad += 1
                 if tier == "paid":
