@@ -140,3 +140,41 @@ async def test_planning_text_in_a_whole_answer_is_cut_and_counted_apart(app):
     assert ev[-1][0] == "done" and not ev[-1][1].get("fallback")
     got = await failed_today(app)
     assert got.get("notes_cut") == 1 and got.get("notes_cut_answers") == 1 and "total" not in got
+
+
+# ------------------------------------------------------------------------- the owner's signed-in check of 21 Dec 2026: no "earlier answer"
+ULTRATECH = ("UltraTech added 12 MTPA of grey cement capacity in FY26, according to its investor presentation (p.6, 24 Oct 2026). "
+             "My earlier answer cited this remark as p.5; the correct page is p.6.\n\nSources: UltraTech investor presentation, 24 Oct 2026, p.6")
+NIM = ("1. Why the earlier answer changes\nMy earlier answer named RBL without establishing it was the highest; that was incorrect.\n"
+       "2. The highest net interest margin\nAU Small Finance Bank reported the highest NIM among the banks FinLit holds: 5.9% in Jul–Sep 2026.")
+
+
+def test_a_correction_about_an_earlier_answer_is_cut_and_the_answer_kept():
+    text, n = notes.cut(ULTRATECH)
+    assert n == 1 and "earlier answer" not in text and "correct page" not in text and text.startswith("UltraTech added 12 MTPA") and "p.6" in text
+    text, n = notes.cut(NIM)
+    assert n == 2 and "earlier" not in text and "incorrect" not in text and "AU Small Finance Bank reported the highest NIM" in text
+    assert notes.found(ULTRATECH) and notes.found(NIM) and not notes.found(text)
+
+
+def test_sentences_that_only_sound_like_a_correction_are_kept():
+    for s in ("The first draft of the policy was released in 2024.", "Update: RBI cut the repo rate to 5.25%.",
+              "The previous reply from management was cautious.", "Margins were higher than in the earlier quarter.",
+              "In its earlier answers to analysts, management guided for 8% growth.", "The company corrected its FY25 figures in the annual report."):
+        assert notes.kind(s) == "substance", s
+
+
+def test_every_rewrite_request_says_the_member_never_saw_the_first_answer():
+    assert "never saw the first answer" in notes.CLEAN_REWRITE and "earlier answer" in notes.CLEAN_REWRITE
+    src = __import__("inspect").getsource(ask_api)
+    assert src.count("+ notes.CLEAN_REWRITE}]") == 3          # the summary stance, growth and "not disclosed" rewrites
+
+
+@pg
+async def test_a_correction_never_reaches_the_member(app):
+    enable(app, FakeClient([{"text": [ULTRATECH]}]))
+    m = await signed_in(app, "wn4-866@example.com", plan="gold")
+    _, ev = await ask(m, "What did UltraTech say about its capacity additions?")
+    shown = texts(ev)
+    assert "earlier answer" not in shown and "correct page" not in shown and "12 MTPA" in shown and not notes.found(shown)
+    assert ev[-1][0] == "done" and not ev[-1][1].get("fallback")
