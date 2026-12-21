@@ -29,9 +29,134 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-I-telecommunication--telecom-equipment-accessories.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-I-telecommunication--telecom-equipment-accessories",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "svarn",
+    "name": "Svarn Infratel Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Telecom - Equipment & Accessories",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Haryana maker of passive telecom infrastructure (cables, racks, cabinets and sheet-metal enclosures) at three plants whose customers include Nokia Solutions & Networks India, Reliance Jio, Tejas Networks and Indus Towers.",
+    "aliases": [
+     "SIPL",
+     "Svarn"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "svarn",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (₹871.5 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 871.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
+    "page": 3,
+    "quote": "Operating income 708.3 871.5"
+   },
+   {
+    "company": "svarn",
+    "measure": "revenue_prev",
+    "label": "Operating income, consolidated (₹708.3 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 708.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
+    "page": 3,
+    "quote": "Operating income 708.3 871.5"
+   },
+   {
+    "company": "svarn",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (₹42.5 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 42.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
+    "page": 3,
+    "quote": "PAT 29.1 42.5"
+   },
+   {
+    "company": "svarn",
+    "measure": "operating_margin",
+    "label": "OPBDIT over operating income, consolidated (12.2%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12.2,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
+    "page": 3,
+    "quote": "OPBDIT/OI 10.1% 12.2%"
+   },
+   {
+    "company": "svarn",
+    "measure": "top5_customer_share",
+    "label": "Top five customers' share of revenue (72%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 72,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
+    "page": 2,
+    "quote": "around 72% of its revenue in FY2025"
+   },
+   {
+    "company": "svarn",
+    "measure": "capex_planned",
+    "label": "Planned capital spending (₹60 Cr)",
+    "period": "FY27",
+    "period_end": "2027-03-31",
+    "value": 60,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
+    "page": 3,
+    "quote": "planned a capex of ~Rs. 60 crore"
+   },
+   {
+    "company": "svarn",
+    "measure": "debt_to_opbdit",
+    "label": "Total debt over OPBDIT, consolidated (3.3 times)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3.3,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
+    "page": 3,
+    "quote": "Total debt/OPBDIT (times) 3.7 3.3"
+   },
+   {
+    "company": "svarn",
+    "measure": "customer_years",
+    "label": "Years of association with its key customer, Nokia Solutions & Networks India (over 15)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 15,
+    "unit": "years",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
+    "page": 1,
+    "quote": "customer – NSN – for over 15 years"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [

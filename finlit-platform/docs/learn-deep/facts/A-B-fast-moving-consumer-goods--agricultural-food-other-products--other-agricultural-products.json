@@ -29,9 +29,363 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "suppletek",
+    "name": "Supple Tek Industries Private Limited",
+    "cin": null,
+    "basic_industry": "Other Agricultural Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by Mr Ramneek Singh",
+    "what": "A miller, processor and exporter of basmati rice under private labels and its own brands Zeeba, Loloh and Punjab Kingg, which its rating agency calls India's largest basmati exporter for eight fiscals through 2026.",
+    "aliases": [
+     "Supple Tek",
+     "STIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "shivshakti",
+    "name": "Shiv Shakti Inter Globe Exports Private Limited",
+    "cin": null,
+    "basic_industry": "Other Agricultural Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Incorporated by Mr Aman Gupta",
+    "what": "A basmati rice miller and exporter at Taraori in Karnal, Haryana, selling mostly to the Middle East under private labels and in India under its Leysha brand.",
+    "aliases": [
+     "Shiv Shakti Inter Globe",
+     "SSIEL"
+    ],
+    "site": null
+   },
+   {
+    "key": "nuziveedu",
+    "name": "Nuziveedu Seeds Limited",
+    "cin": null,
+    "basic_industry": "Other Agricultural Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "NSL group of Hyderabad, promoted by M Prabhakara Rao",
+    "what": "A Hyderabad seed company whose main products are hybrid cotton seeds, with seeds for maize, paddy, other field crops and vegetables.",
+    "aliases": [
+     "Nuziveedu Seeds",
+     "Nuziveedu",
+     "NSL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "suppletek",
+    "measure": "operating_income",
+    "label": "Revenue (group)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 5769,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "over Rs 5769 crore in fiscal 2025"
+   },
+   {
+    "company": "suppletek",
+    "measure": "export_sales",
+    "label": "Export sales (group)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 4181,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "The group has achieved export sales of Rs 4181 crore in fiscal 2026 ( 70 % of total sales during the period), as against Rs 4079 crore in fiscal 2025"
+   },
+   {
+    "company": "suppletek",
+    "measure": "export_share",
+    "label": "Exports, share of total sales",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 70,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "The group has achieved export sales of Rs 4181 crore in fiscal 2026 ( 70 % of total sales during the period), as against Rs 4079 crore in fiscal 2025"
+   },
+   {
+    "company": "suppletek",
+    "measure": "export_sales",
+    "label": "Export sales (group), the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4079,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "The group has achieved export sales of Rs 4181 crore in fiscal 2026 ( 70 % of total sales during the period), as against Rs 4079 crore in fiscal 2025"
+   },
+   {
+    "company": "suppletek",
+    "measure": "own_brand_share",
+    "label": "Own brands, share of total volumes",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 36,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "Revenue from its own brands accounted for 36% of total volumes during fiscal 2026"
+   },
+   {
+    "company": "suppletek",
+    "measure": "processing_capacity",
+    "label": "Installed daily processing capacity (around)",
+    "period": "as of the rationale of 23 Jul 2026",
+    "period_end": "2026-07-23",
+    "value": 6000,
+    "unit": "tonnes a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "installed daily processing capacity of around 6000 MT and daily milling capacity of 1200 MT"
+   },
+   {
+    "company": "suppletek",
+    "measure": "milling_capacity",
+    "label": "Daily milling capacity",
+    "period": "as of the rationale of 23 Jul 2026",
+    "period_end": "2026-07-23",
+    "value": 1200,
+    "unit": "tonnes a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "installed daily processing capacity of around 6000 MT and daily milling capacity of 1200 MT"
+   },
+   {
+    "company": "suppletek",
+    "measure": "capex",
+    "label": "Capital spending (about, group)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 83,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "In FY2026, it incurred capital expenditure of ~Rs 83 crore"
+   },
+   {
+    "company": "suppletek",
+    "measure": "gross_current_asset_days",
+    "label": "Gross current asset days (expected)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 206,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "Gross current assets (GCAs) are expected at around 206 days"
+   },
+   {
+    "company": "suppletek",
+    "measure": "customers_countries",
+    "label": "Countries served (more than)",
+    "period": "as of the rationale of 23 Jul 2026",
+    "period_end": "2026-07-23",
+    "value": 93,
+    "unit": "count",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SuppleTekIndustriesPrivateLimited_July%2023_%202026_RR_400743.html",
+    "page": null,
+    "quote": "strong relationships with over 600 customers in more than 93 countries"
+   },
+   {
+    "company": "shivshakti",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2373.66,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ShivShaktiInterGlobeExportsPrivateLimited_October%2003_%202025_RR_379386.html",
+    "page": null,
+    "quote": "Operating income Rs crore 2373.66 2,040.70"
+   },
+   {
+    "company": "shivshakti",
+    "measure": "operating_income",
+    "label": "Operating income, the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 2040.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ShivShaktiInterGlobeExportsPrivateLimited_October%2003_%202025_RR_379386.html",
+    "page": null,
+    "quote": "Operating income Rs crore 2373.66 2,040.70"
+   },
+   {
+    "company": "shivshakti",
+    "measure": "pat",
+    "label": "Reported profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 86.99,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ShivShaktiInterGlobeExportsPrivateLimited_October%2003_%202025_RR_379386.html",
+    "page": null,
+    "quote": "Reported profit after tax Rs crore 86.99 76.92"
+   },
+   {
+    "company": "shivshakti",
+    "measure": "pat",
+    "label": "Reported profit after tax, the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 76.92,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ShivShaktiInterGlobeExportsPrivateLimited_October%2003_%202025_RR_379386.html",
+    "page": null,
+    "quote": "Reported profit after tax Rs crore 86.99 76.92"
+   },
+   {
+    "company": "shivshakti",
+    "measure": "sales_share_dec_mar",
+    "label": "Share of the year's sales made in Dec 2024-Mar 2025, after the export floor was curtailed in October 2024",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 41,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ShivShaktiInterGlobeExportsPrivateLimited_October%2003_%202025_RR_379386.html",
+    "page": null,
+    "quote": "as demand rose after the curtailment of the minimum export price in October 2024, leading to 41% of total sales in December-March 2025"
+   },
+   {
+    "company": "shivshakti",
+    "measure": "milling_capacity",
+    "label": "Milling and sorting capacity",
+    "period": "as of the rationale of 3 Oct 2025",
+    "period_end": "2025-10-03",
+    "value": 50,
+    "unit": "tonnes an hour",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ShivShaktiInterGlobeExportsPrivateLimited_October%2003_%202025_RR_379386.html",
+    "page": null,
+    "quote": "It has milling and sorting capacity of 50 tonne per hour at its unit in Taraori in Karnal, Haryana."
+   },
+   {
+    "company": "nuziveedu",
+    "measure": "operating_income",
+    "label": "Total operating income (consolidated)",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 1118.09,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140410_Nuziveedu_Seeds_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1090.74 1118.09 1120.08"
+   },
+   {
+    "company": "nuziveedu",
+    "measure": "operating_income",
+    "label": "Total operating income (consolidated, unaudited), nine months",
+    "period": "9M FY2025 (Apr-Dec 2024)",
+    "period_end": "2024-12-31",
+    "value": 1120.08,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140410_Nuziveedu_Seeds_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1090.74 1118.09 1120.08"
+   },
+   {
+    "company": "nuziveedu",
+    "measure": "pbildt",
+    "label": "PBILDT (consolidated)",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 210.12,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140410_Nuziveedu_Seeds_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT 199.94 210.12 290.42"
+   },
+   {
+    "company": "nuziveedu",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 225.49,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140410_Nuziveedu_Seeds_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 202.63 225.49 268.09"
+   },
+   {
+    "company": "nuziveedu",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated, unaudited), nine months",
+    "period": "9M FY2025 (Apr-Dec 2024)",
+    "period_end": "2024-12-31",
+    "value": 268.09,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140410_Nuziveedu_Seeds_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 202.63 225.49 268.09"
+   },
+   {
+    "company": "nuziveedu",
+    "measure": "cotton_hybrids",
+    "label": "Approved hybrid cotton seed varieties held (about), of 970 approved",
+    "period": "as of the rationale of 8 Apr 2025",
+    "period_end": "2025-04-08",
+    "value": 220,
+    "unit": "count",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140410_Nuziveedu_Seeds_Limited.pdf",
+    "page": 1,
+    "quote": "NSL has ~220 varieties of approved hybrid commercial cotton seeds out of 970"
+   },
+   {
+    "company": "nuziveedu",
+    "measure": "working_capital_days",
+    "label": "Working capital cycle (consolidated)",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 219,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504140410_Nuziveedu_Seeds_Limited.pdf",
+    "page": 3,
+    "quote": "consolidated level remained elongated at 219 days in FY24 (228 days in FY23)"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],
