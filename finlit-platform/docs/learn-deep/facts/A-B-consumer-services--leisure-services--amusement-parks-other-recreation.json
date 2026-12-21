@@ -3,7 +3,7 @@
  "industry": "Leisure Services",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:59:20+00:00",
+ "fetched_at": "2026-12-21T16:15:28+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Amusement%20Parks/%20Other%20Recreation answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-consumer-services--leisure-services--amusement-parks-other-recreation",
@@ -135,25 +138,25 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 5,
+   "companies": 6,
    "revenue": [
-    370.9,
-    400.1,
-    404.5,
-    608.1,
-    326.9
+    371.0,
+    400.2,
+    404.6,
+    608.2,
+    327.0
    ],
    "net_profit": [
     39.0,
-    24.3,
+    24.2,
     27.7,
-    -76.5,
-    -152.6
+    -76.6,
+    -152.5
    ],
    "revenue_text": [
     "371",
     "400",
-    "404",
+    "405",
     "608",
     "327"
    ],
@@ -161,22 +164,22 @@
     "39",
     "24",
     "28",
-    "−76",
-    "−153"
+    "−77",
+    "−152"
    ],
    "revenue_yoy_pct": -11.9,
    "revenue_qoq_pct": -46.2,
-   "net_profit_yoy_pct": -491.3,
+   "net_profit_yoy_pct": -491.0,
    "net_profit_qoq_pct": null,
    "op_margin_pct": [
     10.1,
     21.5,
-    24.2,
+    24.1,
     39.3,
     9.1
    ]
   },
-  "quarter_profit_grew": 0,
+  "quarter_profit_grew": 1,
   "quarter_profit_fell": 3,
   "quarter_in_loss": 3
  },
@@ -310,7 +313,7 @@
    "profit_cagr": null,
    "operating_margin": null,
    "return_1y": null,
-   "ret_3m": null,
+   "ret_3m": 9.23,
    "ret_6m": null,
    "pct_from_high": 19.55,
    "sector": "Consumer Services",
@@ -463,8 +466,13 @@
    "cls_industry": "Leisure Services",
    "nse_industry": "Leisure Services",
    "basic_industry": "Amusement Parks/ Other Recreation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.08,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1178,18 +1186,125 @@
    "name": "South Asian Enteprises Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1
+   ],
+   "net_profit": [
+    0.0,
+    -0.1,
+    -0.0,
+    -0.1,
+    0.1
+   ],
+   "other_income": [
+    0.2,
+    0.1,
+    0.1,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    0.3,
+    0.1,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -50.0,
+   "revenue_qoq_pct": -25.0,
+   "net_profit_yoy_pct": 400.0,
+   "op_margin_pct": [
+    -83.3,
+    -200.0,
+    -73.3,
+    -137.5,
+    -200.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "−0",
+    "−0",
+    "−0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -58.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    -3,
+    0
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -1,
+    -1,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -492.9,
+    -225.9,
+    -105.4,
+    -256.0,
+    -119.4
+   ],
+   "revenue_cagr_4y_pct": 26.6,
+   "ttm_net_profit": -0.08,
    "pe_ttm": null
   },
   {
