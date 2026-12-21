@@ -193,7 +193,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 187 | odd | `A-B-consumer-services--other-consumer-services--e-learning` | E-Learning | sub | 11 | 42,743 |  |
 | 188 | even | `A-B-chemicals--chemicals-petrochemicals--carbon-black` | Carbon Black | sub | 2 | 39,768 | deep |
 | 189 | odd | `A-B-fast-moving-consumer-goods--food-products--other-food-products` | Other Food Products | sub | 45 | 39,664 |  |
-| 190 | even | `A-B-metals-mining--non-ferrous-metals--copper` | Copper | sub | 4 | 38,471 |  |
+| 190 | even | `A-B-metals-mining--non-ferrous-metals--copper` | Copper | sub | 4 | 38,471 | deep |
 | 191 | odd | `A-I-utilities--other-utilities` | Other Utilities | industry | 29 | 37,551 |  |
 | 192 | even | `A-S-utilities` | Utilities | sector | 29 | 37,551 |  |
 | 193 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--lubricants` | Lubricants | sub | 10 | 36,212 |  |
