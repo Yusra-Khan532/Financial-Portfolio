@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import json
 import logging
+import re
 import time
 from pathlib import Path
 from datetime import date
@@ -16,11 +17,13 @@ from typing import Any, Dict, List, Optional, Sequence
 from urllib.parse import urlsplit
 
 from . import store
-from .readers import Reading, amfi, gst, upi, vehicles
+from .readers import Reading, amfi, cea, gst, upi, vehicles
 
 log = logging.getLogger("finlit.altdata")
 
 MAX_FILES = 3
+VEH_PAGES = 30             # task #893: FADA's maker-wise tables are on the release's last pages (13 pages in November 2026); the snapshot on page 1
+FAMILY_ORDER = ("gst", "vehicles", "amfi", "upi", "cea")
 FILE_CAP = 8 * 1024 * 1024
 LINKS = Path(__file__).with_name("links.json")
 
@@ -63,14 +66,17 @@ async def _file(http, url: str) -> bytes:
     return buf.getvalue()
 
 
-async def _read_files(http, family: str, links: Sequence[str], seen: Sequence[str], parse, published_of=None) -> Reading:
-    """Fetches the release files not read yet (newest first, at most MAX_FILES) and keeps the checked points of each."""
+async def _read_files(http, family: str, links: Sequence[str], seen: Sequence[str], parse, published_of=None, pages: int = 4) -> Reading:
+    """Fetches the release files not read yet (newest first, at most MAX_FILES) and keeps the checked points of each. `parse` gives (points,
+    None) or ([], the reason), or (points, None, notes): notes (task #893: a maker table refused, a maker not given) go into the reason
+    without failing the release."""
     todo = [u for u in links if u not in seen][:MAX_FILES]
     r = Reading(family, "ok")
     if not todo:
         r.why = "no new release since the last one read"
         return r
-    reasons = []
+    reasons: List[str] = []
+    notes: List[str] = []
     for u in todo:
         why = await _allowed(http, u)
         if why:
@@ -81,22 +87,27 @@ async def _read_files(http, family: str, links: Sequence[str], seen: Sequence[st
         except Exception as e:
             reasons.append(f"{u}: {e}")
             continue
+        extra = None
         try:
-            pts, bad = parse(pdf_pages(data), u)
+            got = parse(pdf_pages(data, pages), u)
+            pts, bad = got[0], got[1]
+            extra = got[2] if len(got) > 2 else None
         except Exception as e:                     # a file the PDF reader cannot open: recorded, read again never (it is seen)
             pts, bad = [], f"the file could not be read ({type(e).__name__})"
         r.seen.append(u)
         if bad:
             reasons.append(f"{u}: {bad}")
             continue
+        if extra:
+            notes.append(f"{u}: {extra}")
         r.points.extend(pts)
         m = max(p.month for p in pts)
         if r.month is None or m > r.month:
             r.month, r.link = m, u
     if not r.points and reasons:
-        r.state, r.why = "failed", "; ".join(reasons)[:900]
-    elif reasons:
-        r.why = "; ".join(reasons)[:900]
+        r.state, r.why = "failed", "; ".join(reasons + notes)[:900]
+    elif reasons or notes:
+        r.why = "; ".join(reasons + notes)[:900]
     return r
 
 
@@ -150,6 +161,16 @@ async def read_gst(http, seen: Sequence[str], today: Optional[date] = None) -> R
     return r
 
 
+def _unlisted_fada_names() -> List[str]:
+    """Task #893: the FADA names the unlisted register reads (A12b), so the vehicles reader reports only names in no list as new."""
+    try:
+        from ..unlisted import store as unlisted_store
+        return list(unlisted_store.source_names(unlisted_store.load_register(), "fada"))
+    except Exception as exc:                       # a register that cannot be read never stops the job; the names are then all reported
+        log.warning("altdata unlisted register: %s", type(exc).__name__)
+        return []
+
+
 async def read_vehicles(http, seen: Sequence[str]) -> Reading:
     vahan = await _allowed(http, vehicles.VAHAN)
     if vahan is None:
@@ -166,9 +187,153 @@ async def read_vehicles(http, seen: Sequence[str]) -> Reading:
         ans = await http.get(vehicles.LIST, conditional=False)
     except Exception as e:
         return Reading(vehicles.FAMILY, "not_reachable", f"{route1}; route 2 (FADA's list): {e}")
-    r = await _read_files(http, vehicles.FAMILY, vehicles.links_in(ans.text, vehicles.LIST), seen, vehicles.parse)
+    known = _unlisted_fada_names()
+    r = await _read_files(http, vehicles.FAMILY, vehicles.links_in(ans.text, vehicles.LIST), seen,
+                          lambda pages, u: vehicles.read_release(pages, u, known), pages=VEH_PAGES)
     r.detail["route1"] = route1
     r.why = "; ".join(x for x in (r.why, route1) if x)
+    return r
+
+
+REFUSED = (401, 403, 418, 429, 451)
+CEA_PAUSE_S = 3.0          # task #894: a few seconds between two requests to the same CEA host, on top of Http's own gap
+
+
+async def _fetch(http, url: str, html: bool) -> tuple:
+    """("ok", the bytes or text) | ("absent", why) for a 404 (not out yet) | ("refused", why) | ("unreachable", why). A PDF is streamed into a
+    temporary file that stays in memory only while small (CEA's reports are about 35 KB), never a whole large file in memory."""
+    import tempfile
+    try:
+        if html:
+            ans = await http.get(url, conditional=False)
+            text = ans.text or ""
+            if re.search(r"captcha|access\s+denied|unauthori[sz]ed\s+access", text[:20000], re.I):
+                return "refused", "the site answered with a captcha or an access-denied page"
+            return "ok", text
+        with tempfile.SpooledTemporaryFile(max_size=512 * 1024) as tmp:
+            await http.download(url, tmp, FILE_CAP)
+            tmp.seek(0)
+            return "ok", tmp.read()
+    except Exception as e:
+        status = getattr(e, "status", None)
+        if status == 404:
+            return "absent", "not out yet (404)"
+        if status in REFUSED:
+            return "refused", f"answered HTTP {status}"
+        return "unreachable", str(e) or type(e).__name__
+
+
+async def read_cea(http, seen: Sequence[str], today: Optional[date] = None, pause=None) -> Reading:
+    """Task #894. For each CEA report (generation, installed capacity, peak demand): the newest complete month first, at most cea.LOOKBACK
+    months back; a 404 means not out yet and the month before is tried; the first report that exists is read and checked by its own sums, or
+    refused with the reason; a report already read (alt_source.seen_links) is not fetched again. A host that refuses (robots.txt, 401/403/418/
+    429/451, a captcha) is not asked again this run, and the refusal is recorded. Route 2, links.json ("cea"), is read only when route 1 finds
+    no report in the months tried (CEA moved an address): its links not read yet, newest first."""
+    import asyncio
+    pause = CEA_PAUSE_S if pause is None else pause
+    months = cea.candidates(today or date.today())
+    r = Reading(cea.FAMILY, "ok")
+    notes: List[str] = []
+    refused: Dict[str, str] = {}
+    last: Dict[str, float] = {}
+    outcomes: List[str] = []
+    files = 0
+    editor = [u for u in editor_links("cea") if cea.kind_of(u)]
+
+    async def one(part: str, url: str) -> str:
+        """"absent" (not out yet: try the month before) or "stop" (read, refused with its reason, or the host refused or did not answer)."""
+        nonlocal files
+        host = urlsplit(url).hostname or ""
+        if host in refused:
+            notes.append(f"{part}: not asked, {host} refused this run ({refused[host]})")
+            outcomes.append("refused")
+            return "stop"
+        why = await _allowed(http, url)
+        if why:
+            if "could not be read" in why:         # robots.txt did not answer: not a refusal, asked again next run
+                notes.append(f"{part}: {why}")
+                outcomes.append("unreachable")
+                return "stop"
+            refused[host] = why
+            notes.append(f"{part}: {why}")
+            outcomes.append("refused")
+            return "stop"
+        if files >= MAX_FILES:
+            notes.append(f"{part}: not read, {MAX_FILES} files this run already")
+            return "stop"
+        wait = pause - (time.monotonic() - last.get(host, -1e9))
+        if wait > 0:
+            await asyncio.sleep(wait)
+        kind, got = await _fetch(http, url, part == "peak")
+        last[host] = time.monotonic()
+        if kind == "refused":
+            refused[host] = got
+            notes.append(f"{part}: {host} {got}; not asked again this run")
+            outcomes.append("refused")
+            return "stop"
+        if kind == "unreachable":
+            notes.append(f"{part}: {url}: {got}")
+            outcomes.append("unreachable")
+            return "stop"
+        if kind == "absent" or (part == "peak" and cea.not_out(got)):
+            return "absent"                        # CEA's peak page for a month not published carries no all India row
+        files += 1
+        try:
+            pts, bad = cea.parse_peak(got, url) if part == "peak" else (cea.parse_generation if part == "generation" else cea.parse_capacity)(
+                cea.pdf_text(got), url)
+        except Exception as e:                     # a file the PDF reader cannot open: recorded, read again never (it is seen)
+            pts, bad = [], f"the file could not be read ({type(e).__name__})"
+        r.seen.append(url)
+        if bad:
+            notes.append(f"{part}: {url}: {bad}")
+            outcomes.append("bad")
+            return "stop"
+        r.points.extend(pts)
+        m = max(p.month for p in pts)
+        if r.month is None or m > r.month:
+            r.month, r.link = m, url
+        outcomes.append("read")
+        return "stop"
+
+    for part, link_of in cea.PARTS:
+        found = False
+        for m in months:
+            url = link_of(m)
+            if url in seen:
+                notes.append(f"{part}: no new report since {m.strftime('%b %Y')}")
+                outcomes.append("same")
+                found = True
+                break
+            res = await one(part, url)
+            if res == "stop":
+                found = True
+                break
+        if found:
+            continue
+        newest = months[0].strftime("%b %Y")
+        todo = sorted((u for u in editor if cea.kind_of(u) == part and u not in seen),
+                      key=lambda u: cea.month_in_link(u) or date.min, reverse=True)
+        if todo:
+            await one(part, todo[0])
+        else:
+            notes.append(f"{part}: no report out for {', '.join(m.strftime('%b %Y') for m in months)} (404); "
+                         f"if CEA has moved the address, add the new report's link to links.json")
+            outcomes.append("waiting")
+            r.detail.setdefault("waiting", []).append(part)
+            r.detail["expected"] = newest
+    r.detail["outcomes"] = outcomes
+    if not r.points:                               # nothing new this run: say why, in this order
+        if "bad" in outcomes:
+            r.state = "failed"
+        elif "same" in outcomes:
+            r.state = "ok"
+        elif "refused" in outcomes:
+            r.state = "refused"
+        elif "unreachable" in outcomes:
+            r.state = "not_reachable"
+        elif "waiting" in outcomes:
+            r.state = "waiting"
+    r.why = "; ".join(notes)[:900] or None
     return r
 
 
@@ -186,7 +351,7 @@ async def run(st, families: Optional[Sequence[str]] = None, http=None, clock=tim
     from ..world.adapters.http import Http
 
     t0 = clock()
-    want = list(families or ("gst", "vehicles", "amfi", "upi"))
+    want = list(families or FAMILY_ORDER)
     own = http is None
     http = http or Http()
     out: Dict[str, Any] = {"families": {}}
@@ -201,6 +366,8 @@ async def run(st, families: Optional[Sequence[str]] = None, http=None, clock=tim
                     r = await read_vehicles(http, seen)
                 elif fam == "upi":
                     r = await read_upi(http)
+                elif fam == "cea":
+                    r = await read_cea(http, seen)
                 elif fam == "amfi":
                     async with st.pool.acquire() as conn:
                         pts = await amfi.read(conn)

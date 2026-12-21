@@ -1,0 +1,265 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--other-industrial-products",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "inductotherm",
+   "name": "Inductotherm (India) Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Other Industrial Products",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Inductotherm Technologies Inc., USA (99.98%)",
+   "what": "A maker of induction furnaces for melting, heating and welding metal, for steel, foundry, mining and automobile customers; the Indian arm of the US Inductotherm group.",
+   "aliases": [
+    "Inductotherm India",
+    "IIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "sandenvikas",
+   "name": "Sanden Vikas India Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Other Industrial Products",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "50:50 joint venture of the Vikas Group (India) and Sanden Corporation (Japan)",
+   "what": "A maker of vehicle air-conditioning systems (compressors, hoses, pipes and HVAC units) for car, truck and commercial vehicle makers, from seven plants in India.",
+   "aliases": [
+    "Sanden Vikas",
+    "SVIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "cryolor",
+   "name": "Cryolor Asia Pacific Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Other Industrial Products",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Cryolor S.A., France (100%), a subsidiary of Air Liquide S.A.",
+   "what": "A Chennai maker of cryogenic tanks for storing and transporting liquefied gases, owned by France's Air Liquide group.",
+   "aliases": [
+    "Cryolor",
+    "CAPPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "inductotherm",
+   "measure": "revenue",
+   "label": "Total operating income, FY26 (₹1,176 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1176,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121003_Inductotherm_(India)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,135 1,176 213"
+  },
+  {
+   "company": "inductotherm",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹1,135 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1135,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121003_Inductotherm_(India)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,135 1,176 213"
+  },
+  {
+   "company": "inductotherm",
+   "measure": "operating_profit",
+   "label": "PBILDT (profit before interest, lease rentals, depreciation and tax), FY26 (₹355 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 355,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121003_Inductotherm_(India)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PBILDT* 346 355 69"
+  },
+  {
+   "company": "inductotherm",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 (₹263 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 263,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121003_Inductotherm_(India)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 248 263 47"
+  },
+  {
+   "company": "inductotherm",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹248 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 248,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121003_Inductotherm_(India)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 248 263 47"
+  },
+  {
+   "company": "inductotherm",
+   "measure": "revenue",
+   "label": "Total operating income, Apr-Jun 2026, unaudited (₹213 Cr)",
+   "period": "Apr-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 213,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121003_Inductotherm_(India)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,135 1,176 213"
+  },
+  {
+   "company": "inductotherm",
+   "measure": "order_book",
+   "label": "Outstanding order book on 31 Jul 2026 (₹520 Cr)",
+   "period": "31 Jul 2026",
+   "period_end": "2026-07-31",
+   "value": 520,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121003_Inductotherm_(India)_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Backed by a healthy outstanding order book of ₹520 crore as on July 31, 2026"
+  },
+  {
+   "company": "sandenvikas",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹1,264.49 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1264.49,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605140553_Sanden_Vikas_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,084.14 1,264.49 1159.20"
+  },
+  {
+   "company": "sandenvikas",
+   "measure": "revenue",
+   "label": "Total operating income, Apr-Dec 2025, unaudited (₹1,159.20 Cr)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 1159.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605140553_Sanden_Vikas_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,084.14 1,264.49 1159.20"
+  },
+  {
+   "company": "sandenvikas",
+   "measure": "operating_profit",
+   "label": "PBILDT, FY25 (₹84.03 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 84.03,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605140553_Sanden_Vikas_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT* 64.35 84.03 76.30"
+  },
+  {
+   "company": "sandenvikas",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹26.52 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 26.52,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605140553_Sanden_Vikas_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 15.15 26.52 20.64"
+  },
+  {
+   "company": "sandenvikas",
+   "measure": "net_profit",
+   "label": "Profit after tax, Apr-Dec 2025, unaudited (₹20.64 Cr)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 20.64,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605140553_Sanden_Vikas_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 15.15 26.52 20.64"
+  },
+  {
+   "company": "cryolor",
+   "measure": "revenue",
+   "label": "Operating income, FY24, provisional (₹171.54 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 171.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/126959",
+   "page": 3,
+   "quote": "Operating income 93.13 118.41 171.54"
+  },
+  {
+   "company": "cryolor",
+   "measure": "revenue",
+   "label": "Operating income, FY23 (₹118.41 Cr)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 118.41,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/126959",
+   "page": 3,
+   "quote": "Operating income 93.13 118.41 171.54"
+  },
+  {
+   "company": "cryolor",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY23 (₹16.71 Cr)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 16.71,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/126959",
+   "page": 3,
+   "quote": "PAT 8.15 16.71"
+  },
+  {
+   "company": "cryolor",
+   "measure": "op_margin",
+   "label": "Operating profit before depreciation, interest and tax as a share of operating income, FY24, provisional (14.3%)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 14.3,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/126959",
+   "page": 3,
+   "quote": "OPBDIT/OI 11.3% 16.5% 14.3%"
+  }
+ ]
+}

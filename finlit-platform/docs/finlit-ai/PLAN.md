@@ -26,8 +26,9 @@ current in the same pull request as each step. How FinLit AI works today is in `
 ## Rules that hold for every step
 - One step = one workspace task = one branch and pull request, proven live, as `docs/TASK-PROMPT.md` says. Never fold two steps together.
 - Every number shown is traced to FinLit's data or a filing; describe, never advise; official links only; never name or copy Multibagg's text.
-- The server is 2 GB and short of memory (task #542, measured 17 Dec 2026); the owner will move to a bigger server in a few days, as the budget
-  allows (18 Dec 2026). Until then every new job runs in the
+- The server is 2 GB and short of memory (task #542, measured 17 Dec 2026); since 20 Dec 2026 there is no budget for a bigger server (the owner:
+  "we have to do all in the current server by finding out the multiple ways by your own, but the work should not be compromised in any
+  case"; UPGRADE-PLAN.md 5a, task #898). Every new job fits the current server, runs in the
   quiet hours and is measured (hostwatch) before it ships; nothing slows the site in market hours. Background jobs never stop.
 - Secrets only in `/opt/finlit/.env.aws`. Shared caches never mix members or plans.
 
@@ -279,18 +280,26 @@ asked for again on the task when a measurement shows it is needed.
   8 faults, each now fixed where it starts with a check that fails if it returns (task #766): a bank's revenue named as interest earned with
   other and total income beside it; the page date is the figures' date; the split by type of bank from NSE's basic industry in the fact file, adding up (19+12+9 and RBL Bank not yet classified = 41);
   one P/E basis (market value over the last four quarters' profit attributable to shareholders, `pe_ttm`, in the facts and every night; the
-  stored P/E freezing is task #770); net profit named "attributable to shareholders"; cement sums leave out Grasim, The India Cements and ACC
+  stored P/E freezing is task #770; PR #1766 (merged 20 Dec 03:58 UTC) measured the P/E basis and gave FinLit's own P/E on continuing profit for every scored company); net profit named "attributable to shareholders"; cement sums leave out Grasim, The India Cements and ACC
   (one list, `learn/measures.py`, for the facts and the night); held sections listed for administrators (`/api/admin/learn/held`) and a live
   check after deploys (`scripts/deep_report_live_check.py`); charts left to their own task, length kept. Open: the Banks "drivers" and "faq"
-  held live (the reason is read from the admin route); the medians on the new basis count only companies whose results FinLit stores (IT 34 of
+  held live (the reason is read from the admin route) (#1816 merged; live check pending); the medians on the new basis count only companies whose results FinLit stores (IT 34 of
   84, pharma 43 of 148)
 - [ ] B1 own vector search: built (task #759, PR #1715, merged 18 Dec 2026): the night job makes our vectors, the weekly retrieval test measures
   them beside Perplexity's. Open: the first night's run and test (B1 is done when they are read live); B1b, the live answer on our vectors, after
-  the test shows ours are not worse and the bigger server is in
+  the test shows ours are not worse, on the current server by one shared process (task #898)
 - [ ] B2 better pieces: built (task #760): 12,921 pieces from 9,164 sections; the Learn docs searched with the filings. Measured on 169 questions
   (`scripts/learn_piece_eval.py`): FinLit AI's read today reached the answer for 0, whole sections for 47 (2,101 words read), pieces by
-  keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) after the
-  bigger server
+  keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) on the
+  current server by one shared process (task #898)
+  Task #844 (18 Dec 2026): each risk and each driver its own piece. The 732 risk and driver sections that are one table became one piece per
+  row (the industry's name, the item, and the table's header row with that row as written): 12,931 -> 15,041 pieces; a deep report's driver
+  under its own sub-heading stays as it was. The search's spread counts a section's Quick view and Full report as one. Measured on 229
+  questions (the 169 above plus 60 risk and driver rows, `finlit/learn/evaluate.py`), before -> after: keywords answered 213 -> 216, the
+  answer in the first piece 192 -> 196, words read 663 -> 622; with our own vectors 216 -> 219, first 191 -> 195, words 611 -> 566; risk and
+  driver questions 56 -> 60 and 57 -> 60 of 60. One topic question is lost by keywords only ("Is dependence on a few clients a risk for CDMO
+  businesses?": BPO's "Client budgets" rows now come first). Learn has no outside vectors; the filings' modes (keywords, outside and own
+  vectors) are unchanged by this step. The weekly retrieval test (job doc-search-test) now records the Learn measure beside the filings'.
 - [ ] Scorecard page: built (task #761): Console > FinLit AI opens with the eight measures (GET /api/admin/ai-scorecard, `ask/scorecard.py`), each
   read from what FinLit records with its date and source, or said to be not measured yet. New records for it: every answer counted by how it was
   served and the figure lines of fresh answers (`ask:served:<day>`), and the seconds to the first words (`ask_cost_log.first_seconds`). Open: the
@@ -326,11 +335,13 @@ asked for again on the task when a measurement shows it is needed.
   296). Open: a FinLit AI tool over it for second-order and holdings questions; more terms
 - [ ] B1b our question vector live (F4 part 2): built (task #808): the document search uses our own bge-small question vector when there is no
   Perplexity key or the question-vector mode is local, under the memory switch OWN_QUERY_VECTORS (82 MB a worker, 3.8 ms a question, measured).
-  Open: the switch on once the memory allows (one shared process after the bigger server); the mode to local at an equal weekly page hit
+  Open: the switch on once the memory allows (one shared process on the current server, task #898); the mode to local at an equal weekly page hit
 - [ ] F4 = B5 our own re-ranker: built (task #800): a MiniLM-L6 cross-encoder (Apache-2.0, int8 ONNX in the image, 23 MB; +57 MB loaded, 30
   excerpts in 1.24 s on one thread, measured 18 Dec) reads the pool when the re-ranker's mode is local; the weekly retrieval test measures it
   (`local-reranked`, `own-local-reranked`) beside the Haiku reader. Open: the first weekly numbers; the live memory read with hostwatch; the mode
   switched to local only at equal page hit; B1b and dropping Perplexity's passage vectors (the rest of F4)
+- [ ] F4 part 3 our passage vectors: built (task #809): with the passage-vector mode local, doc-index sends nothing to Perplexity and the search
+  reads our vectors with our question vector. Open: switching the mode at an equal weekly page hit; then Perplexity's key removable (F8)
 - [ ] F2 one switch and the daily no-model drill: built (task #794): a mode per outside-AI feature (outside / local / off) and the global
   `ai_outside` switch in Console > Data health > FinLit AI modes (`finlit/ai_modes.py`, migration 286); local never reaches an outside AI host
   (a network guard on both HTTP stacks, proved with the real SDKs); the drill runs with outside AI off and scores correctness against outside
@@ -340,9 +351,9 @@ asked for again on the task when a measurement shows it is needed.
   company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
   with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the
   repository); the first run on the 100 (tonight, once merged) and each prompt still not passed turned into its fix
-- [ ] C1 nightly facts
+- [ ] C1 nightly facts: built (task #802, on #1753): every Full report's facts from the database each night (`doc_facts`, migration 260), the quarter's sums as reported and from continuing operations with each one-off named, and a doc whose written figures moved flagged with what moved (`GET /api/admin/learn/facts`), within a 4-minute budget of the learn-docs run. Open: the first night read live (time and rows); the fact builder script reading `doc_facts` instead of the public API; C3 rewrites from the flagged list
 - [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
-- [ ] C5 a line for every filing: built (task #793): every exchange filing gets its kind and a one-line summary by rules alone (no model), job `filing-lines` every 15 min, `/api/feed` `line`/`lineKind`, the filing's headline on News & filings and read by FinLit AI. Open: the live check and the backlog's first night; BSE-only companies through BSE's own list (the second part of C5)
+- [ ] C5 a line for every filing: built (task #793): every exchange filing gets its kind and a one-line summary by rules alone (no model), job `filing-lines` every 15 min, `/api/feed` `line`/`lineKind`, the filing's headline on News & filings and read by FinLit AI. Open: the live check and the backlog's first night; BSE-only companies through BSE's own list: built (part 2, switch `filing_feed_bse`, off until the team turns it on); its live reach through the relay to be read on the server
 - [ ] B3 answer cards: built (task #767): a first question the Glossary, the Learn docs or FinLit's data answer outright gets a card at once,
   no model, no question used (`ask/cards.py`): define, two terms side by side, India's economy figures, a company's figures, companies compared,
   a doc's own answered question, a doc's section; every line with its source chip and date, the advice guard, Free never served paid text; the
@@ -350,6 +361,9 @@ asked for again on the task when a measurement shows it is needed.
   (`scripts/ask_cards_eval.py`): question bank 6 of 596 (1.0%), everyday set 37 of 51 with 51 of 51 outcomes as expected, company lookups 47 of
   48, every figure traced to its source. Open: the live share from the logs (the job's first night and the scorecard's counters); widening to
   more shapes (fund and ETF figures, results of a quarter) where the logs show demand
+  Own reports first (task #868, 20 Dec): an industry's combined figure is a card from its deep report's Key highlights (the report's own
+  sentence, with section and date; banks ₹1,22,534 Cr, Jul-Sep 2026); a question asking an industry's sums, peer tables or KPIs reads that
+  industry's Learn doc (Full report parts + KPI table) before the model, the web last (ask/ownreports.py). Next: KPI-row cards from #887.
 - [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
   Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
   customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
@@ -386,9 +400,17 @@ asked for again on the task when a measurement shows it is needed.
   the same text with FinLit's Glossary (no model, no migration; the reader's choice kept in their browser). Hindi planned under D8 (an open
   translation model on the free runners after F6, figures protected by code, reviewers' sample per family, migration 299 kept for it). Open: the
   live check in all four views; Hindi after F6's first live weeks
-- [ ] A3 all industry reports (5 of 227: the pilot). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
-  sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
+- [ ] A3 all industry reports (15 of 227: the pilot and batch 1, task #778: Financial Services, Consumer Discretionary, Industrials, Commodities, Energy, Information Technology and Telecommunication macro sectors, Healthcare and Automobile and Auto Components sectors, Telecom - Services; each with every aspect (A11) and its unlisted players (A12a), audited). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136 sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
+  A3 batch 2 (task #803): Telecom Cellular & Fixed line, FMCG, Petroleum Products, Refineries & Marketing, Consumer Services, Public Sector Bank,
+  Power, NBFC, Consumer Durables, Auto Components; each with every aspect (A11) and its unlisted players (A12a), audited. 25 of 227.
+  A3 batch 3 (task #810, PR #1821): Chemicals, Construction Materials and Services sectors, Industrial Products, Insurance, Chemicals &
+  Petrochemicals and Construction industries, Exchange and Data Platform, Civil Construction and Power Generation; each with every aspect (A11)
+  and its unlisted players (A12a), audited. 35 of 227 (A3-odd's count).
+  A3-extra (task #862, PR #1903): the 63 NSE groups with a Quick view only, 55 of them ranked 228-282 for the pipeline (A3-RANKING.md), 8 with
+  no listed company named; 37 of them have reports in the public comparison.
+  A14 step a (task #890, PR #1908): deep report charts from the nightly facts, figures and NSE index valuation.
+- [ ] A3-auto (task #862, `docs/finlit-ai/A3-AUTO.md`): step a built: the code-filled section templates and the handle registry (`learn/autowrite/`; every table, list and figure from the fact file, the writer only writes prose around handles it cannot change, a digit of its own holds the slot), tested on the 5 pilots and checked on the 65 session-written fact files (0 untraced figures). Next: b, the runner task on F6's offload contract.
 - [ ] B7 never a dead end (task #771)
 - [ ] A11 every aspect at every level (the team's suggestion of 18 Dec): built (task #777): `finlit/learn/aspects.py`, 42 aspects in 9 groups,
   3 level-only aspects (macro, sector, sub-industry) and the industry's own measures, the 57 industries in 30 families (each with its KPIs and
@@ -408,24 +430,51 @@ asked for again on the task when a measurement shows it is needed.
   A12b part 2 built (task #797): the General Insurance Council's monthly flash report (29 unlisted non-life insurers, 87 figures a month; IRDAI's
   robots.txt keeps automated readers off) and FADA's monthly vehicle retail release (34 unlisted makers, 70 figures a month; SIAM is sold),
   each checked on 3 and 2 months of real releases; RBI answered 418 (not read); a second free route recorded for every family not read
+  A12b part 3 built (task #801): offer documents, the SEBI-prescribed restated summary of each draft abridged prospectus (Razorpay, MSEDCL,
+  NLC India Renewables read; Navi and South Eastern Coalfields refused with the reason), CINs from their first pages (MCA's free route)
+- [ ] A12a unlisted companies in the deep documents (the owner, 18 Dec): built (task #792): `finlit/learn/unlisted.py` (the checked, source-cited file per doc, `docs/learn-deep/unlisted/<doc_id>.json`, in the A12b pipeline's seed shape plus optional `site` and `totals`; every company's basic industry one NSE lists, so the A12b job loads every file), the fact builder's `unlisted`, the audit's `unlisted_rules` (every figure with value, unit, period, link on an allowed host and the exact quote; never a price figure; never a stock-page link or live mark), `checks.REGULATED_DISCLOSURE` (the SEBI-registered rating agencies, for unlisted figures only), A11's aspect `unlisted`. The 5 pilots: Banks 3 unlisted banks (HSBC India, Saraswat, India Post Payments Bank) and the RBI's counts, Cement 4, IT - Software 8, Pharma 7, Automobiles 10, all read plainly from free official sources, own annual reports and rating rationales. Open: the live check; A12b's tables and readers
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; D15 push and reminders
+- [ ] D15 push and reminders, part 1 built (task #854, migration 319): web push on the installable app (`finlit/push/`: RFC 8291 encryption and
+  VAPID on the `cryptography` library already in the image, checked against the RFC's worked example; only the browsers' own push services are
+  posted to), Account > Appearance > "Notifications on this device" (on, off, what it gets, a test, the member's other devices), the push
+  handlers in `public/sw.js` (the notice's own tag, so an alert is never shown twice), and the member-alert job pushing every notice flagged for
+  the browser plus, on its 19:10 run, reminders the evening before a result or an earnings call of a company in the member's portfolio or
+  watchlists (Friday covers the weekend). Open: the team sets `VAPID_PRIVATE_KEY` in `.env.aws` (`python -m finlit.push.webpush keys` on the
+  server); part 2, the D10 brief as a push, once D10 (#1837) merges; WhatsApp once the team has its business account
 - [ ] A10 insider and SAST trades: first route built (task #820): the nightly job `insider-trades` reads the Insider Trading / SAST filings already in the feed from their PDFs by rules (SEBI Form C and the Regulation 29(1)/(2) table), keeps a row only when the form's own sum agrees, and serves them at `/api/insider/{symbol}` (migration 301, docs/finlit-ai/INSIDER.md). Checked on 9 real filings: 30 rows from 7, the 2 that do not add up refused with the reason. Open: the exchanges' own insider and SAST lists as the second source (the server's fetch is asked on task #820), the ownership page's section and the FinLit AI tool (after #1810 merges, which changes the same tool-list hashes)
 - [x] A8 everything covered (task #823): `ask/coverage.py` checks every data family three ways (FinLit AI reads it, a document carries it, it is fresh); the AI scorecard's "Everything covered" row and table; stored monthly by the job `ai-coverage` (`ai_coverage_runs`, migration 303). Each gap the live table shows becomes its own workspace task.
-- [ ] A6 government schemes and policy; A7 world updates inside the knowledge; D13 team suggestions; D14 broker import (read-only)
+- [ ] A6 government schemes and policy; A7 world updates inside the knowledge; D13 team suggestions
+- [ ] D14 broker import, read-only: built (task #816, docs/BROKER-LINK.md): Upstox first (free API; Kite Connect is paid), consent window, the token
+  used once and never stored, the holdings through the Equity portfolio's usual import review; behind the switch `broker_link` (migration 300).
+  Open: the team registers FinLit's app with Upstox and sets its key and secret in .env.aws, then switches it on and checks a real account
 - [ ] A9 official alternate data: built (task #826): the nightly job `alt-data` stores GST collections (the GST Network's monthly release), vehicle registrations (FADA's monthly retail data, compiled from VAHAN) and mutual fund flows (AMFI, FinLit's copy) by month with each official link and date, each release checked by its own sums (migration 308, `/api/alt-data*`, docs/finlit-ai/ALT-DATA.md); each series linked to the Learn industries it describes. Each GST release is found by itself in the GST portal's news list (links.json only a fallback, flagged when stale). UPI is recorded as refused: NPCI's robots.txt keeps automated readers off, PIB answered 403, the Department of Financial Services did not answer, RBI answered "Unauthorised Access". Open: UPI (the team can ask NPCI, PIB or RBI for access), the economy documents' section and the FinLit AI tool (after #1810, which changes the same tool-list hashes)
-- [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
+- [x] F0 measure every outside call (task #780): `ai/ledger.py`, one choke point; every outside call (filing articles, KPIs, the answer, bank and fact checks, the re-ranker, Gemini for earnings calls and company briefs, the AI router, plus the six features already logged) is one row of `ai_cost_log` with feature, provider, model, route, tokens, seconds, cost and outcome (failed calls too), written in batches; `ai_cost_daily` (migration 284) summed hourly by `ai-cost-rollup`; Console > FinLit AI "Outside AI by feature". No behaviour changes. Raw rows are kept (no 90-day delete: the owner's rule of 11 Dec; the estimate is in STORAGE.md)
+- [ ] F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
+- [ ] F6 our own writer: groundwork built (task #814, migration 297): the offloaded task `own-writer` writes short answers to the most-asked
+  questions and the head-to-head set with Qwen3 1.7B (Apache-2.0, pinned, SHA-256 checked) on GitHub Actions' free CPU (Kaggle as the second
+  route) from packs of FinLit's own data read as the Free plan sees it; each answer checked on the runner and again on the server (figures
+  traced, advice, judgement, direction, grounding, subject) and kept or dropped; scored by the drill against outside mode; nothing shown until
+  14 days at least equal. Measured: about 7 s an answer on 4 cores; 2 of 30 test packs kept, both correct (NO-API.md F6). Open: the first live
+  night (the offload keys were set on the server on 21 Dec 2026, 01:00 IST), its kept share on the live store, then the ladder rung
 - [ ] F3 world, part 1 (task #852, migration 287): the Global Desk's story and wire one-liners with no model (`world/local_lines.py`): the
   story's first headline that reads as a report, cleaned; the wire item's headline with its publisher; each through the model line's own check
   (schema, figures only from the headlines, the desk wording check). Shadow only: kept beside the model's line in `world_local_lines` with how
   they compare, read at `/api/admin/world-local`; nothing on the desk changes. Open: the switch (F2's mode table) once the measure is read;
   parts 2 to 5 (classification, impact cards, exposure extraction, brief prose)
+- [ ] F3 local modes, filings part 1 (articles): built: `doc-articles-local` writes every kept document's article from its own sentences (no model), checked like the model's and compared with it per document (`doc_articles_local`, migration 288); FinLit AI reads it where no model article exists. Open: the live comparison numbers; KPIs, concall summaries, earnings answers and company briefs (part 2)
+- [ ] F3 (row 2, the Prism AI summary): built (task #832): with no model key the summary is written from the card by rules (`ask/prism_local.py`), the same 3-4 sentence stance, checked by the same rule as the model's (every one of 12,960 card variants passes or gets no text); not counted. Open: the comparison with the kept model summaries on the server before its mode can switch; the admin graders (rows 13-14) next
 - [ ] D12 from reader to analyst: built (task #795): on every Learn doc, read from the doc itself in the browser (`learn/analyst.ts`,
   `learn/Analyst.tsx`; no model, nothing stored, migration 266 not used): "The terms in this report" at the top (every term its terms section
   defines); "Explain this table" on every table of every open section (what it shows, how many rows, what each column measures in the doc's own
   words, the highest and lowest row of each figure as printed, never a total row, never across a column of mixed units; "Ask FinLit AI about
   this table" where the plan has FinLit AI); "Check what you read": 3 to 5 questions from the doc's own tables and terms, answered in place with
   the reason and the section to read, the best score kept on this device. Open: the live check (the team)
-- [ ] D2, D3, D5, A4, C3, D6, D7, D10, B6, D11
+- [ ] D2, D3, D5, A4, C3, D6, D7, B6, D11
+- [ ] D5 research on demand: built (task #804): a sourced report for a company, a comparison of 2-4 companies or one of the five KPI industries,
+  built by code from FinLit's data with no outside model (page `/research-reports`, `finlit/research.py`, migration 270), every figure traced
+  (B4) and every line through the advice check; 49 of 49 figures traced on the test report. Open: the live check; an entry point in the menu or
+  from FinLit AI ("full report"); themes and every industry (after A3's facts); prose by our own writer (F6)
+- [ ] D10 the AI comes to you: built (task #831): the weekday-morning job `member-brief` gives each member a brief of what was filed and published about the companies they hold and follow (filings, results with FinLit's figures, insider and SAST trades once A10 merges, the day's Indian policy releases), each line with its figure and source link, one bell item linking to the new page `/brief` (switch: `prefs.morningBrief`), and a trend alert when a holding's margin or growth leaves its own range of the previous 8 quarters (migration 310, docs/finlit-ai/BRIEF.md). Measured: 1,000 members in 2 s, 106 MB. Open: "reports outside what it said it would" needs C1's guidance facts (#1790, merged 20 Dec; the brief reads them in a follow-up), A6 schemes once built, D15 push
 - [ ] C4 "Since you last read" and "tell me when": built (task #845, migration 306, docs/finlit-ai/TELL-ME.md): every Learn doc tells a signed-in member which sections were rewritten or added since they last read it (by section version, `doc_read`) and how many What changed lines came since, each section a jump; "tell me when" a doc they follow changes, or a company or a topic is named in a Learn update (`learn_watch`, the hub's For you card), told once a night in one bell item by the `learn-tell-me` job after each learn-docs run. Measured: 1,000 members against 2,000 lines in 3.4 s, 113 MB

@@ -1,0 +1,313 @@
+{
+ "doc_id": "A-B-information-technology--it-software--software-products",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "comviva",
+   "name": "Comviva Technologies Ltd",
+   "cin": "U72200HR1999PLC041214",
+   "basic_industry": "Software Products",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tech Mahindra Ltd (listed; the company's stated aim is to become its wholly owned subsidiary)",
+   "what": "A Gurugram-based maker of software for telecom operators, banks and payment firms (mobile wallets and payments, digital billing and customer management, customer engagement), sold mostly to clients in Africa, the Middle East, Asia, Europe and North America.",
+   "aliases": [
+    "Comviva"
+   ],
+   "site": "comviva.com"
+  },
+  {
+   "key": "perfios",
+   "name": "Perfios Software Solutions Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Software Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Bengaluru-based maker of software-as-a-service products for banks, lenders and insurers (onboarding and KYC, bank-statement and financial-statement analysis, credit decisioning, fraud checks), majority owned by private equity investors.",
+   "aliases": [
+    "Perfios"
+   ],
+   "site": null
+  },
+  {
+   "key": "fluentgrid",
+   "name": "Fluentgrid Ltd",
+   "cin": null,
+   "basic_industry": "Software Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Visakhapatnam-based maker of software for electricity utilities and cities (customer information and billing, smart metering, smart grid and city command-and-control centres), selling mostly to Indian power distribution companies.",
+   "aliases": [
+    "Fluentgrid"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "comviva",
+   "measure": "revenue",
+   "label": "Sales (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 16722,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "On consolidated basis, your Company’s sales increased to Rs. 16,722 million for the Financial Year 2025-26 as"
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue",
+   "label": "Sales (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 14834,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "against Rs. 14,834 million in the previous year, recording an increase of 12.73%. Your Company’s net profits"
+  },
+  {
+   "company": "comviva",
+   "measure": "net_profit",
+   "label": "Net profit (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1402,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "increased to Rs. 1,402 million for the Financial Year 2025- 26 as against Rs. 1,052 million in the previous year,"
+  },
+  {
+   "company": "comviva",
+   "measure": "net_profit",
+   "label": "Net profit (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1052,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "increased to Rs. 1,402 million for the Financial Year 2025- 26 as against Rs. 1,052 million in the previous year,"
+  },
+  {
+   "company": "comviva",
+   "measure": "ebitda",
+   "label": "EBITDA (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3541,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "The EBITDA on a consolidated basis for the Financial Year 2025-26 was increased to Rs.3,541 million, as"
+  },
+  {
+   "company": "comviva",
+   "measure": "total_income",
+   "label": "Total income (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 17087,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "Year 2025-26 is Rs. 17,087 million as against Rs. 15,087 million in previous year."
+  },
+  {
+   "company": "perfios",
+   "measure": "revenue",
+   "label": "Operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 669.5,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 4,
+   "quote": "Operating income (OI)                                                                                   557.8                            669.5"
+  },
+  {
+   "company": "perfios",
+   "measure": "revenue",
+   "label": "Operating income (consolidated)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 557.8,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 4,
+   "quote": "Operating income (OI)                                                                                   557.8                            669.5"
+  },
+  {
+   "company": "perfios",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 104.3,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 4,
+   "quote": "PAT                                                                                                     71.7                             104.3"
+  },
+  {
+   "company": "perfios",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 71.7,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 4,
+   "quote": "PAT                                                                                                     71.7                             104.3"
+  },
+  {
+   "company": "perfios",
+   "measure": "operating_margin",
+   "label": "Operating profit before depreciation, interest and tax over operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 23.3,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 4,
+   "quote": "OPBDIT/OI                                                                                              19.1%                             23.3%"
+  },
+  {
+   "company": "perfios",
+   "measure": "acquisitions",
+   "label": "Total consideration for three companies bought in CY2025 (Clari5, CreditNirvana, IHX)",
+   "period": "CY2025",
+   "period_end": "2025-12-31",
+   "value": 580,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 1,
+   "quote": "software provider and IHX, a healthcare insurance information exchange provider, for a total consideration of about Rs. 580"
+  },
+  {
+   "company": "perfios",
+   "measure": "repeat_business",
+   "label": "Share of business from repeat customers",
+   "period": "over the years to FY25",
+   "period_end": "2025-03-31",
+   "value": 90,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 2,
+   "quote": "have led to healthy repeat business of more than 90% for the company over the years."
+  },
+  {
+   "company": "fluentgrid",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 202.15,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+   "page": 2,
+   "quote": "Total operating income (TOI) remained almost stable in FY25 at ₹202.15 crore, compared to ₹215.25 crore in FY24, due to delays"
+  },
+  {
+   "company": "fluentgrid",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 215.26,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income                                    211.53                               215.26                            N.A."
+  },
+  {
+   "company": "fluentgrid",
+   "measure": "ebitda",
+   "label": "PBILDT (profit before interest, lease rentals, depreciation and tax)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 55.08,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT*                                                    47.76                                55.08                            N.A."
+  },
+  {
+   "company": "fluentgrid",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 21.42,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT)                                     14.31                                21.42                            N.A."
+  },
+  {
+   "company": "fluentgrid",
+   "measure": "operating_margin",
+   "label": "PBILDT margin",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 23.4,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+   "page": 2,
+   "quote": "(PBILDT) margin remained at 23.40% in FY25 from 25.59% in FY24. The company reported profit after tax (PAT) margins"
+  },
+  {
+   "company": "fluentgrid",
+   "measure": "order_book",
+   "label": "Outstanding order book",
+   "period": "as on 1 Mar 2025",
+   "period_end": "2025-03-01",
+   "value": 731,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+   "page": 1,
+   "quote": "As on March 01, 2025, the outstanding order book stood at ₹731 crore, with most expected to be executed by FY27-end, providing"
+  },
+  {
+   "company": "fluentgrid",
+   "measure": "net_worth",
+   "label": "Net worth",
+   "period": "as on 31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 209.54,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+   "page": 2,
+   "quote": "₹203.82 crore on March 31, 2024, to ₹209.54 crore on March 31, 2025. Consequently, the overall gearing ratio stayed at 1.41x"
+  }
+ ]
+}

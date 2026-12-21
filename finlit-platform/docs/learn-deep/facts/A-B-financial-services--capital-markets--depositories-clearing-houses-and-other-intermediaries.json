@@ -1,0 +1,1657 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries",
+ "industry": "Capital Markets",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T14:49:03+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Depositories, Clearing Houses and Other Intermediaries",
+  "column": "basic_industry",
+  "value": "Depositories, Clearing Houses and Other Intermediaries",
+  "industry": "Capital Markets",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "ccil",
+    "name": "The Clearing Corporation of India Limited",
+    "cin": null,
+    "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The clearing and settlement agency the RBI mandates for secondary-market trades in government securities and forex, and for triparty repo; owned by banks, financial institutions, primary dealers and insurers.",
+    "aliases": [
+     "CCIL",
+     "Clearing Corporation of India"
+    ],
+    "site": "ccilindia.com"
+   },
+   {
+    "key": "iccl",
+    "name": "Indian Clearing Corporation Limited",
+    "cin": "U67120MH2007PLC170358",
+    "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "BSE",
+    "what": "BSE's wholly owned clearing corporation, which clears and settles trades on BSE and guarantees them through its Core Settlement Guarantee Fund.",
+    "aliases": [
+     "ICCL",
+     "Indian Clearing Corporation"
+    ],
+    "site": null
+   },
+   {
+    "key": "ncl",
+    "name": "NSE Clearing Limited",
+    "cin": null,
+    "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "National Stock Exchange of India",
+    "what": "The clearing corporation of the National Stock Exchange of India, which clears and settles trades in the cash, derivatives, debt and commodity segments.",
+    "aliases": [
+     "NCL",
+     "NSE Clearing"
+    ],
+    "site": null
+   },
+   {
+    "key": "mcxccl",
+    "name": "Multi Commodity Exchange Clearing Corporation Limited",
+    "cin": null,
+    "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "MCX",
+    "what": "The clearing corporation of the Multi Commodity Exchange of India, which clears and settles commodity derivatives trades.",
+    "aliases": [
+     "MCXCCL",
+     "MCX Clearing"
+    ],
+    "site": null
+   },
+   {
+    "key": "nccl",
+    "name": "National Commodity Clearing Limited",
+    "cin": null,
+    "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+    "ownership": [
+     "private"
+    ],
+    "parent": "NCDEX",
+    "what": "The clearing corporation of NCDEX, an unlisted commodity exchange, which clears and settles its commodity derivatives trades.",
+    "aliases": [
+     "NCCL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "ccil",
+    "measure": "net_operating_income",
+    "label": "Net operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1426,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 5,
+    "quote": "Net operating income (NOI) 1,273 1,426 868 1,341 1,510 927"
+   },
+   {
+    "company": "ccil",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 841,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 773 841 518 788 858 534"
+   },
+   {
+    "company": "ccil",
+    "measure": "net_operating_income",
+    "label": "Net operating income (standalone, provisional)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 868,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 5,
+    "quote": "Net operating income (NOI) 1,273 1,426 868 1,341 1,510 927"
+   },
+   {
+    "company": "ccil",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone, provisional)",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 518,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 773 841 518 788 858 534"
+   },
+   {
+    "company": "ccil",
+    "measure": "net_worth",
+    "label": "Net worth (standalone)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 6825,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 3,
+    "quote": "characterised by a net worth of Rs. 6,825 crore as on September 30, 2025"
+   },
+   {
+    "company": "ccil",
+    "measure": "default_fund",
+    "label": "Default fund",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 16060,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 4,
+    "quote": "As on September 30, 2025, the default fund aggregated Rs. 16,060 crore."
+   },
+   {
+    "company": "ccil",
+    "measure": "bank_holding",
+    "label": "Share held by commercial banks",
+    "period": "Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 67.2,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 5,
+    "quote": "As of December 2025, commercial banks (public, private and foreign banks) held 67.2% in CCIL while the balance was held by financial institutions (10.0%) and primary dealers/non-banking financial companies (NBFCs)/insurance companies (22.8%)."
+   },
+   {
+    "company": "ccil",
+    "measure": "forex_share_of_volume",
+    "label": "Forex segment's share of business volume",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 40,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 2,
+    "quote": "The forex segment accounted for 40% of CCIL’s total business volume in H1 FY2026, followed by G-Secs (32%) and its proprietary product, i.e. the triparty repo dealing system (TREPS; 28%)."
+   },
+   {
+    "company": "ccil",
+    "measure": "rated_bank_lines",
+    "label": "Rated fund-based and non-fund-based bank lines",
+    "period": "30 Mar 2026",
+    "period_end": "2026-03-30",
+    "value": 45000,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+    "page": 1,
+    "quote": "Total 25,000.0 45,000.0"
+   },
+   {
+    "company": "iccl",
+    "measure": "revenue",
+    "label": "Turnover",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 42464,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf",
+    "page": 312,
+    "quote": "7 Turnover 42,464 8,229 233 2 70 3,876 17 -"
+   },
+   {
+    "company": "iccl",
+    "measure": "net_profit",
+    "label": "Profit after taxation",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 16979,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf",
+    "page": 312,
+    "quote": "10 Profit after taxation 16,979 1,624 (2,580) 326 5 2,387 (10) (1)"
+   },
+   {
+    "company": "iccl",
+    "measure": "total_assets",
+    "label": "Total assets",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 567395,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf",
+    "page": 312,
+    "quote": "4 Total assets 5,67,395 19,202 13,491 25,872 1,007 8,630 180 4"
+   },
+   {
+    "company": "iccl",
+    "measure": "core_sgf",
+    "label": "Core Settlement Guarantee Fund, all segments",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 123264,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf",
+    "page": 232,
+    "quote": "Grand Total 60,896 17,952 26,529 934 16,953 1,23,264"
+   },
+   {
+    "company": "iccl",
+    "measure": "clearing_members_cash",
+    "label": "Registered clearing members, cash segment",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1237,
+    "unit": "members",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 30,
+    "quote": "ICCL 1,245 12 20 1,237 -8"
+   },
+   {
+    "company": "iccl",
+    "measure": "clearing_members_eq_deriv",
+    "label": "Registered clearing members, equity derivatives",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 214,
+    "unit": "members",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 30,
+    "quote": "ICCL 202 13 1 214 12"
+   },
+   {
+    "company": "ncl",
+    "measure": "clearing_members_cash",
+    "label": "Registered clearing members, cash segment",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1054,
+    "unit": "members",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 30,
+    "quote": "NCL 1,066 20 32 1,054 -12"
+   },
+   {
+    "company": "ncl",
+    "measure": "clearing_members_eq_deriv",
+    "label": "Registered clearing members, equity derivatives",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 643,
+    "unit": "members",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 30,
+    "quote": "NCL 628 28 13 643 15"
+   },
+   {
+    "company": "ncl",
+    "measure": "clearing_members_commodity",
+    "label": "Registered clearing members, commodity derivatives",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 126,
+    "unit": "members",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 30,
+    "quote": "NCL 97 29 - 126 29"
+   },
+   {
+    "company": "mcxccl",
+    "measure": "clearing_members_commodity",
+    "label": "Registered clearing members, commodity derivatives",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 226,
+    "unit": "members",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 30,
+    "quote": "MCXCCL 220 29 23 226 6"
+   },
+   {
+    "company": "nccl",
+    "measure": "clearing_members_commodity",
+    "label": "Registered clearing members, commodity derivatives",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 107,
+    "unit": "members",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 30,
+    "quote": "NCCL 106 6 5 107 1"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "demat_accounts_total",
+    "label": "Demat accounts across NSDL and CDSL",
+    "period": "31 Mar 2026",
+    "value": 22.5,
+    "unit": "crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "At the end of 2025-26, the total number of demat accounts across NSDL and CDSL reached 22.5 crore, with a staggering 18.8 crore of these opened since April 2020."
+   },
+   {
+    "measure": "demat_accounts_since_2020",
+    "label": "Demat accounts opened since April 2020",
+    "period": "31 Mar 2026",
+    "value": 18.8,
+    "unit": "crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "At the end of 2025-26, the total number of demat accounts across NSDL and CDSL reached 22.5 crore, with a staggering 18.8 crore of these opened since April 2020."
+   },
+   {
+    "measure": "unique_demat_accounts",
+    "label": "Unique demat accounts",
+    "period": "31 Mar 2026",
+    "value": 12.2,
+    "unit": "crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "the number of unique demat accounts more than tripled to 12.2 crore from 3.3 crore over the same period."
+   },
+   {
+    "measure": "nsdl_accounts",
+    "label": "Investor accounts at NSDL",
+    "period": "31 Mar 2026",
+    "value": 444,
+    "unit": "lakh",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "No. of Investor Accounts (lakh) 395 444 1,530 1,801"
+   },
+   {
+    "measure": "nsdl_accounts_prev",
+    "label": "Investor accounts at NSDL",
+    "period": "31 Mar 2025",
+    "value": 395,
+    "unit": "lakh",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "No. of Investor Accounts (lakh) 395 444 1,530 1,801"
+   },
+   {
+    "measure": "cdsl_accounts",
+    "label": "Investor accounts at CDSL",
+    "period": "31 Mar 2026",
+    "value": 1801,
+    "unit": "lakh",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "No. of Investor Accounts (lakh) 395 444 1,530 1,801"
+   },
+   {
+    "measure": "cdsl_accounts_prev",
+    "label": "Investor accounts at CDSL",
+    "period": "31 Mar 2025",
+    "value": 1530,
+    "unit": "lakh",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "No. of Investor Accounts (lakh) 395 444 1,530 1,801"
+   },
+   {
+    "measure": "nsdl_demat_value",
+    "label": "Value of listed equity in demat form at NSDL",
+    "period": "31 Mar 2026",
+    "value": 34778796,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "Value of Listed Equity in Demat Form (₹crore) 3,52,07,811 3,47,78,796 61,13,471 63,93,060"
+   },
+   {
+    "measure": "cdsl_demat_value",
+    "label": "Value of listed equity in demat form at CDSL",
+    "period": "31 Mar 2026",
+    "value": 6393060,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "Value of Listed Equity in Demat Form (₹crore) 3,52,07,811 3,47,78,796 61,13,471 63,93,060"
+   },
+   {
+    "measure": "demat_value_total",
+    "label": "Value of listed equity in demat form, both depositories",
+    "period": "31 Mar 2026",
+    "value": 412,
+    "unit": "₹ trillion",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "the total value of listed equity in demat form saw a marginal year-on-year decline of 0.4 per cent, falling to ₹412 trillion from ₹413 trillion (Table 4.6)."
+   },
+   {
+    "measure": "nsdl_listed_cos",
+    "label": "Listed companies signed up for demat at NSDL",
+    "period": "31 Mar 2026",
+    "value": 6668,
+    "unit": "companies",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "No. of Listed Companies Signed up for Demat 6,287* 6,668 6,657 7,006"
+   },
+   {
+    "measure": "cdsl_listed_cos",
+    "label": "Listed companies signed up for demat at CDSL",
+    "period": "31 Mar 2026",
+    "value": 7006,
+    "unit": "companies",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 7,
+    "quote": "No. of Listed Companies Signed up for Demat 6,287* 6,668 6,657 7,006"
+   },
+   {
+    "measure": "nsdl_dps",
+    "label": "Registered depository participants at NSDL",
+    "period": "31 Mar 2026",
+    "value": 294,
+    "unit": "participants",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 31,
+    "quote": "NSDL 294 22 5 294 17"
+   },
+   {
+    "measure": "cdsl_dps",
+    "label": "Registered depository participants at CDSL",
+    "period": "31 Mar 2026",
+    "value": 585,
+    "unit": "participants",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 31,
+    "quote": "CDSL 574 25 14 585 11"
+   },
+   {
+    "measure": "unique_dps",
+    "label": "Registered depository participants, unique across depositories",
+    "period": "31 Mar 2026",
+    "value": 887,
+    "unit": "participants",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 31,
+    "quote": "Depository Participants 850 * 41 4 2 887"
+   },
+   {
+    "measure": "rtas",
+    "label": "Registered registrars and share transfer agents (RTAs)",
+    "period": "31 Mar 2026",
+    "value": 80,
+    "unit": "RTAs",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 31,
+    "quote": "RTA 77 5 2 7 80"
+   },
+   {
+    "measure": "rtas_prev",
+    "label": "Registered registrars and share transfer agents (RTAs)",
+    "period": "31 Mar 2025",
+    "value": 77,
+    "unit": "RTAs",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 31,
+    "quote": "RTA 77 5 2 7 80"
+   },
+   {
+    "measure": "rtas_pending",
+    "label": "RTA applications pending",
+    "period": "31 Mar 2026",
+    "value": 7,
+    "unit": "applications",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 31,
+    "quote": "RTA 77 5 2 7 80"
+   },
+   {
+    "measure": "rta_median_days",
+    "label": "Median time to process an RTA application",
+    "period": "FY26",
+    "value": 48,
+    "unit": "working days",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 31,
+    "quote": "During 2025-26, the median processing time for intermediary applications was the highest for RTAs at 48 working days, followed by stockbrokers at 22 working days."
+   },
+   {
+    "measure": "kras",
+    "label": "Registered KYC registration agencies (KRAs)",
+    "period": "31 Mar 2026",
+    "value": 6,
+    "unit": "KRAs",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 31,
+    "quote": "KRA 5 1 0 0 6"
+   },
+   {
+    "measure": "eq_fo_settlement",
+    "label": "Equity derivatives settlement, ICCL and NCL",
+    "period": "FY26",
+    "value": 729617,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 15,
+    "quote": "2025-26 5,40,896 5,044 1,56,664 27,013 7,29,617"
+   },
+   {
+    "measure": "eq_fo_settlement_prev",
+    "label": "Equity derivatives settlement, ICCL and NCL",
+    "period": "FY25",
+    "value": 768225,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 15,
+    "quote": "2024-25 5,20,012 5,150 1,97,639 45,424 7,68,225"
+   },
+   {
+    "measure": "corp_bond_cc_settlement",
+    "label": "Corporate bonds settled through clearing corporations (ICCL and NCL)",
+    "period": "FY26",
+    "value": 21.2,
+    "unit": "₹ trillion",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 10,
+    "quote": "the traded value of corporate bonds settled through clearing corporations (ICCL and NCL) rose by 27.9 per cent to ₹21.2 trillion, up from ₹16.6 trillion in 2024-25."
+   },
+   {
+    "measure": "demat_credit_days",
+    "label": "Demat credit time after RTA reform (from about 150 days)",
+    "period": "FY26",
+    "value": 30,
+    "unit": "days",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 33,
+    "quote": "bringing demat credit down from ~150 days to ~30 days, thereby improving investor convenience and efficiency of service requests."
+   },
+   {
+    "measure": "nsdl_foreign_holding",
+    "label": "NSDL: foreign shareholding",
+    "period": "31 Mar 2026",
+    "value": 15.1,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 38,
+    "quote": "Foreign Shareholding 13.8 13.8 0.0 15.1"
+   },
+   {
+    "measure": "cdsl_foreign_holding",
+    "label": "CDSL: foreign shareholding",
+    "period": "31 Mar 2026",
+    "value": 13.8,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 38,
+    "quote": "Foreign Shareholding 13.8 13.8 0.0 15.1"
+   },
+   {
+    "measure": "nsdl_bank_holding",
+    "label": "NSDL: held by banks",
+    "period": "31 Mar 2026",
+    "value": 30.4,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 38,
+    "quote": "- Banks 0.0 0.1 59.3 30.4"
+   },
+   {
+    "measure": "nsdl_bank_holding_prev",
+    "label": "NSDL: held by banks",
+    "period": "31 Mar 2025",
+    "value": 59.3,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 38,
+    "quote": "- Banks 0.0 0.1 59.3 30.4"
+   },
+   {
+    "measure": "nsdl_individual_holding",
+    "label": "NSDL: held by individuals",
+    "period": "31 Mar 2026",
+    "value": 28.0,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 38,
+    "quote": "- Individuals 53.1 54.1 3.8 28.0"
+   },
+   {
+    "measure": "nsdl_individual_holding_prev",
+    "label": "NSDL: held by individuals",
+    "period": "31 Mar 2025",
+    "value": 3.8,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 38,
+    "quote": "- Individuals 53.1 54.1 3.8 28.0"
+   },
+   {
+    "measure": "cdsl_individual_holding",
+    "label": "CDSL: held by individuals",
+    "period": "31 Mar 2026",
+    "value": 54.1,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+    "page": 38,
+    "quote": "- Individuals 53.1 54.1 3.8 28.0"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 80890,
+  "total_value_text": "80,890",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 44.0,
+  "median_pb": 11.7,
+  "median_roe": 23.5,
+  "median_roce": 27.0,
+  "median_operating_margin": 37.1,
+  "median_sales_cagr": 21.8,
+  "median_profit_cagr": 18.3,
+  "median_return_1y": -5.8,
+  "median_dividend_yield": 0.9,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 44.1,
+  "with_pe_ttm": 4,
+  "rose_1y": 0,
+  "fell_1y": 4,
+  "with_return_1y": 4,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 4,
+   "revenue": [
+    1404.8,
+    1425.0,
+    1463.7,
+    1560.9,
+    1756.7
+   ],
+   "net_profit": [
+    458.8,
+    440.5,
+    377.9,
+    418.9,
+    527.8
+   ],
+   "revenue_text": [
+    "1,405",
+    "1,425",
+    "1,464",
+    "1,561",
+    "1,757"
+   ],
+   "net_profit_text": [
+    "459",
+    "440",
+    "378",
+    "419",
+    "528"
+   ],
+   "revenue_yoy_pct": 25.0,
+   "revenue_qoq_pct": 12.5,
+   "net_profit_yoy_pct": 15.0,
+   "net_profit_qoq_pct": 26.0,
+   "op_margin_pct": [
+    43.3,
+    42.0,
+    36.4,
+    34.8,
+    41.1
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "CDSL",
+   "isin": "INE736A01011",
+   "name": "Central Depository Services (India) Ltd",
+   "market_cap": 29600.67,
+   "pe": 58.62,
+   "pb": 14.92,
+   "roe": 25.46,
+   "roce": 32.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 27.21,
+   "profit_cagr": 17.89,
+   "operating_margin": 49.64,
+   "return_1y": -4.92,
+   "ret_3m": 1.89,
+   "ret_6m": 4.88,
+   "pct_from_high": 7.07,
+   "sector": "Financial Services",
+   "market_cap_text": "29,601",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ttm_net_profit": 504.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 58.63,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 36.6
+  },
+  {
+   "symbol": "CAMS",
+   "isin": "INE596I01020",
+   "name": "Computer Age Management Services Ltd",
+   "market_cap": 18507.17,
+   "pe": 36.13,
+   "pb": 12.82,
+   "roe": 35.48,
+   "roce": 44.43,
+   "dividend_yield": 1.78,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.53,
+   "profit_cagr": 18.32,
+   "operating_margin": 41.5,
+   "return_1y": -0.97,
+   "ret_3m": 5.22,
+   "ret_6m": -10.54,
+   "pct_from_high": 11.81,
+   "sector": "Depositories, Clearing Houses and Other Intermediaries",
+   "market_cap_text": "18,507",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ttm_net_profit": 511.48,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 36.18,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 22.9
+  },
+  {
+   "symbol": "KFINTECH",
+   "isin": "INE138Y01010",
+   "name": "Kfin Technologies Ltd",
+   "market_cap": 17264.73,
+   "pe": 49.31,
+   "pb": 10.57,
+   "roe": 21.47,
+   "roce": 19.29,
+   "dividend_yield": 1.2,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.81,
+   "profit_cagr": 20.64,
+   "operating_margin": 32.79,
+   "return_1y": -6.58,
+   "ret_3m": 7.39,
+   "ret_6m": 10.13,
+   "pct_from_high": 10.5,
+   "sector": "Depositories, Clearing Houses and Other Intermediaries",
+   "market_cap_text": "17,265",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ttm_net_profit": 348.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 49.51,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 21.3
+  },
+  {
+   "symbol": "544467",
+   "isin": "INE301O01023",
+   "name": "National Securities Depository Ltd",
+   "market_cap": 15517.0,
+   "pe": 38.77,
+   "pb": 6.18,
+   "roe": 16.02,
+   "roce": 21.4,
+   "dividend_yield": 0.52,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 31.11,
+   "return_1y": -25.97,
+   "ret_3m": -2.44,
+   "ret_6m": -15.66,
+   "pct_from_high": 28.49,
+   "sector": "Financial Services",
+   "market_cap_text": "15,517",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ttm_net_profit": 400.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.77,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 19.2
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "CDSL",
+   "name": "Central Depository Services (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    318.9,
+    304.4,
+    262.9,
+    292.8,
+    394.5
+   ],
+   "operating_profit": [
+    177.6,
+    161.0,
+    116.8,
+    137.9,
+    228.5
+   ],
+   "net_profit": [
+    140.2,
+    133.3,
+    80.2,
+    117.5,
+    173.8
+   ],
+   "other_income": [
+    22.5,
+    29.2,
+    5.5,
+    47.7,
+    22.8
+   ],
+   "total_income": [
+    341.4,
+    333.6,
+    268.4,
+    340.5,
+    417.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.7,
+   "revenue_qoq_pct": 34.7,
+   "net_profit_yoy_pct": 24.0,
+   "op_margin_pct": [
+    55.7,
+    52.9,
+    44.4,
+    47.1,
+    57.9
+   ],
+   "revenue_text": [
+    "319",
+    "304",
+    "263",
+    "293",
+    "394"
+   ],
+   "net_profit_text": [
+    "140",
+    "133",
+    "80",
+    "118",
+    "174"
+   ],
+   "other_income_text": [
+    "22",
+    "29",
+    "6",
+    "48",
+    "23"
+   ],
+   "total_income_text": [
+    "341",
+    "334",
+    "268",
+    "340",
+    "417"
+   ],
+   "total_income_yoy_pct": 22.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    551,
+    555,
+    812,
+    1082,
+    1145
+   ],
+   "net_profit_yearly": [
+    311,
+    276,
+    419,
+    527,
+    456
+   ],
+   "operating_profit_yearly": [
+    367,
+    323,
+    489,
+    624,
+    586
+   ],
+   "op_margin_yearly_pct": [
+    66.5,
+    58.3,
+    60.3,
+    57.7,
+    51.2
+   ],
+   "revenue_cagr_4y_pct": 20.0,
+   "ttm_net_profit": 504.91,
+   "pe_ttm": 58.63
+  },
+  {
+   "symbol": "CAMS",
+   "name": "Computer Age Management Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    376.7,
+    390.1,
+    395.2,
+    395.0,
+    414.5
+   ],
+   "operating_profit": [
+    167.6,
+    178.9,
+    183.1,
+    182.7,
+    190.4
+   ],
+   "net_profit": [
+    114.9,
+    125.5,
+    126.4,
+    128.0,
+    131.5
+   ],
+   "other_income": [
+    12.2,
+    12.9,
+    12.9,
+    16.6,
+    13.7
+   ],
+   "total_income": [
+    388.9,
+    403.0,
+    408.2,
+    411.6,
+    428.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.0,
+   "revenue_qoq_pct": 4.9,
+   "net_profit_yoy_pct": 14.4,
+   "op_margin_pct": [
+    44.5,
+    45.9,
+    46.3,
+    46.3,
+    45.9
+   ],
+   "revenue_text": [
+    "377",
+    "390",
+    "395",
+    "395",
+    "414"
+   ],
+   "net_profit_text": [
+    "115",
+    "126",
+    "126",
+    "128",
+    "131"
+   ],
+   "other_income_text": [
+    "12",
+    "13",
+    "13",
+    "17",
+    "14"
+   ],
+   "total_income_text": [
+    "389",
+    "403",
+    "408",
+    "412",
+    "428"
+   ],
+   "total_income_yoy_pct": 10.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    910,
+    972,
+    1137,
+    1422,
+    1516
+   ],
+   "net_profit_yearly": [
+    287,
+    285,
+    354,
+    470,
+    476
+   ],
+   "operating_profit_yearly": [
+    424,
+    421,
+    505,
+    652,
+    684
+   ],
+   "op_margin_yearly_pct": [
+    46.6,
+    43.3,
+    44.4,
+    45.9,
+    45.1
+   ],
+   "revenue_cagr_4y_pct": 13.6,
+   "ttm_net_profit": 511.48,
+   "pe_ttm": 36.18
+  },
+  {
+   "symbol": "KFINTECH",
+   "name": "Kfin Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    309.2,
+    370.9,
+    347.3,
+    356.5,
+    401.8
+   ],
+   "operating_profit": [
+    135.7,
+    151.6,
+    128.5,
+    122.0,
+    161.0
+   ],
+   "net_profit": [
+    93.3,
+    92.0,
+    81.2,
+    75.2,
+    100.3
+   ],
+   "other_income": [
+    10.8,
+    6.6,
+    15.0,
+    10.4,
+    8.2
+   ],
+   "total_income": [
+    320.0,
+    377.5,
+    362.3,
+    366.9,
+    410.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.9,
+   "revenue_qoq_pct": 12.7,
+   "net_profit_yoy_pct": 7.5,
+   "op_margin_pct": [
+    43.9,
+    40.9,
+    37.0,
+    34.2,
+    40.1
+   ],
+   "revenue_text": [
+    "309",
+    "371",
+    "347",
+    "357",
+    "402"
+   ],
+   "net_profit_text": [
+    "93",
+    "92",
+    "81",
+    "75",
+    "100"
+   ],
+   "other_income_text": [
+    "11",
+    "7",
+    "15",
+    "10",
+    "8"
+   ],
+   "total_income_text": [
+    "320",
+    "378",
+    "362",
+    "367",
+    "410"
+   ],
+   "total_income_yoy_pct": 28.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    720,
+    838,
+    1091,
+    1301
+   ],
+   "net_profit_yearly": [
+    196,
+    246,
+    333,
+    344
+   ],
+   "operating_profit_yearly": [
+    298,
+    367,
+    479,
+    530
+   ],
+   "op_margin_yearly_pct": [
+    41.4,
+    43.8,
+    43.9,
+    40.7
+   ],
+   "ttm_net_profit": 348.69,
+   "pe_ttm": 49.51
+  },
+  {
+   "symbol": "544467",
+   "name": "National Securities Depository Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    400.0,
+    359.6,
+    458.3,
+    516.6,
+    545.9
+   ],
+   "operating_profit": [
+    127.9,
+    107.4,
+    103.9,
+    101.0,
+    142.3
+   ],
+   "net_profit": [
+    110.4,
+    89.7,
+    90.1,
+    98.2,
+    122.2
+   ],
+   "other_income": [
+    32.2,
+    34.7,
+    28.5,
+    43.9,
+    36.7
+   ],
+   "total_income": [
+    432.2,
+    394.4,
+    486.8,
+    560.5,
+    582.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 36.5,
+   "revenue_qoq_pct": 5.7,
+   "net_profit_yoy_pct": 10.7,
+   "op_margin_pct": [
+    32.0,
+    29.9,
+    22.7,
+    19.5,
+    26.1
+   ],
+   "revenue_text": [
+    "400",
+    "360",
+    "458",
+    "517",
+    "546"
+   ],
+   "net_profit_text": [
+    "110",
+    "90",
+    "90",
+    "98",
+    "122"
+   ],
+   "other_income_text": [
+    "32",
+    "35",
+    "29",
+    "44",
+    "37"
+   ],
+   "total_income_text": [
+    "432",
+    "394",
+    "487",
+    "560",
+    "583"
+   ],
+   "total_income_yoy_pct": 34.8,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1530
+   ],
+   "net_profit_yearly": [
+    380
+   ],
+   "operating_profit_yearly": [
+    434
+   ],
+   "op_margin_yearly_pct": [
+    28.4
+   ],
+   "ttm_net_profit": 400.2,
+   "pe_ttm": 38.77
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "4 listed companies; FinLit covers 3, worth ₹0.64 lakh Cr. Revenue rose 20% and profit 16% in Jul–Sep 2026; CDSL added 75 lakh demat accounts and KFintech grew revenue 30%. The median stock trades at 48.5× earnings and is down 8% in a year.",
+     "text": "Companies 4 3 with full data Total market value ₹63,823 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +16.4% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 48.5× Companies with a profit Median 1-year move −7.5% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 16.4%: CDSL's profit grew 24% on record demat additions and IPOs; CAMS +14% and KFintech +7.5%.",
+     "text": "31 Oct CDSL : revenue ₹394 Cr (+23.7%); profit ₹173 Cr (+24%); 75 lakh demat accounts i added; 19.34 crore in all. Oct CAMS : revenue ₹414 Cr (+10%); profit ₹131 Cr (+14.4%). Oct KFin Technologies : revenue ₹402 Cr (+29.9%); profit ₹100 Cr, +7.5% (FinLit). 10 Dec Mutual fund assets reached ₹88.89 lakh crore in November; equity fund inflows fell 79% to ₹6,929 Cr. AMFI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "The plumbing of India's markets: depositories that hold shares, and registrars that keep mutual fund and company records.",
+     "text": "CDSL holds about four in five of India's demat accounts i and earns from issuers, transactions, IPOs and KYC. CAMS and KFintech are registrar and transfer agents i for mutual funds, paid on the assets they service, and also serve companies, pension funds and alternative funds. NSDL, the other depository, holds most of the value in demat form; FinLit keeps it without a sub-industry. Who does what Company What it does Central Depository Services (India) Depository (about 80% of demat accounts) Computer Age Management Services Mutual fund registrar Kfin Technologies Fund and issuer registrar"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Depository Central Depository Services (India) ₹0.29 lakh Cr +23.7% ₹174 Cr +24.0% Fund registrars Computer Age Management Services , Kfin Technologies ₹0.35 lakh Cr +19.0% ₹232 Cr +11.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported CDSL ₹394 Cr, +23.7% ₹173 Cr, +24% 75 lakh demat accounts i added; record IPO activity 31 Oct CAMS ₹414 Cr, +10% ₹131 Cr, +14.4% Mutual fund assets serviced; non-fund businesses Oct KFin Technologies ₹402 Cr, +29.9% ₹100 Cr, +7.5% (FinLit) Fund, issuer and international services Oct NSDL +36.5% (FinLit) ₹122 Cr, +10.7% (FinLit) Depository; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. NSDL is outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India had about 24.4 crore demat accounts at end-October 2026, and mutual fund assets reached ₹88.89 lakh crore in November.",
+     "text": "Measure Latest Period What it tells you Demat accounts at CDSL i About 19.6 crore Oct 2026 Investor base Demat accounts at NSDL i 4.77 crore Oct 2026 Investor base Mutual fund assets ₹88.89 lakh crore Nov 2026 Fees for CAMS and KFintech Equity fund net inflows ₹6,929 Cr (−79% on the month) Nov 2026 Flows slowed CDSL accounts added 75 lakh Jul–Sep 2026 New investors Sources: CDSL monthly statistics; NSDL ; AMFI , 10 Dec 2026; CDSL results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "These companies earn small fees on very large volumes of accounts, transactions and assets; costs are mostly technology and people. Operating margin was 47.9% against 47.9%.",
+     "text": "Depository fees. Annual fees from listed companies and charges per demat i transaction. IPOs and KYC. Fees rise with new listings and new investors. Fund servicing. Registrars i earn a fee on mutual fund assets, which falls as assets grow. Diversification. Pension, alternative fund and overseas work add growth."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a market infrastructure company",
+     "lead": "Read accounts, assets serviced and yields first; market activity swings revenue.",
+     "text": "Check What it tells you Demat additions i New investors Assets serviced Fee base Yield on assets Pricing Non-fund revenue share Diversification Operating margin Leverage Median P/E here is 48.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 3 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 12.7% below its high and moved +3.2% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 3 of 3 11 Dec 2026 Within 10% of 52-week high 0 of 3 11 Dec 2026 Median from 52-week high −12.7% Latest price Median 3-month move +3.2% Weekly closes Value-weighted 3 months +3.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can fees keep growing if market flows slow? Equity fund inflows fell 79% in November 2026.",
+     "text": "Supporting Pressuring Mutual fund assets ₹88.89 lakh crore Equity inflows −79% in November CDSL +75 lakh accounts Fewer IPOs later KFintech +30% Lower fee rates as assets grow What would answer it: demat additions and assets serviced in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue rose 20.5% and net profit rose 16.4%. Profit grew at 3 of 3; the median company's sales grew 23.7%.",
+     "text": "Companies reported 3 of 3 Jul–Sep 2026 Revenue +20.5% ₹1,211 Cr combined Operating profit +20.6% Margin 47.9% (was 47.9%) Net profit +16.4% ₹406 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Central Depository Services (India) ₹394 Cr +23.7% +28.6% 57.9% ₹174 Cr +24.0% Computer Age Management Services ₹414 Cr +10.0% +13.6% 45.9% ₹131 Cr +14.4% Kfin Technologies ₹402 Cr +29.9% +18.7% 40.1% ₹100 Cr +7.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Central Depository Services (India) is the largest at ₹29,011 Cr, 45% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Central Depository Services (India) Depository (about 80% of demat accounts) 29,011 58.2× 25.5% +23.7% −7.5% Computer Age Management Services Mutual fund registrar 17,971 35.5× 35.5% +10.0% −0.4% Kfin Technologies Fund and issuer registrar 16,841 48.5× 21.5% +29.9% −9.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 22.1% (−3.12 pts in a year) and domestic institutions 24.1% (+5.29 pts); promoters hold 10.5%.",
+     "text": "Foreign institutions 22.1% −3.12 pts in a year Domestic institutions 24.1% +5.29 pts in a year Promoters 10.5% −2.33 pts in a year Over the year, cut most at Kfin Technologies (−5.47 pts); domestic institutions added most at Kfin Technologies (+12.75 pts). Company Promoter Change Foreign Change Domestic Change Central Depository Services (India) 15.00% 0.00 pts 8.66% −2.88 pts 17.77% +3.59 pts Computer Age Management Services 0.00% 0.00 pts 45.58% −1.32 pts 21.79% +1.03 pts Kfin Technologies 14.06% −8.83 pts 20.07% −5.47 pts 37.55% +12.75 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "SEBI regulates depositories and registrars, including the fees they charge.",
+     "text": "Rule What it does Source Market regulation Rules for depositories and registrars. SEBI Mutual fund data Monthly industry assets and flows. AMFI Demat data i Monthly account statistics. CDSL NSDL data Accounts and custody value. NSDL"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower markets, fee cuts by SEBI and competition would show first.",
+     "text": "Risk The number that would show it early Market activity Transactions and IPOs SEBI fee rules Yields Fund flows Assets serviced Competition Mandates"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 4 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did these companies do in Jul–Sep 2026? Revenue +20%, profit +16% (FinLit); CDSL +24%, CAMS +14%, KFintech +7.5%. How many demat accounts does India have? About 24.4 crore at end-October 2026: about 19.6 crore at CDSL and 4.77 crore at NSDL. What does CAMS do? It keeps investor records for mutual funds and processes their transactions, as a registrar and transfer agent."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "AMFI : mutual fund data, November 2026 CDSL : monthly statistics NSDL SEBI Company results for Jul–Sep 2026: CDSL, CAMS, KFin Technologies FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +20.5%, profit +16.4%. Source: FinLit. CDSL. 75 lakh demat accounts added. Source: CDSL. Funds. Assets ₹88.89 lakh crore in November. Source: AMFI. KFintech. Revenue +29.9%. Source: KFin Technologies. Valuation. Median P/E 48.5×; median one-year return −7.5%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +20.5%, operating profit +20.6%, net profit +16.4% on a year earlier, across 3 companies; operating margin 47.9% against 47.9%.",
+     "text": "Revenue ₹1,211 Cr +20.5% YoY Operating profit ₹580 Cr +20.6% YoY Operating margin 47.9% was 47.9% Net profit ₹406 Cr +16.4% YoY Profit grew at 3 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +15.9% and operating profit +31.0%. FinLit quarterly results data. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 21.5% to 35.5%, median 25.5%; median P/B 12.61×.",
+     "text": "Company Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year Central Depository Services (India) 29,011 58.2× 14.82× 25.5% 0.00% 27.2% −7.5% Computer Age Management Services 17,971 35.5× 12.61× 35.5% 1.83% 16.5% −0.4% Kfin Technologies 16,841 48.5× 10.41× 21.5% 1.23% – −9.4% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹3,963 Cr of annual revenue. Computer Age Management Services sells the most (38%).",
+     "text": "CDSL competes with NSDL; CAMS and KFintech share most mutual fund registrar mandates, and both compete for pension and alternative fund work. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr Computer Age Management Services 1,516 38.3% 476 31.4% 35.5% 16.5% Kfin Technologies 1,301 32.8% 344 26.4% 21.5% – Central Depository Services (India) 1,145 28.9% 456 39.8% 25.5% 27.2% FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 16%: investors, IPOs, fund assets and regulation drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Investors Demat accounts i +75 lakh at CDSL IPOs New listings Record quarter Fund assets Mutual funds ₹88.89 lakh crore Regulation SEBI fees Yields"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "None of the three gave numeric guidance; CDSL said demat accounts and custody value reached new highs.",
+     "text": "Company What management said When CDSL 19.34 crore demat accounts at end-September; about 80% share. Results call, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 12.61×, median P/E 48.5×. Lowest P/B: Kfin Technologies (10.41×).",
+     "text": "Company P/B ROE P/E Dividend yield Central Depository Services (India) 14.82× 25.5% 58.2× 0.00% Computer Age Management Services 12.61× 35.5% 35.5× 1.83% Kfin Technologies 10.41× 21.5% 48.5× 1.23% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 22.1% (−3.12 pts in a year) and domestic institutions 24.1% (+5.29 pts); promoters hold 10.5%.",
+     "text": "Over the year, cut most at Kfin Technologies (−5.47 pts); domestic institutions added most at Kfin Technologies (+12.75 pts). Company Promoter Change Foreign Change Domestic Change Central Depository Services (India) 15.00% 0.00 pts 8.66% −2.88 pts 17.77% +3.59 pts Computer Age Management Services 0.00% 0.00 pts 45.58% −1.32 pts 21.79% +1.03 pts Kfin Technologies 14.06% −8.83 pts 20.07% −5.47 pts 37.55% +12.75 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; Central Depository Services (India) holds 45% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Central Depository Services (India) 29,011 45.5% ₹1,145 Cr Computer Age Management Services 17,971 28.2% ₹1,516 Cr Kfin Technologies 16,841 26.4% ₹1,301 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +3.2%; over a year −7.5%, against −6.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Central Depository Services (India) +4.7% +0.4% −7.5% −11.3% Computer Age Management Services +3.3% +3.2% −0.4% −14.4% Kfin Technologies +4.0% +8.1% −9.4% −12.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Central Depository Services (India) ₹29,011 Cr Depository (about 80% of demat accounts) Jul–Sep 2026: revenue ₹394 Cr ( +23.7% ), operating profit ₹228 Cr ( +28.6% ), net profit ₹174 Cr ( +24.0% ). P/E 58.2×, ROE 25.5%, debt/equity 0.00, 1 year −7.5% . Open the company report Computer Age Management Services ₹17,971 Cr Mutual fund registrar Jul–Sep 2026: revenue ₹414 Cr ( +10.0% ), operating profit ₹190 Cr ( +13.6% ), net profit ₹131 Cr ( +14.4% ). P/E 35.5×, ROE 35.5%, debt/equity 0.00, 1 year −0.4% . Open the company report Kfin Technologies ₹16,841 Cr Fund and issuer registrar Jul–Sep 2026: revenue ₹402 Cr ( +29.9% ), operating profit ₹161 Cr ( +18.7% ), net profit ₹100 Cr ( +7.5% ). P/E 48.5×, ROE 21.5%, debt/equity 0.00, 1 year −9.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Slower markets, fee cuts by SEBI and competition would show first.",
+     "text": "Risk Most exposed Why Market activity Companies here Transactions and IPOs SEBI fee rules Companies here Yields Fund flows Companies here Assets serviced Competition Companies here Mandates"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Growth follows market activity; fee rates drift down as assets grow.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Depositories New investors Market slowdown Accounts Fund registrars Fund assets Fee cuts Assets serviced New businesses Pensions, overseas Competition Non-fund share Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: AMFI's December data around 9 January; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 9 Jan 2027 December mutual fund data · AMFI Fund assets. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did these companies do in Jul–Sep 2026? Revenue +20%, profit +16% (FinLit); CDSL +24%, CAMS +14%, KFintech +7.5%. How many demat accounts does India have? About 24.4 crore at end-October 2026: about 19.6 crore at CDSL and 4.77 crore at NSDL. What does CAMS do? It keeps investor records for mutual funds and processes their transactions, as a registrar and transfer agent."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Demat account An electronic account that holds shares and other securities; every investor needs one to buy shares. Registrar and transfer agent (RTA) Keeps the records of who owns units in each mutual fund and processes purchases, sales and payouts for the fund house."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources AMFI : mutual fund data, November 2026 CDSL : monthly statistics NSDL SEBI Company results for Jul–Sep 2026: CDSL, CAMS, KFin Technologies FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

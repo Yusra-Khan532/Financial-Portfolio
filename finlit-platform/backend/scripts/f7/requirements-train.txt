@@ -1,0 +1,6 @@
+# F7 (task #848): what the fine-tune needs on a free Kaggle or Colab GPU (torch is already there). Never installed on FinLit's server.
+# All Apache-2.0. transformers 4.51 is the first with Qwen3.
+transformers==4.51.3
+peft==0.15.2
+accelerate==1.6.0
+datasets==3.5.0

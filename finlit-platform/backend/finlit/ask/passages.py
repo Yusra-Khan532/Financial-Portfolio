@@ -137,6 +137,28 @@ def as_matrix(rows: Sequence[bytes]) -> np.ndarray:
     return m / n
 
 
+SIM_CHUNK = 2048             # rows turned into float32 at a time by cosine(): 2048 x 1024 x 4 bytes = 8 MB (one passage vector each)
+
+
+def cosine(rows: Sequence[bytes], qv: Any, dims: int = DIMS, chunk: int = SIM_CHUNK) -> np.ndarray:
+    """Cosine of each kept int8 vector with the unit-length question vector `qv`, `chunk` rows at a time. Pure: tested.
+
+    21 Dec 2026: as_matrix(rows) @ qv made the whole float32 matrix and two more of its size (the norm's square, the division): 60,000 passages
+    (DENSE_ROWS) took the website about 469 MB above what it held (measured), inside the app container's 500 MB limit, which the kernel enforces
+    by killing the website (its main process was killed at 466 and 482 MB on 20 Dec, 14:31 and 17:49 UTC; which request ran then was not recorded).
+    The same figures, a chunk at a
+    time: (m / |m|) . q = (m . q) / |m|, so the peak is one chunk (about 8 MB here) whatever the number of rows."""
+    q = np.asarray(qv, dtype=np.float32).reshape(-1)
+    out = np.empty(len(rows), dtype=np.float32)
+    for i in range(0, len(rows), chunk):
+        part = rows[i:i + chunk]
+        m = np.frombuffer(b"".join(part), dtype=np.int8).reshape(len(part), dims).astype(np.float32)
+        n = np.sqrt(np.einsum("ij,ij->i", m, m))
+        n[n == 0] = 1.0
+        out[i:i + len(part)] = (m @ q) / n
+    return out
+
+
 class EmbedError(RuntimeError):
     def __init__(self, status: int, text: str):
         super().__init__(f"embeddings answered {status}: {text[:200]}")
@@ -404,7 +426,7 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
             flt1, fargs1 = _filters(symbols, kinds, since, 1, until, links)
             rows = await conn.fetch(f"SELECT id, emb FROM doc_passages WHERE emb IS NOT NULL{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
             if rows:
-                sims = as_matrix([bytes(r["emb"]) for r in rows]) @ qv
+                sims = cosine([bytes(r["emb"]) for r in rows], qv)     # a chunk at a time (21 Dec 2026: the whole matrix took ~469 MB)
                 top = np.argsort(-sims)[:CANDIDATES]
                 dense = [rows[int(i)]["id"] for i in top]
         fused = fuse(kw, dense)

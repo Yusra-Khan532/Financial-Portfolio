@@ -7,7 +7,7 @@
 //    while it plays (4.7 s), then removes itself. prefers-reduced-motion: a short fade (0.5 s), no flying logo.
 //  - It is position: fixed with overflow hidden: no layout shift and no sideways scroll at any width.
 import { useLayoutEffect, useRef, useState } from "react";
-import { MARK_ARROW, MARK_BOTTOM, MARK_LEFT, MARK_RIGHT } from "../components/markPaths";
+import { MARK_ARROW, MARK_BOTTOM, MARK_CORNERS, MARK_LEFT, MARK_RIGHT } from "../components/markPaths";
 import { handOverSplash } from "../lib/splash";
 import { INTRO_ATTR, INTRO_END_EVENT, introPending, markIntroSeen } from "./introState";
 import { LOCKUP_FINLIT, LOCKUP_VENTURES, LOCKUP_VIEWBOX } from "./lockupPaths";
@@ -18,9 +18,13 @@ export const INTRO_MS = 4700;
 export const INTRO_REDUCED_MS = 600;
 /** The header logo is shown again when the flying one has landed on it (the pack's patch went at 4.58 s). */
 export const LOGO_BACK_MS = 4580;
-/** The lockup as the animation draws it before it flies: 363 x 110 px (1212 x 367 at 0.2995). */
-export const LOCKUP_W = 363;
-export const LOCKUP_H = (LOCKUP_W * 367) / 1212;
+/** The animation draws one lockup unit as 0.2995 px (the pack's 1212-unit lockup was 363 px wide), whatever the frame. */
+export const LOCKUP_PX = 363 / 1212;
+const [, , VB_W, VB_H] = LOCKUP_VIEWBOX.split(" ").map(Number);
+/** The lockup as the animation draws it before it flies: its frame at LOCKUP_PX (task #900: 1268 x 372 units, 379.8 x 111.4 px; opening-animation.css
+ *  sizes .fli-shift and .fli-l to it). */
+export const LOCKUP_W = VB_W * LOCKUP_PX;
+export const LOCKUP_H = VB_H * LOCKUP_PX;
 
 /** The header logo to land on: the visible `.flh-logo` (its picture inside, if it has one), else today's header logo. */
 export function logoTarget(doc: Document = document): Element | null {
@@ -100,7 +104,7 @@ export function OpeningAnimation() {
       <div className="fli-fly" ref={fly} role="status" aria-live="polite">
         <div className="fli-shift">
           <span className="fli-glow" aria-hidden="true" />
-          <svg className="fli-l" viewBox={LOCKUP_VIEWBOX} aria-hidden="true"><polygon className="fli-line" pathLength={1} points="246,9 55,336 431,336" /><path className="fli-line fli-line2" pathLength={1} d="M55 336 L279 248 L431 336 M246 9 L279 248" /></svg>
+          <svg className="fli-l" viewBox={LOCKUP_VIEWBOX} aria-hidden="true"><polygon className="fli-line" pathLength={1} points={`${MARK_CORNERS.apex} ${MARK_CORNERS.bl} ${MARK_CORNERS.br}`} /><path className="fli-line fli-line2" pathLength={1} d={`M${MARK_CORNERS.bl} L${MARK_CORNERS.inner} L${MARK_CORNERS.br} M${MARK_CORNERS.apex} L${MARK_CORNERS.inner}`} /></svg>
           <svg className="fli-l fli-f fli-f1" viewBox={LOCKUP_VIEWBOX} aria-hidden="true"><polygon style={{ fill: "var(--fli-1)" }} points={MARK_LEFT} /></svg>
           <svg className="fli-l fli-f fli-f3" viewBox={LOCKUP_VIEWBOX} aria-hidden="true"><polygon style={{ fill: "var(--fli-3)" }} points={MARK_RIGHT} /></svg>
           <svg className="fli-l fli-f fli-f2" viewBox={LOCKUP_VIEWBOX} aria-hidden="true"><polygon style={{ fill: "var(--fli-2)" }} points={MARK_BOTTOM} /></svg>
@@ -118,7 +122,7 @@ export function OpeningAnimation() {
               <linearGradient id="fli-sg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="white" stopOpacity="0" /><stop offset=".5" style={{ stopColor: "var(--fli-sheen)", stopOpacity: 0.95 }} /><stop offset="1" stopColor="white" stopOpacity="0" /></linearGradient>
             </defs>
             <g className="fli-t">{words}</g>
-            <g clipPath="url(#fli-tc)"><rect className="fli-sheen" x="0" y="0" width="260" height="367" style={{ fill: "url(#fli-sg)" }} /></g>
+            <g clipPath="url(#fli-tc)"><rect className="fli-sheen" x="0" y={-VB_H} width="260" height={VB_H * 3} style={{ fill: "url(#fli-sg)" }} /></g>
           </svg>
         </div>
         <span className="fli-sr">Loading FinLit</span>
