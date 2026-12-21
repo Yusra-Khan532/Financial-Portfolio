@@ -24,7 +24,7 @@ describe("site map", () => {
     expect(names("news")).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News Journal"]);   // task #752: News sentiments is part of News & filings   // task #709: News sentiments right after News & filings   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
     expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "Compare funds", "ETFs", "SIP Pulse"]);   // task #550; task #751 B1: Compare funds
     expect(names("learn")).toEqual(["Sector and economy docs", "Glossary", "Your bookmark", "Insights & blog", "Discussion forums"]);   // task #751 D1: F&O Academy left Learn; the other five keep their order   // founder, 25 Nov 2026: the two sector guides are off the menu
-    expect(names("apps")).toEqual(["Browser extension", "Connect AI assistants"]);
+    expect(names("apps")).toEqual(["Browser extension"]);   // 21 Dec 2026 (the owner): Connect AI assistants is for administrators only, off the menu
     // the rules for a heading: four words or fewer, one line under it, no plan names as headings
     for (const g of MENU) { expect(g.title.split(/\s+/).filter((w) => w !== "&").length, g.title).toBeLessThanOrEqual(4); expect(g.line.length, g.line).toBeLessThanOrEqual(59); expect(g.title).not.toMatch(/Gold|Silver|Basic/); }
     // task #553: the header's seven menus (header-menus.json); the group titles inside are the side menu's headings, word for word
@@ -39,8 +39,8 @@ describe("site map", () => {
     for (const p of ["/dashboard", "/watchlist", "/my-investments", "/holdings", "/mf-portfolio", "/etf-portfolio", "/alerts", "/screener", "/advanced-score-screener", "/query-builder", "/discover", "/superinvestors",
       "/markets", "/research", "/compare", "/prism", "/outlook", "/research/stress-lab", "/eps-calculator", "/dcf-calculator", "/reverse-valuation", "/sip-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/graphs", "/graphs/advanced", "/sectors", "/sectors/rotation", "/fii-dii", "/macro",
       "/results", "/concalls",   // task #330: /results/quarter redirects to /results?view=companies
-      "/ipo", "/news", "/funds", "/funds/screener", "/etfs", "/premium/markets", "/glossary", "/browser-extension", "/blog", "/documents", "/forum",
-      "/mcp"]) expect(inMenu.has(p), p).toBe(true);
+      "/ipo", "/news", "/funds", "/funds/screener", "/etfs", "/premium/markets", "/glossary", "/browser-extension", "/blog", "/documents", "/forum"]) expect(inMenu.has(p), p).toBe(true);
+    expect(inMenu.has("/mcp")).toBe(false);   // 21 Dec 2026: administrators only
   });
   it("founder, 25 Nov 2026: How to use Sector Pulse and How to use Sector Rotation are off the Learn menu and Find a page", () => {
     const learn = MENU.find((g) => g.id === "learn")!.items.map((i) => i.to);
