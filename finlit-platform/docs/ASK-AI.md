@@ -648,6 +648,20 @@ The model, the system prompt and the tool list are unchanged (the founder's choi
 - Tests: `backend/tests/test_ask_349_fixes.py`, `test_ask_whatsnew.py`, `test_ask_sectors.py`, `test_ask_holdings.py`;
   `frontend/src/components/AskFixes349.test.tsx`, `askMemory349.test.tsx`.
 
+## One date per event (task #867 point 6, 20 Dec 2026)
+
+An answer dated the RBI's rate rise 5 Dec 2026; the Banks report dated it 4 Dec 2026. The MPC's resolution (2 to 4 Dec 2026,
+rbi.org.in press release 64116) dates it 4 Dec. FinLit's India economy data held 5 Dec: the nightly job records a new repo rate on the day it
+first sees it on rbi.org.in (`macro_meta` `repo_live`), the day after an evening announcement. Now:
+
+- `backend/finlit/data/repo_decisions.json` records the 4 Dec 2026 rise (to 6.00%, +50 bp) with the RBI's date and link.
+- `macro.with_live`: a detected change of the same rate up to 7 days after a recorded decision is that decision, so the recorded one (the RBI's
+  date) replaces it on the India economy page (`/api/macro`: the repo card's last decision, the decision list, the repo series) and so in FinLit
+  AI. A change not yet recorded is still shown, dated the day it was first seen. Decisions dated after the run's day are not used.
+- The instructions: one date per event, from one source: a decision, result or policy move is dated as its own official statement dates it,
+  and given that one date everywhere in the answer.
+- Tests: `backend/tests/test_macro_one_date_867.py`.
+
 ## Two engines: Claude and ChatGPT (the founder, 3 Dec 2026)
 
 The founder asked for a Console button to try ChatGPT (Luna) beside Claude. **Console > FinLit AI > engine** (`components/admin/AskEngine.tsx`,
@@ -1352,6 +1366,14 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   definition. The KPI words are matched only against the company's own industry ("volumes" is tonnes for a cement company, vehicles for an
   automaker) and never inside the company's name. A KPI with no filed value gives no card (never 0, never filled by FinLit); the ladder goes
   on. Not kept in the shared card cache (the figures move each quarter). Tested in `tests/test_kpi_cards_868.py`.
+- **The owner's signed-in check, 21 Dec 2026** (live f74d34f): the KPI card's document is a link now, FinLit's own page of the filing
+  (`/filing/<id>/<page>?f=<figure>`, task #840, the figure marked), the same link an answer's figure opens. "Why did textile profits jump?" had
+  leaned on press with FinLit's Textiles doc unread: the report-first read now covers every industry with a Learn doc (`ownreports.WIDE`:
+  textiles, chemicals, fertilizers, steel, non-ferrous metals, realty, power, telecom, insurance, NBFCs, oil marketing, city gas, consumer
+  durables, hospitals, defence, retail, paper, electrical equipment, beverages, tobacco, airlines and logistics, by the words people use), for a
+  question about the industry that names no company (its word used for the group: "textile profits", "the steel sector", never "Tata Steel"),
+  and a "why" or "how is it doing" question about one of the five deep-report industries reads its report first too. The note puts the
+  companies' filings and FinLit's results data before press reports and asks for no first-person "could not verify" lines.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
@@ -1599,3 +1621,6 @@ and `shape.competitors` takes a competitor's credit ("via Multibagg", "(Multibag
 keeping the source the competitor named ("UltraTech presentation"). To keep another competitor out, add its domain to `COMPETITOR_DOMAINS` and its
 name to `shape.COMPETITOR_NAMES`. Tests: `backend/tests/test_ask_sources_867.py`.
 
+- One "Sources:" line (the owner's signed-in check, 21 Dec 2026: an answer on TCS's dividends ended with two). `shape.one_sources` merges every
+  "Sources:" line, inline or a list under a bare "Sources:", into one line where the last one stood, each source once and in the order written
+  (split on ";" only, as a source's name can hold commas). Same pass as `clean_links`. Tests: `backend/tests/test_ask_one_sources_867.py`.
