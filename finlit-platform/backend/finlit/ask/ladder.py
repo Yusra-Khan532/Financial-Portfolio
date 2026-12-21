@@ -8,7 +8,8 @@ The fallback ladder (docs/ASK-AI.md "Never a dead end"). Each rung is tried only
                 working note, a plan or a timeout message (task #866, ask/notes.py), or a failure after the
                 first words (the half answer is cleared and the stand-in writes it whole; never a half answer with an error under it). With no
                 stand-in, a passing fault (busy, connection, timeout, 5xx) is retried once on the same engine after a short pause ("retry").
-  3. data       an answer without a model, from FinLit's own data: the B3 answer cards when they are in (`card_hook`), else the figures this
+  3. data       an answer without a model, from FinLit's own data: the B3 answer cards when they are in (`card_hook`), else our own writer's
+                kept answer to this very question once its 14-day gate is open (rung "own", task #814 part 2), else the figures this
                 answer already read (the company cards, the Learn pieces), each with its source and date, else a few quick reads made now
                 (the companies the question names, FinLit Learn's pieces on its words); never an outside API
   4. have       "what FinLit has on this": says what is missing and why, and the FinLit pages that hold the nearest figures
@@ -33,7 +34,7 @@ log = logging.getLogger("finlit.ask.ladder")
 
 FAILED_KEY = "ask:failed:{day}"
 KEEP_DAYS = 120
-RUNGS = ("standin", "retry", "data", "have", "none")
+RUNGS = ("standin", "retry", "own", "data", "have", "none")   # "own": task #814 part 2, our own writer's kept answer (after its 14-day gate)
 # Why an answer did not come from the first engine as asked. Each is a field of ask:failed:<day> ("reason:<code>").
 REASONS = {
     "busy": "the provider was busy (rate limit)",
@@ -353,6 +354,26 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
     return out
 
 
+def engine_of(rung: str) -> str:
+    """The engine named on a no-model answer: our own writer's kept answer, or FinLit's data. Pure: tested."""
+    return "finlit-own" if rung == "own" else "finlit-data"
+
+
+async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str, Any]]:
+    """Task #814 part 2 (NO-API.md F6): our own writer's kept answer to exactly this question (ask/ownwriter.answer_for), only once its gate is
+    open (14 straight days scored at least equal to outside mode). Written from FinLit's data as the Free plan sees it, so the same for every
+    member; checked for advice again before it is served. None otherwise; never raises, never waits past the rung's time."""
+    try:
+        store = getattr(getattr(getattr(gw, "app", None), "state", None), "store", None)
+        if store is None:
+            return None
+        from . import ownwriter
+        return await asyncio.wait_for(ownwriter.answer_for(store.pool, question), timeout=max(0.5, min(3.0, until - time.monotonic())))
+    except Exception:
+        log.warning("ask ladder: our own writer's answer could not be read", exc_info=True)
+        return None
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -369,6 +390,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if isinstance(got, dict) and str(got.get("text") or "").strip():
                 return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []), "tools": list(got.get("tools") or []),
                         "pages": list(got.get("pages") or [])}
+        own = await _own_answer(gw, question, until)    # task #814 part 2 (F6): our own writer's kept answer to this very question
+        if own is not None:
+            return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:

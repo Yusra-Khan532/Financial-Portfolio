@@ -1,0 +1,283 @@
+{
+ "doc_id": "A-S-textiles",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "richa",
+   "name": "Richa Global Exports Private Limited",
+   "cin": null,
+   "basic_industry": "Garments & Apparels",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Richa Global Group (Uppal family)",
+   "what": "A Gurugram-region maker and exporter of knitted and woven garments for brands such as Marks & Spencer, Belk and J. Crew, mainly in the US; ICRA rates it with its group firm ABC Leathers.",
+   "aliases": [
+    "Richa Global Exports",
+    "Richa Global Group"
+   ],
+   "site": null
+  },
+  {
+   "key": "richaco",
+   "name": "Richaco Exports Private Limited",
+   "cin": null,
+   "basic_industry": "Garments & Apparels",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Richaco Exports Group (Uppal family)",
+   "what": "A Delhi and National Capital Region maker and exporter of woven and knitted apparel for retailers in the US and Europe such as Abercrombie & Fitch; ICRA rates it with its group firm Gaurav International.",
+   "aliases": [
+    "Richaco Exports",
+    "Richaco Exports Group"
+   ],
+   "site": null
+  },
+  {
+   "key": "bcpl",
+   "name": "Best Corporation Private Limited",
+   "cin": null,
+   "basic_industry": "Garments & Apparels",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Tirupur maker of knitted garments, innerwear and baby wear for export, which also spins cotton yarn through its subsidiaries such as Lan Spin Tex.",
+   "aliases": [
+    "Best Corporation",
+    "BCPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "texport",
+   "name": "Texport Industries Private Limited",
+   "cin": null,
+   "basic_industry": "Garments & Apparels",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A garment maker and exporter with factories in Bangalore, Hindupur and Tirupur, selling mainly to US and European brands.",
+   "aliases": [
+    "Texport Industries",
+    "Texport"
+   ],
+   "site": null
+  },
+  {
+   "key": "vivek",
+   "name": "Vivekanand Cotspin Limited",
+   "cin": null,
+   "basic_industry": "Other Textile Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Vivekanand group (Patel family)",
+   "what": "A Mehsana, Gujarat cotton ginner and spinner; CareEdge rates it on the combined figures of the Vivekanand group, which also trades and exports cotton bales and yarn.",
+   "aliases": [
+    "Vivekanand Cotspin",
+    "Vivekanand group"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "richa",
+   "measure": "revenue",
+   "label": "Operating income, consolidated view of the group (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 2309.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141251",
+   "page": 3,
+   "quote": "Operating income 1,792.3 2,309.4 976.3"
+  },
+  {
+   "company": "richa",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated view of the group (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 113.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141251",
+   "page": 3,
+   "quote": "PAT 94.4 113.2 62.9"
+  },
+  {
+   "company": "richa",
+   "measure": "revenue",
+   "label": "Operating income, consolidated view of the group (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1792.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141251",
+   "page": 3,
+   "quote": "Operating income 1,792.3 2,309.4 976.3"
+  },
+  {
+   "company": "richa",
+   "measure": "us_share_of_sales",
+   "label": "Share of sales to the US (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 82,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141251",
+   "page": 2,
+   "quote": "the US market (accounting for 82% of total sales in FY2025)"
+  },
+  {
+   "company": "richaco",
+   "measure": "revenue",
+   "label": "Operating income, consolidated view of the group (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1904.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141270",
+   "page": 3,
+   "quote": "Operating income 1,611.1 1,904.9 750.3"
+  },
+  {
+   "company": "richaco",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated view of the group (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 104.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141270",
+   "page": 3,
+   "quote": "PAT 112.7 104.1"
+  },
+  {
+   "company": "bcpl",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1356.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120237_Lan_Spin_Tex_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,441.7 1,457.5 1,356.0"
+  },
+  {
+   "company": "bcpl",
+   "measure": "net_profit",
+   "label": "PAT, consolidated (CareEdge)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 194.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120237_Lan_Spin_Tex_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 162.5 166.1 194.7"
+  },
+  {
+   "company": "bcpl",
+   "measure": "spindles",
+   "label": "Spinning capacity of its subsidiaries (CareEdge)",
+   "period": "30 Sep 2024",
+   "period_end": "2024-09-30",
+   "value": 130032,
+   "unit": "spindles",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202502120237_Lan_Spin_Tex_Private_Limited.pdf",
+   "page": 3,
+   "quote": "cotton yarn spinning with cumulative capacity of 130,032 spindles as on September 30, 2024"
+  },
+  {
+   "company": "texport",
+   "measure": "revenue",
+   "label": "Operating income, consolidated, provisional (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 949.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=128963",
+   "page": 3,
+   "quote": "Operating income 939.0 1,190.5 949.8"
+  },
+  {
+   "company": "texport",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 1190.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=128963",
+   "page": 3,
+   "quote": "Operating income 939.0 1,190.5 949.8"
+  },
+  {
+   "company": "texport",
+   "measure": "net_profit",
+   "label": "PAT, consolidated (ICRA)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 144.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=128963",
+   "page": 3,
+   "quote": "PAT 53.0 144.5 -"
+  },
+  {
+   "company": "vivek",
+   "measure": "revenue",
+   "label": "Total operating income, combined Vivekanand group, unaudited (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 933.48,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606120642_Vivekanand_Cotspin_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 595.38 933.48"
+  },
+  {
+   "company": "vivek",
+   "measure": "net_profit",
+   "label": "PAT, combined Vivekanand group, unaudited (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 5.25,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606120642_Vivekanand_Cotspin_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 4.67 5.25"
+  },
+  {
+   "company": "vivek",
+   "measure": "operating_cycle_days",
+   "label": "Operating cycle of the combined Vivekanand group (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 40,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606120642_Vivekanand_Cotspin_Limited.pdf",
+   "page": 2,
+   "quote": "the operating cycle improved to 40 days in FY26 from 67 days in FY25"
+  }
+ ]
+}

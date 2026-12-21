@@ -312,4 +312,32 @@ commit r8; at HEAD green; bk "$(copy_at 45)"
 ok "a shorter BACKUP_REUSE_MIN from the configuration file is kept" "backup deploy" "$(calls)"
 commit r9; at HEAD green; bk "$(copy_at 10)"
 ok "...and a copy inside it is reused" "deploy" "$(calls)"
+# 16. the window does not reach the deployed commit (20 Dec 2026, for #898, live: 29 commits above 7e5da3e from about 22:49 UTC, the 20 newest all still
+#     running or red, the only green ones 26th and 27th from the top, outside AUTO_DEPLOY_LOOKBACK=20): the history is read further, up to
+#     AUTO_DEPLOY_LOOKBACK_MAX (60), and the newest green commit is deployed, within CI_ASK_MAX asks; logged once. Before the fix nothing was deployed.
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+cp "$T/running.json" "$T/ci.json"; rm -f "$FINLIT_HOME/state/auto_failed_sha" "$FINLIT_HOME/state/auto_failed_list"
+commit w0; at HEAD green; check; ok "(set-up) a green commit is deployed" "$(rev HEAD)" "$(cat "$D")"
+W0="$(rev HEAD)"; Q=()
+for i in $(seq 1 29); do commit "w$i"; Q[$i]="$(rev HEAD)"; done            # 29 commits above it: Q[29] is the newest, Q[3] is 27th from the top
+at "${Q[3]}" green; at "${Q[4]}" green; at "${Q[29]}" running; at "${Q[25]}" red; at "${Q[20]}" red
+: > "$L"; check
+ok "29 commits above the deployed one, the green ones 26th and 27th from the top: the newest green one is deployed" "${Q[4]}" "$(cat "$D")"
+ok "...within CI_ASK_MAX (12) asks" "yes" "$([ "$(asks)" -le 12 ] && echo yes || echo no)"
+ok "...and the log says the history was read further, once" "1" "$(grep -c "more than AUTO_DEPLOY_LOOKBACK=20 commits are above the deployed one ($W0)" "$L")"
+check;                                                       ok "...the next check: the rest still running, nothing more runs" "" "$(calls)"
+check
+ok "...the note is logged once for each deployed commit (25 still above the new one), not at every check" "2" "$(grep -c "more than AUTO_DEPLOY_LOOKBACK" "$L")"
+# the cap holds: with AUTO_DEPLOY_LOOKBACK_MAX=25 the green commits (26th and 27th from the top) are out of reach, so nothing is deployed
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nAUTO_DEPLOY_LOOKBACK_MAX=25\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+commit v0; at HEAD green; check; V0="$(rev HEAD)"; ok "(set-up) deployed" "$V0" "$(cat "$D")"
+for i in $(seq 1 29); do commit "v$i"; Q[$i]="$(rev HEAD)"; done
+at "${Q[3]}" green; at "${Q[4]}" green; check
+ok "AUTO_DEPLOY_LOOKBACK_MAX=25: green commits further back than 25 are not reached, nothing is deployed" "$V0" "$(cat "$D")"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+check;                                                       ok "...back to the default (60): the newest green one is deployed" "${Q[4]}" "$(cat "$D")"
+# a window that reaches the deployed commit is read as before (no further read, no note)
+at HEAD green; check; ok "(set-up) the newest is deployed" "$(rev HEAD)" "$(cat "$D")"
+: > "$L"; commit u1; at HEAD running; commit u2; at HEAD~1 green; check
+ok "a short history above the deployed commit: as before, the green one is deployed, and no note" "$(rev HEAD~1):0" "$(cat "$D"):$(grep -c "more than AUTO_DEPLOY_LOOKBACK" "$L")"
 exit $fail
