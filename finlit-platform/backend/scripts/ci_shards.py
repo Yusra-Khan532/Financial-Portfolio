@@ -15,7 +15,7 @@ Other commands:
     python scripts/ci_shards.py merge timings-*.json     # fold one CI run's per-shard files into tests/ci_timings.json (an average with the kept times)
 
 Each CI shard writes its per-file seconds (PYTEST_FILE_TIMINGS, see tests/conftest.py) and uploads them as the artifact "backend-timings-<shard>";
-download the four from a green run on main, run `merge`, and commit the timings file when the shards drift apart.
+download them all from a green run on main, run `merge`, and commit the timings file when the shards drift apart.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from pathlib import Path
 BACKEND = Path(__file__).resolve().parent.parent
 TESTS = BACKEND / "tests"
 TIMINGS = TESTS / "ci_timings.json"
-SHARDS = 4
+SHARDS = 8   # must equal the matrix of backend-shard in .github/workflows/platform-ci.yml (tests/test_ci_shards.py checks it)
 
 
 def test_files(tests_dir: Path = TESTS) -> list[str]:

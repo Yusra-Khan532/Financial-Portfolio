@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # The backend suite (every tests/test_*.py) is split into 4 shards that run at the same time, each with its own database and Redis.
+  # The backend suite (every tests/test_*.py) is split into 8 shards that run at the same time, each with its own database and Redis.
   # The shards are balanced by each file's measured seconds (backend/tests/ci_timings.json, greedy packing; a new file counts as the median file),
   # not by file name. Rerun a shard's exact file list locally: python -m pytest -q $(python scripts/ci_shards.py list --shard N)
   # The job named "backend" below waits for all shards, so the check name PRs and the deploy gate see is unchanged.
@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]   # = SHARDS in finlit-platform/backend/scripts/ci_shards.py
     defaults:
       run:
         working-directory: finlit-platform/backend
