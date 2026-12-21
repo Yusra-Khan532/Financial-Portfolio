@@ -254,6 +254,14 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
 | The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
 
+**21 Dec 2026, memory headroom (PR #2028)** (MemAvailable 259 MB at 13:45 UTC, the owner's `free -m`; the jobs gate keeps 250 MB, so results (190 MB) could not start. `/api/jobs/status` at 13:38 UTC: MemAvailable 208 MB, swap 1224 MB used, swap-in 79.5 pages/s, the website 277 MB in RAM plus 247 MB in swap. Nothing removed or moved; no data touched):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Postgres's and Redis's memory settings (`shared_buffers`, `effective_cache_size`, `work_mem`, `maintenance_work_mem`, `max_connections`, Redis `maxmemory`) | read from `/opt/finlit/.env.aws` (`PG_SHARED_BUFFERS`, `PG_EFFECTIVE_CACHE_SIZE`, `PG_WORK_MEM`, `PG_MAINTENANCE_WORK_MEM`, `PG_MAX_CONNECTIONS`, `REDIS_MAXMEMORY`); the defaults are the old values, so the merge restarts neither db nor redis (same `docker compose config --hash`; `backend/tests/test_memory_headroom.py`) | `deploy/aws/docker-compose.aws.yml`; the steps are in `deploy/aws/README.md`, "Memory settings" | revert the PR (nothing changes while `.env.aws` has no such line) |
+| `PG_SHARED_BUFFERS=128MB` (proposed; **not applied yet**) | to be added to `.env.aws` by the owner and applied by recreating db alone, in the quiet gap (21:30 to 23:00 IST, no long job running); 10 to 20 s of 503s, and the jobs retry. Expected: about 128 MB more MemAvailable (estimate, from the measured "shared 267") | the server's `.env.aws` | delete the line and recreate db again |
+| glibc's mmap threshold for every Python process (`MALLOC_MMAP_THRESHOLD_=131072`, next to `MALLOC_ARENA_MAX=2`) | `deploy/start.sh` (website, site backend, migrations) and `deploy/jobs.sh` (supervisor and every job); a freed block of 128 KB or more goes back to the kernel at once. Synthetic burst, measured locally: 185 MB held after the free by default, 13 MB with it. Gain on the server not measured yet | the image; the website gets it at its normal zero-downtime deploy, the jobs at their next `deploy.sh jobs` | revert the PR |
+
 **18 Dec 2026, task #773** (FinLit AI plan C0, the filing feed after FinEdge: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |

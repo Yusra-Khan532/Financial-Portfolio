@@ -372,7 +372,7 @@ async def test_the_console_routes(app, anon, monkeypatch):  # noqa: F811
         assert (await c.put("/api/world/admin/sources/fed-h15", json={"enabled": False})).status_code in (401, 403)
     admin = await _mfa_admin(app, "world-console@example.com")
     v = (await admin.get("/api/world/admin/sources")).json()
-    assert v["counts"]["sources"] == len(SEED) and v["counts"]["byJob"] == JOB_GROUPS
+    assert v["counts"]["sources"] == sum(1 for s in SEED.values() if s["status"] != "retired") and v["counts"]["byJob"] == JOB_GROUPS
     assert all(g["byJob"] for g in v["groups"][:JOB_GROUPS])              # groups a job reads come first, by name (Part 4 adds news-*)
     rates_g = next(g for g in v["groups"] if g["group"] == "rates-us")
     assert [s["id"] for s in rates_g["sources"]] == ["fed-h15", "treasury-yield-curve"] and rates_g["sources"][0]["adapter"].startswith("Federal Reserve")
