@@ -80,6 +80,11 @@ runner, so one workflow run (200 minutes) writes about 10 to 15 reports. The 132
 On the runner and again on the server: the handle rule, then the whole deep report audit (`scripts/deep_report_audit.py`: the site's
 pre-publish checks, depth, every figure traced, live marks, bases and sums, the overlap, the aspect map) on the assembled report. A failing slot
 is held with its reasons; a doc publishes only when every section passes. The reasons go to the Console panel and, counted, to task #862.
+The server also builds the report's Quick view as the page does (`learn/quickview.py`, task #890) and holds the doc unless it reads in 8 to 12
+minutes (`store.quick_minutes`). Each slot's prose is split at its sentence breaks into paragraphs of at most 70 words (`handles.split_long`;
+the one-line answers stay whole), because the Quick view shows each section's opening paragraphs only. Measured on 21 Dec 2026 over the 70
+fact files with writer-shaped prose: one paragraph per slot read in about 23 minutes; split, 8 to 9 minutes at half the slots' words and 10
+at their most, none outside 8 to 12. A facts-only report reads in 5 to 7 minutes and is held for that too (it is held anyway).
 
 ### 5. Storage
 Versioned sections in the database (`doc_section` with its versions and `doc_section_archive`, plan A5 and C3, PR #1850), overlaying the repo
