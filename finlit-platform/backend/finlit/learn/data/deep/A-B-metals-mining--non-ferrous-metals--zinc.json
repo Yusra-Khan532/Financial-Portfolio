@@ -1,0 +1,555 @@
+{
+ "doc_id": "A-B-metals-mining--non-ferrous-metals--zinc",
+ "path": "/learn/sectors/metals-mining/non-ferrous-metals/zinc",
+ "title": "Zinc",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed zinc producer and the second company of the sub-industry earn, what their Jul–Sep 2026 results, India's zinc, lead and silver output, prices, silver, debt and valuations show, from FinLit data, the Indian Bureau of Mines' figures and filings.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-metals-mining--non-ferrous-metals--zinc.json",
+ "type": "full",
+ "questions": [
+  "Why did Hindustan Zinc's profit jump in Jul–Sep 2026?",
+  "How much of Hindustan Zinc's profit comes from silver?",
+  "How much zinc, lead and silver does India produce?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies in the Zinc sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,26,903</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Hindustan Zinc's Jul–Sep 2026 revenue rose 76.5% to ₹15,093 Cr and its net profit 142.1% to ₹6,412 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies in the sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,26,903</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> alone is <span class=\"lv\" data-lv=\"c:HINDZINC:share_of_value_pct:1\">99.9</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> the rest.</span></li><li><b>Results.</b> <span>Hindustan Zinc's revenue from operations rose 76.5% to ₹15,093 Cr in Jul–Sep 2026 on a year earlier and its net profit attributable to shareholders 142.1% to ₹6,412 Cr; its operating margin was 61.3%, against 52.0% a year earlier.</span></li><li><b>Output.</b> <span>Hindustan Zinc reported mined metal of 271 kt (+5%), refined metal of 264 kt (+7%) and silver of 173 tonnes (+20%) in Jul–Sep 2026, and a zinc cost of production of $703 a tonne before royalty (−29%).</span></li><li><b>Silver.</b> <span>Its silver sales rose 141% to ₹4,111 Cr in Jul–Sep 2026, and silver gave about 45% of its Apr–Sep 2026 profit, as its results of 19 Oct 2026 state.</span></li><li><b>India's output.</b> <span>India made 8,27,046 tonnes of zinc ingots in FY26 against 8,26,812 tonnes in FY25, and 1,96,830 tonnes of primary lead against 2,25,470 tonnes (Indian Bureau of Mines).</span></li><li><b>World prices.</b> <span>The London Metal Exchange (LME) zinc price averaged ₹3,33,574 a tonne in May 2026 against ₹2,95,848 in March 2026, and lead ₹1,90,389 against ₹1,74,481 (Indian Bureau of Mines).</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> moved <span class=\"lv\" data-lv=\"c:HINDZINC:return_1y:1s\">−5.5</span>% and <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> <span class=\"lv\" data-lv=\"c:513496:return_1y:1s\">+38.2</span>%; <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> trades at <span class=\"lv\" data-lv=\"c:HINDZINC:pe_ttm:1\">10.9</span>× its last four quarters' profit.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 232
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies in the Zinc sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,26,903</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Hindustan Zinc, which mines zinc-lead ore in Rajasthan and sells zinc, lead and silver, is <span class=\"lv\" data-lv=\"c:HINDZINC:share_of_value_pct:1\">99.9</span>% of that value.",
+   "body_html": "<p>The Zinc sub-industry is, in practice, one company. Hindustan Zinc mines zinc-lead ore in Rajasthan and smelts it into zinc, lead and silver, as FinLit's report of 11 Dec 2026 describes it; the company calls itself the world's largest integrated zinc producer. Vedanta owns a majority of it and the government a minority stake. Zinc is used mostly for galvanising, coating steel with zinc to stop it rusting; lead is linked to batteries; and silver comes out of the same ore with the lead, and now earns a large share of the company's profit. The second listed company in the sub-industry, Sizemasters Technology of Pune, describes itself in its own annual report for 2025-26 as a manufacturer of thread gauges, plain gauges, taper gauges, spline gauges and other measuring gauges. FinLit's classification table places it in the Zinc sub-industry; its own documents describe no zinc business.</p><p>The value chain runs from the ore in the ground to the steel mill. Lead and zinc ore is mined and concentrated at the mine into zinc concentrate and lead concentrate, which carry the silver; a smelter turns the concentrates into refined zinc ingots, lead and silver; and the metal is sold to galvanisers, steel makers, battery makers and traders at home and abroad. Rajasthan was the only state that produced lead and zinc ores and concentrates in FY26, and 10 mines, all in the private sector, reported lead and zinc ore, the Indian Bureau of Mines (IBM) reports. India mined 16,613 thousand tonnes of lead and zinc ore that year, 1.7% more than in FY25. Prices are set by the world market: zinc and lead off the LME price and silver off the London price, in dollars, which IBM converts into rupees each month.</p><p>This report is one part of FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals?view=full\">Non - Ferrous Metals deep report</a>, which covers zinc beside aluminium, copper and the other non-ferrous metals and gives the industry-wide picture; this report does not repeat it. The sub-industry's ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,26,903</span> Cr of value is the zinc part of that industry, and this report goes deeper on it: India's official output of zinc, lead and silver, the metals' prices, the role of silver, Hindustan Zinc's five quarters and five years, its balance sheet, dividends, valuation and owners. Its sibling <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals/aluminium?view=full\">Aluminium report</a> covers the aluminium producers.</p><p><b>Products and their weights.</b> Hindustan Zinc sells three metals from one ore. In Jul–Sep 2026 its revenue from operations was ₹15,093 Cr, of which silver sales were ₹4,111 Cr, up 141% on a year earlier, the company's results of 19 Oct 2026 state; the results carried in FinLit's sources do not split the rest between zinc and lead. By volume the same quarter brought 264 kt of refined metal and 173 tonnes of silver. Silver gave about 45% of Apr–Sep 2026 profit. Nationally, zinc concentrate was 12.7% of the value of India's mineral production in May 2026, at ₹2,546 Cr, and silver 7.4%, at ₹1,470 Cr, of ₹19,981 Cr, IBM's highlights show.</p><p><b>Size and concentration.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies in the sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,26,903</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> is worth ₹<span class=\"lv\" data-lv=\"c:HINDZINC:market_cap:0g\">2,26,688</span> Cr, <span class=\"lv\" data-lv=\"c:HINDZINC:share_of_value_pct:1\">99.9</span>% of the total, and <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> ₹<span class=\"lv\" data-lv=\"c:513496:market_cap:0g\">215</span> Cr, <span class=\"lv\" data-lv=\"c:513496:share_of_value_pct:1\">0.1</span>%. The largest five, here the whole group, hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value. By revenue the gap is as wide: Hindustan Zinc's FY26 revenue was ₹40,844 Cr and Sizemasters Technology's ₹36 Cr. Every sum, share and median in this report therefore moves with Hindustan Zinc, and a median of the pair is simply the midpoint between the two companies.</p><p><b>Listed and unlisted.</b> IBM's tables count national output, not companies. India made 8,27,046 tonnes of zinc ingots in FY26, 1,96,830 tonnes of primary lead and 7,58,863 kg of silver metal, a silver figure IBM notes includes production reported by Hindalco Industries, which recovers silver outside the zinc chain. The 10 lead and zinc ore mines were all in the private sector. No source this report may use names an unlisted zinc smelter or miner with published figures, so there is no unlisted company in this report, and the sums, shares and medians cover the listed companies only. The method says which sources were searched.</p><p><b>The operating environment.</b> Demand for zinc follows steel, its biggest user through galvanising: steel output in the core industries index rose 7.3% in October 2026, and finished steel used in India reached 99.4 Mt in Apr–Oct 2026, 7.5% more than a year earlier, the Ministry of Steel reported on 26 Nov 2026. Prices were higher: the LME zinc price averaged ₹3,33,574 a tonne in May 2026 against ₹2,95,848 in March. Costs moved the other way at Hindustan Zinc: its zinc cost of production fell 29% to $703 a tonne before royalty in Jul–Sep 2026. Wholesale prices were 12.29% higher in October 2026 than a year earlier. FinLit's Sector Pulse read the industry as \"losing steam\" in FinLit's report of 11 Dec 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">2</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table (NSE Indices)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,26,903</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Hindustan Zinc <span class=\"lv\" data-lv=\"c:HINDZINC:share_of_value_pct:1\">99.9</span>%</td></tr><tr><td>Hindustan Zinc revenue</td><td>₹15,093 Cr (+76.5%)</td><td>Jul–Sep 2026</td><td>On Jul–Sep 2025</td></tr><tr><td>Hindustan Zinc net profit attributable to shareholders</td><td>₹6,412 Cr (+142.1%)</td><td>Jul–Sep 2026</td><td>Consolidated, after minority interests</td></tr><tr><td>Zinc ingots made in India</td><td>8,27,046 tonnes</td><td>FY26</td><td>8,26,812 tonnes in FY25 (IBM)</td></tr><tr><td>Lead and zinc ore mined in India</td><td>16,613 thousand tonnes (+1.7%)</td><td>FY26</td><td>All from Rajasthan (IBM)</td></tr><tr><td>LME zinc price, in rupees</td><td>₹3,33,574 a tonne</td><td>May 2026</td><td>₹2,95,848 in March 2026 (IBM)</td></tr><tr><td>Steel output, core industries index</td><td>+7.3%</td><td>Oct 2026</td><td>Zinc's biggest use is galvanising steel</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 825
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India made 8,27,046 tonnes of zinc ingots in FY26 and 1,43,779 tonnes in Apr–May 2026, up from 1,33,475 tonnes a year earlier; finished steel used, zinc's main market through galvanising, rose 7.5% to 99.4 Mt in Apr–Oct 2026.",
+   "body_html": "<p>Zinc demand comes mostly from steel. Galvanising, coating steel with a layer of zinc to stop rust, is the largest use of the metal, as FinLit's report of 11 Dec 2026 notes, so the steel used in construction, roads, power lines and vehicles drives how much zinc India needs. Steel output in the core industries index rose 7.3% in October 2026 (Office of the Economic Adviser), and finished steel used in India reached 99.4 Mt in Apr–Oct 2026, up 7.5%, the Ministry of Steel reported on 26 Nov 2026. The same report links lead to batteries. No official source FinLit holds splits India's use of zinc, lead or silver by end market in figures, so the segments are described in words and the national output figures stand for the market's size.</p><p><b>Metal output.</b> India made 8,27,046 tonnes of zinc ingots in FY26 against 8,26,812 tonnes in FY25, IBM's monthly statistics show; 79,594 tonnes came in March 2026 alone. Primary lead fell to 1,96,830 tonnes from 2,25,470 tonnes. Silver metal rose to 7,58,863 kg from 7,55,045 kg, a figure that includes the silver Hindalco Industries reports. In the new year zinc ingot output was 1,43,779 tonnes in Apr–May 2026 against 1,33,475 tonnes a year earlier, 72,207 tonnes of it in May; primary lead was 29,894 tonnes against 31,085 tonnes; and silver metal 1,74,239 kg against 1,21,932 kg. IBM's metal figures come from the individual producing units.</p><p><b>Mine output.</b> Before the smelter comes the mine. India produced 18,07,163 tonnes of zinc concentrate in FY26 against 17,21,521 tonnes in FY25, an increase of 5.0%, and 3,56,044 tonnes of lead concentrate against 3,92,551 tonnes, a fall of 9.3%. Silver recovered at the mines was 6,32,620 kg against 6,64,507 kg. Lead and zinc ore reached 1,66,13,448 tonnes against 1,63,32,170 tonnes. In Apr–May 2026 zinc concentrate was 2,89,070 tonnes against 2,83,860 tonnes, lead concentrate 55,115 tonnes against 53,906 tonnes, and mine silver 93,461 kg against 99,736 kg.</p><p><b>The value of the output.</b> The value of India's mineral production, leaving out atomic, fuel and minor minerals, was ₹1,88,927 Cr in FY26, 26.2% more than in FY25, and IBM names zinc concentrate, silver and lead concentrate among the minerals whose value rose. In May 2026 zinc concentrate was 12.7% of the month's value of ₹19,981 Cr and silver 7.4%; Rajasthan, the only state producing lead and zinc, gave 24.9% of the month's value.</p><p><b>Hindustan Zinc's volumes, on its own basis.</b> The company reported mined metal of 271 kt in Jul–Sep 2026 (+5%), refined metal of 264 kt (+7%), a record, and silver of 173 tonnes (+20%); its refined metal for Apr–Sep 2026 was a record 524 kt. These are the company's own measures and periods, so they are set beside IBM's national figures rather than divided by them.</p><p><b>Trade.</b> India exported 2,44,655 tonnes of zinc and alloys, scrap included, in FY25 (provisional), against 2,63,413 tonnes in FY24 and 3,54,217 tonnes in FY23, IBM's tables from DGCIS, Kolkata, show. Lead and alloy exports rose over the same years, from 2,02,248 tonnes to 3,42,724 tonnes and 4,25,632 tonnes, and silver exports reached 714 tonnes in FY25 against 132 tonnes in FY24 and 130 tonnes in FY23. The import table in the same issue does not read cleanly row by row, so this report gives no import figure, and how much imported zinc competes with Indian metal is not measured here.</p><p><b>Capacity.</b> FinLit's sources give no smelting or mining capacity for Hindustan Zinc, and the KPI registry that will read it from the company's filings does not cover Zinc yet. Output against last year's output is the measure this report can give.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Output, value and trade, India</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Period</th><th class=\"kd-r\">Earlier</th><th>Source</th></tr></thead><tbody><tr><td>Zinc ingots</td><td class=\"kd-r\">8,27,046 tonnes</td><td>FY26</td><td class=\"kd-r\">8,26,812 tonnes (FY25)</td><td>IBM</td></tr><tr><td>Zinc ingots</td><td class=\"kd-r\">1,43,779 tonnes</td><td>Apr–May 2026</td><td class=\"kd-r\">1,33,475 tonnes (Apr–May 2025)</td><td>IBM</td></tr><tr><td>Primary lead</td><td class=\"kd-r\">1,96,830 tonnes</td><td>FY26</td><td class=\"kd-r\">2,25,470 tonnes (FY25)</td><td>IBM</td></tr><tr><td>Silver metal (includes Hindalco's)</td><td class=\"kd-r\">7,58,863 kg</td><td>FY26</td><td class=\"kd-r\">7,55,045 kg (FY25)</td><td>IBM</td></tr><tr><td>Zinc concentrate</td><td class=\"kd-r\">18,07,163 tonnes</td><td>FY26</td><td class=\"kd-r\">17,21,521 tonnes (FY25)</td><td>IBM</td></tr><tr><td>Lead concentrate</td><td class=\"kd-r\">3,56,044 tonnes</td><td>FY26</td><td class=\"kd-r\">3,92,551 tonnes (FY25)</td><td>IBM</td></tr><tr><td>Zinc and alloys exported</td><td class=\"kd-r\">2,44,655 tonnes</td><td>FY25 (provisional)</td><td class=\"kd-r\">2,63,413 tonnes (FY24)</td><td>IBM, from DGCIS</td></tr><tr><td>Finished steel used</td><td class=\"kd-r\">99.4 Mt (+7.5%)</td><td>Apr–Oct 2026</td><td class=\"kd-r\">On Apr–Oct 2025</td><td>Ministry of Steel</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 601
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Zinc turned ₹15,093 Cr of Jul–Sep 2026 revenue into ₹9,248 Cr of operating profit, a 61.3% margin, and ₹6,412 Cr of net profit attributable to shareholders; silver sales were ₹4,111 Cr of that revenue.",
+   "body_html": "<p>A zinc miner earns the gap between the world price of its metals and its own cost of producing them. FinLit's report of 11 Dec 2026 sets out the parts. <b>Metal prices</b>: zinc, lead and silver are priced off world prices in dollars. <b>Costs</b>: mining, concentrating and smelting cost a set amount per tonne, quoted by Hindustan Zinc before the royalty paid to the government. <b>Silver</b>: it comes out of the same ore, so more silver in the ore and more silver recovered add to revenue from the same mining. <b>The rupee</b>: a weaker rupee raises rupee revenue, since prices are set in dollars. A miner that owns its ore keeps the whole gap; a smelter that bought its concentrate would share it with the miner.</p><p><b>A worked example: Hindustan Zinc, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹15,093 Cr, 76.5% more than the ₹8,549 Cr of Jul–Sep 2025 and 9.8% more than in Apr–Jun 2026. After mining, smelting, power, staff and other operating costs it kept ₹9,248 Cr as operating profit (EBITDA, before interest, depreciation, other income and tax), an operating margin of 61.3% against 52.0% a year earlier. Other income (interest on cash, dividends and gains) added ₹374 Cr, so total income was ₹15,467 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹6,412 Cr, up 142.1% from ₹2,649 Cr, matching the ₹6,412 Cr (+142%) of its own results. The company's own EBITDA was ₹9,285 Cr (+108%), a 62% margin; FinLit's operating profit of ₹9,248 Cr is a little lower, and the data does not say why the two differ.</p><p><b>Where the gain came from, as reported.</b> The results of 19 Oct 2026 named record output, higher silver sales and lower costs. Refined metal rose 7% to 264 kt and silver 20% to 173 tonnes, while the zinc cost of production fell 29% to $703 a tonne before royalty. Silver sales more than doubled, up 141% to ₹4,111 Cr, and silver gave about 45% of Apr–Sep 2026 profit. Volumes grew by 5% to 20% while revenue rose 76.5%; FinLit's sources do not give the company's price per tonne, so the part of the rise that came from prices is not measured here.</p><p><b>A year's profit.</b> Over the four quarters to Jul–Sep 2026, Oct–Dec 2025 to Jul–Sep 2026, Hindustan Zinc's net profit attributable to shareholders was ₹20,830 Cr, against ₹13,832 Cr for FY26 and ₹10,353 Cr for FY25. Its quarterly profit rose in each of FinLit's five quarters: ₹2,649 Cr, ₹3,916 Cr, ₹5,033 Cr, ₹5,469 Cr and ₹6,412 Cr.</p><p><b>Sizemasters Technology's model is different.</b> It makes measuring gauges, its own annual report states, so its revenue comes from engineering products, not metal. In Jul–Sep 2026 its revenue was ₹12.8 Cr, operating profit ₹0.7 Cr, a 5.6% margin, and net profit ₹0.1 Cr. Its numbers are too small to move any sum in this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Net profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a></td><td class=\"kd-r\">15,093</td><td class=\"kd-r\">9,248</td><td class=\"kd-r\">61.3%</td><td class=\"kd-r\">374</td><td class=\"kd-r\">15,467</td><td class=\"kd-r\">6,412</td><td class=\"kd-r\"><span class=\"kd-up\">+142.1%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a></td><td class=\"kd-r\">12.8</td><td class=\"kd-r\">0.7</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">12.8</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\"><span class=\"kd-dn\">−93.2%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Hindustan Zinc's quarter, company figures, Jul–Sep 2026</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change on a year earlier</th><th>Note</th></tr></thead><tbody><tr><td>Revenue</td><td class=\"kd-r\">₹15,093 Cr</td><td class=\"kd-r\">+77%</td><td>Record quarter</td></tr><tr><td>EBITDA (company's own)</td><td class=\"kd-r\">₹9,285 Cr</td><td class=\"kd-r\">+108%</td><td>62% margin</td></tr><tr><td>Profit</td><td class=\"kd-r\">₹6,412 Cr</td><td class=\"kd-r\">+142%</td><td>Record</td></tr><tr><td>Mined metal</td><td class=\"kd-r\">271 kt</td><td class=\"kd-r\">+5%</td><td>Ore to concentrate</td></tr><tr><td>Refined metal</td><td class=\"kd-r\">264 kt</td><td class=\"kd-r\">+7%</td><td>Record</td></tr><tr><td>Silver</td><td class=\"kd-r\">173 tonnes</td><td class=\"kd-r\">+20%</td><td>Silver sales ₹4,111 Cr, +141%</td></tr><tr><td>Zinc cost of production</td><td class=\"kd-r\">$703 a tonne</td><td class=\"kd-r\">−29%</td><td>Before royalty</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 488
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the sub-industry's listed companies earned ₹15,106 Cr of revenue, up 76.4% on a year earlier and 9.8% on Apr–Jun; net profit rose 141.9% to ₹6,412 Cr, grew at Hindustan Zinc and fell at Sizemasters Technology.",
+   "body_html": "<p><b>The sums.</b> FinLit's results data holds five quarters for both listed companies of the sub-industry, in FinLit's data of 21 Dec 2026. Together they reported revenue of ₹15,106 Cr in Jul–Sep 2026, 76.4% more than the ₹8,562 Cr of Jul–Sep 2025 and 9.8% more than the ₹13,756 Cr of Apr–Jun 2026. Their net profit attributable to shareholders was ₹6,412 Cr, up 141.9% on a year earlier and 17.2% on the quarter before. The combined operating margin was 61.2%, against 51.9% a year earlier and 58.5% in Apr–Jun 2026. Hindustan Zinc earned ₹15,093 Cr of the revenue, so the sums are, to the first decimal of a percentage, its own figures; Sizemasters Technology added ₹12.8 Cr of revenue and ₹0.1 Cr of profit.</p><p><b>Who grew and who fell.</b> Net profit grew at one of the two, Hindustan Zinc, by 142.1%, and fell at the other, Sizemasters Technology, by 93.2%, from ₹1.5 Cr to ₹0.1 Cr; neither made a loss. Revenue rose 76.5% at Hindustan Zinc and 0.2% at Sizemasters Technology, whose revenue also rose 45.1% on Apr–Jun 2026. Hindustan Zinc's operating profit rose from ₹4,445 Cr to ₹9,248 Cr, while Sizemasters Technology's fell from ₹1.9 Cr to ₹0.7 Cr and its operating margin from 14.9% to 5.6%.</p><p><b>What explains the spread.</b> Hindustan Zinc's results of 19 Oct 2026 named record output, higher silver sales and lower costs: refined metal up 7% to 264 kt, silver up 20% to 173 tonnes, silver sales up 141% to ₹4,111 Cr and the zinc cost of production down 29% to $703 a tonne before royalty. Sizemasters Technology's statements on the quarter are not in FinLit's sources, so its fall is reported without a reason.</p><p><b>Seasonality.</b> In FinLit's five quarters Hindustan Zinc's revenue rose every quarter: ₹8,549 Cr in Jul–Sep 2025, ₹10,980 Cr, ₹13,544 Cr, ₹13,747 Cr and ₹15,093 Cr in Jul–Sep 2026; so did its net profit, from ₹2,649 Cr to ₹6,412 Cr. Sizemasters Technology's revenue was lowest in Oct–Dec 2025, at ₹7.3 Cr, and highest in the two Jul–Sep quarters, at ₹12.7 Cr and ₹12.8 Cr. Five quarters show one year's pattern only, and FinLit's data does not say whether it repeats from year to year.</p><p><b>In management's words.</b> Hindustan Zinc reported on 19 Oct 2026 record quarterly revenue of ₹15,093 Cr (+77%), EBITDA of ₹9,285 Cr (+108%), its highest ever, at a 62% margin, and profit of ₹6,412 Cr (+142%). It gave mined metal of 271 kt (+5%), refined metal of 264 kt (+7%) and silver of 173 tonnes (+20%), and said its refined metal for Apr–Sep 2026 was a record 524 kt. FinLit reports these statements and makes no forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The latest quarter by company, Jul–Sep 2026 against Jul–Sep 2025</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Op. margin a year earlier</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Net profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a></td><td class=\"kd-r\">15,093</td><td class=\"kd-r\"><span class=\"kd-up\">+76.5%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+9.8%</span></td><td class=\"kd-r\">61.3%</td><td class=\"kd-r\">52.0%</td><td class=\"kd-r\">6,412</td><td class=\"kd-r\"><span class=\"kd-up\">+142.1%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a></td><td class=\"kd-r\">12.8</td><td class=\"kd-r\"><span class=\"kd-up\">+0.2%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+45.1%</span></td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\"><span class=\"kd-dn\">−93.2%</span></td></tr><tr><td><b>Total, both companies</b></td><td class=\"kd-r\"><b>15,106</b></td><td class=\"kd-r\"><span class=\"kd-up\">+76.4%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+9.8%</span></td><td class=\"kd-r\">61.2%</td><td class=\"kd-r\">51.9%</td><td class=\"kd-r\"><b>6,412</b></td><td class=\"kd-r\"><span class=\"kd-up\">+141.9%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 438
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> is worth ₹<span class=\"lv\" data-lv=\"c:HINDZINC:market_cap:0g\">2,26,688</span> Cr and <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> ₹<span class=\"lv\" data-lv=\"c:513496:market_cap:0g\">215</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Hindustan Zinc's ROE of 69.5% and ROCE of 77.2% are the higher of the two.",
+   "body_html": "<p>The peer table sets both listed companies side by side. Market values, shares of the sub-industry's value, P/E, P/B and one-year returns are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; ROE, ROCE, the operating margin and five-year sales growth are FinLit's trailing figures. The P/E is the market value over the last four quarters' profit attributable to shareholders.</p><p><b>The leader.</b> <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> earns an ROE (return on equity, profit over shareholders' funds) of 69.5% and an ROCE of 77.2%, with a trailing operating margin of 52.1% and debt of 0.21× its equity. Its five-year sales growth is 8.5% a year and its five-year profit growth 9.5% a year. <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a>, a gauge maker, earns an ROE of 14.3% and an ROCE of 17.6% on a trailing operating margin of 11.5%; its sales grew 68.1% a year and its profit 55.9% a year on FinLit's figures, from a small base. The median ROE of the pair is 41.9% and the median ROCE 47.4%, midpoints between two very different companies.</p><p><b>Who gained share.</b> Hindustan Zinc's revenue grew from ₹29,440 Cr in FY22 to ₹40,844 Cr in FY26, 8.5% a year over four years, with a dip to ₹28,932 Cr in FY24. Sizemasters Technology's grew from ₹13 Cr in FY24 to ₹17 Cr in FY25 and ₹36 Cr in FY26, so its tiny share of the pair's revenue rose. In Jul–Sep 2026 Hindustan Zinc's revenue grew 76.5% against Sizemasters Technology's 0.2%, and the larger company's share rose again.</p><p><b>Beside the national figures.</b> No market share is given here: Hindustan Zinc reports its output in kilotonnes of mined and refined metal and tonnes of silver for its own quarters, while IBM reports India's output by financial year and month in tonnes and kilograms, so the two are set side by side without dividing one by the other. In FY26 India made 8,27,046 tonnes of zinc ingots and produced 18,07,163 tonnes of zinc concentrate; in Jul–Sep 2026 Hindustan Zinc refined 264 kt of metal.</p><p><b>Unlisted players.</b> None of note with figures in a source this report may use. IBM's figures show that 10 private sector mines reported lead and zinc ore in FY26, all in Rajasthan, but its tables do not name their owners; no unlisted zinc smelter or miner's annual report or rating rationale was found on the sources open to this report, so no unlisted company is profiled, and none is in any sum.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Both listed zinc companies, prices of 21 Dec 2026 (market value ₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin (trailing)</th><th class=\"kd-r\">Sales growth, 5 years</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:HINDZINC:market_cap:0g\">2,26,688</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:share_of_value_pct:1\">99.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:pe_ttm:1\">10.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:pb:2\">7.57</span>×</td><td class=\"kd-r\">69.5%</td><td class=\"kd-r\">77.2%</td><td class=\"kd-r\">52.1%</td><td class=\"kd-r\">8.5%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:HINDZINC:return_1y:1s\">−5.5</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:513496:market_cap:0g\">215</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:pe_ttm:1\">77.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:pb:2\">11.55</span>×</td><td class=\"kd-r\">14.3%</td><td class=\"kd-r\">17.6%</td><td class=\"kd-r\">11.5%</td><td class=\"kd-r\">68.1%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:513496:return_1y:1s\">+38.2</span>%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Hindustan Zinc's own figures beside India's, as each source measures them</caption><thead><tr><th>Measure</th><th>Hindustan Zinc</th><th>Period</th><th>India</th><th>Period</th></tr></thead><tbody><tr><td>Refined zinc and lead metal</td><td>264 kt (+7%)</td><td>Jul–Sep 2026</td><td>Zinc ingots 8,27,046 tonnes; primary lead 1,96,830 tonnes</td><td>FY26</td></tr><tr><td>Mined metal and concentrate</td><td>271 kt (+5%)</td><td>Jul–Sep 2026</td><td>Zinc concentrate 18,07,163 tonnes; lead concentrate 3,56,044 tonnes</td><td>FY26</td></tr><tr><td>Silver</td><td>173 tonnes (+20%)</td><td>Jul–Sep 2026</td><td>7,58,863 kg of silver metal, Hindalco's included</td><td>FY26</td></tr><tr><td>Refined metal, half year</td><td>524 kt (record)</td><td>Apr–Sep 2026</td><td>Zinc ingots 1,43,779 tonnes</td><td>Apr–May 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 400
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Zinc's operating margin widened in every one of FinLit's five quarters, from 52.0% in Jul–Sep 2025 to 61.3% in Jul–Sep 2026; its yearly margin was 55.1% in FY22, 47.2% in FY24 and 54.0% in FY26.",
+   "body_html": "<p><b>Five quarters.</b> The operating margin, operating profit as a share of revenue, tells how much of each rupee of sales a company keeps before interest, depreciation and tax. Hindustan Zinc's rose every quarter: 52.0% in Jul–Sep 2025, 55.1%, 56.9%, 58.6% and 61.3% in Jul–Sep 2026. Its operating profit more than doubled over the same quarters, from ₹4,445 Cr to ₹9,248 Cr, and its net profit attributable to shareholders went from ₹2,649 Cr to ₹6,412 Cr. Sizemasters Technology's margin moved between 13.2% and 16.3% for four quarters and fell to 5.6% in Jul–Sep 2026. The pair's combined margin followed Hindustan Zinc's: 51.9%, 55.1%, 56.9%, 58.5% and 61.2%.</p><p><b>Who widened and who narrowed, as reported.</b> Hindustan Zinc's operating profit rose 108.1% against revenue up 76.5%, so its margin widened, and its results named record output, higher silver sales and a zinc cost of production 29% lower at $703 a tonne before royalty. Sizemasters Technology's operating profit fell while its revenue was flat on a year earlier, and its statements on why are not in FinLit's sources, so this report gives no reason.</p><p><b>Five years.</b> Hindustan Zinc's yearly operating margin was 55.1% in FY22, 50.1% in FY23, 47.2% in FY24, 51.0% in FY25 and 54.0% in FY26. Its revenue went from ₹29,440 Cr to ₹33,272 Cr, ₹28,932 Cr, ₹34,083 Cr and ₹40,844 Cr, and its net profit from ₹9,629 Cr to ₹10,511 Cr, ₹7,759 Cr, ₹10,353 Cr and ₹13,832 Cr. FY24 was the low year on all three measures. Its net margin, net profit over revenue, was 33.9% in FY26. Sizemasters Technology's yearly margin was 16.6% in FY24, 16.5% in FY25 and 15.5% in FY26.</p><p><b>Input costs and pricing power.</b> A zinc miner's main costs are mining and smelting, power and coal, and the royalty paid to the state, FinLit's report of 11 Dec 2026 lists. Hindustan Zinc's zinc cost of production, quoted before royalty, fell 29% to $703 a tonne in Jul–Sep 2026. Wholesale prices, the official measure of input costs, were 12.29% higher in October 2026 than a year earlier. The company does not set its price: zinc and lead follow the LME, which IBM converted at ₹2,95,848 and ₹1,74,481 a tonne in March 2026 and ₹3,33,574 and ₹1,90,389 in May 2026, and silver the London price, ₹2,34,051 a kg in March 2026. History shows how far the margin moves with the price and cost: from 55.1% in FY22 to 47.2% in FY24, and back to 61.3% in Jul–Sep 2026. Even its lowest yearly margin in FinLit's five years, 47.2%, was far above Sizemasters Technology's yearly margins of 15.5% to 16.6%.</p><p><b>What keeps new players out.</b> Zinc and lead start in the ground, and the ground is scarce. Rajasthan was the only state that produced lead and zinc ores and concentrates in FY26, and only 10 mines reported lead and zinc ore that year, all in the private sector, IBM reports. A new producer needs a mining lease, granted under the mines and minerals law and, for new blocks, sold by auction under the Minerals (Auction) Rules (2015); environment clearances for its mines and smelters from the Ministry of Environment; and the capital to build a smelter. The size of the incumbent shows in the figures: Hindustan Zinc refined 264 kt of metal in one quarter, and the second listed company of the sub-industry makes gauges.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin over five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a></td><td class=\"kd-r\">52.0%</td><td class=\"kd-r\">55.1%</td><td class=\"kd-r\">56.9%</td><td class=\"kd-r\">58.6%</td><td class=\"kd-r\">61.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a></td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">16.3%</td><td class=\"kd-r\">13.2%</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">5.6%</td></tr><tr><td><b>Both companies combined</b></td><td class=\"kd-r\">51.9%</td><td class=\"kd-r\">55.1%</td><td class=\"kd-r\">56.9%</td><td class=\"kd-r\">58.5%</td><td class=\"kd-r\">61.2%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Net profit attributable to shareholders over five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a></td><td class=\"kd-r\">2,649</td><td class=\"kd-r\">3,916</td><td class=\"kd-r\">5,033</td><td class=\"kd-r\">5,469</td><td class=\"kd-r\">6,412</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a></td><td class=\"kd-r\">1.5</td><td class=\"kd-r\">1.0</td><td class=\"kd-r\">0.9</td><td class=\"kd-r\">0.8</td><td class=\"kd-r\">0.1</td></tr><tr><td><b>Both companies combined</b></td><td class=\"kd-r\">2,650</td><td class=\"kd-r\">3,917</td><td class=\"kd-r\">5,034</td><td class=\"kd-r\">5,470</td><td class=\"kd-r\">6,412</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Hindustan Zinc over five years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">29,440</td><td class=\"kd-r\">16,225</td><td class=\"kd-r\">55.1%</td><td class=\"kd-r\">9,629</td></tr><tr><td>FY23</td><td class=\"kd-r\">33,272</td><td class=\"kd-r\">16,680</td><td class=\"kd-r\">50.1%</td><td class=\"kd-r\">10,511</td></tr><tr><td>FY24</td><td class=\"kd-r\">28,932</td><td class=\"kd-r\">13,656</td><td class=\"kd-r\">47.2%</td><td class=\"kd-r\">7,759</td></tr><tr><td>FY25</td><td class=\"kd-r\">34,083</td><td class=\"kd-r\">17,388</td><td class=\"kd-r\">51.0%</td><td class=\"kd-r\">10,353</td></tr><tr><td>FY26</td><td class=\"kd-r\">40,844</td><td class=\"kd-r\">22,064</td><td class=\"kd-r\">54.0%</td><td class=\"kd-r\">13,832</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 555
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Zinc owes 0.21× its equity and earns an ROCE of 77.2%; Sizemasters Technology owes 0.28× and earns 17.6%; Hindustan Zinc's EV/EBITDA was 7.2× in FinLit's figures of 10 Dec 2026.",
+   "body_html": "<p><b>Debt.</b> Mines and smelters are built with borrowed money as well as shareholders'. Debt to equity, what a company owes for each rupee of its shareholders' funds, is 0.21× at Hindustan Zinc and 0.28× at Sizemasters Technology, and the median of the pair is 0.2×. Hindustan Zinc's EV/EBITDA, the value of the whole business, debt included, over a year's operating profit, was 7.2× in FinLit's figures of 10 Dec 2026. FinLit's sources for this report do not give its net debt, so whether its cash exceeds its borrowings is not shown here.</p><p><b>Returns on the capital.</b> Return on capital employed (ROCE, operating profit before interest over the capital a company uses) shows how much its mines, smelters and stocks earn on all the money in them. Hindustan Zinc's ROCE is 77.2% and its ROE 69.5%; Sizemasters Technology's 17.6% and 14.3%. FinLit's data gives the ratios, not their parts. Hindustan Zinc's share price is <span class=\"lv\" data-lv=\"c:HINDZINC:pb:2\">7.57</span>× its book value per share and Sizemasters Technology's <span class=\"lv\" data-lv=\"c:513496:pb:2\">11.55</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</p><p><b>Quality of the profit.</b> Other income, mostly interest on cash, dividends and gains, was ₹374 Cr of Hindustan Zinc's ₹15,467 Cr of total income in Jul–Sep 2026, against ₹238 Cr a year earlier; its operating profit of ₹9,248 Cr came from its main business. FinLit's results data does not yet hold the companies' cash-flow statements, so how much of the profit turned into cash, and how much was spent on mines and smelters, is not measured here.</p><p><b>The industry's KPIs.</b> Metal companies are judged by their production, their sales volume, their operating profit per tonne (EBITDA per tonne) and their realisation, the price they get per tonne; for a zinc miner FinLit's report of 11 Dec 2026 adds the cost of production, silver output and mined metal. FinLit's KPI registry does not read these from the companies' filings for this sub-industry yet. Where Hindustan Zinc's own statement, carried in FinLit's report of 11 Dec 2026, or IBM gives a figure, as Hindustan Zinc's refined metal of 264 kt in Jul–Sep 2026, the table gives it with its period and basis. Sizemasters Technology makes gauges, so the metal KPIs do not describe its business.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">EV/EBITDA (10 Dec 2026)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a></td><td class=\"kd-r\">0.21×</td><td class=\"kd-r\">77.2%</td><td class=\"kd-r\">69.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:pb:2\">7.57</span>×</td><td class=\"kd-r\">7.2×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a></td><td class=\"kd-r\">0.28×</td><td class=\"kd-r\">17.6%</td><td class=\"kd-r\">14.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:pb:2\">11.55</span>×</td><td class=\"kd-r\">–</td></tr><tr><td><b>Median, both companies</b></td><td class=\"kd-r\">0.2×</td><td class=\"kd-r\">47.4%</td><td class=\"kd-r\">41.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">9.6</span>×</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Production</td><td>Tonnes of metal mined and refined</td><td>Hindustan Zinc: mined metal 271 kt, refined metal 264 kt, silver 173 tonnes (Jul–Sep 2026, its own figures). India: zinc ingots 8,27,046 tonnes in FY26 (IBM). Sizemasters Technology: Not read yet: FinLit's KPI registry does not cover Zinc yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Sales volume</td><td>Tonnes sold</td><td>Not read yet: FinLit's KPI registry does not cover Zinc yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>EBITDA per tonne</td><td>Operating profit for each tonne sold</td><td>Not read yet: FinLit's KPI registry does not cover Zinc yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Realisation</td><td>The price received per tonne</td><td>LME zinc in rupees: ₹3,33,574 a tonne in May 2026 (IBM), the reference price, not a company's realisation. Each company: Not read yet: FinLit's KPI registry does not cover Zinc yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Cost of production</td><td>What it costs to produce a tonne of zinc</td><td>Hindustan Zinc: $703 a tonne before royalty, −29% (Jul–Sep 2026, its own figure). Sizemasters Technology: Not read yet: FinLit's KPI registry does not cover Zinc yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Silver output and sales</td><td>The by-product's volume and value</td><td>Hindustan Zinc: 173 tonnes (+20%), sales ₹4,111 Cr (+141%), about 45% of Apr–Sep 2026 profit (its own figures). Sizemasters Technology: Not read yet: FinLit's KPI registry does not cover Zinc yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 363
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive the sub-industry: the LME zinc price (₹3,33,574 a tonne in May 2026), silver (Hindustan Zinc's sales +141% to ₹4,111 Cr), output and cost (refined metal +7%, cost −29%) and steel demand (finished steel used +7.5%).",
+   "body_html": "<p>Each driver below is shown with the evidence FinLit holds: official figures with their dates and the companies' own statements. None is a forecast; the dates when each will next show are in What to watch next.</p><h3>The world prices of zinc and lead</h3><p>Hindustan Zinc prices its zinc and lead off the London Metal Exchange, so its revenue per tonne moves with the LME. IBM's figures put the LME zinc price at ₹2,95,848 a tonne in March 2026 and ₹3,33,574 in May 2026, and lead at ₹1,74,481 and ₹1,90,389. The company's revenue rose 76.5% in Jul–Sep 2026 on volumes up 5% to 20%. The price works both ways, and the history shows it: in FY24 Hindustan Zinc's revenue fell to ₹28,932 Cr from ₹33,272 Cr, its operating margin to 47.2% from 50.1% and its net profit to ₹7,759 Cr from ₹10,511 Cr, before all three recovered in FY25 and FY26. FinLit's data does not split that year's fall between prices and volumes.</p><h3>Silver, the by-product</h3><p>Lead-zinc ore carries silver, and Hindustan Zinc sells it alongside zinc and lead. Its silver output rose 20% to 173 tonnes in Jul–Sep 2026, its silver sales rose 141% to ₹4,111 Cr, and silver gave about 45% of its Apr–Sep 2026 profit, its results of 19 Oct 2026 state. The London silver price, as IBM converts it, was ₹2,34,051 a kg in March 2026. Nationally, silver was 7.4% of the value of India's mineral production in May 2026, at ₹1,470 Cr, and India's silver metal output reached 1,74,239 kg in Apr–May 2026 against 1,21,932 kg a year earlier, a figure that includes Hindalco Industries' silver.</p><h3>Output and the cost of production</h3><p>More tonnes from the same mines and smelters, at a lower cost per tonne, widen the margin. Hindustan Zinc reported mined metal of 271 kt (+5%) and record refined metal of 264 kt (+7%) in Jul–Sep 2026, and a record 524 kt for Apr–Sep 2026; its zinc cost of production fell 29% to $703 a tonne before royalty. Nationally, zinc concentrate output rose 5.0% to 18,07,163 tonnes in FY26, while lead concentrate fell 9.3% to 3,56,044 tonnes; lead and zinc ore rose 1.7% to 16,613 thousand tonnes. The technology of the business shows in these figures: the gain FinLit's sources record is in recovering more metal and more silver from the ore and in a lower cost per tonne, not in a new product.</p><h3>Steel and galvanising at home</h3><p>Galvanising steel is zinc's largest use, so steel output sets much of the demand. Steel output in the core industries index rose 7.3% in October 2026 (Office of the Economic Adviser), and finished steel used in India reached 99.4 Mt in Apr–Oct 2026, up 7.5% (Ministry of Steel, 26 Nov 2026). Capital goods output rose 22.5% in October 2026 (MoSPI). Abroad, exports of zinc and alloys fell to 2,44,655 tonnes in FY25 from 2,63,413 tonnes in FY24, while lead exports rose to 4,25,632 tonnes from 3,42,724 tonnes, IBM's tables show. FinLit holds no official series of India's zinc use, so how much of the output went to galvanising is not measured here.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 518
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Zinc and lead mining runs under the Mines and Minerals (Development and Regulation) Act (1957), the Minerals (Auction) Rules (2015) and the Mineral Conservation and Development Rules (2017); IBM publishes LME zinc and lead prices in rupees (₹3,33,574 a tonne for zinc, May 2026).",
+   "body_html": "<p>A zinc miner depends on rules for its ore more than on rules for its metal. Mining leases and royalty are set under the mines and minerals law, administered by the Ministry of Mines, FinLit's report of 11 Dec 2026 notes. IBM's Monthly Statistics of Mineral Production explains the framework it reports under: the list of minerals follows the second schedule of the Mines and Minerals (Development and Regulation) Act (1957), with minerals and metals added in line with the Minerals (Auction) Rules (2015), and mine owners file monthly returns of output and sale prices under rule 45(5)(b) of the Mineral Conservation and Development Rules (MCDR) of 2017 through IBM's online portal since April 2022. IBM's metal figures come from the individual producing units.</p><p>Royalty, the payment a mine owner makes to the state for each tonne mined, is linked to prices. Following the recommendations of the Study Group on revision of royalty rates, IBM publishes each month the state-wise average value of minerals for ad valorem royalty and the LME prices of nine metals, zinc and lead among them, and London prices of four precious metals, silver among them: ₹2,95,848 a tonne for zinc and ₹1,74,481 for lead in March 2026, ₹3,33,574 and ₹1,90,389 in May 2026, and ₹2,34,051 a kg for silver in March 2026. Hindustan Zinc quotes its cost of production before royalty, $703 a tonne in Jul–Sep 2026, so royalty is a cost on top of that figure.</p><p>Two more sets of rules touch the sub-industry. Mines and smelters need environment clearances from the Ministry of Environment. And the government is itself an owner: it holds a minority stake in Hindustan Zinc, managed by the Department of Investment and Public Asset Management (DIPAM), while Vedanta owns a majority; promoters held 60.71% at 30 Sep 2026. The duties and GST rates that apply to zinc, lead and silver are not in FinLit's sources for this report, and no central scheme for zinc is named in them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>What it does</th><th>Who it affects</th></tr></thead><tbody><tr><td>Mines and Minerals (Development and Regulation) Act</td><td>1957</td><td>Lists the minerals (second schedule) and how mining rights are granted</td><td>Hindustan Zinc and every lead-zinc miner</td></tr><tr><td>Minerals (Auction) Rules</td><td>2015</td><td>Mining leases for new blocks sold by auction</td><td>Any company seeking new lead-zinc blocks</td></tr><tr><td>Mineral Conservation and Development Rules (MCDR)</td><td>2017; online returns from April 2022</td><td>Mines file monthly output and sale-price returns with IBM</td><td>The 10 lead-zinc ore mines (FY26)</td></tr><tr><td>LME and London prices for royalty (IBM)</td><td>Monthly; zinc ₹3,33,574 a tonne in May 2026</td><td>The price basis of royalty linked to world prices</td><td>Miners and the state of Rajasthan</td></tr><tr><td>Environment clearances (Ministry of Environment)</td><td>For each mine and smelter</td><td>Permission to mine and smelt</td><td>Hindustan Zinc</td></tr><tr><td>Government's minority stake (DIPAM)</td><td>Shareholding at 30 Sep 2026</td><td>The state as a minority shareholder; promoters hold 60.71%</td><td>Hindustan Zinc</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 329
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> trades at <span class=\"lv\" data-lv=\"c:HINDZINC:pe_ttm:1\">10.9</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:HINDZINC:pb:2\">7.57</span>× its book value, with a dividend yield of <span class=\"lv\" data-lv=\"c:HINDZINC:dividend_yield:2\">2.05</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); across both companies the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>×.",
+   "body_html": "<p><b>The two companies.</b> The P/E here is the market value over the last four quarters' profit attributable to shareholders. <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> trades at <span class=\"lv\" data-lv=\"c:HINDZINC:pe_ttm:1\">10.9</span>× its profit of ₹20,830 Cr over the four quarters to Jul–Sep 2026 and at <span class=\"lv\" data-lv=\"c:HINDZINC:pb:2\">7.57</span>× its book value; <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> at <span class=\"lv\" data-lv=\"c:513496:pe_ttm:1\">77.3</span>× its profit of ₹2.78 Cr and <span class=\"lv\" data-lv=\"c:513496:pb:2\">11.55</span>× its book value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Across the 2 companies worth ₹100 Cr or more with a profit over those quarters, which here are both, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>×, the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">9.6</span>× and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.0</span>%. With two companies so far apart in size, each median is the midpoint between them and describes neither.</p><p><b>Against growth and returns.</b> Set beside what each company earns: Hindustan Zinc's ROE is 69.5%, its five-year profit growth 9.5% a year and its Jul–Sep 2026 profit growth 142.1%; Sizemasters Technology's ROE is 14.3%, its five-year profit growth 55.9% a year on a small base, and its Jul–Sep 2026 profit fell 93.2%. Hindustan Zinc's EV/EBITDA, the value of the whole business, debt included, over a year's operating profit, was 7.2× in FinLit's figures of 10 Dec 2026. These are comparisons of the figures, not a view on any share.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> has a dividend yield of <span class=\"lv\" data-lv=\"c:HINDZINC:dividend_yield:2\">2.05</span>% on FinLit's figures (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>): the dividends of the past year as a share of the share price. <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a>'s yield is <span class=\"lv\" data-lv=\"c:513496:dividend_yield:2\">0.00</span>%, so it paid no dividend in that period. FinLit's report of 11 Dec 2026 lists dividends among the measures to read for a zinc producer, as the cash returned to shareholders.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+16.3</span>%. <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> moved <span class=\"lv\" data-lv=\"c:HINDZINC:return_1y:1s\">−5.5</span>% and <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> <span class=\"lv\" data-lv=\"c:513496:return_1y:1s\">+38.2</span>%. Over three months <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> moved <span class=\"lv\" data-lv=\"c:HINDZINC:ret_3m:1s\">−4.3</span>% and <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> <span class=\"lv\" data-lv=\"c:513496:ret_3m:1s\">−38.8</span>%; over six months <span class=\"lv\" data-lv=\"c:HINDZINC:ret_6m:1s\">−4.8</span>% and <span class=\"lv\" data-lv=\"c:513496:ret_6m:1s\">−39.1</span>%. <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> is <span class=\"lv\" data-lv=\"c:HINDZINC:pct_from_high:1\">26.8</span>% below its 52-week high and <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> <span class=\"lv\" data-lv=\"c:513496:pct_from_high:1\">50.2</span>%. Returns are price changes without dividends.</p><p><b>Who owns them.</b> Vedanta owns a majority of Hindustan Zinc. At 30 Sep 2026 promoters held 60.71% of Hindustan Zinc, 1.13 points less than a year earlier; foreign institutions held 2.36% (+1.05 points) and domestic institutions 4.85% (−0.07 points). The government's minority stake sits outside those three groups. FinLit's shareholding data for Sizemasters Technology is not in this report's fact file.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">EV/EBITDA (10 Dec 2026)</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:pe_ttm:1\">10.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:pb:2\">7.57</span>×</td><td class=\"kd-r\">7.2×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:dividend_yield:2\">2.05</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:ret_3m:1s\">−4.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDZINC:return_1y:1s\">−5.5</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:HINDZINC:pct_from_high:1\">26.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:pe_ttm:1\">77.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:pb:2\">11.55</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:ret_3m:1s\">−38.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513496:return_1y:1s\">+38.2</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:513496:pct_from_high:1\">50.2</span>%</td></tr><tr><td><b>Median, both companies</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">9.6</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+16.3</span>%</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns Hindustan Zinc, 30 Sep 2026</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Change in a year</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">60.71%</td><td class=\"kd-r\">−1.13 points</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">2.36%</td><td class=\"kd-r\">+1.05 points</td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">4.85%</td><td class=\"kd-r\">−0.07 points</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 424
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Lower zinc and lead prices, lower silver prices, power and royalty costs, a stronger rupee and the weight of one company are the main risks; Hindustan Zinc's net profit fell from ₹10,511 Cr in FY23 to ₹7,759 Cr in FY24.",
+   "body_html": "<p>Each risk below names the companies most exposed according to the figures in this report; it describes exposure and makes no forecast. FinLit's report of 11 Dec 2026 names for each the number that would show it first.</p><h3>A fall in zinc and lead prices</h3><p>Zinc and lead are priced off the LME, so a lower price cuts revenue per tonne while most costs stay. History shows the size of the swing: Hindustan Zinc's revenue fell from ₹33,272 Cr in FY23 to ₹28,932 Cr in FY24, its operating margin to 47.2% and its net profit to ₹7,759 Cr. The number that would show it first is revenue per tonne. Most exposed: Hindustan Zinc, the only producer of zinc and lead here.</p><h3>A fall in silver prices</h3><p>Silver gave about 45% of Hindustan Zinc's Apr–Sep 2026 profit and ₹4,111 Cr of its Jul–Sep 2026 revenue, so the London silver price, ₹2,34,051 a kg in March 2026, moves a large part of its profit. The number that would show it first is silver sales. Most exposed: Hindustan Zinc; silver was also 7.4% of the value of India's mineral production in May 2026.</p><h3>Power, coal and royalty costs</h3><p>Mining and smelting use power and coal, and royalty is paid to the state on top of the cost of production. Hindustan Zinc's cost fell 29% to $703 a tonne before royalty in Jul–Sep 2026, but wholesale prices were 12.29% higher in October 2026 than a year earlier. The number that would show a rise first is the cost of production. Most exposed: Hindustan Zinc, the only miner and smelter here.</p><h3>A stronger rupee</h3><p>Prices are set in dollars, so a stronger rupee lowers rupee revenue for the same dollar price; FinLit's report notes that a weaker rupee raises it. The LME zinc price in rupees rose from ₹2,95,848 a tonne in March 2026 to ₹3,33,574 in May 2026, a move that includes both the dollar price and the exchange rate. FinLit holds no RBI series on the rupee in this report's file to split the two. Most exposed: Hindustan Zinc.</p><h3>One company is the sub-industry</h3><p>Hindustan Zinc is 99.9% of the sub-industry's value (prices of 21 Dec 2026) and ₹15,093 Cr of its ₹15,106 Cr of Jul–Sep 2026 revenue, so every sum, share and median here is its own, and a change at one company moves the whole group. The second company, Sizemasters Technology, is small and makes gauges: its Jul–Sep 2026 operating margin fell to 5.6% and its net profit to ₹0.1 Cr. Most exposed: the group's sums and medians, which describe one producer.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 431
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Zinc's Oct–Dec 2026 production update (early January 2027), the Union Budget (1 Feb 2027) and the Oct–Dec results (by 14 Feb 2027) will show whether the 61.3% margin and 173 tonnes of silver of Jul–Sep 2026 held.",
+   "body_html": "<p>The numbers below will show where the sub-industry is heading. None of them is a forecast. First comes Hindustan Zinc's Oct–Dec 2026 production update in early January 2027: refined metal was a record 264 kt in Jul–Sep 2026, silver 173 tonnes and the zinc cost of production $703 a tonne before royalty. Then the Union Budget on 1 Feb 2027 sets taxes and duties. The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether the 61.3% operating margin and ₹6,412 Cr of net profit held, and how much silver added again.</p><p>IBM's monthly statistics will show India's zinc ingot output against the 1,43,779 tonnes of Apr–May 2026 and the LME zinc price in rupees against ₹3,33,574 a tonne in May 2026. Steel output in the core industries index, +7.3% in October 2026, and the Ministry of Steel's figures of finished steel used, 99.4 Mt in Apr–Oct 2026, will show demand for galvanising. FinLit's report of 11 Dec 2026 names the cost of production and silver output as the figures that answer this quarter's question, whether profit can stay this high if metal prices fall.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dates and indicators ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 production (Hindustan Zinc)</td><td>Output, silver and cost after Jul–Sep's records</td><td>Early Jan 2027</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td>Taxes and duties</td><td>1 Feb 2027</td></tr><tr><td>Oct–Dec 2026 results</td><td>Margins and profit after the record quarter</td><td>By 14 Feb 2027</td></tr><tr><td>IBM monthly statistics of mineral production</td><td>India's zinc, lead and silver output and the LME prices in rupees</td><td>Monthly</td></tr><tr><td>Core industries index, steel (Office of the Economic Adviser)</td><td>Demand for galvanising</td><td>Monthly</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 186
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Hindustan Zinc</a> (₹<span class=\"lv\" data-lv=\"c:HINDZINC:market_cap:0g\">2,26,688</span> Cr) and <a class=\"kd-lk2\" href=\"/stocks/513496\">Sizemasters Technology</a> (₹<span class=\"lv\" data-lv=\"c:513496:market_cap:0g\">215</span> Cr) are the sub-industry's listed companies (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Hindustan Zinc refined a record 264 kt of metal in Jul–Sep 2026.",
+   "body_html": "<p>Both listed companies of the sub-industry, in FinLit's data of 21 Dec 2026, are profiled below, the larger of the two first; each snapshot ends with a link to its company report, and a closer look at each follows its snapshot. Market values and ratios are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results are FinLit's for Jul–Sep 2026 unless a year is named, and net profit is attributable to shareholders. No company of the sub-industry is left out, so there is no table of the next largest. No unlisted zinc producer has figures in a source this report may use, so no unlisted company has a snapshot; the reason is in the method.</p><h3>Hindustan Zinc</h3><p>Hindustan Zinc mines zinc-lead ore in Rajasthan and smelts it into zinc, lead and silver; Vedanta owns a majority and the government a minority stake. Worth ₹<span class=\"lv\" data-lv=\"c:HINDZINC:market_cap:0g\">2,26,688</span> Cr (<span class=\"lv\" data-lv=\"c:HINDZINC:share_of_value_pct:1\">99.9</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹15,093 Cr (+76.5%), operating margin 61.3%, net profit ₹6,412 Cr (+142.1%). P/E <span class=\"lv\" data-lv=\"c:HINDZINC:pe_ttm:1\">10.9</span>×, P/B <span class=\"lv\" data-lv=\"c:HINDZINC:pb:2\">7.57</span>×, ROE 69.5%, ROCE 77.2%, debt 0.21× equity, dividend yield <span class=\"lv\" data-lv=\"c:HINDZINC:dividend_yield:2\">2.05</span>%, 1 year <span class=\"lv\" data-lv=\"c:HINDZINC:return_1y:1s\">−5.5</span>%. It reported record refined metal of 264 kt and silver sales up 141% to ₹4,111 Cr. <a class=\"kd-lk2\" href=\"/stocks/HINDZINC\">Open the company report</a></p><h4>Output, silver and cost</h4><p>Hindustan Zinc's results of 19 Oct 2026 give its quarter in metal: mined metal of 271 kt, 5% more than a year earlier; refined metal of 264 kt, 7% more and a record; and silver of 173 tonnes, 20% more. Its refined metal for Apr–Sep 2026 was a record 524 kt. The zinc cost of production fell 29% to $703 a tonne, a figure the company quotes before the royalty it pays to the government. Silver sales rose 141% to ₹4,111 Cr, and silver gave about 45% of Apr–Sep 2026 profit. The company's own EBITDA was ₹9,285 Cr, up 108% and its highest ever, at a 62% margin.</p><h4>Five years and the cycle</h4><p>Hindustan Zinc's yearly revenue was ₹29,440 Cr in FY22, ₹33,272 Cr in FY23, ₹28,932 Cr in FY24, ₹34,083 Cr in FY25 and ₹40,844 Cr in FY26, 8.5% a year over four years. Its operating profit went from ₹16,225 Cr to ₹16,680 Cr, ₹13,656 Cr, ₹17,388 Cr and ₹22,064 Cr, and its net profit from ₹9,629 Cr to ₹13,832 Cr, with FY24's ₹7,759 Cr the low year. Over the four quarters to Jul–Sep 2026 its net profit was ₹20,830 Cr, more than in any of those five financial years, and its quarterly profit rose in each of FinLit's five quarters.</p><h4>Beside India's output</h4><p>Hindustan Zinc's figures and IBM's national figures measure different things over different periods, so they are read side by side. India made 8,27,046 tonnes of zinc ingots and 1,96,830 tonnes of primary lead in FY26, and produced 18,07,163 tonnes of zinc concentrate, 5.0% more than in FY25, from 16,613 thousand tonnes of lead and zinc ore mined in Rajasthan by 10 private sector mines. In Apr–May 2026 zinc ingot output was 1,43,779 tonnes against 1,33,475 tonnes a year earlier. Hindustan Zinc's refined metal was 264 kt in Jul–Sep 2026 and 524 kt in Apr–Sep 2026. IBM does not name the producing units behind its metal figures, so no share of India's output is given here.</p><h4>Owners, dividends and debt</h4><p>At 30 Sep 2026 promoters held 60.71% of Hindustan Zinc, foreign institutions 2.36% and domestic institutions 4.85%; the government's minority stake is managed by DIPAM. Its dividend yield is <span class=\"lv\" data-lv=\"c:HINDZINC:dividend_yield:2\">2.05</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). It owes 0.21× its equity, and its EV/EBITDA was 7.2× in FinLit's figures of 10 Dec 2026. Over three months its share price moved <span class=\"lv\" data-lv=\"c:HINDZINC:ret_3m:1s\">−4.3</span>%, and it is <span class=\"lv\" data-lv=\"c:HINDZINC:pct_from_high:1\">26.8</span>% below its 52-week high.</p><h3>Sizemasters Technology</h3><p>Sizemasters Technology, of Pune, describes itself in its annual report for 2025-26 as a manufacturer of thread, plain, taper and spline gauges; FinLit's classification table places it in the Zinc sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:513496:market_cap:0g\">215</span> Cr (<span class=\"lv\" data-lv=\"c:513496:share_of_value_pct:1\">0.1</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹12.8 Cr (+0.2%), operating margin 5.6%, net profit ₹0.1 Cr (−93.2%). P/E <span class=\"lv\" data-lv=\"c:513496:pe_ttm:1\">77.3</span>×, P/B <span class=\"lv\" data-lv=\"c:513496:pb:2\">11.55</span>×, ROE 14.3%, ROCE 17.6%, debt 0.28× equity, 1 year <span class=\"lv\" data-lv=\"c:513496:return_1y:1s\">+38.2</span>%. Its yearly revenue grew from ₹13 Cr in FY24 to ₹36 Cr in FY26. <a class=\"kd-lk2\" href=\"/stocks/513496\">Open the company report</a></p><h4>What its own reports say</h4><p>Sizemasters Technology's annual report for 2025-26, on <a href=\"https://www.sizemasters.in/wp-content/uploads/2026/08/STL_Annual-Report_2025-26.pdf\">its own site</a>, lists it as a manufacturer of thread gauges, plain gauges, multi gauging, taper gauges, spline gauges, and PCD and relation gauges, with its registered office in the Ramtekdi Industrial Estate at Hadapsar, Pune. Its notice for the annual meeting seeks approval for related party transactions with M/s. Sizemasters Gauges and Tools. Its <a href=\"https://www.sizemasters.in/\">website</a> describes a gauge maker with a calibration laboratory. Neither describes a zinc business, so the metal measures in this report do not apply to it.</p><h4>Five quarters and three years</h4><p>Sizemasters Technology's quarterly revenue was ₹12.7 Cr in Jul–Sep 2025, ₹7.3 Cr, ₹9.7 Cr, ₹8.8 Cr and ₹12.8 Cr in Jul–Sep 2026; its operating profit fell from ₹1.9 Cr to ₹0.7 Cr and its net profit from ₹1.5 Cr to ₹0.1 Cr over the same quarters. Its yearly revenue was ₹13 Cr in FY24, ₹17 Cr in FY25 and ₹36 Cr in FY26, with net profit of ₹2 Cr, ₹2 Cr and ₹4 Cr and an operating margin of 16.6%, 16.5% and 15.5%. Over three months its share price moved <span class=\"lv\" data-lv=\"c:513496:ret_3m:1s\">−38.8</span>% and over six months <span class=\"lv\" data-lv=\"c:513496:ret_6m:1s\">−39.1</span>%; it is <span class=\"lv\" data-lv=\"c:513496:pct_from_high:1\">50.2</span>% below its 52-week high.</p><h4>How the two compare</h4><p>Hindustan Zinc and Sizemasters Technology share a sub-industry but little else. Hindustan Zinc's Jul–Sep 2026 revenue was ₹15,093 Cr and Sizemasters Technology's ₹12.8 Cr; Hindustan Zinc's operating margin was 61.3% and Sizemasters Technology's 5.6%; Hindustan Zinc's net profit rose 142.1% and Sizemasters Technology's fell 93.2%. Hindustan Zinc earns an ROCE of 77.2% against Sizemasters Technology's 17.6%. Hindustan Zinc pays dividends and Sizemasters Technology paid none in the past year. Read together, the group's figures are Hindustan Zinc's.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1001
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "India made 8,27,046 tonnes of zinc ingots in FY26; eight common questions on the producers, silver, prices, output, debt, dividends and valuation, answered with figures.",
+   "body_html": "<details><summary>Who makes zinc in India?</summary><p>Among listed companies, Hindustan Zinc: it mines zinc-lead ore in Rajasthan and smelts it into zinc, lead and silver, and calls itself the world's largest integrated zinc producer. India made 8,27,046 tonnes of zinc ingots in FY26, the Indian Bureau of Mines reports, and Rajasthan was the only state producing lead and zinc ore. Hindustan Zinc refined 264 kt of metal in Jul–Sep 2026.</p></details><details><summary>Why did Hindustan Zinc's profit jump 142% in Jul–Sep 2026?</summary><p>Its results of 19 Oct 2026 named record output, higher silver sales and lower costs. Refined metal rose 7% to 264 kt, silver 20% to 173 tonnes and silver sales 141% to ₹4,111 Cr, while the zinc cost of production fell 29% to $703 a tonne before royalty. Net profit attributable to shareholders rose 142.1% to ₹6,412 Cr.</p></details><details><summary>How important is silver to Hindustan Zinc?</summary><p>Silver gave about 45% of its Apr–Sep 2026 profit, the company's results state. Its silver output was 173 tonnes in Jul–Sep 2026 and its silver sales ₹4,111 Cr, out of revenue of ₹15,093 Cr. Nationally, silver was 7.4% of the value of India's mineral production in May 2026.</p></details><details><summary>What are zinc and lead prices?</summary><p>Hindustan Zinc prices its metal off the London Metal Exchange. IBM converts the LME price into rupees: zinc averaged ₹3,33,574 a tonne in May 2026 against ₹2,95,848 in March 2026, and lead ₹1,90,389 against ₹1,74,481. The London silver price was ₹2,34,051 a kg in March 2026.</p></details><details><summary>Is Sizemasters Technology a zinc company?</summary><p>FinLit's classification table places it in the Zinc sub-industry, but its own annual report for 2025-26 describes it as a manufacturer of thread, plain, taper and spline gauges. It is worth ₹<span class=\"lv\" data-lv=\"c:513496:market_cap:0g\">215</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>) and earned revenue of ₹12.8 Cr in Jul–Sep 2026.</p></details><details><summary>How much zinc does India export?</summary><p>India exported 2,44,655 tonnes of zinc and alloys, scrap included, in FY25 (provisional), against 2,63,413 tonnes in FY24 and 3,54,217 tonnes in FY23, IBM's tables from DGCIS show. Lead and alloy exports rose to 4,25,632 tonnes in FY25 and silver exports to 714 tonnes.</p></details><details><summary>How much debt does Hindustan Zinc carry?</summary><p>It owes 0.21× its equity on FinLit's figures and earns an ROCE of 77.2% and an ROE of 69.5%. Its EV/EBITDA was 7.2× in FinLit's figures of 10 Dec 2026. FinLit's sources for this report do not give its net debt.</p></details><details><summary>What P/E and dividend yield does Hindustan Zinc have?</summary><p>It trades at <span class=\"lv\" data-lv=\"c:HINDZINC:pe_ttm:1\">10.9</span>× its last four quarters' profit attributable to shareholders, ₹20,830 Cr, and at <span class=\"lv\" data-lv=\"c:HINDZINC:pb:2\">7.57</span>× its book value, with a dividend yield of <span class=\"lv\" data-lv=\"c:HINDZINC:dividend_yield:2\">2.05</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Across both listed companies the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>×, the midpoint between Hindustan Zinc and Sizemasters Technology.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 457
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms, from galvanising and zinc concentrate to the LME price, cost of production, royalty and EV/EBITDA, explained in plain English.",
+   "body_html": "<dl><dt>Galvanising</dt><dd>Coating steel with zinc to stop rust; the largest use of zinc.</dd><dt>Lead and zinc ore</dt><dd>Rock dug from the mine that holds lead, zinc and silver; in FY26 India mined it only in Rajasthan.</dd><dt>Zinc concentrate</dt><dd>Ore crushed and treated at the mine to raise its zinc content; the smelter's raw material. Lead concentrate is the same for lead.</dd><dt>Zinc ingot</dt><dd>Refined zinc cast in blocks, the form in which smelters market the metal.</dd><dt>By-product</dt><dd>A second product that comes out of the same process; silver comes out of lead-zinc ore with the lead.</dd><dt>London Metal Exchange (LME)</dt><dd>The market whose dollar prices set world prices for zinc and lead; IBM publishes them in rupees each month.</dd><dt>Cost of production</dt><dd>What it costs to produce a tonne of metal; Hindustan Zinc quotes it before the royalty paid to the government.</dd><dt>Royalty</dt><dd>The payment a mine owner makes to the state for the mineral it mines, often a share of the mineral's value.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit before interest over all the capital a company uses, debt and equity.</dd><dt>Price to earnings (P/E)</dt><dd>The market value over the last four quarters' profit attributable to shareholders.</dd><dt>EV/EBITDA</dt><dd>The value of the whole business, market value plus net debt, over a year's operating profit.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 237
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the sub-industry's listed companies, results to Jul–Sep 2026; India's zinc, lead and silver output, exports and prices are from the Indian Bureau of Mines' issues of March and May 2026.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 2 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Zinc, in FinLit's data of 21 Dec 2026: Hindustan Zinc and Sizemasters Technology. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, here both, each median over those with the figure. ROE, ROCE, operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing figures; EV/EBITDA is FinLit's figure of 10 Dec 2026 as carried in FinLit's report of 11 Dec 2026. No company of this sub-industry sits inside another's results in FinLit's list and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Hindustan Zinc's EBITDA of ₹9,285 Cr.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so both companies are on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date: Sizemasters Technology's stored P/E differs from this basis by 4.3%.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add both companies' own lines. Yearly figures are FY22 to FY26 for Hindustan Zinc and FY24 to FY26 for Sizemasters Technology, as FinLit holds them. A quarter label names the quarter's last month. Hindustan Zinc's statements, volumes, cost of production and silver figures, its shareholding at 30 Sep 2026, the steel and price indicators and the dates ahead are from FinLit's analyst-written report of 11 Dec 2026, which cites the company's results of 19 Oct 2026 and the official sources named.</p><p><b>Official figures.</b> India's output of zinc ingots, primary lead, silver, zinc and lead concentrate and lead-zinc ore, the value of mineral production, the LME and London prices in rupees and the export figures are from the Indian Bureau of Mines' Monthly Statistics of Mineral Production: the March 2026 issue (pages 13 to 15, 23, 24, 60, 64 and 71; exports from DGCIS, Kolkata) and the May 2026 issue (pages 11, 20, 65 and 69), both read on 21 Dec 2026 at 17:32 IST. They are the latest issues used for FinLit's Learn reports. IBM's silver metal figure includes production reported by Hindalco Industries, as its own footnote says. The import table of the March issue is not used, as its rows do not read cleanly against their labels.</p><p><b>Unlisted players.</b> No unlisted company is in this report. IBM's tables count 10 private sector lead-zinc ore mines in FY26 but do not name their owners, and no annual report or rating rationale of an unlisted zinc miner or smelter was found on the sources open to this report, the companies' own sites and the regulator's own pages; the Indian Bureau of Mines' statistics were the official source read. Sizemasters Technology's description is from its own annual report for 2025-26 and its website, read on 21 Dec 2026 at 17:33 IST.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf\">Indian Bureau of Mines</a>: Monthly Statistics of Mineral Production, March 2026 issue, pages 13 to 15, 23, 24, 60, 64 and 71 (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf\">Indian Bureau of Mines</a>: Monthly Statistics of Mineral Production, May 2026 issue, pages 11, 20, 65 and 69 (page read 21 Dec 2026)</li><li><a href=\"https://www.sizemasters.in/wp-content/uploads/2026/08/STL_Annual-Report_2025-26.pdf\">Sizemasters Technology</a>: annual report 2025-26 (page read 21 Dec 2026); <a href=\"https://www.sizemasters.in/\">its website</a> (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: index of eight core industries and wholesale price index, October 2026</li><li><a class=\"kd-lk2\" href=\"https://steel.gov.in\">Ministry of Steel</a>: finished steel used, Apr–Oct 2026, 26 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: industrial production and consumer prices, October 2026</li><li><a class=\"kd-lk2\" href=\"https://mines.gov.in\">Ministry of Mines</a>: mining leases, royalty and the mines and minerals law, as cited in FinLit's report of 11 Dec 2026</li><li>Hindustan Zinc, results for Jul–Sep 2026, 19 Oct 2026, on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a></li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Sector Pulse, 9 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised</b>: FinLit holds no official split of zinc, lead and silver making between organised and unorganised makers; IBM's figures count national output, not makers</li><li><b>Capacity and its use</b>: FinLit's sources for this report give no mining or smelting capacity for Hindustan Zinc or for India, and FinLit's KPI registry does not read capacity from the filings for Zinc yet (UPGRADE-PLAN layer L1a)</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split power, coal, staff and freight costs out of the companies' operating costs; only Hindustan Zinc's total cost of production per tonne is in its sources</li><li><b>Unit economics</b>: FinLit does not yet hold revenue or operating profit per tonne from the companies' filings; its KPI registry does not cover Zinc yet</li><li><b>Working capital and cash conversion</b>: FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured</li><li><b>Capital spending</b>: FinLit's results data does not yet hold the companies' cash-flow statements, and its sources for this report give no capital spending plans for Hindustan Zinc</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's sources for this report record no dated merger, demerger, listing or stake sale in the sub-industry; the exchanges' corporate-action filings are not yet read for it</li><li><b>Unlisted and foreign-owned players</b>: No unlisted zinc miner or smelter has published figures in a source this report may use: IBM's tables count 10 private sector lead-zinc ore mines in FY26 without naming their owners, and no unlisted zinc producer's annual report or rating rationale was found on the sources open to it</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes</b>: FinLit's sources for this report name no central scheme for zinc, lead or silver, and FinLit does not yet hold the ministries' scheme pages</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no GST or customs rates for zinc, lead or silver, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures (emissions intensity, green power share, water, waste, safety) for any year</li><li><b>Industry KPI table per company</b>: The Industry KPI registry does not cover Zinc yet (UPGRADE-PLAN layer L1a), so no per-company table of production, sales volume, EBITDA per tonne and realisation for five quarters can be shown; the company figures FinLit holds are in the KPI table in Balance sheet and quality</li><li><b>Named mid-size companies</b>: The sub-industry has only 2 listed companies in FinLit's data of 21 Dec 2026, both profiled in Company snapshots, so there are no companies beyond the 15 largest to name</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1351
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Hindustan Zinc mines zinc-lead ore in Rajasthan and smelts it into zinc, lead and silver"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the ore in the ground to the steel mill"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The largest five, here the whole group, hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is the zinc part of that industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of which silver sales were ₹4,111 Cr"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "finished steel used in India reached 99.4 Mt in Apr–Oct 2026"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India made 8,27,046 tonnes of zinc ingots in FY26 against 8,26,812 tonnes in FY25"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India exported 2,44,655 tonnes of zinc and alloys"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹15,093 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they reported revenue of ₹15,106 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit grew at one of the two, Hindustan Zinc, by 142.1%"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Hindustan Zinc's revenue rose every quarter"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Hindustan Zinc reported on 19 Oct 2026 record quarterly revenue"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "earns an ROE (return on equity, profit over shareholders' funds) of 69.5%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so its tiny share of the pair's revenue rose"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Hindustan Zinc's rose every quarter: 52.0% in Jul–Sep 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Hindustan Zinc's yearly operating margin was 55.1% in FY22"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "fell 29% to $703 a tonne in Jul–Sep 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The company does not set its price"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "only 10 mines reported lead and zinc ore that year"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "is 0.21× at Hindustan Zinc and 0.28× at Sizemasters Technology"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "as Hindustan Zinc's refined metal of 264 kt in Jul–Sep 2026"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "IBM's figures put the LME zinc price at ₹2,95,848 a tonne"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "in FY24 Hindustan Zinc's revenue fell to ₹28,932"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The technology of the business shows in these figures"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "under rule 45(5)(b) of the Mineral Conservation and Development Rules (MCDR) of 2017"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more with a price record rose"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 60.71% of Hindustan Zinc"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 2.36% (+1.05 points)"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "a move that includes both the dollar price and the exchange rate"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "its operating margin to 47.2% and its net profit to ₹7,759 Cr"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its yearly revenue grew from ₹13 Cr in FY24 to ₹36 Cr in"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "listed companies in the sub-industry, worth"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official split of zinc, lead and silver making between organised and unorganised makers; IBM's figures count national output, not makers"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no mining or smelting capacity for Hindustan Zinc or for India, and FinLit's KPI registry does not read capacity from the filings for Zinc yet (UPGRADE-PLAN layer L1a)"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power, coal, staff and freight costs out of the companies' operating costs; only Hindustan Zinc's total cost of production per tonne is in its sources"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold revenue or operating profit per tonne from the companies' filings; its KPI registry does not cover Zinc yet"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, and its sources for this report give no capital spending plans for Hindustan Zinc"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report record no dated merger, demerger, listing or stake sale in the sub-industry; the exchanges' corporate-action filings are not yet read for it"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "No unlisted zinc miner or smelter has published figures in a source this report may use: IBM's tables count 10 private sector lead-zinc ore mines in FY26 without naming their owners, and no unlisted zinc producer's annual report or rating rationale was found on the sources open to it"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central scheme for zinc, lead or silver, and FinLit does not yet hold the ministries' scheme pages"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no GST or customs rates for zinc, lead or silver, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions intensity, green power share, water, waste, safety) for any year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Zinc yet (UPGRADE-PLAN layer L1a), so no per-company table of production, sales volume, EBITDA per tonne and realisation for five quarters can be shown; the company figures FinLit holds are in the KPI table in Balance sheet and quality"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 2 listed companies in FinLit's data of 21 Dec 2026, both profiled in Company snapshots, so there are no companies beyond the 15 largest to name"
+  }
+ },
+ "standard": 2
+}

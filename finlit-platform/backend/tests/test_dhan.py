@@ -195,9 +195,11 @@ async def test_refresh_quotes_uses_dhan_first_and_finedge_when_dhan_is_wrong_or_
                                [("NSE", "25510", "RELIANCE", "D1"), ("NSE", "2885", "RELIANCE", "EQ"), ("BSE", "500325", "RELIANCE", "A")])
     assert await dhan.security_map(ingested, ["RELIANCE", "NOPE"]) == {"RELIANCE": ("NSE_EQ", "2885")}   # the share, not the debenture
 
-    async def hold(price, mcap):
+    async def hold(price, mcap, as_of=None):
         body = jsonx.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])
         body["quote"].update(price=price, previousClose=price, marketCapCr=mcap, high52=1410.0)
+        if as_of:
+            body["quote"]["asOf"] = as_of
         await ingested.save_snapshot("RELIANCE", "consolidated", {"summary": body})
 
     async def quote():
@@ -211,13 +213,72 @@ async def test_refresh_quotes_uses_dhan_first_and_finedge_when_dhan_is_wrong_or_
         assert fake.asked == [[("NSE_EQ", "2885")]] and q["price"] == 1420.5 and q["upperCircuit"] == 1540
         assert q["marketCapCr"] == round(1_900_000.0 * 1420.5 / 1400.0, 2) and q["high52"] == 1425       # cap follows the price; new 52-week high
 
-        await hold(1.0, 1.0)                                                       # held price far from Dhan's: Dhan refused, FinEdge used
+        # (for #899 the fallback is written only when its trade time is not older than the held quote's: the held one is set older here)
+        await hold(1.0, 1.0, "2026-01-01T09:15:00+05:30")                          # held price far from Dhan's: Dhan refused, FinEdge used
         assert await worker.refresh_quotes(fe, ingested, dhan_client=FakeDhan({("NSE_EQ", "2885"): RAW})) == 1
         assert (await quote())["price"] == 1184.0
 
-        await hold(1.0, 1.0)                                                       # Dhan down: FinEdge for everyone
+        await hold(1.0, 1.0, "2026-01-01T09:15:00+05:30")                          # Dhan down: FinEdge for everyone
         assert await worker.refresh_quotes(fe, ingested, dhan_client=FakeDhan(fail=True)) == 1
         assert (await quote())["price"] == 1184.0
+
+
+def test_a_fallback_quote_is_written_only_when_its_trade_time_is_not_older():
+    from finlit.worker import fallback_not_older
+    held = "2026-12-28T11:00:00+05:30"
+    assert fallback_not_older("2026-12-28T11:05:00+05:30", held) and fallback_not_older(held, held)
+    assert not fallback_not_older("2026-12-26T15:59:00+05:30", held)                    # a frozen 26 Dec price after FinEdge ends
+    assert not fallback_not_older(None, held) and not fallback_not_older("", held) and not fallback_not_older("not a time", held)
+    assert fallback_not_older("2026-12-28T11:05:00+05:30", None)                        # a held quote with no time gives way
+
+
+class FallbackQuotes:
+    """The fallback behind Dhan (FinEdge today; after 26 Dec the platform or FinLit's frozen copy), faked: one answer for any symbol, or a refusal."""
+    def __init__(self, price=None, tradetime=None, refuse=False):
+        self.price, self.tradetime, self.refuse, self.asked = price, tradetime, refuse, 0
+
+    async def get(self, path, params=None, **kw):
+        from finlit.finedge import FinEdgeError
+        self.asked += 1
+        if self.refuse:
+            raise FinEdgeError(path, 401, "key refused")
+        row = {"current_price": self.price, "change": 1.0}
+        if self.tradetime:
+            row["tradetime"] = self.tradetime
+        return {params["symbol"]: row}
+
+
+async def test_after_finedge_ends_a_dhan_miss_never_writes_an_older_or_timeless_price(ingested):  # noqa: F811
+    """For #899: on a Dhan miss or outlier the job asks the fallback. A fallback answer older than the price held (a frozen copy), or with no trade
+    time, or a refusal, leaves the held price and its own time as they were; a newer fallback answer is written."""
+    from finlit import jsonx
+    from finlit import worker
+    async with ingested.pool.acquire() as conn:
+        await conn.execute("DELETE FROM dhan_instruments")
+        await conn.execute("INSERT INTO dhan_instruments (exch, security_id, symbol, series) VALUES ('NSE', '2885', 'RELIANCE', 'EQ')")
+
+    async def hold(price, as_of):
+        body = jsonx.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])
+        body["quote"].update(price=price, previousClose=price, asOf=as_of)
+        await ingested.save_snapshot("RELIANCE", "consolidated", {"summary": body})
+
+    async def quote():
+        return jsonx.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])["quote"]
+
+    miss = FakeDhan({})                                                                 # Dhan has no price for it
+    held = "2026-12-28T11:00:00+05:30"
+    for fb in (FallbackQuotes(1300.0, "2026-12-26T15:59:00Z"),                         # (a) older: the frozen 26 Dec copy
+               FallbackQuotes(refuse=True),                                             # (b) the fallback refuses
+               FallbackQuotes(1300.0, None)):                                           # (d) no trade time at all
+        await hold(1250.0, held)
+        assert await worker.refresh_quotes(fb, ingested, dhan_client=miss) == 0 and fb.asked == 1
+        q = await quote()
+        assert (q["price"], q["asOf"]) == (1250.0, held), fb.__dict__
+    fb = FallbackQuotes(1310.0, "2026-12-28T11:05:00Z")                                 # (c) newer: written
+    await hold(1250.0, held)
+    assert await worker.refresh_quotes(fb, ingested, dhan_client=miss) == 1
+    q = await quote()
+    assert q["price"] == 1310.0 and q["asOf"] == "2026-12-28T11:05:00+05:30"
 
 
 async def test_processes_share_one_token_through_redis_and_never_renew_together(store):  # noqa: F811
