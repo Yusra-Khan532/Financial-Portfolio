@@ -49,7 +49,7 @@ A small open model on a free machine's CPU writes fluent sentences but can drift
 
 ### 1. The queue
 Docs not yet deep, in `A3-RANKING.md` order, then rewrites flagged by C1 (a doc whose figures moved) and C2 (a filing-day line). Never a doc a
-session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`; even moved to 78 on 21 Dec, 06:00 UTC, when data-even took ranks 58 to 72 and the spares 74 to 78), and any rank with an open pull request or a branch from
+session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`; even moved to 78 on 21 Dec, 06:00 UTC, when data-even took ranks 58 to 72 and the spares 74 to 78; then to 226, every even rank, at 07:30 UTC, split between data-even, A3-even-2 and A12b, so the pipeline writes no even rank unless the coordinator frees one), and any rank with an open pull request or a branch from
 the last day. The queue reads `A3-RANKING.md`, the deep files on main and the open A3 branches named on #796 before it takes a doc.
 
 ### 2. Facts on the server
@@ -169,7 +169,7 @@ fairly free. So the job can be done there to update the documents, deep reports.
   Until #1962 merges, the registry carries no flag and every KPI reads as comparable.
 - **Redirected sub-industries (A14 and the coordinator, 21 Dec 2026).** A single-child sub-industry whose page redirects to its industry
   (tree `canonical`) is never queued, and a report for one is held on the server (`queue.redirected`): it would sit unseen behind the
-  redirect, so the pipeline writes the industry's report instead, from industry-level facts. Seven such subs left the queue (164 docs).
+  redirect, so the pipeline writes the industry's report instead, from industry-level facts. Seven such subs left the queue (164 docs; 95 once every even rank went to the hand writers).
 - **Dated sources (#872's audit check, #1945).** Each linked source in the method says the day its page was read, the fact file's own day
   ("page read 17 Dec 2026"). Checked with #1945's own `faults()` on all 85 fact files with writer-length prose: 0 faults.
 - **The checks.** A KPI is its company's own figure: in a sentence about another company it is held. The attribution check also no longer
