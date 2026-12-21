@@ -132,6 +132,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `ask_cost_log.first_seconds` (migration `251_ask_first_words.sql`): seconds to the first words of each fresh answer, beside `seconds` | new column, empty for older rows; one real (4 bytes) per fresh answer | the database, in the cost table | `ALTER TABLE ask_cost_log DROP COLUMN first_seconds` (nothing reads it but the scorecard) |
 | `ask:served:YYYY-MM-DD` (`finlit/ask/api.py` `served()`): one hash a day (India time) counting answers by how they were served (fresh, cached, computed, guard, refusal) and the figure lines of fresh answers (figures, cited); no question, member or answer text | new keys; each expires 120 days after its last write, like `ask:usage:*`; a few hundred bytes a day | Redis | the keys expire on their own; `DEL` removes one at once |
 
+**18 Dec 2026, task #839** (FinLit AI plan D3; a new table and a Redis key, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `promise_claims` (migration `313_promise_claims.sql`): each guidance or margin point of a checked call-transcript article as a claim, with its quote, page, date, the measure, range and period read by rules, and what the company reported next; no member data | new table, rebuilt each night by `promise-tracker`; size not measured on the live database (a few hundred bytes a claim; at most the guidance and margin points of the kept transcripts, 8 quarters) | the database | `DROP TABLE promise_claims` (nothing else reads it but `/api/stocks/{symbol}/promises` and FinLit AI's company section "promises") |
+| `promises:last`: the job's last counts | one key, kept 8 days | Redis | expires on its own |
+
 **18 Dec 2026, task #840 part 2** (FinLit AI plan D7, replay; two new tables, off by default, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 Measured first (18 Dec 2026, the tools' own output from the live site's public routes, 20 large companies; compressed with zlib level 6): company card
