@@ -1,0 +1,55 @@
+{
+ "source": {
+  "light": "docs/design/logo-900/source-light.png",
+  "dark": "docs/design/logo-900/source-dark.png"
+ },
+ "pxPerUnit": 2.95516,
+ "offset": [
+  44.5176,
+  51.0615
+ ],
+ "markFrame": "0 0 433 367",
+ "lockupFrame": "0 -10 1268 372",
+ "colours": {
+  "light": {
+   "bg": "#FFFFFF",
+   "left": "#8EDDB4",
+   "right": "#2E8B5E",
+   "bottom": "#52AF80",
+   "gold": "#C9A24E",
+   "finlit": "#0C2A1F",
+   "ventures": "#2E8B5E"
+  },
+  "dark": {
+   "bg": "#0C2A1F",
+   "left": "#8EDDB4",
+   "right": "#2E8B5E",
+   "bottom": "#52AF80",
+   "gold": "#D4B26A",
+   "finlit": "#F3EFE4",
+   "ventures": "#8EDDB4"
+  }
+ },
+ "edgeFitPx": {
+  "apex-bl": 0.183,
+  "apex-inner": 0.163,
+  "inner-bl": 0.221,
+  "apex-br": 0.183,
+  "br-inner": 0.204,
+  "bl-br": 0.004
+ },
+ "lightDarkSameShapes": {
+  "mark": 0.9998045297882816,
+  "words": 1.0
+ },
+ "png1x": {
+  "light": [
+   1250,
+   367
+  ],
+  "dark": [
+   1250,
+   367
+  ]
+ }
+}
