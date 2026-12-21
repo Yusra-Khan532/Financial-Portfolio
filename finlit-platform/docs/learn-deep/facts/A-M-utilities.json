@@ -3,7 +3,7 @@
  "industry": "Utilities",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-20T07:42:36+00:00",
+ "fetched_at": "2026-12-21T12:58:54+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,7 +23,7 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the macro level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
@@ -700,8 +700,8 @@
   "median_return_1y": -18.4,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.5,
-  "median_pe_ttm": 21.9,
-  "with_pe_ttm": 32,
+  "median_pe_ttm": 19.5,
+  "with_pe_ttm": 34,
   "rose_1y": 17,
   "fell_1y": 36,
   "with_return_1y": 53,
@@ -729,14 +729,8 @@
    {
     "symbol": "REFEX",
     "pe_stored": 9.15,
-    "pe_ttm": 10.52,
-    "differs_pct": -13.0
-   },
-   {
-    "symbol": "ZTECH",
-    "pe_stored": 14.28,
-    "pe_ttm": 24.96,
-    "differs_pct": -42.8
+    "pe_ttm": 9.52,
+    "differs_pct": -3.9
    }
   ],
   "split": {
@@ -749,8 +743,8 @@
      "value_cr": 1804193,
      "value_text": "18,04,193",
      "share_of_value_pct": 98.0,
-     "median_pe_ttm": 19.5,
-     "with_pe_ttm": 24,
+     "median_pe_ttm": 18.4,
+     "with_pe_ttm": 26,
      "symbols": [
       "ADANIPOWER",
       "NTPC",
@@ -807,7 +801,7 @@
      "value_cr": 37522,
      "value_text": "37,522",
      "share_of_value_pct": 2.0,
-     "median_pe_ttm": 24.3,
+     "median_pe_ttm": 23.0,
      "with_pe_ttm": 8,
      "symbols": [
       "WABAG",
@@ -854,70 +848,70 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 20,
+   "companies": 19,
    "revenue": [
-    135345.5,
-    128013.6,
-    138853.4,
-    156929.6,
-    167279.0
+    133535.1,
+    126144.6,
+    136849.3,
+    155224.4,
+    165751.5
    ],
    "net_profit": [
-    19257.2,
-    16413.3,
-    25017.3,
-    22841.8,
-    28205.4
+    18368.8,
+    16581.8,
+    25129.0,
+    22883.3,
+    28051.3
    ],
    "revenue_text": [
-    "1,35,346",
-    "1,28,014",
-    "1,38,853",
-    "1,56,930",
-    "1,67,279"
+    "1,33,535",
+    "1,26,145",
+    "1,36,849",
+    "1,55,224",
+    "1,65,752"
    ],
    "net_profit_text": [
-    "19,257",
-    "16,413",
-    "25,017",
-    "22,842",
-    "28,205"
+    "18,369",
+    "16,582",
+    "25,129",
+    "22,883",
+    "28,051"
    ],
-   "revenue_yoy_pct": 23.6,
-   "revenue_qoq_pct": 6.6,
-   "net_profit_yoy_pct": 46.5,
-   "net_profit_qoq_pct": 23.5,
+   "revenue_yoy_pct": 24.1,
+   "revenue_qoq_pct": 6.8,
+   "net_profit_yoy_pct": 52.7,
+   "net_profit_qoq_pct": 22.6,
    "op_margin_pct": [
-    35.4,
-    36.2,
-    34.1,
-    37.1,
-    35.7
+    35.6,
+    36.5,
+    34.3,
+    37.2,
+    35.8
    ],
    "left_out": [
     "NTPCGREEN"
    ],
    "with_overlap": {
-    "companies": 21,
+    "companies": 20,
     "revenue_text": [
-     "1,35,958",
-     "1,28,667",
-     "1,39,766",
-     "1,58,036",
-     "1,68,217"
+     "1,34,147",
+     "1,26,798",
+     "1,37,762",
+     "1,56,331",
+     "1,66,690"
     ],
     "net_profit_text": [
-     "19,345",
-     "16,431",
-     "25,214",
-     "23,147",
-     "28,343"
+     "18,456",
+     "16,599",
+     "25,326",
+     "23,188",
+     "28,189"
     ],
     "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
    }
   },
   "quarter_profit_grew": 14,
-  "quarter_profit_fell": 6,
+  "quarter_profit_fell": 5,
   "quarter_in_loss": 0
  },
  "companies": [
@@ -1697,13 +1691,8 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Generation",
-   "ttm_net_profit": -167.63,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1996,15 +1985,15 @@
    "cls_industry": "Other Utilities",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": null,
-   "ttm_net_profit": 259.23,
+   "ttm_net_profit": 286.69,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 10.52,
-   "pe_stored_vs_ttm_pct": -13.0,
+   "pe_ttm": 9.52,
+   "pe_stored_vs_ttm_pct": -3.9,
    "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
@@ -2034,10 +2023,15 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Integrated Power Utilities",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 1534.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1.55,
+   "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2100,10 +2094,15 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Generation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 520.79,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.36,
+   "pe_stored_vs_ttm_pct": 1.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2465,10 +2464,15 @@
    "cls_industry": "Other Utilities",
    "nse_industry": "Other Utilities",
    "basic_industry": "Water Supply & Management",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 47.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.64,
+   "pe_stored_vs_ttm_pct": 0.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -2569,16 +2573,11 @@
    "cls_industry": "Other Utilities",
    "nse_industry": "Other Utilities",
    "basic_industry": "Waste Management",
-   "ttm_net_profit": 20.77,
-   "ttm_quarters": [
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025",
-    "Jun 2026"
-   ],
-   "pe_ttm": 24.96,
-   "pe_stored_vs_ttm_pct": -42.8,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -2952,8 +2951,13 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Generation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.11,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5791,129 +5795,7 @@
   },
   {
    "symbol": "GMRP&UI",
-   "name": "GMR Power & Urban Infra Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [
-    "Sep 2025",
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "revenue": [
-    1810.4,
-    1869.0,
-    2004.1,
-    1705.2,
-    1527.5
-   ],
-   "operating_profit": [
-    363.4,
-    368.8,
-    458.7,
-    453.5,
-    352.6
-   ],
-   "net_profit": [
-    888.4,
-    -168.5,
-    -111.7,
-    -41.5,
-    154.1
-   ],
-   "other_income": [
-    111.7,
-    133.6,
-    64.2,
-    44.0,
-    63.2
-   ],
-   "total_income": [
-    1922.0,
-    2002.6,
-    2068.2,
-    1749.2,
-    1590.7
-   ],
-   "latest_quarter": "Sep 2026",
-   "revenue_yoy_pct": -15.6,
-   "revenue_qoq_pct": -10.4,
-   "net_profit_yoy_pct": -82.7,
-   "op_margin_pct": [
-    20.1,
-    19.7,
-    22.9,
-    26.6,
-    23.1
-   ],
-   "revenue_text": [
-    "1,810",
-    "1,869",
-    "2,004",
-    "1,705",
-    "1,527"
-   ],
-   "net_profit_text": [
-    "888",
-    "−169",
-    "−112",
-    "−41",
-    "154"
-   ],
-   "other_income_text": [
-    "112",
-    "134",
-    "64",
-    "44",
-    "63"
-   ],
-   "total_income_text": [
-    "1,922",
-    "2,003",
-    "2,068",
-    "1,749",
-    "1,591"
-   ],
-   "total_income_yoy_pct": -17.2,
-   "years": [
-    "FY22",
-    "FY23",
-    "FY24",
-    "FY25",
-    "FY26"
-   ],
-   "revenue_yearly": [
-    4102,
-    5525,
-    4489,
-    6344,
-    7332
-   ],
-   "net_profit_yearly": [
-    -648,
-    1183,
-    -103,
-    1418,
-    600
-   ],
-   "operating_profit_yearly": [
-    495,
-    393,
-    1060,
-    1667,
-    1604
-   ],
-   "op_margin_yearly_pct": [
-    12.1,
-    7.1,
-    23.6,
-    26.3,
-    21.9
-   ],
-   "revenue_cagr_4y_pct": 15.6,
-   "ttm_net_profit": -167.63,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "RPOWER",

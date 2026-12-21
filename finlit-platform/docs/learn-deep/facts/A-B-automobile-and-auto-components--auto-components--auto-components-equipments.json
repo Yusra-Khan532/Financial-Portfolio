@@ -3,7 +3,7 @@
  "industry": "Auto Components",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-20T07:56:48+00:00",
+ "fetched_at": "2026-12-21T12:59:14+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,7 +23,7 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
@@ -448,7 +448,7 @@
   "median_dividend_yield": 0.3,
   "median_debt_to_equity": 0.4,
   "median_pe_ttm": 28.3,
-  "with_pe_ttm": 75,
+  "with_pe_ttm": 79,
   "rose_1y": 57,
   "fell_1y": 57,
   "with_return_1y": 114,
@@ -498,16 +498,22 @@
     "differs_pct": 2.3
    },
    {
-    "symbol": "PRITIKA",
-    "pe_stored": 23.98,
-    "pe_ttm": 26.95,
-    "differs_pct": -11.0
+    "symbol": "MENONBE",
+    "pe_stored": 37.8,
+    "pe_ttm": 43.31,
+    "differs_pct": -12.7
    },
    {
-    "symbol": "URAVIDEF",
-    "pe_stored": 63.18,
-    "pe_ttm": 38.42,
-    "differs_pct": 64.4
+    "symbol": "JAYBARMARU",
+    "pe_stored": 8.94,
+    "pe_ttm": 8.36,
+    "differs_pct": 6.9
+   },
+   {
+    "symbol": "HINDCOMPOS",
+    "pe_stored": 1.96,
+    "pe_ttm": 2.02,
+    "differs_pct": -3.0
    }
   ],
   "quarter_sums": {
@@ -2673,11 +2679,16 @@
    "cls_industry": "Auto Components",
    "nse_industry": "Auto Components",
    "basic_industry": "Auto Components & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 51.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 43.31,
+   "pe_stored_vs_ttm_pct": -12.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -2967,10 +2978,15 @@
    "cls_industry": "Auto Components",
    "nse_industry": "Auto Components",
    "basic_industry": "Auto Components & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 64.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 25.97,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3147,11 +3163,16 @@
    "cls_industry": "Auto Components",
    "nse_industry": "Auto Components",
    "basic_industry": "Auto Components & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 151.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.36,
+   "pe_stored_vs_ttm_pct": 6.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -3497,10 +3518,15 @@
    "cls_industry": "Auto Components",
    "nse_industry": "Auto Components",
    "basic_industry": "Auto Components & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 11.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 60.04,
+   "pe_stored_vs_ttm_pct": 1.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3809,11 +3835,16 @@
    "cls_industry": "Auto Components",
    "nse_industry": "Auto Components",
    "basic_industry": "Auto Components & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 262.87,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 2.02,
+   "pe_stored_vs_ttm_pct": -3.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4504,16 +4535,11 @@
    "cls_industry": "Auto Components",
    "nse_industry": "Auto Components",
    "basic_industry": "Auto Components & Equipments",
-   "ttm_net_profit": 8.41,
-   "ttm_quarters": [
-    "Mar 2025",
-    "Jun 2025",
-    "Dec 2025",
-    "Jun 2026"
-   ],
-   "pe_ttm": 26.95,
-   "pe_stored_vs_ttm_pct": -11.0,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -5265,16 +5291,16 @@
    "cls_industry": "Auto Components",
    "nse_industry": "Auto Components",
    "basic_industry": "Auto Components & Equipments",
-   "ttm_net_profit": 2.73,
+   "ttm_net_profit": 1.66,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 38.42,
-   "pe_stored_vs_ttm_pct": 64.4,
-   "pe_stored_differs": true,
+   "pe_ttm": 63.18,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
