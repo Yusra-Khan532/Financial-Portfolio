@@ -3,7 +3,7 @@
  "industry": "Consumer Durables",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:53:28+00:00",
+ "fetched_at": "2026-12-21T16:08:58+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Plywood%20Boards/%20Laminates answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-consumer-durables--consumer-durables--plywood-boards-laminates",
@@ -385,8 +388,8 @@
   "median_return_1y": -5.1,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.4,
-  "median_pe_ttm": 36.5,
-  "with_pe_ttm": 6,
+  "median_pe_ttm": 29.7,
+  "with_pe_ttm": 10,
   "rose_1y": 4,
   "fell_1y": 7,
   "with_return_1y": 11,
@@ -394,10 +397,28 @@
   "with_pe": 11,
   "pe_stored_differs": [
    {
+    "symbol": "GREENLAM",
+    "pe_stored": 71.77,
+    "pe_ttm": 68.97,
+    "differs_pct": 4.1
+   },
+   {
+    "symbol": "AIROLAM",
+    "pe_stored": 22.03,
+    "pe_ttm": 21.53,
+    "differs_pct": 2.3
+   },
+   {
     "symbol": "ARCHIDPLY",
     "pe_stored": 9.14,
     "pe_ttm": 8.87,
     "differs_pct": 3.0
+   },
+   {
+    "symbol": "516003",
+    "pe_stored": 29.32,
+    "pe_ttm": 28.7,
+    "differs_pct": 2.2
    }
   ],
   "quarter_sums": {
@@ -408,50 +429,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 7,
+   "companies": 12,
    "revenue": [
-    2981.3,
-    2920.7,
-    3169.4,
-    3189.2,
-    3580.1
+    4192.0,
+    4007.2,
+    4427.6,
+    4380.9,
+    4955.0
    ],
    "net_profit": [
-    119.0,
-    136.9,
-    150.8,
-    172.3,
-    192.1
+    160.8,
+    144.6,
+    197.4,
+    197.3,
+    234.5
    ],
    "revenue_text": [
-    "2,981",
-    "2,921",
-    "3,169",
-    "3,189",
-    "3,580"
+    "4,192",
+    "4,007",
+    "4,428",
+    "4,381",
+    "4,955"
    ],
    "net_profit_text": [
-    "119",
-    "137",
-    "151",
-    "172",
-    "192"
+    "161",
+    "145",
+    "197",
+    "197",
+    "234"
    ],
-   "revenue_yoy_pct": 20.1,
-   "revenue_qoq_pct": 12.3,
-   "net_profit_yoy_pct": 61.4,
-   "net_profit_qoq_pct": 11.5,
+   "revenue_yoy_pct": 18.2,
+   "revenue_qoq_pct": 13.1,
+   "net_profit_yoy_pct": 45.8,
+   "net_profit_qoq_pct": 18.9,
    "op_margin_pct": [
-    10.9,
-    11.6,
-    11.6,
-    12.2,
-    11.7
+    11.1,
+    11.0,
+    11.5,
+    11.3,
+    11.0
    ]
   },
-  "quarter_profit_grew": 5,
-  "quarter_profit_fell": 1,
-  "quarter_in_loss": 1
+  "quarter_profit_grew": 8,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 2
  },
  "companies": [
   {
@@ -518,11 +539,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 85.08,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 68.97,
+   "pe_stored_vs_ttm_pct": 4.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 18.6
   },
   {
@@ -665,10 +691,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 27.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.72,
+   "pe_stored_vs_ttm_pct": -1.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 1.8
   },
@@ -698,11 +729,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 6.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.53,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.5
   },
   {
@@ -807,11 +843,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 3.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.7,
+   "pe_stored_vs_ttm_pct": 2.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.4
   },
   {
@@ -999,7 +1040,7 @@
    "profit_cagr": null,
    "operating_margin": -55.08,
    "return_1y": -51.41,
-   "ret_3m": null,
+   "ret_3m": 4.67,
    "ret_6m": -46.95,
    "pct_from_high": 50.34,
    "sector": "Consumer Durables",
@@ -1010,8 +1051,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plywood Boards/ Laminates",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -1.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1150,19 +1196,126 @@
    "name": "Greenlam Industries Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    808.3,
+    706.4,
+    857.7,
+    796.7,
+    875.2
+   ],
+   "operating_profit": [
+    104.4,
+    68.2,
+    108.2,
+    79.8,
+    84.7
+   ],
+   "net_profit": [
+    32.3,
+    -0.2,
+    39.5,
+    21.3,
+    24.5
+   ],
+   "other_income": [
+    1.2,
+    2.5,
+    2.0,
+    6.0,
+    6.9
+   ],
+   "total_income": [
+    809.5,
+    708.9,
+    859.7,
+    802.7,
+    882.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.3,
+   "revenue_qoq_pct": 9.9,
+   "net_profit_yoy_pct": -24.3,
+   "op_margin_pct": [
+    12.9,
+    9.7,
+    12.6,
+    10.0,
+    9.7
+   ],
+   "revenue_text": [
+    "808",
+    "706",
+    "858",
+    "797",
+    "875"
+   ],
+   "net_profit_text": [
+    "32",
+    "−0",
+    "39",
+    "21",
+    "24"
+   ],
+   "other_income_text": [
+    "1",
+    "3",
+    "2",
+    "6",
+    "7"
+   ],
+   "total_income_text": [
+    "809",
+    "709",
+    "860",
+    "803",
+    "882"
+   ],
+   "total_income_yoy_pct": 9.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1703,
+    2026,
+    2306,
+    2569,
+    3046
+   ],
+   "net_profit_yearly": [
+    91,
+    128,
+    138,
+    70,
+    56
+   ],
+   "operating_profit_yearly": [
+    187,
+    233,
+    295,
+    275,
+    325
+   ],
+   "op_margin_yearly_pct": [
+    11.0,
+    11.5,
+    12.8,
+    10.7,
+    10.7
+   ],
+   "revenue_cagr_4y_pct": 15.6,
+   "ttm_net_profit": 85.08,
+   "pe_ttm": 68.97
   },
   {
    "symbol": "STYLAMIND",
@@ -1547,38 +1700,230 @@
    "name": "Rushil Decor Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    235.7,
+    216.5,
+    230.9,
+    229.0,
+    295.3
+   ],
+   "operating_profit": [
+    22.5,
+    23.1,
+    26.5,
+    18.3,
+    28.2
+   ],
+   "net_profit": [
+    5.2,
+    5.3,
+    10.1,
+    2.0,
+    10.1
+   ],
+   "other_income": [
+    0.6,
+    0.8,
+    3.7,
+    0.9,
+    0.1
+   ],
+   "total_income": [
+    236.3,
+    217.3,
+    234.6,
+    229.9,
+    295.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.3,
+   "revenue_qoq_pct": 29.0,
+   "net_profit_yoy_pct": 94.8,
+   "op_margin_pct": [
+    9.5,
+    10.7,
+    11.5,
+    8.0,
+    9.6
+   ],
+   "revenue_text": [
+    "236",
+    "217",
+    "231",
+    "229",
+    "295"
+   ],
+   "net_profit_text": [
+    "5",
+    "5",
+    "10",
+    "2",
+    "10"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "4",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "236",
+    "217",
+    "235",
+    "230",
+    "295"
+   ],
+   "total_income_yoy_pct": 25.0,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    898,
+    862
+   ],
+   "net_profit_yearly": [
+    48,
+    7
+   ],
+   "operating_profit_yearly": [
+    106,
+    70
+   ],
+   "op_margin_yearly_pct": [
+    11.8,
+    8.1
+   ],
+   "ttm_net_profit": 27.49,
+   "pe_ttm": 20.72
   },
   {
    "symbol": "AIROLAM",
    "name": "Airo Lam Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    61.9,
+    69.8,
+    57.9,
+    65.9,
+    81.5
+   ],
+   "operating_profit": [
+    6.1,
+    5.2,
+    3.3,
+    4.7,
+    6.8
+   ],
+   "net_profit": [
+    2.4,
+    1.4,
+    0.3,
+    1.3,
+    3.8
+   ],
+   "other_income": [
+    -0.0,
+    0.2,
+    0.8,
+    0.2,
+    0.2
+   ],
+   "total_income": [
+    61.8,
+    69.9,
+    58.7,
+    66.1,
+    81.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 31.8,
+   "revenue_qoq_pct": 23.7,
+   "net_profit_yoy_pct": 61.6,
+   "op_margin_pct": [
+    9.9,
+    7.5,
+    5.6,
+    7.1,
+    8.4
+   ],
+   "revenue_text": [
+    "62",
+    "70",
+    "58",
+    "66",
+    "82"
+   ],
+   "net_profit_text": [
+    "2",
+    "1",
+    "0",
+    "1",
+    "4"
+   ],
+   "other_income_text": [
+    "−0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "62",
+    "70",
+    "59",
+    "66",
+    "82"
+   ],
+   "total_income_yoy_pct": 32.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    199,
+    206,
+    214,
+    243
+   ],
+   "net_profit_yearly": [
+    7,
+    8,
+    3,
+    6
+   ],
+   "operating_profit_yearly": [
+    17,
+    19,
+    14,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    8.3,
+    9.3,
+    6.3,
+    8.0
+   ],
+   "ttm_net_profit": 6.83,
+   "pe_ttm": 21.53
   },
   {
    "symbol": "ARCHIDPLY",
@@ -1837,19 +2182,126 @@
    "name": "Duroply Industries Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    104.5,
+    93.1,
+    111.6,
+    99.6,
+    122.2
+   ],
+   "operating_profit": [
+    6.2,
+    5.0,
+    4.8,
+    4.4,
+    8.6
+   ],
+   "net_profit": [
+    2.4,
+    1.4,
+    -2.5,
+    0.6,
+    4.4
+   ],
+   "other_income": [
+    0.3,
+    0.4,
+    0.4,
+    0.4,
+    0.0
+   ],
+   "total_income": [
+    104.8,
+    93.5,
+    112.0,
+    100.0,
+    122.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.0,
+   "revenue_qoq_pct": 22.7,
+   "net_profit_yoy_pct": 81.7,
+   "op_margin_pct": [
+    5.9,
+    5.4,
+    4.3,
+    4.4,
+    7.0
+   ],
+   "revenue_text": [
+    "104",
+    "93",
+    "112",
+    "100",
+    "122"
+   ],
+   "net_profit_text": [
+    "2",
+    "1",
+    "−2",
+    "1",
+    "4"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "105",
+    "93",
+    "112",
+    "100",
+    "122"
+   ],
+   "total_income_yoy_pct": 16.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    191,
+    302,
+    323,
+    372,
+    403
+   ],
+   "net_profit_yearly": [
+    -6,
+    5,
+    1,
+    8,
+    3
+   ],
+   "operating_profit_yearly": [
+    5,
+    16,
+    12,
+    17,
+    21
+   ],
+   "op_margin_yearly_pct": [
+    2.4,
+    5.2,
+    3.7,
+    4.6,
+    5.2
+   ],
+   "revenue_cagr_4y_pct": 20.5,
+   "ttm_net_profit": 3.97,
+   "pe_ttm": 28.7
   },
   {
    "symbol": "MILTON",
@@ -2153,18 +2605,125 @@
    "name": "Adhata Global Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.3,
+    0.7,
+    0.1,
+    0.5,
+    0.7
+   ],
+   "operating_profit": [
+    -0.6,
+    -0.3,
+    -0.4,
+    -0.2,
+    -0.3
+   ],
+   "net_profit": [
+    -0.5,
+    -0.2,
+    -0.8,
+    -0.2,
+    -0.4
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.4,
+    0.7,
+    0.1,
+    0.5,
+    0.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 111.8,
+   "revenue_qoq_pct": 44.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -167.6,
+    -41.2,
+    -366.7,
+    -38.0,
+    -48.6
+   ],
+   "revenue_text": [
+    "0",
+    "1",
+    "0",
+    "0",
+    "1"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−1",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": 105.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    10,
+    5,
+    5,
+    3
+   ],
+   "net_profit_yearly": [
+    -1,
+    -4,
+    -1,
+    0,
+    -2
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -4,
+    -1,
+    0,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -6.9,
+    -40.6,
+    -12.8,
+    1.1,
+    -43.3
+   ],
+   "revenue_cagr_4y_pct": -18.6,
+   "ttm_net_profit": -1.56,
    "pe_ttm": null
   }
  ],

@@ -3,7 +3,7 @@
  "industry": "Household Products",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:52:31+00:00",
+ "fetched_at": "2026-12-21T16:07:46+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=industry&name=Household%20Products answered 404"
  },
  "unlisted": {
   "doc_id": "A-I-fast-moving-consumer-goods--household-products",
@@ -338,50 +341,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 10,
+   "companies": 12,
    "revenue": [
-    2684.1,
-    2695.2,
-    2485.3,
-    3447.9,
-    2972.8
+    2722.1,
+    2752.7,
+    2512.4,
+    3474.5,
+    3016.6
    ],
    "net_profit": [
-    186.9,
-    367.6,
-    326.1,
-    312.0,
-    103.8
+    187.8,
+    368.2,
+    326.0,
+    312.3,
+    104.6
    ],
    "revenue_text": [
-    "2,684",
-    "2,695",
-    "2,485",
-    "3,448",
-    "2,973"
+    "2,722",
+    "2,753",
+    "2,512",
+    "3,474",
+    "3,017"
    ],
    "net_profit_text": [
-    "187",
+    "188",
     "368",
     "326",
     "312",
-    "104"
+    "105"
    ],
    "revenue_yoy_pct": 10.8,
-   "revenue_qoq_pct": -13.8,
-   "net_profit_yoy_pct": -44.5,
-   "net_profit_qoq_pct": -66.7,
+   "revenue_qoq_pct": -13.2,
+   "net_profit_yoy_pct": -44.3,
+   "net_profit_qoq_pct": -66.5,
    "op_margin_pct": [
-    13.5,
-    12.3,
-    13.2,
+    13.4,
+    12.2,
+    13.1,
     14.2,
     7.8
    ]
   },
-  "quarter_profit_grew": 1,
+  "quarter_profit_grew": 2,
   "quarter_profit_fell": 7,
-  "quarter_in_loss": 3
+  "quarter_in_loss": 4
  },
  "companies": [
   {
@@ -955,11 +958,16 @@
    "cls_industry": "Household Products",
    "nse_industry": "Household Products",
    "basic_industry": "Household Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 3.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.9,
+   "pe_stored_vs_ttm_pct": -9.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -1064,8 +1072,13 @@
    "cls_industry": "Household Products",
    "nse_industry": "Household Products",
    "basic_industry": "Household Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -2088,22 +2101,7 @@
   },
   {
    "symbol": "NIPPOBATRY",
-   "name": "Indo-National Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "504093",
@@ -2233,79 +2231,19 @@
   },
   {
    "symbol": "524136",
-   "name": "Pee Cee Cosma Sope Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "531663",
-   "name": "Yuvraaj Hygiene Products Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "543453",
-   "name": "Alkosign Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "KSHITIJPOL",
-   "name": "Kshitij Polyline Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "SUNDARAM",
@@ -2438,19 +2376,126 @@
    "name": "Ambica Agarbathies & Aroma Industries Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    34.6,
+    54.0,
+    22.3,
+    24.6,
+    40.2
+   ],
+   "operating_profit": [
+    1.8,
+    3.3,
+    2.0,
+    3.2,
+    2.5
+   ],
+   "net_profit": [
+    0.9,
+    0.6,
+    0.8,
+    1.1,
+    1.1
+   ],
+   "other_income": [
+    2.1,
+    1.2,
+    3.4,
+    2.0,
+    2.4
+   ],
+   "total_income": [
+    36.8,
+    55.2,
+    25.7,
+    26.6,
+    42.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.2,
+   "revenue_qoq_pct": 63.2,
+   "net_profit_yoy_pct": 15.1,
+   "op_margin_pct": [
+    5.3,
+    6.1,
+    8.8,
+    12.8,
+    6.3
+   ],
+   "revenue_text": [
+    "35",
+    "54",
+    "22",
+    "25",
+    "40"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "3",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "37",
+    "55",
+    "26",
+    "27",
+    "43"
+   ],
+   "total_income_yoy_pct": 15.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    116,
+    117,
+    98,
+    124,
+    141
+   ],
+   "net_profit_yearly": [
+    2,
+    3,
+    -4,
+    0,
+    3
+   ],
+   "operating_profit_yearly": [
+    14,
+    7,
+    4,
+    10,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    12.1,
+    6.3,
+    3.9,
+    8.3,
+    7.2
+   ],
+   "revenue_cagr_4y_pct": 4.9,
+   "ttm_net_profit": 3.56,
+   "pe_ttm": 11.9
   },
   {
    "symbol": "530853",
@@ -2709,18 +2754,125 @@
    "name": "Photoquip India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.4,
+    3.5,
+    4.8,
+    2.0,
+    3.6
+   ],
+   "operating_profit": [
+    0.2,
+    0.1,
+    -0.6,
+    -0.6,
+    -0.1
+   ],
+   "net_profit": [
+    -0.0,
+    0.0,
+    -0.9,
+    -0.8,
+    -0.3
+   ],
+   "other_income": [
+    0.4,
+    0.4,
+    0.2,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    3.8,
+    3.9,
+    5.0,
+    2.3,
+    3.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.6,
+   "revenue_qoq_pct": 80.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    6.7,
+    1.4,
+    -12.4,
+    -29.6,
+    -3.9
+   ],
+   "revenue_text": [
+    "3",
+    "4",
+    "5",
+    "2",
+    "4"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "−1",
+    "−1",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "4",
+    "5",
+    "2",
+    "4"
+   ],
+   "total_income_yoy_pct": 2.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    12,
+    16,
+    17,
+    14
+   ],
+   "net_profit_yearly": [
+    -2,
+    -4,
+    -2,
+    0,
+    -1
+   ],
+   "operating_profit_yearly": [
+    0,
+    -2,
+    -1,
+    1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -3.0,
+    -15.2,
+    -3.2,
+    7.6,
+    -0.8
+   ],
+   "revenue_cagr_4y_pct": 3.9,
+   "ttm_net_profit": -2.02,
    "pe_ttm": null
   },
   {

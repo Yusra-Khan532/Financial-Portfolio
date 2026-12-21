@@ -3,7 +3,7 @@
  "industry": "Consumer Durables",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:54:15+00:00",
+ "fetched_at": "2026-12-21T16:10:14+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Ceramics answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-consumer-durables--consumer-durables--ceramics",
@@ -823,8 +826,8 @@
   "median_return_1y": -12.3,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.3,
-  "median_pe_ttm": 24.2,
-  "with_pe_ttm": 4,
+  "median_pe_ttm": 19.1,
+  "with_pe_ttm": 5,
   "rose_1y": 3,
   "fell_1y": 5,
   "with_return_1y": 8,
@@ -836,6 +839,12 @@
     "pe_stored": 139.85,
     "pe_ttm": 518.18,
     "differs_pct": -73.0
+   },
+   {
+    "symbol": "ORIENTBELL",
+    "pe_stored": 17.49,
+    "pe_ttm": 16.84,
+    "differs_pct": 3.9
    },
    {
     "symbol": "MURUDCERA",
@@ -852,48 +861,48 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 7,
+   "companies": 8,
    "revenue": [
-    2455.5,
-    2472.6,
-    2957.5,
-    2780.1,
-    3086.5
+    2620.6,
+    2641.4,
+    3172.1,
+    2983.9,
+    3315.5
    ],
    "net_profit": [
-    169.4,
-    118.5,
-    154.7,
-    200.7,
-    228.1
+    172.6,
+    121.9,
+    160.9,
+    209.0,
+    240.5
    ],
    "revenue_text": [
-    "2,456",
-    "2,473",
-    "2,958",
-    "2,780",
-    "3,086"
+    "2,621",
+    "2,641",
+    "3,172",
+    "2,984",
+    "3,316"
    ],
    "net_profit_text": [
-    "169",
-    "118",
-    "155",
-    "201",
-    "228"
+    "173",
+    "122",
+    "161",
+    "209",
+    "240"
    ],
-   "revenue_yoy_pct": 25.7,
-   "revenue_qoq_pct": 11.0,
-   "net_profit_yoy_pct": 34.7,
-   "net_profit_qoq_pct": 13.7,
+   "revenue_yoy_pct": 26.5,
+   "revenue_qoq_pct": 11.1,
+   "net_profit_yoy_pct": 39.3,
+   "net_profit_qoq_pct": 15.1,
    "op_margin_pct": [
-    12.2,
-    12.2,
-    11.4,
-    13.6,
-    13.5
+    11.8,
+    11.8,
+    11.1,
+    13.2,
+    13.2
    ]
   },
-  "quarter_profit_grew": 2,
+  "quarter_profit_grew": 3,
   "quarter_profit_fell": 5,
   "quarter_in_loss": 3
  },
@@ -1109,11 +1118,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Ceramics",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 30.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.84,
+   "pe_stored_vs_ttm_pct": 3.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 1.9
   },
   {
@@ -1892,38 +1906,130 @@
    "name": "Orient Bell Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    165.1,
+    168.8,
+    214.6,
+    203.8,
+    229.0
+   ],
+   "operating_profit": [
+    9.3,
+    10.3,
+    15.0,
+    16.6,
+    21.4
+   ],
+   "net_profit": [
+    3.2,
+    3.4,
+    6.2,
+    8.3,
+    12.4
+   ],
+   "other_income": [
+    0.5,
+    0.5,
+    1.3,
+    1.0,
+    1.1
+   ],
+   "total_income": [
+    165.6,
+    169.3,
+    216.0,
+    204.8,
+    230.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 38.7,
+   "revenue_qoq_pct": 12.4,
+   "net_profit_yoy_pct": 288.1,
+   "op_margin_pct": [
+    5.6,
+    6.1,
+    7.0,
+    8.1,
+    9.3
+   ],
+   "revenue_text": [
+    "165",
+    "169",
+    "215",
+    "204",
+    "229"
+   ],
+   "net_profit_text": [
+    "3",
+    "3",
+    "6",
+    "8",
+    "12"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "166",
+    "169",
+    "216",
+    "205",
+    "230"
+   ],
+   "total_income_yoy_pct": 38.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    654,
+    705,
+    674,
+    670,
+    691
+   ],
+   "net_profit_yearly": [
+    32,
+    22,
+    1,
+    3,
+    12
+   ],
+   "operating_profit_yearly": [
+    56,
+    47,
+    21,
+    29,
+    40
+   ],
+   "op_margin_yearly_pct": [
+    8.5,
+    6.7,
+    3.1,
+    4.3,
+    5.7
+   ],
+   "revenue_cagr_4y_pct": 1.4,
+   "ttm_net_profit": 30.31,
+   "pe_ttm": 16.84
   },
   {
    "symbol": "EXXARO",
-   "name": "Exxaro Tiles Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "MURUDCERA",
@@ -2053,41 +2159,11 @@
   },
   {
    "symbol": "544073",
-   "name": "Manoj Ceramic Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "REGENCERAM",
-   "name": "Regency Ceramics Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "515085",
