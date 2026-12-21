@@ -792,13 +792,13 @@ ROWS = {"demand.rows": (["Measure", "Latest", "Period", "What it tells you"], "D
         "watch.rows": (["Indicator", "Why it matters", "When"], "What to watch and when")}
 
 
-def render_slot(reg: Registry, slot: Slot, text: str) -> str:
+def render_slot(reg: Registry, slot: Slot, text: str, split: bool = True) -> str:
     if slot.id in ROWS:
         head, cap = ROWS[slot.id]
         return _rows_html(reg, text, head, cap)
     if slot.id.startswith(("drivers.", "risk.")) and slot.id.split(".")[1].isdigit():
         first, _, rest = (text or "").strip().partition("\n")
-        return f"<h3>{esc(first.strip().strip('#').strip())}</h3>{reg.render(rest)}" if rest.strip() else ""
+        return f"<h3>{esc(first.strip().strip('#').strip())}</h3>{reg.render(rest, split)}" if rest.strip() else ""
     if slot.id == "faq.more":
         out = []
         for chunk in re.split(r"\n\s*\n", (text or "").strip()):
@@ -806,7 +806,7 @@ def render_slot(reg: Registry, slot: Slot, text: str) -> str:
             if q.strip() and a.strip():
                 out.append(f"<details><summary>{reg.render_text(q.strip())}</summary><p>{reg.render_text(a.strip())}</p></details>")
         return "".join(out)
-    return reg.render(text)
+    return reg.render(text, split)
 
 
 def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
@@ -817,23 +817,23 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
     prose = prose or {}
     held: Dict[str, List[str]] = {}
 
-    def one(slot: Slot) -> str:
+    def one(slot: Slot, split: bool = True) -> str:
         text = prose.get(slot.id)
         if text is None:
             held[slot.id] = ["not written yet"]
         else:
             why = reg.check(text) + (check(slot.id, text) if check else [])
             if not why:
-                return render_slot(reg, slot, text)
+                return render_slot(reg, slot, text, split)
             held[slot.id] = why
         fb = slot.fallback
         if fb and not reg.check(fb) and all(reg.has(m.group(1)) for m in re.finditer(r"\{\{\s*([^}|\s]+)", fb)):
-            return reg.render(fb)
+            return reg.render(fb, split)
         return ""
 
     sections = []
     for s in rep.sections:
-        lead_html = one(s.lead)
+        lead_html = one(s.lead, split=False)          # the one-line answer stays one paragraph
         if lead_html.startswith("<p>") and lead_html.endswith("</p>"):
             lead_html = lead_html[3:-4]
         body = "".join(b.html if b.slot is None else one(b.slot) for b in s.blocks)

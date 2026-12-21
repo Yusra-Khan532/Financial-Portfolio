@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import re
 import tempfile
+from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 from typing import Dict, List, Optional, Tuple
@@ -73,13 +74,34 @@ def _units(v: str) -> Optional[Decimal]:
     return None if v == "-" else Decimal(v.replace(",", ""))
 
 
-def parse(pages: List[str], link: str, names: Dict[str, str], listed: Dict[str, str], digest: Optional[str] = None
-          ) -> Tuple[str, List[Figure], List[Figure], List[str], List[str], List[str]]:
-    """(month 'November 2026', figures, class totals, unmatched names, listed names, refused tables with why) from the release's page texts."""
-    figs: List[Figure] = []
-    totals: List[Figure] = []
-    unmatched: List[str] = []
-    seen_listed: List[str] = []
+@dataclass
+class OemTable:
+    """One maker-wise table as FADA prints it, read and checked by oem_tables (shared with alt-data's vehicles family, task #893)."""
+    cls: str                     # 2w, 3w, cv, ce, pv, tractor
+    words: str                   # "two-wheeler", ...
+    head: str                    # "Tractor OEM Nov'26"
+    page: int                    # 1-based page number
+    year: int
+    month: int
+    rows: List[Tuple[str, Optional[Decimal], Decimal, str, Optional[Decimal]]]   # name, units, share %, the line as read, last year's units
+    total: Decimal
+    total_line: str
+    total_last: Optional[Decimal]   # the Total row's units for the same month last year
+
+    @property
+    def period(self) -> str:
+        return f"{date(self.year, self.month, 1):%B} {self.year}"
+
+    @property
+    def period_end(self) -> date:
+        return date.fromordinal(date(self.year + (self.month == 12), self.month % 12 + 1, 1).toordinal() - 1)
+
+
+def oem_tables(pages: List[str]) -> Tuple[Optional[str], List[OemTable], List[str]]:
+    """(month 'November 2026' or None, the tables that check, refused tables with why). A table is kept only when its Total row is found and
+    every row's printed market share is its units over the Total (within the two-decimal rounding); a table for another month than the first
+    one found is refused."""
+    tables: List[OemTable] = []
     refused: List[str] = []
     month: Optional[str] = None
     for no, text in enumerate(pages, 1):
@@ -93,9 +115,8 @@ def parse(pages: List[str], link: str, names: Dict[str, str], listed: Dict[str, 
             refused.append(f"{cls}: the table is for {this}, the release for {month}")
             continue
         month = this
-        end = date.fromordinal(date(year + (mi == 12), mi % 12 + 1, 1).toordinal() - 1)
         rows = []
-        total: Optional[Tuple[Decimal, str]] = None
+        total: Optional[Tuple[Decimal, str, Optional[Decimal]]] = None
         prev = ""
         for line in (text or "")[h.end():].splitlines():
             s = re.sub(r"\s+", " ", line).strip()
@@ -112,19 +133,32 @@ def parse(pages: List[str], link: str, names: Dict[str, str], listed: Dict[str, 
             if r.group("name").strip().lower() == "total":
                 v = _units(r.group("v1"))
                 if v:
-                    total = (v, s)
+                    total = (v, s, _units(r.group("v2")))
                 break
-            rows.append((r.group("name").strip(), _units(r.group("v1")), Decimal(r.group("s1").rstrip("%")), s))
+            rows.append((r.group("name").strip(), _units(r.group("v1")), Decimal(r.group("s1").rstrip("%")), s, _units(r.group("v2"))))
         if not total or not rows:
             refused.append(f"{cls}: no Total row")
             continue
-        off = [n for n, v, sh, _ in rows if v is not None and abs(v / total[0] * 100 - sh) > Decimal("0.006")]
+        off = [n for n, v, sh, _, _ in rows if v is not None and abs(v / total[0] * 100 - sh) > Decimal("0.006")]
         if off:
             refused.append(f"{cls}: the market share of {', '.join(off[:3])} is not its units over the Total")
             continue
-        label_head = f"{h.group(1).strip()} OEM {h.group(2)}'{h.group(3)}"
+        tables.append(OemTable(cls, words, f"{h.group(1).strip()} OEM {h.group(2)}'{h.group(3)}", no, year, mi, rows, total[0], total[1], total[2]))
+    return month, tables, refused
+
+
+def parse(pages: List[str], link: str, names: Dict[str, str], listed: Dict[str, str], digest: Optional[str] = None
+          ) -> Tuple[str, List[Figure], List[Figure], List[str], List[str], List[str]]:
+    """(month 'November 2026', figures, class totals, unmatched names, listed names, refused tables with why) from the release's page texts."""
+    figs: List[Figure] = []
+    totals: List[Figure] = []
+    unmatched: List[str] = []
+    seen_listed: List[str] = []
+    month, tables, refused = oem_tables(pages)
+    for t in tables:
+        cls, words, this, end, no, label_head = t.cls, t.words, t.period, t.period_end, t.page, t.head
         taken = set()
-        for name, v, sh, line in rows:
+        for name, v, sh, line, _ in t.rows:
             if v is None:
                 continue
             key = names.get(norm(name))
@@ -144,8 +178,8 @@ def parse(pages: List[str], link: str, names: Dict[str, str], listed: Dict[str, 
                                period=this, period_end=end, value=sh, unit="percent", source_kind="industry_body", source_name=SOURCE,
                                link=link, page=no, quote=quote_, reader="fada", source_sha=digest))
         totals.append(Figure(company="industry-total", measure=f"retail_units_{cls}_all", label=f"Retail registrations, all {words}s (FADA)",
-                             period=this, period_end=end, value=total[0], unit="vehicles", source_kind="industry_body", source_name=SOURCE,
-                             link=link, page=no, quote=f"FADA vehicle retail data, {label_head}: {total[1]}", reader="fada", source_sha=digest))
+                             period=this, period_end=end, value=t.total, unit="vehicles", source_kind="industry_body", source_name=SOURCE,
+                             link=link, page=no, quote=f"FADA vehicle retail data, {label_head}: {t.total_line}", reader="fada", source_sha=digest))
     if month is None:
         raise BadAnswer("FADA's release has no maker-wise (OEM) table")
     return month, figs, totals, list(dict.fromkeys(unmatched)), list(dict.fromkeys(seen_listed)), refused
