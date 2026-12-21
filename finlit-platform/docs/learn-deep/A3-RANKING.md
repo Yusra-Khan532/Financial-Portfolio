@@ -129,11 +129,11 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 123 | odd | `A-B-textiles--textiles-apparels--other-textile-products` | Other Textile Products | sub | 283 | 2,11,604 || deep |
 | 124 | even | `A-B-financial-services--financial-technology--financial-technology` | Financial Technology (Fintech) | sub | 14 | 2,08,422 |  |
 | 125 | odd | `A-B-financial-services--finance--housing-finance-company` | Housing Finance Company | sub | 20 | 2,04,771 || deep |
-| 126 | even | `A-B-capital-goods--industrial-products--cables-electricals` | Cables - Electricals | sub | 26 | 2,04,319 |  |
+| 126 | even | `A-B-capital-goods--industrial-products--cables-electricals` | Cables - Electricals | sub | 26 | 2,04,319 | deep |
 | 127 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--edible-oil` | Edible Oil | sub | 40 | 1,90,800 || deep |
 | 128 | even | `A-B-chemicals--chemicals-petrochemicals--explosives` | Explosives | sub | 5 | 1,87,370 |  |
 | 129 | odd | `A-B-metals-mining--minerals-mining--industrial-minerals` | Industrial Minerals | sub | 15 | 1,84,698 || deep |
-| 130 | even | `A-I-metals-mining--minerals-mining` | Minerals & Mining | industry | 15 | 1,84,698 |  |
+| 130 | even | `A-I-metals-mining--minerals-mining` | Minerals & Mining | industry | 15 | 1,84,698 | deep |
 | 131 | odd | `A-B-chemicals--fertilizers-agrochemicals--fertilizers` | Fertilizers | sub | 28 | 1,82,260 || deep |
 | 132 | even | `A-B-consumer-durables--consumer-durables--consumer-electronics` | Consumer Electronics | sub | 24 | 1,67,534 |  |
 | 133 | odd | `A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier` | LPG/CNG/PNG/LN G Supplier | sub | 9 | 1,65,847 || deep |
@@ -147,21 +147,21 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 141 | odd | `A-B-telecommunication--telecom-services--telecom-infrastructure` | Telecom - Infrastructure | sub | 10 | 1,37,085 || deep |
 | 142 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee` | Tea & Coffee | sub | 27 | 1,33,177 |  |
 | 143 | odd | `A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals` | Pesticides & Agrochemicals | sub | 34 | 1,32,736 || deep |
-| 144 | even | `A-B-capital-goods--industrial-products--plastic-products-industrial` | Plastic Products - Industrial | sub | 75 | 1,29,286 |  |
+| 144 | even | `A-B-capital-goods--industrial-products--plastic-products-industrial` | Plastic Products - Industrial | sub | 75 | 1,29,286 | deep |
 | 145 | odd | `A-B-capital-goods--industrial-products--other-industrial-products` | Other Industrial Products | sub | 56 | 1,26,610 || deep |
 | 146 | even | `A-I-media-entertainment-publication--entertainment` | Entertainment | industry | 88 | 1,21,934 |  |
 | 147 | odd | `A-B-services--commercial-services-supplies--diversified-commercial-services` | Diversified Commercial Services | sub | 169 | 1,19,459 || deep |
-| 148 | even | `A-B-capital-goods--industrial-manufacturing--ship-building-allied-services` | Ship Building & Allied Services | sub | 5 | 1,15,756 |  |
+| 148 | even | `A-B-capital-goods--industrial-manufacturing--ship-building-allied-services` | Ship Building & Allied Services | sub | 5 | 1,15,756 | deep |
 | 149 | odd | `A-B-information-technology--it-software--software-products` | Software Products | sub | 53 | 1,12,460 || deep |
-| 150 | even | `A-B-financial-services--banks--other-bank` | Other Bank | sub | 9 | 1,04,843 |  |
+| 150 | even | `A-B-financial-services--banks--other-bank` | Other Bank | sub | 9 | 1,04,843 | deep |
 | 151 | odd | `A-B-textiles--textiles-apparels--garments-apparels` | Garments & Apparels | sub | 66 | 1,03,243 || deep |
 | 152 | even | `A-B-metals-mining--diversified-metals--diversified-metals` | Diversified Metals | sub | 5 | 1,02,254 |  |
 | 153 | odd | `A-I-metals-mining--diversified-metals` | Diversified Metals | industry | 5 | 1,02,254 || deep |
 | 154 | even | `A-B-consumer-services--retailing--internet-catalogue-retail` | Internet & Catalogue Retail | sub | 10 | 1,00,190 |  |
 | 155 | odd | `A-B-services--transport-infrastructure--airport-airport-services` | Airport & Airport services | sub | 2 | 99,156 || deep |
-| 156 | even | `A-I-diversified--diversified` | Diversified | industry | 19 | 97,567 |  |
+| 156 | even | `A-I-diversified--diversified` | Diversified | industry | 19 | 97,567 | deep |
 | 157 | odd | `A-M-diversified` | Diversified | macro | 19 | 97,567 || deep |
-| 158 | even | `A-S-diversified` | Diversified | sector | 19 | 97,567 |  |
+| 158 | even | `A-S-diversified` | Diversified | sector | 19 | 97,567 | deep |
 | 159 | odd | `A-B-consumer-services--leisure-services--tour-travel-related-services` | Tour, Travel Related Services | sub | 23 | 90,541 || deep |
 | 160 | even | `A-B-diversified--diversified--diversified` | Diversified | sub | 16 | 89,698 |  |
 | 161 | odd | `A-B-healthcare--healthcare-services--healthcare-service-provider` | Healthcare Service Provider | sub | 38 | 87,504 || deep |
