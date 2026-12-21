@@ -1,0 +1,554 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--explosives",
+ "path": "/learn/sectors/chemicals/chemicals-petrochemicals/explosives",
+ "title": "Explosives",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed explosives makers earn from mines, infrastructure and defence, what their Jul–Sep 2026 results, margins, debt and valuations show, and the unlisted makers beside them, from FinLit data, official output figures and filings.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-chemicals--chemicals-petrochemicals--explosives.json",
+ "type": "full",
+ "questions": [
+  "Why did Solar Industries' profit jump in Jul–Sep 2026?",
+  "How does coal mining drive demand for explosives?",
+  "How do Solar Industries, Premier Explosives and Keltech Energies compare?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed explosives companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,87,981</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), Solar Industries <span class=\"lv\" data-lv=\"c:SOLARINDS:share_of_value_pct:1\">95.8</span>% of it; the three with five quarters of results grew Jul–Sep 2026 revenue 68.1% to ₹3,825 Cr and net profit 72.7% to ₹637 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,87,981</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> alone holds <span class=\"lv\" data-lv=\"c:SOLARINDS:share_of_value_pct:1\">95.8</span>% of that value; the next, Premier Explosives, is worth ₹2,958 Cr (prices of 21 Dec 2026).</span></li><li><b>Results.</b> <span>Revenue of the three companies with five quarters of results (Solar Industries, Premier Explosives and Keltech Energies) rose 68.1% to ₹3,825 Cr in Jul–Sep 2026 on a year earlier, and net profit attributable to shareholders rose 72.7% to ₹637 Cr; their combined operating margin was 27.1% against 24.9%.</span></li><li><b>Defence.</b> <span>Solar Industries' order book stood at ₹20,178 Cr at 30 Sep 2026, ₹17,568 Cr of it defence, and its defence sales rose 109% in Apr–Sep 2026, the company reported on 3 Nov 2026.</span></li><li><b>Mining demand.</b> <span>Coal output, the largest user of mining explosives, rose 23.1% in October 2026 on a year earlier, and iron ore output 26.4% (Office of the Economic Adviser).</span></li><li><b>Five years.</b> <span>Solar Industries' yearly revenue grew from ₹3,948 Cr in FY22 to ₹9,838 Cr in FY26, 25.6% a year, and its operating margin from 18.9% to 26.7%.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">4</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">5</span> companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+69.8</span>%.</span></li><li><b>Unlisted.</b> <span>CDET Explosive Industries, an unlisted detonator and explosives maker, reported consolidated revenue of ₹415.3 Cr and profit after tax of ₹69.1 Cr in FY24, with licensed capacity of 200 million detonators a year (ICRA, 4 Sep 2025).</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 244
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies make industrial explosives, detonators and defence products, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,87,981</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Solar Industries holds <span class=\"lv\" data-lv=\"c:SOLARINDS:share_of_value_pct:1\">95.8</span>% of that value and earned ₹9,838 Cr of revenue in FY26.",
+   "body_html": "<p>The companies in this sub-industry make the explosives that break rock. FinLit's report of 11 Dec 2026 describes them as makers of industrial explosives for mining and construction, and of ammunition, rockets and drones for defence. Solar Industries makes bulk and packaged explosives and detonators for coal and mineral mines and for infrastructure, sells abroad, and makes defence products such as ammunition, rocket propellants and drones. Premier Explosives makes explosives and defence and space products. Their customers are mine owners, Coal India and Singareni Collieries first among them, the builders of roads, tunnels and other infrastructure, and the defence forces.</p><p><b>The value chain.</b> It runs from a chemical plant to a blast hole. Ammonium nitrate, which FinLit's report of 11 Dec 2026 names as the main raw material, is bought from fertiliser and chemical makers. The explosives maker mixes it into packaged cartridges, or into bulk explosives that are made close to the mines and pumped into the holes, and adds the detonators and other initiating devices that set the charge off. Every step, from manufacture to storage and transport, is licensed by the Petroleum and Explosives Safety Organisation (PESO), the regulator FinLit's report names. The defence side buys propellants, explosives and parts and sells finished ammunition, rockets and drones to the Ministry of Defence and abroad.</p><p>This report is one part of FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals?view=full\">Chemicals &amp; Petrochemicals deep report</a>, which covers explosives beside petrochemicals, commodity chemicals and specialty chemicals and the industry-wide picture; the <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals/specialty-chemicals\">Specialty Chemicals report</a> covers the specialty makers. This report does not repeat them. The sub-industry's ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,87,981</span> Cr of value is the explosives part of the Chemicals &amp; Petrochemicals industry, and this report goes deeper on it: mining and defence demand, margins over five quarters and five years, balance sheets, valuations, who owns the companies, and the unlisted makers with published figures.</p><p><b>Size and concentration.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies in the sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,87,981</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. It is highly concentrated: <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> is worth ₹<span class=\"lv\" data-lv=\"c:SOLARINDS:market_cap:0g\">1,80,166</span> Cr (<span class=\"lv\" data-lv=\"c:SOLARINDS:share_of_value_pct:1\">95.8</span>%), and the other four are each worth a small fraction of it: <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a> ₹2,958 Cr, <a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a> ₹1,712 Cr, <a class=\"kd-lk2\" href=\"/stocks/544369\">Beezaasan Explotech</a> ₹1,606 Cr and <a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">GOCL Corporation</a> ₹1,538 Cr (prices of 21 Dec 2026). With five companies, the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value by definition. By revenue the gap is as wide: Solar Industries' FY26 revenue was ₹9,838 Cr, against ₹388 Cr at Premier Explosives and ₹532 Cr at Keltech Energies.</p><p><b>What each company sells.</b> The product split is not reported for the sub-industry as a whole, so it is given company by company as each one states it. Solar Industries' order book of ₹20,178 Cr at 30 Sep 2026 held ₹17,568 Cr of defence orders and ₹2,610 Cr of orders from Coal India and Singareni for mining explosives. Premier Explosives makes explosives and defence and space products. Keltech Energies, Beezaasan Explotech and GOCL Corporation are placed in Explosives by FinLit's classification table; the sources this report may use do not describe their product split.</p><p><b>Listed and unlisted.</b> Explosives are not made by listed companies alone. ICRA's rationale of 4 Sep 2025 for CDET Explosive Industries, a private maker in Wardha, Maharashtra, says the industrial explosives industry in India is highly regulated by the Government, leading to high entry barriers, and is at present dominated by the top 7-8 players. CDET reported consolidated revenue of ₹415.3 Cr in FY24. The state-owned Munitions India makes ammunition, explosives and pyrotechnics for the armed forces, the Ministry of Defence's annual report for 2024-25 states; FinLit's classification places it in Aerospace &amp; Defense. No official count of all licensed makers is in FinLit's sources, so the listed share of the market is not measured. Sums, shares of value and medians cover the listed companies only.</p><p><b>The operating environment.</b> Demand is firm on the mining side: coal output rose 23.1% in October 2026, iron ore 26.4% and cement, which needs limestone blasted from quarries, 15.4% (Office of the Economic Adviser). On the defence side, Solar's defence sales more than doubled in Apr–Sep 2026 (+109%), and the company said it expects to beat its FY27 guidance. Costs are rising across the economy: wholesale prices were 12.29% higher in October 2026 than a year earlier and consumer prices 6.09%. FinLit's Sector Pulse read the industry as \"below trend\" in FinLit's report of 11 Dec 2026. Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">4</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">5</span> listed companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">5</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table (NSE Indices)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,87,981</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Solar Industries <span class=\"lv\" data-lv=\"c:SOLARINDS:share_of_value_pct:1\">95.8</span>%</td></tr><tr><td>Revenue, 3 companies with results</td><td>₹3,825 Cr (+68.1%)</td><td>Jul–Sep 2026</td><td>On Jul–Sep 2025</td></tr><tr><td>Net profit attributable to shareholders, 3 companies</td><td>₹637 Cr (+72.7%)</td><td>Jul–Sep 2026</td><td>Consolidated, after minority interests</td></tr><tr><td>Solar Industries' order book</td><td>₹20,178 Cr</td><td>30 Sep 2026</td><td>₹17,568 Cr defence, ₹2,610 Cr Coal India and Singareni</td></tr><tr><td>Coal output</td><td>+23.1%</td><td>Oct 2026</td><td>The largest user of mining explosives</td></tr><tr><td>Iron ore output</td><td>+26.4%</td><td>Oct 2026</td><td>Mineral mining</td></tr><tr><td>Wholesale price inflation</td><td>12.29%</td><td>Oct 2026</td><td>Input costs</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 754
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal output rose 23.1% in October 2026, iron ore 26.4% and cement 15.4%, while Solar Industries held ₹17,568 Cr of defence orders and ₹2,610 Cr from Coal India and Singareni at 30 Sep 2026.",
+   "body_html": "<p>Demand for explosives comes from three places: mines, infrastructure and defence. FinLit's report of 11 Dec 2026 sets out each, and the official figures it carries show how they moved in October 2026, the latest month.</p><p><b>Coal mining.</b> Coal is the biggest user of mining explosives, FinLit's report notes: each tonne mined in an open-cast mine needs overburden blasted away first. Coal output rose 23.1% in October 2026 on a year earlier in the index of eight core industries (Office of the Economic Adviser). Solar Industries held ₹2,610 Cr of orders from Coal India and Singareni at 30 Sep 2026, its mining contracts with the two largest coal producers. The coal plans of Coal India and others are set with the Ministry of Coal, which FinLit's report lists among the rules that matter.</p><p><b>Mineral mining and cement.</b> Iron ore output rose 26.4% in October 2026 and cement output 15.4%. Cement plants quarry limestone, so cement output is a measure of construction demand and of quarry blasting at once. FinLit's report lists cement output as the evidence for infrastructure demand, alongside the tunnels and roads that need rock blasted.</p><p><b>Defence.</b> The fastest-growing part is defence. Solar Industries' defence sales more than doubled in Apr–Sep 2026 (+109%), and its defence orders stood at ₹17,568 Cr at 30 Sep 2026, out of a total order book of ₹20,178 Cr. Capital goods output, which includes defence equipment among much else, rose 22.5% in October 2026 (MoSPI). Defence orders are large and arrive unevenly, FinLit's report notes, so revenue from them can jump from one quarter to the next.</p><p><b>Exports.</b> Solar Industries sells explosives abroad and named international sales among the reasons for its Jul–Sep 2026 growth; FinLit's report lists exports as growing but gives no figure, and no official trade series for explosives is in FinLit's sources, so how much India exports and imports is not measured here.</p><p><b>Market size and capacity.</b> No official figure for the size of India's explosives market, or for the industry's installed capacity, is in FinLit's sources: PESO, which licenses every plant, did not answer when FinLit read its pages on 21 Dec 2026. The companies' own figures are given where a source states them, each on its own basis: CDET Explosive Industries, unlisted, had installed capacity of about 100 million detonators and 30,000 tonnes a year each of cartridge and bulk explosives in ICRA's rationale of 4 Sep 2025. Solar Industries' and the other listed makers' capacity is not in FinLit's sources for this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Period</th><th>What it tells you</th><th>Source</th></tr></thead><tbody><tr><td>Coal output, core industries index</td><td class=\"kd-r\">+23.1%</td><td>Oct 2026</td><td>Mining explosives demand</td><td>Office of the Economic Adviser</td></tr><tr><td>Iron ore output</td><td class=\"kd-r\">+26.4%</td><td>Oct 2026</td><td>Mineral mining</td><td>Office of the Economic Adviser</td></tr><tr><td>Cement output</td><td class=\"kd-r\">+15.4%</td><td>Oct 2026</td><td>Limestone quarrying, construction</td><td>Office of the Economic Adviser</td></tr><tr><td>Capital goods output (IIP)</td><td class=\"kd-r\">+22.5%</td><td>Oct 2026</td><td>Equipment, defence among it</td><td>MoSPI</td></tr><tr><td>Solar Industries' order book</td><td class=\"kd-r\">₹20,178 Cr</td><td>30 Sep 2026</td><td>Orders not yet delivered</td><td>Solar Industries, 3 Nov 2026</td></tr><tr><td>of which defence</td><td class=\"kd-r\">₹17,568 Cr</td><td>30 Sep 2026</td><td>Defence orders</td><td>Solar Industries, 3 Nov 2026</td></tr><tr><td>of which Coal India and Singareni</td><td class=\"kd-r\">₹2,610 Cr</td><td>30 Sep 2026</td><td>Mining contracts</td><td>Solar Industries, 3 Nov 2026</td></tr><tr><td>Solar Industries' defence sales</td><td class=\"kd-r\">+109%</td><td>Apr–Sep 2026</td><td>On Apr–Sep 2025</td><td>Solar Industries, 3 Nov 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 417
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Solar Industries turned ₹3,519 Cr of Jul–Sep 2026 revenue into ₹1,006 Cr of operating profit (28.6%) and ₹617 Cr of net profit; Keltech Energies kept 8.2% of its ₹161 Cr as operating profit.",
+   "body_html": "<p>An explosives maker earns in two ways. On the mining side it earns on volumes: it supplies explosives to mines under contracts, often for years, and its revenue follows how much rock the mines blast, FinLit's report of 11 Dec 2026 explains. Ammonium nitrate is the largest cost, so the gap between what the maker charges and what the nitrate costs decides the margin. On the defence side it earns on large orders: ammunition, propellants and drones are bought under long contracts, which bring larger contracts at higher margins and an order book that shows the revenue ahead.</p><p><b>A worked example: Solar Industries, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹3,519 Cr, 69.0% more than the ₹2,082 Cr of Jul–Sep 2025 and 4.1% less than the ₹3,668 Cr of Apr–Jun 2026. After raw materials, staff and other operating costs it kept ₹1,006 Cr as operating profit (EBITDA, before interest, depreciation, other income and tax), an operating margin of 28.6% against 26.5% a year earlier; operating profit rose 81.9%. Other income (interest on cash and other gains outside the main business) added ₹15 Cr, making total income ₹3,534 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹617 Cr, up 78.9%. The company's own release gave a margin of 28.5% against 26.5% on its own basis.</p><p><b>A smaller maker.</b> Keltech Energies earned revenue of ₹161 Cr in Jul–Sep 2026, 36.9% more than a year earlier, and kept ₹13 Cr as operating profit, an operating margin of 8.2%; its net profit was ₹8 Cr, up 33.1%. Its margin has stayed between 7.0% and 8.2% across FinLit's five quarters, far below Solar's, and its FY26 operating margin was 7.7%. FinLit's sources do not split either company's revenue by product, so the gap is reported without a reason.</p><p><b>Premier Explosives.</b> It earned revenue of ₹145 Cr in Jul–Sep 2026, 92.2% more than a year earlier and 41.7% more than in Apr–Jun 2026, and kept 11.9% as operating profit. Its net profit was ₹12 Cr, 32.6% less than a year earlier. The year-earlier quarter included other income of ₹23 Cr, against ₹3 Cr in Jul–Sep 2026; FinLit's data does not say what that income was.</p><p><b>What one unit earns.</b> Revenue or profit per tonne of explosive is the measure an analyst would read, but none of the companies' figures per tonne is in FinLit's sources, so unit economics are not worked out here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to net profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a></td><td class=\"kd-r\">3,519</td><td class=\"kd-r\">1,006</td><td class=\"kd-r\">28.6%</td><td class=\"kd-r\">15</td><td class=\"kd-r\">3,534</td><td class=\"kd-r\">617</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a></td><td class=\"kd-r\">145</td><td class=\"kd-r\">17</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">3</td><td class=\"kd-r\">148</td><td class=\"kd-r\">12</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a></td><td class=\"kd-r\">161</td><td class=\"kd-r\">13</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">2</td><td class=\"kd-r\">163</td><td class=\"kd-r\">8</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 407
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The three listed companies with five quarters of results earned ₹3,825 Cr of revenue in Jul–Sep 2026, up 68.1% on a year earlier but 3.3% below Apr–Jun; net profit rose 72.7% to ₹637 Cr and grew at 2 of the 3.",
+   "body_html": "<p><b>The sums.</b> FinLit's results data holds five quarters for three of the sub-industry's five listed companies: Solar Industries, Premier Explosives and Keltech Energies. Beezaasan Explotech's and GOCL Corporation's results were not stored in FinLit's copies when this report was built, so they are in no sum. Together the three reported revenue of ₹3,825 Cr in Jul–Sep 2026, 68.1% more than the ₹2,275 Cr of Jul–Sep 2025 and 3.3% less than the ₹3,954 Cr of Apr–Jun 2026. Their net profit attributable to shareholders was ₹637 Cr, up 72.7% on a year earlier and down 4.0% on the quarter before. The combined operating margin was 27.1%, against 24.9% a year earlier and 26.2% in Apr–Jun 2026. Solar Industries earned ₹3,519 Cr of the revenue, so the sums move with it.</p><p><b>Who grew and who fell.</b> Revenue rose at all three: 92.2% at Premier Explosives, 69.0% at Solar Industries and 36.9% at Keltech Energies. Net profit grew at two and fell at one, and none made a loss: it rose 78.9% at Solar Industries, to ₹617 Cr, and 33.1% at Keltech Energies, to ₹8 Cr, and fell 32.6% at Premier Explosives, to ₹12 Cr. On the quarter before, Solar's revenue fell 4.1% and Keltech's 12.4%, while Premier's rose 41.7%.</p><p><b>What explains the spread.</b> Solar Industries named defence and international sales: its defence sales more than doubled in Apr–Sep 2026, and its operating profit rose 81.9%. Premier Explosives' revenue rose 92.2% but its profit fell; its year-earlier quarter carried other income of ₹23 Cr against ₹3 Cr now. Keltech Energies' statements are not in FinLit's sources, so its move is reported without a reason.</p><p><b>Seasonality.</b> In FinLit's five quarters the three companies' combined revenue rose four quarters in a row, from ₹2,275 Cr in Jul–Sep 2025 to ₹2,758 Cr, ₹3,285 Cr and ₹3,954 Cr in Apr–Jun 2026, then eased to ₹3,825 Cr in Jul–Sep 2026; net profit followed the same path, from ₹369 Cr to ₹664 Cr and then ₹637 Cr. Jul–Sep includes the monsoon months, when mining slows, but five quarters show one year's pattern only, and FinLit's data does not say what caused the dip.</p><p><b>In management's words.</b> Solar Industries reported on 3 Nov 2026 revenue of ₹3,519 Cr (+69%), profit of ₹617 Cr (+79%) and an order book of ₹20,178 Cr, of which ₹17,568 Cr was defence; it said defence sales more than doubled in Apr–Sep (+109%) and that it expects to beat its FY27 guidance. FinLit reports what the company said and makes no forecast of its own.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The latest quarter by company, Jul–Sep 2026 against Jul–Sep 2025</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Op. margin a year earlier</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Net profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a></td><td class=\"kd-r\">3,519</td><td class=\"kd-r\"><span class=\"kd-up\">+69.0%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−4.1%</span></td><td class=\"kd-r\">28.6%</td><td class=\"kd-r\">26.5%</td><td class=\"kd-r\">617</td><td class=\"kd-r\"><span class=\"kd-up\">+78.9%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a></td><td class=\"kd-r\">145</td><td class=\"kd-r\"><span class=\"kd-up\">+92.2%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+41.7%</span></td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">8.6%</td><td class=\"kd-r\">12</td><td class=\"kd-r\"><span class=\"kd-dn\">−32.6%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a></td><td class=\"kd-r\">161</td><td class=\"kd-r\"><span class=\"kd-up\">+36.9%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−12.4%</span></td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">8</td><td class=\"kd-r\"><span class=\"kd-up\">+33.1%</span></td></tr><tr><td><b>Total, 3 companies</b></td><td class=\"kd-r\"><b>3,825</b></td><td class=\"kd-r\"><span class=\"kd-up\">+68.1%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−3.3%</span></td><td class=\"kd-r\">27.1%</td><td class=\"kd-r\">24.9%</td><td class=\"kd-r\"><b>637</b></td><td class=\"kd-r\"><span class=\"kd-up\">+72.7%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The three companies' combined results over five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">2,275</td><td class=\"kd-r\">369</td><td class=\"kd-r\">24.9%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">2,758</td><td class=\"kd-r\">458</td><td class=\"kd-r\">26.4%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">3,285</td><td class=\"kd-r\">563</td><td class=\"kd-r\">25.5%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">3,954</td><td class=\"kd-r\">664</td><td class=\"kd-r\">26.2%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">3,825</td><td class=\"kd-r\">637</td><td class=\"kd-r\">27.1%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 410
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> (₹1,80,166 Cr) is far larger than the other four by value (prices of 21 Dec 2026); its ROE of 29.5% and ROCE of 33.0% are the highest of the five.",
+   "body_html": "<p>The peer table sets all <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies side by side. Market values, shares of the sub-industry's value, P/E, P/B and one-year returns are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; ROE, ROCE, the operating margin and five-year sales growth are FinLit's trailing figures. The P/E is the market value over the last four quarters' profit attributable to shareholders; a dash means FinLit has no figure, as for Beezaasan Explotech and GOCL Corporation, whose results were not stored in FinLit's copies when this report was built.</p><p><b>The leaders.</b> <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> combines an ROE of 29.5% and an ROCE of 33.0% with a trailing operating margin of 26.0% and five-year sales growth of 31.4% a year. The others earn far less on their capital: Keltech Energies' ROE is 18.2% and ROCE 19.4%, Beezaasan Explotech's 13.8% and 17.7%, Premier Explosives' 9.2% and 11.9%, GOCL Corporation's 8.9% and 11.2%. Their trailing operating margins run from 7.1% at Keltech Energies to 9.2% at Premier Explosives, except GOCL Corporation, whose trailing margin in FinLit's data is 87.1% while its five-year sales growth is −52.8% a year; FinLit's data does not say why. The median ROE across the five is 13.8% and the median ROCE 17.7%.</p><p><b>Who gained share.</b> Among the three with five years of results, Solar Industries' revenue grew 25.6% a year over four years, from ₹3,948 Cr in FY22 to ₹9,838 Cr in FY26, Premier Explosives' 18.2% a year, from ₹199 Cr to ₹388 Cr, and Keltech Energies' 10.6% a year, from ₹355 Cr to ₹532 Cr, so Solar's share of their combined revenue rose. In Jul–Sep 2026 Premier's revenue grew fastest, 92.2%, against Solar's 69.0% and Keltech's 36.9%.</p><p><b>The unlisted makers.</b> CDET Explosive Industries is the one unlisted explosives maker with figures in a source this report may use. ICRA's rationale of 4 Sep 2025 gives its consolidated revenue as ₹415.3 Cr in FY24 and ₹466.2 Cr in FY23, and its profit after tax as ₹69.1 Cr and ₹65.8 Cr; its operating margin was 24.3% against 20.8%. That puts it near Keltech Energies (FY26 revenue ₹532 Cr) and Premier Explosives (₹388 Cr) in size, though its year is two years older. Exports were 13% of its sales in FY25. It has no share price and is in no sum, share of value or median here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 5 listed explosives companies, prices of 21 Dec 2026 (market value ₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin (trailing)</th><th class=\"kd-r\">Sales growth, 5 years</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:SOLARINDS:market_cap:0g\">1,80,166</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOLARINDS:share_of_value_pct:1\">95.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOLARINDS:pe_ttm:1\">79.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOLARINDS:pb:2\">23.53</span>×</td><td class=\"kd-r\">29.5%</td><td class=\"kd-r\">33.0%</td><td class=\"kd-r\">26.0%</td><td class=\"kd-r\">31.4%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SOLARINDS:return_1y:1s\">+69.8</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:PREMEXPLN:market_cap:0g\">2,958</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:share_of_value_pct:1\">1.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:pe_ttm:1\">106.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:pb:2\">9.53</span>×</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">20.6%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:return_1y:1s\">+12.6</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:506528:market_cap:0g\">1,712</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:506528:share_of_value_pct:1\">0.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:506528:pe_ttm:1\">56.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:506528:pb:2\">10.26</span>×</td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\">19.4%</td><td class=\"kd-r\">7.1%</td><td class=\"kd-r\">19.3%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:506528:return_1y:1s\">+337.8</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544369\">Beezaasan Explotech</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544369:market_cap:0g\">1,606</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544369:share_of_value_pct:1\">0.9</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544369:pb:2\">14.03</span>×</td><td class=\"kd-r\">13.8%</td><td class=\"kd-r\">17.7%</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">−1.6%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:544369:return_1y:1s\">+303.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">GOCL Corporation</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:GOCLCORP:market_cap:0g\">1,538</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GOCLCORP:share_of_value_pct:1\">0.8</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GOCLCORP:pb:2\">0.49</span>×</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">87.1%</td><td class=\"kd-r\">−52.8%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GOCLCORP:return_1y:1s\">−1.6</span>%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted explosives maker with published accounts (₹ Cr)</caption><thead><tr><th>Company</th><th>Ownership</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Profit after tax</th><th class=\"kd-r\">Op. margin</th><th>Period</th><th>Size</th><th>Source</th></tr></thead><tbody><tr><td>CDET Explosive Industries</td><td>Private (Rathi family)</td><td class=\"kd-r\">415.3</td><td class=\"kd-r\">69.1</td><td class=\"kd-r\">24.3%</td><td>FY24</td><td>Licensed for 200 million detonators and 60,000 tonnes of explosives a year</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449\">ICRA, 4 Sep 2025</a></td></tr><tr><td>CDET Explosive Industries, year before</td><td>–</td><td class=\"kd-r\">466.2</td><td class=\"kd-r\">65.8</td><td class=\"kd-r\">20.8%</td><td>FY23</td><td>–</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449\">ICRA, 4 Sep 2025</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 380
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The three companies' combined operating margin was 27.1% in Jul–Sep 2026 against 24.9% a year earlier; Solar's was 28.6% against 26.5%, Premier's 11.9% against 8.6% and Keltech's 8.2% against 7.0%.",
+   "body_html": "<p><b>Five quarters.</b> The operating margin, operating profit as a share of revenue, tells how much of each rupee of sales a company keeps before interest, depreciation and tax. Across FinLit's five quarters the three companies' combined margin moved from 24.9% in Jul–Sep 2025 to 26.4%, 25.5%, 26.2% and 27.1% in Jul–Sep 2026. Solar Industries' rose from 26.5% to 27.8%, eased to 27.1% in Jan–Mar 2026 and reached 27.7% and then 28.6%. Premier Explosives' swung widely: 8.6%, 14.3%, −0.4% in Jan–Mar 2026, when it made an operating loss, 5.7% and 11.9%. Keltech Energies' crept up from 7.0% to 8.2%.</p><p><b>Who widened and who narrowed, as reported.</b> All three widened their margins on a year earlier. Solar Industries' operating profit rose 81.9% against revenue up 69.0%, and its release named defence and international sales; FinLit's report of 11 Dec 2026 notes that defence brings larger, longer contracts at higher margins. Premier Explosives and Keltech Energies did not say, in the statements FinLit holds, why their margins moved, so this report gives no reason.</p><p><b>Five years.</b> Solar Industries' operating margin was 18.9% in FY22 and 18.6% in FY23, rose to 22.6% in FY24 and 26.0% in FY25, and was 26.7% in FY26. Its net profit attributable to shareholders rose every year, from ₹441 Cr to ₹757 Cr, ₹875 Cr, ₹1,209 Cr and ₹1,678 Cr. Premier Explosives' margin rose from 10.5% in FY22 to 21.5% in FY24, then fell to 13.9% in FY25 and 9.9% in FY26, while its net profit rose from ₹5 Cr to ₹46 Cr. Keltech Energies' margin rose from 4.4% to 7.7% and its net profit from ₹7 Cr to ₹29 Cr.</p><p><b>Input costs and pricing power.</b> Ammonium nitrate is the main raw material, and its price drives the makers' costs, FinLit's report notes; no official ammonium nitrate price series is in FinLit's sources, and wholesale prices across the economy were 12.29% higher in October 2026 than a year earlier. History shows how margins held when revenue moved. In FY24 Solar's revenue fell from ₹6,923 Cr to ₹6,070 Cr, yet its operating margin rose from 18.6% to 22.6%, and its operating profit from ₹1,289 Cr to ₹1,369 Cr. Its margin has risen as defence grew, and has stayed above 26% for two years. The smaller makers' margins stayed below 22% in every year of FinLit's data.</p><p><b>What keeps new makers out.</b> Explosives are licensed by PESO at every step, from manufacture to storage and transport, and defence products need the Ministry of Defence's approval and the Department of Defence Production's export authorisations, FinLit's report notes. The scale of the leader shows how high the bar is: Solar Industries' FY26 revenue of ₹9,838 Cr was more than ten times that of the next two listed makers together, ₹388 Cr and ₹532 Cr. ICRA's rationale of 4 Sep 2025 for CDET Explosive Industries notes high entry barriers, with stringent monitoring and licensing requirements that limit the entry of new players, and an industry dominated by the top 7-8 players; CDET's own operating margin was 24.3% in FY24.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin over five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a></td><td class=\"kd-r\">26.5%</td><td class=\"kd-r\">27.8%</td><td class=\"kd-r\">27.1%</td><td class=\"kd-r\">27.7%</td><td class=\"kd-r\">28.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a></td><td class=\"kd-r\">8.6%</td><td class=\"kd-r\">14.3%</td><td class=\"kd-r\">−0.4%</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\">11.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a></td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">7.4%</td><td class=\"kd-r\">7.4%</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">8.2%</td></tr><tr><td><b>All 3 companies</b></td><td class=\"kd-r\">24.9%</td><td class=\"kd-r\">26.4%</td><td class=\"kd-r\">25.5%</td><td class=\"kd-r\">26.2%</td><td class=\"kd-r\">27.1%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue, net profit and operating margin over five years</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue FY22 ₹ Cr</th><th class=\"kd-r\">Revenue FY26 ₹ Cr</th><th class=\"kd-r\">Revenue growth a year, 4 years</th><th class=\"kd-r\">Net profit FY22 ₹ Cr</th><th class=\"kd-r\">Net profit FY26 ₹ Cr</th><th class=\"kd-r\">Op. margin FY22</th><th class=\"kd-r\">Op. margin FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a></td><td class=\"kd-r\">3,948</td><td class=\"kd-r\">9,838</td><td class=\"kd-r\">25.6%</td><td class=\"kd-r\">441</td><td class=\"kd-r\">1,678</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">26.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a></td><td class=\"kd-r\">199</td><td class=\"kd-r\">388</td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\">5</td><td class=\"kd-r\">46</td><td class=\"kd-r\">10.5%</td><td class=\"kd-r\">9.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a></td><td class=\"kd-r\">355</td><td class=\"kd-r\">532</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">7</td><td class=\"kd-r\">29</td><td class=\"kd-r\">4.4%</td><td class=\"kd-r\">7.7%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Solar Industries year by year (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">3,948</td><td class=\"kd-r\">747</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">441</td></tr><tr><td>FY23</td><td class=\"kd-r\">6,923</td><td class=\"kd-r\">1,289</td><td class=\"kd-r\">18.6%</td><td class=\"kd-r\">757</td></tr><tr><td>FY24</td><td class=\"kd-r\">6,070</td><td class=\"kd-r\">1,369</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\">875</td></tr><tr><td>FY25</td><td class=\"kd-r\">7,540</td><td class=\"kd-r\">1,960</td><td class=\"kd-r\">26.0%</td><td class=\"kd-r\">1,209</td></tr><tr><td>FY26</td><td class=\"kd-r\">9,838</td><td class=\"kd-r\">2,622</td><td class=\"kd-r\">26.7%</td><td class=\"kd-r\">1,678</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 505
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Debt is light across the sub-industry: Solar Industries owes 0.22× its equity, the others between 0.00× and 0.25×, and the median across the five is 0.2×; Solar's ROCE is 33.0%.",
+   "body_html": "<p><b>Debt.</b> Explosives plants, bulk-explosive units near the mines and defence factories are built with shareholders' money and some borrowing. Debt to equity, what a company owes for each rupee of its shareholders' funds, is 0.22× at Solar Industries, 0.16× at Premier Explosives, 0.17× at Keltech Energies, 0.25× at Beezaasan Explotech and 0.00× at GOCL Corporation. The median across the five is 0.2×. None of them carries the borrowing of a heavy-industry company; FinLit's figures do not split Solar's debt between its Indian and overseas businesses.</p><p><b>Returns on the capital.</b> Return on capital employed (ROCE, operating profit before interest over the capital a company uses) shows how much its plants and stocks earn on all the money in them. Solar Industries' ROCE is 33.0% and its ROE 29.5%; Keltech Energies' 19.4% and 18.2%; Beezaasan Explotech's 17.7% and 13.8%; Premier Explosives' 11.9% and 9.2%; GOCL Corporation's 11.2% and 8.9%. The median ROCE of the five is 17.7%.</p><p><b>Cash and working capital.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured here. FinLit's report of 11 Dec 2026 lists working capital among the figures to read, because defence payments can be slow. Solar Industries' other income of ₹15 Cr in Jul–Sep 2026, against ₹29 Cr a year earlier, is the only sign of its cash in FinLit's results data.</p><p><b>Capital spending.</b> The companies' spending on new plants is not in FinLit's data for this report. CDET Explosive Industries, unlisted, had no major capex plans and cash and liquid investments of about ₹123.9 Cr at 31 Mar 2025, ICRA's rationale of 4 Sep 2025 states.</p><p><b>The industry's KPIs.</b> Chemical companies are judged by their volumes, their realisation (the price they get per tonne), their capacity utilisation and, for fertiliser makers, their subsidy receivables. For explosives and defence makers FinLit's report adds the order book and the defence share of sales. FinLit's KPI registry does not read these from the companies' filings for this sub-industry yet. Where a company's own statement gives a figure, as Solar Industries' order book of ₹20,178 Cr at 30 Sep 2026, the table gives it with its period and the company's own definition; an order book as one company defines it is not ranked against another's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Op. margin (trailing)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a></td><td class=\"kd-r\">0.22×</td><td class=\"kd-r\">33.0%</td><td class=\"kd-r\">29.5%</td><td class=\"kd-r\">26.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a></td><td class=\"kd-r\">0.16×</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">9.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a></td><td class=\"kd-r\">0.17×</td><td class=\"kd-r\">19.4%</td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\">7.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544369\">Beezaasan Explotech</a></td><td class=\"kd-r\">0.25×</td><td class=\"kd-r\">17.7%</td><td class=\"kd-r\">13.8%</td><td class=\"kd-r\">8.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">GOCL Corporation</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">87.1%</td></tr><tr><td><b>Median, 5 companies</b></td><td class=\"kd-r\">0.2×</td><td class=\"kd-r\">17.7%</td><td class=\"kd-r\">13.8%</td><td class=\"kd-r\">9.2%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Volumes</td><td>Tonnes of explosives (and numbers of detonators) sold</td><td>Not read yet: FinLit's KPI registry does not cover Explosives yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Realisation</td><td>The price received per tonne</td><td>Not read yet: FinLit's KPI registry does not cover Explosives yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity utilisation</td><td>Output as a share of licensed capacity</td><td>CDET Explosive Industries (unlisted): installed capacity of about 100 million detonators and 30,000 tonnes a year each of cartridge and bulk explosives, licensed for 200 million detonators and 60,000 tonnes (ICRA, 4 Sep 2025); its utilisation is not given. Listed companies: Not read yet: FinLit's KPI registry does not cover Explosives yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Subsidy receivables</td><td>Government subsidy owed (a fertiliser measure in the chemicals family)</td><td>Not applicable to explosives makers: none of them is paid a subsidy in FinLit's sources</td></tr><tr><td>Order book</td><td>Orders won but not yet delivered, as each company defines it</td><td>Solar Industries: ₹20,178 Cr at 30 Sep 2026, its own figure (₹17,568 Cr defence, ₹2,610 Cr Coal India and Singareni). Others: Not read yet: FinLit's KPI registry does not cover Explosives yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Defence share of sales</td><td>Defence revenue over total revenue</td><td>Solar Industries: defence sales +109% in Apr–Sep 2026, its own figure; the share itself is not given. Others: Not read yet: FinLit's KPI registry does not cover Explosives yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 380
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive explosives makers: defence orders (Solar's ₹17,568 Cr at 30 Sep 2026), coal and mineral mining (coal output +23.1% in October 2026), infrastructure (cement +15.4%) and exports.",
+   "body_html": "<p>Each driver below is shown with the evidence FinLit holds: official figures with their dates and the companies' own statements. None is a forecast; the dates when each will next show are in What to watch next.</p><h3>Defence orders</h3><p>Defence is the driver that changed the sub-industry most. Solar Industries makes ammunition, rocket propellants and drones, and its defence sales more than doubled in Apr–Sep 2026 (+109%). Its defence orders of ₹17,568 Cr at 30 Sep 2026 were most of its ₹20,178 Cr order book, and it said it expects to beat its FY27 guidance. Defence brings larger and longer contracts at higher margins, FinLit's report of 11 Dec 2026 notes, and Solar's operating margin rose from 18.6% in FY23 to 26.7% in FY26 as it grew. Premier Explosives also makes defence and space products. The products and the way they are made are changing with it, from packaged explosives towards propellants, ammunition and drones.</p><h3>Coal and mineral mining</h3><p>Mines set the volume of mining explosives. Coal output rose 23.1% in October 2026 and iron ore output 26.4%, the core industries index shows (Office of the Economic Adviser), and Solar Industries held ₹2,610 Cr of orders from Coal India and Singareni at 30 Sep 2026. FinLit's report lists coal output as the evidence for mining demand. Coal's own plans, for Coal India and the other producers, are set with the Ministry of Coal. The bulk explosives these mines use are made near them and pumped into the blast holes.</p><h3>Infrastructure</h3><p>Roads, tunnels, dams and railway lines through hills need rock blasted, and cement plants quarry limestone. Cement output rose 15.4% in October 2026, and capital goods output 22.5% (MoSPI). FinLit's report lists tunnels and roads as the infrastructure demand for explosives and cement output as its evidence. FinLit does not hold an official series of explosives used in construction, so how much of the companies' revenue comes from infrastructure is not measured here.</p><h3>Exports</h3><p>Solar Industries sells explosives abroad and named international sales among the reasons for its 69.0% revenue growth in Jul–Sep 2026. FinLit's report lists exports as growing and export approvals among the figures that would show a risk first; defence exports need the Department of Defence Production's authorisation. The size of Solar's international business is not in FinLit's sources, so it is described in words. Among unlisted makers, CDET Explosive Industries sold 13% of its output abroad in FY25, ICRA's rationale of 4 Sep 2025 states, a sign that exports reach beyond the largest company.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 418
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Explosives Act and the Explosives Rules, 1983 govern how explosives are made, stored, moved, sold and traded, PESO licenses every step, and the Ministry of Defence buys the defence products that made up ₹17,568 Cr of Solar's order book.",
+   "body_html": "<p>Explosives are among the most closely regulated goods in India. The Department of Chemicals and Petrochemicals' Chemical and Petrochemical Statistics at a Glance 2025 lists the Explosives Act, administered by the Ministry of Commerce and Industry, to regulate the manufacture, possession, use, sale, transport, export and import of explosives with a view to prevent misuse, and the Explosives Rules 1983 with the same scope, to prevent accidents. PESO, the Petroleum and Explosives Safety Organisation, licenses the manufacture, storage and transport of explosives, FinLit's report of 11 Dec 2026 notes.</p><p>Defence products answer to a second set of rules. The Ministry of Defence buys from Indian makers, and the Department of Defence Production gives the export authorisations, FinLit's report notes; Solar Industries' defence orders stood at ₹17,568 Cr at 30 Sep 2026. Munitions India competes with the private makers in defence: it is the state-owned maker of ammunition and explosives set up on 1 Oct 2021 from the Ordnance Factory Board, the Ministry of Defence's annual report for 2024-25 states, and its figures are in FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/aerospace-defense?view=full\">Aerospace &amp; Defense deep report</a>.</p><p>Mining is the third. Coal output plans for Coal India and others are set with the Ministry of Coal, and coal output rose 23.1% in October 2026. The taxes and duties on explosives, and any central scheme for their makers, are not in FinLit's sources for this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>What it does</th><th>Who it affects</th></tr></thead><tbody><tr><td>The Explosives Act (Ministry of Commerce and Industry)</td><td>In force</td><td>Regulates manufacture, possession, use, sale, transport, export and import</td><td>Every maker and user of explosives</td></tr><tr><td>The Explosives Rules</td><td>1983</td><td>The same scope, with a view to prevent accidents</td><td>Every plant, magazine and vehicle</td></tr><tr><td>PESO licensing</td><td>In force</td><td>Licenses manufacture, storage and transport</td><td>Every listed and unlisted maker</td></tr><tr><td>Defence procurement (Ministry of Defence)</td><td>Ongoing</td><td>Buying from Indian makers</td><td>Solar Industries, Premier Explosives</td></tr><tr><td>Defence exports (Department of Defence Production)</td><td>Ongoing</td><td>Export authorisations</td><td>Makers selling defence products abroad</td></tr><tr><td>Coal output plans (Ministry of Coal)</td><td>Ongoing; coal output +23.1% in Oct 2026</td><td>Coal India's and others' output</td><td>Suppliers of mining explosives</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 229
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Across the 3 companies with four quarters of profit the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">79.6</span>× and across all five the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">10.3</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <span class=\"lv\" data-lv=\"a:rose_1y:0\">4</span> of <span class=\"lv\" data-lv=\"a:with_return_1y:0\">5</span> stocks rose over the year.",
+   "body_html": "<p><b>The medians.</b> The P/E here is the market value over the last four quarters' profit attributable to shareholders. Across the 3 companies with four quarters of results in FinLit's data the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">79.6</span>×; across all five, each worth more than ₹100 Cr, the median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">10.3</span>× and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.1</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> trades at <span class=\"lv\" data-lv=\"c:SOLARINDS:pe_ttm:1\">79.6</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:SOLARINDS:pb:2\">23.53</span>× its book value; <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a> at <span class=\"lv\" data-lv=\"c:PREMEXPLN:pe_ttm:1\">106.7</span>× and <span class=\"lv\" data-lv=\"c:PREMEXPLN:pb:2\">9.53</span>×; <a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a> at <span class=\"lv\" data-lv=\"c:506528:pe_ttm:1\">56.0</span>× and <span class=\"lv\" data-lv=\"c:506528:pb:2\">10.26</span>×. <a class=\"kd-lk2\" href=\"/stocks/544369\">Beezaasan Explotech</a> trades at <span class=\"lv\" data-lv=\"c:544369:pb:2\">14.03</span>× its book value and <a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">GOCL Corporation</a> at <span class=\"lv\" data-lv=\"c:GOCLCORP:pb:2\">0.49</span>×; neither has a P/E here, as FinLit holds no four quarters of their results.</p><p><b>Against growth and returns.</b> Set beside what each company earns: Solar Industries' ROE is 29.5% and its five-year profit growth 43.4% a year; Keltech Energies' 18.2% and 72.5%; Premier Explosives' ROE is 9.2%, and FinLit has no five-year profit growth for it. GOCL Corporation's ROE is 8.9% and its book value multiple the lowest of the five (prices of 21 Dec 2026). EV/EBITDA, the value of the whole business, debt included, over a year's operating profit, was 50.0× for Solar Industries in FinLit's figures of 10 Dec 2026. These are comparisons of the figures, not a view on any share.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">GOCL Corporation</a> has a dividend yield of <span class=\"lv\" data-lv=\"c:GOCLCORP:dividend_yield:2\">9.67</span>% on FinLit's figures (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a>'s is <span class=\"lv\" data-lv=\"c:PREMEXPLN:dividend_yield:2\">0.09</span>%, <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> <span class=\"lv\" data-lv=\"c:SOLARINDS:dividend_yield:2\">0.06</span>% and <a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a> <span class=\"lv\" data-lv=\"c:506528:dividend_yield:2\">0.01</span>%; <a class=\"kd-lk2\" href=\"/stocks/544369\">Beezaasan Explotech</a> pays none.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">4</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">5</span> listed companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+69.8</span>%. <a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a> moved <span class=\"lv\" data-lv=\"c:506528:return_1y:1s\">+337.8</span>%, <a class=\"kd-lk2\" href=\"/stocks/544369\">Beezaasan Explotech</a> <span class=\"lv\" data-lv=\"c:544369:return_1y:1s\">+303.9</span>%, <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> <span class=\"lv\" data-lv=\"c:SOLARINDS:return_1y:1s\">+69.8</span>%, <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a> <span class=\"lv\" data-lv=\"c:PREMEXPLN:return_1y:1s\">+12.6</span>% and <a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">GOCL Corporation</a> <span class=\"lv\" data-lv=\"c:GOCLCORP:return_1y:1s\">−1.6</span>%. Over three months <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> moved <span class=\"lv\" data-lv=\"c:SOLARINDS:ret_3m:1s\">+7.7</span>%, <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a> <span class=\"lv\" data-lv=\"c:PREMEXPLN:ret_3m:1s\">−20.3</span>% and <a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">GOCL Corporation</a> <span class=\"lv\" data-lv=\"c:GOCLCORP:ret_3m:1s\">−29.9</span>%; <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a> is <span class=\"lv\" data-lv=\"c:PREMEXPLN:pct_from_high:1\">33.7</span>% below its 52-week high.</p><p><b>Who owns them.</b> At 30 Sep 2026 promoters held 73.15% of Solar Industries, unchanged in a year; foreign institutions held 6.13% (−0.98 points) and domestic institutions 13.55% (+0.66 points), FinLit's shareholding data shows. Because Solar is almost all of the sub-industry's value, the value-weighted figures FinLit's report of 11 Dec 2026 gives for the group are its own, rounded: foreign institutions 6.1% and domestic institutions 13.6%. The other companies' shareholding is not in FinLit's report for this sub-industry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOLARINDS:pe_ttm:1\">79.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOLARINDS:pb:2\">23.53</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOLARINDS:dividend_yield:2\">0.06</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOLARINDS:return_1y:1s\">+69.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SOLARINDS:ret_3m:1s\">+7.7</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:SOLARINDS:pct_from_high:1\">12.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:pe_ttm:1\">106.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:pb:2\">9.53</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:dividend_yield:2\">0.09</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:return_1y:1s\">+12.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PREMEXPLN:ret_3m:1s\">−20.3</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:PREMEXPLN:pct_from_high:1\">33.7</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:506528:pe_ttm:1\">56.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:506528:pb:2\">10.26</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:506528:dividend_yield:2\">0.01</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:506528:return_1y:1s\">+337.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:506528:ret_3m:1s\">+39.9</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:506528:pct_from_high:1\">11.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544369\">Beezaasan Explotech</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544369:pb:2\">14.03</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544369:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544369:return_1y:1s\">+303.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544369:ret_3m:1s\">+66.6</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:544369:pct_from_high:1\">0.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">GOCL Corporation</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GOCLCORP:pb:2\">0.49</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GOCLCORP:dividend_yield:2\">9.67</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GOCLCORP:return_1y:1s\">−1.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GOCLCORP:ret_3m:1s\">−29.9</span>%</td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:GOCLCORP:pct_from_high:1\">32.8</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns Solar Industries, 30 Sep 2026</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Change in a year</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">73.15%</td><td class=\"kd-r\">0.00 points</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">6.13%</td><td class=\"kd-r\">−0.98 points</td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">13.55%</td><td class=\"kd-r\">+0.66 points</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 418
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Uneven defence orders, ammonium nitrate prices, plant safety, export approvals and the weight of one company are the main risks; Solar Industries is 95.8% of the value (prices of 21 Dec 2026).",
+   "body_html": "<p>Each risk below names the companies most exposed according to the figures in this report; it describes exposure and makes no forecast.</p><h3>Uneven defence orders</h3><p>Defence orders arrive unevenly, FinLit's report of 11 Dec 2026 notes, and Solar Industries' defence orders of ₹17,568 Cr were most of its ₹20,178 Cr order book at 30 Sep 2026. A quarter with fewer deliveries shows at once: the three companies' combined revenue fell 3.3% from Apr–Jun to Jul–Sep 2026 after four rising quarters. Order inflow is the figure that would show it first. Most exposed: Solar Industries, whose defence sales more than doubled, and Premier Explosives, which also makes defence products.</p><h3>Ammonium nitrate and other input costs</h3><p>Ammonium nitrate is the main raw material, and its price drives the makers' costs. Wholesale prices were 12.29% higher in October 2026 than a year earlier. FinLit's report lists margins as the figure that would show the risk first; the smaller makers work on thinner margins, Keltech Energies 8.2% and Premier Explosives 11.9% in Jul–Sep 2026, against Solar's 28.6%. Most exposed: the mining-explosives makers with thin margins, Keltech Energies and Premier Explosives.</p><h3>Plant safety</h3><p>Explosives plants can catch fire or explode, and an accident can shut a plant and bring licensing action. FinLit's report lists incidents and shutdowns as the figure to watch. Premier Explosives' operating margin turned negative, −0.4%, in Jan–Mar 2026; FinLit's data does not say why. ICRA notes in its rationale of 4 Sep 2025 for CDET Explosive Industries that the industry is prone to accidents despite compliance with all the mandated safety requirements; CDET's licensed capacity is 200 million detonators a year. Most exposed: every maker, and most the small ones with one or two plants.</p><h3>Export approvals</h3><p>Defence exports need the Department of Defence Production's authorisation, and FinLit's report names export approvals among the risks, with international sales as the figure that would show it first. Solar Industries named international sales among the reasons for its 69.0% revenue growth in Jul–Sep 2026. Most exposed: Solar Industries, the one listed maker FinLit's sources show selling abroad.</p><h3>The weight of one company</h3><p>Solar Industries was 95.8% of the sub-industry's value (prices of 21 Dec 2026) and ₹3,519 Cr of the three companies' ₹3,825 Cr of Jul–Sep 2026 revenue, so every sum and median here moves with it. The small companies trade far from it: Premier Explosives moved −20.3% over three months and GOCL Corporation −29.9% (prices of 21 Dec 2026). Most exposed: anyone reading the sub-industry's figures as a spread of companies rather than as one.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 423
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The core industries index for November 2026 (late December), the Union Budget (1 Feb 2027) and the Oct–Dec results (by 14 Feb 2027) will show whether coal's 23.1% growth and the 72.7% profit growth of Jul–Sep 2026 held.",
+   "body_html": "<p>The numbers below will show where the sub-industry is heading. None of them is a forecast. First comes the monthly core industries index from the Office of the Economic Adviser: coal output rose 23.1% in October 2026, iron ore 26.4% and cement 15.4%, and each month's release will show whether the mines kept blasting at that pace. The Union Budget on 1 Feb 2027 sets defence spending, taxes and duties.</p><p>Then the Oct–Dec 2026 results, due by 14 Feb 2027, will show whether the three companies' 72.7% profit growth and 27.1% operating margin held, and Solar Industries' defence revenue and new orders against its ₹20,178 Cr order book. FinLit's report of 11 Dec 2026 names defence revenue and new orders in Oct–Dec as the figures that would answer the quarter's question, whether defence can keep growing this fast. Ammonium nitrate prices and plant incidents are the other figures it names; neither is yet in FinLit's data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dates and indicators ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Core industries index (Office of the Economic Adviser)</td><td>Coal, iron ore and cement output</td><td>Monthly</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td>Defence spending, taxes and duties</td><td>1 Feb 2027</td></tr><tr><td>Oct–Dec 2026 results</td><td>Margins, defence revenue and new orders</td><td>By 14 Feb 2027</td></tr><tr><td>Solar Industries' order book</td><td>Defence and mining orders after ₹20,178 Cr at 30 Sep 2026</td><td>With the Oct–Dec results</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 156
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> (₹1,80,166 Cr) leads the five listed makers, followed by <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a> (₹2,958 Cr) (prices of 21 Dec 2026); CDET Explosive Industries, unlisted, reported revenue of ₹415.3 Cr in FY24.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, by value, then the unlisted makers with figures in a source FinLit may use. Each listed snapshot ends with a link to its company report; each unlisted one with a link to its source. Market values are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results are FinLit's for Jul–Sep 2026 unless a year is named, and net profit is attributable to shareholders. Every listed company has its own snapshot, so there is no table of the next largest.</p><h3>Solar Industries India</h3><p>Solar Industries India makes bulk and packaged explosives and detonators for coal and mineral mines and infrastructure, sells abroad, and makes defence products such as ammunition, rocket propellants and drones. Worth ₹<span class=\"lv\" data-lv=\"c:SOLARINDS:market_cap:0g\">1,80,166</span> Cr (<span class=\"lv\" data-lv=\"c:SOLARINDS:share_of_value_pct:1\">95.8</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹3,519 Cr (+69.0%), operating margin 28.6%, net profit ₹617 Cr (+78.9%). P/E <span class=\"lv\" data-lv=\"c:SOLARINDS:pe_ttm:1\">79.6</span>×, P/B <span class=\"lv\" data-lv=\"c:SOLARINDS:pb:2\">23.53</span>×, ROE 29.5%, ROCE 33.0%, debt 0.22× equity, 1 year <span class=\"lv\" data-lv=\"c:SOLARINDS:return_1y:1s\">+69.8</span>%. Its order book was ₹20,178 Cr at 30 Sep 2026, ₹17,568 Cr of it defence; defence sales rose 109% in Apr–Sep 2026, and its FY26 revenue was ₹9,838 Cr against ₹3,948 Cr in FY22. Its operating margin has been above 26% in each of FinLit's five quarters, and promoters held 73.15% at 30 Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Open the company report</a></p><h3>Premier Explosives</h3><p>Premier Explosives makes explosives and defence and space products. Worth ₹<span class=\"lv\" data-lv=\"c:PREMEXPLN:market_cap:0g\">2,958</span> Cr (<span class=\"lv\" data-lv=\"c:PREMEXPLN:share_of_value_pct:1\">1.6</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹145 Cr (+92.2%), operating margin 11.9%, net profit ₹12 Cr (−32.6%). P/E <span class=\"lv\" data-lv=\"c:PREMEXPLN:pe_ttm:1\">106.7</span>×, P/B <span class=\"lv\" data-lv=\"c:PREMEXPLN:pb:2\">9.53</span>×, ROE 9.2%, ROCE 11.9%, debt 0.16× equity, 1 year <span class=\"lv\" data-lv=\"c:PREMEXPLN:return_1y:1s\">+12.6</span>%. Its FY26 revenue was ₹388 Cr against ₹417 Cr in FY25, while its net profit rose from ₹5 Cr in FY22 to ₹46 Cr in FY26. Its operating margin swung from −0.4% in Jan–Mar 2026 to 11.9%, and its quarterly revenue rose in each of FinLit's five quarters, from ₹76 Cr to ₹145 Cr. It is <span class=\"lv\" data-lv=\"c:PREMEXPLN:pct_from_high:1\">33.7</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Open the company report</a></p><h3>Keltech Energies</h3><p>FinLit's classification table places it in the Explosives sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:506528:market_cap:0g\">1,712</span> Cr (<span class=\"lv\" data-lv=\"c:506528:share_of_value_pct:1\">0.9</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹161 Cr (+36.9%), operating margin 8.2%, net profit ₹8 Cr (+33.1%). P/E <span class=\"lv\" data-lv=\"c:506528:pe_ttm:1\">56.0</span>×, P/B <span class=\"lv\" data-lv=\"c:506528:pb:2\">10.26</span>×, ROE 18.2%, ROCE 19.4%, debt 0.17× equity, 1 year <span class=\"lv\" data-lv=\"c:506528:return_1y:1s\">+337.8</span>%. Its margin has stayed between 7.0% and 8.2% for five quarters; yearly revenue grew from ₹355 Cr in FY22 to ₹532 Cr in FY26 and net profit from ₹7 Cr to ₹29 Cr, and its five-year profit growth is 72.5% a year in FinLit's trailing figures. Over six months it moved <span class=\"lv\" data-lv=\"c:506528:ret_6m:1s\">+199.1</span>% and over three months <span class=\"lv\" data-lv=\"c:506528:ret_3m:1s\">+39.9</span>%. <a class=\"kd-lk2\" href=\"/stocks/506528\">Open the company report</a></p><h3>Beezaasan Explotech</h3><p>FinLit's classification table places it in the Explosives sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:544369:market_cap:0g\">1,606</span> Cr (<span class=\"lv\" data-lv=\"c:544369:share_of_value_pct:1\">0.9</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/B <span class=\"lv\" data-lv=\"c:544369:pb:2\">14.03</span>×, ROE 13.8%, ROCE 17.7%, debt 0.25× equity, 1 year <span class=\"lv\" data-lv=\"c:544369:return_1y:1s\">+303.9</span>%. FinLit holds no quarterly results for it for this report. Its trailing operating margin is 8.4% and its five-year sales growth −1.6% a year, and its ROCE is 17.7%, the third highest of the five. Over six months it moved <span class=\"lv\" data-lv=\"c:544369:ret_6m:1s\">+224.8</span>% and over three months <span class=\"lv\" data-lv=\"c:544369:ret_3m:1s\">+66.6</span>%, and it traded at its 52-week high on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. It pays no dividend. <a class=\"kd-lk2\" href=\"/stocks/544369\">Open the company report</a></p><h3>GOCL Corporation</h3><p>FinLit's classification table places it in the Explosives sub-industry. Worth ₹<span class=\"lv\" data-lv=\"c:GOCLCORP:market_cap:0g\">1,538</span> Cr (<span class=\"lv\" data-lv=\"c:GOCLCORP:share_of_value_pct:1\">0.8</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/B <span class=\"lv\" data-lv=\"c:GOCLCORP:pb:2\">0.49</span>×, ROE 8.9%, ROCE 11.2%, debt 0.00× equity, 1 year <span class=\"lv\" data-lv=\"c:GOCLCORP:return_1y:1s\">−1.6</span>%. FinLit holds no quarterly results for it for this report. Its trailing operating margin is 87.1% and its five-year sales growth −52.8% a year; FinLit's data does not say why. Its dividend yield is <span class=\"lv\" data-lv=\"c:GOCLCORP:dividend_yield:2\">9.67</span>%; it has no debt and it trades at <span class=\"lv\" data-lv=\"c:GOCLCORP:pb:2\">0.49</span>× its book value. Over three months it moved <span class=\"lv\" data-lv=\"c:GOCLCORP:ret_3m:1s\">−29.9</span>%. <a class=\"kd-lk2\" href=\"/stocks/GOCLCORP\">Open the company report</a></p><p><b>How the five compare.</b> Solar Industries is the one large company: its FY26 revenue of ₹9,838 Cr and its net profit of ₹1,678 Cr are many times the other four's, and its ROCE of 33.0% is the highest. Keltech Energies and Premier Explosives, the two others with five quarters of results, grew revenue 36.9% and 92.2% in Jul–Sep 2026 but kept 8.2% and 11.9% of it as operating profit. Beezaasan Explotech and GOCL Corporation have only trailing ratios in FinLit's data for this report, which is why their snapshots carry no quarter.</p><h3>CDET Explosive Industries</h3><p>CDET Explosive Industries is a private company, incorporated in 1998 and promoted by Mr. Ashok Rathi and family, that makes detonators and explosives at Wardha, Maharashtra, for mining and infrastructure, ICRA's rationale of 4 Sep 2025 states. It has installed capacity of about 100 million detonators and 30,000 tonnes a year each of cartridge and bulk explosives, and licensed capacity of 200 million detonators and 60,000 tonnes of explosives. Its consolidated revenue was ₹415.3 Cr in FY24 against ₹466.2 Cr in FY23, and its profit after tax ₹69.1 Cr; exports were 13% of sales in FY25 and its cash and liquid investments about ₹123.9 Cr at 31 Mar 2025 (provisional). It holds 50.01% of Raja Explosives, a cartridge explosives maker, inside these figures. It has no share price. <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449\">ICRA, 4 Sep 2025</a></p><h3>Munitions India</h3><p>Munitions India Limited is a defence public sector enterprise under the Ministry of Defence, set up on 1 Oct 2021 from the erstwhile Ordnance Factory. It makes ammunition, explosives, pyrotechnics and other defence products for the army, navy, air force and paramilitary forces, and the Ministry's annual report for 2024-25 calls it the country's biggest maker in that field. It competes with Solar Industries and Premier Explosives for defence orders, FinLit's report of 11 Dec 2026 notes. FinLit's classification places it in Aerospace &amp; Defense, where its figures are reported, so none is given here and it is in no sum. It has no share price. <a href=\"https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf\">Ministry of Defence, annual report 2024-25</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1010
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Solar Industries' order book was ₹20,178 Cr at 30 Sep 2026; eight common questions on the makers, defence, mining, costs, margins, debt, valuation and the unlisted players, answered with figures.",
+   "body_html": "<details><summary>Who makes explosives in India?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies in Explosives: Solar Industries, Premier Explosives, Keltech Energies, Beezaasan Explotech and GOCL Corporation. Solar Industries is <span class=\"lv\" data-lv=\"c:SOLARINDS:share_of_value_pct:1\">95.8</span>% of their combined value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>) and earned ₹9,838 Cr of revenue in FY26. Among unlisted makers, CDET Explosive Industries reported consolidated revenue of ₹415.3 Cr in FY24 (ICRA, 4 Sep 2025), and the state-owned Munitions India makes ammunition and explosives for the armed forces.</p></details><details><summary>Why did Solar Industries' profit rise 79% in Jul–Sep 2026?</summary><p>Revenue rose 69%, led by defence and international sales, and the margin widened to 28.5% from 26.5% on the company's own basis, it reported on 3 Nov 2026. Its defence sales more than doubled in Apr–Sep 2026 (+109%), and net profit attributable to shareholders reached ₹617 Cr.</p></details><details><summary>How big is Solar's order book?</summary><p>₹20,178 Cr at 30 Sep 2026, of which ₹17,568 Cr was defence and ₹2,610 Cr came from Coal India and Singareni for mining explosives. That is the company's own definition; other makers' order books, where reported, are not ranked against it.</p></details><details><summary>How does coal mining affect explosives makers?</summary><p>Coal is the biggest user of mining explosives, so coal output sets much of the volume. Coal output rose 23.1% in October 2026 on a year earlier, and iron ore output 26.4% (Office of the Economic Adviser).</p></details><details><summary>What is the main raw material and what does it cost?</summary><p>Ammonium nitrate, whose price drives the makers' costs. FinLit holds no official ammonium nitrate price series; wholesale prices across the economy rose 12.29% in October 2026. Solar's operating margin was 28.6% in Jul–Sep 2026, against 8.2% at Keltech Energies.</p></details><details><summary>How much debt do explosives makers carry?</summary><p>Little. Debt to equity is 0.22× at Solar Industries, 0.16× at Premier Explosives, 0.17× at Keltech Energies, 0.25× at Beezaasan Explotech and 0.00× at GOCL Corporation; the median across the five is 0.2×.</p></details><details><summary>What P/E do explosives stocks trade at?</summary><p>Across the 3 companies with four quarters of profit the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">79.6</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/SOLARINDS\">Solar Industries India</a> trades at <span class=\"lv\" data-lv=\"c:SOLARINDS:pe_ttm:1\">79.6</span>×, <a class=\"kd-lk2\" href=\"/stocks/PREMEXPLN\">Premier Explosives</a> at <span class=\"lv\" data-lv=\"c:PREMEXPLN:pe_ttm:1\">106.7</span>× and <a class=\"kd-lk2\" href=\"/stocks/506528\">Keltech Energies</a> at <span class=\"lv\" data-lv=\"c:506528:pe_ttm:1\">56.0</span>× their last four quarters' profit attributable to shareholders.</p></details><details><summary>Who regulates explosives?</summary><p>PESO licenses the manufacture, storage and transport of explosives, under the Explosives Act and the Explosives Rules of 1983 that the regulator applies. Defence products are bought by the Ministry of Defence, and the Department of Defence Production authorises their export.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 413
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "10 terms, from ammonium nitrate and bulk explosives to order book, PESO and ROCE, explained in plain English.",
+   "body_html": "<dl><dt>Ammonium nitrate</dt><dd>The main raw material for mining explosives; its price drives explosives makers' costs.</dd><dt>Bulk explosives</dt><dd>Explosives made at or near a mine and pumped straight into the blast holes, instead of packed in cartridges.</dd><dt>Packaged explosives</dt><dd>Explosives sold in cartridges, used in smaller blasts, quarries and tunnels.</dd><dt>Detonator</dt><dd>The small device that sets off the main charge; detonators and similar devices are called initiating systems.</dd><dt>Order book</dt><dd>The value of orders won but not yet delivered, as each company defines it.</dd><dt>Petroleum and Explosives Safety Organisation (PESO)</dt><dd>The regulator that licenses the manufacture, storage and transport of explosives.</dd><dt>Propellant</dt><dd>The material that burns to drive a rocket or a shell; a defence product of explosives makers.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit before interest as a share of all the capital a company uses, debt included.</dd><dt>Price to earnings (P/E)</dt><dd>The market value divided by the last four quarters' profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 177
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, results to Jul–Sep 2026; output figures from the Office of the Economic Adviser and MoSPI; the rules from the Department of Chemicals and Petrochemicals; unlisted figures from ICRA.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 5 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Explosives, in FinLit's data of 21 Dec 2026: Solar Industries India, Premier Explosives, Keltech Energies, Beezaasan Explotech and GOCL Corporation. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, which here is all five, each median over those with the figure (P/E: the 3 with a profit over the last four quarters in FinLit's results data). ROE, ROCE, operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing figures; EV/EBITDA is FinLit's figure of 10 Dec 2026 as carried in FinLit's report of 11 Dec 2026. No company of this sub-industry sits inside another's results in FinLit's list and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Solar Industries' margin of 28.5%.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; for Premier Explosives the two differ by 3.1%. Beezaasan Explotech and GOCL Corporation, whose results were not stored when this report was built, have no P/E here and are in no P/E median.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 3 companies with those quarters. 2 companies worth ₹100 Cr or more, Beezaasan Explotech and GOCL Corporation, were not stored in FinLit's copies of company statements when the fact file was rebuilt on 21 Dec 2026, so their results are in no sum and no median: not stored, which is not the same as having no results. They are added back once FinLit's nightly refresh stores them again. Yearly figures are FY22 to FY26. A quarter label names the quarter's last month. FinLit's report of 11 Dec 2026 covered Solar Industries alone (revenue ₹3,519 Cr, net profit ₹617 Cr), so its totals differ from the 3-company sums here. The companies' statements, the order book, shareholding at 30 Sep 2026, the official output figures and the dates ahead are from FinLit's analyst-written report of 11 Dec 2026, which cites the companies' filings and the official sources named.</p><p><b>Official and unlisted figures.</b> The rules are from the Department of Chemicals and Petrochemicals' Chemical and Petrochemical Statistics at a Glance 2025, read on 21 Dec 2026. Munitions India is described from the Ministry of Defence's annual report for 2024-25; its figures are in the Aerospace &amp; Defense report, not here, because FinLit's classification places it in that industry. PESO's website answered with an error when read on 21 Dec 2026, so no PESO figure is used. CDET Explosive Industries' figures are from ICRA's rating rationale of 4 Sep 2025 (pages 2, 3 and 5), a SEBI-registered rating agency's published rationale, read on 21 Dec 2026 at 18:19 IST; its revenue and profit are consolidated and audited, for FY24, the latest year that source gives, and include Raja Explosives, 50.01% owned. Two makers named in FinLit's sources are left out of the unlisted table: Economic Explosives, which makes detonators and defence products and is a wholly owned subsidiary of Solar Industries, so its results sit inside Solar's (ICRA's rationale of 28 Nov 2024, read on 21 Dec 2026 at 19:06 IST), and Indian Explosives Private Limited, whose published rationales come from a rating agency outside this report's sources. No unlisted company is in any sum, share of value or median, and none has a market value, P/E or return.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: index of eight core industries, October 2026 (released 20 Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production and consumer prices, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf\">Department of Chemicals and Petrochemicals</a>: Chemical and Petrochemical Statistics at a Glance 2025 (published 2025)</li><li><a class=\"kd-lk2\" href=\"https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf\">Ministry of Defence</a>: annual report 2024-25 (published 2025), section on Munitions India Limited</li><li><a class=\"kd-lk2\" href=\"https://peso.gov.in\">PESO</a>: explosives licensing (page read 21 Dec 2026; it answered with an error)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Solar Industries India, results for Jul–Sep 2026 (3 Nov 2026)</li><li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449\">ICRA</a>: rating rationale for CDET Explosive Industries Private Limited, 4 Sep 2025</li><li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=131437\">ICRA</a>: rating rationale for Economic Explosives Limited, 28 Nov 2024</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Sector Pulse, 9 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 5 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Named mid-size companies</b>: The sub-industry has only 5 listed companies in FinLit's data of 21 Dec 2026, and every one has its own snapshot, so there are no companies beyond the top 15 to name</li><li><b>Organised against unorganised</b>: FinLit holds no official split of explosives making between organised and unorganised makers; PESO's pages did not answer when read on 21 Dec 2026</li><li><b>Market size and growth</b>: No official figure for the size or growth of India's explosives market is in FinLit's sources; PESO, which licenses the plants, did not answer when its pages were read on 21 Dec 2026</li><li><b>Exports and imports</b>: FinLit holds no official trade series for explosives, and the listed companies' statements name international sales without a figure; only the unlisted CDET's export share (13% in FY25) is given</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split power, staff and freight costs out of the companies' operating costs</li><li><b>Unit economics</b>: FinLit does not yet hold volumes, revenue or profit per tonne from the companies' filings; its KPI registry does not cover Explosives yet</li><li><b>Working capital and cash conversion</b>: FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes</b>: FinLit's sources for this report name no central scheme for explosives makers, and FinLit does not yet hold the ministries' scheme pages</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no GST or customs rates for explosives, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>The world</b>: FinLit holds no global explosives or ammonium nitrate price series and no figures for foreign peers; the companies name international sales without a figure</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company</b>: The Industry KPI registry does not cover Explosives yet, so no per-company table of volumes, realisation and capacity utilisation for five quarters can be shown; the fact file's kpis hold no rows for this family</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1387
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The companies in this sub-industry make the explosives that break rock"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "It runs from a chemical plant to a blast hole"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "held ₹17,568 Cr of defence orders and ₹2,610 Cr of orders from Coal India"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "It is highly concentrated"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of value is the explosives part of the Chemicals &amp; Petrochemicals industry"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Coal output rose 23.1% in October 2026 on a year earlier in the index of eight core industries"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹3,519 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together the three reported revenue of ₹3,825 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit grew at two and fell at one"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "combined revenue rose four quarters in a row"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Solar Industries reported on 3 Nov 2026 revenue of ₹3,519 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "combines an ROE of 29.5% and an ROCE of 33.0%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so Solar's share of their combined revenue rose"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Keltech Energies' ROE is 18.2% and ROCE 19.4%"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Solar Industries' rose from 26.5% to 27.8%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Solar Industries' operating margin was 18.9% in FY22"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "wholesale prices across the economy were 12.29% higher in October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "In FY24 Solar's revenue fell from ₹6,923 Cr to ₹6,070 Cr, yet its operating margin rose"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The scale of the leader shows how high the bar is"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "is 0.22× at Solar Industries"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "as Solar Industries' order book of ₹20,178 Cr at 30 Sep 2026"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "In FY24 Solar's revenue fell from ₹6,923 Cr to ₹6,070 Cr"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The products and the way they are made are changing with it"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "and the Explosives Rules 1983 with the same scope"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "listed companies rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 73.15% of Solar Industries"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 6.13% (−0.98 points)"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Solar Industries' defence orders of ₹17,568 Cr were most of its"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "gives its consolidated revenue as ₹415.3 Cr in FY24"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "licensed capacity of 200 million detonators and 60,000 tonnes of explosives"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "had no major capex plans and cash and liquid investments of about ₹123.9 Cr"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 5 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 5 listed companies in FinLit's data of 21 Dec 2026, and every one has its own snapshot, so there are no companies beyond the top 15 to name"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official split of explosives making between organised and unorganised makers; PESO's pages did not answer when read on 21 Dec 2026"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official figure for the size or growth of India's explosives market is in FinLit's sources; PESO, which licenses the plants, did not answer when its pages were read on 21 Dec 2026"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit holds no official trade series for explosives, and the listed companies' statements name international sales without a figure; only the unlisted CDET's export share (13% in FY25) is given"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power, staff and freight costs out of the companies' operating costs"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold volumes, revenue or profit per tonne from the companies' filings; its KPI registry does not cover Explosives yet"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central scheme for explosives makers, and FinLit does not yet hold the ministries' scheme pages"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no GST or customs rates for explosives, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit holds no global explosives or ammonium nitrate price series and no figures for foreign peers; the companies name international sales without a figure"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Explosives yet, so no per-company table of volumes, realisation and capacity utilisation for five quarters can be shown; the fact file's kpis hold no rows for this family"
+  }
+ },
+ "standard": 2
+}

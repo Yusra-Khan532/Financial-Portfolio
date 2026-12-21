@@ -1,0 +1,557 @@
+{
+ "doc_id": "A-B-power--power--power-distribution",
+ "path": "/learn/sectors/power/power/power-distribution",
+ "title": "Power Distribution",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's power distribution business earns, from Adani Energy Solutions and Ampvolts, the listed companies, to the unlisted state and Delhi discoms: regulated tariffs, losses, regulatory assets, smart meters under RDSS, the Jul–Sep 2026 results, debt and valuation.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-power--power--power-distribution.json",
+ "type": "full",
+ "questions": [
+  "How do power distribution companies make money?",
+  "What are AT&C losses, and how high are they?",
+  "How many smart meters has India installed?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a> is worth ₹<span class=\"lv\" data-lv=\"c:ADANIENSOL:market_cap:0g\">1,55,279</span> Cr of the sub-industry's ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,55,338</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); its Jul–Sep 2026 revenue rose 52.8% to ₹10,076 Cr, and more than 7 crore smart meters were installed under RDSS by October 2026.",
+   "body_html": "<ul><li><b>Two listed companies.</b> FinLit's classification table places 2 listed companies in Power Distribution, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,55,338</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a> holds <span class=\"lv\" data-lv=\"c:ADANIENSOL:share_of_value_pct:1\">100.0</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/535719\">Ampvolts</a>, an electric-vehicle charging company, the rest.</li><li><b>Results.</b> Adani Energy Solutions' revenue from operations rose 52.8% to ₹10,076 Cr in Jul–Sep 2026 and its net profit attributable to shareholders rose 147.7% to ₹1,323 Cr; the company said a deferred tax gain helped profit.</li><li><b>Smart meters.</b> More than 7 crore smart meters had been installed under the Revamped Distribution Sector Scheme (RDSS) by October 2026, against about 20 crore sanctioned (Ministry of Power); Adani Energy Solutions had installed 14.8 million and had 24.6 million more under way.</li><li><b>Losses.</b> Distribution utilities across India lost 16.73% of their power to technical and commercial losses in FY24, against 21.91% in FY21 (Ministry of Power); Adani Energy Solutions' Mumbai network lost 4.29% in Apr–Sep 2026.</li><li><b>Unlisted utilities.</b> Most distribution is state-owned and unlisted: Gujarat's four distribution companies lost 12.7% in FY25, Jaipur's 20.01% and Jodhpur's 28.80% in FY24 (CARE rating rationales).</li><li><b>Valuation.</b> Adani Energy Solutions trades at <span class=\"lv\" data-lv=\"c:ADANIENSOL:pe_ttm:1\">41.9</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:ADANIENSOL:pb:2\">5.05</span>× its book value; its share price moved <span class=\"lv\" data-lv=\"c:ADANIENSOL:return_1y:1s\">+34.7</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</li><li><b>Delhi's regulatory assets.</b> Delhi's regulator recognised regulatory assets, revenue owed to a distribution company but not yet billed, of ₹15,164 Cr for BSES Rajdhani and ₹9,569 Cr for BSES Yamuna at 31 Mar 2023.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 246
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Distribution companies buy power and deliver it to homes and businesses; the 2 listed ones are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,55,338</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a> 100.0% of it, while state-owned utilities run most networks.",
+   "body_html": "<p>A distribution company, or discom, is the last link in the power business. It buys electricity from generators, takes it from the transmission network at a substation, steps the voltage down and carries it along local lines to homes, shops, farms and factories, then meters and bills each consumer. It holds a distribution licence, the right to supply an area at the tariff the state electricity regulatory commission sets. Most of its revenue is the money consumers pay for power, and most of its costs are the power it buys.</p><p>The value chain runs from the power plant to the meter. Generators sell power under long purchase agreements, mostly to discoms; transmission companies, covered in the <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-transmission\">Power - Transmission</a> report, carry it to the discom's substations; the discom distributes it and collects the bills. State governments pay a subsidy for some consumers, often farmers and small households, so a discom's cash depends on the state as well as on its consumers. Around the discoms has grown a set of service businesses: smart-meter companies that install and run meters for a monthly fee per meter, and electric-vehicle charging companies that sell charging equipment and power.</p><p><b>Where this report sits.</b> Power Distribution is one of the basic industries NSE uses inside the Power industry; FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/power/power?view=full\">Power deep report</a> covers all listed power companies, and the <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/integrated-power-utilities\">Integrated Power Utilities report</a> already gives the national figures on distribution utilities' losses, debt and cost gap, which this report does not repeat. The listed value here is ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,55,338</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, held by two companies whose businesses are not like a state discom's. This report goes deeper into the regulated model of distribution, using the unlisted state and private discoms' own figures, and into the two listed companies.</p><p><b>Size and concentration.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies in the sub-industry. <a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a>, worth ₹<span class=\"lv\" data-lv=\"c:ADANIENSOL:market_cap:0g\">1,55,279</span> Cr, holds 100.0% of the value: it supplies power to Mumbai's suburbs and to Mundra, owns inter-state transmission lines, installs smart meters for state discoms and sells energy services such as cooling. <a class=\"kd-lk2\" href=\"/stocks/535719\">Ampvolts</a>, worth ₹<span class=\"lv\" data-lv=\"c:535719:market_cap:0\">59</span> Cr, makes and sells electric-vehicle chargers and runs charging stations, its own site says. Other listed companies run city networks but are classed elsewhere: Tata Power, Torrent Power and CESC are in Integrated Power Utilities, and Reliance Infrastructure, which holds 51% of the two BSES discoms in Delhi, is classed there too.</p><p><b>Listed and unlisted.</b> Most of India's distribution is run by state-owned companies that have no share listing. Gujarat's four discoms are wholly owned by Gujarat Urja Vikas Nigam (GUVNL), itself owned by the state; Paschim Gujarat Vij Company alone serves 7.0 million consumers through 976 substations. Rajasthan's three discoms are owned by the state government. In Delhi, BSES Rajdhani and BSES Yamuna are 51% held by Reliance Infrastructure and 49% by the Delhi government; BSES Yamuna serves 2.01 million customers over 160 sq km. Their figures are in Scale and peers and Company snapshots, and none is in any listed sum.</p><p><b>The operating environment.</b> Power use rose 11% in November 2026 to 136.54 billion units (Ministry of Power). The central scheme for discoms, RDSS, funds smart meters and network upgrades; under it, projects worth ₹1,30,671 Cr for smart metering and ₹1,47,635 Cr for loss reduction had been sanctioned, the Ministry of Power's annual report for 2024-25 says. The national loss rate, 16.73% in FY24, is the measure the scheme is built to bring down.</p><p><b>How the regulated model differs by owner.</b> The three kinds of owner in this report run the same business under the same kind of rules but with different results. Gujarat's state-owned discoms report low losses: the group's AT&amp;C loss was 12.7% in FY25, and CARE puts its consolidated earnings after tax at ₹5,452 Cr. Delhi's privately run BSES discoms report losses of about 6% and large profits in FY25, tied to the regulator recognising past revenue gaps. Rajasthan's state-owned discoms report losses of 20.01% and 28.80% in FY24 and negative net worth. The difference lies in tariffs set on time, subsidies paid on time and bills collected, which is what the rest of this report follows.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry's main indicators</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">2</td><td>21 Dec 2026</td><td>Adani Energy Solutions and Ampvolts</td></tr><tr><td>Listed value</td><td class=\"kd-r\">₹1,55,338 Cr</td><td>21 Dec 2026</td><td>Market value of the two</td></tr><tr><td>Smart meters installed under RDSS</td><td class=\"kd-r\">More than 7 crore</td><td>Oct 2026</td><td>Against about 20 crore sanctioned (Ministry of Power)</td></tr><tr><td>AT&amp;C loss, all utilities</td><td class=\"kd-r\">16.73%</td><td>FY24</td><td>Power lost or not paid for (Ministry of Power)</td></tr><tr><td>Discoms' borrowings</td><td class=\"kd-r\">₹7,53,257 Cr</td><td>FY24</td><td>Debt of all distribution utilities (Ministry of Power)</td></tr><tr><td>Power use</td><td class=\"kd-r\">136.54 BU (+11%)</td><td>Nov 2026</td><td>Demand (Ministry of Power)</td></tr><tr><td>Mumbai distribution loss, Adani Energy Solutions</td><td class=\"kd-r\">4.29%</td><td>Apr–Sep 2026</td><td>Its own network (company)</td></tr><tr><td>Gujarat discoms' AT&amp;C loss (unlisted)</td><td class=\"kd-r\">12.7%</td><td>FY25</td><td>GUVNL group (CARE)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 694
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Power use rose 11% in November 2026 to 136.54 BU; RDSS works worth ₹2,78,306 Cr had been sanctioned, ₹1,30,671 Cr of them for smart metering, and more than 7 crore smart meters were installed by October 2026.",
+   "body_html": "<p>A discom's demand is the power its consumers use, and its consumers are fixed by its licence area. It cannot win customers from another area, so it grows as its area uses more power and as its tariff rises. Three demands meet in this sub-industry, each with its official figure.</p><p><b>Power use.</b> India used 136.54 billion units (BU) of electricity in November 2026, 11% more than a year earlier (Ministry of Power). Who uses the power decides how much a discom earns on it: industrial and commercial consumers pay tariffs above the cost of supply, while farmers and small households pay less, with the state paying a subsidy for part of the gap. CARE notes that Gujarat's discoms benefit from a high share of industrial and commercial consumers and the Delhi discoms from a mix of domestic and commercial ones; Rajasthan's rely more on subsidy, which was 34% of Jaipur discom's operating income and 36% of Jodhpur discom's in FY24.</p><p><b>Smart meters and network upgrades.</b> The second demand is for the equipment and services discoms buy. RDSS, launched for FY22 to FY26 and described in FinLit's report of 11 Dec 2026 as running until March 2028, carries an estimated central budgetary support of ₹97,631 Cr. By the Ministry of Power's annual report for 2024-25, works worth ₹2,78,306 Cr had been sanctioned: ₹1,30,671 Cr for smart metering and ₹1,47,635 Cr for loss reduction, with ₹1,18,224 Cr of central support. The largest sanctions were Uttar Pradesh's ₹40,568 Cr, Maharashtra's ₹32,424 Cr and Rajasthan's ₹27,142 Cr; Gujarat's were ₹16,731 Cr and Delhi's ₹337 Cr. More than 7 crore smart meters had been installed by October 2026 against about 20 crore sanctioned. Adani Energy Solutions had installed 14.8 million meters and had 24.6 million more under way, worth ₹29,519 Cr (its results of 22 Oct 2026).</p><p><b>Electric vehicles.</b> The third, small for now, is charging. Ampvolts sells AC and DC chargers for homes, businesses and fleets and runs public charging stations, as its own site describes. Its revenue was ₹17.7 Cr in Jul–Sep 2026 against ₹1.4 Cr a year earlier in FinLit's results data.</p><p><b>Market size.</b> FinLit holds no official figure for discoms' total revenue in a recent year. The best official measures of the size of the system are its debt and losses: distribution utilities' borrowings were ₹7,53,257 Cr in FY24 and their AT&amp;C loss 16.73% (Ministry of Power). Single unlisted discoms show the scale of one licence: Paschim Gujarat Vij Company's total operating income was ₹26,176 Cr in FY25, and Jaipur discom's ₹28,441.85 Cr in FY24 (CARE).</p><p><b>Capacity.</b> A discom's capacity is its network: substations and the consumers they serve. Paschim Gujarat Vij Company runs 976 substations for 7.0 million consumers and Madhya Gujarat Vij Company 312 substations for 3.59 million (CARE). Power is bought and sold within India, so exports and imports play no part.</p><p><b>Who pays the bill.</b> A discom's revenue comes from three payers: consumers who pay their bills, the state government that pays the subsidy for chosen consumers, and, through the regulator, the consumers of later years who pay off regulatory assets. In Rajasthan the state's share is large, 34% and 36% of the two discoms' operating income in FY24; in Gujarat, GUVNL received ₹8,955 Cr of subsidy in FY25, CARE reports.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>RDSS works sanctioned, by state (Ministry of Power, annual report 2024-25)</caption><thead><tr><th>State or measure</th><th class=\"kd-r\">Sanctioned ₹ Cr</th><th>What it covers</th></tr></thead><tbody><tr><td>Uttar Pradesh</td><td class=\"kd-r\">40,568</td><td>Smart metering and loss reduction</td></tr><tr><td>Maharashtra</td><td class=\"kd-r\">32,424</td><td>Smart metering and loss reduction</td></tr><tr><td>Rajasthan</td><td class=\"kd-r\">27,142</td><td>Smart metering and loss reduction</td></tr><tr><td>Gujarat</td><td class=\"kd-r\">16,731</td><td>Smart metering and loss reduction</td></tr><tr><td>Delhi</td><td class=\"kd-r\">337</td><td>Smart metering and loss reduction</td></tr><tr><td>All India: smart metering</td><td class=\"kd-r\">1,30,671</td><td>Consumer, feeder and transformer meters</td></tr><tr><td>All India: loss reduction</td><td class=\"kd-r\">1,47,635</td><td>Network upgrades</td></tr><tr><td>All India: all works</td><td class=\"kd-r\">2,78,306</td><td>Of which ₹1,18,224 Cr central support</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 544
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Energy Solutions turned ₹10,076 Cr of Jul–Sep 2026 revenue into ₹3,101 Cr of operating profit (30.8%) and ₹1,323 Cr of net profit; a regulated discom earns a set return, 14% post-tax on equity in Delhi.",
+   "body_html": "<p><b>The regulated model.</b> A discom's tariff is set by its state commission to recover its costs and a return on the equity invested. The commission first approves an aggregate revenue requirement, the revenue the discom needs for power purchase, its network, staff, interest and return, then sets tariffs to raise it. In Delhi, CARE notes, the regulator's tariff rules ensure recovery of cost and a post-tax return on equity of 14%, and the discoms earn more through incentives for cutting losses below the regulator's targets.</p><p><b>Where it goes wrong.</b> Two gaps open between the model and the cash. First, losses: power lost in the wires or stolen, and bills not paid, are measured together as the aggregate technical and commercial (AT&amp;C) loss. A discom that loses more than its target bears the cost itself. Second, timing: when power costs rise faster than tariffs, the commission can record the shortfall as a regulatory asset, revenue owed to the discom and to be billed later. Delhi's regulator approved regulatory assets of ₹15,164 Cr for BSES Rajdhani at 31 Mar 2023, CARE reports, and true-up orders for FY24, FY25 and FY26 were still pending. The gap between the average cost of supply and the average revenue realised (the ACS-ARR gap) shows the result: negative, meaning revenue above cost, at −₹0.88 a unit for BSES Rajdhani and −₹0.48 for Gujarat's group in FY25, while the national gap was ₹0.21 in FY24.</p><p><b>A worked example: Adani Energy Solutions' Jul–Sep 2026 quarter.</b> Its revenue from operations was ₹10,076 Cr, up 52.8% on a year earlier. Operating costs, mostly power bought for its Mumbai and Mundra consumers, left an operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) of ₹3,101 Cr in FinLit's results data, an operating margin of 30.8% against 34.7% a year earlier. Other income added ₹164 Cr, making total income ₹10,239 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹1,323 Cr, 147.7% more than in Jul–Sep 2025. The company's own release of 22 Oct 2026 gave EBITDA of ₹3,548 Cr (+67%) and profit of ₹1,364 Cr (+145%), of which ₹1,323 Cr was attributable to shareholders, and said a deferred tax gain helped profit. Its EBITDA figure differs from FinLit's operating profit and the fact file does not say why, so this report gives both.</p><p><b>Other models in the group.</b> Adani Energy Solutions' smart-meter contracts pay a monthly fee per meter over the contract's years, and its transmission lines a fixed yearly charge, so its revenue mixes regulated supply with long contracts. Ampvolts earns from selling and installing chargers and from charging: its revenue was ₹17.7 Cr in Jul–Sep 2026, its operating profit ₹4.3 Cr and its net profit ₹1.1 Cr.</p><p><b>Unit economics.</b> FinLit holds no revenue per consumer for the listed companies. The unlisted discoms give a sense of scale per licence: Paschim Gujarat Vij Company earned ₹26,176 Cr in FY25 from 7.0 million consumers, and BSES Yamuna ₹7,612 Cr from 2.01 million customers; each figure is on its own year and basis and is not worked into a per-consumer figure here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Adani Energy Solutions' Jul–Sep 2026 quarter, from revenue to profit</caption><thead><tr><th>Line</th><th class=\"kd-r\">₹ Cr</th><th>Note</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">10,076</td><td>+52.8% on Jul–Sep 2025</td></tr><tr><td>Operating profit (EBITDA, FinLit)</td><td class=\"kd-r\">3,101</td><td>Margin 30.8% (34.7% a year earlier)</td></tr><tr><td>EBITDA (company's own)</td><td class=\"kd-r\">3,548</td><td>+67% (company's release, 22 Oct 2026)</td></tr><tr><td>Other income</td><td class=\"kd-r\">164</td><td>Interest, dividends and gains</td></tr><tr><td>Total income</td><td class=\"kd-r\">10,239</td><td>Revenue plus other income</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">1,323</td><td>+147.7%; a deferred tax gain helped</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 517
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 2 listed companies in FinLit's data of 21 Dec 2026 earned ₹10,093 Cr of revenue in Jul–Sep 2026, 53.0% more than a year earlier and 3.8% more than in Apr–Jun; net profit rose 147.8% to ₹1,324 Cr.",
+   "body_html": "<p>Both listed companies in FinLit's data of 21 Dec 2026 have five quarters of results. Together they earned revenue from operations of ₹10,093 Cr in Jul–Sep 2026, up 53.0% on Jul–Sep 2025 (₹6,597 Cr) and 3.8% on Apr–Jun 2026 (₹9,724 Cr). Their net profit attributable to shareholders was ₹1,324 Cr, up 147.8% on a year earlier and 15.1% on the quarter before; the combined operating margin was 30.8% against 34.7%. Profit grew at 2 of 2 companies and neither was in a loss.</p><p><b>What explains it, as reported.</b> Adani Energy Solutions is almost all of the sum. Its revenue rose 52.8% to ₹10,076 Cr. The company's release of 22 Oct 2026 said transmission, smart meters and energy solutions grew, units sold at Mundra rose 26%, and a deferred tax gain helped profit. The fact file does not split the 147.7% rise in profit between the operating gain and the tax item, so this report does not size either.</p><p><b>Who grew and who fell.</b> Ampvolts' revenue rose from ₹1.4 Cr in Jul–Sep 2025 to ₹17.7 Cr, an increase of 1,123.4% from a small base, and its net profit rose 447.6% to ₹1.1 Cr. Both companies grew; neither fell.</p><p><b>Seasonality.</b> Power use is highest in the hot months, and Adani Energy Solutions' quarters show a step rather than a season: revenue was ₹6,596 Cr and ₹6,730 Cr in Jul–Sep and Oct–Dec 2025, ₹7,443 Cr in Jan–Mar 2026, then ₹9,711 Cr and ₹10,076 Cr in Apr–Jun and Jul–Sep 2026. The Jan–Mar 2026 quarter had the lowest margin of the five, 28.8%.</p><p><b>The unlisted discoms' latest years.</b> They report yearly. Paschim Gujarat Vij Company's total operating income fell from ₹27,203 Cr in FY24 to ₹26,176 Cr in FY25 and its profit after tax from ₹1,834 Cr to ₹1,264 Cr. BSES Rajdhani's income rose from ₹12,740 Cr to ₹14,076 Cr and its profit from ₹845 Cr to ₹6,803 Cr; BSES Yamuna's profit rose from ₹382 Cr to ₹2,174 Cr. Jaipur discom lost ₹27.13 Cr in FY24 and Jodhpur discom ₹292.88 Cr (CARE). CARE's tables give these figures without splitting out regulatory items, so the jump at the BSES companies is not explained here.</p><p><b>Management's own words.</b> Adani Energy Solutions reported on 22 Oct 2026 that its Mumbai distribution loss was 4.29% in Apr–Sep 2026, that its transmission order book was about ₹87,000 Cr after winning the Vizag and Satara projects, that it had raised ₹3,500 Cr through a share placement and that its transmission spending was ₹5,542 Cr in Apr–Sep, 1.7 times a year earlier.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry, five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue, both companies</th><th class=\"kd-r\">Adani Energy Solutions</th><th class=\"kd-r\">Ampvolts</th><th class=\"kd-r\">Net profit, both</th><th class=\"kd-r\">Operating margin, both</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">6,597</td><td class=\"kd-r\">6,596</td><td class=\"kd-r\">1.4</td><td class=\"kd-r\">534</td><td class=\"kd-r\">34.7%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">6,736</td><td class=\"kd-r\">6,730</td><td class=\"kd-r\">6.9</td><td class=\"kd-r\">554</td><td class=\"kd-r\">34.7%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">7,455</td><td class=\"kd-r\">7,443</td><td class=\"kd-r\">11.3</td><td class=\"kd-r\">684</td><td class=\"kd-r\">28.8%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">9,724</td><td class=\"kd-r\">9,711</td><td class=\"kd-r\">13.0</td><td class=\"kd-r\">1,150</td><td class=\"kd-r\">31.0%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">10,093</td><td class=\"kd-r\">10,076</td><td class=\"kd-r\">17.7</td><td class=\"kd-r\">1,324</td><td class=\"kd-r\">30.8%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 420
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a> (₹1,55,279 Cr, prices of 21 Dec 2026) leads; among unlisted discoms Paschim Gujarat Vij Company earned ₹26,176 Cr in FY25 and BSES Rajdhani ₹14,076 Cr.",
+   "body_html": "<p><b>The listed companies.</b> <a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a> is worth ₹<span class=\"lv\" data-lv=\"c:ADANIENSOL:market_cap:0g\">1,55,279</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. It earned ₹27,588 Cr of revenue and ₹2,283 Cr of net profit in FY26, a net margin of 8.3%. Its return on equity (ROE) is 11.8%, its return on capital employed (ROCE) 10.5%, and it owes 1.65× its equity; its sales grew 22.7% a year over five years on FinLit's trailing figures. <a class=\"kd-lk2\" href=\"/stocks/535719\">Ampvolts</a> is worth ₹<span class=\"lv\" data-lv=\"c:535719:market_cap:0\">59</span> Cr; its FY26 revenue was ₹21 Cr and its net profit ₹2 Cr, with an ROE of 7.4%.</p><p><b>The unlisted discoms.</b> The state and Delhi discoms are larger by revenue than either listed company's distribution business. Jaipur discom earned ₹28,441.85 Cr in FY24 and Paschim Gujarat Vij Company ₹26,176 Cr in FY25. Their results differ sharply: Paschim Gujarat made ₹1,264 Cr of profit after tax in FY25, BSES Rajdhani ₹6,803 Cr and BSES Yamuna ₹2,174 Cr, while Jaipur and Jodhpur discoms lost money in FY24. Their losses tell the same story: 6.02% at BSES Yamuna and 6.12% at BSES Rajdhani in FY25, 12.7% across Gujarat's discoms, 20.01% at Jaipur and 28.80% at Jodhpur. The BSES companies sit inside Reliance Infrastructure's results and the Gujarat discoms inside GUVNL's, so none is added to another or to a listed figure.</p><p><b>Market-share moves.</b> A discom's area is fixed by its licence, so share moves between discoms do not happen as they do in other industries. Among the listed companies, Adani Energy Solutions' revenue grew from ₹11,258 Cr in FY22 to ₹27,588 Cr in FY26, 25.1% a year over four years, as its transmission and smart-meter businesses grew alongside its Mumbai supply.</p><p>No company worth ₹10,000 Cr or more in this sub-industry is left without a snapshot, so the report has no table of the next largest companies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a></td><td class=\"kd-r\">1,55,279</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENSOL:pe_ttm:1\">41.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENSOL:pb:2\">5.05</span>×</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">10.5%</td><td class=\"kd-r\">1.65×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENSOL:return_1y:1s\">+34.7</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/535719\">Ampvolts</a></td><td class=\"kd-r\">59</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:535719:pe_ttm:1\">15.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:535719:pb:2\">1.04</span>×</td><td class=\"kd-r\">7.4%</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\">0.90×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:535719:return_1y:1s\">−4.9</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted distribution companies (reported figures; no market value or P/E)</caption><thead><tr><th>Company</th><th>Owner</th><th>Revenue (period)</th><th>Profit after tax (period)</th><th>AT&amp;C loss</th><th>Source</th></tr></thead><tbody><tr><td>Paschim Gujarat Vij Company</td><td>GUVNL (Government of Gujarat)</td><td>₹26,176 Cr (FY25)</td><td>₹1,264 Cr (FY25)</td><td>12.7% (Gujarat's discoms, FY25)</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf\">CARE, 31 Mar 2026</a></td></tr><tr><td>BSES Rajdhani Power</td><td>Reliance Infrastructure 51%, Delhi government 49%</td><td>₹14,076 Cr (FY25)</td><td>₹6,803 Cr (FY25)</td><td>6.12% (FY25)</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf\">CARE, 9 Feb 2026</a></td></tr><tr><td>BSES Yamuna Power</td><td>Reliance Infrastructure 51%, Delhi government 49%</td><td>₹7,612 Cr (FY25)</td><td>₹2,174 Cr (FY25)</td><td>6.02% (FY25)</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf\">CARE, 9 Feb 2026</a></td></tr><tr><td>Jaipur Vidyut Vitran Nigam</td><td>Government of Rajasthan</td><td>₹28,441.85 Cr (FY24)</td><td>−₹27.13 Cr (FY24)</td><td>20.01% (FY24)</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf\">CARE, 28 Jan 2025</a></td></tr><tr><td>Jodhpur Vidyut Vitran Nigam</td><td>Government of Rajasthan</td><td>₹25,418.96 Cr (FY24)</td><td>−₹292.88 Cr (FY24)</td><td>28.80% (FY24)</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf\">CARE, 28 Jan 2025</a></td></tr><tr><td>Madhya Gujarat Vij Company</td><td>GUVNL (Government of Gujarat)</td><td>–</td><td>–</td><td>12.7% (Gujarat's discoms, FY25)</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202503120317_Madhya_Gujarat_Vij_Company_Limited.pdf\">CARE, 18 Mar 2025</a></td></tr><tr><td>GUVNL group (consolidated)</td><td>Government of Gujarat</td><td>₹82,749 Cr (FY25)</td><td>₹5,452 Cr (FY25)</td><td>12.7% (FY25)</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf\">CARE, 31 Mar 2026</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 297
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Energy Solutions' operating margin was 30.8% in Jul–Sep 2026 against 34.7% a year earlier; over five years it moved between 32.9% and 37.4% while revenue rose from ₹11,258 Cr in FY22 to ₹27,588 Cr in FY26.",
+   "body_html": "<p><b>Five quarters.</b> Adani Energy Solutions' operating margin was 34.7% in Jul–Sep 2025 and Oct–Dec 2025, 28.8% in Jan–Mar 2026, 31.0% in Apr–Jun 2026 and 30.8% in Jul–Sep 2026. Its net profit rose every quarter, from ₹534 Cr to ₹1,323 Cr. Ampvolts' margin was 2.1% in Jul–Sep 2025 and 24.2% in Jul–Sep 2026, on revenue that grew from ₹1.4 Cr to ₹17.7 Cr. The fact file does not say why Adani Energy Solutions' margin narrowed while its revenue grew, so no cause is given.</p><p><b>Five years.</b> Adani Energy Solutions' revenue rose every year, from ₹11,258 Cr in FY22 to ₹27,588 Cr in FY26. Its operating margin was 37.4% in FY22, 34.0% in FY23, 37.2% in FY24, 35.4% in FY25 and 32.9% in FY26. Net profit was between ₹1,060 Cr and ₹1,256 Cr from FY22 to FY25, then ₹2,283 Cr in FY26; the net margin in FY26 was 8.3%.</p><p><b>Pricing power, as history shows it.</b> A discom does not set its own prices: its state commission does, after hearing consumers, and a tariff change can come late. The Jaipur and Jodhpur discoms had no tariff revision for FY25, CARE notes, and their power costs above what the quarterly fuel surcharge could pass on fed their losses. Delhi's discoms have tariff orders pending for FY24 to FY26. Where orders come on time, margins hold: Gujarat's tariff orders are issued annually and fuel and power purchase costs pass through quarterly, CARE says, and the Gujarat group made a profit after tax of ₹5,452 Cr in FY25.</p><p><b>Inputs.</b> The main input is power bought from generators, most of a discom's costs. Wholesale prices rose 12.29% in the year to October 2026 and consumer prices 6.09% (FinLit's report of 11 Dec 2026). How much a discom pays depends on its purchase contracts and on power exchange prices; FinLit holds no split of the listed companies' power purchase costs.</p><p><b>Entry barriers.</b> Distribution is a licensed monopoly in each area. A new supplier needs a licence from the state commission, and most areas are held by state-owned companies; Delhi's private licences came from the privatisation of 2002, and BSES Rajdhani holds a 25-year licence granted by the Delhi commission in March 2004 for about 750 sq km. Building a network also takes capital: the Gujarat group spent about ₹15,129 Cr on capital works in FY25. Smart-meter and charging businesses face lower barriers: they win contracts from discoms or sell to consumers.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Adani Energy Solutions, five years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">11,258</td><td class=\"kd-r\">4,206</td><td class=\"kd-r\">37.4%</td><td class=\"kd-r\">1,205</td></tr><tr><td>FY23</td><td class=\"kd-r\">13,293</td><td class=\"kd-r\">4,518</td><td class=\"kd-r\">34.0%</td><td class=\"kd-r\">1,256</td></tr><tr><td>FY24</td><td class=\"kd-r\">16,607</td><td class=\"kd-r\">6,171</td><td class=\"kd-r\">37.2%</td><td class=\"kd-r\">1,137</td></tr><tr><td>FY25</td><td class=\"kd-r\">23,767</td><td class=\"kd-r\">8,407</td><td class=\"kd-r\">35.4%</td><td class=\"kd-r\">1,060</td></tr><tr><td>FY26</td><td class=\"kd-r\">27,588</td><td class=\"kd-r\">9,084</td><td class=\"kd-r\">32.9%</td><td class=\"kd-r\">2,283</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Adani Energy Solutions</th><th class=\"kd-r\">Ampvolts</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">34.7%</td><td class=\"kd-r\">2.1%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">34.7%</td><td class=\"kd-r\">26.6%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">28.8%</td><td class=\"kd-r\">14.5%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">31.0%</td><td class=\"kd-r\">28.9%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">30.8%</td><td class=\"kd-r\">24.2%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 403
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Energy Solutions owes 1.65× its equity and spent ₹5,542 Cr on transmission in Apr–Sep 2026; India's distribution utilities owed ₹7,53,257 Cr in FY24, while the Gujarat group's gearing was 0.04×.",
+   "body_html": "<p><b>Debt.</b> Adani Energy Solutions owes 1.65× its shareholders' funds and Ampvolts 0.90× on FinLit's trailing figures; Adani Energy Solutions raised ₹3,500 Cr through a share placement in Jul–Sep 2026. The unlisted discoms show the range across India: the Gujarat group's gearing, debt over net worth as CARE measures it, was 0.04× on 31 Mar 2025 and BSES Rajdhani's 0.06×, while Jaipur discom's was −2.87× and Jodhpur discom's −1.90× on 31 Mar 2024, negative because their net worth is negative after years of losses. All distribution utilities together owed ₹7,53,257 Cr in FY24 (Ministry of Power); the <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/integrated-power-utilities\">Integrated Power Utilities report</a> gives the national series.</p><p><b>Returns on the capital.</b> Adani Energy Solutions' ROCE is 10.5% and its ROE 11.8%; Ampvolts' are 11.0% and 7.4%. A regulated discom's allowed return is set on its equity: 14% post-tax in Delhi.</p><p><b>Capital spending.</b> Adani Energy Solutions spent ₹5,542 Cr on transmission in Apr–Sep 2026, 1.7 times a year earlier, and had 24.6 million smart meters under way worth ₹29,519 Cr. The Gujarat group spent about ₹15,129 Cr in FY25, CARE reports, and the state infused ₹4,063 Cr of equity into GUVNL. FinLit's results data does not yet hold the companies' cash-flow statements.</p><p><b>Working capital and regulatory assets.</b> A discom's cash depends on tariffs that cover costs, subsidies paid on time and bills collected. Regulatory assets are the largest item: ₹15,164 Cr for BSES Rajdhani and ₹9,569 Cr for BSES Yamuna at 31 Mar 2023, which CARE says the Delhi regulator plans to liquidate from 1 Apr 2026. Subsidy is the second: GUVNL received ₹8,955 Cr from the Gujarat government in FY25, and subsidy was 34% of Jaipur discom's operating income in FY24. FinLit holds no receivable days for the listed companies.</p><p><b>Quality of earnings.</b> Two items make a discom's profit harder to read than its tariff suggests. Regulatory income is booked when the regulator recognises a revenue gap, before any cash comes in, and tax items can move profit without moving operations: Adani Energy Solutions said a deferred tax gain helped its Jul–Sep 2026 profit. This report gives each figure on the basis its source states and does not adjust any of them.</p><p><b>The industry's KPIs.</b> The power family's measures in FinLit's aspect map are capacity, generation, plant load factor and receivables days; for a discom the measures that matter are AT&amp;C loss, consumers served, the ACS-ARR gap, regulatory assets and, for the service companies, meters installed. FinLit's KPI registry does not read them from filings for this sub-industry yet. Where a company's statement or a source this report may use gives a figure, the table gives it with its period, such as Adani Energy Solutions' 4.29% Mumbai distribution loss in Apr–Sep 2026; each company measures losses on its own basis, so the figures are not ranked.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns</caption><thead><tr><th>Company</th><th>Debt / equity or gearing</th><th>Date</th><th>Return on capital</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a></td><td>1.65× (debt / equity)</td><td>Trailing</td><td>10.5% ROCE</td><td>FinLit</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/535719\">Ampvolts</a></td><td>0.90× (debt / equity)</td><td>Trailing</td><td>11.0% ROCE</td><td>FinLit</td></tr><tr><td>GUVNL group (unlisted)</td><td>0.04× (gearing)</td><td>31 Mar 2025</td><td>–</td><td>CARE</td></tr><tr><td>BSES Rajdhani (unlisted)</td><td>0.06× (gearing)</td><td>31 Mar 2025</td><td>–</td><td>CARE</td></tr><tr><td>Jaipur discom (unlisted)</td><td>−2.87× (gearing)</td><td>31 Mar 2024</td><td>–</td><td>CARE</td></tr><tr><td>Jodhpur discom (unlisted)</td><td>−1.90× (gearing)</td><td>31 Mar 2024</td><td>–</td><td>CARE</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>AT&amp;C loss</td><td>Power lost or not paid for (each company's own basis)</td><td>Adani Energy Solutions: Mumbai distribution loss 4.29% in Apr–Sep 2026 (its results). Unlisted: BSES Rajdhani 6.12%, BSES Yamuna 6.02%, Gujarat's discoms 12.7% (FY25); Jaipur 20.01%, Jodhpur 28.80% (FY24) (CARE). Ampvolts: not applicable.</td></tr><tr><td>Smart meters installed</td><td>Meters a company has installed for discoms</td><td>Adani Energy Solutions: 14.8 million installed, 24.6 million under way (30 Sep 2026, its results). All RDSS: more than 7 crore (Oct 2026, Ministry of Power).</td></tr><tr><td>Consumers served</td><td>Consumers in the licence area</td><td>Unlisted: Paschim Gujarat 7.0 million, Madhya Gujarat 3.59 million, BSES Yamuna 2.01 million (CARE). Adani Energy Solutions: Not read yet: FinLit's KPI registry does not cover Power Distribution yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>ACS-ARR gap</td><td>Cost of supply less revenue realised, ₹ a unit</td><td>BSES Rajdhani −₹0.88, GUVNL group −₹0.48 (FY25) (CARE); all utilities ₹0.21 (FY24, Ministry of Power).</td></tr><tr><td>Regulatory assets</td><td>Revenue owed but not yet billed</td><td>BSES Rajdhani ₹15,164 Cr, BSES Yamuna ₹9,569 Cr (31 Mar 2023, CARE).</td></tr><tr><td>Receivables days</td><td>How long consumers and the state take to pay</td><td>Not read yet: FinLit's KPI registry does not cover Power Distribution yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity (MW), generation, plant load factor</td><td>The power family's plant measures</td><td>Not applicable to a distribution company, which runs a network, not plants.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 463
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive distribution: power use (+11% in November 2026), smart meters (more than 7 crore installed under RDSS), cutting losses (16.73% across India in FY24) and timely tariffs; electric-vehicle charging is a small new one.",
+   "body_html": "<p>Each driver below is shown with the evidence FinLit holds: official figures with their dates and the companies' own statements. None is a forecast; the dates when each will next show are in What to watch next.</p><h3>Power use</h3><p>A discom sells more when its consumers use more. Power use rose 11% in November 2026 to 136.54 BU (Ministry of Power). Adani Energy Solutions said units sold at Mundra rose 26% in Jul–Sep 2026. Growth in a licence area also needs new substations and lines; Paschim Gujarat Vij Company already runs 976 substations for 7.0 million consumers. The mix matters as much as the volume: industrial and commercial consumers pay more than the cost of supply, so an area where they grow earns more on each unit.</p><h3>Smart meters</h3><p>RDSS pays for prepaid smart meters, which report use remotely and can bill in advance. Projects worth ₹1,30,671 Cr for smart metering had been sanctioned (Ministry of Power annual report 2024-25), and more than 7 crore meters were installed by October 2026 against about 20 crore sanctioned. The meters are usually installed by service companies paid a monthly fee per meter: Adani Energy Solutions had installed 14.8 million and had 24.6 million under way worth ₹29,519 Cr. The Ministry has advised that the meter's cost should not be passed on to consumers, because better billing and collection are meant to pay for it.</p><h3>Cutting losses</h3><p>Every point of AT&amp;C loss saved is power the discom has paid for and now bills. Across India the loss fell from 21.91% in FY21 to 16.73% in FY24 (Ministry of Power), and RDSS aims to bring it to 12-15%. Gujarat's discoms cut theirs from 16.3% in FY21 to 12.7% in FY25, which CARE ties to network spending, feeder separation and smart meters. Jaipur's rose from 15.96% in FY23 to 20.01% in FY24, which CARE puts down to lower billing and collection.</p><h3>Timely tariffs and the cycle</h3><p>The cycle in distribution is one of tariffs falling behind costs and catching up. Delhi's regulator issued the true-up for FY22 in October 2025 and for FY23 on 31 Dec 2025, recognising more regulatory assets each time, and BSES Rajdhani's and BSES Yamuna's profits rose to ₹6,803 Cr and ₹2,174 Cr in FY25 from ₹845 Cr and ₹382 Cr in FY24. Adani Energy Solutions' net profit stayed between ₹1,060 Cr and ₹1,256 Cr from FY22 to FY25 before ₹2,283 Cr in FY26. The Rajasthan discoms show the other side: no tariff revision for FY25 and losses in FY24.</p><h3>Technology: data and charging</h3><p>Smart meters bring data: RDSS funds supervisory control, distribution management and analytics systems that read meter data to cut losses, the Ministry of Power reports. Electric vehicles add a new kind of load and a new business: Ampvolts sells chargers and runs stations, and its revenue grew to ₹17.7 Cr in Jul–Sep 2026. The deal that changed the listed group was not here but next door: the restructuring of the Delhi discoms' parent, whose shares the Directorate of Enforcement provisionally attached, which CARE recorded on 9 Feb 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 511
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "State commissions set every discom's tariff; RDSS carries ₹97,631 Cr of central support, and Delhi's regulator issued its FY23 true-up on 31 Dec 2025, recognising ₹15,164 Cr of regulatory assets for BSES Rajdhani.",
+   "body_html": "<p>Distribution is regulated by each state, with central schemes on top. The rules that matter most, each with its date and who it affects:</p><p><b>Tariffs and true-ups.</b> Each state commission approves a discom's revenue requirement and sets tariffs, then trues them up once the actual costs are known. The Delhi commission's true-up for FY23, dated 31 Dec 2025, recognised regulatory assets of ₹15,164 Cr for BSES Rajdhani and ₹9,569 Cr for BSES Yamuna at 31 Mar 2023; orders for FY24 to FY26 were pending in February 2026, CARE reports. Maharashtra's commission sets Adani Energy Solutions' Mumbai tariffs.</p><p><b>Regulatory assets.</b> BSES Yamuna's rationale records directions that existing regulatory assets be liquidated within seven years and new ones within three years, and BSES Rajdhani's a plan to liquidate them from 1 Apr 2026.</p><p><b>The scheme.</b> RDSS was launched for FY22 to FY26 with an estimated central budgetary support of ₹97,631 Cr, to cut AT&amp;C losses to 12-15% and the ACS-ARR gap to zero; FinLit's report of 11 Dec 2026 describes it as running until March 2028. Works worth ₹2,78,306 Cr had been sanctioned by the annual report for 2024-25. The scheme pays only part of each project: of the ₹2,78,306 Cr sanctioned, ₹1,18,224 Cr is central support, and the discoms or their states fund the rest, which is why sanctions can run ahead of meters installed.</p><p><b>Smart meter standards and subsidy.</b> CEA sets technical rules for smart meters. State governments pay subsidies for chosen consumers: GUVNL received ₹8,955 Cr in FY25 from the Gujarat government. FinLit's sources give no goods and services tax rate for electricity supply, so taxes are not covered here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules that shape distribution</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Revamped Distribution Sector Scheme (RDSS)</td><td>FY22–FY26; running to March 2028</td><td>All state discoms; meter installers</td></tr><tr><td>Delhi commission's true-up for FY23</td><td>31 Dec 2025</td><td>BSES Rajdhani, BSES Yamuna</td></tr><tr><td>Delhi commission's true-up for FY22</td><td>October 2025</td><td>BSES Rajdhani, BSES Yamuna</td></tr><tr><td>Liquidation of Delhi's regulatory assets</td><td>Planned from 1 Apr 2026</td><td>BSES Rajdhani, BSES Yamuna and their consumers</td></tr><tr><td>Maharashtra commission's tariffs for Mumbai</td><td>Each tariff order</td><td>Adani Energy Solutions</td></tr><tr><td>CEA smart meter standards</td><td>In force</td><td>Meter installers</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 271
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Energy Solutions trades at <span class=\"lv\" data-lv=\"c:ADANIENSOL:pe_ttm:1\">41.9</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:ADANIENSOL:pb:2\">5.05</span>× its book value, and pays no dividend yield; its share price moved <span class=\"lv\" data-lv=\"c:ADANIENSOL:return_1y:1s\">+34.7</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<p><b>The valuations.</b> <a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a> is worth ₹<span class=\"lv\" data-lv=\"c:ADANIENSOL:market_cap:0g\">1,55,279</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Its P/E, the market value over the last four quarters' profit attributable to shareholders (₹3,708 Cr, Oct–Dec 2025 to Jul–Sep 2026), is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">41.9</span>×, and its price to book value 5.05×; its dividend yield is 0.00%. Across the 1 company worth ₹100 Cr or more with four quarters of profit, the sub-industry's median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">41.9</span>×. <a class=\"kd-lk2\" href=\"/stocks/535719\">Ampvolts</a>, worth ₹<span class=\"lv\" data-lv=\"c:535719:market_cap:0\">59</span> Cr and below ₹100 Cr, is outside the median; its P/E on the same basis is <span class=\"lv\" data-lv=\"c:535719:pe_ttm:1\">15.2</span>× and its price to book <span class=\"lv\" data-lv=\"c:535719:pb:2\">1.04</span>×.</p><p><b>Against growth and returns.</b> Adani Energy Solutions' revenue grew 25.1% a year from FY22 to FY26 and its profit five-year growth is 13.3% a year on FinLit's trailing figures, with an ROE of 11.8%. FinLit's report of 11 Dec 2026 put its enterprise value at 18.5× a year's operating profit (EV/EBITDA). FinLit describes these multiples and makes no judgement on them.</p><p><b>Price moves.</b> Adani Energy Solutions' share price moved <span class=\"lv\" data-lv=\"c:ADANIENSOL:return_1y:1s\">+34.7</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:ADANIENSOL:ret_6m:1s\">−13.7</span>% over six months and <span class=\"lv\" data-lv=\"c:ADANIENSOL:ret_3m:1s\">−8.4</span>% over three months, and is <span class=\"lv\" data-lv=\"c:ADANIENSOL:pct_from_high:1\">29.0</span>% below its 52-week high. Ampvolts moved <span class=\"lv\" data-lv=\"c:535719:return_1y:1s\">−4.9</span>% over the year and is <span class=\"lv\" data-lv=\"c:535719:pct_from_high:1\">51.3</span>% below its high. These are price changes without dividends. Of the 1 company worth ₹100 Cr or more with a price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose over the year.</p><p><b>Ownership and flows.</b> The Adani group, the promoter, held 73.39% of Adani Energy Solutions on 30 Sep 2026, 2.20 points more than a year earlier. Foreign institutions held 9.56%, 3.49 points less, and domestic institutions 13.61%, 3.65 points more (FinLit shareholding data, carried in FinLit's report of 11 Dec 2026). The unlisted discoms are owned by their state governments, or in Delhi jointly by Reliance Infrastructure and the Delhi government.</p><p><b>What the listed valuation covers.</b> The listed value is not a value of distribution alone. Adani Energy Solutions' revenue mixes Mumbai and Mundra supply with inter-state transmission, smart-meter contracts and energy services, and its order book of about ₹87,000 Cr is for transmission. The state discoms that supply most of India have no market value at all, and the BSES discoms' value sits inside Reliance Infrastructure's. A reader comparing the P/E here with a regulated discom's allowed return of 14% on equity is comparing a market price for a mixed business with a regulator's rule for one licence.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and price moves (21 Dec 2026)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Adani Energy Solutions</th><th class=\"kd-r\">Ampvolts</th></tr></thead><tbody><tr><td>Market value</td><td class=\"kd-r\">₹1,55,279 Cr</td><td class=\"kd-r\">₹59 Cr</td></tr><tr><td>P/E (last four quarters)</td><td class=\"kd-r\">41.9×</td><td class=\"kd-r\">15.2×</td></tr><tr><td>Price to book</td><td class=\"kd-r\">5.05×</td><td class=\"kd-r\">1.04×</td></tr><tr><td>Dividend yield</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.00%</td></tr><tr><td>1-year price move</td><td class=\"kd-r\">+34.7%</td><td class=\"kd-r\">−4.9%</td></tr><tr><td>6-month price move</td><td class=\"kd-r\">−13.7%</td><td class=\"kd-r\">−27.3%</td></tr><tr><td>3-month price move</td><td class=\"kd-r\">−8.4%</td><td class=\"kd-r\">−15.8%</td></tr><tr><td>Below 52-week high</td><td class=\"kd-r\">29.0%</td><td class=\"kd-r\">51.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns Adani Energy Solutions (30 Sep 2026)</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Change in a year</th></tr></thead><tbody><tr><td>Promoter (Adani group)</td><td class=\"kd-r\">73.39%</td><td class=\"kd-r\"><span class=\"kd-up\">+2.20 points</span></td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">9.56%</td><td class=\"kd-r\"><span class=\"kd-dn\">−3.49 points</span></td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">13.61%</td><td class=\"kd-r\"><span class=\"kd-up\">+3.65 points</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 408
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Late tariff orders, unpaid subsidies and bills, installation pace, debt and regulatory assets are the main risks; Jaipur and Jodhpur discoms lost money in FY24 with AT&C losses of 20.01% and 28.80%.",
+   "body_html": "<p>Each risk below names who is most exposed on the figures FinLit holds. None is a forecast.</p><h3>Late tariff orders</h3><p>When a commission's order comes late, costs rise before tariffs do and the gap piles up as regulatory assets. Delhi's orders for FY24 to FY26 were pending in February 2026, and Rajasthan's discoms had no tariff revision for FY25, CARE notes. BSES Rajdhani (₹15,164 Cr of regulatory assets at 31 Mar 2023) and BSES Yamuna (₹9,569 Cr) are the most exposed among the companies here; Adani Energy Solutions depends on Maharashtra's orders for Mumbai.</p><h3>Losses and collection</h3><p>Power lost or not paid for is the discom's own cost. Jodhpur discom's AT&amp;C loss was 28.80% and Jaipur's 20.01% in FY24, and both lost money that year (−₹292.88 Cr and −₹27.13 Cr). The national loss was 16.73% in FY24. Discoms with low losses, the Delhi companies at about 6% and Adani Energy Solutions' Mumbai network at 4.29% in Apr–Sep 2026, are less exposed.</p><h3>State subsidy</h3><p>A discom that sells below cost to some consumers needs the state's subsidy on time. Subsidy was 34% of Jaipur discom's operating income and 36% of Jodhpur's in FY24, and Jaipur realised 79% of its subsidy in FY24, CARE reports. GUVNL received ₹8,955 Cr in FY25. State-owned discoms in states with large farm loads are the most exposed.</p><h3>Installation pace and contracts</h3><p>Smart-meter revenue starts as meters are installed, and the pace varies by state, FinLit's report of 11 Dec 2026 notes. More than 7 crore meters were installed against about 20 crore sanctioned by October 2026. Adani Energy Solutions, with 24.6 million meters under way worth ₹29,519 Cr, is the most exposed; its fees also depend on the discoms that hire it paying on time.</p><h3>Debt and the parent</h3><p>Adani Energy Solutions owes 1.65× its equity and spends heavily on transmission (₹5,542 Cr in Apr–Sep 2026). The Delhi discoms were placed on rating watch on 9 Feb 2026 after the Directorate of Enforcement provisionally attached their 51% shareholder's stake, CARE reports. The Rajasthan discoms carry negative net worth. FinLit's sources give no figure for the rupee or these companies' foreign borrowing.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 355
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "RDSS meter installations against about 20 crore sanctioned, the Oct–Dec 2026 results (by 14 Feb 2027), Delhi's pending true-ups for FY24 to FY26 and the Union Budget (1 Feb 2027) will show where distribution is heading.",
+   "body_html": "<p>These are the numbers and dates that will show where the sub-industry is heading. They are indicators to read, not forecasts. The pace of smart-meter installation, reported by the Ministry of Power, shows how fast RDSS turns sanctions into meters. Adani Energy Solutions' Oct–Dec 2026 results, due by 14 Feb 2027, will show its meters installed, Mumbai losses and transmission spending. The Delhi commission's true-ups for FY24 to FY26 decide how much more revenue the BSES discoms may recover, and the start of liquidating regulatory assets from 1 Apr 2026 shows in their next figures. The Union Budget on 1 Feb 2027 sets the central schemes, and the Ministry's next count of AT&amp;C losses updates the national 16.73% of FY24.</p><p>For the unlisted discoms, the next rating rationales bring their FY26 figures: whether Jaipur's and Jodhpur's losses of FY24 narrowed, how much subsidy GUVNL received, and whether the BSES companies' profits held once regulatory assets began to be recovered. FinLit adds them as they publish.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Smart meters installed under RDSS</td><td>Pace against about 20 crore sanctioned</td><td>As the Ministry of Power reports</td></tr><tr><td>Adani Energy Solutions' Oct–Dec 2026 results</td><td>Meters, losses, spending, profit</td><td>By 14 Feb 2027</td></tr><tr><td>Delhi true-up orders for FY24 to FY26</td><td>The BSES discoms' regulatory assets</td><td>As issued</td></tr><tr><td>Union Budget</td><td>Central schemes for discoms</td><td>1 Feb 2027</td></tr><tr><td>National AT&amp;C loss</td><td>Updates the 16.73% of FY24</td><td>Ministry of Power's next annual count</td></tr><tr><td>Power use</td><td>Demand in every licence area</td><td>Monthly, early each month</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 165
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions</a> (₹1,55,279 Cr, prices of 21 Dec 2026) and <a class=\"kd-lk2\" href=\"/stocks/535719\">Ampvolts</a> (₹59 Cr) are the listed companies; seven unlisted discoms and groups follow, from Jaipur discom (₹28,441.85 Cr of FY24 revenue) to Madhya Gujarat.",
+   "body_html": "<p>The sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, so every listed company has a snapshot; after them come the largest unlisted discoms for which a source this report may use gives figures. Each listed snapshot ends with a link to its company report; each unlisted one with a link to its source. Market values are of 21 Dec 2026; results are FinLit's for Jul–Sep 2026 and FY26 unless a source and period are named.</p><p>The unlisted discoms fall into three groups: Gujarat's state-owned companies under GUVNL, with low losses and profits; Delhi's two BSES companies, privately run in partnership with the state since 2002; and Rajasthan's state-owned companies, with high losses and negative net worth. Other large state discoms, in Uttar Pradesh, Maharashtra or Tamil Nadu, are left out because no source this report may use gave their figures on 21 Dec 2026, and the distribution businesses of Tata Power, Torrent Power and CESC are described in the Integrated Power Utilities report.</p><h3>Adani Energy Solutions</h3><p>Adani Energy Solutions, of the Adani group, supplies power to Mumbai's suburbs and to Mundra, owns inter-state transmission lines (29,739 ckm on 30 Sep 2026), installs smart meters for state discoms and sells energy services such as cooling. It is worth ₹<span class=\"lv\" data-lv=\"c:ADANIENSOL:market_cap:0g\">1,55,279</span> Cr (100.0% of the sub-industry). In Jul–Sep 2026 its revenue rose 52.8% to ₹10,076 Cr and net profit 147.7% to ₹1,323 Cr, helped by a deferred tax gain; it had installed 14.8 million smart meters and its Mumbai loss was 4.29%. P/E <span class=\"lv\" data-lv=\"c:ADANIENSOL:pe_ttm:1\">41.9</span>×, ROE 11.8%, debt/equity 1.65, 1 year +34.7%. <a class=\"kd-lk2\" href=\"/stocks/ADANIENSOL\">Adani Energy Solutions company report</a></p><h3>Ampvolts</h3><p>Ampvolts, listed on BSE, sells AC and DC electric-vehicle chargers for homes, businesses and fleets and runs public charging stations, its own site says. It is worth ₹<span class=\"lv\" data-lv=\"c:535719:market_cap:0\">59</span> Cr. Its revenue rose from ₹1.4 Cr in Jul–Sep 2025 to ₹17.7 Cr in Jul–Sep 2026, with an operating profit of ₹4.3 Cr (a 24.2% margin) and a net profit of ₹1.1 Cr; FY26 revenue was ₹21 Cr. FinLit's stored description of the company still names its former software business, so its business is taken from its own site. P/E <span class=\"lv\" data-lv=\"c:535719:pe_ttm:1\">15.2</span>×, ROE 7.4%, 1 year −4.9%. <a class=\"kd-lk2\" href=\"/stocks/535719\">Ampvolts company report</a></p><h3>Unlisted distribution companies</h3><p>These companies have no listing and no share price, so they carry no market value, P/E or return; their figures are those their rating rationales report, with the period each covers.</p><h3>Jaipur Vidyut Vitran Nigam</h3><p>Jaipur discom, owned by the Government of Rajasthan, supplies Jaipur and eleven other districts of eastern Rajasthan. Its total operating income rose from ₹24,551.16 Cr in FY23 to ₹28,441.85 Cr in FY24, but it lost ₹27.13 Cr in FY24 and ₹1,232 Cr in Apr–Sep 2024, unaudited. Its AT&amp;C loss rose to 20.01% in FY24 from 15.96% in FY23, which CARE puts down to lower billing and collection. Tariff subsidy was 34% of its income, and its gearing was −2.87× on negative net worth. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf\">CARE rating rationale, 28 Jan 2025</a></p><h3>Paschim Gujarat Vij Company</h3><p>Paschim Gujarat Vij Company is the distribution licensee for western Gujarat, wholly owned by GUVNL. It serves 7.0 million consumers through 976 substations in 12 circles. Its total operating income was ₹26,176 Cr in FY25 against ₹27,203 Cr in FY24, its operating profit before interest, depreciation and tax ₹2,137 Cr, and its profit after tax ₹1,264 Cr against ₹1,834 Cr. Gujarat's discoms together lost 12.7% of their power in FY25. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf\">CARE rating rationale, 31 Mar 2026</a></p><h3>Jodhpur Vidyut Vitran Nigam</h3><p>Jodhpur discom, owned by the Government of Rajasthan, supplies western Rajasthan. Its total operating income was ₹25,418.96 Cr in FY24, against ₹21,160.62 Cr in FY23, and it lost ₹292.88 Cr, less than the ₹1,526.13 Cr of FY23. Its AT&amp;C loss was 28.80% in FY24 against 20.99% in FY23. Tariff subsidy was 36% of its income in FY24, and it had no tariff revision for FY25; its gearing was −1.90× on negative net worth. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf\">CARE rating rationale, 28 Jan 2025</a></p><h3>BSES Rajdhani Power</h3><p>BSES Rajdhani supplies South and West Delhi, about 750 sq km, under a 25-year licence from 2004; Reliance Infrastructure holds 51% and the Delhi government 49%. Its total operating income rose from ₹12,740 Cr in FY24 to ₹14,076 Cr in FY25 and its profit after tax from ₹845 Cr to ₹6,803 Cr. Its AT&amp;C loss was 6.12% in FY25 and its ACS-ARR gap −₹0.88 a unit. Delhi's regulator approved ₹15,164 Cr of regulatory assets at 31 Mar 2023. Its results sit inside Reliance Infrastructure's, so it is kept out of every sum. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf\">CARE rating rationale, 9 Feb 2026</a></p><h3>BSES Yamuna Power</h3><p>BSES Yamuna supplies 2.01 million customers over 160 sq km of Central and East Delhi; Reliance Infrastructure holds 51% and the Delhi government 49%. Its total operating income was ₹7,612 Cr in FY25 and its profit after tax ₹2,174 Cr, against ₹382 Cr in FY24; in Apr–Sep 2025, unaudited, it earned ₹3,738 Cr and made ₹700 Cr. Its AT&amp;C loss was 6.02% in FY25, and the regulator recognised ₹9,569 Cr of regulatory assets at 31 Mar 2023. It sits inside Reliance Infrastructure's results. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf\">CARE rating rationale, 9 Feb 2026</a></p><h3>GUVNL group</h3><p>Gujarat Urja Vikas Nigam, wholly owned by the Government of Gujarat, buys power from producers and sells it to the state's four discoms; it also holds the state's generation and transmission companies. On a consolidated basis it earned ₹82,749 Cr in FY25 and made ₹5,452 Cr of profit after tax, with gearing of 0.04×. Its discoms' AT&amp;C loss fell from 16.3% in FY21 to 12.7% in FY25, it received ₹8,955 Cr of subsidy in FY25 and spent about ₹15,129 Cr on capital works. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf\">CARE rating rationale, 31 Mar 2026</a></p><h3>Madhya Gujarat Vij Company</h3><p>Madhya Gujarat Vij Company is the distribution licensee for central Gujarat, wholly owned by GUVNL, serving 3.59 million consumers through 312 substations and 18 division offices in five circles, all in the state's central region. Its rationale's table of brief financials is headed with another Gujarat discom's name, so this report gives no revenue or profit for it; Gujarat's discoms together lost 12.7% of their power in FY25. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202503120317_Madhya_Gujarat_Vij_Company_Limited.pdf\">CARE rating rationale, 18 Mar 2025</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1019
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Distribution utilities lost 16.73% of their power in FY24; eight common questions on discoms, tariffs, losses, smart meters and the listed companies.",
+   "body_html": "<details><summary>How does a power distribution company earn money?</summary><p>It buys power and sells it to consumers in its licence area at tariffs the state commission sets to cover its costs and a return on equity, 14% post-tax in Delhi. It keeps more when its losses are below the regulator's target and loses when they are above it.</p></details><details><summary>What are AT&C losses?</summary><p>Aggregate technical and commercial losses: power lost in the wires, stolen or billed but not paid for, as a share of power bought. They were 16.73% across India in FY24 against 21.91% in FY21 (Ministry of Power); 6.02% at BSES Yamuna in FY25 and 28.80% at Jodhpur discom in FY24 (CARE).</p></details><details><summary>What are regulatory assets?</summary><p>Revenue a regulator has recognised as owed to a discom but not yet allowed in tariffs. Delhi's regulator recognised ₹15,164 Cr for BSES Rajdhani and ₹9,569 Cr for BSES Yamuna at 31 Mar 2023, to be recovered over later years.</p></details><details><summary>How many smart meters have been installed?</summary><p>More than 7 crore under RDSS by October 2026, against about 20 crore sanctioned (Ministry of Power). Adani Energy Solutions had installed 14.8 million and had 24.6 million more under way, worth ₹29,519 Cr.</p></details><details><summary>What is RDSS?</summary><p>The Revamped Distribution Sector Scheme, launched for FY22 to FY26 with ₹97,631 Cr of estimated central support, to cut AT&C losses to 12-15% and the cost-revenue gap to zero. Works worth ₹2,78,306 Cr had been sanctioned, ₹1,30,671 Cr of them for smart metering.</p></details><details><summary>Why did Adani Energy Solutions' profit rise 147.7%?</summary><p>Its revenue rose 52.8% to ₹10,076 Cr in Jul–Sep 2026 as transmission, smart meters and energy solutions grew, and the company said a deferred tax gain helped profit; FinLit's data does not size each part.</p></details><details><summary>Which big discoms are not listed?</summary><p>Almost all state discoms, such as Jaipur discom (₹28,441.85 Cr of income in FY24) and Paschim Gujarat Vij Company (₹26,176 Cr in FY25), and the Delhi BSES companies, which sit inside Reliance Infrastructure.</p></details><details><summary>How is Adani Energy Solutions valued, and does it pay a dividend?</summary><p>It trades at <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">41.9</span>× its last four quarters' profit and 5.05× its book value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; its dividend yield is 0.00%.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 364
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from distribution licence and AT&C loss to regulatory assets and the ACS-ARR gap, explained in plain English.",
+   "body_html": "<dl><dt>Distribution company (discom)</dt><dd>The company that buys power and supplies it to consumers in its licence area.</dd><dt>Distribution licence</dt><dd>The right, granted by a state commission, to supply electricity in an area at regulated tariffs.</dd><dt>AT&amp;C loss</dt><dd>Aggregate technical and commercial loss: power lost in the wires, stolen or billed but not paid for, as a share of power bought.</dd><dt>ACS-ARR gap</dt><dd>The average cost of supply less the average revenue realised, in rupees a unit; negative means revenue above cost.</dd><dt>Aggregate revenue requirement (ARR)</dt><dd>The yearly revenue a commission allows a discom to recover through tariffs.</dd><dt>True-up</dt><dd>A commission's later order that compares a year's actual costs and revenue with those approved and sets the difference.</dd><dt>Regulatory asset</dt><dd>Revenue recognised as owed to a discom but not yet billed, recovered in later tariffs.</dd><dt>Smart meter</dt><dd>A meter that reports use remotely and can work as prepaid; installers are often paid a monthly fee per meter.</dd><dt>RDSS</dt><dd>The Revamped Distribution Sector Scheme, the central scheme funding smart meters and network upgrades for discoms.</dd><dt>Gearing</dt><dd>Debt over net worth as a rating agency measures it; negative when net worth is negative.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 211
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the 2 listed companies, results to Jul–Sep 2026; unlisted discoms' figures from CARE rating rationales and national figures from the Ministry of Power's annual report for 2024-25.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 2 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Power Distribution, in FinLit's data of 21 Dec 2026: Adani Energy Solutions and Ampvolts. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, here Adani Energy Solutions alone, so each median equals its figure; Ampvolts, worth less than ₹100 Cr, is outside them. ROE, ROCE, debt to equity and five-year growth are FinLit's trailing figures; EV/EBITDA is FinLit's figure carried in FinLit's report of 11 Dec 2026. No company sits inside another's results and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations; other income is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. Adani Energy Solutions' own release gives EBITDA of ₹3,548 Cr and profit of ₹1,364 Cr before minorities, quoted only as its own figures.</p><p><b>P/E.</b> The P/E is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results. Ampvolts' P/E on this basis differs by more than 2% from the screener's stored figure, which this report does not quote.</p><p><b>Results and statements.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026 and yearly figures FY22 to FY26; the quarter sums add both companies' own lines. A quarter label names the quarter's last month. Adani Energy Solutions' statements, the shareholding at 30 Sep 2026 and the smart-meter count of October 2026 are from FinLit's analyst-written report of 11 Dec 2026, which cites the company's results of 22 Oct 2026 and the Ministry of Power. Ampvolts' business is described from its own site, read on 21 Dec 2026 at 18:20 IST.</p><p><b>Unlisted discoms.</b> The figures for GUVNL, Paschim and Madhya Gujarat Vij, BSES Rajdhani and Yamuna and the Jaipur and Jodhpur discoms are from CARE rating rationales of the dates named, read on 21 Dec 2026 between 17:34 and 17:38 IST. The national AT&amp;C loss, debt, cost gap and RDSS figures are from the Ministry of Power's annual report for 2024-25 (pages 34, 35, 36 and 39), read on 21 Dec 2026 at 14:00 IST. Other state discoms are left out because no source this report may use gave their figures on 21 Dec 2026; Tata Power's, Torrent Power's and CESC's distribution businesses sit in companies classed as Integrated Power Utilities. The BSES discoms sit inside Reliance Infrastructure and the Gujarat discoms inside GUVNL; none is in any sum, and no unlisted company has a market value, P/E or return.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf\">Ministry of Power</a>: annual report 2024-25 (published June 2025), pages 34, 35, 36 and 39</li><li><a class=\"kd-lk2\" href=\"https://powermin.gov.in\">Ministry of Power</a>: smart meters installed under RDSS (8 Oct 2026) and power use for November 2026 (released 1 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://merc.gov.in\">Maharashtra Electricity Regulatory Commission</a>: Mumbai distribution tariffs (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: consumer prices, October 2026; <a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: wholesale price index, October 2026</li><li>Adani Energy Solutions results for Jul–Sep 2026 on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (22 Oct 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.ampvolts.com/\">Ampvolts</a>: its own site, products and services (page read 21 Dec 2026)</li><li>Rating rationales: <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf\">CARE on GUVNL, 31 Mar 2026</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf\">CARE on Paschim Gujarat Vij Company, 31 Mar 2026</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202503120317_Madhya_Gujarat_Vij_Company_Limited.pdf\">CARE on Madhya Gujarat Vij Company, 18 Mar 2025</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf\">CARE on BSES Rajdhani Power, 9 Feb 2026</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf\">CARE on BSES Yamuna Power, 9 Feb 2026</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf\">CARE on Jaipur Vidyut Vitran Nigam, 28 Jan 2025</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf\">CARE on Jodhpur Vidyut Vitran Nigam, 28 Jan 2025</a></li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 21 Dec 2026 are profiled one by one</li><li><b>Named mid-size companies</b>: The sub-industry has 2 listed companies in FinLit's data of 21 Dec 2026, both with full snapshots, so there are no companies beyond the top 15 to name; the unlisted discoms have their own snapshots</li><li><b>Organised against unorganised</b>: Distribution is done only by licensed companies; FinLit holds no official split of power supplied by owner, so the listed and unlisted shares are not worked out</li><li><b>Exports and imports</b>: Distribution companies buy and sell power within their licence areas in India, so there is nothing to export or import</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split power purchase, staff and other costs out of the companies' operating costs</li><li><b>Working capital and cash conversion</b>: FinLit's results data does not yet hold the companies' cash-flow statements or receivable days; the unlisted discoms' regulatory assets and subsidies are in Balance sheet and quality</li><li><b>Product split within the industry</b>: FinLit's sources give no split of Adani Energy Solutions' revenue between distribution, transmission, smart meters and energy services for one period</li><li><b>Industry KPI table per company</b>: The Industry KPI registry does not cover Power Distribution yet, so a per-company table of five quarters of losses, meters and consumers cannot be shown; the figures FinLit holds are in the KPI table in Balance sheet and quality</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures (emissions, green power share, water, waste and safety), so none is given here</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no GST rate or electricity duty for these companies, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>The world</b>: FinLit's sources for this report give no global price series for meters or power, nor peers abroad</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency borrowings from filings</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1113
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A distribution company, or discom, is the last link in the power business"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the power plant to the meter"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of the value: it supplies power to Mumbai"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The listed value here is"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Smart meters."
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "which was 34% of Jaipur"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "distribution utilities' borrowings were ₹7,53,257 Cr in FY24"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Paschim Gujarat Vij Company runs 976 substations"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations was ₹10,076 Cr"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "earned ₹26,176 Cr in FY25 from 7.0 million consumers"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they earned revenue from operations of ₹10,093 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "an increase of 1,123.4% from a small base"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "quarter had the lowest margin of the five, 28.8%"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Adani Energy Solutions reported on 22 Oct 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "It earned ₹27,588 Cr of revenue and ₹2,283 Cr of net profit"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "25.1% a year over four years"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Jaipur discom earned ₹28,441.85 Cr in FY24"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its net profit rose every quarter, from ₹534 Cr to ₹1,323 Cr"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin was 37.4% in"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Wholesale prices rose 12.29% in the year to October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the Gujarat group made a profit"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "BSES Rajdhani holds a 25-year licence"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "All distribution utilities"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Adani Energy Solutions spent ₹5,542 Cr on transmission in Apr–Sep 2026"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "such as Adani Energy Solutions' 4.29% Mumbai distribution loss in Apr–Sep 2026"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "FY26 revenue was ₹21 Cr"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Delhi's regulator issued the true-up for FY22 in October 2025"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "which CARE recorded on 9 Feb 2026"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Smart meters bring data"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The Delhi commission's true-up for FY23, dated 31 Dec 2025"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "RDSS was launched for FY22 to FY26 with an estimated central budgetary support of ₹97,631 Cr"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Its P/E, the market value"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "company worth ₹100 Cr or more with a price record"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "held 73.39% of Adani Energy Solutions on 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign institutions held 9.56%, 3.49 points less"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Jodhpur discom's AT&amp;C loss was 28.80%"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Union Budget on 1 Feb 2027 sets the central schemes"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 21 Dec 2026 are profiled one by one"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 2 listed companies in FinLit's data of 21 Dec 2026, both with full snapshots, so there are no companies beyond the top 15 to name; the unlisted discoms have their own snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "Distribution is done only by licensed companies; FinLit holds no official split of power supplied by owner, so the listed and unlisted shares are not worked out"
+  },
+  "trade": {
+   "status": "not_applicable",
+   "reason": "Distribution companies buy and sell power within their licence areas in India, so there is nothing to export or import"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power purchase, staff and other costs out of the companies' operating costs"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements or receivable days; the unlisted discoms' regulatory assets and subsidies are in Balance sheet and quality"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no split of Adani Energy Solutions' revenue between distribution, transmission, smart meters and energy services for one period"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Power Distribution yet, so a per-company table of five quarters of losses, meters and consumers cannot be shown; the figures FinLit holds are in the KPI table in Balance sheet and quality"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, green power share, water, waste and safety), so none is given here"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no GST rate or electricity duty for these companies, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no global price series for meters or power, nor peers abroad"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency borrowings from filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  }
+ },
+ "standard": 2
+}

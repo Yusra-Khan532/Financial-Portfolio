@@ -1,0 +1,240 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--explosives",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "cdet",
+   "name": "CDET Explosive Industries Private Limited",
+   "cin": null,
+   "basic_industry": "Explosives",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Promoted by Mr. Ashok Rathi and family",
+   "what": "Makes detonators and cartridge and bulk explosives at Wardha, Maharashtra, for mining and infrastructure, in India and abroad; incorporated in 1998, it holds 50.01% of Raja Explosives, a cartridge explosives maker.",
+   "aliases": [
+    "CDET Explosive Industries",
+    "CDET Explosives Industries",
+    "CDET"
+   ],
+   "site": null
+  },
+  {
+   "key": "eel",
+   "name": "Economic Explosives Limited",
+   "cin": null,
+   "basic_industry": "Explosives",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Solar Industries India Limited (wholly owned)",
+   "what": "Makes detonators and a range of defence products; incorporated in 1995, a wholly owned subsidiary of Solar Industries India, whose results include it.",
+   "aliases": [
+    "Economic Explosives",
+    "EEL"
+   ],
+   "site": null
+  },
+  {
+   "key": "mil",
+   "name": "Munitions India Limited",
+   "cin": null,
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Ministry of Defence, Government of India",
+   "what": "A defence public sector enterprise set up on 1 Oct 2021 from the erstwhile Ordnance Factory, making ammunition, explosives and pyrotechnics for the army, navy, air force and paramilitary forces.",
+   "aliases": [
+    "Munitions India",
+    "MIL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "cdet",
+   "measure": "revenue",
+   "label": "Operating income, consolidated, audited (Key financial indicators) (read 21 Dec 2026 18:19 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 415.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "Operating income 466.2 415.3"
+  },
+  {
+   "company": "cdet",
+   "measure": "revenue_prev",
+   "label": "Operating income, consolidated, audited, a year earlier (read 21 Dec 2026 18:19 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 466.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "Operating income 466.2 415.3"
+  },
+  {
+   "company": "cdet",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, audited (read 21 Dec 2026 18:19 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 69.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "PAT 65.8 69.1"
+  },
+  {
+   "company": "cdet",
+   "measure": "net_profit_prev",
+   "label": "Profit after tax, consolidated, audited, a year earlier (read 21 Dec 2026 18:19 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 65.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "PAT 65.8 69.1"
+  },
+  {
+   "company": "cdet",
+   "measure": "op_margin",
+   "label": "Operating profit (OPBDITA) as a share of operating income, consolidated (read 21 Dec 2026 18:19 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 24.3,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "OPBDITA/OI (%) 20.8% 24.3%"
+  },
+  {
+   "company": "cdet",
+   "measure": "op_margin_prev",
+   "label": "Operating profit (OPBDITA) as a share of operating income, consolidated, a year earlier (read 21 Dec 2026 18:19 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 20.8,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "OPBDITA/OI (%) 20.8% 24.3%"
+  },
+  {
+   "company": "cdet",
+   "measure": "export_share",
+   "label": "Exports as a share of total sales (read 21 Dec 2026 18:19 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 13,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 2,
+   "quote": "Exports constituted 13% of the company’s total sales in FY2025."
+  },
+  {
+   "company": "cdet",
+   "measure": "top5_customers",
+   "label": "Share of total sales from the top five customers (read 21 Dec 2026 18:19 IST)",
+   "period": "8M FY25",
+   "period_end": "2024-11-30",
+   "value": 41,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 2,
+   "quote": "with the top five customers accounting for 41% of the total sales during 8M FY2025"
+  },
+  {
+   "company": "cdet",
+   "measure": "cash",
+   "label": "Cash and liquid investments, provisional (read 21 Dec 2026 18:19 IST)",
+   "period": "As on 31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 123.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "healthy cash and liquid investments of around Rs. 123.9 crore (provisional), as on March 31, 2025"
+  },
+  {
+   "company": "cdet",
+   "measure": "capacity_detonators",
+   "label": "Installed capacity for detonators (about, million units) (read 21 Dec 2026 18:19 IST)",
+   "period": "Sep 2025",
+   "period_end": "2025-09-04",
+   "value": 100,
+   "unit": "million units",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "CDET has a manufacturing unit in Wardha (Maharashtra) with an installed capacity of ~100 million units for detonators and 30,000 MTPA for cartridge explosives and bulk explosives each."
+  },
+  {
+   "company": "cdet",
+   "measure": "capacity_explosives",
+   "label": "Installed capacity for cartridge explosives and for bulk explosives, each (MTPA) (read 21 Dec 2026 18:19 IST)",
+   "period": "Sep 2025",
+   "period_end": "2025-09-04",
+   "value": 30000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "CDET has a manufacturing unit in Wardha (Maharashtra) with an installed capacity of ~100 million units for detonators and 30,000 MTPA for cartridge explosives and bulk explosives each."
+  },
+  {
+   "company": "cdet",
+   "measure": "licensed_detonators",
+   "label": "Licensed capacity for detonators (million a year) (read 21 Dec 2026 18:19 IST)",
+   "period": "Sep 2025",
+   "period_end": "2025-09-04",
+   "value": 200,
+   "unit": "million units",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "CDET has a licensed capacity to manufacture 200 million detonators per annum and 60,000 MTPA of explosives."
+  },
+  {
+   "company": "cdet",
+   "measure": "licensed_explosives",
+   "label": "Licensed capacity for explosives (MTPA) (read 21 Dec 2026 18:19 IST)",
+   "period": "Sep 2025",
+   "period_end": "2025-09-04",
+   "value": 60000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 3,
+   "quote": "CDET has a licensed capacity to manufacture 200 million detonators per annum and 60,000 MTPA of explosives."
+  },
+  {
+   "company": "cdet",
+   "measure": "raja_stake",
+   "label": "CDET's holding in Raja Explosives Private Limited (Annexure II) (read 21 Dec 2026 18:19 IST)",
+   "period": "Sep 2025",
+   "period_end": "2025-09-04",
+   "value": 50.01,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+   "page": 5,
+   "quote": "Raja Explosives Private Limited 50.01% Full consolidation"
+  }
+ ],
+ "totals": []
+}
