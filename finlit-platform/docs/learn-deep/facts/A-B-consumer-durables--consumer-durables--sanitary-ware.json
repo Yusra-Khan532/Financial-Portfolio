@@ -1,0 +1,721 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--sanitary-ware",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:43:08+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Sanitary Ware",
+  "column": "basic_industry",
+  "value": "Sanitary Ware",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-consumer-durables--consumer-durables--sanitary-ware.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 3,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 7808,
+  "total_value_text": "7,808",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 30.5,
+  "median_pb": 3.2,
+  "median_roe": 6.6,
+  "median_roce": 12.4,
+  "median_operating_margin": 8.1,
+  "median_sales_cagr": 9.2,
+  "median_profit_cagr": 15.1,
+  "median_return_1y": -19.4,
+  "median_dividend_yield": 0.8,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 30.2,
+  "with_pe_ttm": 1,
+  "rose_1y": 0,
+  "fell_1y": 2,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    1164.2,
+    1139.1,
+    1306.5,
+    1111.2,
+    1373.8
+   ],
+   "net_profit": [
+    61.5,
+    27.2,
+    58.3,
+    49.6,
+    62.8
+   ],
+   "revenue_text": [
+    "1,164",
+    "1,139",
+    "1,306",
+    "1,111",
+    "1,374"
+   ],
+   "net_profit_text": [
+    "62",
+    "27",
+    "58",
+    "50",
+    "63"
+   ],
+   "revenue_yoy_pct": 18.0,
+   "revenue_qoq_pct": 23.6,
+   "net_profit_yoy_pct": 2.1,
+   "net_profit_qoq_pct": 26.6,
+   "op_margin_pct": [
+    10.6,
+    8.7,
+    10.9,
+    8.9,
+    9.3
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "CERA",
+   "isin": "INE739E01017",
+   "name": "Cera Sanitaryware Ltd",
+   "market_cap": 6123.76,
+   "pe": 30.49,
+   "pb": 4.2,
+   "roe": 13.77,
+   "roce": 17.2,
+   "dividend_yield": 1.58,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.27,
+   "profit_cagr": 15.05,
+   "operating_margin": 12.38,
+   "return_1y": -9.56,
+   "ret_3m": -15.43,
+   "ret_6m": -22.5,
+   "pct_from_high": 29.45,
+   "sector": "Sanitary Ware",
+   "market_cap_text": "6,124",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Sanitary Ware",
+   "ttm_net_profit": 202.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.25,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 78.4
+  },
+  {
+   "symbol": "HINDWAREAP",
+   "isin": null,
+   "name": "Hindware Home Innovation Ltd",
+   "market_cap": 1643.23,
+   "pe": null,
+   "pb": 2.11,
+   "roe": -0.58,
+   "roce": 7.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.85,
+   "sales_cagr": 7.18,
+   "profit_cagr": null,
+   "operating_margin": 3.9,
+   "return_1y": -29.14,
+   "ret_3m": 8.19,
+   "ret_6m": -9.87,
+   "pct_from_high": 29.41,
+   "sector": "Sanitary Ware",
+   "market_cap_text": "1,643",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Sanitary Ware",
+   "ttm_net_profit": -4.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 21.0
+  },
+  {
+   "symbol": "GANGABATH",
+   "isin": "INE0ZI101018",
+   "name": "Ganga Bath Fittings Ltd",
+   "market_cap": 41.08,
+   "pe": 28.24,
+   "pb": 0.85,
+   "roe": 2.98,
+   "roce": 6.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 59.93,
+   "profit_cagr": 47.29,
+   "operating_margin": 8.13,
+   "return_1y": -15.33,
+   "ret_3m": -7.5,
+   "ret_6m": -22.27,
+   "pct_from_high": 29.12,
+   "sector": "Consumer Durables",
+   "market_cap_text": "41",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Sanitary Ware",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "CERA",
+   "name": "Cera Sanitaryware Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    487.9,
+    499.0,
+    643.8,
+    486.0,
+    603.0
+   ],
+   "operating_profit": [
+    67.1,
+    51.0,
+    97.9,
+    49.2,
+    73.3
+   ],
+   "net_profit": [
+    56.6,
+    23.7,
+    77.3,
+    45.3,
+    56.1
+   ],
+   "other_income": [
+    16.6,
+    11.4,
+    6.3,
+    21.3,
+    10.9
+   ],
+   "total_income": [
+    504.5,
+    510.4,
+    650.1,
+    507.3,
+    613.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.6,
+   "revenue_qoq_pct": 24.1,
+   "net_profit_yoy_pct": -0.9,
+   "op_margin_pct": [
+    13.8,
+    10.2,
+    15.2,
+    10.1,
+    12.2
+   ],
+   "revenue_text": [
+    "488",
+    "499",
+    "644",
+    "486",
+    "603"
+   ],
+   "net_profit_text": [
+    "57",
+    "24",
+    "77",
+    "45",
+    "56"
+   ],
+   "other_income_text": [
+    "17",
+    "11",
+    "6",
+    "21",
+    "11"
+   ],
+   "total_income_text": [
+    "504",
+    "510",
+    "650",
+    "507",
+    "614"
+   ],
+   "total_income_yoy_pct": 21.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1442,
+    1796,
+    1871,
+    1915,
+    2050
+   ],
+   "net_profit_yearly": [
+    149,
+    210,
+    239,
+    246,
+    204
+   ],
+   "operating_profit_yearly": [
+    221,
+    285,
+    294,
+    291,
+    269
+   ],
+   "op_margin_yearly_pct": [
+    15.3,
+    15.9,
+    15.7,
+    15.2,
+    13.1
+   ],
+   "revenue_cagr_4y_pct": 9.2,
+   "ttm_net_profit": 202.46,
+   "pe_ttm": 30.25
+  },
+  {
+   "symbol": "HINDWAREAP",
+   "name": "Hindware Home Innovation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    676.3,
+    640.1,
+    662.7,
+    625.2,
+    770.8
+   ],
+   "operating_profit": [
+    56.4,
+    48.2,
+    44.2,
+    50.1,
+    55.0
+   ],
+   "net_profit": [
+    4.9,
+    3.5,
+    -19.0,
+    4.3,
+    6.7
+   ],
+   "other_income": [
+    3.8,
+    3.4,
+    18.7,
+    3.7,
+    1.0
+   ],
+   "total_income": [
+    680.1,
+    643.5,
+    681.5,
+    629.0,
+    771.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.0,
+   "revenue_qoq_pct": 23.3,
+   "net_profit_yoy_pct": 35.2,
+   "op_margin_pct": [
+    8.3,
+    7.5,
+    6.7,
+    8.0,
+    7.1
+   ],
+   "revenue_text": [
+    "676",
+    "640",
+    "663",
+    "625",
+    "771"
+   ],
+   "net_profit_text": [
+    "5",
+    "4",
+    "−19",
+    "4",
+    "7"
+   ],
+   "other_income_text": [
+    "4",
+    "3",
+    "19",
+    "4",
+    "1"
+   ],
+   "total_income_text": [
+    "680",
+    "643",
+    "681",
+    "629",
+    "772"
+   ],
+   "total_income_yoy_pct": 13.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2294,
+    2873,
+    2800,
+    2523,
+    2510
+   ],
+   "net_profit_yearly": [
+    202,
+    57,
+    26,
+    -68,
+    -40
+   ],
+   "operating_profit_yearly": [
+    175,
+    246,
+    238,
+    143,
+    198
+   ],
+   "op_margin_yearly_pct": [
+    7.6,
+    8.6,
+    8.5,
+    5.7,
+    7.9
+   ],
+   "revenue_cagr_4y_pct": 2.3,
+   "ttm_net_profit": -4.5,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GANGABATH",
+   "name": "Ganga Bath Fittings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "3 listed companies; FinLit covers 1, worth ₹0.06 lakh Cr. Cera Sanitaryware's revenue rose 27% in Jul–Sep 2026 on strong volumes, but profit was flat as brass and gas cost more. The median stock trades at 31.2× earnings and is down 9% in a year.",
+     "text": "Companies 3 1 with full data Total market value ₹6,317 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −0.9% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 31.2× Companies with a profit Median 1-year move −8.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 27.4% as sanitaryware grew 24% and taps 38%; profit was flat at ₹56 Cr as material costs rose.",
+     "text": "4 Nov Cera Sanitaryware : revenue ₹603 Cr (+27.4%); operating profit ₹73 Cr, a margin of 12.2%; profit ₹56.1 Cr against ₹56.6 Cr. 4 Nov Cera kept its FY27 guidance of 18–20% revenue growth and a 13–14% operating margin. 20 Nov Cement output rose 15.4% in October 2026, a sign of strong building activity. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of toilets, basins, taps, showers and bathroom fittings.",
+     "text": "Cera makes sanitaryware at its plant in Gujarat and sells faucetware i , tiles and wellness products through dealers and to builders. In Jul–Sep 2026, sanitaryware was 45% of revenue, taps 43%, tiles 10% and wellness 2%. Hindware Home Innovation has no sub-industry in FinLit; Kajaria and Somany also sell bathware. Who does what Company What it does Cera Sanitaryware Sanitaryware, taps, tiles"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Cera Sanitaryware is the only company here, so the table below sets out its quarter as reported, with Hindware, which FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Sanitaryware and taps Cera Sanitaryware ₹0.06 lakh Cr +23.6% ₹56 Cr −0.9% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Cera Sanitaryware, Jul–Sep 2026, and Hindware Measure or company Jul–Sep 2026 Change Notes Reported Revenue from operations ₹603 Cr +27.4% Sanitaryware +24%, taps +38% 4 Nov Operating profit (EBITDA) ₹73 Cr — Margin 12.2% 4 Nov Profit ₹56.1 Cr −0.9% ₹56.6 Cr a year earlier 4 Nov Revenue, Apr–Sep ₹1,089 Cr +23.7% Half-year 4 Nov Hindware Home Innovation +14.0% (FinLit) ₹7 Cr, +35.2% (FinLit) Bathware and appliances; no sub-industry in FinLit FinLit Sources: Cera Sanitaryware results, 4 Nov 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Cement output rose 15.4% in October 2026; Cera's sanitaryware revenue rose 24% and taps 38% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Cement output +15.4% Oct 2026 Building activity Consumer durables output (IIP) +21.4% Oct 2026 Home goods Cera sanitaryware revenue +24% Jul–Sep 2026 Volumes Faucetware i revenue +38% Jul–Sep 2026 Taps and showers Cera revenue, Apr–Sep ₹1,089 Cr (+23.7%) Apr–Sep 2026 Half-year Sources: Office of the Economic Adviser (AIR) ; MoSPI ; Cera Sanitaryware."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Bathware makers earn a brand margin over clay, gas and brass costs; faucetware i margins swing with brass prices.",
+     "text": "Retail. Homeowners buying through dealers. Projects. Builders buying in bulk at lower prices. Costs. Gas for kilns, brass for taps. Outsourcing. Cera plans to make more items it now buys from Morbi."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a bathware company",
+     "lead": "Read volume growth, product mix, operating margin and brass and gas costs first.",
+     "text": "Check What it tells you Volume growth Demand Mix Sanitaryware vs taps Operating margin Costs against pricing Brass and gas Input costs Retail vs projects Pricing power Median P/E here is 31.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 27.2% below its high and moved −12.8% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −27.2% Latest price Median 3-month move −12.8% Weekly closes Value-weighted 3 months −12.8% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can Cera lift margins? Revenue rose 27.4% but profit was flat; it expects pricing and cost cuts to help in Oct–Mar.",
+     "text": "Supporting Pressuring Strong volumes Brass and gas costs Guidance kept Margin at 12.2% Building activity Competition What would answer it: operating margin in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 23.6% and net profit fell 0.9%. Profit grew at 0 of 1; the median company's sales grew 23.6%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +23.6% ₹603 Cr combined Net profit −0.9% ₹56 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Cera Sanitaryware ₹603 Cr +23.6% – 12.2% ₹56 Cr −0.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit shows Cera's revenue growth as +23.6%, against the company's +27.4%: FinLit compares this year's standalone revenue with last year's consolidated figure, from before Cera sold its subsidiaries. The company's figure compares like with like."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Cera Sanitaryware is the largest at ₹6,317 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Cera Sanitaryware Sanitaryware, taps, tiles 6,317 31.2× 13.8% +23.6% −8.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 15.5% (−0.27 pts in a year) and domestic institutions 14.1% (+0.59 pts); promoters hold 54.4%.",
+     "text": "Foreign institutions 15.5% −0.27 pts in a year Domestic institutions 14.1% +0.59 pts in a year Promoters 54.4% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Cera Sanitaryware 54.41% 0.00 pts 15.55% −0.27 pts 14.14% +0.59 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Building activity, quality rules and GST shape bathware demand.",
+     "text": "Rule What it does Source Construction Core industries. Office of the Economic Adviser (AIR) Standards Quality rules for sanitaryware and taps. BIS Tax GST rates. GST rates (PIB) Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Brass and gas costs, slower housing and price competition would show first.",
+     "text": "Risk The number that would show it early Brass prices Tap margins Gas prices Kiln costs Housing demand Volumes Competition Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 3 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Cera do in Jul–Sep 2026? Revenue +27.4% to ₹603 Cr; profit flat at ₹56.1 Cr. What is Cera's guidance? FY27 revenue growth of 18–20% and a 13–14% operating margin (company). What is faucetware? Taps, showers and mixers, mostly brass."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser (AIR) : core industries, October 2026 BIS Cera Sanitaryware, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +23.6%, profit −0.9%. Source: FinLit. Cera. Revenue +27.4%. Source: Cera Sanitaryware. Profit. Flat at ₹56.1 Cr. Source: Cera Sanitaryware. Cement. Output +15.4% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 31.2×; median one-year return −8.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +23.6%, net profit −0.9% on a year earlier, across 1 companies.",
+     "text": "Revenue ₹603 Cr +23.6% YoY Net profit ₹56 Cr −0.9% YoY Profit grew at 0 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 FinLit quarterly results data. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 31.2×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Cera Sanitaryware 6,317 31.2× 4.29× 20.1× 13.8% 17.2% 0.00 13.1% 11.3% −8.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹2,050 Cr of annual revenue. Cera Sanitaryware sells the most (100%).",
+     "text": "Cera competes with Hindware, Jaquar, Kohler, Roca and Parryware, Kajaria and Somany, and Morbi makers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Cera Sanitaryware 2,050 100.0% 204 10.0% 17.2% 11.3% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 27%: housing, renovation, pricing and brass costs drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Housing New homes Cement +15.4% Renovation Replacement Steady Pricing Price rises Planned Brass and gas Input costs Rising"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Cera kept FY27 guidance of 18–20% revenue growth and a 13–14% operating margin.",
+     "text": "Company What management said When Cera Sanitaryware FY27 revenue growth 18–20%; operating margin 13–14%; profitability to improve in Oct–Mar through pricing and cost cuts. Results, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 31.2×, median P/B 4.29×, median EV/EBITDA 20.1×. Lowest P/B: Cera Sanitaryware (4.29×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Cera Sanitaryware 31.2× 4.29× 20.1× 1.53% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 15.5% (−0.27 pts in a year) and domestic institutions 14.1% (+0.59 pts); promoters hold 54.4%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Cera Sanitaryware 54.41% 0.00 pts 15.55% −0.27 pts 14.14% +0.59 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Cera Sanitaryware holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Cera Sanitaryware 6,317 100.0% ₹2,050 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −12.8%; over a year −8.6%, against −8.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Cera Sanitaryware +3.4% −12.8% −8.6% −27.2% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Cera Sanitaryware ₹6,317 Cr Sanitaryware, taps, tiles Jul–Sep 2026: revenue ₹603 Cr ( +23.6% ), operating profit ₹73 Cr (–), net profit ₹56 Cr ( −0.9% ). P/E 31.2×, ROE 13.8%, debt/equity 0.00, 1 year −8.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Brass and gas costs, slower housing and price competition would show first.",
+     "text": "Risk Most exposed Why Brass prices Companies here Tap margins Gas prices Companies here Kiln costs Housing demand Companies here Volumes Competition Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand is strong; margins depend on pricing and brass costs.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Sanitaryware Housing Morbi competition Volumes Faucetware i Renovation Brass prices Margins Tiles and wellness Premium homes Small Mix Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries for November around 21 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 21 Dec 2026 Core industries for November · Office of the Economic Adviser Steel, cement. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Cera do in Jul–Sep 2026? Revenue +27.4% to ₹603 Cr; profit flat at ₹56.1 Cr. What is Cera's guidance? FY27 revenue growth of 18–20% and a 13–14% operating margin (company). What is faucetware? Taps, showers and mixers, mostly brass."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Faucetware Taps, showers and mixers, mostly made of brass; brass prices move its costs."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser (AIR) : core industries, October 2026 BIS Cera Sanitaryware, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
