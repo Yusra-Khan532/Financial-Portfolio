@@ -199,7 +199,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 193 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--lubricants` | Lubricants | sub | 10 | 36,212 |  |
 | 194 | even | `A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production` | TV Broadcasting & Software Production | sub | 20 | 35,233 |  |
 | 195 | odd | `A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation` | Oil Storage & Transportation | sub | 3 | 35,200 |  |
-| 196 | even | `A-I-fast-moving-consumer-goods--household-products` | Household Products | industry | 20 | 32,248 |  |
+| 196 | even | `A-I-fast-moving-consumer-goods--household-products` | Household Products | industry | 20 | 32,248 | deep |
 | 197 | odd | `A-B-chemicals--chemicals-petrochemicals--petrochemicals` | Petrochemicals | sub | 15 | 31,887 |  |
 | 198 | even | `A-B-consumer-durables--consumer-durables--plywood-boards-laminates` | Plywood Boards/ Laminates | sub | 16 | 31,620 |  |
 | 199 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors` | Tractors | sub | 4 | 30,431 |  |

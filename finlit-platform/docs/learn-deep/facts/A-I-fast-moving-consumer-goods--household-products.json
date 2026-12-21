@@ -1,0 +1,2998 @@
+{
+ "doc_id": "A-I-fast-moving-consumer-goods--household-products",
+ "industry": "Household Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:52:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Household Products",
+  "column": "industry",
+  "value": "Household Products",
+  "industry": null,
+  "split_by": "basic_industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-fast-moving-consumer-goods--household-products",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "verdant_stationery",
+    "name": "Verdant Stationery",
+    "cin": null,
+    "basic_industry": "Stationary",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private limited company incorporated in 2006 and headquartered in Andhra Pradesh that makes paper-based stationery (notebooks, school stationery, art materials, kits and office supplies) in an integrated plant of about 5.74 acres; it supplies state education departments under the Samagra Shiksha Abhiyan and does a significant portion of the conversion manufacturing for ITC's Classmate notebook brand; it holds 100% of Dinakar Process Private Limited since FY25.",
+    "aliases": [
+     "Verdant Stationery Private Limited",
+     "VSPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "maharaj_soaps",
+    "name": "Maharaj Soaps Industry",
+    "cin": null,
+    "basic_industry": "Household Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private limited company incorporated on 29 September 2009 and headquartered in Davangere, Karnataka, that makes detergent soaps, washing powders, liquid detergents, dish wash bars and phenyls under the brands Shashi and Savaal; Karnataka accounts for over 80% of its revenue.",
+    "aliases": [
+     "Maharaj Soaps Industry Private Limited",
+     "MSIPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "verdant_stationery",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 163.56,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+    "page": 5,
+    "quote": "Total Operating Income 163.56"
+   },
+   {
+    "company": "verdant_stationery",
+    "measure": "ebitda",
+    "label": "EBITDA, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 32.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+    "page": 5,
+    "quote": "EBITDA 32.40"
+   },
+   {
+    "company": "verdant_stationery",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 17.64,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+    "page": 5,
+    "quote": "PAT 17.64"
+   },
+   {
+    "company": "verdant_stationery",
+    "measure": "debt",
+    "label": "Total debt, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+    "period": "as on 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 64.02,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+    "page": 5,
+    "quote": "Total Debt 64.02"
+   },
+   {
+    "company": "verdant_stationery",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 148.97,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+    "page": 5,
+    "quote": "Total Operating Income 85.89 148.97"
+   },
+   {
+    "company": "verdant_stationery",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+    "period": "FY2024 (Apr 2023–Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 85.89,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+    "page": 5,
+    "quote": "Total Operating Income 85.89 148.97"
+   },
+   {
+    "company": "maharaj_soaps",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 113.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+    "page": 5,
+    "quote": "Total Operating Income 134.90 113.00"
+   },
+   {
+    "company": "maharaj_soaps",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+    "period": "FY2024 (Apr 2023–Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 134.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+    "page": 5,
+    "quote": "Total Operating Income 134.90 113.00"
+   },
+   {
+    "company": "maharaj_soaps",
+    "measure": "ebitda",
+    "label": "EBITDA, standalone (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 10.85,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+    "page": 5,
+    "quote": "EBITDA 18.11 10.85"
+   },
+   {
+    "company": "maharaj_soaps",
+    "measure": "revenue",
+    "label": "Revenue generated, standalone (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+    "period": "Apr 2025–Feb 2026 (11M FY2026)",
+    "period_end": "2026-02-28",
+    "value": 90.99,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+    "page": 3,
+    "quote": "In 11MFY26, the company generated Rs 90.99 crore, approximately 11% lower than the previous year, reflecting continued raw material shortages."
+   },
+   {
+    "company": "maharaj_soaps",
+    "measure": "debt_to_ebitda",
+    "label": "Total debt to EBITDA, times (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 7.24,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+    "page": 3,
+    "quote": "The Total Debt /EBITDA stood at 7.24 times in FY25 as against 3.97 times in FY24 due to decline in the EBITDA and increase in the total debt."
+   },
+   {
+    "company": "maharaj_soaps",
+    "measure": "operating_cycle_days",
+    "label": "Operating cycle, days (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 116,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+    "page": 3,
+    "quote": "In FY25, the operating cycle stood at 116 days, comprising a collection period of 54 days, inventory holding of 133 days, and creditor period of 72 days."
+   },
+   {
+    "company": "maharaj_soaps",
+    "measure": "collection_days",
+    "label": "Collection period, days (Infomerics, 9 Apr 2026) (read 21 Dec 2026 18:23 IST)",
+    "period": "FY2025 (Apr 2024–Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 54,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/maharaj-soaps-industry-private-limited",
+    "page": 3,
+    "quote": "In FY25, the operating cycle stood at 116 days, comprising a collection period of 54 days, inventory holding of 133 days, and creditor period of 72 days."
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 20,
+  "companies_100cr_plus": 11,
+  "total_value_cr": 32115,
+  "total_value_text": "32,115",
+  "top5_share_pct": 92.2,
+  "top10_share_pct": 98.5,
+  "median_pe": 18.8,
+  "median_pb": 2.0,
+  "median_roe": 13.6,
+  "median_roce": 17.5,
+  "median_operating_margin": 9.5,
+  "median_sales_cagr": 3.4,
+  "median_profit_cagr": -2.9,
+  "median_return_1y": -21.3,
+  "median_dividend_yield": 0.8,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 23.7,
+  "with_pe_ttm": 8,
+  "rose_1y": 2,
+  "fell_1y": 9,
+  "with_return_1y": 11,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 9,
+  "pe_stored_differs": [],
+  "split": {
+   "by": "NSE's basic industry (FinLit's classification table)",
+   "total": 20,
+   "rows": [
+    {
+     "label": "Stationary",
+     "companies": 9,
+     "value_cr": 18602,
+     "value_text": "18,602",
+     "share_of_value_pct": 57.9,
+     "median_pe_ttm": 29.7,
+     "with_pe_ttm": 4,
+     "symbols": [
+      "DOMS",
+      "FLAIR",
+      "KOKUYOCMLN",
+      "LINC",
+      "543453",
+      "KSHITIJPOL",
+      "SUNDARAM",
+      "539228",
+      "VASA"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Household Products",
+     "companies": 10,
+     "value_cr": 10888,
+     "value_text": "10,888",
+     "share_of_value_pct": 33.9,
+     "median_pe_ttm": 28.9,
+     "with_pe_ttm": 3,
+     "symbols": [
+      "JYOTHYLAB",
+      "EVEREADY",
+      "504176",
+      "NIPPOBATRY",
+      "504093",
+      "524136",
+      "531663",
+      "AMBICAAGAR",
+      "530853",
+      "526588"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Not classified",
+     "companies": 1,
+     "value_cr": 2625,
+     "value_text": "2,625",
+     "share_of_value_pct": 8.2,
+     "median_pe_ttm": 8.5,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "NAVNETEDUL"
+     ],
+     "left_out_of_value": []
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "basic_industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 10,
+   "revenue": [
+    2684.1,
+    2695.2,
+    2485.3,
+    3447.9,
+    2972.8
+   ],
+   "net_profit": [
+    186.9,
+    367.6,
+    326.1,
+    312.0,
+    103.8
+   ],
+   "revenue_text": [
+    "2,684",
+    "2,695",
+    "2,485",
+    "3,448",
+    "2,973"
+   ],
+   "net_profit_text": [
+    "187",
+    "368",
+    "326",
+    "312",
+    "104"
+   ],
+   "revenue_yoy_pct": 10.8,
+   "revenue_qoq_pct": -13.8,
+   "net_profit_yoy_pct": -44.5,
+   "net_profit_qoq_pct": -66.7,
+   "op_margin_pct": [
+    13.5,
+    12.3,
+    13.2,
+    14.2,
+    7.8
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 7,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "DOMS",
+   "isin": "INE321T01012",
+   "name": "DOMS Industries Ltd",
+   "market_cap": 14857.72,
+   "pe": 77.03,
+   "pb": 11.78,
+   "roe": 15.29,
+   "roce": 18.26,
+   "dividend_yield": 0.15,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 23.02,
+   "profit_cagr": 22.6,
+   "operating_margin": 11.48,
+   "return_1y": -1.87,
+   "ret_3m": 18.33,
+   "ret_6m": 6.58,
+   "pct_from_high": 9.46,
+   "sector": "Stationary",
+   "market_cap_text": "14,858",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": 196.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 75.69,
+   "pe_stored_vs_ttm_pct": 1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 46.3
+  },
+  {
+   "symbol": "JYOTHYLAB",
+   "isin": "INE668F01031",
+   "name": "Jyothy Labs Ltd",
+   "market_cap": 7528.63,
+   "pe": 36.35,
+   "pb": 4.95,
+   "roe": 13.64,
+   "roce": 17.89,
+   "dividend_yield": 1.71,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.33,
+   "profit_cagr": 11.86,
+   "operating_margin": 9.53,
+   "return_1y": -27.86,
+   "ret_3m": 4.91,
+   "ret_6m": 0.34,
+   "pct_from_high": 29.03,
+   "sector": "Household Products",
+   "market_cap_text": "7,529",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": 206.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 36.39,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 23.4
+  },
+  {
+   "symbol": "NAVNETEDUL",
+   "isin": "INE060A01024",
+   "name": "Navneet Education Ltd",
+   "market_cap": 2625.36,
+   "pe": 8.5,
+   "pb": 1.21,
+   "roe": 14.29,
+   "roce": 17.54,
+   "dividend_yield": 2.52,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -53.99,
+   "profit_cagr": -42.49,
+   "operating_margin": 11.24,
+   "return_1y": -17.0,
+   "ret_3m": -6.47,
+   "ret_6m": -13.69,
+   "pct_from_high": 28.51,
+   "sector": "Printing & Publication",
+   "market_cap_text": "2,625",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Household Products",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": null,
+   "ttm_net_profit": 309.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.49,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.2
+  },
+  {
+   "symbol": "FLAIR",
+   "isin": "INE00Y201027",
+   "name": "Flair Writing Industries Ltd",
+   "market_cap": 2379.83,
+   "pe": 18.78,
+   "pb": 2.02,
+   "roe": 10.74,
+   "roce": 14.3,
+   "dividend_yield": 0.67,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 9.42,
+   "profit_cagr": 6.1,
+   "operating_margin": 13.68,
+   "return_1y": -21.3,
+   "ret_3m": -2.24,
+   "ret_6m": -16.75,
+   "pct_from_high": 34.52,
+   "sector": "Stationary",
+   "market_cap_text": "2,380",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": 128.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.53,
+   "pe_stored_vs_ttm_pct": 1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.4
+  },
+  {
+   "symbol": "EVEREADY",
+   "isin": "INE128A01029",
+   "name": "Eveready Industries India Ltd",
+   "market_cap": 2232.95,
+   "pe": 10.22,
+   "pb": 3.3,
+   "roe": 32.25,
+   "roce": 28.69,
+   "dividend_yield": 0.82,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 3.11,
+   "profit_cagr": null,
+   "operating_margin": 9.46,
+   "return_1y": -5.55,
+   "ret_3m": -7.13,
+   "ret_6m": -14.03,
+   "pct_from_high": 18.96,
+   "sector": "Household Products",
+   "market_cap_text": "2,233",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": 218.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.24,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.0
+  },
+  {
+   "symbol": "KOKUYOCMLN",
+   "isin": "INE760A01029",
+   "name": "Kokuyo Camlin Ltd",
+   "market_cap": 683.07,
+   "pe": 40.64,
+   "pb": 2.07,
+   "roe": 5.1,
+   "roce": 7.4,
+   "dividend_yield": 0.44,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.86,
+   "profit_cagr": null,
+   "operating_margin": 3.08,
+   "return_1y": -22.94,
+   "ret_3m": -12.46,
+   "ret_6m": -22.42,
+   "pct_from_high": 31.11,
+   "sector": "Stationary",
+   "market_cap_text": "683",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": 16.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.83,
+   "pe_stored_vs_ttm_pct": -0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.1
+  },
+  {
+   "symbol": "LINC",
+   "isin": "INE802B01027",
+   "name": "Linc Ltd",
+   "market_cap": 488.82,
+   "pe": 17.91,
+   "pb": 1.89,
+   "roe": 10.53,
+   "roce": 15.16,
+   "dividend_yield": 1.83,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 3.4,
+   "profit_cagr": -2.43,
+   "operating_margin": 7.92,
+   "return_1y": -25.34,
+   "ret_3m": -10.5,
+   "ret_6m": -18.61,
+   "pct_from_high": 33.99,
+   "sector": "Stationary",
+   "market_cap_text": "489",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": 27.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.95,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "504176",
+   "isin": "INE783E01023",
+   "name": "High Energy Batteries (India) Ltd",
+   "market_cap": 477.28,
+   "pe": 29.32,
+   "pb": 4.27,
+   "roe": 14.58,
+   "roce": 20.6,
+   "dividend_yield": 0.57,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 1.42,
+   "profit_cagr": -3.43,
+   "operating_margin": 27.77,
+   "return_1y": 1.27,
+   "ret_3m": -13.58,
+   "ret_6m": 4.0,
+   "pct_from_high": 21.12,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "477",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": 16.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.91,
+   "pe_stored_vs_ttm_pct": 1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "NIPPOBATRY",
+   "isin": "INE567A01028",
+   "name": "Indo-National Ltd",
+   "market_cap": 218.1,
+   "pe": null,
+   "pb": 0.74,
+   "roe": -8.56,
+   "roce": -6.98,
+   "dividend_yield": 1.29,
+   "debt_to_equity": 0.23,
+   "sales_cagr": -3.18,
+   "profit_cagr": null,
+   "operating_margin": -5.77,
+   "return_1y": -28.37,
+   "ret_3m": -6.22,
+   "ret_6m": -15.48,
+   "pct_from_high": 38.42,
+   "sector": "Household Products",
+   "market_cap_text": "218",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "504093",
+   "isin": "INE795A01017",
+   "name": "Panasonic Energy India Co Ltd",
+   "market_cap": 157.39,
+   "pe": null,
+   "pb": 1.79,
+   "roe": -14.92,
+   "roce": -12.16,
+   "dividend_yield": 0.93,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 3.05,
+   "profit_cagr": -19.52,
+   "operating_margin": -0.88,
+   "return_1y": -30.92,
+   "ret_3m": -16.7,
+   "ret_6m": -26.84,
+   "pct_from_high": 47.41,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "157",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": -13.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "524136",
+   "isin": "INE417E01010",
+   "name": "Pee Cee Cosma Sope Ltd",
+   "market_cap": 112.48,
+   "pe": 11.01,
+   "pb": 1.85,
+   "roe": 16.8,
+   "roce": 22.44,
+   "dividend_yield": 0.7,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 8.48,
+   "profit_cagr": -10.68,
+   "operating_margin": 7.76,
+   "return_1y": 11.78,
+   "ret_3m": 2.35,
+   "ret_6m": 39.04,
+   "pct_from_high": 16.58,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "112",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "531663",
+   "isin": "INE139D01020",
+   "name": "Yuvraaj Hygiene Products Ltd",
+   "market_cap": 89.8,
+   "pe": 18.29,
+   "pb": 11.11,
+   "roe": 60.66,
+   "roce": 30.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.31,
+   "sales_cagr": 20.64,
+   "profit_cagr": null,
+   "operating_margin": 10.07,
+   "return_1y": -19.6,
+   "ret_3m": 10.77,
+   "ret_6m": 27.26,
+   "pct_from_high": 22.88,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "90",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "543453",
+   "isin": "INE0KA601012",
+   "name": "Alkosign Ltd",
+   "market_cap": 69.07,
+   "pe": null,
+   "pb": 2.09,
+   "roe": 4.46,
+   "roce": 2.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": -48.19,
+   "profit_cagr": -66.58,
+   "operating_margin": 3.73,
+   "return_1y": -14.28,
+   "ret_3m": 1.59,
+   "ret_6m": 12.78,
+   "pct_from_high": 22.55,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "69",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "KSHITIJPOL",
+   "isin": "INE013801027",
+   "name": "Kshitij Polyline Ltd",
+   "market_cap": 68.9,
+   "pe": 20.41,
+   "pb": 0.91,
+   "roe": 4.54,
+   "roce": 7.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": -13.2,
+   "profit_cagr": 55.04,
+   "operating_margin": 10.37,
+   "return_1y": 48.93,
+   "ret_3m": -0.29,
+   "ret_6m": -50.5,
+   "pct_from_high": 55.28,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "69",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "SUNDARAM",
+   "isin": "INE108E01023",
+   "name": "Sundaram Multi Pap Ltd",
+   "market_cap": 46.91,
+   "pe": 16.83,
+   "pb": 0.53,
+   "roe": 3.23,
+   "roce": 4.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 22.07,
+   "profit_cagr": null,
+   "operating_margin": 2.65,
+   "return_1y": -41.28,
+   "ret_3m": -12.93,
+   "ret_6m": -25.74,
+   "pct_from_high": 50.0,
+   "sector": "Stationary",
+   "market_cap_text": "47",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": 2.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.01,
+   "pe_stored_vs_ttm_pct": 5.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "AMBICAAGAR",
+   "isin": "INE792B01012",
+   "name": "Ambica Agarbathies & Aroma Industries Ltd",
+   "market_cap": 42.36,
+   "pe": 10.79,
+   "pb": 0.32,
+   "roe": 3.03,
+   "roce": 8.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.81,
+   "sales_cagr": -0.08,
+   "profit_cagr": 4.73,
+   "operating_margin": 11.47,
+   "return_1y": -13.45,
+   "ret_3m": -11.79,
+   "ret_6m": -12.49,
+   "pct_from_high": 21.33,
+   "sector": "Household Products",
+   "market_cap_text": "42",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "530853",
+   "isin": "INE963A01011",
+   "name": "Hipolin Ltd",
+   "market_cap": 22.71,
+   "pe": 567.67,
+   "pb": 2.92,
+   "roe": -10.43,
+   "roce": -8.79,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 3.73,
+   "profit_cagr": null,
+   "operating_margin": -1.08,
+   "return_1y": 25.22,
+   "ret_3m": -10.17,
+   "ret_6m": -5.66,
+   "pct_from_high": 38.97,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "23",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": 0.04,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 567.75,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "539228",
+   "isin": "INE480S01026",
+   "name": "Gala Global Products Ltd",
+   "market_cap": 6.17,
+   "pe": null,
+   "pb": 0.23,
+   "roe": -28.24,
+   "roce": -1.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.26,
+   "sales_cagr": -29.43,
+   "profit_cagr": null,
+   "operating_margin": -11.33,
+   "return_1y": -46.01,
+   "ret_3m": -16.67,
+   "ret_6m": -24.84,
+   "pct_from_high": 53.88,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "6",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": -7.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526588",
+   "isin": "INE813B01016",
+   "name": "Photoquip India Ltd",
+   "market_cap": 5.91,
+   "pe": null,
+   "pb": 1.1,
+   "roe": -33.47,
+   "roce": -4.83,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.48,
+   "sales_cagr": 4.98,
+   "profit_cagr": -17.4,
+   "operating_margin": -6.09,
+   "return_1y": -23.8,
+   "ret_3m": 0.81,
+   "ret_6m": -21.6,
+   "pct_from_high": 45.29,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "6",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Household Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "VASA",
+   "isin": "INE068Z01016",
+   "name": "Vasa Retail & Overseas Ltd",
+   "market_cap": 2.01,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 2.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 33.0,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "2",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Household Products",
+   "nse_industry": "Household Products",
+   "basic_industry": "Stationary",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "DOMS",
+   "name": "DOMS Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    567.9,
+    592.2,
+    604.0,
+    670.5,
+    667.8
+   ],
+   "operating_profit": [
+    99.5,
+    103.4,
+    100.9,
+    82.6,
+    82.8
+   ],
+   "net_profit": [
+    58.3,
+    57.9,
+    56.7,
+    44.5,
+    37.2
+   ],
+   "other_income": [
+    6.4,
+    3.5,
+    4.1,
+    4.0,
+    4.8
+   ],
+   "total_income": [
+    574.3,
+    595.7,
+    608.1,
+    674.5,
+    672.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.6,
+   "revenue_qoq_pct": -0.4,
+   "net_profit_yoy_pct": -36.2,
+   "op_margin_pct": [
+    17.5,
+    17.5,
+    16.7,
+    12.3,
+    12.4
+   ],
+   "revenue_text": [
+    "568",
+    "592",
+    "604",
+    "671",
+    "668"
+   ],
+   "net_profit_text": [
+    "58",
+    "58",
+    "57",
+    "44",
+    "37"
+   ],
+   "other_income_text": [
+    "6",
+    "4",
+    "4",
+    "4",
+    "5"
+   ],
+   "total_income_text": [
+    "574",
+    "596",
+    "608",
+    "674",
+    "673"
+   ],
+   "total_income_yoy_pct": 17.1,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1537,
+    1913,
+    2326
+   ],
+   "net_profit_yearly": [
+    153,
+    202,
+    230
+   ],
+   "operating_profit_yearly": [
+    273,
+    348,
+    403
+   ],
+   "op_margin_yearly_pct": [
+    17.7,
+    18.2,
+    17.3
+   ],
+   "ttm_net_profit": 196.3,
+   "pe_ttm": 75.69
+  },
+  {
+   "symbol": "JYOTHYLAB",
+   "name": "Jyothy Labs Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    736.1,
+    739.6,
+    717.4,
+    773.4,
+    760.0
+   ],
+   "operating_profit": [
+    118.3,
+    110.7,
+    96.8,
+    64.7,
+    19.2
+   ],
+   "net_profit": [
+    87.8,
+    81.1,
+    67.5,
+    47.6,
+    10.6
+   ],
+   "other_income": [
+    17.0,
+    15.3,
+    15.8,
+    17.6,
+    15.6
+   ],
+   "total_income": [
+    753.0,
+    755.0,
+    733.2,
+    791.0,
+    775.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.3,
+   "revenue_qoq_pct": -1.7,
+   "net_profit_yoy_pct": -87.9,
+   "op_margin_pct": [
+    16.1,
+    15.0,
+    13.5,
+    8.4,
+    2.5
+   ],
+   "revenue_text": [
+    "736",
+    "740",
+    "717",
+    "773",
+    "760"
+   ],
+   "net_profit_text": [
+    "88",
+    "81",
+    "68",
+    "48",
+    "11"
+   ],
+   "other_income_text": [
+    "17",
+    "15",
+    "16",
+    "18",
+    "16"
+   ],
+   "total_income_text": [
+    "753",
+    "755",
+    "733",
+    "791",
+    "776"
+   ],
+   "total_income_yoy_pct": 3.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2166,
+    2482,
+    2754,
+    2844,
+    2944
+   ],
+   "net_profit_yearly": [
+    156,
+    240,
+    370,
+    371,
+    333
+   ],
+   "operating_profit_yearly": [
+    249,
+    316,
+    480,
+    500,
+    450
+   ],
+   "op_margin_yearly_pct": [
+    11.5,
+    12.7,
+    17.4,
+    17.6,
+    15.3
+   ],
+   "revenue_cagr_4y_pct": 8.0,
+   "ttm_net_profit": 206.88,
+   "pe_ttm": 36.39
+  },
+  {
+   "symbol": "NAVNETEDUL",
+   "name": "Navneet Education Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    247.0,
+    250.0,
+    4.3,
+    788.0,
+    324.0
+   ],
+   "operating_profit": [
+    1.0,
+    -8.0,
+    0.5,
+    198.0,
+    11.0
+   ],
+   "net_profit": [
+    -15.0,
+    172.0,
+    0.4,
+    141.0,
+    -4.0
+   ],
+   "other_income": [
+    4.0,
+    7.0,
+    0.1,
+    5.0,
+    4.0
+   ],
+   "total_income": [
+    251.0,
+    257.0,
+    4.4,
+    793.0,
+    328.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 31.2,
+   "revenue_qoq_pct": -58.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    0.4,
+    -3.2,
+    12.3,
+    25.1,
+    3.4
+   ],
+   "revenue_text": [
+    "247",
+    "250",
+    "4",
+    "788",
+    "324"
+   ],
+   "net_profit_text": [
+    "−15",
+    "172",
+    "0",
+    "141",
+    "−4"
+   ],
+   "other_income_text": [
+    "4",
+    "7",
+    "0",
+    "5",
+    "4"
+   ],
+   "total_income_text": [
+    "251",
+    "257",
+    "4",
+    "793",
+    "328"
+   ],
+   "total_income_yoy_pct": 30.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1114,
+    1697,
+    1751,
+    1786,
+    17
+   ],
+   "net_profit_yearly": [
+    131,
+    205,
+    252,
+    758,
+    4
+   ],
+   "operating_profit_yearly": [
+    163,
+    298,
+    295,
+    319,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    14.6,
+    17.6,
+    16.9,
+    17.9,
+    15.7
+   ],
+   "revenue_cagr_4y_pct": -64.7,
+   "ttm_net_profit": 309.38,
+   "pe_ttm": 8.49
+  },
+  {
+   "symbol": "FLAIR",
+   "name": "Flair Writing Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    320.9,
+    317.7,
+    322.9,
+    319.2,
+    340.1
+   ],
+   "operating_profit": [
+    60.4,
+    56.9,
+    57.7,
+    53.3,
+    50.5
+   ],
+   "net_profit": [
+    42.6,
+    32.7,
+    35.8,
+    28.6,
+    31.3
+   ],
+   "other_income": [
+    8.5,
+    3.1,
+    5.8,
+    1.2,
+    7.7
+   ],
+   "total_income": [
+    329.4,
+    320.8,
+    328.8,
+    320.5,
+    347.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.0,
+   "revenue_qoq_pct": 6.5,
+   "net_profit_yoy_pct": -26.4,
+   "op_margin_pct": [
+    18.8,
+    17.9,
+    17.9,
+    16.7,
+    14.9
+   ],
+   "revenue_text": [
+    "321",
+    "318",
+    "323",
+    "319",
+    "340"
+   ],
+   "net_profit_text": [
+    "43",
+    "33",
+    "36",
+    "29",
+    "31"
+   ],
+   "other_income_text": [
+    "9",
+    "3",
+    "6",
+    "1",
+    "8"
+   ],
+   "total_income_text": [
+    "329",
+    "321",
+    "329",
+    "320",
+    "348"
+   ],
+   "total_income_yoy_pct": 5.6,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    954,
+    979,
+    1080,
+    1250
+   ],
+   "net_profit_yearly": [
+    117,
+    119,
+    120,
+    140
+   ],
+   "operating_profit_yearly": [
+    null,
+    191,
+    185,
+    225
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    19.5,
+    17.1,
+    18.0
+   ],
+   "ttm_net_profit": 128.46,
+   "pe_ttm": 18.53
+  },
+  {
+   "symbol": "EVEREADY",
+   "name": "Eveready Industries India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    386.8,
+    367.2,
+    327.2,
+    407.7,
+    428.2
+   ],
+   "operating_profit": [
+    49.1,
+    33.0,
+    28.0,
+    61.2,
+    50.5
+   ],
+   "net_profit": [
+    -7.9,
+    7.5,
+    141.8,
+    37.0,
+    31.9
+   ],
+   "other_income": [
+    0.3,
+    0.4,
+    0.6,
+    0.3,
+    3.3
+   ],
+   "total_income": [
+    387.1,
+    367.6,
+    327.9,
+    408.0,
+    431.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.7,
+   "revenue_qoq_pct": 5.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    12.7,
+    9.0,
+    8.6,
+    15.0,
+    11.8
+   ],
+   "revenue_text": [
+    "387",
+    "367",
+    "327",
+    "408",
+    "428"
+   ],
+   "net_profit_text": [
+    "−8",
+    "7",
+    "142",
+    "37",
+    "32"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "3"
+   ],
+   "total_income_text": [
+    "387",
+    "368",
+    "328",
+    "408",
+    "432"
+   ],
+   "total_income_yoy_pct": 11.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1207,
+    1328,
+    1314,
+    1345,
+    1455
+   ],
+   "net_profit_yearly": [
+    46,
+    28,
+    67,
+    82,
+    172
+   ],
+   "operating_profit_yearly": [
+    121,
+    110,
+    140,
+    152,
+    164
+   ],
+   "op_margin_yearly_pct": [
+    10.0,
+    8.3,
+    10.7,
+    11.3,
+    11.3
+   ],
+   "revenue_cagr_4y_pct": 4.8,
+   "ttm_net_profit": 218.1,
+   "pe_ttm": 10.24
+  },
+  {
+   "symbol": "KOKUYOCMLN",
+   "name": "Kokuyo Camlin Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    174.4,
+    178.0,
+    226.2,
+    229.2,
+    185.6
+   ],
+   "operating_profit": [
+    16.1,
+    11.5,
+    10.8,
+    15.6,
+    8.7
+   ],
+   "net_profit": [
+    7.9,
+    4.0,
+    2.9,
+    7.3,
+    2.6
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    0.0,
+    0.1,
+    0.2
+   ],
+   "total_income": [
+    174.6,
+    178.1,
+    226.3,
+    229.3,
+    185.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.5,
+   "revenue_qoq_pct": -19.0,
+   "net_profit_yoy_pct": -67.3,
+   "op_margin_pct": [
+    9.2,
+    6.5,
+    4.8,
+    6.8,
+    4.7
+   ],
+   "revenue_text": [
+    "174",
+    "178",
+    "226",
+    "229",
+    "186"
+   ],
+   "net_profit_text": [
+    "8",
+    "4",
+    "3",
+    "7",
+    "3"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "175",
+    "178",
+    "226",
+    "229",
+    "186"
+   ],
+   "total_income_yoy_pct": 6.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    508,
+    775,
+    816,
+    763,
+    806
+   ],
+   "net_profit_yearly": [
+    -5,
+    24,
+    44,
+    6,
+    25
+   ],
+   "operating_profit_yearly": [
+    17,
+    54,
+    77,
+    34,
+    58
+   ],
+   "op_margin_yearly_pct": [
+    3.2,
+    7.0,
+    9.4,
+    4.4,
+    7.2
+   ],
+   "revenue_cagr_4y_pct": 12.2,
+   "ttm_net_profit": 16.73,
+   "pe_ttm": 40.83
+  },
+  {
+   "symbol": "LINC",
+   "name": "Linc Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    139.1,
+    129.3,
+    137.7,
+    138.9,
+    154.1
+   ],
+   "operating_profit": [
+    15.7,
+    12.9,
+    17.8,
+    12.1,
+    11.3
+   ],
+   "net_profit": [
+    8.5,
+    6.8,
+    10.5,
+    5.8,
+    4.2
+   ],
+   "other_income": [
+    2.3,
+    2.2,
+    2.6,
+    0.5,
+    1.2
+   ],
+   "total_income": [
+    141.4,
+    131.5,
+    140.2,
+    139.4,
+    155.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.8,
+   "revenue_qoq_pct": 10.9,
+   "net_profit_yoy_pct": -50.5,
+   "op_margin_pct": [
+    11.3,
+    10.0,
+    12.9,
+    8.7,
+    7.3
+   ],
+   "revenue_text": [
+    "139",
+    "129",
+    "138",
+    "139",
+    "154"
+   ],
+   "net_profit_text": [
+    "8",
+    "7",
+    "10",
+    "6",
+    "4"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "3",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "141",
+    "132",
+    "140",
+    "139",
+    "155"
+   ],
+   "total_income_yoy_pct": 9.9,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    508,
+    543,
+    543
+   ],
+   "net_profit_yearly": [
+    34,
+    38,
+    33
+   ],
+   "operating_profit_yearly": [
+    56,
+    64,
+    59
+   ],
+   "op_margin_yearly_pct": [
+    11.1,
+    11.8,
+    11.0
+   ],
+   "ttm_net_profit": 27.23,
+   "pe_ttm": 17.95
+  },
+  {
+   "symbol": "504176",
+   "name": "High Energy Batteries (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    17.3,
+    23.4,
+    29.5,
+    7.9,
+    29.1
+   ],
+   "operating_profit": [
+    -0.7,
+    7.4,
+    11.7,
+    -2.1,
+    8.2
+   ],
+   "net_profit": [
+    2.0,
+    5.0,
+    7.6,
+    -1.8,
+    5.7
+   ],
+   "other_income": [
+    4.1,
+    0.3,
+    0.6,
+    0.2,
+    0.4
+   ],
+   "total_income": [
+    21.4,
+    23.7,
+    30.1,
+    8.1,
+    29.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 68.1,
+   "revenue_qoq_pct": 269.0,
+   "net_profit_yoy_pct": 185.1,
+   "op_margin_pct": [
+    -4.3,
+    31.5,
+    39.6,
+    -26.6,
+    28.1
+   ],
+   "revenue_text": [
+    "17",
+    "23",
+    "30",
+    "8",
+    "29"
+   ],
+   "net_profit_text": [
+    "2",
+    "5",
+    "8",
+    "−2",
+    "6"
+   ],
+   "other_income_text": [
+    "4",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "21",
+    "24",
+    "30",
+    "8",
+    "29"
+   ],
+   "total_income_yoy_pct": 37.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    80,
+    93,
+    78,
+    81,
+    84
+   ],
+   "net_profit_yearly": [
+    18,
+    20,
+    17,
+    15,
+    15
+   ],
+   "operating_profit_yearly": [
+    29,
+    31,
+    23,
+    17,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    37.1,
+    33.5,
+    28.9,
+    21.4,
+    22.8
+   ],
+   "revenue_cagr_4y_pct": 1.2,
+   "ttm_net_profit": 16.51,
+   "pe_ttm": 28.91
+  },
+  {
+   "symbol": "NIPPOBATRY",
+   "name": "Indo-National Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "504093",
+   "name": "Panasonic Energy India Co Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    68.6,
+    71.7,
+    71.7,
+    63.5,
+    54.7
+   ],
+   "operating_profit": [
+    2.2,
+    2.6,
+    3.3,
+    2.6,
+    -10.5
+   ],
+   "net_profit": [
+    1.9,
+    -1.0,
+    1.7,
+    1.7,
+    -15.5
+   ],
+   "other_income": [
+    0.9,
+    0.8,
+    1.0,
+    0.8,
+    0.9
+   ],
+   "total_income": [
+    69.5,
+    72.5,
+    72.6,
+    64.3,
+    55.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -20.3,
+   "revenue_qoq_pct": -13.8,
+   "net_profit_yoy_pct": -906.8,
+   "op_margin_pct": [
+    3.3,
+    3.6,
+    4.6,
+    4.1,
+    -19.2
+   ],
+   "revenue_text": [
+    "69",
+    "72",
+    "72",
+    "64",
+    "55"
+   ],
+   "net_profit_text": [
+    "2",
+    "−1",
+    "2",
+    "2",
+    "−15"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "70",
+    "73",
+    "73",
+    "64",
+    "56"
+   ],
+   "total_income_yoy_pct": -20.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    242,
+    253,
+    292,
+    268,
+    270
+   ],
+   "net_profit_yearly": [
+    9,
+    -11,
+    12,
+    12,
+    3
+   ],
+   "operating_profit_yearly": [
+    12,
+    -7,
+    16,
+    18,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    5.1,
+    -2.6,
+    5.6,
+    6.9,
+    3.9
+   ],
+   "revenue_cagr_4y_pct": 2.8,
+   "ttm_net_profit": -13.1,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "524136",
+   "name": "Pee Cee Cosma Sope Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531663",
+   "name": "Yuvraaj Hygiene Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543453",
+   "name": "Alkosign Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KSHITIJPOL",
+   "name": "Kshitij Polyline Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SUNDARAM",
+   "name": "Sundaram Multi Pap Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    26.0,
+    26.1,
+    44.4,
+    49.6,
+    29.2
+   ],
+   "operating_profit": [
+    1.8,
+    2.1,
+    0.9,
+    1.2,
+    0.1
+   ],
+   "net_profit": [
+    0.8,
+    1.6,
+    1.2,
+    0.3,
+    -0.2
+   ],
+   "other_income": [
+    0.0,
+    0.9,
+    1.2,
+    0.1,
+    0.4
+   ],
+   "total_income": [
+    26.0,
+    26.9,
+    45.5,
+    49.7,
+    29.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.2,
+   "revenue_qoq_pct": -41.1,
+   "net_profit_yoy_pct": -121.7,
+   "op_margin_pct": [
+    6.7,
+    8.0,
+    2.0,
+    2.3,
+    0.5
+   ],
+   "revenue_text": [
+    "26",
+    "26",
+    "44",
+    "50",
+    "29"
+   ],
+   "net_profit_text": [
+    "1",
+    "2",
+    "1",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "26",
+    "27",
+    "46",
+    "50",
+    "30"
+   ],
+   "total_income_yoy_pct": 13.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    70,
+    114,
+    127,
+    127,
+    137
+   ],
+   "net_profit_yearly": [
+    4,
+    3,
+    -5,
+    -5,
+    3
+   ],
+   "operating_profit_yearly": [
+    11,
+    9,
+    4,
+    2,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    15.9,
+    8.1,
+    3.2,
+    1.3,
+    4.3
+   ],
+   "revenue_cagr_4y_pct": 18.2,
+   "ttm_net_profit": 2.93,
+   "pe_ttm": 16.01
+  },
+  {
+   "symbol": "AMBICAAGAR",
+   "name": "Ambica Agarbathies & Aroma Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "530853",
+   "name": "Hipolin Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    3.3,
+    3.2,
+    3.8,
+    3.9,
+    5.2
+   ],
+   "operating_profit": [
+    -0.7,
+    0.0,
+    -0.1,
+    0.0,
+    -0.0
+   ],
+   "net_profit": [
+    -0.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    3.3,
+    3.2,
+    3.8,
+    4.0,
+    5.2
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 59.0,
+   "revenue_qoq_pct": 32.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -22.0,
+    0.0,
+    -1.6,
+    0.5,
+    -0.0
+   ],
+   "revenue_text": [
+    "3",
+    "3",
+    "4",
+    "4",
+    "5"
+   ],
+   "net_profit_text": [
+    "−1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "3",
+    "3",
+    "4",
+    "4",
+    "5"
+   ],
+   "total_income_yoy_pct": 58.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    16,
+    20,
+    22,
+    14
+   ],
+   "net_profit_yearly": [
+    -1,
+    8,
+    -1,
+    -3,
+    -1
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -1,
+    -1,
+    -3,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -10.1,
+    -7.7,
+    -6.0,
+    -15.4,
+    -1.8
+   ],
+   "revenue_cagr_4y_pct": 3.7,
+   "ttm_net_profit": 0.04,
+   "pe_ttm": 567.75
+  },
+  {
+   "symbol": "539228",
+   "name": "Gala Global Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9.8,
+    8.6,
+    null,
+    null,
+    null
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.1,
+    -0.3,
+    -0.1,
+    -0.2
+   ],
+   "net_profit": [
+    -0.3,
+    -0.4,
+    -4.4,
+    -0.5,
+    -2.6
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    9.8,
+    8.6,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.5,
+    -1.4,
+    null,
+    null,
+    null
+   ],
+   "revenue_text": [
+    "10",
+    "9",
+    null,
+    null,
+    null
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−4",
+    "−0",
+    "−3"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "10",
+    "9",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -100.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    103,
+    84,
+    75,
+    42,
+    18
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    0,
+    -4,
+    -7
+   ],
+   "operating_profit_yearly": [
+    3,
+    2,
+    0,
+    -1,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    2.7,
+    2.0,
+    -0.1,
+    -2.9,
+    -12.6
+   ],
+   "revenue_cagr_4y_pct": -35.1,
+   "ttm_net_profit": -7.86,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526588",
+   "name": "Photoquip India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VASA",
+   "name": "Vasa Retail & Overseas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2019",
+    "Mar 2020"
+   ],
+   "revenue": [
+    20.7,
+    14.6
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    0.8,
+    0.2
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [],
+   "net_profit_yearly": [
+    -13,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    0
+   ],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "20 listed companies, worth ₹0.30 lakh Cr. Revenue rose 12% in Jul–Sep 2026 and profit −56.5%; the median stock trades at 18.5× earnings and is down 22% in a year.",
+     "text": "Companies 20 8 with full data, 100% of value Total market value ₹30,160 Cr Largest 5 hold 95% · 11 Dec 2026 Net profit, Jul–Sep 2026 −56.5% 6 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 18.5× Companies with a profit Median 1-year move −22.1% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Input costs cut profits at DOMS and Jyothy Labs.",
+     "text": "4 Nov Jyothy Labs : revenue +3.3% to ₹760 Cr; profit −88% to ₹10.6 Cr on commodity costs; revenue without the Pril and Fa brands +12.4%, volumes +8.1%; ₹147 Cr buyback. Jul–Sep DOMS revenue +17.6%, profit −36.2%; Flair profit −0.3% (FinLit)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make stationery, pens, detergents, dishwash and batteries.",
+     "text": "DOMS and Flair make pencils and pens, sold mostly through stationers i ; Jyothy Labs makes Ujala, Henko and Pril; Eveready makes batteries and torches. Margins follow plastic, chemical and wood costs. Who does what Company What it does DOMS Industries Pencils and stationery Jyothy Labs Ujala, Henko, Pril (Jyothy Labs) Navneet Education Books and stationery (Navneet) Flair Writing Industries Pens Eveready Industries India Batteries and torches Kokuyo Camlin Camlin stationery Linc Pens Indo-National Batteries"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 95% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Stationery DOMS Industries , Navneet Education , Flair Writing Industries , Kokuyo Camlin , Linc ₹0.20 lakh Cr +16.5% ₹68 Cr −29.8% Home care Jyothy Labs ₹0.07 lakh Cr +3.3% ₹11 Cr −87.9% Batteries Eveready Industries India , Indo-National ₹0.02 lakh Cr +9.8% ₹32 Cr −64.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Stationary 9 1 ₹13,986 Cr +17.6% −36.2% 69.5× Household Products 10 – – – – – Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Jyothy Labs' volumes rose 8.1% without its Pril and Fa brands; consumer non-durables output rose 11.4% in October.",
+     "text": "Measure Latest Period What it tells you Jyothy Labs volumes (ex Pril, Fa) +8.1% Jul–Sep 2026 Demand IIP consumer non-durables +11.4% Oct 2026 Output WPI 12.29% Oct 2026 Input costs Sources: Jyothy Labs, 4 Nov 2026; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Brands earn a gross margin over plastics, chemicals and wood; costs rose fast this year. Operating margin was 12.4% against 17.5%.",
+     "text": "Input costs. Polymers, chemicals, wood. Pricing. Lags costs. Distribution. Shops and stationers."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a company here",
+     "lead": "Read gross margin and volumes; Jyothy Labs' profit fell 88% on costs.",
+     "text": "Check What it tells you Gross margin Input costs Volumes Demand Price rises Recovery Buybacks Cash use Median P/E here is 18.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 8 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 30.5% below its high and moved −9.8% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 2 of 8 11 Dec 2026 Within 10% of 52-week high 0 of 8 11 Dec 2026 Median from 52-week high −30.5% Latest price Median 3-month move −9.8% Weekly closes Value-weighted 3 months +2.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will price rises restore margins? Jyothy Labs' profit fell 88% even as volumes grew 8.1%.",
+     "text": "Supporting Pressuring Volumes growing Input costs Price rises Competition Buyback at Jyothy Weak brands (Pril, Fa) What would answer it: gross margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 8 companies that reported, revenue rose 11.6% and net profit fell 56.5%. Profit grew at 0 of 8; the median company's sales grew 10.7%.",
+     "text": "Companies reported 8 of 8 Jul–Sep 2026 Revenue +11.6% ₹2,967 Cr combined Operating profit −16.9% Margin 12.4% (was 17.5%) Net profit −56.5% ₹84 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY DOMS Industries ₹668 Cr +17.6% −16.9% 12.4% ₹37 Cr −36.2% Jyothy Labs ₹760 Cr +3.3% – 2.5% ₹11 Cr −87.9% Navneet Education ₹324 Cr +31.2% – 3.4% ₹−4 Cr Loss Flair Writing Industries ₹319 Cr +10.6% – 16.7% ₹29 Cr −0.3% Eveready Industries India ₹428 Cr +10.7% – 11.8% ₹32 Cr From a loss Kokuyo Camlin ₹186 Cr +6.5% – 4.7% ₹3 Cr −67.3% Linc ₹154 Cr +10.8% – 7.3% ₹4 Cr −50.5% Indo-National ₹128 Cr +6.9% – 4.3% ₹0 Cr −64.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 8 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "DOMS Industries is the largest at ₹13,986 Cr, 46% of the group's value; the top five hold 95%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year DOMS Industries Pencils and stationery 13,986 69.5× 15.3% +17.6% −9.4% Jyothy Labs Ujala, Henko, Pril (Jyothy Labs) 7,445 36.5× 13.6% +3.3% −27.2% Navneet Education Books and stationery (Navneet) 2,594 8.4× 14.3% +31.2% −17.9% Flair Writing Industries Pens 2,502 18.0× 12.2% +10.6% −15.6% Eveready Industries India Batteries and torches 2,243 10.5× 32.2% +10.7% −1.7% Kokuyo Camlin Camlin stationery 673 41.0× 5.1% +6.5% −26.3% Linc Pens 500 18.5× 10.5% +10.8% −26.3% Indo-National Batteries 218 – -8.6% +6.9% −29.8% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 8 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 7.7% (+0.04 pts in a year) and domestic institutions 16.9% (+2.50 pts); promoters hold 63.3%.",
+     "text": "Foreign institutions 7.7% +0.04 pts in a year Domestic institutions 16.9% +2.50 pts in a year Promoters 63.3% −3.22 pts in a year Over the year, foreign investors added most at Jyothy Labs (+2.36 pts); cut most at DOMS Industries (−1.19 pts); domestic institutions added most at DOMS Industries (+8.60 pts). Company Promoter Change Foreign Change Domestic Change DOMS Industries 63.38% −7.00 pts 7.31% −1.19 pts 26.31% +8.60 pts Jyothy Labs 62.89% 0.00 pts 14.48% +2.36 pts 9.86% −6.22 pts Navneet Education 63.29% −0.06 pts 3.16% −0.47 pts 13.50% +0.65 pts Flair Writing Industries 78.59% 0.00 pts 0.88% +0.44 pts 10.40% −0.18 pts Eveready Industries India 43.60% +0.40 pts 5.40% +0.19 pts 2.85% +0.15 pts Kokuyo Camlin 74.99% 0.00 pts 0.06% −0.03 pts 0.00% 0.00 pts Linc 61.21% +0.19 pts 0.79% −0.13 pts 0.00% 0.00 pts Indo-National 65.35% 0.00 pts 0.00% 0.00 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 8 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST rates on many household goods fell from 22 Sep 2025; BIS quality orders cover batteries.",
+     "text": "Rule What it does Source GST rate cuts Lower rates on many goods from 22 Sep 2025. GST Council Quality control orders Standards for batteries and some products. BIS Plastic packaging rules Packaging costs. Ministry of Environment"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Jyothy Labs' profit fell 88% on input costs; costs and competition are the main risks.",
+     "text": "Risk The number that would show it early Input costs Margins Competition Prices Demand Volumes"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 20 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Why did Jyothy Labs' profit fall 88%? Commodity costs rose faster than prices; revenue rose 3.3%. Who makes stationery? DOMS, Flair, Navneet and Kokuyo Camlin."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Jyothy Labs results, 4 Nov 2026 MoSPI, IIP FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +11.6%, profit −56.5%. Source: FinLit. Costs. Jyothy −88%. Source: Jyothy Labs. Valuation. Median P/E 18.5×; median one-year return −22.1%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +11.6%, operating profit −16.9%, net profit −56.5% on a year earlier, across 8 companies; operating margin 12.4% against 17.5%.",
+     "text": "Revenue ₹2,967 Cr +11.6% YoY Operating profit ₹83 Cr −16.9% YoY Operating margin 12.4% was 17.5% Net profit ₹84 Cr −56.5% YoY Profit grew at 0 of 8 Year on year In a loss 1 of 8 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −0.4% and operating profit +0.2%. FinLit quarterly results data. Figures cover 8 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 8 companies side by side. ROE runs from -8.6% to 32.2%, median 12.9%; median P/E 18.5×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year DOMS Industries 13,986 69.5× 10.63× 37.3× 15.3% 18.3% 0.16 17.3% – −9.4% Jyothy Labs 7,445 36.5× 4.97× 20.8× 13.6% 17.9% 0.00 15.3% 9.3% −27.2% Navneet Education 2,594 8.4× 1.20× 5.4× 14.3% 17.5% 0.02 15.7% -54.0% −17.9% Flair Writing Industries 2,502 18.0× 2.21× 10.3× 12.2% 15.8% 0.03 18.0% – −15.6% Eveready Industries India 2,243 10.5× 3.38× 8.9× 32.2% 28.7% 0.23 11.2% 3.1% −1.7% Kokuyo Camlin 673 41.0× 2.09× 14.6× 5.1% 7.4% 0.00 7.2% 14.9% −26.3% Linc 500 18.5× 1.95× 8.1× 10.5% 15.2% 0.09 11.0% – −26.3% Indo-National 218 – 0.72× – -8.6% -7.0% 0.23 -4.0% -3.2% −29.8% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 8 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 90% of the group's ₹9,795 Cr of annual revenue, against 95% of its market value. Jyothy Labs sells the most (30%).",
+     "text": "DOMS leads listed stationery; Jyothy Labs competes with HUL in home care; Eveready leads batteries. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Jyothy Labs 2,944 30.1% 333 11.3% 17.9% 9.3% DOMS Industries 2,326 23.8% 230 9.9% 18.3% – Eveready Industries India 1,455 14.9% 172 11.8% 28.7% 3.1% Flair Writing Industries 1,250 12.8% 140 11.2% 15.8% – Kokuyo Camlin 806 8.2% 25 3.1% 7.4% 14.9% Linc 543 5.5% 33 6.0% 15.2% – Indo-National 452 4.6% −26 -5.8% -7.0% -3.2% Navneet Education 17 0.2% 4 20.5% 17.5% -54.0% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 8 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "3 of 7 companies with a figure hold more cash than debt; median debt is 0.06× equity. Most stretched: Eveready Industries India, with net debt 1.1× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE DOMS Industries 0.16× 0.1× 18.3% 15.3% Jyothy Labs 0.00× Net cash 17.9% 13.6% Navneet Education 0.02× Net cash 17.5% 14.3% Flair Writing Industries 0.03× 0.1× 15.8% 12.2% Eveready Industries India 0.23× 1.1× 28.7% 32.2% Kokuyo Camlin 0.00× 0.3× 7.4% 5.1% Linc 0.09× Net cash 15.2% 10.5% Indo-National 0.23× – -7.0% -8.6% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 8 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Jyothy's volumes rose 8.1% while profit fell 88%: costs and pricing drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Input costs Margins WPI 12.29% Volumes Sales +8.1% at Jyothy Schools Stationery Seasonal"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Jyothy Labs' profit fell 88%.",
+     "text": "Company What management said When Jyothy Labs Revenue +3.3% to ₹760 Cr; profit −88% to ₹10.6 Cr; ex Pril and Fa revenue +12.4%, volumes +8.1%. Results, 4 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 18.5×, median P/B 2.15×, median EV/EBITDA 10.3×. Lowest P/B: Indo-National (0.72×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield DOMS Industries 69.5× 10.63× 37.3× 0.16% Jyothy Labs 36.5× 4.97× 20.8× 1.72% Navneet Education 8.4× 1.20× 5.4× 2.56% Flair Writing Industries 18.0× 2.21× 10.3× 0.63% Eveready Industries India 10.5× 3.38× 8.9× 0.82% Kokuyo Camlin 41.0× 2.09× 14.6× 0.45% Linc 18.5× 1.95× 8.1× 1.79% Indo-National – 0.72× – 1.29% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 7.7% (+0.04 pts in a year) and domestic institutions 16.9% (+2.50 pts); promoters hold 63.3%.",
+     "text": "Over the year, foreign investors added most at Jyothy Labs (+2.36 pts); cut most at DOMS Industries (−1.19 pts); domestic institutions added most at DOMS Industries (+8.60 pts). Company Promoter Change Foreign Change Domestic Change DOMS Industries 63.38% −7.00 pts 7.31% −1.19 pts 26.31% +8.60 pts Jyothy Labs 62.89% 0.00 pts 14.48% +2.36 pts 9.86% −6.22 pts Navneet Education 63.29% −0.06 pts 3.16% −0.47 pts 13.50% +0.65 pts Flair Writing Industries 78.59% 0.00 pts 0.88% +0.44 pts 10.40% −0.18 pts Eveready Industries India 43.60% +0.40 pts 5.40% +0.19 pts 2.85% +0.15 pts Kokuyo Camlin 74.99% 0.00 pts 0.06% −0.03 pts 0.00% 0.00 pts Linc 61.21% +0.19 pts 0.79% −0.13 pts 0.00% 0.00 pts Indo-National 65.35% 0.00 pts 0.00% 0.00 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 95% of the group's ₹30,160 Cr; DOMS Industries alone holds 46%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year DOMS Industries 13,986 46.4% ₹2,326 Cr Jyothy Labs 7,445 24.7% ₹2,944 Cr Navneet Education 2,594 8.6% ₹17 Cr Flair Writing Industries 2,502 8.3% ₹1,250 Cr Eveready Industries India 2,243 7.4% ₹1,455 Cr Kokuyo Camlin 673 2.2% ₹806 Cr Linc 500 1.7% ₹543 Cr Indo-National 218 0.7% ₹452 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 8 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −9.8%; over a year −22.1%, against −15.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high DOMS Industries +13.7% +8.2% −9.4% −14.8% Jyothy Labs +1.5% +5.1% −27.2% −29.9% Navneet Education −11.6% −10.5% −17.9% −29.4% Flair Writing Industries −4.7% +0.4% −15.6% −31.2% Eveready Industries India +1.4% −9.7% −1.7% −18.6% Kokuyo Camlin −7.0% −14.7% −26.3% −32.1% Linc −3.6% −12.8% −26.3% −32.5% Indo-National −9.8% −10.0% −29.8% −38.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 8 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "DOMS Industries ₹13,986 Cr Pencils and stationery Jul–Sep 2026: revenue ₹668 Cr ( +17.6% ), operating profit ₹83 Cr ( −16.9% ), net profit ₹37 Cr ( −36.2% ). P/E 69.5×, ROE 15.3%, debt/equity 0.16, 1 year −9.4% . Open the company report Jyothy Labs ₹7,445 Cr Ujala, Henko, Pril (Jyothy Labs) Jul–Sep 2026: revenue ₹760 Cr ( +3.3% ), operating profit ₹19 Cr (–), net profit ₹11 Cr ( −87.9% ). P/E 36.5×, ROE 13.6%, debt/equity 0.00, 1 year −27.2% . Open the company report Navneet Education ₹2,594 Cr Books and stationery (Navneet) Jul–Sep 2026: revenue ₹324 Cr ( +31.2% ), operating profit ₹11 Cr (–), net profit ₹−4 Cr. P/E 8.4×, ROE 14.3%, debt/equity 0.02, 1 year −17.9% . Open the company report Flair Writing Industries ₹2,502 Cr Pens Jul–Sep 2026: revenue ₹319 Cr ( +10.6% ), operating profit ₹53 Cr (–), net profit ₹29 Cr ( −0.3% ). P/E 18.0×, ROE 12.2%, debt/equity 0.03, 1 year −15.6% . Open the company report Eveready Industries India ₹2,243 Cr Batteries and torches Jul–Sep 2026: revenue ₹428 Cr ( +10.7% ), operating profit ₹50 Cr (–), net profit ₹32 Cr. P/E 10.5×, ROE 32.2%, debt/equity 0.23, 1 year −1.7% . Open the company report Kokuyo Camlin ₹673 Cr Camlin stationery Jul–Sep 2026: revenue ₹186 Cr ( +6.5% ), operating profit ₹9 Cr (–), net profit ₹3 Cr ( −67.3% ). P/E 41.0×, ROE 5.1%, debt/equity 0.00, 1 year −26.3% . Open the company report Linc ₹500 Cr Pens Jul–Sep 2026: revenue ₹154 Cr ( +10.8% ), operating profit ₹11 Cr (–), net profit ₹4 Cr ( −50.5% ). P/E 18.5×, ROE 10.5%, debt/equity 0.09, 1 year −26.3% . Open the company report Indo-National ₹218 Cr Batteries Jul–Sep 2026: revenue ₹128 Cr ( +6.9% ), operating profit ₹5 Cr (–), net profit ₹0 Cr ( −64.5% ). P/E –, ROE -8.6%, debt/equity 0.23, 1 year −29.8% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Jyothy Labs' profit fell 88% on input costs; costs and competition are the main risks.",
+     "text": "Risk Most exposed Why Input costs Companies here Margins Competition Companies here Prices Demand Companies here Volumes"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Margins depend on price rises catching up with costs.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Stationery School demand Costs Margins Home care Volumes Costs Gross margin Batteries Demand Imports Margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Why did Jyothy Labs' profit fall 88%? Commodity costs rose faster than prices; revenue rose 3.3%. Who makes stationery? DOMS, Flair, Navneet and Kokuyo Camlin."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "stationers Small shops selling school and office supplies; the main channel for pencils and pens."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 8 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources Jyothy Labs results, 4 Nov 2026 MoSPI, IIP FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
