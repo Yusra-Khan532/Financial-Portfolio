@@ -709,7 +709,10 @@ def _meth(f, reg, c, w, owed: Dict[str, Tuple[str, str]]) -> Tuple[List[Block], 
     lt = a.get("listed_twice") or {}
     if isinstance(lt, dict) and lt:
         p.append("<p><b>Listed twice.</b> " + "; ".join(f"{esc(k)} is the same company as {esc(v)} and is counted once" for k, v in lt.items()) + ".</p>")
-    p.append("<p><b>Sources.</b></p><ul>" + "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' for t, u in SOURCES) + "</ul>")
+    # every linked source carries a date (task #872's audit check, #1945): the day the fact builder read these pages, the fact file's own day
+    read = reg.day or "the fact file's day"
+    p.append("<p><b>Sources.</b></p><ul>" + "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a> (page read {esc(read)})</li>'
+                                                    for t, u in SOURCES) + "</ul>")
     if owed:
         p.append("<h4>Not covered here, and why</h4><ul>" + "".join(f"<li><b>{esc(t)}</b> {esc(why)}</li>" for t, why in owed.values()) + "</ul>")
     p.append(f"<p>{esc(DISCLAIMER)}</p>")
