@@ -163,7 +163,9 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
             return None
         label = (defs.get(k) or {}).get("name") or cells[0].get("label") or k
         newest = cells[0]
-        quote = " ".join(str(newest.get("quote") or "").replace('"', "'").split())
+        # A13's #1975: quoteHasLabel is false for a bare row of numbers (which figure is which quarter is not in it): then the document and
+        # page stand alone. A cell without the field (before #1975) keeps its quote.
+        quote = "" if newest.get("quoteHasLabel") is False else " ".join(str(newest.get("quote") or "").replace('"', "'").split())
         lines.append(f"- {label}, {newest['quarter']}: {newest['valueText']} [{cite(newest)}" + (f': "{quote}"' if quote and len(quote) <= 200 else "") + "]")
         for c in cells[1:MOST]:
             lines.append(f"- {label}, {c['quarter']}: {c['valueText']} [{cite(c)}]")
@@ -195,3 +197,70 @@ async def kpi_card(conn: Any, question: str, names: List[Tuple[str, str, bool]],
         return None
     block = await KS.company_table(conn, sym, today)
     return card(block, asked)
+
+
+# ------------------------------------------------------------------------------------------------ a KPI never ranked across companies
+# The coordinator, 21 Dec 2026 (with A13's registry flag Kpi.comparable, API comparableAcrossCompanies): NIM, PCR and credit cost are printed by
+# each company on its own base, so FinLit never ranks or compares them across companies. A question asking for such a ranking or comparison
+# ("Which bank has the highest NIM?", "Compare HDFC Bank and ICICI Bank PCR") gets a short card saying why, in the registry's own words; a
+# question about one company's figure still gets that company's card above.
+RANK = re.compile(r"\b(?:highest|lowest|best|worst|top|bottom|rank|ranks|ranked|ranking|rankings|most|least|largest|smallest|biggest|"
+                  r"strongest|weakest|leaders?|laggards?|compare[sd]?|comparing|comparison|vs|versus|better|worse|peers?|across (?:banks|"
+                  r"companies|lenders|nbfcs)|among (?:banks|companies|lenders|nbfcs)|which (?:banks?|compan(?:y|ies)|lenders?|nbfcs?|one))\b")
+
+
+def not_comparable(question: str) -> List[Tuple[str, List[Any]]]:
+    """The KPIs a question names that the registry marks not comparable across companies, each with its registry entries (one per industry
+    that has it), in the order asked. Pure: tested."""
+    from ..kpireg import registry as R
+    q = f" {norm(question)} "
+    out: Dict[str, List[Any]] = {}
+    at: Dict[str, int] = {}
+    for ind in R.INDUSTRIES:
+        for k in ind.kpis:
+            rx = _RX.get(k.id)
+            if getattr(k, "comparable", True) or rx is None:
+                continue
+            m = rx.search(q)
+            if m:
+                out.setdefault(k.id, []).append((ind, k))
+                at.setdefault(k.id, m.start())
+    return [(i, out[i]) for i in sorted(out, key=lambda x: at[x])]
+
+
+# With one company named, only words that bring in other companies make it a comparison ("HDFC Bank's NIM compared with last year" is its own past).
+CROSS = re.compile(r"\b(?:peers?|rivals?|competitors?|others?|other (?:banks|companies|lenders|nbfcs)|industry|sector|across|among|rank|ranks|"
+                   r"ranked|ranking|highest|lowest|best|worst|top|bottom)\b")
+
+
+def asks_ranking(question: str, companies: int = 0) -> bool:
+    """A ranking or comparison across companies: two companies named, one company with words that bring in others, or no company and a
+    ranking word. Pure: tested."""
+    q = norm(question)
+    if companies >= 2:
+        return True
+    if companies == 1:
+        return CROSS.search(q) is not None
+    return RANK.search(q) is not None
+
+
+def not_ranked_card(question: str, companies: int = 0) -> Optional[Dict[str, Any]]:
+    """The card saying why a KPI is not ranked across companies, or None (not a ranking, or every KPI asked is comparable). Pure: tested."""
+    if not question or len(question) > 200 or not asks_ranking(question, companies):
+        return None
+    asked = not_comparable(question)
+    if not asked:
+        return None
+    lines: List[str] = []
+    for _, entries in asked[:2]:
+        ind, k = entries[0]
+        who = " and ".join(sorted({e[0].name for e in entries}))
+        lines.append(f"{k.name} is not ranked or compared across companies on FinLit ({who}): each company prints it on its own base, so its "
+                     f"figure is read against the company's own past, never against another company's. [FinLit KPI registry: {k.name}]")
+        for e_ind, e_k in entries:
+            lines.append(f"- {e_ind.name}: {e_k.read} [FinLit KPI registry: {e_k.name}]")
+        lines.append(f"- What it measures: {k.definition} [FinLit KPI registry: {k.name}]")
+    lines.append("- One company's own figures, quarter by quarter with the document and page, come up when it is asked by name "
+                 f"(for example \"HDFC Bank {asked[0][1][0][1].name}\"). [FinLit KPI registry]")
+    return {"kind": "kpi_not_ranked", "text": "\n".join(lines), "pages": [], "sources": ["search_documents"], "shared": False,
+            "subject": {"kind": "general", "id": "kpi-not-ranked"}}

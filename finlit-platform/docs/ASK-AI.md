@@ -1347,6 +1347,15 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   definition. The KPI words are matched only against the company's own industry ("volumes" is tonnes for a cement company, vehicles for an
   automaker) and never inside the company's name. A KPI with no filed value gives no card (never 0, never filled by FinLit); the ladder goes
   on. Not kept in the shared card cache (the figures move each quarter). Tested in `tests/test_kpi_cards_868.py`.
+- **A KPI never ranked across companies** (21 Dec 2026, the coordinator, with the registry's `Kpi.comparable`, API
+  `comparableAcrossCompanies`, A13's #1962): NIM, PCR and credit cost are printed by each company on its own base, so FinLit never ranks or
+  compares them across companies. A ranking or comparison of such a KPI (no company named and a ranking word, "Which bank has the highest
+  NIM?"; two companies named, "Compare HDFC Bank and ICICI Bank PCR"; one company with words that bring in others, "HDFC Bank NIM vs peers")
+  gets a short card (kind `kpi_not_ranked`, `kpicards.not_ranked_card`) saying why, with the registry's own "how it is read" words for each
+  industry that has it and its definition; no company's figure is printed. One company against its own past ("HDFC Bank's NIM compared with
+  last year") is not a ranking.
+  The company card leaves out a quote the registry marks `quoteHasLabel: false` (a bare row of numbers, A13's #1975) and cites the document
+  and page alone.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
