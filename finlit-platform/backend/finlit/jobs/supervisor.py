@@ -69,6 +69,13 @@ NO_PROMISE_DUE_H = 48.0
 # 21 Dec 2026 (for #881; D16 and the coordinator): inside market hours (schedule.market_open: weekdays 09:15 to 15:30 IST) what members see live,
 # scores-live first of all, never waits on a long job with no promise. There an overdue job (above) still steps aside for a run-alone job, does not
 # take the run-alone turn itself and gives way to a late job, as before; it keeps its starved place, so it takes the next turn once that job has run.
+# 21 Dec 2026 (for #881, the coordinator, from the live /api/jobs/status): quotes (live prices, every minute with a visitor, every 15 minutes
+# for member alerts) did not run from the 09:15 open until past 10:50 IST. At 190 MB it is heavier than the container had free with no job
+# running (168 MB), so it runs alone, and every starved job (own-embed, the world jobs, ath, scores-live) took the run-alone turn before it,
+# one after another; a deploy's move at 10:00 cut its one attempt. Inside market hours (schedule.market_open) a live-price job (interval_market
+# with a slower interval_idle_min: quotes) whose last success is older than that slower interval goes first, before the claim and the starved
+# jobs, and a resumable long job with no promise steps aside for it as for any run-alone job. Once it has run it takes its place by the old
+# rules again, so the other jobs keep their turns between its runs; outside market hours nothing changes.
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -134,6 +141,7 @@ class Plan:
     between: List[str] = field(default_factory=list)   # light jobs let in while `alone` waits for memory (Supervisor._between_ok)
     starved: List[str] = field(default_factory=list)   # due jobs past their own rhythm plus STARVE_GRACE_H, longest wait first (a fair turn)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
+    late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
 
 
 # The owner's written exception (21 Nov 2026): "Saturday night till Sunday morning the sector job is given priority; other jobs can be stopped at that
@@ -343,6 +351,16 @@ class Supervisor:
             if (most is None or need <= most) and not raised and not overdue:
                 self._alone_since.pop(job.name, None)
                 return f"waiting for memory: {int(avail)} MB free, needs about {need} MB"
+            # 21 Dec 2026 (for #881, the coordinator from the live table at 02:49 UTC): ai-h2h-check (light, 650 MB, a 192-hour promise, inside it)
+            # took the run-alone turn at 02:40 and every job waited for its whole run, twelve of them past their promise (the world jobs,
+            # filing-lines, offload-dispatch). A job inside its promise does not take the run-alone turn while a job past its promise is waiting
+            # for memory: that one goes first, and this one takes the turn once it has started. A starved job (the fair turn) and a raised one keep
+            # theirs, so the late jobs never hold a job back for ever; nothing is skipped, stopped or re-weighted.
+            late = None if job.name in plan.late_due or job.name in plan.starved or raised else self._late_waiting(plan)
+            if late:
+                self._alone_since.pop(job.name, None)
+                return (f"waiting: {late} is past its promise and needs the memory first (this job needs it to itself and is inside its promise; "
+                        f"it takes that turn once {late} has started)")
             # more than this container has had free with no job running: it can never fit beside another job, so it runs alone (never skipped)
             plan.alone = job.name
             busy = [r.job.name for r in self.running.values()] + [j.name for j in plan.start]
@@ -382,8 +400,14 @@ class Supervisor:
     @classmethod
     def starved_h(cls, job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
         """Hours a due job has waited since it last ran (its last attempt or success; since it was first seen, when it never ran), when that is more than its own rhythm
-        plus STARVE_GRACE_H; None when it is not starved. The caller only asks this of due jobs. Pure: tested."""
+        plus STARVE_GRACE_H; None when it is not starved, or has completed and is still inside its promise. The caller only asks this of due jobs. Pure: tested."""
         if st is None:
+            return None
+        # 21 Dec 2026 (for #881): a job that has completed and is still inside its promise is not starved, however short its probe's gap.
+        # ai-h2h-check (probe every 30 minutes, a 192-hour promise) last ran 8 hours before its set changed, so it counted as starved the moment
+        # its work appeared and took the run-alone turn at 02:40 ahead of twelve jobs past their promise. A job that never completed, or is past
+        # its promise, or has none, is counted as before.
+        if st.last_success_at is not None and job.sla.kind != "none" and not sla_status(job, st, now).breached:
             return None
         ran = [t for t in (st.last_attempt_at, st.last_success_at) if t is not None]
         since = max(ran) if ran else st.first_seen_at
@@ -391,6 +415,18 @@ class Supervisor:
             return None
         waited = (now - since).total_seconds() / 3600
         return waited if waited > cls.period_min(job) / 60 + STARVE_GRACE_H else None
+
+    @staticmethod
+    def market_stale_min(job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
+        """Minutes since a live-price job (interval_market with an interval_idle_min: quotes) last succeeded, inside market hours, when that is more
+        than its interval_idle_min (no success at all counts as stale); None otherwise, and always None outside market hours. Pure: tested."""
+        if not (job.interval_market and job.interval_idle_min) or not market_open(now):
+            return None
+        since = st.last_success_at if st is not None else None
+        if since is None:
+            return float("inf")
+        waited = (now - since).total_seconds() / 60
+        return waited if waited > job.interval_idle_min else None
 
     @staticmethod
     def no_promise_overdue(job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
@@ -476,6 +512,14 @@ class Supervisor:
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) for r in live):
             return []
         return live
+
+    @staticmethod
+    def _late_waiting(plan: Plan) -> Optional[str]:
+        """The first job past its promise that is waiting for memory now (plan.late_due, in the order they were looked at), or None (#881)."""
+        for name, why in plan.blocked.items():
+            if name in plan.late_due and why.startswith("waiting for memory"):
+                return name
+        return None
 
     def _late_memory_wait(self, plan: Plan, now: datetime) -> Optional[str]:
         """The first job with a time promise, past it, that is waiting for memory now (None if there is none)."""
@@ -577,7 +621,15 @@ class Supervisor:
             if w is not None and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites):
                 starved[n] = max(starved.get(n, 0.0), w)
         plan.starved = sorted(starved, key=lambda n: -starved[n])
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+        # #881: the due jobs past their promise (no-promise jobs are never "late"); a run-alone claim held by a job inside its promise, not starved,
+        # does not keep its turn over them: they are looked at first, and the claim goes back to the queue
+        plan.late_due = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and j.sla.kind != "none" and n in states
+                         and not yields_to_move(j) and sla_status(j, states[n], now).breached]
+        if claim and claim not in plan.late_due and claim not in starved and plan.late_due:
+            claim = None
+        # for #881: inside market hours a live-price job past its slower interval goes before the claim and the starved jobs (see the note at the top)
+        live = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self.market_stale_min(j, states.get(n), now) is not None}
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:

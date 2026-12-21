@@ -40,7 +40,7 @@ _THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
 CALLS = (r"\b(should|must|consider|time to|good time to|investors may|you may|you can)\s+(buy|sell|hold|accumulate|exit|book profits?)\b",
          r"\b(buy|sell|accumulate)\s+(the|this|these|on|at|now|more)\b", r"(^|[.!?]\s+)(buy|sell|accumulate|avoid)\b",
          r"\b(target price|price target|upside of|downside of)\b", r"\btarget of\s*₹", r"\b(set-?up|entry (point|level|price)|break-?out|stop-?loss)\b",
-         r"\b(hold|buy|sell) rating\b")
+         r"\b(hold|buy|sell) rating\b", r"\b(over-?valued|under-?valued|fairly valued|attractively valued)\b")
 JUDGE = re.compile(r"\b(cheap(?:er|est)?|expensive|attractive(?:ly)?|undervalued|overvalued|bargain|multibagger|top picks?|must[- ]own|"
                    r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?)\b", re.I)
 OTHER_SITES = re.compile(r"multibagg|screener\.in|tickertape|moneycontrol|trendlyne|valueresearch", re.I)
