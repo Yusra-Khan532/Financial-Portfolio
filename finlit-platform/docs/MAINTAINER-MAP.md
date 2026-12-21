@@ -265,6 +265,11 @@ Memory is the recurring fault (`docs/ops/MEMORY-AND-503.md`).
 | `platform-image.yml` | Builds the server image |
 | `seo-audit.yml` | `backend/scripts/seo_audit.py` against the live site every Monday and on demand: what Google and AI crawlers receive (heads, crawler text, logos, duplicates, soft 404s, moved pages, sitemap). Reports only; the stages it feeds are in `docs/search-growth/PROGRESS.md` "Pipeline" |
 
+**CI speed (21 Dec 2026, "we have to launch it soon, make it faster"):** every test still runs on every PR and on main; only how the work is split changes.
+- Measured before (Platform CI run 50740527760, 21 Dec): the 4 backend shards waited 2 to 25 min for a runner (the repository's free runner pool, about 20 jobs at once, is shared by every workflow of every open PR) and then ran 21.2 / 27.8 / 26.0 / 40.6 min of pytest (shards 1, 2, 0, 3), because files were dealt by name (every 4th sorted file), not by duration; a PR's checks took 50 to 77 min end to end.
+- Backend shards by measured duration: `backend/tests/ci_timings.json` holds each test file's seconds and `backend/scripts/ci_shards.py` packs the files greedily (longest first, into the shard with the least work); a new file counts as the median file, so it always runs in exactly one shard (`tests/test_ci_shards.py` guards that). Rerun one shard locally, from `backend/`: `python -m pytest -q $(python scripts/ci_shards.py list --shard N)`; `python scripts/ci_shards.py plan` prints the planned minutes per shard.
+- Refreshing the timings: each shard uploads `backend-timings-<N>` (per-file seconds, written when `PYTEST_FILE_TIMINGS` is set, see `tests/conftest.py`). When the shards drift apart, download the four from a green run on main, `python scripts/ci_shards.py merge timings-*.json`, and commit the file.
+
 Before a push: `bash scripts/preflight.sh`.
 
 **Live checks (public):**

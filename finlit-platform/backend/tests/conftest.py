@@ -120,3 +120,30 @@ def _fresh_preset_menu():
     api.forget_menu()
     yield
     api.forget_menu()
+
+
+# CI shard balance (scripts/ci_shards.py): with PYTEST_FILE_TIMINGS=<path>, the run writes the wall seconds each test file took (setup, call and
+# teardown of its tests, module fixtures included) to that JSON file. Platform CI uploads it per shard; `ci_shards.py merge` folds the files into
+# tests/ci_timings.json. Without the variable nothing is measured or written.
+_FILE_SECONDS: dict = {}
+_TEST_STARTED: dict = {}
+
+
+def pytest_runtest_logstart(nodeid, location):
+    if os.environ.get("PYTEST_FILE_TIMINGS"):
+        import time
+        _TEST_STARTED[nodeid] = time.monotonic()
+
+
+def pytest_runtest_logfinish(nodeid, location):
+    started = _TEST_STARTED.pop(nodeid, None)
+    if started is not None:
+        import time
+        path = nodeid.split("::", 1)[0]
+        _FILE_SECONDS[path] = _FILE_SECONDS.get(path, 0.0) + time.monotonic() - started
+
+
+def pytest_sessionfinish(session, exitstatus):
+    out = os.environ.get("PYTEST_FILE_TIMINGS")
+    if out:
+        Path(out).write_text(json.dumps({k: round(v, 2) for k, v in sorted(_FILE_SECONDS.items())}, indent=0) + "\n")
