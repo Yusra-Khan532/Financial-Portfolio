@@ -765,8 +765,8 @@ NO_FIGURE = ("business", "value_chain", "technology")       # aspects a descript
 def one_per_aspect(blocks: List[Block]) -> List[Block]:
     """UPGRADE-PLAN L3 (task #862 step c/f): one writer slot per aspect, so each aspect is written, checked, held and recorded on its own and a
     new aspect is a new slot, never a rewrite. Numbered siblings (drivers.1-4, risk.1-5) take one aspect each; any other slot that carried
-    several keeps its id, its fallback and the first aspect, and the rest become slots of their own right after it ('<section>.<aspect>'), the
-    words shared out so the section's length stays the same."""
+    several keeps its id, its fallback and the first aspect, and the rest become slots of their own right after it ('<section>.<aspect>'): the
+    least words shared out, so the section's floor stays the same, and each slot's most the old slot's most, so a section can only grow."""
     out: List[Block] = []
     numbered = [b.slot for b in blocks if b.slot and re.fullmatch(r"[a-z]+\.\d+", b.slot.id)]
     for b in blocks:
@@ -781,7 +781,9 @@ def one_per_aspect(blocks: List[Block]) -> List[Block]:
             continue
         first, rest = sl.aspects[0], sl.aspects[1:]
         n = len(sl.aspects)
-        lo, hi = max(40, sl.words[0] // n), max(60, sl.words[1] // n)
+        # the least is shared out (the section's floor stays the same); the most is NOT divided: each aspect may run to the old slot's most, so
+        # splitting only ever adds room (the owner, 21 Dec 2026: 5,000 words is a floor, never a cap; depth from more real facts, never padding)
+        lo, hi = max(40, sl.words[0] // n), sl.words[1]
         sec = sl.id.split(".")[0]
         t0, w0 = _aspect_spec(first)
         sl.aspects, sl.words = (first,), (lo, hi)

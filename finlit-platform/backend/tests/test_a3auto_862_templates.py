@@ -351,6 +351,9 @@ def test_every_writer_slot_is_the_place_for_one_aspect_at_most(doc_id):
     d = {s.id: s.aspects for s in slots}
     assert d["drivers.1"] == ("cycles",) and d["drivers.4"] == ("technology",) and d["risk.3"] == ("esg",)
     assert d["demand.read"] == ("end_markets",) and d["demand.trade"] == ("trade",) and d["demand.read"] != d["demand.capacity"]
+    w = {s.id: s.words for s in slots}
+    # 5,000 words is a floor, never a cap (the owner, 21 Dec 2026): a split slot keeps the old slot's most, so splitting never lowers a ceiling
+    assert w["demand.read"][1] == w["demand.trade"][1] == w["demand.capacity"][1] == 450 and w["demand.trade"][0] < 300
 
 
 @pytest.mark.parametrize("doc_id", PILOT)

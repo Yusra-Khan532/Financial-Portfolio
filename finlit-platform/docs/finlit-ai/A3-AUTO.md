@@ -254,7 +254,8 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   filed yet).
 - **One handle per aspect (UPGRADE-PLAN L3, step c/f; 21 Dec 2026).** Every writer slot is the place for one aspect at most
   (`sections.one_per_aspect`): the numbered drivers and risks take one aspect each, and a slot that carried several keeps its id, fallback
-  and first aspect while the rest become slots of their own (`<section>.<aspect>`), the words shared out so each section keeps its length.
+  and first aspect while the rest become slots of their own (`<section>.<aspect>`), the least words shared out so each section keeps its floor, while each slot keeps the old slot's most, so a section can only grow (5,000
+  words is a floor, never a cap).
   When the report is assembled, a slot that passed covers its aspect with its own text's evidence (its first sentence with a figure); a held
   or unwritten slot owes it, with the reason, named word for word in the method's list. A new aspect is therefore a new slot, never a
   rewrite. Measured on all 205 fact files in the tree: the aspect check's errors went from 3,107 (every writer aspect unaccounted) to 0,
