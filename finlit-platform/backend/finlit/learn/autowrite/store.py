@@ -21,7 +21,7 @@ import re
 from typing import Any, Dict, List, Optional
 
 from ... import jsonx
-from .. import tree
+from .. import pack, tree
 from . import audit as audit_mod
 from . import brief, handles, queue, sections
 
@@ -39,6 +39,19 @@ def _sha(obj: Any) -> str:
     return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+QUICK_MINUTES = (8, 12)          # task #890: every deep report's Quick view reads in about ten minutes (tests/test_report_quickview_890.py)
+
+
+def quick_minutes(doc_id: str, report: Dict[str, Any]) -> int:
+    """The minutes the report's Quick view reads in, as the page builds it (learn/quickview.compose over the Full report, with the Quick view's
+    live blocks) and counts it (api.reading)."""
+    from .. import api as learn_api, quickview          # here, not at the top: learn.api imports the loader, which imports this module
+    live = set(quickview.LIVE_FIRST) | set(quickview.LIVE_AFTER) | set(quickview.LIVE_LAST)
+    full = [dict(s, live=None) for s in report.get("sections") or []]
+    quick = [dict(s, live=("x" if s["key"] in live else None)) for s in (pack.doc(doc_id, "quick") or {}).get("sections") or []]
+    return learn_api.reading(quickview.compose(full, quick, "/x?view=full"))["minutes"]
+
+
 def build(doc_id: str, facts: Dict[str, Any], prose: Dict[str, str]) -> Dict[str, Any]:
     """The report from a fact file and the writer's prose, checked: {"report", "held", "errors", "warns", "stats", "status"}. Pure (no database)."""
     node = tree.by_id().get(doc_id) or {}
@@ -51,7 +64,10 @@ def build(doc_id: str, facts: Dict[str, Any], prose: Dict[str, str]) -> Dict[str
     key = next((s for s in report["sections"] if s["key"] == "key"), None)
     report["sub"] = html.unescape(re.sub(r"<[^>]+>", "", key["lead"])) if key and key.get("lead") else ""
     errors, warns, stats = audit_mod.run_doc(report, facts)
-    stats.update(slots=len(rep.slots()), held=len(held))
+    qmin = quick_minutes(doc_id, report)
+    if not QUICK_MINUTES[0] <= qmin <= QUICK_MINUTES[1]:
+        held["quickview"] = [f"the Quick view reads in {qmin} minutes, not {QUICK_MINUTES[0]} to {QUICK_MINUTES[1]}"]
+    stats.update(slots=len(rep.slots()), held=len(held), quick_minutes=qmin)
     return {"report": report, "held": held, "errors": errors, "warns": warns, "stats": stats,
             "status": "written" if not held and not errors else "held"}
 

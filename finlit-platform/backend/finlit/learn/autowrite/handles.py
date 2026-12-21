@@ -121,6 +121,37 @@ class Handle:
         return html.escape(self.text)
 
 
+PARA_WORDS = 70                                         # the longest written paragraph, in words (the Quick view's openings, task #890)
+
+
+def split_long(para: str, most: int = PARA_WORDS) -> List[str]:
+    """One paragraph as paragraphs of at most `most` words each, cut only at a sentence break (a handle's dots never end a sentence; a single
+    longer sentence stays whole)."""
+    if len(para.split()) <= most:
+        return [para]
+    found = list(HANDLE.finditer(para))
+    tmp, last = "", 0
+    for k, m in enumerate(found):
+        tmp += para[last:m.start()] + f"\x00{k}\x00"
+        last = m.end()
+    tmp += para[last:]
+    sents = [x for x in re.findall(r"(?:[^.!?]|[.!?](?=\d))+(?:[.!?]+(?!\d)|$)", tmp) if x.strip()] or [tmp]
+    out: List[str] = []
+    cur: List[str] = []
+    n = 0
+    for sent in sents:
+        w = len(sent.split())
+        if cur and n + w > most:
+            out.append(" ".join(cur))
+            cur, n = [], 0
+        cur.append(sent.strip())
+        n += w
+    if cur:
+        out.append(" ".join(cur))
+    back = lambda t: re.sub(r"\x00(\d+)\x00", lambda m: found[int(m.group(1))].group(0), t)   # noqa: E731
+    return [back(c) for c in out]
+
+
 @dataclass
 class Registry:
     facts: Dict[str, Any]
@@ -403,9 +434,13 @@ class Registry:
             out.append(s)
         return "".join(out).strip()
 
-    def render(self, prose: str) -> str:
-        """Prose (paragraphs split by a blank line) as HTML paragraphs."""
+    def render(self, prose: str, split: bool = True) -> str:
+        """Prose (paragraphs split by a blank line) as HTML paragraphs. A paragraph longer than PARA_WORDS is split again at its sentence
+        breaks (split=False keeps it whole, for a one-line answer): the Quick view shows each section's opening paragraphs only, so a long
+        opening paragraph would push it past its 8-12 minutes (task #890, tests/test_report_quickview_890.py)."""
         paras = [p.strip() for p in re.split(r"\n\s*\n", prose or "") if p.strip()]
+        if split:
+            paras = [c for p in paras for c in split_long(p)]
         return "".join(f"<p>{self.render_text(p)}</p>" for p in paras)
 
     def fill(self, hid: str, flt: Optional[str] = None) -> str:

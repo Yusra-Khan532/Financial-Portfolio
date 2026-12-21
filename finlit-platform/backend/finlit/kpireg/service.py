@@ -25,6 +25,7 @@ from fastapi.responses import Response
 
 from .. import jsonx
 from . import bank_results as BR
+from . import insurance_results as IR
 from . import registry as R
 
 log = logging.getLogger("finlit.kpireg")
@@ -154,6 +155,8 @@ def value_text(value: float, unit: str) -> str:
         return f"₹{_indian(v)}/t"
     if unit == "rs":
         return f"₹{_indian(v)}"
+    if unit == "x":
+        return f"{v:.2f}".rstrip("0").rstrip(".") + "x"
     return f"{v:g} {unit}".strip()
 
 
@@ -189,6 +192,13 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
             for end in qs:
                 total += 1
                 per_kpi[k.id]["cells"] += 1
+                if k.applies and c.get("basic_industry") not in k.applies:
+                    by_reason["not_applicable"] = by_reason.get("not_applicable", 0) + 1
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None,
+                                "status": "not_applicable", "reason": "not_applicable",
+                                "why": f"{k.name} is reported by {' and '.join(a.lower() + ' companies' for a in k.applies)}; "
+                                       f"{name} is {('a ' + c['basic_industry'].lower() + ' company') if c.get('basic_industry') else 'not one of them'}."})
+                    continue
                 v = chosen.get((sym, k.id, end))
                 if v is not None:
                     filled += 1
@@ -204,7 +214,7 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                      "filled": sum(1 for lst in cells.values() for x in lst if x["value"] is not None), "kpis": cells})
     return {"quarters": [{"quarter": quarter_label(e), "periodEnd": e.isoformat()} for e in qs], "companies": rows,
             "coverage": {"companies": len(companies), "kpis": len(ind.kpis), "quarters": len(qs), "cells": total, "filled": filled,
-                         "notFilled": total - filled, "byReason": dict(sorted(by_reason.items())),
+                         "notFilled": total - filled, "applicable": total - by_reason.get("not_applicable", 0), "byReason": dict(sorted(by_reason.items())),
                          "companiesWithAValue": sum(1 for r in rows if r["filled"]),
                          "byKpi": {k: {**v, "share": round(v["filled"] / v["cells"], 3) if v["cells"] else 0.0} for k, v in per_kpi.items()}}}
 
@@ -276,8 +286,12 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
 
 
 # ---------------------------------------------------------------------------------------------------- the job (rules, no model)
-async def _bank_symbols(conn: Any) -> List[str]:
-    return [r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE industry = $1", R.BANKS.levels[0][1])]
+# (NSE industry, reader id, reader): each rule reader reads the kept results filings of the companies NSE classifies in its industry
+READERS: Tuple[Tuple[str, str, Any], ...] = (("Banks", BR.READER, BR.read), ("Insurance", IR.READER, IR.read))
+
+
+async def _symbols(conn: Any, industry: str) -> List[str]:
+    return [r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE industry = $1", industry)]
 
 
 PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
@@ -286,25 +300,32 @@ PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link 
 
 async def has_work(store: Any) -> bool:
     async with store.pool.acquire() as conn:
-        syms = await _bank_symbols(conn)
-        if not syms:
-            return False
-        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, syms, BR.READER))   # nosec B608 - a constant fragment
+        for industry, reader, _ in READERS:
+            syms = await _symbols(conn, industry)
+            if syms and await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, syms, reader):   # nosec B608 - a constant fragment
+                return True
+    return False
 
 
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[str, Any]:
-    """Read the kept results filings of the banks not read yet by this reader version, newest first: their analytical ratios kept with
+    """Read the kept results filings of each rule reader's industry not read yet by that reader's version, newest first: their ratios kept with
     their page and line, every read recorded (with what was dropped and why). Database only; no network; no model."""
     started = time.monotonic()
-    res: Dict[str, Any] = {"status": "ok", "reader": BR.READER, "read": 0, "withValues": 0, "values": 0, "dropped": {}}
+    res: Dict[str, Any] = {"status": "ok", "readers": [r for _, r, _ in READERS], "read": 0, "withValues": 0, "values": 0, "dropped": {},
+                           "byIndustry": {}}
+    todo: List[Tuple[Any, str, Any]] = []
     async with store.pool.acquire() as conn:
-        syms = await _bank_symbols(conn)
-        if not syms:
-            res["status"] = "no banks classified"
-            return res
-        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608 - constant
-                                R.RESULTS, syms, BR.READER, limit)
-    for t in todo:
+        for industry, reader, fn in READERS:
+            syms = await _symbols(conn, industry)
+            if not syms:
+                res["byIndustry"][industry] = "no companies classified"
+                continue
+            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608 - constant
+                                    R.RESULTS, syms, reader, limit)
+            todo += [(t, reader, fn) for t in rows]
+            res["byIndustry"][industry] = len(rows)
+    todo.sort(key=lambda x: x[0]["filed"] or date.min, reverse=True)
+    for t, reader, fn in todo[:limit]:
         if time.monotonic() - started > max_minutes * 60:
             res["status"] = "partial (time)"
             break
@@ -313,7 +334,7 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
             if isinstance(pages, str):
                 pages = json.loads(pages)
             try:
-                vals, checks = BR.read(pages or [], t["filed"])
+                vals, checks = fn(pages or [], t["filed"])
                 status = "ok" if vals else "none"
             except Exception as exc:   # noqa: BLE001 - one bad file never stops the run; recorded
                 vals, checks, status = [], {"error": f"{type(exc).__name__}"}, "failed"
@@ -324,11 +345,11 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
                         "INSERT INTO kpi_rule_values (symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, reader) "
                         "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
                         t["symbol"], v["kpi"], v["period"], v["period_end"], v["value"], v["unit"], v["basis"], t["link"], R.RESULTS, t["filed"],
-                        v["page"], v["quote"], BR.READER)
+                        v["page"], v["quote"], reader)
                 await conn.execute(
                     "INSERT INTO kpi_rule_reads (link, symbol, reader, status, checks, made_at) VALUES ($1, $2, $3, $4, $5::jsonb, now()) "
                     "ON CONFLICT (link) DO UPDATE SET reader = $3, status = $4, checks = $5::jsonb, made_at = now()",
-                    t["link"], t["symbol"], BR.READER, status, json.dumps(checks))
+                    t["link"], t["symbol"], reader, status, json.dumps(checks))
         res["read"] += 1
         res["withValues"] += 1 if vals else 0
         res["values"] += len(vals)

@@ -97,4 +97,17 @@ ok "...and nothing is pending" "none" "$(pending)"
 # 7. the jobs container stopped (crashed, or stopped by hand) with the same code: started again
 rm -f "$T/running"; reset; bash "$D" jobs >/dev/null 2>&1
 ok "a stopped jobs container is started again" "up -d --no-deps --no-build --force-recreate jobs|gate release" "$(calls)"
+# 9. the commit each move went to is kept, and a commit marked [jobs-urgent] since then tells the gate (21 Dec 2026, for #881: moves at most every
+#    four hours unless urgent; deploy_gate.py decides)
+echo "go: no long job is running" > "$T/gate_answer"
+change backend/finlit/worker.py nine-a; reset; bash "$D" jobs >/dev/null 2>&1
+ok "a move records the commit it went to" "$(git -C "$SRC" rev-parse HEAD)" "$(cat "$FINLIT_HOME/state/jobs_commit" 2>/dev/null)"
+echo "wait: batching" > "$T/gate_answer"
+change backend/finlit/worker.py nine-b; reset; bash "$D" jobs >/dev/null 2>&1
+case "$(cat "$T/gate_args")" in *"--urgent"*) r=1 ;; *) r=0 ;; esac; ok "an ordinary commit: the gate is not told urgent" "0" "$r"
+echo nine-c > "$P/backend/finlit/worker.py"; git -C "$SRC" add -A; git -C "$SRC" -c user.name=t -c user.email=t@t commit -q -m "a job fix [jobs-urgent]"
+reset; bash "$D" jobs >/dev/null 2>&1
+case "$(cat "$T/gate_args")" in *"--urgent"*) r=0 ;; *) r=1 ;; esac; ok "a commit marked [jobs-urgent] since the last move: the gate is told" "0" "$r"
+rm -f "$FINLIT_HOME/state/jobs_commit"; reset; bash "$D" jobs >/dev/null 2>&1
+case "$(cat "$T/gate_args")" in *"--urgent"*) r=1 ;; *) r=0 ;; esac; ok "no recorded last move: never urgent (the safe side)" "0" "$r"
 exit $fail
