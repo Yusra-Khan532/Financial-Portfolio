@@ -50,6 +50,11 @@ FIGURE = re.compile(
     r"(?P<post>\s?(?:%|per\s?cent\b|percent\b|x\b|times\b|bps\b|basis points\b|lakh crore\b|lakh cr\b|l\s?cr\b|crore\b|cr\b|lakh\b|lac\b|"
     r"bn\b|billion\b|mn\b|million\b|tn\b|trillion\b|k\b))?", re.I)
 SOURCE_NUM = re.compile(r"(?<![\w.])-?(?:" + _NUM + r")(?:[eE][-+]?\d+)?")
+# a date or a clock time in a read ("2026-12-21", "2026-12-21T16:37:51.204+00:00", "15:59:02+05:30", "09:15"): never a figure's source. A read
+# stamps the time it was made, so without this an answer's "37.5%" was "found" in a stamp whose seconds read 37.5 (test_ask_figcheck_762 failed
+# about once in a few hundred runs, in whichever CI shard the clock fell that way). Each part is a fixed run of digits, so the text is read once.
+SOURCE_TIME = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?(?:Z|[+-]\d{2}:?\d{2})?(?!\d)"
+                         r"|(?<![\d.:])\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?(?![\d:])")
 YEAR = re.compile(r"(19|20)\d\d")
 DATE_AFTER = re.compile(r"^\s?(?:" + MONTHS + r")\b", re.I)
 DATE_BEFORE = re.compile(r"\b(?:" + MONTHS + r")\.?\s?$", re.I)   # a month, never "Margin" or "Market"
@@ -219,7 +224,7 @@ class Sources:
             txt = txt[: MAX_SOURCE_CHARS - seen]
             seen += len(txt)
             self.reads.append((name, args or {}))
-            for m in SOURCE_NUM.finditer(txt):
+            for m in SOURCE_NUM.finditer(SOURCE_TIME.sub(" ", txt)):
                 try:
                     v = abs(float(m.group(0).replace(",", "")))
                 except ValueError:
