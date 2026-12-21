@@ -190,6 +190,15 @@ def word_minimums(doc: Dict[str, Any], facts: Any = None) -> Tuple[int, Dict[str
     return THIN_MIN_WORDS, {k: round(v * f) for k, v in MIN_SECTION_WORDS.items()}
 
 
+QUICK_MINUTES = (8, 12)          # task #890: a deep report's Quick view reads in about ten minutes (tests/test_report_quickview_890.py)
+
+
+def quick_minutes(doc: Dict[str, Any], facts: Any = None) -> Tuple[int, int]:
+    """The Quick view's reading time a report must fall in: QUICK_MINUTES, or for a thin A3-extra doc (thin_extra, the same rule as the prose
+    minimums) any time up to its upper bound, since the whole report is short and is never padded to read longer."""
+    return (1, QUICK_MINUTES[1]) if thin_extra(doc, facts) else QUICK_MINUTES
+
+
 def depth(doc: Dict[str, Any], facts: Any = None) -> List[str]:
     out = []
     keys = [s["key"] for s in doc["sections"]]
