@@ -57,6 +57,7 @@ from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's ow
 from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
 from ..learn import tree as learn_tree
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
+from . import claims    # task #867: an answer never contradicts its own figures
 from . import notes     # task #866 (FinLit AI B7): never a working note or planning text as an answer
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import cards                # task #767 (plan B3): answer cards without a model
@@ -1024,6 +1025,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 result["text"] = cleaned
                 yield sse("replace", {"text": cleaned})
                 await ladder.count_cut(store.redis, cut_n, checking=checking)
+        if result["text"] and result["stop"] not in ("withdrawn", "withheld"):  # task #867: an answer never contradicts its own figures (ask/claims.py)
+            consistent, n_claims = claims.unchanged_claims(result["text"])
+            consistent, sum_note = claims.parts_and_total(consistent)
+            if n_claims or sum_note:
+                log.info("ask: %d 'unchanged' claim(s) beside two different amounts taken off; sum note: %s", n_claims, sum_note or "-")
+                result["text"] = consistent
+                yield sse("replace", {"text": consistent})
         # Global Desk Part 20 (D121): an answer that read the desk passes the desk's wording checker (profile "desk") or is withheld; one that
         # passes carries D5's fixed label "AI-assisted · not reviewed" (the done event's `label`).
         world_read = world_open and world_ai.used(result["tools"])

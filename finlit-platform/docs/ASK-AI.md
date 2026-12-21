@@ -1629,6 +1629,20 @@ the member's own kept questions, their subjects and the key lines of the answers
 match and shows the key line that matched under each question. This browser's own list is searched by its questions and by the conversations
 kept here (`lib/askChats`), answers included.
 
+## An answer never contradicts its own figures (task #867, the owner's check of 22 Dec 2026)
+
+Two mends with no model, on every answer after the working-note cut (`ask/claims.py`, called in `ask/api.py`; tests:
+`backend/tests/test_ask_claims_867.py`):
+
+- **"Unchanged" beside two different amounts** (TCS's dividend called "unchanged" beside ₹12 and ₹11). A line that calls a figure unchanged,
+  flat, steady, the same or held, and states two amounts of one unit that differ while close enough to be one measure at two dates (the larger at
+  most 1.5 times the smaller), loses the claim: "unchanged from ₹11" becomes "against ₹11", "unchanged at ₹12" becomes "at ₹12", "is the same as"
+  becomes "compares with", a bare "unchanged" is dropped. The figures stay as written. A truly unchanged figure (₹11 and ₹11) is left alone.
+- **Parts and a total that do not add up** (UltraTech's 210.1 mtpa and 46.1 mtpa beside management's 240 mt, never reconciled). When an answer
+  states three or more capacities in one unit (mtpa, million tonnes, MW, GW, GWh, tpa) and two add up to within 15% of a third but not to it (and
+  no two add up to a third exactly), one line goes above its "Sources:" line: "Note: 210.1 + 46.1 = 256.2 mtpa, which differs from the 240 mtpa
+  also given above." It states the arithmetic only, never a reason. B3's grader (#2069, #2070) measures the same faults across the answer bank.
+
 ## What an answer names as its source (task #867, points 2 and 4, 20 Dec 2026)
 
 The owner's member run of 20 Dec 2026 saw an answer name its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal name of the
