@@ -1,0 +1,193 @@
+{
+ "doc_id": "A-I-financial-services--capital-markets",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "kotak_amc",
+   "name": "Kotak Mahindra Asset Management Company Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Kotak Mahindra Bank Limited",
+   "what": "Manages the schemes of Kotak Mahindra Mutual Fund; a subsidiary of the listed Kotak Mahindra Bank.",
+   "aliases": [
+    "Kotak Mahindra AMC",
+    "Kotak Mahindra Mutual Fund",
+    "Kotak AMC"
+   ],
+   "site": null
+  },
+  {
+   "key": "dsp_amc",
+   "name": "DSP Asset Managers Private Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Manages the schemes of DSP Mutual Fund; privately held, not listed.",
+   "aliases": [
+    "DSP Asset Managers",
+    "DSP Mutual Fund",
+    "DSP AMC"
+   ],
+   "site": null
+  },
+  {
+   "key": "mirae_amc",
+   "name": "Mirae Asset Investment Managers (India) Private Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Mirae Asset Global Investments (Korea)",
+   "what": "Manages the schemes of Mirae Asset Mutual Fund; owned by the Korean Mirae Asset group.",
+   "aliases": [
+    "Mirae Asset Investment Managers",
+    "Mirae Asset Mutual Fund",
+    "Mirae Asset AMC"
+   ],
+   "site": null
+  },
+  {
+   "key": "edelweiss_amc",
+   "name": "Edelweiss Asset Management Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Edelweiss Financial Services Limited",
+   "what": "Manages the schemes of Edelweiss Mutual Fund; part of the listed Edelweiss Financial Services group.",
+   "aliases": [
+    "Edelweiss Asset Management",
+    "Edelweiss Mutual Fund",
+    "Edelweiss AMC"
+   ],
+   "site": null
+  },
+  {
+   "key": "ppfas_amc",
+   "name": "PPFAS Asset Management Private Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Manages the schemes of PPFAS Mutual Fund (the Parag Parikh funds); privately held, not listed.",
+   "aliases": [
+    "PPFAS Asset Management",
+    "PPFAS Mutual Fund",
+    "PPFAS AMC"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "kotak_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management, Jul–Sep 2026 (₹6,14,116 crore; schemes other than domestic funds of funds)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 61411571.36,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1",
+   "page": null,
+   "quote": "\"Mfname\":\"Kotak Mahindra Mutual Fund Total\",\"SchemeCat_Desc\":\"Total\",\"schemes\":[],\"totalAUM\":{\"ExcludingFundOfFundsDomesticButIncludingFundOfFundsOverseas\":61411571.36"
+  },
+  {
+   "company": "dsp_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management, Jul–Sep 2026 (₹2,44,022 crore; schemes other than domestic funds of funds)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 24402214.6,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1",
+   "page": null,
+   "quote": "\"Mfname\":\"DSP Mutual Fund Total\",\"SchemeCat_Desc\":\"Total\",\"schemes\":[],\"totalAUM\":{\"ExcludingFundOfFundsDomesticButIncludingFundOfFundsOverseas\":24402214.6"
+  },
+  {
+   "company": "mirae_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management, Jul–Sep 2026 (₹2,37,421 crore; schemes other than domestic funds of funds)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 23742084.61,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1",
+   "page": null,
+   "quote": "\"Mfname\":\"Mirae Asset Mutual Fund Total\",\"SchemeCat_Desc\":\"Total\",\"schemes\":[],\"totalAUM\":{\"ExcludingFundOfFundsDomesticButIncludingFundOfFundsOverseas\":23742084.61"
+  },
+  {
+   "company": "edelweiss_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management, Jul–Sep 2026 (₹1,77,099 crore; schemes other than domestic funds of funds)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 17709870.45,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1",
+   "page": null,
+   "quote": "\"Mfname\":\"Edelweiss Mutual Fund Total\",\"SchemeCat_Desc\":\"Total\",\"schemes\":[],\"totalAUM\":{\"ExcludingFundOfFundsDomesticButIncludingFundOfFundsOverseas\":17709870.45"
+  },
+  {
+   "company": "ppfas_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management, Jul–Sep 2026 (₹1,69,069 crore; schemes other than domestic funds of funds)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 16906904.7,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1",
+   "page": null,
+   "quote": "\"Mfname\":\"PPFAS Mutual Fund Total\",\"SchemeCat_Desc\":\"Total\",\"schemes\":[],\"totalAUM\":{\"ExcludingFundOfFundsDomesticButIncludingFundOfFundsOverseas\":16906904.7"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "net_aum",
+   "label": "Net assets under management of all mutual funds (excluding funds of funds), 31 Oct 2026 (₹83,38,858 crore)",
+   "period": "31 Oct 2026",
+   "value": 8338858.06,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/total-industry-aum",
+   "page": null,
+   "quote": "Mutual Fund (excluding FOF)\t2,015\t28,78,11,511\t15,68,132.38\t13,94,303.39\t1,73,828.98\t83,38,858.06\t85,17,504.7\t10\t0"
+  },
+  {
+   "measure": "folios",
+   "label": "Mutual fund folios (excluding funds of funds), 31 Oct 2026 (28.78 crore)",
+   "period": "31 Oct 2026",
+   "value": 287811511,
+   "unit": "folios",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/total-industry-aum",
+   "page": null,
+   "quote": "Mutual Fund (excluding FOF)\t2,015\t28,78,11,511\t15,68,132.38\t13,94,303.39\t1,73,828.98\t83,38,858.06\t85,17,504.7\t10\t0"
+  },
+  {
+   "measure": "schemes",
+   "label": "Mutual fund schemes (excluding funds of funds), 31 Oct 2026",
+   "period": "31 Oct 2026",
+   "value": 2015,
+   "unit": "schemes",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/total-industry-aum",
+   "page": null,
+   "quote": "Mutual Fund (excluding FOF)\t2,015\t28,78,11,511\t15,68,132.38\t13,94,303.39\t1,73,828.98\t83,38,858.06\t85,17,504.7\t10\t0"
+  }
+ ]
+}
