@@ -460,13 +460,13 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
     return blocks, ev
 
 
-TREND_KPIS = 5                   # the five-quarter tables: the KPIs every company must print (a regulator's format) first, at most five
+TREND_KPIS = 5                   # the five-quarter tables: KPIs with a filed figure, those every company must print (a regulator's format) first
 
 
 def _kpi_blocks(f: Dict[str, Any], w: str) -> Tuple[List[Block], Dict[str, str]]:
     """The Industry KPI registry's per-company tables (task #887, kpireg/report.py) when the fact file carries the registry's table: every
-    company of the group, one column a KPI for the newest quarter; then, for the KPIs the companies must print (the regulator's format) or else
-    the first ones, each KPI over five quarters. Each figure links to its filing's page; each blank is a dash that says why. Then the writer's
+    company of the group, one column a KPI for the newest quarter; then each KPI with at least one filed figure over five quarters (those the
+    companies must print by the regulator's format first). With nothing filed yet, the one table only (its dashes say why) and no writer slot. Each figure links to its filing's page; each blank is a dash that says why. Then the writer's
     reading of the table (k. handles, each figure linked to its filing). Nothing when the fact file has no registry table (the older list is
     used then)."""
     k = f.get("kpis") or {}
@@ -478,18 +478,24 @@ def _kpi_blocks(f: Dict[str, Any], w: str) -> Tuple[List[Block], Dict[str, str]]
     if not wide:
         return [], {}
     blocks = [Block(html=table(*wide, wide=True))]
+    cov = k.get("coverage") or {}
+    if not cov.get("filled"):
+        # nothing filed yet: the one table says why for each company (its dashes carry the reasons); no five-quarter tables of dashes, no
+        # writer slot, and the aspect is recorded as no data with the reason (sections._owed), never as covered
+        return blocks, {}
     reg = k.get("registry") or []
-    must = [x["id"] for x in reg if x.get("requiredByFormat")]
-    for kid in (must or [x["id"] for x in reg])[:TREND_KPIS]:
+    filed = {kid for t in k["table"] for kid, lst in (t.get("kpis") or {}).items() if any(x.get("value") is not None for x in lst)}
+    must = [x["id"] for x in reg if x.get("requiredByFormat") and x["id"] in filed]
+    rest = [x["id"] for x in reg if x["id"] in filed and x["id"] not in must]
+    for kid in (must + rest)[:TREND_KPIS]:          # a KPI with at least one filed figure, the regulator's format first
         t = kpi_report.trend_table(k, kid, names, order=order)
         if t:
             blocks.append(Block(html=table(*t, wide=True)))
-    cov = k.get("coverage") or {}
     blocks.append(Block(slot=Slot("bs.kpis", f"Read the {w}'s own measures in the tables above: what each KPI shows (its definition from the "
                                   "registry), where the companies stand on the newest quarter and how it moved over five quarters, naming the "
                                   "company for each figure. Say how many cells are filed and why the blanks are blank (not due, not printed, not "
                                   "read yet), never a blank as zero.", (80, 200), ("k.", "c."), aspects=("kpis",), fallback="")))
-    return blocks, {"kpis": f"{wide[0]} ({cov.get('filled', 0)} of {cov.get('cells', 0)} cells filed)"}
+    return blocks, {"kpis": wide[0]}                 # the audit finds the evidence in the section's text: the table's own caption
 
 
 def _drivers(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
@@ -749,6 +755,8 @@ def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted:
             continue
         if aid == "kpis":
             why = f"the companies' own operating figures from their filings: {re.sub(r'[(][^)]*[)]', '', k.get('status') or 'not in the fact file yet').strip()}."
+            if k.get("table"):
+                why += " The table of each company's KPIs in the balance sheets section gives each blank's reason."
         else:
             why = f"{spec['what']}: from {spec['source']}, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
         out[aid] = (spec["title"], why)

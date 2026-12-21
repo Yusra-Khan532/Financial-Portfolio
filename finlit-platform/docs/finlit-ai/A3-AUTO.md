@@ -151,7 +151,11 @@ fairly free. So the job can be done there to update the documents, deep reports.
   (`kpireg/report.wide_table` and `trend_table`): every company of the group, one column a KPI for the newest quarter, then each KPI the
   companies must print by the regulator's format (else the first ones), at most five, over five quarters. Each figure links to its filing on
   the exchange with its document, page and date; each blank is a dash that says why, never 0.00. This replaces the older list capped at 40
-  rows; a fact file without the table keeps the older list.
+  rows; a fact file without the table keeps the older list. Five-quarter tables are drawn only for KPIs with at least one filed figure; with
+  nothing filed yet, the one table gives each blank's reason, there is no writer slot, and the KPI aspect is recorded as no data with that
+  reason, never as covered. Checked on A13's refreshed fact files (#1961, 21 Dec 2026): Banks 10 of 2,050 cells filed and public sector banks
+  10 of 600 (six tables each, ten KPI figures linked to their filing page), private sector banks, Insurance and Life Insurance none yet (one
+  table each); all five build with 0 untraced figures, the KPI evidence found by the audit and the Quick view at 10 minutes.
 - **One block per aspect.** The KPI aspect is its own block with its own writer slot (`bs.kpis`, aspect `kpis`), so a new industry's KPIs
   arrive as rows of the same block, never a rewrite.
 - **KPI handles with their sources (L4, task #890).** Each filed KPI is a handle `k.<SYMBOL>.<kpi>`, written as the filing prints it, and every

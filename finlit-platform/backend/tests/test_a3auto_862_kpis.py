@@ -49,7 +49,9 @@ def test_the_registry_table_gives_every_bank_its_kpis_linked_to_the_filing_with_
     assert len(kpi_tables) == 1 + min(len(required), sections.TREND_KPIS)
     assert not [t for t in kpi_tables if "0.00" in re.sub(r"<[^>]+>", " ", t)]      # a blank is never zero
     assert 'title="' in bs and "–" in bs                                            # ICICIBANK has no filing kept: dashes that say why
-    assert rep.aspects["kpis"]["status"] == "covered" and "cells filed" in rep.aspects["kpis"]["evidence"]
+    assert rep.aspects["kpis"]["status"] == "covered" and rep.aspects["kpis"]["evidence"].startswith("Each company's own KPIs")
+    from finlit.learn.autowrite import store
+    assert not [e for e in store.build(BANKS, f, {})["errors"] if "kpis" in e]      # the audit finds the evidence in the section
     assert any(s.id == "bs.kpis" and "kpis" in s.aspects for s in rep.slots())
 
 
@@ -117,3 +119,22 @@ def test_the_bank_reports_quick_view_still_reads_in_eight_to_twelve_minutes_with
     prose = {s.id: " ".join(("word " * 14 + "end.").capitalize() for _ in range(max(s.words) // 15)) for s in rep.slots()}
     doc, _held = sections.assemble(rep, reg, prose, check=lambda *a: [])
     assert 8 <= store.quick_minutes(BANKS, doc) <= 12
+
+
+def test_with_nothing_filed_yet_one_table_says_why_and_the_aspect_is_no_data_not_covered():
+    """A13's refreshed fact files (21 Dec 2026): Banks 10 of 2,050 cells filed, private banks and insurance none yet, because the registry's
+    rules job has not run on the server. Six tables of dashes would say nothing; one table keeps each blank's reason."""
+    f = _facts()
+    for t in f["kpis"]["table"]:
+        for kid, lst in t["kpis"].items():
+            t["kpis"][kid] = [{"quarter": x["quarter"], "value": None, "reason": "not_read"} for x in lst]
+    f["kpis"]["companies"] = []
+    f["kpis"]["coverage"]["filled"] = 0
+    f["kpis"]["status"] = "no values read yet"
+    reg = handles.Registry(f)
+    rep = sections.skeleton(f, reg, doc_id=BANKS)
+    doc, _held = sections.assemble(rep, reg, {})
+    bs = _bs(doc)
+    assert bs.count("own KPIs") == 1 and "last five quarters" not in bs and "filing kept, not read yet" in bs
+    assert not any(s.id == "bs.kpis" for s in rep.slots()) and not [h for h in reg.handles if h.startswith("k.")]
+    assert rep.aspects["kpis"]["status"] == "no_data" and "no values read yet" in rep.aspects["kpis"]["reason"]
