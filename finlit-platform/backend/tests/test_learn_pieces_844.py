@@ -121,3 +121,27 @@ def test_a_deep_reports_risk_under_its_own_heading_is_its_own_piece_however_shor
     assert got[-3:] == ["Input costs", "The rupee", "Debt"], got
     other = dict(doc, sections=[dict(doc["sections"][0], key="policy")])                    # elsewhere a one-line part still joins its neighbour
     assert [p["heading"] for p in chunker.pieces(other, "d")][-2:] == ["Input costs", "The rupee"]   # "Debt" joined to the short part before it
+
+
+def test_a_deep_reports_headed_item_says_its_industry_and_section_as_a_row_does():
+    body = ("<p>" + "Risks for the industry, with the companies most exposed. " * 6 + "</p>"
+            "<h3>Input costs</h3><p>" + "Rubber and crude move margins at the makers with the thinnest margins. " * 8 + "</p>"
+            "<h3>The rupee</h3><p>Exporters gain.</p>")
+    doc = {"doc_id": "x", "title": "Tyres", "sections": [{"key": "risk", "title": "Risks", "access": "free", "lead": "", "body_html": body}]}
+    got = {p["heading"]: p["text"] for p in chunker.pieces(doc, "d")}
+    assert got["The rupee"].startswith("Tyres, Risks: The rupee.") and "Exporters gain." in got["The rupee"]
+    assert not got["Risks"].startswith("Tyres, Risks:")                                       # the section's intro is not an item
+
+
+def test_an_item_with_no_text_of_its_own_is_never_a_weekly_question(monkeypatch):
+    # B7's note: a heading followed only by a table of companies or nothing would give no answer cells, and answered() would read "gold"
+    from finlit.learn import content, tree
+    body = ("<p>Intro to the risks of the industry, written out at some length for the reader.</p>"
+            "<h3>Listed risk</h3><ul><li>Imports from China</li><li>Tata Steel most exposed</li></ul>"
+            "<h3>Empty risk</h3><table><tr><th>Company</th></tr><tr><td>X</td></tr></table>")
+    doc = {"doc_id": "zz", "title": "Steel", "sections": [{"key": "risk", "title": "Risks", "access": "free", "lead": "", "body_html": body}]}
+    monkeypatch.setattr(tree, "phase1", lambda: [{"doc_id": "zz"}])
+    monkeypatch.setattr(content, "stored", lambda doc_id, view: doc)
+    qs = evaluate.item_questions()
+    assert [q["q"] for q in qs] == ["What is the risk from listed risk for Steel, and who is most exposed?"]
+    assert qs[0]["cells"] == ["imports from china", "tata steel most exposed"]
