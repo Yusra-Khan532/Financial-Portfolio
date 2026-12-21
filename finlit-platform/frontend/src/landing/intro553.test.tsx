@@ -13,6 +13,7 @@ import { LAUNCH_BODY, LAUNCH_KEY, LAUNCH_MS, LAUNCH_OUT_MS, LaunchSoon } from ".
 import { INTRO_KEY, introPending, onLanding } from "./introState";
 import { LOCKUP_FINLIT, LOCKUP_VENTURES, LOCKUP_VIEWBOX } from "./lockupPaths";
 import { MARK_ARROW, MARK_BOTTOM, MARK_LEFT, MARK_RIGHT } from "../components/markPaths";
+import { lockupWidth } from "../components/brandLogo";
 
 const FE = process.cwd();
 const read = (p: string) => readFileSync(resolve(FE, p), "utf8");
@@ -26,11 +27,11 @@ function stubMedia() {
 function rect(el: Element, r: { left: number; top: number; width: number; height: number }) {
   el.getBoundingClientRect = () => ({ ...r, right: r.left + r.width, bottom: r.top + r.height, x: r.left, y: r.top, toJSON() {} }) as DOMRect;
 }
-/** The header as the new shared header draws it: a .flh-logo link with the lockup (125.5 x 38 at 24 px from the left, in a 65 px bar). */
+/** The header as the new shared header draws it: a .flh-logo link with the lockup (task #900: 129.5 x 38 at 24 px from the left, in a 65 px bar). */
 function newHeader() {
-  document.body.insertAdjacentHTML("afterbegin", '<header id="h"><a class="flh-logo" href="/"><svg viewBox="0 0 1212 367"></svg></a></header>');
+  document.body.insertAdjacentHTML("afterbegin", `<header id="h"><a class="flh-logo" href="/"><svg viewBox="${LOCKUP_VIEWBOX}"></svg></a></header>`);
   const svg = document.querySelector(".flh-logo svg")!;
-  rect(svg, { left: 24, top: 13.5, width: 125.5, height: 38 });
+  rect(svg, { left: 24, top: 13.5, width: lockupWidth(38), height: 38 });
   return svg as SVGElement;
 }
 /** Today's header (before the new one ships): header a.logo with the .lg-mark picture. */
@@ -98,14 +99,14 @@ describe("point 64: the opening animation", () => {
     expect(read("src/pages/Home.tsx")).toMatch(/<OpeningAnimation \/><LaunchSoon signedIn=\{signedIn\} \/>/);
   });
 
-  it("lands exactly on the header logo .flh-logo: its centre, scaled to its width (the lockup is 363 x 110 when it starts)", () => {
+  it("lands exactly on the header logo .flh-logo: its centre, scaled to its width (the lockup is 379.8 x 111.4 when it starts)", () => {
     const logo = newHeader();
     render(<OpeningAnimation />);
     const f = fly()!;
-    expect(f.style.getPropertyValue("--fli-x")).toBe("86.75px");                  // 24 + 125.5 / 2
+    expect(f.style.getPropertyValue("--fli-x")).toBe("88.75px");                  // 24 + 129.5 / 2
     expect(f.style.getPropertyValue("--fli-y")).toBe("32.5px");                   // 13.5 + 38 / 2
     const s = Number(f.style.getPropertyValue("--fli-s"));
-    expect(LOCKUP_W * s).toBeCloseTo(125.5, 1);
+    expect(LOCKUP_W * s).toBeCloseTo(lockupWidth(38), 1);
     expect(Math.abs(LOCKUP_H * s - 38)).toBeLessThan(0.5);
     expect(logo.style.visibility).toBe("hidden");                                  // the real logo waits under the flying one
     act(() => { vi.advanceTimersByTime(LOGO_BACK_MS); });
@@ -117,9 +118,9 @@ describe("point 64: the opening animation", () => {
     Object.defineProperty(window, "innerWidth", { value: 390, configurable: true });
     render(<OpeningAnimation />);
     expect(Number(fly()!.style.getPropertyValue("--fli-s0"))).toBeCloseTo((390 - 56) / LOCKUP_W, 4);
-    rect(logo, { left: 12, top: 12, width: 105.7, height: 32 });                  // the phone lockup, 32 px high
+    rect(logo, { left: 12, top: 12, width: lockupWidth(32), height: 32 });        // the phone lockup, 32 px high
     act(() => { window.dispatchEvent(new Event("resize")); });
-    expect(fly()!.style.getPropertyValue("--fli-x")).toBe(`${12 + 105.7 / 2}px`);
+    expect(fly()!.style.getPropertyValue("--fli-x")).toBe(`${12 + lockupWidth(32) / 2}px`);
     expect(fly()!.style.getPropertyValue("--fli-y")).toBe("28px");
     Object.defineProperty(window, "innerWidth", { value: 1024, configurable: true });
   });
@@ -131,7 +132,7 @@ describe("point 64: the opening animation", () => {
     expect(old.style.visibility).toBe("hidden");
     const logo = newHeader();                                                      // the header's logo is swapped for the lockup after mount
     act(() => { vi.advanceTimersByTime(3500); });
-    expect(fly()!.style.getPropertyValue("--fli-x")).toBe("86.75px");
+    expect(fly()!.style.getPropertyValue("--fli-x")).toBe("88.75px");
     expect(logo.style.visibility).toBe("hidden");
     expect(old.style.visibility).toBe("");                                         // never left hidden
     act(() => { vi.advanceTimersByTime(LOGO_BACK_MS - 3500); });
@@ -147,7 +148,7 @@ describe("point 64: the opening animation", () => {
     a.unmount(); sessionStorage.clear();
     newHeader();
     render(<OpeningAnimation />);
-    expect(fly()!.style.getPropertyValue("--fli-x")).toBe("86.75px");
+    expect(fly()!.style.getPropertyValue("--fli-x")).toBe("88.75px");
   });
 
   it("with reduced motion it is a short fade: no flying logo, over in 0.6 s, and the header logo is never hidden (it played the whole 4.7 s flight before)", () => {
