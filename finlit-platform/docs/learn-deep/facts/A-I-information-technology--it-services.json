@@ -29,9 +29,377 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-I-information-technology--it-services.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-I-information-technology--it-services",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "agshealth",
+    "name": "AGS Health Ltd",
+    "cin": "U72200TN2010PLC078062",
+    "basic_industry": "IT Enabled Services",
+    "ownership": [
+     "ipo_candidate",
+     "foreign_owned"
+    ],
+    "parent": "BCP Asia II Topco VIII Pte. Ltd. (its promoter, a Singapore company)",
+    "what": "A Chennai-based company that runs revenue cycle management (medical billing, coding and collections) for US hospitals, health systems and physician groups; it has filed for an initial public offering with SEBI.",
+    "aliases": [
+     "AGS Health"
+    ],
+    "site": "agshealth.com"
+   },
+   {
+    "key": "247india",
+    "name": "24/7 Customer Pvt Ltd",
+    "cin": null,
+    "basic_industry": "IT Enabled Services",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "[24]7.ai Inc., USA (wholly owned subsidiary)",
+    "what": "The Indian arm of the US customer-engagement company [24]7.ai, giving call, chat and email support to its parent's clients from Bengaluru, Hyderabad and Shillong.",
+    "aliases": [
+     "24/7 Customer",
+     "24/7 India"
+    ],
+    "site": null
+   },
+   {
+    "key": "ctrls",
+    "name": "CtrlS Datacenters Ltd",
+    "cin": null,
+    "basic_industry": "IT Enabled Services",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Hyderabad-founded data-centre company that provides co-location and managed infrastructure services to hyperscalers, banks, insurers, e-commerce, telecom and government clients from 17 operational data centres (ICRA, 6 May 2026).",
+    "aliases": [
+     "CtrlS"
+    ],
+    "site": null
+   },
+   {
+    "key": "sifyinfinit",
+    "name": "Sify Infinit Spaces Ltd",
+    "cin": null,
+    "basic_industry": "IT Enabled Services",
+    "ownership": [
+     "ipo_candidate",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Sify Technologies Ltd (its promoter, whose ADSs are listed on NASDAQ in the US)",
+    "what": "A Chennai-headquartered data-centre company whose revenue is colocation services (lease rentals, power and related services); it filed a draft red herring prospectus with SEBI in October 2025.",
+    "aliases": [
+     "Sify Infinit",
+     "SISL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "agshealth",
+    "measure": "revenue",
+    "label": "Revenue from operations (consolidated, restated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 20414.2,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+    "page": 6,
+    "quote": "Revenue from operations                                         20,414.20                  11,948.91                  9,889.66"
+   },
+   {
+    "company": "agshealth",
+    "measure": "revenue",
+    "label": "Revenue from operations (standalone, restated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 11948.91,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+    "page": 6,
+    "quote": "Revenue from operations                                         20,414.20                  11,948.91                  9,889.66"
+   },
+   {
+    "company": "agshealth",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 38.22,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+    "page": 8,
+    "quote": "EBITDA margin                                                  4         in %            38.22%     26.64%      21.54%  36.05% 35.34% 29.66%"
+   },
+   {
+    "company": "agshealth",
+    "measure": "net_profit",
+    "label": "Restated profit for the year (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2069.46,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+    "page": 6,
+    "quote": "Restated profit for the year                                      2,069.46                  1,429.31                  1,156.44"
+   },
+   {
+    "company": "agshealth",
+    "measure": "total_borrowings",
+    "label": "Total borrowings (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 42388.1,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+    "page": 6,
+    "quote": "Total borrowings                                                42,388.10                          -                         -"
+   },
+   {
+    "company": "agshealth",
+    "measure": "headcount",
+    "label": "Global workforce",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 15895,
+    "unit": "people",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+    "page": 8,
+    "quote": "Global workforce                                   2                   in numbers           15,895       14,199        12,413       15,895       14,778        12,647"
+   },
+   {
+    "company": "agshealth",
+    "measure": "attrition",
+    "label": "Employee voluntary attrition rate",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 23.27,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+    "page": 8,
+    "quote": "Employee voluntary attrition rate (%)             2                      in %             23.27%       23.98%        33.60%       23.28%       24.01%        33.51%"
+   },
+   {
+    "company": "247india",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 591.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+    "page": 3,
+    "quote": "24/7 India – Standalone FY2024 FY2025 Operating income 616.7 591.9"
+   },
+   {
+    "company": "247india",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 616.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+    "page": 3,
+    "quote": "24/7 India – Standalone FY2024 FY2025 Operating income 616.7 591.9"
+   },
+   {
+    "company": "247india",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 162.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+    "page": 3,
+    "quote": "PAT 183.8 162.7"
+   },
+   {
+    "company": "247india",
+    "measure": "op_margin",
+    "label": "Operating profit before depreciation, interest and tax over operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 20.0,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+    "page": 3,
+    "quote": "OPBDIT/OI 22.0% 20.0%"
+   },
+   {
+    "company": "ctrls",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1562,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142875",
+    "page": 4,
+    "quote": "Operating income                                                                                        1,339           1,562"
+   },
+   {
+    "company": "ctrls",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1339,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142875",
+    "page": 4,
+    "quote": "Operating income                                                                                        1,339           1,562"
+   },
+   {
+    "company": "ctrls",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 248,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142875",
+    "page": 4,
+    "quote": "PAT                                                                                                      248             248"
+   },
+   {
+    "company": "ctrls",
+    "measure": "op_margin",
+    "label": "OPBDITA / operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 49.6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142875",
+    "page": 4,
+    "quote": "OPBDITA/OI                                                                                              46.7%           49.6%"
+   },
+   {
+    "company": "ctrls",
+    "measure": "operational_capacity",
+    "label": "Operational data-centre capacity",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 150,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142875",
+    "page": 1,
+    "quote": "The company’s operational data centre (DC) capacity is expected to increase to 950-1,000 MW by FY2029 from 150 MW"
+   },
+   {
+    "company": "ctrls",
+    "measure": "data_centres",
+    "label": "Operational data centres (as of the rationale, 6 May 2026)",
+    "period": "FY27",
+    "period_end": "2026-05-06",
+    "value": 17,
+    "unit": "data centres",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142875",
+    "page": 4,
+    "quote": "operates 17 operational data centres across eight locations"
+   },
+   {
+    "company": "sifyinfinit",
+    "measure": "revenue",
+    "label": "Revenue from operations (consolidated, restated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 14283.65,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761628612556.pdf",
+    "page": 25,
+    "quote": "Revenue from operations                                            3,985.98                14,283.65                  11,141.70               10,213.40"
+   },
+   {
+    "company": "sifyinfinit",
+    "measure": "revenue",
+    "label": "Revenue from operations (consolidated, restated)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 10213.4,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761628612556.pdf",
+    "page": 25,
+    "quote": "Revenue from operations                                            3,985.98                14,283.65                  11,141.70               10,213.40"
+   },
+   {
+    "company": "sifyinfinit",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated, restated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1263.6,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761628612556.pdf",
+    "page": 25,
+    "quote": "Profit/(loss) after tax(2)                                           136.32                 1,263.60                     932.48                  966.86"
+   },
+   {
+    "company": "sifyinfinit",
+    "measure": "total_borrowings",
+    "label": "Total borrowings (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 23181.49,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761628612556.pdf",
+    "page": 25,
+    "quote": "Total borrowings(4)                                               21,703.22                  23,181.49                 19,882.60                 15,811.60"
+   },
+   {
+    "company": "sifyinfinit",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 44.4,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761628612556.pdf",
+    "page": 146,
+    "quote": "EBITDA Margin5           %                               44.33%                    44.40%                    41.76%                     40.40%"
+   },
+   {
+    "company": "sifyinfinit",
+    "measure": "built_capacity",
+    "label": "Total built IT power capacity",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 188.04,
+    "unit": "MW",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761628612556.pdf",
+    "page": 147,
+    "quote": "Total Built Capacity15    MW                           188.04                    188.04                   136.20                     92.63"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [
