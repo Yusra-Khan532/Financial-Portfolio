@@ -100,3 +100,15 @@ def test_the_fact_builder_weights_by_its_own_market_values_and_says_why_when_not
         raise OSError("offline")
     monkeypatch.setattr(facts, "get", refused)
     assert facts.ownership_of("https://x", "industry", "Banks", [], None)["status"].startswith("not available")
+
+
+def test_refresh_adds_the_ownership_block_alone(tmp_path, monkeypatch):
+    facts = _facts()
+    old = {"industry": "Banks", "as_of": "18 Dec 2026", "group": {"level": "industry", "value": "Banks"}, "companies": [{"symbol": "AAA", "market_cap": 1}],
+           "aggregate": {"pe": 1}}
+    p = tmp_path / "f.json"
+    p.write_text(json.dumps(old), encoding="utf-8")
+    monkeypatch.setattr(facts, "ownership_of", lambda base, level, name, cos, as_of: {"status": "ok", "level": level, "name": name, "asOf": as_of})
+    new = facts.refresh(p, "https://x", ["ownership"])
+    assert new["ownership"] == {"status": "ok", "level": "industry", "name": "Banks", "asOf": "18 Dec 2026"}
+    assert {k: v for k, v in new.items() if k not in ("ownership", "refreshed")} == old
