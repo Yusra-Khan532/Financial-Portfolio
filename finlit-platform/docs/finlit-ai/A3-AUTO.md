@@ -135,6 +135,11 @@ in no field still fails (`tests/test_a3auto_862_statements.py`). Existing files 
 every other figure, price and date. About 2 KB per company (measured on three); the builder runs on the writers' machines and the runner,
 never on the server.
 
+The pipeline's reports show them: the balance sheets section gains a table of each company's cash from operations, capital spending, free
+cash flow, capex over revenue and (not for a lender) cash conversion, and a table of receivable and inventory days, net debt and borrowings,
+each for its latest fiscal year, every figure the fact file's own (`sections._statement_blocks`). They cover the capex and working-capital
+aspects, the third and seventh most often missing in the first coverage run.
+
 ## When it runs: the Sunday pass (the owner, 20 Dec 2026, 12:40 UTC)
 "Server jobs can build for Sunday. On Sunday our market is closed, so other things are closed too. Not much use of the services, the server is
 fairly free. So the job can be done there to update the documents, deep reports."
