@@ -158,6 +158,23 @@ def _doc_hours_next(t: datetime) -> datetime:
 DOC_HOURS = TimeRule(_doc_hours, _doc_hours_next, "starts only off-peak: every night 21:30 to 08:30 IST, and all of Saturday and Sunday")
 
 
+# For #881 (21 Dec 2026, the coordinator from the live job table): ai-h2h-check (650 MB measured, so it runs alone) took the run-alone turn at 12:29
+# IST on a market day, with quotes, kpi-registry, company-docs and the FinEdge capture waiting behind it, though its set runs only in the quiet
+# hours (LIMIT_POLICY) and a daytime run ends in a second. It now starts only every night from 21:30 to 08:30 IST.
+def _quiet_nights(t: datetime) -> bool:
+    hm = (t.hour, t.minute)
+    return hm >= (21, 30) or hm < (8, 30)
+
+
+def _quiet_nights_next(t: datetime) -> datetime:
+    if _quiet_nights(t):
+        return t
+    return t.replace(hour=21, minute=30, second=0, microsecond=0)
+
+
+QUIET_NIGHTS = TimeRule(_quiet_nights, _quiet_nights_next, "starts only every night from 21:30 to 08:30 IST")
+
+
 # Task #773 (FinLit AI plan C0): the filing-feed check asks FinEdge and the data platform for the day's announcements every evening hour, from 16:00
 # (after the close) to 02:00 IST, and once from 08:00 to 09:00 (the night's late filings); never in market hours, never in the sector job's hours.
 def _feed_check_hours(t: datetime) -> bool:
@@ -701,11 +718,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "any job waiting for it; at once for a deploy, or for a waiting job that is late, near its promise or in its deadline hours; stops downloading at 85% disk (the disk ladder, after the 82% alert); resumable (progress: /api/jobs/doc-history)"),
         # task #566: FinLit AI's head-to-head set re-run by the server (finlit/ask/irisjob.py). Daily; it asks the model only when the set changed or
         # its last run is 7 days old, so most days it ends in a second
+        # for #881: QUIET_NIGHTS, so it is never due by day and never takes the run-alone turn in market hours
         Job("ai-h2h-check", ("run-h2h-check",), cls="light", priority=72, max_runtime_min=195, weight_mb=300, stall_min=15, windows=(W("NIGHT", 20),),
-            sla=Sla("hours", 192), catchup=True, max_attempts=3, probe="ai-h2h-check", min_gap_min=30,
+            time_rule=QUIET_NIGHTS, sla=Sla("hours", 192), catchup=True, max_attempts=3, probe="ai-h2h-check", min_gap_min=30,
             what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
                  "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old (then at any hour, 30 min after the last try, while no other check is asking); each prompt's "
-                 "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check"),
+                 "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check; starts only 21:30 to 08:30 IST"),
         # task #807 (FinLit AI A4): one document per listed company (finlit/company_docs.py), built by code from FinLit's public data, no model;
         # light, the night shift; resumable (the companies never built first, then the oldest)
         Job("company-docs", ("company-docs", "--max-minutes", "25", "--limit", "400"), cls="light", priority=74, max_runtime_min=35, weight_mb=300,
