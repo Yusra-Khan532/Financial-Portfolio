@@ -1,0 +1,18 @@
+{
+ "light": {
+  "meanAbsDiffPerChannel": 0.178,
+  "inkPixels": 1243054,
+  "stronglyDifferent": 8752,
+  "stronglyDifferentPct": 0.704,
+  "largestBlockPx": 7,
+  "inBlocksOf5OrMore": 814
+ },
+ "dark": {
+  "meanAbsDiffPerChannel": 0.168,
+  "inkPixels": 1242641,
+  "stronglyDifferent": 8337,
+  "stronglyDifferentPct": 0.671,
+  "largestBlockPx": 7,
+  "inBlocksOf5OrMore": 710
+ }
+}
