@@ -168,21 +168,21 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 162 | even | `A-B-consumer-services--leisure-services--restaurants` | Restaurants | sub | 16 | 85,677 |  |
 | 163 | odd | `A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries` | Depositories, Clearing Houses and Other Intermediaries | sub | 4 | 80,459 || deep |
 | 164 | even | `A-B-fast-moving-consumer-goods--food-products--dairy-products` | Dairy Products | sub | 17 | 79,107 |  |
-| 165 | odd | `A-B-capital-goods--industrial-products--abrasives-bearings` | Abrasives & Bearings | sub | 8 | 78,601 |  |
+| 165 | odd | `A-B-capital-goods--industrial-products--abrasives-bearings` | Abrasives & Bearings | sub | 8 | 78,601 | deep |
 | 166 | even | `A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories` | Telecom - Equipment & Accessories | sub | 17 | 74,276 |  |
-| 167 | odd | `A-I-telecommunication--telecom-equipment-accessories` | Telecom - Equipment & Accessories | industry | 17 | 74,276 |  |
+| 167 | odd | `A-I-telecommunication--telecom-equipment-accessories` | Telecom - Equipment & Accessories | industry | 17 | 74,276 | deep |
 | 168 | even | `A-B-financial-services--finance--other-financial-services` | Other Financial Services | sub | 133 | 68,753 |  |
-| 169 | odd | `A-B-capital-goods--industrial-products--castings-forgings` | Castings & Forgings | sub | 28 | 67,332 |  |
+| 169 | odd | `A-B-capital-goods--industrial-products--castings-forgings` | Castings & Forgings | sub | 28 | 67,332 | deep |
 | 170 | even | `A-B-chemicals--chemicals-petrochemicals--industrial-gases` | Industrial Gases | sub | 8 | 63,265 |  |
-| 171 | odd | `A-B-healthcare--pharmaceuticals-biotechnology--biotechnology` | Biotechnology | sub | 6 | 61,798 |  |
+| 171 | odd | `A-B-healthcare--pharmaceuticals-biotechnology--biotechnology` | Biotechnology | sub | 6 | 61,798 | deep |
 | 172 | even | `A-I-consumer-services--other-consumer-services` | Other Consumer Services | industry | 54 | 60,176 |  |
-| 173 | odd | `A-B-services--commercial-services-supplies--trading-distributors` | Trading & Distributors | sub | 212 | 59,488 |  |
+| 173 | odd | `A-B-services--commercial-services-supplies--trading-distributors` | Trading & Distributors | sub | 212 | 59,488 | deep |
 | 174 | even | `A-B-capital-goods--industrial-products--electrodes-refractories` | Electrodes & Refractories | sub | 15 | 58,674 |  |
-| 175 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products` | Other Agricultural Products | sub | 86 | 54,990 |  |
+| 175 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products` | Other Agricultural Products | sub | 86 | 54,990 | deep |
 | 176 | even | `A-I-healthcare--healthcare-equipment-supplies` | Healthcare Equipment & Supplies | industry | 28 | 54,943 |  |
-| 177 | odd | `A-B-financial-services--capital-markets--financial-products-distributor` | Financial Products Distributor | sub | 5 | 54,604 |  |
+| 177 | odd | `A-B-financial-services--capital-markets--financial-products-distributor` | Financial Products Distributor | sub | 5 | 54,604 | deep |
 | 178 | even | `A-B-healthcare--healthcare-equipment-supplies--medical-equipment-supplies` | Medical Equipment & Supplies | sub | 26 | 53,976 |  |
-| 179 | odd | `A-B-services--transport-services--shipping` | Shipping | sub | 14 | 52,548 |  |
+| 179 | odd | `A-B-services--transport-services--shipping` | Shipping | sub | 14 | 52,548 | deep |
 | 180 | even | `A-B-consumer-durables--consumer-durables--footwear` | Footwear | sub | 15 | 50,732 |  |
 | 181 | odd | `A-B-oil-gas-consumable-fuels--gas--trading-gas` | Trading - Gas | sub | 1 | 49,447 |  |
 | 182 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar` | Sugar | sub | 39 | 49,362 |  |
