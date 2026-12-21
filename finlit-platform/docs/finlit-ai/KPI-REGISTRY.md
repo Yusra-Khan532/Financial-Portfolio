@@ -46,7 +46,8 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | task #763 reader |
 | Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | task #763 reader |
 | Insurance | Insurance; Life Insurance, General Insurance | life: solvency, expense_ratio, persistency_13m, persistency_61m, conservation; general: solvency, expense_ratio, combined_ratio, net_retention, net_commission, ronw (each KPI says which insurer it is for; others show `not_applicable`) | rules (IRDAI's results format, `kpireg/insurance_results.py`) |
+| Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
 
-Next, one pull request each with its coverage measured: NBFC/HFC, Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
+Next, one pull request each with its coverage measured: Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
 Airlines, Hotels, Retail.

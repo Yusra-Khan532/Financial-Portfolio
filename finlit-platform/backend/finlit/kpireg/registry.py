@@ -33,6 +33,8 @@ class Kpi:
     sources: Tuple[str, ...] = ()  # the measure keys it is kept under: company_kpis.measure (task #763) and kpi_rule_values.kpi
     required: bool = False         # every company of the industry must print it (a regulator's format), so a blank is FinLit's, never the company's
     applies: Tuple[str, ...] = ()  # the NSE basic industries it applies to (empty: every company of the industry); others show "not applicable"
+    comparable: bool = True        # False: each company prints it on its own base (NIM, PCR, credit cost), so it is read against the company's own
+                                   # past and never ranked or compared across companies (the coordinator, 21 Dec; with data-even's #1954 bases)
 
 
 @dataclass(frozen=True)
@@ -67,7 +69,7 @@ BANKS = Industry(
             "bank states), annualised.", "%", (DECK, CALL),
             "What the bank earns on its loans and investments above what it pays on deposits and borrowings; each bank states its own base, so a "
             "bank is first read against its own past.",
-            "NIM is not in " + BANK_FORMAT + "; banks print it in the investor presentation, each on its own base.", sources=("nim",)),
+            "NIM is not in " + BANK_FORMAT + "; banks print it in the investor presentation, each on its own base.", sources=("nim",), comparable=False),
         Kpi("gnpa", "Gross NPA", "Gross non-performing assets as a % of gross advances, at the end of the quarter.", "%", (RESULTS, DECK),
             "The share of the loan book on which interest or principal is overdue for more than 90 days, before provisions.",
             "Every listed bank must print it in its results filing (" + BANK_FORMAT + "); a blank here is FinLit's (the filing not kept or not "
@@ -80,11 +82,11 @@ BANKS = Industry(
             "technical write-offs, as the bank states).", "%", (DECK, CALL),
             "How much of the bad loans is already covered by provisions; banks differ on whether written-off loans are counted.",
             "PCR is not in " + BANK_FORMAT + "; banks print it in the investor presentation, stating whether it includes technical write-offs.",
-            sources=("pcr",)),
+            sources=("pcr",), comparable=False),
         Kpi("credit_cost", "Credit cost", "Provisions for loan losses in the period as a % of average advances, annualised.", "%", (DECK, CALL),
             "What bad loans cost the bank in the period, against the size of its loan book.",
             "Credit cost is not in " + BANK_FORMAT + "; banks that print it do so in the presentation or the call, each on its own base, and "
-            "FinLit does not work it out for a bank that does not.", sources=("credit_cost",)),
+            "FinLit does not work it out for a bank that does not.", sources=("credit_cost",), comparable=False),
         Kpi("car", "Capital adequacy ratio (CRAR)", "Total capital as a % of risk-weighted assets under Basel III, at the end of the quarter.", "%",
             (RESULTS, DECK), "The bank's capital cushion against its risk-weighted loans and investments; RBI sets the minimum.",
             "Every listed bank must print it in its results filing (" + BANK_FORMAT + "); a blank here is FinLit's, never the bank's.",
@@ -247,11 +249,43 @@ INSURANCE = Industry(
     ),
 )
 
-INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE)
+# ---------------------------------------------------------------------------------------------------- NBFC and housing finance (task #887, group 4)
+REG52 = "the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results"
+LENDERS = ("Non Banking Financial Company (NBFC)", "Housing Finance Company", "Microfinance Institutions", "Financial Institution")
+_R52 = ("Printed with the results by every lender with listed debt (" + REG52 + "); a lender with no listed debt may print it only in its "
+        "presentation, and a blank says which.")
+
+FINANCE = Industry(
+    key="nbfc", name="Finance (NBFC and housing finance)",
+    levels=(("industry", "Finance"), ("basic_industry", "Non Banking Financial Company (NBFC)"), ("basic_industry", "Housing Finance Company"),
+            ("basic_industry", "Microfinance Institutions")),
+    note=("Lenders outside banking print their asset quality and capital with their results as " + REG52 + "; holding and investment companies "
+          "in the same NSE industry lend little, so these KPIs do not apply to them."),
+    kpis=(
+        Kpi("gnpa", "Gross Stage 3 (gross NPA)", "Gross Stage 3 (non-performing) loans as a % of gross loans, at the end of the quarter.", "%",
+            (RESULTS, DECK), "The share of the loan book overdue for more than 90 days, before provisions.", _R52, sources=("gnpa",),
+            applies=LENDERS),
+        Kpi("nnpa", "Net Stage 3 (net NPA)", "Net Stage 3 loans (after provisions) as a % of net loans, at the end of the quarter.", "%",
+            (RESULTS, DECK), "Bad loans still on the books after the provisions set aside for them.", _R52, sources=("nnpa",), applies=LENDERS),
+        Kpi("car", "Capital adequacy ratio (CRAR)", "Capital as a % of risk-weighted assets, at the end of the quarter, as RBI defines it for the "
+            "lender.", "%", (RESULTS, DECK), "The lender's capital cushion; RBI sets the minimum for each kind of lender.", _R52,
+            sources=("car",), applies=LENDERS),
+        Kpi("pcr", "Provision coverage ratio", "Provisions on Stage 3 loans as a % of gross Stage 3 loans, at the end of the quarter.", "%",
+            (RESULTS, DECK), "How much of the bad loans is already covered by provisions.", _R52, sources=("pcr",), applies=LENDERS,
+            comparable=False),
+        Kpi("lcr", "Liquidity coverage ratio", "High-quality liquid assets as a % of the net cash outflow of the next 30 days of stress.", "%",
+            (RESULTS, DECK), "Whether the lender holds enough cash and liquid securities for a month of stress; RBI sets the minimum.", _R52,
+            sources=("lcr",), applies=LENDERS),
+        Kpi("debt_equity", "Debt to equity", "Borrowings as a multiple of net worth, at the end of the quarter.", "x", (RESULTS,),
+            "How much of the lending is funded by borrowing rather than the shareholders' money.", _R52, sources=("debt_equity",),
+            applies=LENDERS),
+    ),
+)
+
+INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
-PLANNED = ("Finance (NBFC and housing "
-           "finance)", "Power", "Telecommunication", "Metals & Mining", "Fast Moving Consumer Goods", "Chemicals", "Realty", "Capital Goods",
+PLANNED = ("Power", "Telecommunication", "Metals & Mining", "Fast Moving Consumer Goods", "Chemicals", "Realty", "Capital Goods",
            "Airlines", "Hotels", "Retail")
 
 
@@ -286,7 +320,8 @@ def public(ind: Industry) -> Dict[str, object]:
     """The registry entry as the API and the fact file give it."""
     return {"key": ind.key, "name": ind.name, "levels": [{"level": lv, "name": n, "slug": slug(n)} for lv, n in ind.levels], "note": ind.note,
             "kpis": [{"id": k.id, "name": k.name, "definition": k.definition, "unit": k.unit, "filedIn": list(k.filed), "howRead": k.read,
-                      "whenNotFiled": k.not_filed, "requiredByFormat": k.required, "appliesTo": list(k.applies)} for k in ind.kpis]}
+                      "whenNotFiled": k.not_filed, "requiredByFormat": k.required, "appliesTo": list(k.applies),
+                      "comparableAcrossCompanies": k.comparable} for k in ind.kpis]}
 
 
 def every() -> List[Dict[str, object]]:
