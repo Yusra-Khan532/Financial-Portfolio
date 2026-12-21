@@ -733,6 +733,7 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     ~5,800 stale companies, reached the job's hard limit, was killed mid-chunk and never recorded a success, so the job showed overdue for days."""
     pending = await store.pending_symbols(statement, hours, limit)
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
+    lenders_before = await _lenders_pending(store, statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
     deadline = time.monotonic() + max_minutes * 60 if max_minutes is not None else None
     tried = 0
@@ -751,7 +752,24 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         tried += len(batch) - skipped
         log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
-    return {**done, "tried": tried, "waiting": len(pending) - tried}
+    lenders_after = await _lenders_pending(store, statement, limit)
+    out = {**done, "tried": tried, "waiting": len(pending) - tried}
+    if lenders_before is not None:
+        out["lendersPending"] = {"before": lenders_before, "after": lenders_after}
+        log.info("ingest-all: lenders still before #1845 (no lenderOp): before %s, after %s", lenders_before, lenders_after)
+    return out
+
+
+async def _lenders_pending(store, statement: str, limit: Optional[int]) -> Optional[Dict[str, int]]:
+    """Task #789: the count of non-bank lenders still on the basis before #1845, inside and outside the top set; None when the store cannot tell."""
+    count = getattr(store, "lender_rebuilds_pending", None)
+    if count is None:
+        return None
+    try:
+        return await count(statement, limit)
+    except Exception:   # noqa: BLE001 - a count never stops the run
+        log.warning("ingest-all: lender count not read", exc_info=True)
+        return None
 
 
 # The date check runs first (MATERIALIZED), so only reports not reloaded lately are parsed: parsing every stored report took longer than the pool's
