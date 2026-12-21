@@ -380,6 +380,22 @@ def fallback_not_older(new_as_of: Optional[str], held_as_of: Optional[str]) -> b
         return False
 
 
+PRUNE_KEEP_DEFAULT = 2500
+
+
+def prune_keep(env) -> int:
+    """How many top-ranked companies prune always keeps (for #899, 21 Dec 2026). It was INGEST_LIMIT (500 on the server): every company beyond the
+    500 that nobody opened lately lost its stored report, 484 of the top 2,500 had none, and the nightly ingest and the on-demand lane rebuilt them
+    only for prune to drop them again. Prune's own setting PRUNE_KEEP, else PRUNE_KEEP_DEFAULT, never below INGEST_LIMIT (the nightly ingest's set,
+    which stays as it is). Pure: tested."""
+    def num(name: str) -> int:
+        try:
+            return int(env.get(name) or 0)
+        except (TypeError, ValueError):
+            return 0
+    return max(num("PRUNE_KEEP") or PRUNE_KEEP_DEFAULT, num("INGEST_LIMIT"))
+
+
 async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[List[Tuple[str, str]]] = None, dhan_client=None,
                          budget_s: Optional[float] = None) -> int:
     """Patch the live quote into each summary without re-fetching fundamentals.
@@ -752,6 +768,8 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     ~5,800 stale companies, reached the job's hard limit, was killed mid-chunk and never recorded a success, so the job showed overdue for days."""
     pending = await store.pending_symbols(statement, hours, limit)
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
+    lenders_before = await _lenders_pending(store, statement, limit)
+    fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
     deadline = time.monotonic() + max_minutes * 60 if max_minutes is not None else None
     tried = 0
@@ -770,7 +788,40 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         tried += len(batch) - skipped
         log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
-    return {**done, "tried": tried, "waiting": len(pending) - tried}
+    lenders_after = await _lenders_pending(store, statement, limit)
+    fin_after = await _count(store, "financials_missing", statement, limit)
+    out = {**done, "tried": tried, "waiting": len(pending) - tried}
+    if fin_before is not None:
+        out["financialsMissing"] = {"before": fin_before, "after": fin_after}
+        log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
+    if lenders_before is not None:
+        out["lendersPending"] = {"before": lenders_before, "after": lenders_after}
+        log.info("ingest-all: lenders still before #1845 (no lenderOp): before %s, after %s", lenders_before, lenders_after)
+    return out
+
+
+async def _count(store, name: str, statement: str, limit: Optional[int]) -> Optional[int]:
+    """One of the store's counts for the run's log and result (financials_missing); None when the store cannot tell. Never raises."""
+    count = getattr(store, name, None)
+    if count is None:
+        return None
+    try:
+        return await count(statement, limit)
+    except Exception:   # noqa: BLE001 - a count never stops the run
+        log.warning("ingest-all: %s not read", name, exc_info=True)
+        return None
+
+
+async def _lenders_pending(store, statement: str, limit: Optional[int]) -> Optional[Dict[str, int]]:
+    """Task #789: the count of non-bank lenders still on the basis before #1845, inside and outside the top set; None when the store cannot tell."""
+    count = getattr(store, "lender_rebuilds_pending", None)
+    if count is None:
+        return None
+    try:
+        return await count(statement, limit)
+    except Exception:   # noqa: BLE001 - a count never stops the run
+        log.warning("ingest-all: lender count not read", exc_info=True)
+        return None
 
 
 # The date check runs first (MATERIALIZED), so only reports not reloaded lately are parsed: parsing every stored report took longer than the pool's
@@ -1187,8 +1238,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_sa.add_argument("--days", type=int, default=7, help="a score older than this many days is refreshed")
     p_sa.add_argument("--max-minutes", type=float, default=90.0, help="stop starting new batches after this long")
     p_sa.add_argument("--parallel", type=int, default=2)
+    sub.add_parser("stored-coverage", help="measure how many of the top 1,000 and 2,500 companies have their report stored (shown on /api/jobs/status)")
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
-    p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: INGEST_LIMIT, else 500)")
+    p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: PRUNE_KEEP, else 2500, never below INGEST_LIMIT)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
@@ -2909,6 +2961,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 return 0 if all(r["status"] in ("ok", "warnings") for r in results) else 1
             elif args.cmd == "ingest-all":
                 print(await ingest_all(client, store, args.statement, args.hours, args.limit, args.parallel, max_minutes=args.max_minutes))
+                from . import stored_coverage   # 21 Dec 2026: how many of the top set have their report stored, shown on /api/jobs/status (never raises)
+                await stored_coverage.refresh(store, "ingest-all")
+            elif args.cmd == "stored-coverage":
+                from . import stored_coverage
+                cov = await stored_coverage.refresh(store, "manual")
+                print(json.dumps(stored_coverage.judge(cov, os.environ), indent=1, default=str))
+                return 0 if cov else 1
             elif args.cmd == "probe":
                 results = await probe(client, args.symbol)
                 for key, state, ms in results:
@@ -2921,7 +2980,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             elif args.cmd == "prune":
                 from .jobs.reasons import PARTIAL_EXIT
                 from .mf import record_run as prune_record
-                keep = args.keep or int(os.getenv("INGEST_LIMIT") or 0) or 500
+                keep = args.keep or prune_keep(os.environ)
                 try:
                     res = await store.prune(keep)
                 except Exception as exc:
@@ -2933,6 +2992,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 info: Dict[str, Any] = {"status": ("partial" if ok_steps else "failed") if failed else "ok", "counts": res}
                 info.update({k: {"status": "failed", "error": v} for k, v in failed.items()})
                 await prune_record(store, "prune", info)
+                from . import stored_coverage   # what the prune left of the top set, shown on /api/jobs/status (never raises)
+                await stored_coverage.refresh(store, "prune")
                 print(res, failed or "")
                 if failed:
                     return 1 if info["status"] == "failed" else PARTIAL_EXIT

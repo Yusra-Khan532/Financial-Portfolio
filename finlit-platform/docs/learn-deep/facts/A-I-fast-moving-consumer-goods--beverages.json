@@ -1,0 +1,5034 @@
+{
+ "doc_id": "A-I-fast-moving-consumer-goods--beverages",
+ "industry": "Beverages",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:38:54+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Beverages",
+  "column": "industry",
+  "value": "Beverages",
+  "industry": null,
+  "split_by": "basic_industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=industry&name=Beverages answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-I-fast-moving-consumer-goods--beverages",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "carlsbergindia",
+    "name": "Carlsberg India Ltd",
+    "cin": null,
+    "basic_industry": "Breweries & Distilleries",
+    "ownership": [
+     "foreign_owned",
+     "ipo_candidate"
+    ],
+    "parent": "Carlsberg A/S and South Asian Breweries Pte. Ltd (its promoters)",
+    "what": "An alcoholic beverage company, part of the Carlsberg Group, that sells internationally recognised beer brands in India (Carlsberg, Tuborg and Kronenbourg 1664), with sale of beer over 99% of its revenue from operations; it filed its updated draft offer document with SEBI on 27 Oct 2026 for an offer for sale.",
+    "aliases": [
+     "Carlsberg India",
+     "Carlsberg India Limited"
+    ],
+    "site": "carlsbergindia.com"
+   },
+   {
+    "key": "inbrew",
+    "name": "Inbrew Beverages Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Breweries & Distilleries",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The former Molson Coors India, earlier only a beer maker, which entered spirits in June 2022 by buying 43 mass-market spirit brands from United Spirits' business in India; its promoter is Mr Ravi Deol.",
+    "aliases": [
+     "Inbrew Beverages Private Limited",
+     "Inbrew",
+     "IBPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "hccb",
+    "name": "Hindustan Coca-Cola Beverages",
+    "cin": null,
+    "basic_industry": "Other Beverages",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "Hindustan Coca-Cola Holdings Pvt Ltd (40% acquired by Jubilant Beverages Ltd from The Coca-Cola Company group entities, completed 22 Jul 2025)",
+    "what": "The largest Indian Coca-Cola bottler, with distribution rights in some states in west and south India, engaged in the preparation, packaging, distribution and sale of non-alcoholic ready-to-drink beverages; a wholly owned subsidiary of Hindustan Coca-Cola Holdings.",
+    "aliases": [
+     "Hindustan Coca-Cola Beverages Pvt Ltd",
+     "Hindustan Coca-Cola Beverages Private Limited",
+     "HCCB"
+    ],
+    "site": null
+   },
+   {
+    "key": "parle_agro",
+    "name": "Parle Agro",
+    "cin": null,
+    "basic_industry": "Other Beverages",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Incorporated in 1985, a maker of ready-to-serve beverages (Frooti, Appy, Appy Fizz), flavour, PET preforms and packaged drinking water (Bailley), with 10 manufacturing plants, owned and managed by Mr Prakash Chauhan and his three daughters.",
+    "aliases": [
+     "Parle Agro Private Limited",
+     "Parle Agro Pvt Ltd"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "carlsbergindia",
+    "measure": "revenue",
+    "label": "Revenue from operations, including excise duty and fees (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 87087.9,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 6,
+    "quote": "Revenue from 30,137.26 25,471.67 87,087.90 89,064.95 79,424.91 operations"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "revenue",
+    "label": "Revenue from operations, including excise duty and fees (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 89064.95,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 6,
+    "quote": "Revenue from 30,137.26 25,471.67 87,087.90 89,064.95 79,424.91 operations"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "revenue_q",
+    "label": "Revenue from operations, including excise duty and fees (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "Apr–Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 30137.26,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 6,
+    "quote": "Revenue from 30,137.26 25,471.67 87,087.90 89,064.95 79,424.91 operations"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "net_profit",
+    "label": "Restated profit (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 5345.07,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 6,
+    "quote": "Restated profit for the 1,582.31 1,646.33 5,345.07 4,379.43 3,210.25 period/year"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "net_profit_q",
+    "label": "Restated profit (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "Apr–Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 1582.31,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 6,
+    "quote": "Restated profit for the 1,582.31 1,646.33 5,345.07 4,379.43 3,210.25 period/year"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "ebitda",
+    "label": "EBITDA (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 8132.46,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 6,
+    "quote": "EBITDA (2) 2,378.04 2,480.54 8,132.46 6,825.46 5,018.90"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "net_worth",
+    "label": "Net worth (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 21493.13,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 6,
+    "quote": "Net Worth (1) 23,090.44 24,260.30 21,493.13 22,613.97 18,234.54"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "volume_cases",
+    "label": "Sales volume (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 71.2,
+    "unit": "million cases",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 8,
+    "quote": "Sales Volume (Cases) (13) million 24.19 21.04 71.20 66.80 59.72"
+   },
+   {
+    "company": "carlsbergindia",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 8,
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "measure": "volume_khl",
+    "label": "Sales volume (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "value": 6374.86,
+    "unit": "kilo hectolitres",
+    "quote": "Sales Volume (kHL) (11) kHL 2,176.53 1,861.89 6,374.86 5,880.62 5,216.15"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "volume_growth",
+    "label": "Growth in sales volume (kHL) (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 8.4,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 8,
+    "quote": "Growth in Sales Volume (kHL) % 16.90 NA 8.40 12.74 NA"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "volume_growth_q",
+    "label": "Growth in sales volume (kHL) (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "Apr–Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 16.9,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 8,
+    "quote": "Growth in Sales Volume (kHL) % 16.90 NA 8.40 12.74 NA"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "premium_share",
+    "label": "Contribution of premium and super-premium beer (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 24.72,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 8,
+    "quote": "Contribution of Premium and % 27.55 26.69 24.72 23.86 21.30"
+   },
+   {
+    "company": "carlsbergindia",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 8,
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "measure": "realisation",
+    "label": "Realisation per hectolitre (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "value": 6011.15,
+    "unit": "rupees per hectolitre",
+    "quote": "Realisation per HL (15) ₹ 6,201.64 5,941.45 6,011.15 5,735.45 5,557.78"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "capacity",
+    "label": "Installed brewing capacity, seven owned breweries (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 5461.0,
+    "unit": "kilo hectolitres a year",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 4,
+    "quote": "an installed capacity of 1,365.25 kHL of beer for a three month period4 and 5,461.00 kHL for the financial year"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "outlets",
+    "label": "Licensed outlets reached (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "as of the offer document",
+    "period_end": "2026-06-30",
+    "value": 80000,
+    "unit": "outlets",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 3,
+    "quote": "presence has a reach extending through approximately 80,000 licensed outlets out of approximately 100,000"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "outlets_india",
+    "label": "Licensed outlets in India, the offer document's count (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "as of the offer document",
+    "period_end": "2026-06-30",
+    "value": 100000,
+    "unit": "outlets",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 3,
+    "quote": "presence has a reach extending through approximately 80,000 licensed outlets out of approximately 100,000"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "top_states_share",
+    "label": "Share of gross sales from seven key states (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 91.34,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 9,
+    "quote": "these seven states accounted for 91.21%, 93.04%, 91.34%, 93.18%, and 93.26% of our Gross Sales"
+   },
+   {
+    "company": "carlsbergindia",
+    "measure": "top_brand_share",
+    "label": "Share of gross sales from Tuborg Strong (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 72.6,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 9,
+    "quote": "sale of Tuborg Strong accounted for 69.91%, 70.13%, 72.60%, 73.82%, and 76.54% of our Gross Sales"
+   },
+   {
+    "company": "inbrew",
+    "measure": "revenue",
+    "label": "Operating income, standalone (ICRA, 24 Sep 2025) (read 21 Dec 2026 13:09 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1549.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137878",
+    "page": 5,
+    "quote": "Operating income (Rs. crore) 1,602.4 1,549.7"
+   },
+   {
+    "company": "inbrew",
+    "measure": "revenue",
+    "label": "Operating income, standalone (ICRA, 24 Sep 2025) (read 21 Dec 2026 13:09 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1602.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137878",
+    "page": 5,
+    "quote": "Operating income (Rs. crore) 1,602.4 1,549.7"
+   },
+   {
+    "company": "inbrew",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (ICRA, 24 Sep 2025) (read 21 Dec 2026 13:09 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 3.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137878",
+    "page": 5,
+    "quote": "PAT (Rs. crore) -56.8 3.6"
+   },
+   {
+    "company": "inbrew",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (ICRA, 24 Sep 2025) (read 21 Dec 2026 13:09 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": -56.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137878",
+    "page": 5,
+    "quote": "PAT (Rs. crore) -56.8 3.6"
+   },
+   {
+    "company": "inbrew",
+    "measure": "op_margin",
+    "label": "Operating profit before depreciation, interest and tax over operating income (ICRA, 24 Sep 2025) (read 21 Dec 2026 13:09 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 13.4,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137878",
+    "page": 5,
+    "quote": "OPBDIT/OI (%) 9.7% 13.4%"
+   },
+   {
+    "company": "inbrew",
+    "measure": "state_share",
+    "label": "Share of revenue from Karnataka (ICRA, 24 Sep 2025) (read 21 Dec 2026 13:09 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 87,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137878",
+    "page": 3,
+    "quote": "generated around 87% of company’s revenues in FY2025"
+   },
+   {
+    "company": "inbrew",
+    "measure": "brands_bought",
+    "label": "Spirit brands bought from United Spirits in June 2022 (ICRA, 24 Sep 2025) (read 21 Dec 2026 13:09 IST)",
+    "period": "June 2022",
+    "period_end": "2022-06-30",
+    "value": 43,
+    "unit": "brands",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137878",
+    "page": 1,
+    "quote": "ventured into spirits business in June 2022 after it acquired 43 spirit brands (belonging to the mass-market segments) from the United Spirits Limited’s (USL) spirits business in India"
+   },
+   {
+    "company": "hccb",
+    "measure": "revenue",
+    "label": "Revenue (Crisil Ratings, rationale on Jubilant Beverages of 7 May 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 12751,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JubilantBeveragesLimited_May%2007_%202026_RR_369534.html",
+    "page": null,
+    "quote": "For fiscal 2025, HCCB registered revenue of Rs 12,751 crore (Rs 14,022 crore in fiscal 2024)"
+   },
+   {
+    "company": "hccb",
+    "measure": "revenue",
+    "label": "Revenue (Crisil Ratings, rationale on Jubilant Beverages of 7 May 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 14022,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JubilantBeveragesLimited_May%2007_%202026_RR_369534.html",
+    "page": null,
+    "quote": "For fiscal 2025, HCCB registered revenue of Rs 12,751 crore (Rs 14,022 crore in fiscal 2024)"
+   },
+   {
+    "company": "hccb",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin, about (Crisil Ratings, rationale on Jubilant Beverages of 7 May 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 12.9,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JubilantBeveragesLimited_May%2007_%202026_RR_369534.html",
+    "page": null,
+    "quote": "earnings before interest, tax, depreciation and amortisation (Ebitda) margin of ~12.9% (12.7% in fiscal 2024)"
+   },
+   {
+    "company": "hccb",
+    "measure": "products",
+    "label": "Beverage products in its portfolio (Crisil Ratings, rationale on Jubilant Beverages of 7 May 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "as of 7 May 2026",
+    "period_end": "2026-05-07",
+    "value": 37,
+    "unit": "products",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JubilantBeveragesLimited_May%2007_%202026_RR_369534.html",
+    "page": null,
+    "quote": "The target company has a well-diversified product portfolio of 37 beverage products"
+   },
+   {
+    "company": "parle_agro",
+    "measure": "revenue",
+    "label": "Revenue (Crisil Ratings, 20 Jan 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 3497,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
+    "page": null,
+    "quote": "Revenue Rs crore 3497 3329"
+   },
+   {
+    "company": "parle_agro",
+    "measure": "revenue",
+    "label": "Revenue (Crisil Ratings, 20 Jan 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 3329,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
+    "page": null,
+    "quote": "Revenue Rs crore 3497 3329"
+   },
+   {
+    "company": "parle_agro",
+    "measure": "net_profit",
+    "label": "Profit after tax (Crisil Ratings, 20 Jan 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 115,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 115 22"
+   },
+   {
+    "company": "parle_agro",
+    "measure": "net_profit",
+    "label": "Profit after tax (Crisil Ratings, 20 Jan 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 22,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 115 22"
+   },
+   {
+    "company": "parle_agro",
+    "measure": "plants",
+    "label": "Manufacturing plants (Crisil Ratings, 20 Jan 2026) (read 21 Dec 2026 13:26 IST)",
+    "period": "as of 20 Jan 2026",
+    "period_end": "2026-01-20",
+    "value": 10,
+    "unit": "plants",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
+    "page": null,
+    "quote": "The 10 manufacturing plants are in Patalganga"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "beer_market_value",
+    "label": "Value of the Indian beer market, as stated in Carlsberg India's offer document (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2026",
+    "value": 825,
+    "unit": "rupees billion",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 5,
+    "quote": "In FY2026, the Indian beer market was valued at approximately Rs. 825 billion, up from Rs. 532 billion in FY2020."
+   },
+   {
+    "measure": "beer_market_value",
+    "label": "Value of the Indian beer market, as stated in Carlsberg India's offer document (SEBI, draft abridged prospectus of 27 Oct 2026) (read 21 Dec 2026 13:08 IST)",
+    "period": "FY2020",
+    "value": 532,
+    "unit": "rupees billion",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+    "page": 5,
+    "quote": "In FY2026, the Indian beer market was valued at approximately Rs. 825 billion, up from Rs. 532 billion in FY2020."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 35,
+  "companies_100cr_plus": 24,
+  "total_value_cr": 396148,
+  "total_value_text": "3,96,148",
+  "top5_share_pct": 92.0,
+  "top10_share_pct": 97.9,
+  "median_pe": 23.7,
+  "median_pb": 1.8,
+  "median_roe": 10.6,
+  "median_roce": 14.6,
+  "median_operating_margin": 6.0,
+  "median_sales_cagr": 15.2,
+  "median_profit_cagr": 29.6,
+  "median_return_1y": -15.2,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 27.6,
+  "with_pe_ttm": 16,
+  "rose_1y": 7,
+  "fell_1y": 17,
+  "with_return_1y": 24,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 19,
+  "pe_stored_differs": [
+   {
+    "symbol": "UNITDSPR",
+    "pe_stored": 55.91,
+    "pe_ttm": 64.37,
+    "differs_pct": -13.1
+   },
+   {
+    "symbol": "RADICO",
+    "pe_stored": 73.73,
+    "pe_ttm": 71.85,
+    "differs_pct": 2.6
+   },
+   {
+    "symbol": "ABDL",
+    "pe_stored": 98.1,
+    "pe_ttm": 95.86,
+    "differs_pct": 2.3
+   },
+   {
+    "symbol": "GLOBUSSPR",
+    "pe_stored": 21.53,
+    "pe_ttm": 23.0,
+    "differs_pct": -6.4
+   },
+   {
+    "symbol": "523309",
+    "pe_stored": 5.81,
+    "pe_ttm": 6.43,
+    "differs_pct": -9.6
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (FinLit's classification table)",
+   "total": 35,
+   "rows": [
+    {
+     "label": "Breweries & Distilleries",
+     "companies": 29,
+     "value_cr": 248055,
+     "value_text": "2,48,055",
+     "share_of_value_pct": 62.6,
+     "median_pe_ttm": 23.8,
+     "with_pe_ttm": 15,
+     "symbols": [
+      "UNITDSPR",
+      "RADICO",
+      "UBL",
+      "ABDL",
+      "TI",
+      "PICCADIL",
+      "GLOBUSSPR",
+      "GMBREW",
+      "INDIAGLYCO",
+      "SDBL",
+      "SULA",
+      "ASALCBR",
+      "IFBAGRO",
+      "BCLIND",
+      "507155",
+      "541741",
+      "539546",
+      "544451",
+      "526211",
+      "512361",
+      "COMFINTE",
+      "523309",
+      "516032",
+      "531126",
+      "ALCODIS",
+      "526471",
+      "RKDL",
+      "531635",
+      "IGLSPIRITS"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Other Beverages",
+     "companies": 5,
+     "value_cr": 147638,
+     "value_text": "1,47,638",
+     "share_of_value_pct": 37.3,
+     "median_pe_ttm": 42.5,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "VBL",
+      "542910",
+      "507690",
+      "531406",
+      "519367"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Not classified",
+     "companies": 1,
+     "value_cr": 456,
+     "value_text": "456",
+     "share_of_value_pct": 0.1,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "RAMANEWS"
+     ],
+     "left_out_of_value": []
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "basic_industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 20,
+   "revenue": [
+    28970.2,
+    29884.1,
+    30921.2,
+    35405.4,
+    30526.8
+   ],
+   "net_profit": [
+    1619.4,
+    1259.3,
+    1831.2,
+    2636.1,
+    1807.7
+   ],
+   "revenue_text": [
+    "28,970",
+    "29,884",
+    "30,921",
+    "35,405",
+    "30,527"
+   ],
+   "net_profit_text": [
+    "1,619",
+    "1,259",
+    "1,831",
+    "2,636",
+    "1,808"
+   ],
+   "revenue_yoy_pct": 5.4,
+   "revenue_qoq_pct": -13.8,
+   "net_profit_yoy_pct": 11.6,
+   "net_profit_qoq_pct": -31.4,
+   "op_margin_pct": [
+    9.5,
+    8.0,
+    10.1,
+    11.2,
+    10.3
+   ]
+  },
+  "quarter_profit_grew": 7,
+  "quarter_profit_fell": 8,
+  "quarter_in_loss": 5
+ },
+ "companies": [
+  {
+   "symbol": "VBL",
+   "isin": "INE200M01039",
+   "name": "Varun Beverages Ltd",
+   "market_cap": 147476.77,
+   "pe": 42.49,
+   "pb": 6.78,
+   "roe": 15.95,
+   "roce": 19.13,
+   "dividend_yield": 0.46,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 27.66,
+   "profit_cagr": 55.97,
+   "operating_margin": 17.81,
+   "return_1y": -7.87,
+   "ret_3m": 3.41,
+   "ret_6m": -17.91,
+   "pct_from_high": 21.53,
+   "sector": "Other Beverages",
+   "market_cap_text": "1,47,477",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Other Beverages",
+   "ttm_net_profit": 3472.95,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 42.46,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 37.2
+  },
+  {
+   "symbol": "UNITDSPR",
+   "isin": "INE854D01024",
+   "name": "United Spirits Ltd",
+   "market_cap": 104374.87,
+   "pe": 55.91,
+   "pb": 11.4,
+   "roe": 20.39,
+   "roce": 24.17,
+   "dividend_yield": 1.19,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 0.29,
+   "profit_cagr": 36.81,
+   "operating_margin": 8.6,
+   "return_1y": -2.16,
+   "ret_3m": 2.2,
+   "ret_6m": 9.31,
+   "pct_from_high": 8.93,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "1,04,375",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 1621.48,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 64.37,
+   "pe_stored_vs_ttm_pct": -13.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 26.3
+  },
+  {
+   "symbol": "RADICO",
+   "isin": "INE944F01028",
+   "name": "Radico Khaitan Ltd",
+   "market_cap": 57213.38,
+   "pe": 73.73,
+   "pb": 16.0,
+   "roe": 21.7,
+   "roce": 27.96,
+   "dividend_yield": 0.22,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 15.14,
+   "profit_cagr": 16.88,
+   "operating_margin": 5.03,
+   "return_1y": 38.67,
+   "ret_3m": -1.59,
+   "ret_6m": 22.81,
+   "pct_from_high": 10.67,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "57,213",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 796.34,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 71.85,
+   "pe_stored_vs_ttm_pct": 2.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 14.4
+  },
+  {
+   "symbol": "UBL",
+   "isin": "INE686F01025",
+   "name": "United Breweries Ltd",
+   "market_cap": 33563.59,
+   "pe": 69.13,
+   "pb": 7.34,
+   "roe": 10.62,
+   "roce": 14.63,
+   "dividend_yield": 0.79,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 11.39,
+   "profit_cagr": 29.55,
+   "operating_margin": 3.67,
+   "return_1y": -20.26,
+   "ret_3m": 1.19,
+   "ret_6m": -5.58,
+   "pct_from_high": 28.32,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "33,564",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 484.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 69.29,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.5
+  },
+  {
+   "symbol": "ABDL",
+   "isin": "INE552Z01027",
+   "name": "Allied Blenders & Distillers Ltd",
+   "market_cap": 21874.79,
+   "pe": 98.1,
+   "pb": 13.64,
+   "roe": 13.9,
+   "roce": 23.11,
+   "dividend_yield": 0.69,
+   "debt_to_equity": 0.85,
+   "sales_cagr": -0.64,
+   "profit_cagr": 1016.98,
+   "operating_margin": 6.37,
+   "return_1y": 27.52,
+   "ret_3m": 26.41,
+   "ret_6m": 27.16,
+   "pct_from_high": 14.8,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "21,875",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 228.19,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 95.86,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 5.5
+  },
+  {
+   "symbol": "TI",
+   "isin": "INE133E01013",
+   "name": "Tilaknagar Industries Ltd",
+   "market_cap": 13364.12,
+   "pe": 662.86,
+   "pb": 4.62,
+   "roe": 0.7,
+   "roce": 2.53,
+   "dividend_yield": 0.19,
+   "debt_to_equity": 0.77,
+   "sales_cagr": 29.91,
+   "profit_cagr": null,
+   "operating_margin": 6.93,
+   "return_1y": 23.86,
+   "ret_3m": 8.86,
+   "ret_6m": 27.6,
+   "pct_from_high": 11.62,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "13,364",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": -36.06,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.4
+  },
+  {
+   "symbol": "PICCADIL",
+   "isin": "INE546C01010",
+   "name": "Piccadily Agro Industries Ltd",
+   "market_cap": 4297.74,
+   "pe": 31.3,
+   "pb": 4.57,
+   "roe": 14.59,
+   "roce": 19.84,
+   "dividend_yield": 0.23,
+   "debt_to_equity": 0.59,
+   "sales_cagr": 18.28,
+   "profit_cagr": 50.3,
+   "operating_margin": 17.97,
+   "return_1y": -19.76,
+   "ret_3m": -26.03,
+   "ret_6m": -25.43,
+   "pct_from_high": 46.17,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "4,298",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 137.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.36,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "GLOBUSSPR",
+   "isin": "INE615I01010",
+   "name": "Globus Spirits Ltd",
+   "market_cap": 2133.39,
+   "pe": 21.53,
+   "pb": 1.51,
+   "roe": 7.1,
+   "roce": 12.8,
+   "dividend_yield": 0.96,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 27.3,
+   "profit_cagr": -8.21,
+   "operating_margin": 4.7,
+   "return_1y": -29.85,
+   "ret_3m": -17.08,
+   "ret_6m": -23.7,
+   "pct_from_high": 42.58,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "2,133",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 92.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.0,
+   "pe_stored_vs_ttm_pct": -6.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "GMBREW",
+   "isin": "INE075D01018",
+   "name": "GM Breweries Ltd",
+   "market_cap": 1919.6,
+   "pe": 14.64,
+   "pb": 1.69,
+   "roe": 11.53,
+   "roce": 15.04,
+   "dividend_yield": 1.07,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 6.84,
+   "return_1y": -12.42,
+   "ret_3m": -11.6,
+   "ret_6m": -8.58,
+   "pct_from_high": 36.73,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "1,920",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "INDIAGLYCO",
+   "isin": "INE560A01023",
+   "name": "India Glycols Ltd",
+   "market_cap": 1681.37,
+   "pe": 6.12,
+   "pb": 1.34,
+   "roe": 21.86,
+   "roce": 23.65,
+   "dividend_yield": 2.99,
+   "debt_to_equity": 0.66,
+   "sales_cagr": 12.61,
+   "profit_cagr": 17.34,
+   "operating_margin": 5.03,
+   "return_1y": 19.35,
+   "ret_3m": -4.84,
+   "ret_6m": 28.69,
+   "pct_from_high": 37.28,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "1,681",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 274.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.11,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "SDBL",
+   "isin": "INE480C01038",
+   "name": "Som Distilleries & Breweries Ltd",
+   "market_cap": 1420.8,
+   "pe": null,
+   "pb": 1.83,
+   "roe": -6.92,
+   "roce": -3.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 35.33,
+   "profit_cagr": null,
+   "operating_margin": -1.19,
+   "return_1y": -34.49,
+   "ret_3m": 0.26,
+   "ret_6m": -20.56,
+   "pct_from_high": 40.0,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "1,421",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": -53.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "SULA",
+   "isin": "INE142Q01026",
+   "name": "Sula Vineyards Ltd",
+   "market_cap": 1086.33,
+   "pe": 40.41,
+   "pb": 1.87,
+   "roe": 4.62,
+   "roce": 9.56,
+   "dividend_yield": 1.56,
+   "debt_to_equity": 0.53,
+   "sales_cagr": 2.52,
+   "profit_cagr": -32.67,
+   "operating_margin": 11.22,
+   "return_1y": -38.88,
+   "ret_3m": -4.45,
+   "ret_6m": -19.37,
+   "pct_from_high": 45.65,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "1,086",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 26.84,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.47,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "ASALCBR",
+   "isin": "INE073G01016",
+   "name": "Associated Alcohols & Breweries Ltd",
+   "market_cap": 923.64,
+   "pe": 11.81,
+   "pb": 1.27,
+   "roe": 10.52,
+   "roce": 14.5,
+   "dividend_yield": 0.43,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 67.89,
+   "profit_cagr": 147.42,
+   "operating_margin": 10.23,
+   "return_1y": -50.73,
+   "ret_3m": -30.11,
+   "ret_6m": -45.02,
+   "pct_from_high": 54.52,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "924",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 76.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.05,
+   "pe_stored_vs_ttm_pct": -2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "IFBAGRO",
+   "isin": "INE076C01018",
+   "name": "IFB Agro Industries Ltd",
+   "market_cap": 814.94,
+   "pe": 13.05,
+   "pb": 1.13,
+   "roe": 8.63,
+   "roce": 11.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 2.36,
+   "profit_cagr": 4.02,
+   "operating_margin": 4.2,
+   "return_1y": -29.3,
+   "ret_3m": -2.74,
+   "ret_6m": -5.93,
+   "pct_from_high": 51.53,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "815",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 62.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.05,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "BCLIND",
+   "isin": "INE412G01024",
+   "name": "Bcl Industries Ltd",
+   "market_cap": 784.55,
+   "pe": 6.76,
+   "pb": 0.83,
+   "roe": 12.31,
+   "roce": 16.49,
+   "dividend_yield": 1.32,
+   "debt_to_equity": 0.53,
+   "sales_cagr": 15.2,
+   "profit_cagr": 22.42,
+   "operating_margin": 7.53,
+   "return_1y": -14.06,
+   "ret_3m": -18.81,
+   "ret_6m": -28.65,
+   "pct_from_high": 33.52,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "785",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 116.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.71,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "507155",
+   "isin": "INE574A01016",
+   "name": "Jagatjit Industries Ltd",
+   "market_cap": 549.46,
+   "pe": 15.26,
+   "pb": 11.74,
+   "roe": 76.87,
+   "roce": 16.45,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 7.95,
+   "sales_cagr": -2.86,
+   "profit_cagr": 16.04,
+   "operating_margin": 10.67,
+   "return_1y": -16.36,
+   "ret_3m": -28.8,
+   "ret_6m": -16.12,
+   "pct_from_high": 37.74,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "549",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 35.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.32,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "RAMANEWS",
+   "isin": "INE278B01020",
+   "name": "Shree Rama Newsprint Ltd",
+   "market_cap": 455.99,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -34.18,
+   "profit_cagr": -2.3,
+   "operating_margin": 1.98,
+   "return_1y": 2.91,
+   "ret_3m": -0.8,
+   "ret_6m": 4.02,
+   "pct_from_high": 26.4,
+   "sector": "Paper & Paper Products",
+   "market_cap_text": "456",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Commodities",
+   "cls_industry": "Beverages",
+   "nse_industry": "Paper, Forest & Jute Products",
+   "basic_industry": null,
+   "ttm_net_profit": -37.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "541741",
+   "isin": "INE401Z01019",
+   "name": "Fratelli Vineyards Ltd",
+   "market_cap": 454.57,
+   "pe": null,
+   "pb": 1.58,
+   "roe": -8.17,
+   "roce": -3.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": -21.91,
+   "profit_cagr": 72.32,
+   "operating_margin": -6.1,
+   "return_1y": -5.1,
+   "ret_3m": -24.88,
+   "ret_6m": -2.4,
+   "pct_from_high": 30.46,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "455",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": -24.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "539546",
+   "isin": "INE679E01015",
+   "name": "Agribio Spirits Ltd",
+   "market_cap": 345.03,
+   "pe": 85.52,
+   "pb": 4.88,
+   "roe": 5.7,
+   "roce": 1.6,
+   "dividend_yield": 0.1,
+   "debt_to_equity": 0.44,
+   "sales_cagr": 34.54,
+   "profit_cagr": 60.76,
+   "operating_margin": 3.86,
+   "return_1y": 34.39,
+   "ret_3m": 0.64,
+   "ret_6m": 6.81,
+   "pct_from_high": 9.42,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "345",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 3.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 86.69,
+   "pe_stored_vs_ttm_pct": -1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544451",
+   "isin": "INE0LCG01010",
+   "name": "Monika Alcobev Ltd",
+   "market_cap": 274.35,
+   "pe": 8.27,
+   "pb": 1.12,
+   "roe": 13.16,
+   "roce": 21.43,
+   "dividend_yield": 0.78,
+   "debt_to_equity": 0.86,
+   "sales_cagr": 28.98,
+   "profit_cagr": 35.11,
+   "operating_margin": 16.55,
+   "return_1y": -56.62,
+   "ret_3m": -21.3,
+   "ret_6m": -43.92,
+   "pct_from_high": 57.51,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "274",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "526211",
+   "isin": "INE170U01011",
+   "name": "Suraj Industries Ltd",
+   "market_cap": 224.51,
+   "pe": 23.71,
+   "pb": 1.5,
+   "roe": 6.29,
+   "roce": 4.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.37,
+   "sales_cagr": 17.98,
+   "profit_cagr": null,
+   "operating_margin": 5.66,
+   "return_1y": 14.12,
+   "ret_3m": -18.32,
+   "ret_6m": -20.43,
+   "pct_from_high": 33.31,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "225",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 9.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.76,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "512361",
+   "isin": "INE108G01010",
+   "name": "Cupid Breweries & Distilleries Ltd",
+   "market_cap": 177.12,
+   "pe": null,
+   "pb": 0.25,
+   "roe": -0.47,
+   "roce": -0.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -125430.0,
+   "return_1y": -55.11,
+   "ret_3m": -16.59,
+   "ret_6m": -42.78,
+   "pct_from_high": 59.09,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "177",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": -3.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "COMFINTE",
+   "isin": "INE819A01049",
+   "name": "Comfort Intech Ltd",
+   "market_cap": 153.57,
+   "pe": null,
+   "pb": 0.9,
+   "roe": -1.91,
+   "roce": 3.4,
+   "dividend_yield": 1.04,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 7.5,
+   "profit_cagr": null,
+   "operating_margin": 3.62,
+   "return_1y": -26.44,
+   "ret_3m": -19.06,
+   "ret_6m": -20.66,
+   "pct_from_high": 57.14,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "154",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": -3.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "523309",
+   "isin": "INE241V01018",
+   "name": "Shri Gang Industries & Allied Products Ltd",
+   "market_cap": 119.05,
+   "pe": 5.81,
+   "pb": 2.01,
+   "roe": 33.6,
+   "roce": 20.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.47,
+   "sales_cagr": 65.72,
+   "profit_cagr": null,
+   "operating_margin": 6.75,
+   "return_1y": -20.01,
+   "ret_3m": 3.06,
+   "ret_6m": -24.25,
+   "pct_from_high": 42.94,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "119",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": 18.52,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.43,
+   "pe_stored_vs_ttm_pct": -9.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "542910",
+   "isin": "INE08RT01016",
+   "name": "Valencia Nutrition Ltd",
+   "market_cap": 97.87,
+   "pe": 89.79,
+   "pb": 2.32,
+   "roe": 2.59,
+   "roce": 2.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -38.65,
+   "return_1y": -29.53,
+   "ret_3m": -17.78,
+   "ret_6m": -21.7,
+   "pct_from_high": 37.32,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "98",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Other Beverages",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "516032",
+   "isin": "INE385D01029",
+   "name": "Tahmar Enterprises Ltd",
+   "market_cap": 78.52,
+   "pe": null,
+   "pb": 0.97,
+   "roe": -4.34,
+   "roce": -0.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.52,
+   "sales_cagr": 203.85,
+   "profit_cagr": 129.82,
+   "operating_margin": -4.78,
+   "return_1y": -52.27,
+   "ret_3m": -4.0,
+   "ret_6m": -10.0,
+   "pct_from_high": 69.98,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "79",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531126",
+   "isin": "INE237C01016",
+   "name": "Kati Patang Lifestyle Ltd",
+   "market_cap": 58.55,
+   "pe": null,
+   "pb": 2.02,
+   "roe": -39.59,
+   "roce": -25.51,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.51,
+   "sales_cagr": 39.21,
+   "profit_cagr": 36.68,
+   "operating_margin": -64.66,
+   "return_1y": -45.18,
+   "ret_3m": -29.54,
+   "ret_6m": -40.48,
+   "pct_from_high": 57.09,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "59",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ALCODIS",
+   "isin": "INE448V01019",
+   "name": "Alcokraft Distilleries Ltd",
+   "market_cap": 57.4,
+   "pe": 9.47,
+   "pb": 0.54,
+   "roe": 8.51,
+   "roce": 13.37,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.78,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 10.82,
+   "return_1y": -47.17,
+   "ret_3m": -13.85,
+   "ret_6m": -21.13,
+   "pct_from_high": 48.15,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "57",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526471",
+   "isin": "INE391C01011",
+   "name": "Winsome Breweries Ltd",
+   "market_cap": 43.56,
+   "pe": null,
+   "pb": 1.32,
+   "roe": -5.43,
+   "roce": -2.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.32,
+   "sales_cagr": -35.33,
+   "profit_cagr": -3.81,
+   "operating_margin": -23.18,
+   "return_1y": -43.33,
+   "ret_3m": -22.25,
+   "ret_6m": -33.4,
+   "pct_from_high": 50.81,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "44",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "RKDL",
+   "isin": "INE722J01012",
+   "name": "Ravi Kumar Distilleries Ltd",
+   "market_cap": 40.8,
+   "pe": null,
+   "pb": 1.05,
+   "roe": -1.35,
+   "roce": -0.65,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.15,
+   "sales_cagr": 146.15,
+   "profit_cagr": null,
+   "operating_margin": 1.5,
+   "return_1y": -31.79,
+   "ret_3m": -5.27,
+   "ret_6m": -13.68,
+   "pct_from_high": 35.39,
+   "sector": "Breweries & Distilleries",
+   "market_cap_text": "41",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "507690",
+   "isin": "INE247F01018",
+   "name": "Orient Beverages Ltd",
+   "market_cap": 31.58,
+   "pe": 6.54,
+   "pb": 1.1,
+   "roe": 16.89,
+   "roce": 18.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.2,
+   "sales_cagr": 30.84,
+   "profit_cagr": null,
+   "operating_margin": 8.09,
+   "return_1y": -18.33,
+   "ret_3m": -10.88,
+   "ret_6m": -19.85,
+   "pct_from_high": 49.84,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "32",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Other Beverages",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531635",
+   "isin": "INE870J01019",
+   "name": "Silver Oak (India) Ltd",
+   "market_cap": 25.04,
+   "pe": null,
+   "pb": 6.11,
+   "roe": -37.1,
+   "roce": -3.51,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.26,
+   "sales_cagr": -10.03,
+   "profit_cagr": null,
+   "operating_margin": -74.33,
+   "return_1y": -29.86,
+   "ret_3m": -3.22,
+   "ret_6m": -13.68,
+   "pct_from_high": 38.21,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "25",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531406",
+   "isin": "INE234J01018",
+   "name": "Ans Ltd",
+   "market_cap": 24.35,
+   "pe": 36.84,
+   "pb": 4.83,
+   "roe": 13.19,
+   "roce": -16.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.32,
+   "sales_cagr": -53.55,
+   "profit_cagr": null,
+   "operating_margin": -1954.55,
+   "return_1y": 82.85,
+   "ret_3m": 2.79,
+   "ret_6m": 124.06,
+   "pct_from_high": 28.16,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "24",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Other Beverages",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "519367",
+   "isin": "INE213P01027",
+   "name": "Transglobe Foods Ltd",
+   "market_cap": 7.01,
+   "pe": 406.72,
+   "pb": null,
+   "roe": null,
+   "roce": 42.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 1.15,
+   "profit_cagr": 21.05,
+   "operating_margin": 25.95,
+   "return_1y": 19.51,
+   "ret_3m": 15.24,
+   "ret_6m": -0.28,
+   "pct_from_high": 15.09,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "7",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Other Beverages",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "IGLSPIRITS",
+   "isin": "INE2W6901017",
+   "name": "IGL Spirits Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 30.75,
+   "sector": " Fast Moving Consumer Goods",
+   "market_cap_text": null,
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Beverages",
+   "nse_industry": "Beverages",
+   "basic_industry": "Breweries & Distilleries",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "VBL",
+   "name": "Varun Beverages Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5047.7,
+    4334.8,
+    6721.5,
+    8650.6,
+    6815.6
+   ],
+   "operating_profit": [
+    1147.4,
+    639.3,
+    1528.9,
+    2343.0,
+    1426.7
+   ],
+   "net_profit": [
+    741.2,
+    251.8,
+    872.4,
+    1520.8,
+    828.0
+   ],
+   "other_income": [
+    148.0,
+    99.1,
+    43.5,
+    104.4,
+    119.9
+   ],
+   "total_income": [
+    5195.8,
+    4433.9,
+    6765.1,
+    8755.0,
+    6935.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.0,
+   "revenue_qoq_pct": -21.2,
+   "net_profit_yoy_pct": 11.7,
+   "op_margin_pct": [
+    22.7,
+    14.7,
+    22.7,
+    27.1,
+    20.9
+   ],
+   "revenue_text": [
+    "5,048",
+    "4,335",
+    "6,722",
+    "8,651",
+    "6,816"
+   ],
+   "net_profit_text": [
+    "741",
+    "252",
+    "872",
+    "1,521",
+    "828"
+   ],
+   "other_income_text": [
+    "148",
+    "99",
+    "44",
+    "104",
+    "120"
+   ],
+   "total_income_text": [
+    "5,196",
+    "4,434",
+    "6,765",
+    "8,755",
+    "6,935"
+   ],
+   "total_income_yoy_pct": 33.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8958,
+    13391,
+    16321,
+    20481,
+    22226
+   ],
+   "net_profit_yearly": [
+    694,
+    1497,
+    2056,
+    2595,
+    3036
+   ],
+   "operating_profit_yearly": [
+    1655,
+    2788,
+    3609,
+    4711,
+    5049
+   ],
+   "op_margin_yearly_pct": [
+    18.5,
+    20.8,
+    22.1,
+    23.0,
+    22.7
+   ],
+   "revenue_cagr_4y_pct": 25.5,
+   "ttm_net_profit": 3472.95,
+   "pe_ttm": 42.46
+  },
+  {
+   "symbol": "UNITDSPR",
+   "name": "United Spirits Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7199.0,
+    7942.0,
+    6855.0,
+    6122.0,
+    7014.0
+   ],
+   "operating_profit": [
+    660.0,
+    599.0,
+    593.0,
+    429.0,
+    643.0
+   ],
+   "net_profit": [
+    464.2,
+    417.8,
+    539.0,
+    462.6,
+    428.1
+   ],
+   "other_income": [
+    81.0,
+    51.0,
+    295.0,
+    73.0,
+    65.0
+   ],
+   "total_income": [
+    7280.0,
+    7993.0,
+    7150.0,
+    6195.0,
+    7079.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.6,
+   "revenue_qoq_pct": 14.6,
+   "net_profit_yoy_pct": -7.8,
+   "op_margin_pct": [
+    9.2,
+    7.5,
+    8.7,
+    7.0,
+    9.2
+   ],
+   "revenue_text": [
+    "7,199",
+    "7,942",
+    "6,855",
+    "6,122",
+    "7,014"
+   ],
+   "net_profit_text": [
+    "464",
+    "418",
+    "539",
+    "463",
+    "428"
+   ],
+   "other_income_text": [
+    "81",
+    "51",
+    "295",
+    "73",
+    "65"
+   ],
+   "total_income_text": [
+    "7,280",
+    "7,993",
+    "7,150",
+    "6,195",
+    "7,079"
+   ],
+   "total_income_yoy_pct": -2.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    31062,
+    27815,
+    26018,
+    27276,
+    27816
+   ],
+   "net_profit_yearly": [
+    829,
+    1136,
+    1408,
+    1582,
+    1838
+   ],
+   "operating_profit_yearly": [
+    1608,
+    1417,
+    2001,
+    2243,
+    2286
+   ],
+   "op_margin_yearly_pct": [
+    5.2,
+    5.1,
+    7.7,
+    8.2,
+    8.2
+   ],
+   "revenue_cagr_4y_pct": -2.7,
+   "ttm_net_profit": 1621.48,
+   "pe_ttm": 64.37
+  },
+  {
+   "symbol": "RADICO",
+   "name": "Radico Khaitan Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5056.7,
+    5423.8,
+    5182.3,
+    5867.7,
+    5582.7
+   ],
+   "operating_profit": [
+    237.6,
+    267.2,
+    284.5,
+    348.9,
+    357.3
+   ],
+   "net_profit": [
+    139.6,
+    154.9,
+    179.5,
+    229.6,
+    232.3
+   ],
+   "other_income": [
+    2.4,
+    2.6,
+    5.8,
+    1.8,
+    5.0
+   ],
+   "total_income": [
+    5059.1,
+    5426.4,
+    5188.1,
+    5869.5,
+    5587.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.4,
+   "revenue_qoq_pct": -4.9,
+   "net_profit_yoy_pct": 66.5,
+   "op_margin_pct": [
+    4.7,
+    4.9,
+    5.5,
+    5.9,
+    6.4
+   ],
+   "revenue_text": [
+    "5,057",
+    "5,424",
+    "5,182",
+    "5,868",
+    "5,583"
+   ],
+   "net_profit_text": [
+    "140",
+    "155",
+    "179",
+    "230",
+    "232"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "6",
+    "2",
+    "5"
+   ],
+   "total_income_text": [
+    "5,059",
+    "5,426",
+    "5,188",
+    "5,869",
+    "5,588"
+   ],
+   "total_income_yoy_pct": 10.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12470,
+    12744,
+    15484,
+    17099,
+    20976
+   ],
+   "net_profit_yearly": [
+    263,
+    220,
+    262,
+    346,
+    604
+   ],
+   "operating_profit_yearly": [
+    402,
+    358,
+    506,
+    674,
+    1021
+   ],
+   "op_margin_yearly_pct": [
+    3.2,
+    2.8,
+    3.3,
+    3.9,
+    4.9
+   ],
+   "revenue_cagr_4y_pct": 13.9,
+   "ttm_net_profit": 796.34,
+   "pe_ttm": 71.85
+  },
+  {
+   "symbol": "UBL",
+   "name": "United Breweries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3737.3,
+    3937.0,
+    4408.4,
+    5919.4,
+    4623.0
+   ],
+   "operating_profit": [
+    129.7,
+    225.8,
+    139.2,
+    282.6,
+    258.9
+   ],
+   "net_profit": [
+    46.5,
+    81.0,
+    101.8,
+    166.3,
+    135.3
+   ],
+   "other_income": [
+    14.9,
+    11.1,
+    8.2,
+    50.7,
+    41.3
+   ],
+   "total_income": [
+    3752.2,
+    3948.1,
+    4416.6,
+    5970.1,
+    4664.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.7,
+   "revenue_qoq_pct": -21.9,
+   "net_profit_yoy_pct": 190.9,
+   "op_margin_pct": [
+    3.5,
+    5.7,
+    3.2,
+    4.8,
+    5.6
+   ],
+   "revenue_text": [
+    "3,737",
+    "3,937",
+    "4,408",
+    "5,919",
+    "4,623"
+   ],
+   "net_profit_text": [
+    "47",
+    "81",
+    "102",
+    "166",
+    "135"
+   ],
+   "other_income_text": [
+    "15",
+    "11",
+    "8",
+    "51",
+    "41"
+   ],
+   "total_income_text": [
+    "3,752",
+    "3,948",
+    "4,417",
+    "5,970",
+    "4,664"
+   ],
+   "total_income_yoy_pct": 24.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13124,
+    16651,
+    18380,
+    19409,
+    17463
+   ],
+   "net_profit_yearly": [
+    365,
+    304,
+    410,
+    442,
+    413
+   ],
+   "operating_profit_yearly": [
+    697,
+    616,
+    696,
+    841,
+    806
+   ],
+   "op_margin_yearly_pct": [
+    5.3,
+    3.7,
+    3.8,
+    4.3,
+    4.6
+   ],
+   "revenue_cagr_4y_pct": 7.4,
+   "ttm_net_profit": 484.42,
+   "pe_ttm": 69.29
+  },
+  {
+   "symbol": "ABDL",
+   "name": "Allied Blenders & Distillers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1952.6,
+    1933.6,
+    1908.8,
+    1809.2,
+    2085.5
+   ],
+   "operating_profit": [
+    125.4,
+    135.7,
+    169.1,
+    115.5,
+    139.2
+   ],
+   "net_profit": [
+    64.3,
+    66.5,
+    41.0,
+    49.2,
+    71.5
+   ],
+   "other_income": [
+    4.8,
+    1.2,
+    12.9,
+    4.6,
+    4.0
+   ],
+   "total_income": [
+    1957.3,
+    1934.8,
+    1921.7,
+    1813.8,
+    2089.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.8,
+   "revenue_qoq_pct": 15.3,
+   "net_profit_yoy_pct": 11.2,
+   "op_margin_pct": [
+    6.4,
+    7.0,
+    8.9,
+    6.4,
+    6.7
+   ],
+   "revenue_text": [
+    "1,953",
+    "1,934",
+    "1,909",
+    "1,809",
+    "2,085"
+   ],
+   "net_profit_text": [
+    "64",
+    "66",
+    "41",
+    "49",
+    "72"
+   ],
+   "other_income_text": [
+    "5",
+    "1",
+    "13",
+    "5",
+    "4"
+   ],
+   "total_income_text": [
+    "1,957",
+    "1,935",
+    "1,922",
+    "1,814",
+    "2,089"
+   ],
+   "total_income_yoy_pct": 6.7,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7669,
+    8073,
+    7571
+   ],
+   "net_profit_yearly": [
+    2,
+    195,
+    228
+   ],
+   "operating_profit_yearly": [
+    242,
+    431,
+    542
+   ],
+   "op_margin_yearly_pct": [
+    3.2,
+    5.3,
+    7.2
+   ],
+   "ttm_net_profit": 228.19,
+   "pe_ttm": 95.86
+  },
+  {
+   "symbol": "TI",
+   "name": "Tilaknagar Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    863.9,
+    915.6,
+    1453.0,
+    2090.1,
+    2252.4
+   ],
+   "operating_profit": [
+    94.5,
+    60.2,
+    110.0,
+    154.6,
+    168.9
+   ],
+   "net_profit": [
+    88.5,
+    52.7,
+    -105.4,
+    -14.9,
+    31.6
+   ],
+   "other_income": [
+    4.3,
+    2.1,
+    12.7,
+    7.0,
+    4.5
+   ],
+   "total_income": [
+    868.1,
+    917.7,
+    1465.7,
+    2097.1,
+    2257.0
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 160.7,
+   "revenue_qoq_pct": 7.8,
+   "net_profit_yoy_pct": -64.3,
+   "op_margin_pct": [
+    10.9,
+    6.6,
+    7.6,
+    7.4,
+    7.5
+   ],
+   "revenue_text": [
+    "864",
+    "916",
+    "1,453",
+    "2,090",
+    "2,252"
+   ],
+   "net_profit_text": [
+    "89",
+    "53",
+    "−105",
+    "−15",
+    "32"
+   ],
+   "other_income_text": [
+    "4",
+    "2",
+    "13",
+    "7",
+    "5"
+   ],
+   "total_income_text": [
+    "868",
+    "918",
+    "1,466",
+    "2,097",
+    "2,257"
+   ],
+   "total_income_yoy_pct": 160.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1792,
+    2469,
+    2958,
+    3175,
+    5248
+   ],
+   "net_profit_yearly": [
+    45,
+    150,
+    138,
+    230,
+    21
+   ],
+   "operating_profit_yearly": [
+    112,
+    137,
+    185,
+    255,
+    419
+   ],
+   "op_margin_yearly_pct": [
+    6.3,
+    5.6,
+    6.3,
+    8.0,
+    8.0
+   ],
+   "revenue_cagr_4y_pct": 30.8,
+   "ttm_net_profit": -36.06,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PICCADIL",
+   "name": "Piccadily Agro Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    232.7,
+    313.8,
+    359.6,
+    270.5,
+    277.9
+   ],
+   "operating_profit": [
+    46.3,
+    77.8,
+    71.4,
+    43.7,
+    51.1
+   ],
+   "net_profit": [
+    26.7,
+    47.7,
+    44.7,
+    21.4,
+    23.2
+   ],
+   "other_income": [
+    1.6,
+    1.4,
+    4.1,
+    3.1,
+    1.0
+   ],
+   "total_income": [
+    234.3,
+    315.2,
+    363.6,
+    273.6,
+    278.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.4,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": -13.1,
+   "op_margin_pct": [
+    19.9,
+    24.8,
+    19.9,
+    16.2,
+    18.4
+   ],
+   "revenue_text": [
+    "233",
+    "314",
+    "360",
+    "270",
+    "278"
+   ],
+   "net_profit_text": [
+    "27",
+    "48",
+    "45",
+    "21",
+    "23"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "4",
+    "3",
+    "1"
+   ],
+   "total_income_text": [
+    "234",
+    "315",
+    "364",
+    "274",
+    "279"
+   ],
+   "total_income_yoy_pct": 19.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    575,
+    636,
+    828,
+    886,
+    1135
+   ],
+   "net_profit_yearly": [
+    29,
+    22,
+    110,
+    102,
+    138
+   ],
+   "operating_profit_yearly": [
+    69,
+    62,
+    150,
+    183,
+    233
+   ],
+   "op_margin_yearly_pct": [
+    12.0,
+    9.7,
+    18.1,
+    20.6,
+    20.6
+   ],
+   "revenue_cagr_4y_pct": 18.5,
+   "ttm_net_profit": 137.06,
+   "pe_ttm": 31.36
+  },
+  {
+   "symbol": "GLOBUSSPR",
+   "name": "Globus Spirits Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    871.8,
+    938.4,
+    851.1,
+    1151.9,
+    1098.9
+   ],
+   "operating_profit": [
+    59.4,
+    75.0,
+    66.6,
+    77.5,
+    60.2
+   ],
+   "net_profit": [
+    21.9,
+    30.6,
+    21.3,
+    26.6,
+    14.2
+   ],
+   "other_income": [
+    2.8,
+    2.7,
+    4.9,
+    1.7,
+    3.2
+   ],
+   "total_income": [
+    874.6,
+    941.1,
+    856.0,
+    1153.6,
+    1102.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.1,
+   "revenue_qoq_pct": -4.6,
+   "net_profit_yoy_pct": -35.4,
+   "op_margin_pct": [
+    6.8,
+    8.0,
+    7.8,
+    6.7,
+    5.5
+   ],
+   "revenue_text": [
+    "872",
+    "938",
+    "851",
+    "1,152",
+    "1,099"
+   ],
+   "net_profit_text": [
+    "22",
+    "31",
+    "21",
+    "27",
+    "14"
+   ],
+   "other_income_text": [
+    "3",
+    "3",
+    "5",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "875",
+    "941",
+    "856",
+    "1,154",
+    "1,102"
+   ],
+   "total_income_yoy_pct": 26.0,
+   "years": [
+    "FY20",
+    "FY21",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1267,
+    1672,
+    3147,
+    3519,
+    3613
+   ],
+   "net_profit_yearly": [
+    50,
+    141,
+    96,
+    23,
+    92
+   ],
+   "operating_profit_yearly": [
+    125,
+    255,
+    169,
+    151,
+    258
+   ],
+   "op_margin_yearly_pct": [
+    9.8,
+    15.2,
+    5.4,
+    4.3,
+    7.2
+   ],
+   "revenue_cagr_4y_pct": 29.9,
+   "ttm_net_profit": 92.76,
+   "pe_ttm": 23.0
+  },
+  {
+   "symbol": "GMBREW",
+   "name": "GM Breweries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    812.1,
+    802.9,
+    860.6
+   ],
+   "operating_profit": [
+    52.4,
+    46.5,
+    49.9
+   ],
+   "net_profit": [
+    54.1,
+    37.7,
+    39.3
+   ],
+   "other_income": [
+    17.3,
+    5.5,
+    4.1
+   ],
+   "total_income": [
+    829.4,
+    808.5,
+    864.8
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2977
+   ],
+   "net_profit_yearly": [
+    157
+   ],
+   "operating_profit_yearly": [
+    181
+   ],
+   "op_margin_yearly_pct": [
+    6.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "INDIAGLYCO",
+   "name": "India Glycols Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2412.4,
+    2551.1,
+    2360.0,
+    2988.4,
+    362.4
+   ],
+   "operating_profit": [
+    157.6,
+    175.5,
+    166.5,
+    169.6,
+    38.8
+   ],
+   "net_profit": [
+    65.1,
+    67.6,
+    86.9,
+    96.8,
+    23.7
+   ],
+   "other_income": [
+    2.2,
+    0.7,
+    0.6,
+    0.4,
+    0.3
+   ],
+   "total_income": [
+    2414.6,
+    2551.8,
+    2360.6,
+    2988.8,
+    362.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -85.0,
+   "revenue_qoq_pct": -87.9,
+   "net_profit_yoy_pct": -63.6,
+   "op_margin_pct": [
+    6.5,
+    6.9,
+    7.1,
+    5.7,
+    10.7
+   ],
+   "revenue_text": [
+    "2,412",
+    "2,551",
+    "2,360",
+    "2,988",
+    "362"
+   ],
+   "net_profit_text": [
+    "65",
+    "68",
+    "87",
+    "97",
+    "24"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2,415",
+    "2,552",
+    "2,361",
+    "2,989",
+    "363"
+   ],
+   "total_income_yoy_pct": -85.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6601,
+    6642,
+    7922,
+    9039,
+    9827
+   ],
+   "net_profit_yearly": [
+    340,
+    125,
+    173,
+    231,
+    293
+   ],
+   "operating_profit_yearly": [
+    255,
+    296,
+    402,
+    511,
+    649
+   ],
+   "op_margin_yearly_pct": [
+    3.9,
+    4.4,
+    5.1,
+    5.7,
+    6.6
+   ],
+   "revenue_cagr_4y_pct": 10.5,
+   "ttm_net_profit": 274.97,
+   "pe_ttm": 6.11
+  },
+  {
+   "symbol": "SDBL",
+   "name": "Som Distilleries & Breweries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    476.4,
+    482.6,
+    458.2,
+    609.2,
+    425.8
+   ],
+   "operating_profit": [
+    40.1,
+    19.4,
+    -44.2,
+    15.0,
+    17.6
+   ],
+   "net_profit": [
+    19.1,
+    4.6,
+    -55.8,
+    1.6,
+    -4.0
+   ],
+   "other_income": [
+    0.4,
+    3.7,
+    1.4,
+    0.2,
+    0.1
+   ],
+   "total_income": [
+    476.8,
+    486.2,
+    459.6,
+    609.4,
+    425.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -10.6,
+   "revenue_qoq_pct": -30.1,
+   "net_profit_yoy_pct": -121.2,
+   "op_margin_pct": [
+    8.4,
+    4.0,
+    -9.6,
+    2.5,
+    4.1
+   ],
+   "revenue_text": [
+    "476",
+    "483",
+    "458",
+    "609",
+    "426"
+   ],
+   "net_profit_text": [
+    "19",
+    "5",
+    "−56",
+    "2",
+    "−4"
+   ],
+   "other_income_text": [
+    "0",
+    "4",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "477",
+    "486",
+    "460",
+    "609",
+    "426"
+   ],
+   "total_income_yoy_pct": -10.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    654,
+    1498,
+    2464,
+    2831,
+    2302
+   ],
+   "net_profit_yearly": [
+    -10,
+    60,
+    86,
+    104,
+    9
+   ],
+   "operating_profit_yearly": [
+    17,
+    102,
+    149,
+    176,
+    86
+   ],
+   "op_margin_yearly_pct": [
+    2.6,
+    6.8,
+    6.1,
+    6.2,
+    3.7
+   ],
+   "revenue_cagr_4y_pct": 37.0,
+   "ttm_net_profit": -53.61,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SULA",
+   "name": "Sula Vineyards Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    139.7,
+    195.7,
+    142.6,
+    120.8,
+    145.4
+   ],
+   "operating_profit": [
+    25.5,
+    31.9,
+    27.7,
+    16.6,
+    27.5
+   ],
+   "net_profit": [
+    6.0,
+    9.1,
+    8.6,
+    1.1,
+    8.1
+   ],
+   "other_income": [
+    0.8,
+    0.9,
+    1.6,
+    2.4,
+    0.9
+   ],
+   "total_income": [
+    140.5,
+    196.6,
+    144.2,
+    123.2,
+    146.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.1,
+   "revenue_qoq_pct": 20.4,
+   "net_profit_yoy_pct": 34.4,
+   "op_margin_pct": [
+    18.2,
+    16.3,
+    19.5,
+    13.7,
+    18.9
+   ],
+   "revenue_text": [
+    "140",
+    "196",
+    "143",
+    "121",
+    "145"
+   ],
+   "net_profit_text": [
+    "6",
+    "9",
+    "9",
+    "1",
+    "8"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "140",
+    "197",
+    "144",
+    "123",
+    "146"
+   ],
+   "total_income_yoy_pct": 4.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    553,
+    609,
+    619,
+    596
+   ],
+   "net_profit_yearly": [
+    84,
+    93,
+    70,
+    26
+   ],
+   "operating_profit_yearly": [
+    157,
+    176,
+    149,
+    103
+   ],
+   "op_margin_yearly_pct": [
+    28.5,
+    28.9,
+    24.1,
+    17.4
+   ],
+   "ttm_net_profit": 26.84,
+   "pe_ttm": 40.47
+  },
+  {
+   "symbol": "ASALCBR",
+   "name": "Associated Alcohols & Breweries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    256.9,
+    264.5,
+    241.6,
+    286.3,
+    277.0
+   ],
+   "operating_profit": [
+    24.0,
+    41.5,
+    40.3,
+    29.9,
+    17.7
+   ],
+   "net_profit": [
+    14.0,
+    27.3,
+    23.5,
+    17.8,
+    8.0
+   ],
+   "other_income": [
+    1.0,
+    1.8,
+    1.4,
+    3.1,
+    2.0
+   ],
+   "total_income": [
+    258.0,
+    266.4,
+    243.0,
+    289.4,
+    279.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.8,
+   "revenue_qoq_pct": -3.3,
+   "net_profit_yoy_pct": -42.9,
+   "op_margin_pct": [
+    9.3,
+    15.7,
+    16.7,
+    10.4,
+    6.4
+   ],
+   "revenue_text": [
+    "257",
+    "265",
+    "242",
+    "286",
+    "277"
+   ],
+   "net_profit_text": [
+    "14",
+    "27",
+    "24",
+    "18",
+    "8"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "1",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "258",
+    "266",
+    "243",
+    "289",
+    "279"
+   ],
+   "total_income_yoy_pct": 8.1,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1097,
+    1033
+   ],
+   "net_profit_yearly": [
+    81,
+    88
+   ],
+   "operating_profit_yearly": [
+    128,
+    143
+   ],
+   "op_margin_yearly_pct": [
+    11.7,
+    13.8
+   ],
+   "ttm_net_profit": 76.63,
+   "pe_ttm": 12.05
+  },
+  {
+   "symbol": "IFBAGRO",
+   "name": "IFB Agro Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    532.9,
+    470.9,
+    492.1,
+    520.8,
+    619.0
+   ],
+   "operating_profit": [
+    37.3,
+    18.2,
+    22.8,
+    31.4,
+    38.8
+   ],
+   "net_profit": [
+    22.7,
+    7.3,
+    9.3,
+    20.4,
+    25.5
+   ],
+   "other_income": [
+    4.5,
+    4.3,
+    3.8,
+    5.2,
+    5.4
+   ],
+   "total_income": [
+    537.4,
+    475.2,
+    495.9,
+    525.9,
+    624.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.2,
+   "revenue_qoq_pct": 18.9,
+   "net_profit_yoy_pct": 12.2,
+   "op_margin_pct": [
+    7.0,
+    3.9,
+    4.6,
+    6.0,
+    6.3
+   ],
+   "revenue_text": [
+    "533",
+    "471",
+    "492",
+    "521",
+    "619"
+   ],
+   "net_profit_text": [
+    "23",
+    "7",
+    "9",
+    "20",
+    "25"
+   ],
+   "other_income_text": [
+    "5",
+    "4",
+    "4",
+    "5",
+    "5"
+   ],
+   "total_income_text": [
+    "537",
+    "475",
+    "496",
+    "526",
+    "624"
+   ],
+   "total_income_yoy_pct": 16.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2279,
+    1571,
+    1380,
+    1538,
+    1912
+   ],
+   "net_profit_yearly": [
+    59,
+    49,
+    -8,
+    22,
+    56
+   ],
+   "operating_profit_yearly": [
+    75,
+    73,
+    -10,
+    37,
+    100
+   ],
+   "op_margin_yearly_pct": [
+    3.3,
+    4.6,
+    -0.8,
+    2.4,
+    5.2
+   ],
+   "revenue_cagr_4y_pct": -4.3,
+   "ttm_net_profit": 62.43,
+   "pe_ttm": 13.05
+  },
+  {
+   "symbol": "BCLIND",
+   "name": "Bcl Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    719.4,
+    756.1,
+    608.0,
+    623.4,
+    695.3
+   ],
+   "operating_profit": [
+    67.1,
+    66.6,
+    54.7,
+    61.1,
+    62.3
+   ],
+   "net_profit": [
+    28.9,
+    32.1,
+    23.3,
+    32.2,
+    29.2
+   ],
+   "other_income": [
+    1.5,
+    1.8,
+    3.2,
+    4.6,
+    4.0
+   ],
+   "total_income": [
+    720.9,
+    757.9,
+    611.2,
+    628.1,
+    699.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.4,
+   "revenue_qoq_pct": 11.5,
+   "net_profit_yoy_pct": 1.1,
+   "op_margin_pct": [
+    9.3,
+    8.8,
+    9.0,
+    9.8,
+    9.0
+   ],
+   "revenue_text": [
+    "719",
+    "756",
+    "608",
+    "623",
+    "695"
+   ],
+   "net_profit_text": [
+    "29",
+    "32",
+    "23",
+    "32",
+    "29"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "4"
+   ],
+   "total_income_text": [
+    "721",
+    "758",
+    "611",
+    "628",
+    "699"
+   ],
+   "total_income_yoy_pct": -3.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1993,
+    1820,
+    2201,
+    2910,
+    2904
+   ],
+   "net_profit_yearly": [
+    85,
+    64,
+    90,
+    95,
+    115
+   ],
+   "operating_profit_yearly": [
+    138,
+    124,
+    191,
+    205,
+    242
+   ],
+   "op_margin_yearly_pct": [
+    6.9,
+    6.8,
+    8.7,
+    7.0,
+    8.3
+   ],
+   "revenue_cagr_4y_pct": 9.9,
+   "ttm_net_profit": 116.91,
+   "pe_ttm": 6.71
+  },
+  {
+   "symbol": "507155",
+   "name": "Jagatjit Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    99.2,
+    35.9,
+    104.0,
+    186.8,
+    192.2
+   ],
+   "operating_profit": [
+    -14.4,
+    -16.9,
+    -9.8,
+    0.6,
+    5.3
+   ],
+   "net_profit": [
+    -27.9,
+    64.4,
+    -16.4,
+    -8.3,
+    -3.9
+   ],
+   "other_income": [
+    3.9,
+    97.8,
+    4.6,
+    3.7,
+    3.2
+   ],
+   "total_income": [
+    103.1,
+    133.7,
+    108.5,
+    190.5,
+    195.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 93.8,
+   "revenue_qoq_pct": 2.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -14.5,
+    -47.2,
+    -9.5,
+    0.3,
+    2.8
+   ],
+   "revenue_text": [
+    "99",
+    "36",
+    "104",
+    "187",
+    "192"
+   ],
+   "net_profit_text": [
+    "−28",
+    "64",
+    "−16",
+    "−8",
+    "−4"
+   ],
+   "other_income_text": [
+    "4",
+    "98",
+    "5",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "103",
+    "134",
+    "109",
+    "190",
+    "195"
+   ],
+   "total_income_yoy_pct": 89.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    451,
+    582,
+    708,
+    642,
+    364
+   ],
+   "net_profit_yearly": [
+    0,
+    7,
+    8,
+    -23,
+    10
+   ],
+   "operating_profit_yearly": [
+    -13,
+    6,
+    17,
+    -14,
+    -47
+   ],
+   "op_margin_yearly_pct": [
+    -2.9,
+    0.9,
+    2.5,
+    -2.2,
+    -13.0
+   ],
+   "revenue_cagr_4y_pct": -5.3,
+   "ttm_net_profit": 35.86,
+   "pe_ttm": 15.32
+  },
+  {
+   "symbol": "RAMANEWS",
+   "name": "Shree Rama Newsprint Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6.8,
+    8.8,
+    7.9,
+    9.7,
+    8.1
+   ],
+   "operating_profit": [
+    0.2,
+    0.7,
+    -1.7,
+    -0.8,
+    -0.3
+   ],
+   "net_profit": [
+    -10.2,
+    -10.2,
+    -37.9,
+    -10.5,
+    -10.8
+   ],
+   "other_income": [
+    2.2,
+    1.7,
+    2.1,
+    1.7,
+    1.7
+   ],
+   "total_income": [
+    9.0,
+    10.5,
+    10.0,
+    11.4,
+    9.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.0,
+   "revenue_qoq_pct": -17.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    3.2,
+    8.3,
+    -22.1,
+    -7.7,
+    -3.5
+   ],
+   "revenue_text": [
+    "7",
+    "9",
+    "8",
+    "10",
+    "8"
+   ],
+   "net_profit_text": [
+    "−10",
+    "−10",
+    "−38",
+    "−10",
+    "−11"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "9",
+    "10",
+    "10",
+    "11",
+    "10"
+   ],
+   "total_income_yoy_pct": 8.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    330,
+    47,
+    47,
+    44,
+    33
+   ],
+   "net_profit_yearly": [
+    -70,
+    -118,
+    -48,
+    -106,
+    -69
+   ],
+   "operating_profit_yearly": [
+    -10,
+    4,
+    7,
+    7,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -3.0,
+    9.5,
+    13.9,
+    15.9,
+    0.7
+   ],
+   "revenue_cagr_4y_pct": -43.9,
+   "ttm_net_profit": -37.45,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "541741",
+   "name": "Fratelli Vineyards Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    45.9,
+    63.6,
+    35.3,
+    44.7,
+    45.2
+   ],
+   "operating_profit": [
+    0.8,
+    -0.6,
+    -5.0,
+    0.3,
+    -0.8
+   ],
+   "net_profit": [
+    -3.3,
+    -8.7,
+    -7.0,
+    -3.7,
+    -4.8
+   ],
+   "other_income": [
+    0.5,
+    1.0,
+    1.0,
+    0.7,
+    0.8
+   ],
+   "total_income": [
+    46.4,
+    64.6,
+    36.3,
+    45.4,
+    46.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -1.4,
+   "revenue_qoq_pct": 1.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    1.7,
+    -0.9,
+    -14.2,
+    0.7,
+    -1.7
+   ],
+   "revenue_text": [
+    "46",
+    "64",
+    "35",
+    "45",
+    "45"
+   ],
+   "net_profit_text": [
+    "−3",
+    "−9",
+    "−7",
+    "−4",
+    "−5"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "46",
+    "65",
+    "36",
+    "45",
+    "46"
+   ],
+   "total_income_yoy_pct": -0.8,
+   "years": [
+    "FY19",
+    "FY20",
+    "FY21",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    488,
+    303,
+    245,
+    302,
+    181
+   ],
+   "net_profit_yearly": [
+    2,
+    -3,
+    -2,
+    -14,
+    -25
+   ],
+   "operating_profit_yearly": [
+    9,
+    2,
+    1,
+    -6,
+    -8
+   ],
+   "op_margin_yearly_pct": [
+    1.9,
+    0.7,
+    0.6,
+    -2.0,
+    -4.3
+   ],
+   "revenue_cagr_4y_pct": -21.9,
+   "ttm_net_profit": -24.21,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539546",
+   "name": "Agribio Spirits Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    16.9,
+    7.8,
+    12.9,
+    0.6,
+    16.3
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.2,
+    -0.1,
+    -0.1,
+    0.2
+   ],
+   "net_profit": [
+    1.1,
+    1.1,
+    0.9,
+    1.2,
+    0.8
+   ],
+   "other_income": [
+    0.6,
+    0.7,
+    0.6,
+    0.6,
+    0.3
+   ],
+   "total_income": [
+    17.4,
+    8.5,
+    13.5,
+    1.2,
+    16.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.3,
+   "revenue_qoq_pct": 2487.3,
+   "net_profit_yoy_pct": -28.7,
+   "op_margin_pct": [
+    -0.4,
+    -2.6,
+    -1.0,
+    -22.2,
+    1.0
+   ],
+   "revenue_text": [
+    "17",
+    "8",
+    "13",
+    "1",
+    "16"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "17",
+    "9",
+    "14",
+    "1",
+    "17"
+   ],
+   "total_income_yoy_pct": -4.7,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    18,
+    21,
+    18,
+    45
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    1,
+    4
+   ],
+   "operating_profit_yearly": [
+    1,
+    1,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    4.0,
+    3.7,
+    -4.5,
+    -1.0
+   ],
+   "ttm_net_profit": 3.98,
+   "pe_ttm": 86.69
+  },
+  {
+   "symbol": "544451",
+   "name": "Monika Alcobev Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    140,
+    191,
+    238,
+    301
+   ],
+   "net_profit_yearly": [
+    13,
+    17,
+    23,
+    32
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    45
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    15.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526211",
+   "name": "Suraj Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    31.3,
+    30.6,
+    34.4,
+    72.8,
+    100.1
+   ],
+   "operating_profit": [
+    1.8,
+    0.1,
+    1.7,
+    6.6,
+    9.2
+   ],
+   "net_profit": [
+    -0.1,
+    0.8,
+    -0.2,
+    4.2,
+    4.7
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    31.3,
+    30.6,
+    34.7,
+    72.8,
+    100.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 219.7,
+   "revenue_qoq_pct": 37.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    5.7,
+    0.2,
+    4.8,
+    9.0,
+    9.2
+   ],
+   "revenue_text": [
+    "31",
+    "31",
+    "34",
+    "73",
+    "100"
+   ],
+   "net_profit_text": [
+    "−0",
+    "1",
+    "−0",
+    "4",
+    "5"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "31",
+    "31",
+    "35",
+    "73",
+    "100"
+   ],
+   "total_income_yoy_pct": 219.6,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    67,
+    51,
+    30,
+    111
+   ],
+   "net_profit_yearly": [
+    7,
+    4,
+    4,
+    -1
+   ],
+   "operating_profit_yearly": [
+    8,
+    3,
+    -2,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    11.9,
+    6.5,
+    -6.0,
+    2.7
+   ],
+   "ttm_net_profit": 9.45,
+   "pe_ttm": 23.76
+  },
+  {
+   "symbol": "512361",
+   "name": "Cupid Breweries & Distilleries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [],
+   "operating_profit": [
+    -2.4,
+    -0.2,
+    -0.8,
+    -0.4,
+    -0.3
+   ],
+   "net_profit": [
+    -2.4,
+    -0.2,
+    -1.3,
+    -0.8,
+    -0.9
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [],
+   "net_profit_yearly": [
+    -4
+   ],
+   "operating_profit_yearly": [
+    -3
+   ],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": -3.26,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "COMFINTE",
+   "name": "Comfort Intech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    46.8,
+    69.3,
+    32.3,
+    38.4,
+    38.8
+   ],
+   "operating_profit": [
+    2.9,
+    3.4,
+    2.9,
+    1.5,
+    1.4
+   ],
+   "net_profit": [
+    -2.1,
+    -0.4,
+    -5.7,
+    4.7,
+    -1.9
+   ],
+   "other_income": [
+    -2.2,
+    -1.5,
+    -2.2,
+    1.7,
+    0.1
+   ],
+   "total_income": [
+    44.5,
+    67.8,
+    30.1,
+    40.0,
+    38.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -16.9,
+   "revenue_qoq_pct": 1.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    6.1,
+    4.9,
+    9.1,
+    3.9,
+    3.5
+   ],
+   "revenue_text": [
+    "47",
+    "69",
+    "32",
+    "38",
+    "39"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−0",
+    "−6",
+    "5",
+    "−2"
+   ],
+   "other_income_text": [
+    "−2",
+    "−1",
+    "−2",
+    "2",
+    "0"
+   ],
+   "total_income_text": [
+    "45",
+    "68",
+    "30",
+    "40",
+    "39"
+   ],
+   "total_income_yoy_pct": -12.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    132,
+    164,
+    186,
+    182,
+    176
+   ],
+   "net_profit_yearly": [
+    8,
+    7,
+    17,
+    11,
+    -3
+   ],
+   "operating_profit_yearly": [
+    7,
+    8,
+    10,
+    9,
+    11
+   ],
+   "op_margin_yearly_pct": [
+    5.4,
+    4.9,
+    5.1,
+    5.1,
+    6.2
+   ],
+   "revenue_cagr_4y_pct": 7.3,
+   "ttm_net_profit": -3.32,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "523309",
+   "name": "Shri Gang Industries & Allied Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    87.8,
+    123.8,
+    105.2,
+    112.2,
+    103.6
+   ],
+   "operating_profit": [
+    5.5,
+    21.3,
+    5.1,
+    5.1,
+    3.1
+   ],
+   "net_profit": [
+    1.7,
+    14.0,
+    2.0,
+    2.1,
+    0.5
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.4,
+    0.5,
+    0.4
+   ],
+   "total_income": [
+    87.9,
+    123.9,
+    105.6,
+    112.7,
+    104.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.1,
+   "revenue_qoq_pct": -7.6,
+   "net_profit_yoy_pct": -70.0,
+   "op_margin_pct": [
+    6.2,
+    17.2,
+    4.8,
+    4.5,
+    3.0
+   ],
+   "revenue_text": [
+    "88",
+    "124",
+    "105",
+    "112",
+    "104"
+   ],
+   "net_profit_text": [
+    "2",
+    "14",
+    "2",
+    "2",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "88",
+    "124",
+    "106",
+    "113",
+    "104"
+   ],
+   "total_income_yoy_pct": 18.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    80,
+    139,
+    289,
+    353,
+    402
+   ],
+   "net_profit_yearly": [
+    6,
+    13,
+    15,
+    29,
+    19
+   ],
+   "operating_profit_yearly": [
+    8,
+    18,
+    30,
+    48,
+    36
+   ],
+   "op_margin_yearly_pct": [
+    10.0,
+    12.9,
+    10.4,
+    13.7,
+    9.0
+   ],
+   "revenue_cagr_4y_pct": 49.7,
+   "ttm_net_profit": 18.52,
+   "pe_ttm": 6.43
+  },
+  {
+   "symbol": "542910",
+   "name": "Valencia Nutrition Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8
+   ],
+   "net_profit_yearly": [
+    1
+   ],
+   "operating_profit_yearly": [
+    0
+   ],
+   "op_margin_yearly_pct": [
+    2.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "35 listed companies, worth ₹3.95 lakh Cr; alcohol makers are 60% and soft drinks 36%. Profit rose 11% in Jul–Sep 2026 on revenue +4.8%; the median stock is down 14% in a year.",
+     "text": "Companies 35 17 with full data, 100% of value Total market value ₹3.95 lakh Cr Largest 5 hold 92% · 11 Dec 2026 Net profit, Jul–Sep 2026 +11.3% 12 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 38.3× Companies with a profit Median 1-year move −14.5% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Varun's volumes jumped; United Spirits spent more on ads and earned less; Radico and United Breweries grew profit fast.",
+     "text": "Jul–Sep Varun Beverages : volumes +28.7%; gross margin −3.3 points on packaging costs. 28 Oct United Spirits : net sales value i +2.8%; advertising i 11.6% of sales against 7.6%; profit −8%. Jul–Sep Radico Khaitan profit +66.5%; United Breweries +190.9% (FinLit). 30 Nov IIP consumer non-durables +11.4% in October. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of spirits, beer, wine and soft drinks; alcohol makers are about three-fifths of the value.",
+     "text": "Alcohol makers sell through state-controlled channels at prices and taxes each state sets ( state excise i ); premium brands earn more. Varun Beverages bottles PepsiCo drinks in India and Africa and grows with summer heat and new territories. Who does what Company What it does Varun Beverages PepsiCo bottler in India and Africa United Spirits Johnnie Walker, Black Dog, McDowell's (Diageo India) Radico Khaitan Magic Moments, Rampur whisky United Breweries Kingfisher, Heineken beer Allied Blenders & Distillers Officer's Choice whisky (Allied Blenders) Tilaknagar Industries Mansion House brandy (Tilaknagar) Piccadily Agro Industries Indri whisky, malt spirit Globus Spirits Grain spirit and brands Sula Vineyards Wine Bcl Industries Grain spirit, edible oil"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "Alcohol makers are 60% of the value and soft drinks 36%.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Soft drinks (Varun) Varun Beverages ₹1.41 lakh Cr +35.0% ₹828 Cr +11.7% Spirits, premium-led United Spirits , Radico Khaitan , Piccadily Agro Industries ₹1.70 lakh Cr +3.1% ₹684 Cr +8.4% Spirits, mass and mid Allied Blenders & Distillers , Tilaknagar Industries , Globus Spirits ₹0.39 lakh Cr +12.7% ₹86 Cr −0.7% Beer and wine United Breweries , Sula Vineyards ₹0.36 lakh Cr +23.0% ₹143 Cr +172.9% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Breweries & Distilleries 29 5 ₹2.37 lakh Cr +7.6% +21.4% 78.3× Other Beverages 5 1 ₹1.41 lakh Cr +35.0% +11.7% 42.2× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Varun's volumes rose 28.7% in Jul–Sep 2026; United Spirits' net sales rose 2.8%.",
+     "text": "Measure Latest Period What it tells you Varun volumes 354.4 m cases +28.7% Jul–Sep 2026 India +22.5% United Spirits net sales ₹3,258 Cr +2.8% Jul–Sep 2026 Spirits demand IIP consumer non-durables +11.4% Oct 2026 Factory output CPI inflation 6.09% Oct 2026 Household budgets Sources: company filings; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Brand owners earn a gross margin over grain, glass and sugar; operating margin was 10.8%.",
+     "text": "Prestige & Above i mix. Premium brands earn more. A&P i . United Spirits raised it to 11.6% of sales. Input costs. Grain spirit, glass, PET and sugar. State excise i . Prices and taxes by state. Volumes. Weather for soft drinks and beer."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Consumer non-durables output rose 11.4% in October; inflation was 6.09%.",
+     "text": "Indicator Latest Period What it means here Doc IIP +11.4% non-durables Oct 2026 Output IIP CPI 6.09% Oct 2026 Budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a beverage company",
+     "lead": "For alcohol makers use net sales value, not gross revenue; read volumes, premium mix and advertising.",
+     "text": "Check What it tells you Net sales value i Real sales Volume growth Demand Premium share i Margin A&P i Brand investment Gross margin Input costs Median P/E here is 38.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "8 of 17 stocks are above their 50-day average and 3 trade within 10% of their 52-week high; the median stock is 35.7% below its high and moved −5.8% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 8 of 17 11 Dec 2026 Within 10% of 52-week high 3 of 17 11 Dec 2026 Median from 52-week high −35.7% Latest price Median 3-month move −5.8% Weekly closes Value-weighted 3 months +6.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is spirits demand slowing or is it ad spending? United Spirits' sales rose only 2.8% while it raised advertising to 11.6% of sales.",
+     "text": "Supporting Pressuring Varun volumes +28.7% United Spirits profit −8% Radico and UBL profits up Packaging costs cut Varun's margin Premium brands State tax changes What would answer it: Oct–Dec festive-season sales."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 15 companies that reported, revenue rose 4.8% and net profit rose 11.3%. Profit grew at 7 of 15; the median company's sales grew 7.8%.",
+     "text": "Companies reported 15 of 17 Jul–Sep 2026 Revenue +4.8% ₹30,069 Cr combined Operating profit +22.8% Margin 10.8% (was 10.0%) Net profit +11.3% ₹1,827 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Varun Beverages ₹6,816 Cr +35.0% +24.3% 20.9% ₹828 Cr +11.7% United Spirits ₹7,014 Cr −2.6% −2.6% 9.2% ₹428 Cr −7.8% Radico Khaitan ₹5,583 Cr +10.4% +50.3% 6.4% ₹232 Cr +66.5% United Breweries ₹4,623 Cr +23.7% +99.7% 5.6% ₹135 Cr +190.9% Allied Blenders & Distillers ₹2,085 Cr +6.8% +11.0% 6.7% ₹72 Cr +11.2% Piccadily Agro Industries ₹278 Cr +19.4% – 18.4% ₹23 Cr −13.1% Globus Spirits ₹1,099 Cr +26.1% – 5.5% ₹14 Cr −35.4% India Glycols ₹362 Cr −85.0% – 10.7% ₹24 Cr −63.6% Som Distilleries & Breweries ₹426 Cr −10.6% – 4.1% ₹−4 Cr Loss Sula Vineyards ₹145 Cr +4.1% – 18.9% ₹8 Cr +34.4% Associated Alcohols & Breweries ₹277 Cr +7.8% – 6.4% ₹8 Cr −42.9% IFB Agro Industries ₹619 Cr +16.2% – 6.3% ₹25 Cr +12.2% Bcl Industries ₹695 Cr −3.4% – 9.0% ₹29 Cr +1.1% Shree Rama Newsprint ₹8 Cr +18.0% – -3.5% ₹−11 Cr Loss Comfort Intech ₹39 Cr −16.9% – 3.5% ₹−2 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Varun Beverages is the largest at ₹1.41 lakh Cr, 36% of the group's value; the top five hold 92%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Varun Beverages PepsiCo bottler in India and Africa 1,41,050 42.2× 15.9% +35.0% −8.2% United Spirits Johnnie Walker, Black Dog, McDowell's (Diageo India) 1,03,953 57.7× 20.4% −2.6% +1.5% Radico Khaitan Magic Moments, Rampur whisky 61,859 78.3× 21.7% +10.4% +45.3% United Breweries Kingfisher, Heineken beer 34,410 71.1× 10.6% +23.7% −21.6% Allied Blenders & Distillers Officer's Choice whisky (Allied Blenders) 22,982 105.6× 13.9% +6.8% +36.8% Tilaknagar Industries Mansion House brandy (Tilaknagar) 13,911 672.6× 0.7% – +24.5% Piccadily Agro Industries Indri whisky, malt spirit 4,614 34.5× 14.6% +19.4% −14.9% Globus Spirits Grain spirit and brands 2,196 22.7× 7.1% +26.1% −27.0% GM Breweries None 1,950 15.1× 11.5% – −14.5% India Glycols None 1,866 6.6× 21.9% −85.0% +27.2% Som Distilleries & Breweries None 1,473 – -6.9% −10.6% −33.2% Sula Vineyards Wine 1,130 43.5× 4.6% +4.1% −37.8% Associated Alcohols & Breweries None 1,004 13.1× 10.5% +7.8% −46.5% IFB Agro Industries None 820 13.1× 8.6% +16.2% −31.9% Bcl Industries Grain spirit, edible oil 810 6.9× 12.3% −3.4% −14.4% Shree Rama Newsprint None 376 – – +18.0% −10.5% Comfort Intech None 178 – -1.9% −16.9% −17.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 14.1% (−1.79 pts in a year) and domestic institutions 17.1% (+2.94 pts); promoters hold 56.8%.",
+     "text": "Foreign institutions 14.1% −1.79 pts in a year Domestic institutions 17.1% +2.94 pts in a year Promoters 56.8% −0.35 pts in a year Over the year, foreign investors added most at Globus Spirits (+7.04 pts); cut most at Varun Beverages (−4.40 pts); domestic institutions added most at Varun Beverages (+4.55 pts). Company Promoter Change Foreign Change Domestic Change Varun Beverages 59.43% −0.01 pts 17.53% −4.40 pts 16.34% +4.55 pts United Spirits 56.67% 0.00 pts 12.85% −1.53 pts 17.65% +2.75 pts Radico Khaitan 40.17% −0.04 pts 19.43% +1.43 pts 27.17% +1.70 pts United Breweries 70.83% 0.00 pts 5.36% −0.90 pts 17.28% +0.60 pts Allied Blenders & Distillers 78.95% −1.96 pts 4.40% +1.44 pts 6.64% +2.08 pts Tilaknagar Industries 31.62% −5.58 pts 17.29% −2.15 pts 8.14% +4.33 pts Piccadily Agro Industries 68.57% −0.05 pts 1.00% +0.05 pts 0.92% −0.05 pts Globus Spirits 46.74% −4.02 pts 13.58% +7.04 pts 8.58% −0.89 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 17 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "State excise rules and GST on soft drinks shape this industry.",
+     "text": "Rule What it does Source State excise i Prices, taxes and licences by state. State governments GST on aerated drinks Higher rate on sugary drinks. GST Council Alcohol is outside GST Taxed by states instead. GST Council"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "State tax changes, input costs and weather would show first.",
+     "text": "Risk The number that would show it early State taxes Spirits prices Input costs Margins Weather Soft drinks and beer Ad spending Profit"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 35 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did United Spirits' profit fall? It raised advertising to 11.6% of sales from 7.6%; net sales rose 2.8%. How fast is Varun growing? Volumes +28.7% in Jul–Sep 2026; India +22.5%. Why use net sales value for alcohol makers? Excise duty is so large that gross revenue misleads."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI, IIP for October 2026 Company results for Jul–Sep 2026 (United Spirits 28 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Profit up. +11.3%. Source: FinLit. Varun volumes. +28.7%. Source: Varun. Ads up. United Spirits 11.6% of sales. Source: United Spirits. Alcohol. Profit +21.4%. Source: FinLit. Stocks down. Median −14% in a year. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +4.8%, operating profit +22.8%, net profit +11.3% on a year earlier, across 15 companies; operating margin 10.8% against 10.0%.",
+     "text": "Revenue ₹30,069 Cr +4.8% YoY Operating profit ₹2,825 Cr +22.8% YoY Operating margin 10.8% was 10.0% Net profit ₹1,827 Cr +11.3% YoY Profit grew at 7 of 15 Year on year In a loss 3 of 15 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −7.9% and operating profit −19.7%. FinLit quarterly results data. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 17 companies side by side. ROE runs from -6.9% to 21.9%, median 11.1%; median P/E 38.3×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Varun Beverages 1,41,050 42.2× 6.73× 22.5× 15.9% 19.1% 0.16 22.7% 27.7% −8.2% United Spirits 1,03,953 57.7× 11.77× 39.2× 20.4% 24.2% 0.00 8.2% 0.3% +1.5% Radico Khaitan 61,859 78.3× 16.98× 49.2× 21.7% 28.0% 0.07 4.9% 15.1% +45.3% United Breweries 34,410 71.1× 7.55× 32.7× 10.6% 14.6% 0.22 4.6% 11.4% −21.6% Allied Blenders & Distillers 22,982 105.6× 14.69× 41.4× 13.9% 23.1% 0.85 7.2% – +36.8% Tilaknagar Industries 13,911 672.6× 4.68× 74.9× 0.7% 2.5% 0.77 8.0% 29.9% +24.5% Piccadily Agro Industries 4,614 34.5× 5.04× 20.2× 14.6% 19.8% 0.59 20.6% 18.3% −14.9% Globus Spirits 2,196 22.7× 1.60× 9.3× 7.1% 12.8% 0.27 7.2% 27.3% −27.0% GM Breweries 1,950 15.1× 1.74× 11.1× 11.5% 15.0% 0.00 6.1% – −14.5% India Glycols 1,866 6.6× 1.45× 6.2× 21.9% 23.6% 0.66 6.6% 12.6% +27.2% Som Distilleries & Breweries 1,473 – 1.92× 1244.9× -6.9% -3.4% 0.40 3.7% 35.3% −33.2% Sula Vineyards 1,130 43.5× 2.01× 13.1× 4.6% 9.6% 0.53 17.4% – −37.8% Associated Alcohols & Breweries 1,004 13.1× 1.41× 7.7× 10.5% 14.5% 0.07 13.8% – −46.5% IFB Agro Industries 820 13.1× 1.13× 5.5× 8.6% 11.0% 0.11 5.2% 2.4% −31.9% Bcl Industries 810 6.9× 0.85× 4.8× 12.3% 16.5% 0.53 8.3% 15.2% −14.4% Shree Rama Newsprint 376 – – 148.2× – 0.3% – 0.7% -34.2% −10.5% Comfort Intech 178 – 1.05× 28.6× -1.9% 3.4% 0.11 6.2% 7.5% −17.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 77% of the group's ₹1.28 lakh Cr of annual revenue, against 92% of its market value. United Spirits sells the most (22%).",
+     "text": "Varun Beverages leads soft drinks; United Spirits, Radico, Allied Blenders and Tilaknagar lead spirits; United Breweries leads beer. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr United Spirits 27,816 21.8% 1,838 6.6% 24.2% 0.3% Varun Beverages 22,226 17.4% 3,036 13.7% 19.1% 27.7% Radico Khaitan 20,976 16.4% 604 2.9% 28.0% 15.1% United Breweries 17,463 13.7% 413 2.4% 14.6% 11.4% India Glycols 9,827 7.7% 293 3.0% 23.6% 12.6% Allied Blenders & Distillers 7,571 5.9% 228 3.0% 23.1% – Tilaknagar Industries 5,248 4.1% 21 0.4% 2.5% 29.9% Globus Spirits 3,613 2.8% 92 2.5% 12.8% 27.3% GM Breweries 2,977 2.3% 157 5.3% 15.0% – Bcl Industries 2,904 2.3% 115 4.0% 16.5% 15.2% Som Distilleries & Breweries 2,302 1.8% 9 0.4% -3.4% 35.3% IFB Agro Industries 1,912 1.5% 56 3.0% 11.0% 2.4% Piccadily Agro Industries 1,135 0.9% 138 12.1% 19.8% 18.3% Associated Alcohols & Breweries 1,033 0.8% 88 8.6% 14.5% – Sula Vineyards 596 0.5% 26 4.3% 9.6% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "3 of 17 companies with a figure hold more cash than debt; median debt is 0.24× equity. Most stretched: Tilaknagar Industries, with net debt 5.0× a year's operating profit.",
+     "text": "Varun borrows to add plants and territories; spirits makers carry working capital for state dues. Company Debt / equity Net debt / EBITDA ROCE ROE Varun Beverages 0.16× 0.1× 19.1% 15.9% United Spirits 0.00× Net cash 24.2% 20.4% Radico Khaitan 0.07× 0.3× 28.0% 21.7% United Breweries 0.22× 0.9× 14.6% 10.6% Allied Blenders & Distillers 0.85× 1.9× 23.1% 13.9% Tilaknagar Industries 0.77× 5.0× 2.5% 0.7% Piccadily Agro Industries 0.59× 2.2× 19.8% 14.6% Globus Spirits 0.27× 1.9× 12.8% 7.1% GM Breweries 0.00× Net cash 15.0% 11.5% India Glycols 0.66× 2.4× 23.6% 21.9% Som Distilleries & Breweries 0.40× 2.3× -3.4% -6.9% Sula Vineyards 0.53× 2.8× 9.6% 4.6% Associated Alcohols & Breweries 0.07× 0.4× 14.5% 10.5% IFB Agro Industries 0.11× Net cash 11.0% 8.6% Bcl Industries 0.53× 1.8× 16.5% 12.3% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. The largest 15 by market value are shown. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Varun's volumes rose 28.7%: premium spirits, new territories and weather drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Premium spirits Margins United Spirits, Radico New territories Volumes Varun Weather Soft drinks, beer Summer"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Varun grew volumes 28.7%; United Spirits' profit fell 8%.",
+     "text": "Company What management said When Varun Beverages Revenue ₹6,607.6 Cr (+33.2%); volumes 354.4 million cases (+28.7%; India +22.5%); gross margin 53.1% (−3.3 points) on packaging costs. Results for Jul–Sep 2026 United Spirits Net sales value ₹3,258 Cr (+2.8%); profit −8% (consolidated ₹428 Cr); advertising 11.6% of sales against 7.6%. Results, 28 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 38.3×, median P/B 1.96×, median EV/EBITDA 22.5×. Lowest P/B: Bcl Industries (0.85×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Varun Beverages 42.2× 6.73× 22.5× 0.48% United Spirits 57.7× 11.77× 39.2× 1.19% Radico Khaitan 78.3× 16.98× 49.2× 0.19% United Breweries 71.1× 7.55× 32.7× 0.77% Allied Blenders & Distillers 105.6× 14.69× 41.4× 0.66% Tilaknagar Industries 672.6× 4.68× 74.9× 0.18% Piccadily Agro Industries 34.5× 5.04× 20.2× 0.22% Globus Spirits 22.7× 1.60× 9.3× 0.94% GM Breweries 15.1× 1.74× 11.1× 1.06% India Glycols 6.6× 1.45× 6.2× 2.70% Som Distilleries & Breweries – 1.92× 1244.9× 0.00% Sula Vineyards 43.5× 2.01× 13.1× 1.50% Associated Alcohols & Breweries 13.1× 1.41× 7.7× 0.40% IFB Agro Industries 13.1× 1.13× 5.5× 0.00% Bcl Industries 6.9× 0.85× 4.8× 1.27% Comfort Intech – 1.05× 28.6× 0.90% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 14.1% (−1.79 pts in a year) and domestic institutions 17.1% (+2.94 pts); promoters hold 56.8%.",
+     "text": "Over the year, foreign investors added most at Globus Spirits (+7.04 pts); cut most at Varun Beverages (−4.40 pts); domestic institutions added most at Varun Beverages (+4.55 pts). Company Promoter Change Foreign Change Domestic Change Varun Beverages 59.43% −0.01 pts 17.53% −4.40 pts 16.34% +4.55 pts United Spirits 56.67% 0.00 pts 12.85% −1.53 pts 17.65% +2.75 pts Radico Khaitan 40.17% −0.04 pts 19.43% +1.43 pts 27.17% +1.70 pts United Breweries 70.83% 0.00 pts 5.36% −0.90 pts 17.28% +0.60 pts Allied Blenders & Distillers 78.95% −1.96 pts 4.40% +1.44 pts 6.64% +2.08 pts Tilaknagar Industries 31.62% −5.58 pts 17.29% −2.15 pts 8.14% +4.33 pts Piccadily Agro Industries 68.57% −0.05 pts 1.00% +0.05 pts 0.92% −0.05 pts Globus Spirits 46.74% −4.02 pts 13.58% +7.04 pts 8.58% −0.89 pts GM Breweries 74.43% 0.00 pts 0.74% +0.36 pts 0.00% −0.01 pts India Glycols 59.63% −1.38 pts 2.76% +0.14 pts 3.05% +1.72 pts Som Distilleries & Breweries 39.44% +0.05 pts 0.11% −0.61 pts 0.07% +0.07 pts Sula Vineyards 24.62% +0.27 pts 0.35% −3.70 pts 14.97% −3.04 pts Associated Alcohols & Breweries 62.35% +1.13 pts 1.02% +0.54 pts 1.36% +1.33 pts IFB Agro Industries 65.00% 0.00 pts 0.77% +0.06 pts 1.12% 0.00 pts Bcl Industries 58.23% +0.20 pts 0.12% −0.31 pts 0.01% −0.01 pts Shree Rama Newsprint 74.76% 0.00 pts 0.43% 0.00 pts 1.57% 0.00 pts Comfort Intech 56.13% +0.05 pts 0.00% 0.00 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 92% of the group's ₹3.95 lakh Cr; Varun Beverages alone holds 36%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Varun Beverages 1,41,050 35.7% ₹22,226 Cr United Spirits 1,03,953 26.3% ₹27,816 Cr Radico Khaitan 61,859 15.7% ₹20,976 Cr United Breweries 34,410 8.7% ₹17,463 Cr Allied Blenders & Distillers 22,982 5.8% ₹7,571 Cr Tilaknagar Industries 13,911 3.5% ₹5,248 Cr Piccadily Agro Industries 4,614 1.2% ₹1,135 Cr Globus Spirits 2,196 0.6% ₹3,613 Cr GM Breweries 1,950 0.5% ₹2,977 Cr India Glycols 1,866 0.5% ₹9,827 Cr Som Distilleries & Breweries 1,473 0.4% ₹2,302 Cr Sula Vineyards 1,130 0.3% ₹596 Cr Associated Alcohols & Breweries 1,004 0.3% ₹1,033 Cr IFB Agro Industries 820 0.2% ₹1,912 Cr Bcl Industries 810 0.2% ₹2,904 Cr Shree Rama Newsprint 376 0.1% ₹33 Cr Comfort Intech 178 0.0% ₹176 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −5.8%; over a year −14.5%, against +5.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Varun Beverages −0.5% +6.4% −8.2% −24.9% United Spirits +4.2% +2.6% +1.5% −9.2% Radico Khaitan +3.0% +4.7% +45.3% −3.4% United Breweries +6.2% +3.6% −21.6% −26.5% Allied Blenders & Distillers +21.4% +43.2% +36.8% −10.5% Tilaknagar Industries +11.2% +6.9% +24.5% −8.0% Piccadily Agro Industries −19.4% −20.9% −14.9% −42.2% Globus Spirits +2.4% −15.6% −27.0% −40.9% GM Breweries +1.7% −5.8% −14.5% −35.7% India Glycols −11.8% −9.7% +27.2% −30.4% Som Distilleries & Breweries −4.7% +1.1% −33.2% −37.8% Sula Vineyards +0.3% −6.0% −37.8% −43.5% Associated Alcohols & Breweries −10.3% −25.7% −46.5% −50.6% IFB Agro Industries +1.9% −0.5% −31.9% −51.2% Bcl Industries −7.7% −23.0% −14.4% −31.3% Shree Rama Newsprint −1.4% −18.5% −10.5% −39.3% Comfort Intech −17.4% −9.8% −17.9% −50.3% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 16 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Varun Beverages ₹1,41,050 Cr PepsiCo bottler in India and Africa Jul–Sep 2026: revenue ₹6,816 Cr ( +35.0% ), operating profit ₹1,427 Cr ( +24.3% ), net profit ₹828 Cr ( +11.7% ). P/E 42.2×, ROE 15.9%, debt/equity 0.16, 1 year −8.2% . Open the company report United Spirits ₹1,03,953 Cr Johnnie Walker, Black Dog, McDowell's (Diageo India) Jul–Sep 2026: revenue ₹7,014 Cr ( −2.6% ), operating profit ₹643 Cr ( −2.6% ), net profit ₹428 Cr ( −7.8% ). P/E 57.7×, ROE 20.4%, debt/equity 0.00, 1 year +1.5% . Open the company report Radico Khaitan ₹61,859 Cr Magic Moments, Rampur whisky Jul–Sep 2026: revenue ₹5,583 Cr ( +10.4% ), operating profit ₹357 Cr ( +50.3% ), net profit ₹232 Cr ( +66.5% ). P/E 78.3×, ROE 21.7%, debt/equity 0.07, 1 year +45.3% . Open the company report United Breweries ₹34,410 Cr Kingfisher, Heineken beer Jul–Sep 2026: revenue ₹4,623 Cr ( +23.7% ), operating profit ₹259 Cr ( +99.7% ), net profit ₹135 Cr ( +190.9% ). P/E 71.1×, ROE 10.6%, debt/equity 0.22, 1 year −21.6% . Open the company report Allied Blenders & Distillers ₹22,982 Cr Officer's Choice whisky (Allied Blenders) Jul–Sep 2026: revenue ₹2,085 Cr ( +6.8% ), operating profit ₹139 Cr ( +11.0% ), net profit ₹72 Cr ( +11.2% ). P/E 105.6×, ROE 13.9%, debt/equity 0.85, 1 year +36.8% . Open the company report Tilaknagar Industries ₹13,911 Cr Mansion House brandy (Tilaknagar) P/E 672.6×, ROE 0.7%, debt/equity 0.77, 1 year +24.5% . Open the company report Piccadily Agro Industries ₹4,614 Cr Indri whisky, malt spirit Jul–Sep 2026: revenue ₹278 Cr ( +19.4% ), operating profit ₹51 Cr (–), net profit ₹23 Cr ( −13.1% ). P/E 34.5×, ROE 14.6%, debt/equity 0.59, 1 year −14.9% . Open the company report Globus Spirits ₹2,196 Cr Grain spirit and brands Jul–Sep 2026: revenue ₹1,099 Cr ( +26.1% ), operating profit ₹60 Cr (–), net profit ₹14 Cr ( −35.4% ). P/E 22.7×, ROE 7.1%, debt/equity 0.27, 1 year −27.0% . Open the company report GM Breweries ₹1,950 Cr . P/E 15.1×, ROE 11.5%, debt/equity 0.00, 1 year −14.5% . Open the company report India Glycols ₹1,866 Cr . Jul–Sep 2026: revenue ₹362 Cr ( −85.0% ), operating profit ₹39 Cr (–), net profit ₹24 Cr ( −63.6% ). P/E 6.6×, ROE 21.9%, debt/equity 0.66, 1 year +27.2% . Open the company report Som Distilleries & Breweries ₹1,473 Cr . Jul–Sep 2026: revenue ₹426 Cr ( −10.6% ), operating profit ₹18 Cr (–), net profit ₹−4 Cr. P/E –, ROE -6.9%, debt/equity 0.40, 1 year −33.2% . Open the company report Sula Vineyards ₹1,130 Cr Wine Jul–Sep 2026: revenue ₹145 Cr ( +4.1% ), operating profit ₹28 Cr (–), net profit ₹8 Cr ( +34.4% ). P/E 43.5×, ROE 4.6%, debt/equity 0.53, 1 year −37.8% . Open the company report Associated Alcohols & Breweries ₹1,004 Cr . Jul–Sep 2026: revenue ₹277 Cr ( +7.8% ), operating profit ₹18 Cr (–), net profit ₹8 Cr ( −42.9% ). P/E 13.1×, ROE 10.5%, debt/equity 0.07, 1 year −46.5% . Open the company report IFB Agro Industries ₹820 Cr . Jul–Sep 2026: revenue ₹619 Cr ( +16.2% ), operating profit ₹39 Cr (–), net profit ₹25 Cr ( +12.2% ). P/E 13.1×, ROE 8.6%, debt/equity 0.11, 1 year −31.9% . Open the company report Bcl Industries ₹810 Cr Grain spirit, edible oil Jul–Sep 2026: revenue ₹695 Cr ( −3.4% ), operating profit ₹62 Cr (–), net profit ₹29 Cr ( +1.1% ). P/E 6.9×, ROE 12.3%, debt/equity 0.53, 1 year −14.4% . Open the company report Shree Rama Newsprint ₹376 Cr . Jul–Sep 2026: revenue ₹8 Cr ( +18.0% ), operating profit ₹−0 Cr (–), net profit ₹−11 Cr. P/E –, ROE –, debt/equity –, 1 year −10.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Spirits makers face state rules; soft drinks input costs and weather.",
+     "text": "Risk Most exposed Why State rules Spirits Prices Packaging Varun Gross margin Weather Soft drinks Volumes"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Soft drinks look strongest; alcohol profit rose +21.4%.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Soft drinks Volumes Packaging costs Volumes Premium spirits Mix Ad spending Net sales Beer Weather State taxes Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results.",
+     "text": "Jan–Feb 2027 Oct–Dec results · Companies Festive sales."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did United Spirits' profit fall? It raised advertising to 11.6% of sales from 7.6%; net sales rose 2.8%. How fast is Varun growing? Volumes +28.7% in Jul–Sep 2026; India +22.5%. Why use net sales value for alcohol makers? Excise duty is so large that gross revenue misleads."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Net sales value Sales after excise duty and discounts; for alcohol makers the duty is so large that gross revenue misleads. A&P Advertising and promotion spending, shown as a share of sales. State excise Each state sets its own alcohol taxes, prices and sale rules, so a rule change in one big state can swing a quarter. Prestige & Above Diageo India's name for its premium brands, which earn higher margins."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources MoSPI, IIP for October 2026 Company results for Jul–Sep 2026 (United Spirits 28 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
