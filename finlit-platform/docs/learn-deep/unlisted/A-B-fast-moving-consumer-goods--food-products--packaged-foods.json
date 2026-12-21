@@ -1,7 +1,23 @@
 {
  "doc_id": "A-B-fast-moving-consumer-goods--food-products--packaged-foods",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
+  {
+   "key": "haldiram",
+   "name": "Haldiram Snacks Food",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The maker of Haldiram's namkeen, sweets and packaged foods, which started operations in FY2025; its promoters are third-generation entrepreneurs.",
+   "aliases": [
+    "Haldiram Snacks Food Private Limited",
+    "HSFPL"
+   ],
+   "site": null
+  },
   {
    "key": "saj",
    "name": "Saj Food Products",
@@ -88,6 +104,45 @@
   }
  ],
  "figures": [
+  {
+   "company": "haldiram",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 12977,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "The scale of operations has increased to ~ Rs 12977 crores in fiscal 2025"
+  },
+  {
+   "company": "haldiram",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1195,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs. Crore 1195 NA"
+  },
+  {
+   "company": "haldiram",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "Apr–Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 7762,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "7,762 crores in H1-FY26 with operating margins of ~19%"
+  },
   {
    "company": "saj",
    "measure": "revenue",
