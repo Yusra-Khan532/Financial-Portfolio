@@ -32,15 +32,32 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 UA = "FinLit-deep-report-facts/1.0"
 
 
+PACE_S = 15.0            # the builder's own pace: at most one call to the live site every 15 s (--pace; all sessions, 21 Dec 13:16Z)
+_LAST = [0.0]
+
+
+_SLEEP: List[Any] = [None]    # the wait fetch_json was given, used by `get`'s pace (tests pass their own)
+
+
+def pace(sleep: Any = None, clock: Any = None) -> None:
+    """Waits until PACE_S has passed since the builder's last call to the live site (every call, the retries included, goes through here)."""
+    sleep, clock = sleep or time.sleep, clock or time.monotonic
+    wait = PACE_S - (clock() - _LAST[0])
+    if _LAST[0] and wait > 0:
+        sleep(wait)
+    _LAST[0] = clock()
+
+
 def get(base: str, path: str, tries: int = 3) -> Any:
     for i in range(tries):
+        pace(_SLEEP[0])
         try:
             req = urllib.request.Request(base + path, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -155,29 +172,115 @@ def classify(base: str, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
     return out
 
 
-def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[str, Any]:
+class FetchFailed(Exception):
+    """A call that did not answer (429, a 5xx, a timeout, a broken connection, a reply that is not JSON) after its tries: never an empty answer."""
+
+
+class FactBuildFailed(SystemExit):
+    """The fact file is not written: companies whose results could not be fetched (named), so no sum or median is ever made without them."""
+
+
+RATE_WAIT_S = 900.0      # after a 429: at least 15 minutes (longer when the server says so in Retry-After); still at most 3 tries
+RETRY_WAIT_S = 5.0       # after a 5xx, a timeout or a broken reply: at least this long, more each try
+
+
+def fetch_json(base: str, path: str, tries: int = 3, sleep: Any = None) -> Optional[Any]:
+    """For #789: one GET told apart three ways. A reply is returned; a 404 is an answer ("nothing here", None); a 429, a 5xx, a timeout, a
+    broken connection or a reply that is not JSON is a failure, tried again after a wait (a 429: at least RATE_WAIT_S or the server's
+    Retry-After; else RETRY_WAIT_S more each try), at most `tries` times, then FetchFailed. Never loosens the callers' own pace."""
+    sleep = sleep or time.sleep
+    _SLEEP[0] = sleep
+    why = ""
+    for i in range(tries):
+        wait = RETRY_WAIT_S * (i + 1)
+        try:
+            return get(base, path, tries=1)                  # the module's `get` (paced): a runner that wraps it (A3-auto's) is obeyed
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return None
+            why = f"HTTP {exc.code}"
+            if exc.code == 429:
+                try:
+                    wait = max(RATE_WAIT_S, float(exc.headers.get("Retry-After") or 0))
+                except (TypeError, ValueError, AttributeError):
+                    wait = RATE_WAIT_S
+            elif exc.code < 500:
+                raise FetchFailed(why) from None             # a refusal (400, 401, 403): asking again would not change it
+        except ValueError:
+            why = "a reply that is not JSON"
+        except (urllib.error.URLError, OSError) as exc:      # a timeout or a broken connection; anything else (a runner's refusal) goes up
+            why = type(exc).__name__
+        if i < tries - 1:
+            sleep(wait)
+    raise FetchFailed(why)
+
+
+
+
+def _stored(got: Any) -> Optional[bool]:
+    """The single route's answer: True when it holds the statements, False when it says they are not ready ("busy", "preparing", "queued", or no
+    statements at all), None for an empty answer (nothing to give: a real "no results")."""
+    if not got:
+        return None
+    if isinstance(got, dict) and (got.get("quarterly") or got.get("yearly")):
+        return True
+    return False
+
+
+SINGLE_ROUTE = False     # single-company calls (/api/stocks/<symbol>/financials) are off: the sessions share one address, and the site's build
+                         # queue allows 30 an hour per address (the coordinator, 21 Dec 13:55Z); --single-route turns them on
+
+
+def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: Any = None,
+                     single_route: Optional[bool] = None) -> Dict[str, Any]:
+    """The stored financials of many companies, as a dict (the shape A3-auto's runner, finlit/world/offload/deep_writer.py, reads): the first
+    part of fetch_financials_all."""
+    return fetch_financials_all(base, symbols, prepare, sleep=sleep, single_route=single_route)[0]
+
+
+def fetch_financials_all(base: str, symbols: List[str], prepare: List[str], sleep: Any = None,
+                         single_route: Optional[bool] = None) -> Tuple[Dict[str, Any], Dict[str, str], Dict[str, str]]:
     """The stored financials (consolidated, as /api/stocks/<symbol>/financials serves them) of many companies: one batch call per 150 (stored
-    copies only, nothing prepared), then the single route, one a second, only for the `prepare` companies (the largest) the batch does not hold:
-    that route may prepare a report from the data provider, which is not asked of the live site for a small company's last four quarters."""
+    copies only, nothing prepared); only with --single-route (off: the site's build queue allows 30 single-company calls an hour per address),
+    the single route for every company the batch left out, the `prepare` companies (the largest) first.
+    For #789: returns (financials, failed, not_stored). A company whose call failed after its tries is in `failed` with the reason (the build
+    then writes nothing); a company the single route says is not ready ("busy", not stored at build time) is in `not_stored`, named in the fact
+    file, never treated as having no results; only an empty answer (a 404 or nothing) is a real "no results"."""
+    sleep = sleep or time.sleep
     out: Dict[str, Any] = {}
+    failed: Dict[str, str] = {}
+    not_stored: Dict[str, str] = {}
     for i in range(0, len(symbols), 150):
         part = symbols[i:i + 150]
-        time.sleep(1.0)
         try:
-            got = get(base, "/api/batch/stocks/financials?symbols=" + urllib.parse.quote(",".join(part), safe=","))
+            got = fetch_json(base, "/api/batch/stocks/financials?symbols=" + urllib.parse.quote(",".join(part), safe=","), sleep=sleep) or {}
             out.update({k: v for k, v in (got.get("items") or {}).items() if v})
-        except Exception:   # noqa: BLE001
-            pass
-    for sym in prepare:
-        if sym in out:
-            continue
-        time.sleep(1.0)
+        except FetchFailed as exc:
+            failed.update({s: f"the batch call failed: {exc}" for s in part})
+    rest = [s for s in dict.fromkeys(list(prepare) + list(symbols)) if s not in out and s not in failed]
+    if not (SINGLE_ROUTE if single_route is None else single_route):
+        for sym in rest:            # no single-company call: a company the batch left out is named, never counted as having no results
+            not_stored[sym] = "not in FinLit's stored copies when the file was built (single-company calls are off)"
+        return _guarded(out), failed, not_stored
+    for sym in rest:
         try:
-            out[sym] = get(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials")
-        except Exception as exc:   # noqa: BLE001
-            out[sym] = {"error": type(exc).__name__}
-    # task #907: a period whose figures equal an earlier period's is blank with its reason, also when the site read is older than the check (the
-    # route serves it guarded since #907); no quarter, growth rate or four-quarter profit below is worked out from it
+            got = fetch_json(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials", sleep=sleep)
+        except FetchFailed as exc:
+            failed[sym] = f"its results call failed: {exc}"
+            continue
+        failed.pop(sym, None)
+        st = _stored(got)
+        if st:
+            out[sym] = got
+        elif st is False:
+            not_stored[sym] = ("not stored at build time: FinLit's copy of its statements was being prepared "
+                               f"({(got or {}).get('status') or 'no statements in the answer'})")
+    return _guarded(out), {s: w for s, w in failed.items() if s not in out}, not_stored
+
+
+def _guarded(out: Dict[str, Any]) -> Dict[str, Any]:
+    """Task #907: a period whose figures equal an earlier period's is blank with its reason, also when the site read is older than the check (the
+    route serves it guarded since #907); no quarter, growth rate or four-quarter profit below is worked out from it."""
     from finlit.normalize.duplicates import guard_financials
     return {k: (guard_financials(v)[0] if isinstance(v, dict) and not v.get("error") else v) for k, v in out.items()}
 
@@ -403,7 +506,12 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
 
     # the results of every company worth ₹100 Cr or more (their last four quarters' profit gives the P/E basis of point 4), in full for the largest `top`
     big_syms = [c["symbol"] for c in companies if (c["market_cap"] or 0) >= figures.BIG_CR]
-    fin = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
+    fin, failed, not_stored = fetch_financials_all(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)),
+                                               [c["symbol"] for c in companies[:top]])
+    if failed:      # for #789: never a sum or median without a company whose results could not be fetched; the file is not written
+        names = {c["symbol"]: c.get("name") or c["symbol"] for c in companies}
+        raise FactBuildFailed("not written: the results of " + str(len(failed)) + " companies could not be fetched (try again later): "
+                              + "; ".join(f"{names.get(s, s)} ({s}): {w}" for s, w in sorted(failed.items())))
     for c in companies:
         per, qr = q_rows(fin.get(c["symbol"]) or {})
         ends = (((fin.get(c["symbol"]) or {}).get("quarterly") or {}).get("pl") or {}).get("periodEnds")
@@ -546,7 +654,9 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         agg["quarter_in_loss"] = sum(1 for r in same if (r["net_profit"][-1] or 0) < 0)
     return {"doc_id": doc_id, "industry": industry, "path": d.get("path"), "as_of": as_of,
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": base,
-            "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's "
+            "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in "
+                     "results_not_stored had no stored statements when the file was built: their results are left out of every sum and median "
+                     "and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's "
                      "last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. "
                      "'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: "
                      "its revenue is its interest earned).",
@@ -558,6 +668,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies], g.get("value")),
             "ownership": ownership_of(base, g["level"], g["value"], companies, as_of),
             "fpi_flows": fpi_flows_of(base, g["level"], g["value"], companies),
+            "results_not_stored": [{"symbol": sym, "name": next((c.get("name") for c in companies if c["symbol"] == sym), sym), "why": why}
+                                   for sym, why in sorted(not_stored.items())],
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
@@ -583,15 +695,21 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
 
 
 def main() -> None:
+    global PACE_S, SINGLE_ROUTE
     ap = argparse.ArgumentParser()
     ap.add_argument("doc_id")
     ap.add_argument("--base", default="https://finlitventures.com")
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts"))
     ap.add_argument("--prices-from", help="keep the companies and prices of this fact file (the date a report was written on); results are fetched now")
+    ap.add_argument("--pace", type=float, default=PACE_S, help="seconds between calls to the live site (at least 15 unless told otherwise)")
+    ap.add_argument("--single-route", action="store_true", help="also ask each company the batch left out on its own route (off: the site's "
+                                                                    "build queue allows 30 single-company calls an hour per address)")
     ap.add_argument("--refresh", help="rewrite only these blocks of the existing fact file, comma-separated (" + ", ".join(REFRESHABLE) + "); "
                                       "every other figure, price and date stays as it was")
     a = ap.parse_args()
+    PACE_S = max(0.0, a.pace)
+    SINGLE_ROUTE = bool(a.single_route)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if a.refresh:
