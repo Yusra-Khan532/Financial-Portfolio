@@ -226,7 +226,7 @@ def kpi_chart(table: Optional[Dict[str, Any]], kpi: Any, order: List[str], indus
             continue
         series.append({"name": r.get("name") or sym, "values": [_r(v, 2) for v in vals]})
         newest = next((cells[q["periodEnd"]] for q in reversed(qs) if (cells.get(q["periodEnd"]) or {}).get("value") is not None), None)
-        src = sources.check((newest or {}).get("src"))
+        src = sources.matched((newest or {}).get("src"), ((newest or {}).get("document") or {}).get("link"))      # the same rule as the reports
         if src:
             links.append({"label": sources.label(src), "href": sources.href(src)})
         if len(series) == KPI_LINES:
