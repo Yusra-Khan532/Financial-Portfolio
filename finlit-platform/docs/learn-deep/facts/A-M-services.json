@@ -3,7 +3,7 @@
  "industry": "Services",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-20T08:03:33+00:00",
+ "fetched_at": "2026-12-21T12:56:30+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,7 +23,7 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the macro level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
@@ -318,13 +318,19 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 600,
-  "companies_100cr_plus": 218,
-  "total_value_cr": 1312549,
-  "total_value_text": "13,12,549",
+  "companies": 599,
+  "companies_100cr_plus": 217,
+  "total_value_cr": 1312175,
+  "total_value_text": "13,12,175",
   "top5_share_pct": 64.7,
-  "top10_share_pct": 73.6,
+  "top10_share_pct": 73.7,
   "no_longer_listed": [
+   {
+    "symbol": "IEL",
+    "into": "IBULLSLTD",
+    "why": "Indiabulls Enterprises has not traded since 27 Oct 2025, its last close in FinLit's prices (no stored results); the exchange's notice of its amalgamation (record date 28 Oct 2025) sits on the exchange archive, which refuses automated reads, so the amalgamation itself is not quoted here.",
+    "source": "FinLit's own price store: /api/stocks/IEL, dataQuality.priceAsOf 2025-10-27 (read 20 Dec 2026): https://finlitventures.com/api/stocks/IEL; found by A3 batch 8 (task #865)"
+   },
    {
     "symbol": "ACLGATI",
     "into": "ALLCARGO",
@@ -333,8 +339,8 @@
    }
   ],
   "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
-  "total_value_cr_with_overlap": 1313218,
-  "total_value_text_with_overlap": "13,13,218",
+  "total_value_cr_with_overlap": 1312844,
+  "total_value_text_with_overlap": "13,12,844",
   "overlap": [
    {
     "leave_out": "SADBHAV",
@@ -354,14 +360,14 @@
   "median_pb": 2.4,
   "median_roe": 11.2,
   "median_roce": 12.6,
-  "median_operating_margin": 9.0,
-  "median_sales_cagr": 17.5,
+  "median_operating_margin": 9.1,
+  "median_sales_cagr": 17.7,
   "median_profit_cagr": 22.8,
   "median_return_1y": -7.5,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 20.6,
-  "with_pe_ttm": 86,
+  "median_pe_ttm": 17.9,
+  "with_pe_ttm": 87,
   "rose_1y": 79,
   "fell_1y": 106,
   "with_return_1y": 185,
@@ -387,10 +393,16 @@
     "differs_pct": -6.8
    },
    {
-    "symbol": "544224",
-    "pe_stored": 32.27,
-    "pe_ttm": 26.53,
-    "differs_pct": 21.6
+    "symbol": "NIRLON",
+    "pe_stored": 16.61,
+    "pe_ttm": 16.18,
+    "differs_pct": 2.7
+   },
+   {
+    "symbol": "QUESS",
+    "pe_stored": 17.37,
+    "pe_ttm": 17.88,
+    "differs_pct": -2.9
    },
    {
     "symbol": "501261",
@@ -399,28 +411,34 @@
     "differs_pct": -97.6
    },
    {
+    "symbol": "512014",
+    "pe_stored": 84.14,
+    "pe_ttm": 95.91,
+    "differs_pct": -12.3
+   },
+   {
     "symbol": "TEAMLEASE",
     "pe_stored": 11.11,
     "pe_ttm": 10.28,
     "differs_pct": 8.1
    },
    {
-    "symbol": "ALLCARGO",
-    "pe_stored": 24.46,
-    "pe_ttm": 25.98,
-    "differs_pct": -5.9
+    "symbol": "BNAGROCHEM",
+    "pe_stored": 124.13,
+    "pe_ttm": 130.85,
+    "differs_pct": -5.1
+   },
+   {
+    "symbol": "STCINDIA",
+    "pe_stored": 13.71,
+    "pe_ttm": 13.19,
+    "differs_pct": 3.9
    },
    {
     "symbol": "SICALLOG",
     "pe_stored": 32.3,
     "pe_ttm": 12.51,
     "differs_pct": 158.2
-   },
-   {
-    "symbol": "ANLON",
-    "pe_stored": 29.82,
-    "pe_ttm": 40.25,
-    "differs_pct": -25.9
    },
    {
     "symbol": "SOUTHWEST",
@@ -459,12 +477,6 @@
     "differs_pct": -2.5
    },
    {
-    "symbol": "MERCANTILE",
-    "pe_stored": 166.67,
-    "pe_ttm": 161.04,
-    "differs_pct": 3.5
-   },
-   {
     "symbol": "ALANKIT",
     "pe_stored": 8.25,
     "pe_ttm": 9.27,
@@ -485,7 +497,7 @@
   ],
   "split": {
    "by": "NSE's industry (FinLit's classification table)",
-   "total": 600,
+   "total": 599,
    "rows": [
     {
      "label": "Transport Infrastructure",
@@ -525,8 +537,8 @@
      "value_cr": 436102,
      "value_text": "4,36,102",
      "share_of_value_pct": 33.2,
-     "median_pe_ttm": 24.2,
-     "with_pe_ttm": 31,
+     "median_pe_ttm": 19.1,
+     "with_pe_ttm": 26,
      "symbols": [
       "INDIGO",
       "DELHIVERY",
@@ -656,12 +668,12 @@
     },
     {
      "label": "Commercial Services & Supplies",
-     "companies": 459,
-     "value_cr": 255225,
-     "value_text": "2,55,225",
+     "companies": 458,
+     "value_cr": 254851,
+     "value_text": "2,54,851",
      "share_of_value_pct": 19.4,
-     "median_pe_ttm": 17.4,
-     "with_pe_ttm": 45,
+     "median_pe_ttm": 16.4,
+     "with_pe_ttm": 51,
      "symbols": [
       "REDINGTON",
       "FSL",
@@ -723,7 +735,6 @@
       "KAPSTON",
       "WATRANA",
       "MAJESAUT",
-      "IEL",
       "DEVX",
       "TARACHAND",
       "523874",
@@ -2191,11 +2202,16 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 356.95,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 16.18,
+   "pe_stored_vs_ttm_pct": 2.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.4
   },
   {
@@ -2409,11 +2425,16 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 275.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.88,
+   "pe_stored_vs_ttm_pct": -2.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.4
   },
   {
@@ -2475,10 +2496,15 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 261.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.38,
+   "pe_stored_vs_ttm_pct": -0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -2541,16 +2567,11 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Logistics Solution Provider",
-   "ttm_net_profit": 149.44,
-   "ttm_quarters": [
-    "Jun 2025",
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026"
-   ],
-   "pe_ttm": 26.53,
-   "pe_stored_vs_ttm_pct": 21.6,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
   {
@@ -2612,8 +2633,13 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -69.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -2797,8 +2823,13 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -11.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3129,11 +3160,16 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 21.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 95.91,
+   "pe_stored_vs_ttm_pct": -12.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -3413,10 +3449,15 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 99.19,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.92,
+   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3555,16 +3596,11 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Logistics Solution Provider",
-   "ttm_net_profit": 49.0,
-   "ttm_quarters": [
-    "Sep 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 25.98,
-   "pe_stored_vs_ttm_pct": -5.9,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
   {
@@ -3669,13 +3705,8 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Airline",
-   "ttm_net_profit": -1809.49,
-   "ttm_quarters": [
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025",
-    "Mar 2026"
-   ],
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3745,11 +3776,16 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 7.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 130.85,
+   "pe_stored_vs_ttm_pct": -5.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -3877,15 +3913,10 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Logistics Solution Provider",
-   "ttm_net_profit": 11.2,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 74.91,
-   "pe_stored_vs_ttm_pct": -0.1,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4280,10 +4311,15 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 20.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.65,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4422,11 +4458,16 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 46.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.19,
+   "pe_stored_vs_ttm_pct": 3.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4531,16 +4572,11 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": 14.6,
-   "ttm_quarters": [
-    "Mar 2023",
-    "Sep 2025",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 40.25,
-   "pe_stored_vs_ttm_pct": -25.9,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -4569,10 +4605,15 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 14.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.45,
+   "pe_stored_vs_ttm_pct": -1.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -4635,15 +4676,10 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Logistics Solution Provider",
-   "ttm_net_profit": 9.18,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 61.1,
-   "pe_stored_vs_ttm_pct": -0.1,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": null
   },
@@ -4985,15 +5021,10 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Logistics Solution Provider",
-   "ttm_net_profit": 24.95,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 16.66,
-   "pe_stored_vs_ttm_pct": 0.0,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5094,8 +5125,13 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -25.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5223,39 +5259,6 @@
    "ret_3m": -2.56,
    "ret_6m": 6.47,
    "pct_from_high": 28.2,
-   "sector": "Services",
-   "market_cap_text": "374",
-   "cls_macro": "Services",
-   "cls_sector": "Services",
-   "nse_sector": "Services",
-   "cls_industry": "Commercial Services & Supplies",
-   "nse_industry": "Commercial Services & Supplies",
-   "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
-  },
-  {
-   "symbol": "IEL",
-   "isin": null,
-   "name": "Indiabulls Enterprises Ltd",
-   "market_cap": 373.87,
-   "pe": null,
-   "pb": null,
-   "roe": null,
-   "roce": 113.32,
-   "dividend_yield": 0.0,
-   "debt_to_equity": null,
-   "sales_cagr": -18.19,
-   "profit_cagr": null,
-   "operating_margin": -227.95,
-   "return_1y": 53.44,
-   "ret_3m": 8.41,
-   "ret_6m": 14.71,
-   "pct_from_high": 25.33,
    "sector": "Services",
    "market_cap_text": "374",
    "cls_macro": "Services",
@@ -5538,10 +5541,15 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 62.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.41,
+   "pe_stored_vs_ttm_pct": 1.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5592,7 +5600,7 @@
    "sales_cagr": 46.44,
    "profit_cagr": null,
    "operating_margin": 27.97,
-   "return_1y": null,
+   "return_1y": 13.63,
    "ret_3m": -4.42,
    "ret_6m": -0.02,
    "pct_from_high": 22.12,
@@ -6616,16 +6624,11 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": 1.39,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 161.04,
-   "pe_stored_vs_ttm_pct": 3.5,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -7689,8 +7692,13 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -1.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -7953,15 +7961,10 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Consulting Services",
-   "ttm_net_profit": 14.88,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 8.89,
-   "pe_stored_vs_ttm_pct": 0.0,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -8156,8 +8159,13 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -1.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -8899,15 +8907,10 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": 2.76,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 36.55,
-   "pe_stored_vs_ttm_pct": 0.5,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -24001,41 +24004,25 @@
    ],
    "total_income_yoy_pct": -4.2,
    "years": [
-    "FY21",
-    "FY22",
-    "FY23",
     "FY25",
     "FY26"
    ],
    "revenue_yearly": [
-    291,
-    337,
-    546,
     732,
     932
    ],
    "net_profit_yearly": [
-    172,
-    189,
-    291,
     375,
     413
    ],
    "operating_profit_yearly": [
-    186,
-    219,
-    349,
     438,
     490
    ],
    "op_margin_yearly_pct": [
-    63.8,
-    64.9,
-    63.9,
     59.8,
     52.6
    ],
-   "revenue_cagr_4y_pct": 33.8,
    "ttm_net_profit": 402.86,
    "pe_ttm": 18.63
   },
