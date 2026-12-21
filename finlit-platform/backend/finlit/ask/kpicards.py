@@ -147,6 +147,25 @@ def cite(c: Dict[str, Any]) -> str:
     return ", ".join(parts)
 
 
+def doc_links(row: Dict[str, Any], kpis: Sequence[str]) -> List[Dict[str, str]]:
+    """The filing page of each KPI's newest filed value (the owner, 21 Dec 2026: "the presentation p.9 itself is not a link"): FinLit's own page
+    of the document (task #840, /filing/<id>/<page>), the figure marked, the same link a FinLit AI answer's figure opens. Pure: tested."""
+    from urllib.parse import quote as q
+    from .figcheck import filing_id
+    out: List[Dict[str, str]] = []
+    for k in kpis:
+        cells = _filed(row, k)
+        d = (cells[0].get("document") or {}) if cells else {}
+        if not d.get("link") or not d.get("page"):
+            continue
+        num = re.sub(r"[^0-9.,]", "", str(cells[0].get("valueText") or "")).strip(".,")
+        to = f"/filing/{filing_id(d['link'])}/{int(d['page'])}" + (f"?f={q(num, safe='')}" if num else "")
+        label = f"{d.get('kind') or 'Filing'} p.{d['page']} ({cells[0].get('quarter')})"
+        if all(x["to"] != to for x in out):
+            out.append({"to": to[:199], "label": label[:80]})
+    return out[:3]
+
+
 def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]:
     """The card from a registry company block (service.company_table) and the KPIs asked, or None when any of them has no filed value. Pure:
     tested."""
@@ -172,7 +191,7 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
         d = (defs.get(k) or {}).get("definition")
         if d and len(kpis) == 1:
             lines.append(f"- What it measures: {d} [FinLit KPI registry: {label}]")
-    return {"kind": "kpi", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
+    return {"kind": "kpi", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}] + doc_links(row, kpis),
             "sources": ["search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
 
 

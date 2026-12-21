@@ -1,0 +1,5310 @@
+{
+ "doc_id": "A-B-information-technology--it-software--software-products",
+ "industry": "IT - Software",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T14:42:55+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Software Products",
+  "column": "basic_industry",
+  "value": "Software Products",
+  "industry": "IT - Software",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "not available: /api/kpis/industry/it answered 401 (task #763 not live, or the route needs a sign-in)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-information-technology--it-software--software-products",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "comviva",
+    "name": "Comviva Technologies Ltd",
+    "cin": "U72200HR1999PLC041214",
+    "basic_industry": "Software Products",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Tech Mahindra Ltd (listed; the company's stated aim is to become its wholly owned subsidiary)",
+    "what": "A Gurugram-based maker of software for telecom operators, banks and payment firms (mobile wallets and payments, digital billing and customer management, customer engagement), sold mostly to clients in Africa, the Middle East, Asia, Europe and North America.",
+    "aliases": [
+     "Comviva"
+    ],
+    "site": "comviva.com"
+   },
+   {
+    "key": "perfios",
+    "name": "Perfios Software Solutions Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Software Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Bengaluru-based maker of software-as-a-service products for banks, lenders and insurers (onboarding and KYC, bank-statement and financial-statement analysis, credit decisioning, fraud checks), majority owned by private equity investors.",
+    "aliases": [
+     "Perfios"
+    ],
+    "site": null
+   },
+   {
+    "key": "fluentgrid",
+    "name": "Fluentgrid Ltd",
+    "cin": null,
+    "basic_industry": "Software Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Visakhapatnam-based maker of software for electricity utilities and cities (customer information and billing, smart metering, smart grid and city command-and-control centres), selling mostly to Indian power distribution companies.",
+    "aliases": [
+     "Fluentgrid"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "comviva",
+    "measure": "revenue",
+    "label": "Sales (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 16722,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "On consolidated basis, your Company’s sales increased to Rs. 16,722 million for the Financial Year 2025-26 as"
+   },
+   {
+    "company": "comviva",
+    "measure": "revenue",
+    "label": "Sales (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 14834,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "against Rs. 14,834 million in the previous year, recording an increase of 12.73%. Your Company’s net profits"
+   },
+   {
+    "company": "comviva",
+    "measure": "net_profit",
+    "label": "Net profit (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1402,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "increased to Rs. 1,402 million for the Financial Year 2025- 26 as against Rs. 1,052 million in the previous year,"
+   },
+   {
+    "company": "comviva",
+    "measure": "net_profit",
+    "label": "Net profit (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1052,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "increased to Rs. 1,402 million for the Financial Year 2025- 26 as against Rs. 1,052 million in the previous year,"
+   },
+   {
+    "company": "comviva",
+    "measure": "ebitda",
+    "label": "EBITDA (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3541,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "The EBITDA on a consolidated basis for the Financial Year 2025-26 was increased to Rs.3,541 million, as"
+   },
+   {
+    "company": "comviva",
+    "measure": "total_income",
+    "label": "Total income (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 17087,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+    "page": 3,
+    "quote": "Year 2025-26 is Rs. 17,087 million as against Rs. 15,087 million in previous year."
+   },
+   {
+    "company": "perfios",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 669.5,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 4,
+    "quote": "Operating income (OI)                                                                                   557.8                            669.5"
+   },
+   {
+    "company": "perfios",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 557.8,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 4,
+    "quote": "Operating income (OI)                                                                                   557.8                            669.5"
+   },
+   {
+    "company": "perfios",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 104.3,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 4,
+    "quote": "PAT                                                                                                     71.7                             104.3"
+   },
+   {
+    "company": "perfios",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 71.7,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 4,
+    "quote": "PAT                                                                                                     71.7                             104.3"
+   },
+   {
+    "company": "perfios",
+    "measure": "operating_margin",
+    "label": "Operating profit before depreciation, interest and tax over operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 23.3,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 4,
+    "quote": "OPBDIT/OI                                                                                              19.1%                             23.3%"
+   },
+   {
+    "company": "perfios",
+    "measure": "acquisitions",
+    "label": "Total consideration for three companies bought in CY2025 (Clari5, CreditNirvana, IHX)",
+    "period": "CY2025",
+    "period_end": "2025-12-31",
+    "value": 580,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 1,
+    "quote": "software provider and IHX, a healthcare insurance information exchange provider, for a total consideration of about Rs. 580"
+   },
+   {
+    "company": "perfios",
+    "measure": "repeat_business",
+    "label": "Share of business from repeat customers",
+    "period": "over the years to FY25",
+    "period_end": "2025-03-31",
+    "value": 90,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 2,
+    "quote": "have led to healthy repeat business of more than 90% for the company over the years."
+   },
+   {
+    "company": "fluentgrid",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 202.15,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+    "page": 2,
+    "quote": "Total operating income (TOI) remained almost stable in FY25 at ₹202.15 crore, compared to ₹215.25 crore in FY24, due to delays"
+   },
+   {
+    "company": "fluentgrid",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 215.26,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income                                    211.53                               215.26                            N.A."
+   },
+   {
+    "company": "fluentgrid",
+    "measure": "ebitda",
+    "label": "PBILDT (profit before interest, lease rentals, depreciation and tax)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 55.08,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT*                                                    47.76                                55.08                            N.A."
+   },
+   {
+    "company": "fluentgrid",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 21.42,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT)                                     14.31                                21.42                            N.A."
+   },
+   {
+    "company": "fluentgrid",
+    "measure": "operating_margin",
+    "label": "PBILDT margin",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 23.4,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+    "page": 2,
+    "quote": "(PBILDT) margin remained at 23.40% in FY25 from 25.59% in FY24. The company reported profit after tax (PAT) margins"
+   },
+   {
+    "company": "fluentgrid",
+    "measure": "order_book",
+    "label": "Outstanding order book",
+    "period": "as on 1 Mar 2025",
+    "period_end": "2025-03-01",
+    "value": 731,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+    "page": 1,
+    "quote": "As on March 01, 2025, the outstanding order book stood at ₹731 crore, with most expected to be executed by FY27-end, providing"
+   },
+   {
+    "company": "fluentgrid",
+    "measure": "net_worth",
+    "label": "Net worth",
+    "period": "as on 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 209.54,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130416_Fluentgrid_Limited.pdf",
+    "page": 2,
+    "quote": "₹203.82 crore on March 31, 2024, to ₹209.54 crore on March 31, 2025. Consequently, the overall gearing ratio stayed at 1.41x"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 55,
+  "companies_100cr_plus": 24,
+  "total_value_cr": 113065,
+  "total_value_text": "1,13,065",
+  "top5_share_pct": 88.5,
+  "top10_share_pct": 95.9,
+  "median_pe": 27.7,
+  "median_pb": 2.7,
+  "median_roe": 7.0,
+  "median_roce": 7.4,
+  "median_operating_margin": 10.4,
+  "median_sales_cagr": 19.3,
+  "median_profit_cagr": 23.9,
+  "median_return_1y": -29.6,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 32.3,
+  "with_pe_ttm": 15,
+  "rose_1y": 4,
+  "fell_1y": 15,
+  "with_return_1y": 19,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 18,
+  "pe_stored_differs": [
+   {
+    "symbol": "TECHNVISN",
+    "pe_stored": 858.61,
+    "pe_ttm": 881.99,
+    "differs_pct": -2.7
+   },
+   {
+    "symbol": "539682",
+    "pe_stored": 63.11,
+    "pe_ttm": 52.77,
+    "differs_pct": 19.6
+   },
+   {
+    "symbol": "AVANCE",
+    "pe_stored": 16.25,
+    "pe_ttm": 14.47,
+    "differs_pct": 12.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 17,
+   "revenue": [
+    4067.0,
+    4325.9,
+    4493.4,
+    5610.6,
+    4560.4
+   ],
+   "net_profit": [
+    861.3,
+    828.1,
+    1086.0,
+    1663.6,
+    920.4
+   ],
+   "revenue_text": [
+    "4,067",
+    "4,326",
+    "4,493",
+    "5,611",
+    "4,560"
+   ],
+   "net_profit_text": [
+    "861",
+    "828",
+    "1,086",
+    "1,664",
+    "920"
+   ],
+   "revenue_yoy_pct": 12.1,
+   "revenue_qoq_pct": -18.7,
+   "net_profit_yoy_pct": 6.9,
+   "net_profit_qoq_pct": -44.7,
+   "op_margin_pct": [
+    26.6,
+    27.8,
+    32.1,
+    40.1,
+    29.1
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 9,
+  "quarter_in_loss": 4
+ },
+ "companies": [
+  {
+   "symbol": "OFSS",
+   "isin": "INE881D01027",
+   "name": "Oracle Financial Services Software Ltd",
+   "market_cap": 81875.9,
+   "pe": 22.93,
+   "pb": 10.64,
+   "roe": 46.42,
+   "roce": 58.27,
+   "dividend_yield": 2.87,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.01,
+   "profit_cagr": 8.42,
+   "operating_margin": 52.4,
+   "return_1y": 22.68,
+   "ret_3m": -20.98,
+   "ret_6m": 0.01,
+   "pct_from_high": 24.27,
+   "sector": "Software Products",
+   "market_cap_text": "81,876",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 3569.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.94,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 72.4
+  },
+  {
+   "symbol": "TANLA",
+   "isin": "INE483C01032",
+   "name": "Tanla Platforms Ltd",
+   "market_cap": 7702.06,
+   "pe": 13.9,
+   "pb": 2.83,
+   "roe": 20.36,
+   "roce": 25.23,
+   "dividend_yield": 2.07,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 13.54,
+   "profit_cagr": 7.41,
+   "operating_margin": 14.33,
+   "return_1y": 2.87,
+   "ret_3m": 18.64,
+   "ret_6m": 10.46,
+   "pct_from_high": 21.41,
+   "sector": "Software Products",
+   "market_cap_text": "7,702",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 554.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.9,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.8
+  },
+  {
+   "symbol": "MAPMYINDIA",
+   "isin": "INE0BV301023",
+   "name": "CE Info Systems Ltd",
+   "market_cap": 4235.22,
+   "pe": 27.4,
+   "pb": 4.36,
+   "roe": 15.92,
+   "roce": 22.48,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 24.01,
+   "profit_cagr": 11.41,
+   "operating_margin": 38.76,
+   "return_1y": -53.83,
+   "ret_3m": -14.71,
+   "ret_6m": -13.87,
+   "pct_from_high": 55.93,
+   "sector": "Software Products",
+   "market_cap_text": "4,235",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 154.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.43,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.7
+  },
+  {
+   "symbol": "CAPILLARY",
+   "isin": "INE0ILV01024",
+   "name": "Capillary Technologies India Ltd",
+   "market_cap": 3819.85,
+   "pe": 59.44,
+   "pb": 3.57,
+   "roe": 6.02,
+   "roce": 6.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 40.26,
+   "profit_cagr": null,
+   "operating_margin": 8.13,
+   "return_1y": -29.64,
+   "ret_3m": 6.56,
+   "ret_6m": -4.51,
+   "pct_from_high": 33.95,
+   "sector": "Information Technology",
+   "market_cap_text": "3,820",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 63.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 59.95,
+   "pe_stored_vs_ttm_pct": -0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.4
+  },
+  {
+   "symbol": "TECHNVISN",
+   "isin": "INE314H01012",
+   "name": "Technvision Ventures Ltd",
+   "market_cap": 2407.83,
+   "pe": 858.61,
+   "pb": 119.25,
+   "roe": 13.88,
+   "roce": 12.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.04,
+   "sales_cagr": 25.46,
+   "profit_cagr": -44.45,
+   "operating_margin": 2.11,
+   "return_1y": -50.46,
+   "ret_3m": -26.59,
+   "ret_6m": -34.53,
+   "pct_from_high": 52.77,
+   "sector": "Information Technology",
+   "market_cap_text": "2,408",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 2.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 881.99,
+   "pe_stored_vs_ttm_pct": -2.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.1
+  },
+  {
+   "symbol": "RAMCOSYS",
+   "isin": "INE246B01019",
+   "name": "Ramco Systems Ltd",
+   "market_cap": 2141.67,
+   "pe": 73.15,
+   "pb": 6.09,
+   "roe": 8.33,
+   "roce": 7.15,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 2.28,
+   "profit_cagr": -5.59,
+   "operating_margin": 7.48,
+   "return_1y": -2.83,
+   "ret_3m": 0.33,
+   "ret_6m": 1.49,
+   "pct_from_high": 41.22,
+   "sector": "Software Products",
+   "market_cap_text": "2,142",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 29.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 73.45,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "539682",
+   "isin": "INE622Q01027",
+   "name": "Mobavenue Ai Tech Ltd",
+   "market_cap": 1847.42,
+   "pe": 63.11,
+   "pb": 20.46,
+   "roe": 32.41,
+   "roce": 33.84,
+   "dividend_yield": 0.29,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 4733.63,
+   "profit_cagr": 3711.69,
+   "operating_margin": 20.42,
+   "return_1y": -4.19,
+   "ret_3m": -18.11,
+   "ret_6m": -21.6,
+   "pct_from_high": 30.48,
+   "sector": "Information Technology",
+   "market_cap_text": "1,847",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 35.01,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 52.77,
+   "pe_stored_vs_ttm_pct": 19.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "QUICKHEAL",
+   "isin": "INE306L01010",
+   "name": "Quick Heal Technologies Ltd",
+   "market_cap": 1641.78,
+   "pe": null,
+   "pb": 3.76,
+   "roe": -2.94,
+   "roce": -5.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -4.76,
+   "profit_cagr": null,
+   "operating_margin": -9.91,
+   "return_1y": 13.59,
+   "ret_3m": 98.41,
+   "ret_6m": 65.94,
+   "pct_from_high": 8.32,
+   "sector": "Software Products",
+   "market_cap_text": "1,642",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": -12.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "NUCLEUS",
+   "isin": "INE096B01018",
+   "name": "Nucleus Software Exports Ltd",
+   "market_cap": 1622.56,
+   "pe": 16.08,
+   "pb": 1.75,
+   "roe": 10.88,
+   "roce": 12.47,
+   "dividend_yield": 2.03,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.27,
+   "profit_cagr": -0.21,
+   "operating_margin": 14.39,
+   "return_1y": -32.9,
+   "ret_3m": -10.92,
+   "ret_6m": -19.73,
+   "pct_from_high": 35.12,
+   "sector": "Software Products",
+   "market_cap_text": "1,623",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 100.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.17,
+   "pe_stored_vs_ttm_pct": -0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "SUBEXLTD",
+   "isin": "INE754A01055",
+   "name": "Subex Ltd",
+   "market_cap": 1165.03,
+   "pe": 28.01,
+   "pb": 3.04,
+   "roe": 10.79,
+   "roce": 11.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -5.59,
+   "profit_cagr": -11.22,
+   "operating_margin": 18.11,
+   "return_1y": 76.73,
+   "ret_3m": 3.08,
+   "ret_6m": 77.48,
+   "pct_from_high": 9.24,
+   "sector": "Software Products",
+   "market_cap_text": "1,165",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 41.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.16,
+   "pe_stored_vs_ttm_pct": -0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "BLUECLOUDS",
+   "isin": "INE373T01047",
+   "name": "Blue Cloud Softech Solutions Ltd",
+   "market_cap": 1048.29,
+   "pe": 17.85,
+   "pb": 0.82,
+   "roe": 4.58,
+   "roce": 8.11,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 41.25,
+   "profit_cagr": 93.97,
+   "operating_margin": 9.38,
+   "return_1y": -43.06,
+   "ret_3m": -28.34,
+   "ret_6m": -24.96,
+   "pct_from_high": 50.29,
+   "sector": "Information Technology",
+   "market_cap_text": "1,048",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 58.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.9,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "IRIS",
+   "isin": "INE864K01010",
+   "name": "IRIS Regtech Solutions Ltd",
+   "market_cap": 416.4,
+   "pe": 34.5,
+   "pb": 2.06,
+   "roe": 7.04,
+   "roce": 7.41,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.94,
+   "profit_cagr": 115.57,
+   "operating_margin": 10.4,
+   "return_1y": -31.96,
+   "ret_3m": -14.97,
+   "ret_6m": -15.84,
+   "pct_from_high": 40.26,
+   "sector": "Software Products",
+   "market_cap_text": "416",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 12.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 34.5,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "544832",
+   "isin": "INE12Z301012",
+   "name": "Sotefin Bharat Ltd",
+   "market_cap": 374.55,
+   "pe": 21.57,
+   "pb": 4.46,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 46.88,
+   "profit_cagr": 63.12,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -18.02,
+   "ret_6m": null,
+   "pct_from_high": 34.32,
+   "sector": "Information Technology",
+   "market_cap_text": "375",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "531525",
+   "isin": "INE849B01010",
+   "name": "Ace Software Exports Ltd",
+   "market_cap": 336.39,
+   "pe": 91.1,
+   "pb": 2.49,
+   "roe": 2.74,
+   "roce": 4.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 45.04,
+   "profit_cagr": null,
+   "operating_margin": 11.14,
+   "return_1y": -11.98,
+   "ret_3m": -8.63,
+   "ret_6m": 55.94,
+   "pct_from_high": 25.14,
+   "sector": "Information Technology",
+   "market_cap_text": "336",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 3.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 89.94,
+   "pe_stored_vs_ttm_pct": 1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "ABMKNO",
+   "isin": "INE850B01026",
+   "name": "ABM Knowledgeware Ltd",
+   "market_cap": 317.83,
+   "pe": 38.57,
+   "pb": 1.3,
+   "roe": 3.38,
+   "roce": 7.02,
+   "dividend_yield": 0.79,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 2.98,
+   "profit_cagr": -13.94,
+   "operating_margin": 16.24,
+   "return_1y": null,
+   "ret_3m": -4.42,
+   "ret_6m": -25.21,
+   "pct_from_high": 47.42,
+   "sector": "Information Technology",
+   "market_cap_text": "318",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 8.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.57,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "VGINFOTECH",
+   "isin": "INE0VRH01015",
+   "name": "Virtual Galaxy Infotech Ltd",
+   "market_cap": 283.52,
+   "pe": 6.69,
+   "pb": 1.31,
+   "roe": 19.64,
+   "roce": 24.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 45.96,
+   "profit_cagr": 194.74,
+   "operating_margin": 35.64,
+   "return_1y": -27.05,
+   "ret_3m": -17.25,
+   "ret_6m": -29.1,
+   "pct_from_high": 33.27,
+   "sector": "Information Technology",
+   "market_cap_text": "284",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "GOLDTECH",
+   "isin": "INE805A01014",
+   "name": "Aion-tech Solutions Ltd",
+   "market_cap": 245.63,
+   "pe": null,
+   "pb": 0.81,
+   "roe": -0.66,
+   "roce": 0.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.45,
+   "sales_cagr": 21.98,
+   "profit_cagr": null,
+   "operating_margin": 0.45,
+   "return_1y": -10.19,
+   "ret_3m": 12.99,
+   "ret_6m": 6.73,
+   "pct_from_high": 31.49,
+   "sector": "Software Products",
+   "market_cap_text": "246",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": -2.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "508867",
+   "isin": "INE800K01014",
+   "name": "New Markets Avenue Ltd",
+   "market_cap": 191.54,
+   "pe": null,
+   "pb": 9.63,
+   "roe": -10.15,
+   "roce": -10.15,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 80.2,
+   "profit_cagr": 27.24,
+   "operating_margin": -889.54,
+   "return_1y": null,
+   "ret_3m": 173.53,
+   "ret_6m": 529.59,
+   "pct_from_high": 0.0,
+   "sector": "Information Technology",
+   "market_cap_text": "192",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": -0.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "VIRINCHI",
+   "isin": "INE539B01017",
+   "name": "Virinchi Ltd",
+   "market_cap": 137.28,
+   "pe": null,
+   "pb": 0.27,
+   "roe": -4.79,
+   "roce": -0.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": -4.29,
+   "profit_cagr": null,
+   "operating_margin": 2.58,
+   "return_1y": -46.5,
+   "ret_3m": -12.64,
+   "ret_6m": -29.05,
+   "pct_from_high": 50.89,
+   "sector": "Software Products",
+   "market_cap_text": "137",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": -23.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "AVANCE",
+   "isin": "INE758A01072",
+   "name": "Avance Technologies Ltd",
+   "market_cap": 128.82,
+   "pe": 16.25,
+   "pb": 0.33,
+   "roe": 2.28,
+   "roce": 1.73,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 5.06,
+   "profit_cagr": 64.72,
+   "operating_margin": 4.83,
+   "return_1y": null,
+   "ret_3m": -20.0,
+   "ret_6m": null,
+   "pct_from_high": 70.05,
+   "sector": "Information Technology",
+   "market_cap_text": "129",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 8.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.47,
+   "pe_stored_vs_ttm_pct": 12.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "538713",
+   "isin": "INE011R01013",
+   "name": "Atishay Ltd",
+   "market_cap": 128.52,
+   "pe": 32.27,
+   "pb": 2.36,
+   "roe": 7.3,
+   "roce": 10.17,
+   "dividend_yield": 0.86,
+   "debt_to_equity": 0.1,
+   "sales_cagr": 19.33,
+   "profit_cagr": 23.89,
+   "operating_margin": 10.46,
+   "return_1y": -37.23,
+   "ret_3m": -16.79,
+   "ret_6m": -43.79,
+   "pct_from_high": 50.43,
+   "sector": "Information Technology",
+   "market_cap_text": "129",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": 3.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.29,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "XELPMOC",
+   "isin": "INE01P501012",
+   "name": "Xelpmoc Design & Tech Ltd",
+   "market_cap": 111.22,
+   "pe": null,
+   "pb": 1.66,
+   "roe": -12.16,
+   "roce": -10.44,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -23.26,
+   "profit_cagr": null,
+   "operating_margin": -167.93,
+   "return_1y": -45.16,
+   "ret_3m": 0.78,
+   "ret_6m": -13.45,
+   "pct_from_high": 49.32,
+   "sector": "Software Products",
+   "market_cap_text": "111",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": -8.19,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "500389",
+   "isin": null,
+   "name": "Silverline Technologies Ltd",
+   "market_cap": 108.21,
+   "pe": null,
+   "pb": 0.92,
+   "roe": -22.93,
+   "roce": -17.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -283.45,
+   "return_1y": -37.25,
+   "ret_3m": -66.11,
+   "ret_6m": -37.81,
+   "pct_from_high": 69.4,
+   "sector": "Information Technology",
+   "market_cap_text": "108",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "MOBILISE",
+   "isin": "INE1YNB01019",
+   "name": "Mobilise App Lab Ltd",
+   "market_cap": 100.88,
+   "pe": 25.28,
+   "pb": 3.39,
+   "roe": 18.77,
+   "roce": 24.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 37.24,
+   "profit_cagr": 46.99,
+   "operating_margin": 27.97,
+   "return_1y": null,
+   "ret_3m": -10.77,
+   "ret_6m": -10.96,
+   "pct_from_high": 15.77,
+   "sector": "Information Technology",
+   "market_cap_text": "101",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "512093",
+   "isin": "INE234B01023",
+   "name": "Cranes Software International Ltd",
+   "market_cap": 89.45,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 1.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -23.14,
+   "profit_cagr": -7.09,
+   "operating_margin": -32.04,
+   "return_1y": 7.37,
+   "ret_3m": -19.38,
+   "ret_6m": 30.17,
+   "pct_from_high": 34.18,
+   "sector": "Information Technology",
+   "market_cap_text": "89",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": -14.4,
+   "ttm_quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "530175",
+   "isin": "INE213B01019",
+   "name": "Odyssey Technologies Ltd",
+   "market_cap": 86.09,
+   "pe": 30.17,
+   "pb": 1.48,
+   "roe": 4.92,
+   "roce": 6.53,
+   "dividend_yield": 1.85,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.47,
+   "profit_cagr": 15.81,
+   "operating_margin": 13.36,
+   "return_1y": -17.56,
+   "ret_3m": 32.78,
+   "ret_6m": 35.03,
+   "pct_from_high": 22.86,
+   "sector": "Information Technology",
+   "market_cap_text": "86",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "526709",
+   "isin": "INE839A01021",
+   "name": "Bits Ltd",
+   "market_cap": 73.49,
+   "pe": 84.25,
+   "pb": 3.53,
+   "roe": 4.23,
+   "roce": 3.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.73,
+   "profit_cagr": null,
+   "operating_margin": 45.31,
+   "return_1y": -50.62,
+   "ret_3m": -8.67,
+   "ret_6m": -18.99,
+   "pct_from_high": 52.11,
+   "sector": "Information Technology",
+   "market_cap_text": "73",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "526443",
+   "isin": "INE072B01027",
+   "name": "Artificial Electronics Intelligent Material Ltd",
+   "market_cap": 66.93,
+   "pe": 1.49,
+   "pb": 0.48,
+   "roe": 31.71,
+   "roce": 24.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.75,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 26.77,
+   "return_1y": -82.63,
+   "ret_3m": -69.68,
+   "ret_6m": -77.02,
+   "pct_from_high": 83.43,
+   "sector": "Information Technology",
+   "market_cap_text": "67",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "TRUST",
+   "isin": "INE0SWN01019",
+   "name": "Trust Fintech Ltd",
+   "market_cap": 42.65,
+   "pe": 10.21,
+   "pb": 0.42,
+   "roe": 4.07,
+   "roce": 6.41,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 36.76,
+   "profit_cagr": -1.75,
+   "operating_margin": 16.57,
+   "return_1y": -63.76,
+   "ret_3m": -35.56,
+   "ret_6m": -42.42,
+   "pct_from_high": 65.21,
+   "sector": "Information Technology",
+   "market_cap_text": "43",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "509040",
+   "isin": "INE040F01033",
+   "name": "Netlink Solutions (India) Ltd",
+   "market_cap": 40.45,
+   "pe": 36.91,
+   "pb": 1.19,
+   "roe": 3.23,
+   "roce": 2.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -3.58,
+   "profit_cagr": -2.52,
+   "operating_margin": 43.17,
+   "return_1y": 7.88,
+   "ret_3m": -19.02,
+   "ret_6m": -19.98,
+   "pct_from_high": 30.71,
+   "sector": "Information Technology",
+   "market_cap_text": "40",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531268",
+   "isin": "INE151B01011",
+   "name": "B2b Software Technologies Ltd",
+   "market_cap": 31.26,
+   "pe": 10.16,
+   "pb": 1.17,
+   "roe": 11.32,
+   "roce": 14.48,
+   "dividend_yield": 3.71,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 15.37,
+   "profit_cagr": 8.61,
+   "operating_margin": 11.79,
+   "return_1y": -5.82,
+   "ret_3m": -18.47,
+   "ret_6m": -26.8,
+   "pct_from_high": 52.66,
+   "sector": "Information Technology",
+   "market_cap_text": "31",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531840",
+   "isin": "INE172B01017",
+   "name": "Iec Education Ltd",
+   "market_cap": 30.96,
+   "pe": null,
+   "pb": 1.21,
+   "roe": -13.35,
+   "roce": -7.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -100.0,
+   "profit_cagr": 35.52,
+   "operating_margin": -18186.67,
+   "return_1y": -24.13,
+   "ret_3m": -7.89,
+   "ret_6m": -16.0,
+   "pct_from_high": 48.24,
+   "sector": "Information Technology",
+   "market_cap_text": "31",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543578",
+   "isin": "INE0M3901015",
+   "name": "Olatech Solutions Ltd",
+   "market_cap": 26.0,
+   "pe": 15.95,
+   "pb": 1.31,
+   "roe": 8.18,
+   "roce": 16.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.52,
+   "sales_cagr": 30.15,
+   "profit_cagr": -61.56,
+   "operating_margin": 3.46,
+   "return_1y": -76.35,
+   "ret_3m": -12.82,
+   "ret_6m": -41.53,
+   "pct_from_high": 78.21,
+   "sector": "Information Technology",
+   "market_cap_text": "26",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "530595",
+   "isin": "INE381G01013",
+   "name": "Telecanor Global Ltd",
+   "market_cap": 18.73,
+   "pe": 13.67,
+   "pb": null,
+   "roe": null,
+   "roce": 25.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 27.59,
+   "profit_cagr": null,
+   "operating_margin": 25.49,
+   "return_1y": -59.95,
+   "ret_3m": -61.8,
+   "ret_6m": -46.43,
+   "pct_from_high": 76.58,
+   "sector": "Information Technology",
+   "market_cap_text": "19",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "537985",
+   "isin": "INE463B01036",
+   "name": "Infronics Systems Ltd",
+   "market_cap": 15.73,
+   "pe": null,
+   "pb": 6.99,
+   "roe": -31.29,
+   "roce": -30.78,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -63.19,
+   "profit_cagr": null,
+   "operating_margin": -2298.04,
+   "return_1y": -14.48,
+   "ret_3m": -5.07,
+   "ret_6m": 14.09,
+   "pct_from_high": 25.94,
+   "sector": "Information Technology",
+   "market_cap_text": "16",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "538922",
+   "isin": "INE029B01019",
+   "name": "Cosyn Ltd",
+   "market_cap": 15.29,
+   "pe": 145.64,
+   "pb": 0.55,
+   "roe": 0.39,
+   "roce": 2.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.21,
+   "sales_cagr": -11.38,
+   "profit_cagr": null,
+   "operating_margin": 10.63,
+   "return_1y": -9.81,
+   "ret_3m": -8.25,
+   "ret_6m": -6.28,
+   "pct_from_high": 25.85,
+   "sector": "Information Technology",
+   "market_cap_text": "15",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "506935",
+   "isin": "INE423K01015",
+   "name": "Continental Chemicals Ltd",
+   "market_cap": 15.18,
+   "pe": 31.54,
+   "pb": 2.63,
+   "roe": 8.31,
+   "roce": 10.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.47,
+   "profit_cagr": 28.99,
+   "operating_margin": 33.72,
+   "return_1y": -8.16,
+   "ret_3m": 10.67,
+   "ret_6m": 15.88,
+   "pct_from_high": 22.49,
+   "sector": "Information Technology",
+   "market_cap_text": "15",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532100",
+   "isin": "INE456B01014",
+   "name": "Indo-city Infotech Ltd",
+   "market_cap": 13.76,
+   "pe": 88.2,
+   "pb": 1.15,
+   "roe": 1.35,
+   "roce": 3.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 19.45,
+   "profit_cagr": null,
+   "operating_margin": 4.7,
+   "return_1y": 0.0,
+   "ret_3m": -2.0,
+   "ret_6m": -10.43,
+   "pct_from_high": 26.3,
+   "sector": "Information Technology",
+   "market_cap_text": "14",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "538273",
+   "isin": "INE401B01010",
+   "name": "Response Informatics Ltd",
+   "market_cap": 12.25,
+   "pe": 5.78,
+   "pb": 0.59,
+   "roe": 10.3,
+   "roce": 10.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 32.78,
+   "profit_cagr": 49.94,
+   "operating_margin": 8.54,
+   "return_1y": -63.19,
+   "ret_3m": -27.21,
+   "ret_6m": -34.66,
+   "pct_from_high": 62.99,
+   "sector": "Information Technology",
+   "market_cap_text": "12",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "530839",
+   "isin": "INE011B01017",
+   "name": "Clio Infotech Ltd",
+   "market_cap": 11.77,
+   "pe": 11.91,
+   "pb": 0.16,
+   "roe": 1.36,
+   "roce": 1.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 116.29,
+   "profit_cagr": null,
+   "operating_margin": 20.72,
+   "return_1y": 76.99,
+   "ret_3m": -31.87,
+   "ret_6m": 25.26,
+   "pct_from_high": 33.87,
+   "sector": "Information Technology",
+   "market_cap_text": "12",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532315",
+   "isin": "INE042B01012",
+   "name": "Groarc Industries India Ltd",
+   "market_cap": 11.68,
+   "pe": 10.09,
+   "pb": 0.27,
+   "roe": 2.74,
+   "roce": 2.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 13.12,
+   "profit_cagr": -25.02,
+   "operating_margin": 3.74,
+   "return_1y": -33.37,
+   "ret_3m": -7.44,
+   "ret_6m": -26.71,
+   "pct_from_high": 35.59,
+   "sector": "Information Technology",
+   "market_cap_text": "12",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532359",
+   "isin": "INE309B01023",
+   "name": "Hit Kit Global Solutions Ltd",
+   "market_cap": 11.43,
+   "pe": 107.5,
+   "pb": 0.9,
+   "roe": 0.68,
+   "roce": 0.65,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 37.44,
+   "profit_cagr": 59.31,
+   "operating_margin": 5.66,
+   "return_1y": 84.21,
+   "ret_3m": -14.29,
+   "ret_6m": -31.37,
+   "pct_from_high": 65.81,
+   "sector": "Information Technology",
+   "market_cap_text": "11",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "523722",
+   "isin": "INE119B01018",
+   "name": "Svam Software Ltd",
+   "market_cap": 11.23,
+   "pe": null,
+   "pb": 0.58,
+   "roe": -0.68,
+   "roce": 0.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": -25.05,
+   "profit_cagr": 27.61,
+   "operating_margin": 10.07,
+   "return_1y": 9.74,
+   "ret_3m": 9.92,
+   "ret_6m": 28.38,
+   "pct_from_high": 32.83,
+   "sector": "Information Technology",
+   "market_cap_text": "11",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532379",
+   "isin": "INE683B01047",
+   "name": "First Fintec Ltd",
+   "market_cap": 11.04,
+   "pe": null,
+   "pb": 1.27,
+   "roe": -0.39,
+   "roce": 0.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 81.07,
+   "profit_cagr": -62.39,
+   "operating_margin": 0.2,
+   "return_1y": 100.0,
+   "ret_3m": 100.93,
+   "ret_6m": 92.59,
+   "pct_from_high": 33.81,
+   "sector": "Information Technology",
+   "market_cap_text": "11",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532041",
+   "isin": "INE597C01021",
+   "name": "Hindustan Bio Sciences Ltd",
+   "market_cap": 6.93,
+   "pe": 41.88,
+   "pb": 6.7,
+   "roe": 15.91,
+   "roce": 4.88,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.28,
+   "sales_cagr": -6.4,
+   "profit_cagr": -39.06,
+   "operating_margin": 13.11,
+   "return_1y": 11.67,
+   "ret_3m": -8.84,
+   "ret_6m": -14.76,
+   "pct_from_high": 31.85,
+   "sector": "Information Technology",
+   "market_cap_text": "7",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531083",
+   "isin": "INE876E01033",
+   "name": "Nihar Info Global Ltd",
+   "market_cap": 6.84,
+   "pe": 20.29,
+   "pb": 1.04,
+   "roe": 5.2,
+   "roce": 6.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 59.8,
+   "profit_cagr": 97.18,
+   "operating_margin": 2.64,
+   "return_1y": 12.01,
+   "ret_3m": 18.97,
+   "ret_6m": -1.99,
+   "pct_from_high": 24.05,
+   "sector": "Information Technology",
+   "market_cap_text": "7",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532340",
+   "isin": "INE369B01019",
+   "name": "Omni Axs Software Ltd",
+   "market_cap": 5.68,
+   "pe": null,
+   "pb": 0.5,
+   "roe": -1.21,
+   "roce": -1.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.06,
+   "profit_cagr": -19.41,
+   "operating_margin": -368.27,
+   "return_1y": -5.44,
+   "ret_3m": -5.71,
+   "ret_6m": -8.33,
+   "pct_from_high": 40.97,
+   "sector": "Information Technology",
+   "market_cap_text": "6",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531794",
+   "isin": "INE331F01028",
+   "name": "Seshachal Technologies Ltd",
+   "market_cap": 4.81,
+   "pe": 301.26,
+   "pb": 3.0,
+   "roe": 1.01,
+   "roce": 2.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -3.11,
+   "profit_cagr": -38.72,
+   "operating_margin": 0.25,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": -28.74,
+   "pct_from_high": 34.2,
+   "sector": "Information Technology",
+   "market_cap_text": "5",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532444",
+   "isin": "INE541C01037",
+   "name": "T Spiritual World Ltd",
+   "market_cap": 3.64,
+   "pe": null,
+   "pb": 3.43,
+   "roe": -11.42,
+   "roce": -10.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -16.74,
+   "profit_cagr": -31.85,
+   "operating_margin": -151.16,
+   "return_1y": 8.38,
+   "ret_3m": 2.11,
+   "ret_6m": 3.74,
+   "pct_from_high": 20.52,
+   "sector": "Information Technology",
+   "market_cap_text": "4",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532303",
+   "isin": "INE934A01012",
+   "name": "Integrated Hi-tech Ltd",
+   "market_cap": 3.18,
+   "pe": 24.46,
+   "pb": null,
+   "roe": null,
+   "roce": -145.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -24.02,
+   "profit_cagr": null,
+   "operating_margin": 31.03,
+   "return_1y": -0.62,
+   "ret_3m": 0.95,
+   "ret_6m": -14.97,
+   "pct_from_high": 44.21,
+   "sector": "Information Technology",
+   "market_cap_text": "3",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531396",
+   "isin": "INE905B01010",
+   "name": "Women Networks Ltd",
+   "market_cap": 3.05,
+   "pe": null,
+   "pb": 0.59,
+   "roe": -27.1,
+   "roce": -1.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.34,
+   "sales_cagr": -2.42,
+   "profit_cagr": null,
+   "operating_margin": -137.13,
+   "return_1y": -24.55,
+   "ret_3m": -15.19,
+   "ret_6m": -11.73,
+   "pct_from_high": 29.63,
+   "sector": "Information Technology",
+   "market_cap_text": "3",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532354",
+   "isin": "INE400B01020",
+   "name": "Virgo Global Ltd",
+   "market_cap": 2.56,
+   "pe": null,
+   "pb": 4.45,
+   "roe": -40.48,
+   "roce": -40.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -41.25,
+   "profit_cagr": null,
+   "operating_margin": -25.4,
+   "return_1y": -48.42,
+   "ret_3m": -18.06,
+   "ret_6m": -58.82,
+   "pct_from_high": 66.53,
+   "sector": "Information Technology",
+   "market_cap_text": "3",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532403",
+   "isin": "INE739B01039",
+   "name": "Fourth Generation Information Systems Ltd",
+   "market_cap": 2.28,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -17.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": 37.59,
+   "operating_margin": -29900.0,
+   "return_1y": -30.1,
+   "ret_3m": 4.91,
+   "ret_6m": null,
+   "pct_from_high": 36.53,
+   "sector": "Information Technology",
+   "market_cap_text": "2",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532336",
+   "isin": "INE228B01017",
+   "name": "Baron Infotech Ltd",
+   "market_cap": 2.12,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 15.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -1923.86,
+   "return_1y": 44.44,
+   "ret_3m": 9.47,
+   "ret_6m": 20.23,
+   "pct_from_high": 0.0,
+   "sector": "Information Technology",
+   "market_cap_text": "2",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531738",
+   "isin": null,
+   "name": "Silicon Valley Infotech Ltd",
+   "market_cap": 0.39,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -5.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 49.45,
+   "profit_cagr": -31.85,
+   "operating_margin": -82500.0,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Information Technology",
+   "market_cap_text": "0",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "basic_industry": "Software Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "OFSS",
+   "name": "Oracle Financial Services Software Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1788.8,
+    1965.9,
+    2065.2,
+    3125.2,
+    1906.6
+   ],
+   "operating_profit": [
+    755.2,
+    819.6,
+    1056.3,
+    1876.5,
+    925.6
+   ],
+   "net_profit": [
+    546.1,
+    609.6,
+    841.7,
+    1415.5,
+    702.4
+   ],
+   "other_income": [
+    66.3,
+    60.5,
+    71.3,
+    77.6,
+    65.5
+   ],
+   "total_income": [
+    1855.1,
+    2026.4,
+    2136.5,
+    3202.8,
+    1972.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.6,
+   "revenue_qoq_pct": -39.0,
+   "net_profit_yoy_pct": 28.6,
+   "op_margin_pct": [
+    42.2,
+    41.7,
+    51.1,
+    60.0,
+    48.5
+   ],
+   "revenue_text": [
+    "1,789",
+    "1,966",
+    "2,065",
+    "3,125",
+    "1,907"
+   ],
+   "net_profit_text": [
+    "546",
+    "610",
+    "842",
+    "1,416",
+    "702"
+   ],
+   "other_income_text": [
+    "66",
+    "60",
+    "71",
+    "78",
+    "66"
+   ],
+   "total_income_text": [
+    "1,855",
+    "2,026",
+    "2,136",
+    "3,203",
+    "1,972"
+   ],
+   "total_income_yoy_pct": 6.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5221,
+    5698,
+    6373,
+    6847,
+    7672
+   ],
+   "net_profit_yearly": [
+    1889,
+    1806,
+    2219,
+    2380,
+    2639
+   ],
+   "operating_profit_yearly": [
+    2499,
+    2471,
+    2783,
+    3076,
+    3477
+   ],
+   "op_margin_yearly_pct": [
+    47.9,
+    43.4,
+    43.7,
+    44.9,
+    45.3
+   ],
+   "revenue_cagr_4y_pct": 10.1,
+   "ttm_net_profit": 3569.2,
+   "pe_ttm": 22.94
+  },
+  {
+   "symbol": "TANLA",
+   "name": "Tanla Platforms Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1078.5,
+    1121.0,
+    1177.5,
+    1226.4,
+    1351.8
+   ],
+   "operating_profit": [
+    177.5,
+    190.5,
+    191.8,
+    201.2,
+    214.3
+   ],
+   "net_profit": [
+    125.0,
+    131.4,
+    134.3,
+    142.2,
+    146.4
+   ],
+   "other_income": [
+    8.9,
+    8.0,
+    8.3,
+    14.1,
+    12.1
+   ],
+   "total_income": [
+    1087.4,
+    1129.0,
+    1185.9,
+    1240.5,
+    1363.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.3,
+   "revenue_qoq_pct": 10.2,
+   "net_profit_yoy_pct": 17.1,
+   "op_margin_pct": [
+    16.5,
+    17.0,
+    16.3,
+    16.4,
+    15.9
+   ],
+   "revenue_text": [
+    "1,078",
+    "1,121",
+    "1,178",
+    "1,226",
+    "1,352"
+   ],
+   "net_profit_text": [
+    "125",
+    "131",
+    "134",
+    "142",
+    "146"
+   ],
+   "other_income_text": [
+    "9",
+    "8",
+    "8",
+    "14",
+    "12"
+   ],
+   "total_income_text": [
+    "1,087",
+    "1,129",
+    "1,186",
+    "1,240",
+    "1,364"
+   ],
+   "total_income_yoy_pct": 25.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3206,
+    3355,
+    3928,
+    4028,
+    4418
+   ],
+   "net_profit_yearly": [
+    539,
+    448,
+    548,
+    117,
+    509
+   ],
+   "operating_profit_yearly": [
+    700,
+    588,
+    732,
+    691,
+    724
+   ],
+   "op_margin_yearly_pct": [
+    21.8,
+    17.5,
+    18.6,
+    17.2,
+    16.4
+   ],
+   "revenue_cagr_4y_pct": 8.3,
+   "ttm_net_profit": 554.28,
+   "pe_ttm": 13.9
+  },
+  {
+   "symbol": "MAPMYINDIA",
+   "name": "CE Info Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    113.8,
+    93.7,
+    145.0,
+    139.7,
+    131.7
+   ],
+   "operating_profit": [
+    28.1,
+    26.8,
+    64.8,
+    56.1,
+    45.0
+   ],
+   "net_profit": [
+    18.5,
+    18.8,
+    50.8,
+    49.8,
+    35.1
+   ],
+   "other_income": [
+    10.4,
+    10.5,
+    17.8,
+    19.6,
+    16.1
+   ],
+   "total_income": [
+    124.2,
+    104.2,
+    162.8,
+    159.4,
+    147.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.8,
+   "revenue_qoq_pct": -5.7,
+   "net_profit_yoy_pct": 89.7,
+   "op_margin_pct": [
+    24.7,
+    28.6,
+    44.6,
+    40.2,
+    34.1
+   ],
+   "revenue_text": [
+    "114",
+    "94",
+    "145",
+    "140",
+    "132"
+   ],
+   "net_profit_text": [
+    "19",
+    "19",
+    "51",
+    "50",
+    "35"
+   ],
+   "other_income_text": [
+    "10",
+    "11",
+    "18",
+    "20",
+    "16"
+   ],
+   "total_income_text": [
+    "124",
+    "104",
+    "163",
+    "159",
+    "148"
+   ],
+   "total_income_yoy_pct": 19.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    200,
+    281,
+    379,
+    463,
+    474
+   ],
+   "net_profit_yearly": [
+    87,
+    107,
+    134,
+    147,
+    134
+   ],
+   "operating_profit_yearly": [
+    86,
+    118,
+    156,
+    180,
+    176
+   ],
+   "op_margin_yearly_pct": [
+    43.0,
+    41.9,
+    41.2,
+    38.8,
+    37.0
+   ],
+   "revenue_cagr_4y_pct": 24.0,
+   "ttm_net_profit": 154.42,
+   "pe_ttm": 27.43
+  },
+  {
+   "symbol": "CAPILLARY",
+   "name": "Capillary Technologies India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    184.0,
+    191.3,
+    256.6,
+    271.4
+   ],
+   "operating_profit": [
+    25.0,
+    31.4,
+    40.3,
+    39.5
+   ],
+   "net_profit": [
+    8.0,
+    43.4,
+    -9.6,
+    21.9
+   ],
+   "other_income": [
+    3.7,
+    6.7,
+    5.7,
+    6.1
+   ],
+   "total_income": [
+    187.7,
+    198.1,
+    262.4,
+    277.4
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    266,
+    535,
+    612,
+    735
+   ],
+   "net_profit_yearly": [
+    -88,
+    -59,
+    13,
+    52
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    93
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    12.6
+   ],
+   "ttm_net_profit": 63.72,
+   "pe_ttm": 59.95
+  },
+  {
+   "symbol": "TECHNVISN",
+   "name": "Technvision Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    71.2,
+    74.4,
+    67.1,
+    73.6,
+    75.6
+   ],
+   "operating_profit": [
+    2.3,
+    4.8,
+    -2.7,
+    3.8,
+    1.9
+   ],
+   "net_profit": [
+    0.7,
+    3.7,
+    -4.2,
+    2.8,
+    0.4
+   ],
+   "other_income": [
+    0.3,
+    0.3,
+    0.7,
+    0.9,
+    0.0
+   ],
+   "total_income": [
+    71.6,
+    74.7,
+    67.8,
+    74.5,
+    75.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.1,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": -38.0,
+   "op_margin_pct": [
+    3.2,
+    6.4,
+    -4.1,
+    5.2,
+    2.5
+   ],
+   "revenue_text": [
+    "71",
+    "74",
+    "67",
+    "74",
+    "76"
+   ],
+   "net_profit_text": [
+    "1",
+    "4",
+    "−4",
+    "3",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "72",
+    "75",
+    "68",
+    "74",
+    "76"
+   ],
+   "total_income_yoy_pct": 5.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    120,
+    152,
+    193,
+    228,
+    269
+   ],
+   "net_profit_yearly": [
+    13,
+    0,
+    14,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    15,
+    2,
+    17,
+    4,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    12.2,
+    1.4,
+    8.7,
+    1.6,
+    2.1
+   ],
+   "revenue_cagr_4y_pct": 22.5,
+   "ttm_net_profit": 2.73,
+   "pe_ttm": 881.99
+  },
+  {
+   "symbol": "RAMCOSYS",
+   "name": "Ramco Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    175.8,
+    178.5,
+    185.4,
+    172.8,
+    182.0
+   ],
+   "operating_profit": [
+    39.4,
+    44.9,
+    45.1,
+    25.4,
+    25.8
+   ],
+   "net_profit": [
+    12.6,
+    3.3,
+    25.1,
+    0.6,
+    0.2
+   ],
+   "other_income": [
+    1.3,
+    1.5,
+    0.9,
+    2.2,
+    1.3
+   ],
+   "total_income": [
+    177.1,
+    180.0,
+    186.3,
+    175.0,
+    183.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.5,
+   "revenue_qoq_pct": 5.3,
+   "net_profit_yoy_pct": -98.0,
+   "op_margin_pct": [
+    22.4,
+    25.2,
+    24.3,
+    14.7,
+    14.2
+   ],
+   "revenue_text": [
+    "176",
+    "178",
+    "185",
+    "173",
+    "182"
+   ],
+   "net_profit_text": [
+    "13",
+    "3",
+    "25",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "1",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "177",
+    "180",
+    "186",
+    "175",
+    "183"
+   ],
+   "total_income_yoy_pct": 3.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    531,
+    492,
+    526,
+    591,
+    701
+   ],
+   "net_profit_yearly": [
+    -73,
+    -207,
+    -242,
+    -34,
+    42
+   ],
+   "operating_profit_yearly": [
+    -2,
+    -135,
+    -154,
+    76,
+    158
+   ],
+   "op_margin_yearly_pct": [
+    -0.4,
+    -27.5,
+    -29.4,
+    12.8,
+    22.6
+   ],
+   "revenue_cagr_4y_pct": 7.2,
+   "ttm_net_profit": 29.16,
+   "pe_ttm": 73.45
+  },
+  {
+   "symbol": "539682",
+   "name": "Mobavenue Ai Tech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    5.6,
+    54.3,
+    55.1,
+    62.6,
+    72.8
+   ],
+   "operating_profit": [
+    1.6,
+    11.0,
+    12.2,
+    13.3,
+    15.4
+   ],
+   "net_profit": [
+    1.3,
+    7.3,
+    7.6,
+    8.4,
+    11.7
+   ],
+   "other_income": [
+    0.2,
+    0.4,
+    0.6,
+    0.3,
+    2.1
+   ],
+   "total_income": [
+    5.8,
+    54.8,
+    55.7,
+    63.0,
+    75.0
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 1205.6,
+   "revenue_qoq_pct": 16.3,
+   "net_profit_yoy_pct": 770.1,
+   "op_margin_pct": [
+    28.7,
+    20.3,
+    22.2,
+    21.3,
+    21.2
+   ],
+   "revenue_text": [
+    "6",
+    "54",
+    "55",
+    "63",
+    "73"
+   ],
+   "net_profit_text": [
+    "1",
+    "7",
+    "8",
+    "8",
+    "12"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "2"
+   ],
+   "total_income_text": [
+    "6",
+    "55",
+    "56",
+    "63",
+    "75"
+   ],
+   "total_income_yoy_pct": 1195.3,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5,
+    218
+   ],
+   "net_profit_yearly": [
+    1,
+    29
+   ],
+   "operating_profit_yearly": [
+    1,
+    45
+   ],
+   "op_margin_yearly_pct": [
+    21.5,
+    20.8
+   ],
+   "ttm_net_profit": 35.01,
+   "pe_ttm": 52.77
+  },
+  {
+   "symbol": "QUICKHEAL",
+   "name": "Quick Heal Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    83.5,
+    71.5,
+    48.7,
+    45.0,
+    64.9
+   ],
+   "operating_profit": [
+    9.2,
+    0.5,
+    -29.3,
+    -17.6,
+    2.3
+   ],
+   "net_profit": [
+    7.9,
+    6.6,
+    -19.9,
+    -5.3,
+    5.8
+   ],
+   "other_income": [
+    4.4,
+    8.9,
+    3.8,
+    14.1,
+    8.3
+   ],
+   "total_income": [
+    87.9,
+    80.5,
+    52.5,
+    59.1,
+    73.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -22.3,
+   "revenue_qoq_pct": 44.3,
+   "net_profit_yoy_pct": -26.7,
+   "op_margin_pct": [
+    11.1,
+    0.6,
+    -60.2,
+    -39.1,
+    3.5
+   ],
+   "revenue_text": [
+    "84",
+    "72",
+    "49",
+    "45",
+    "65"
+   ],
+   "net_profit_text": [
+    "8",
+    "7",
+    "−20",
+    "−5",
+    "6"
+   ],
+   "other_income_text": [
+    "4",
+    "9",
+    "4",
+    "14",
+    "8"
+   ],
+   "total_income_text": [
+    "88",
+    "80",
+    "52",
+    "59",
+    "73"
+   ],
+   "total_income_yoy_pct": -16.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    342,
+    278,
+    292,
+    280,
+    261
+   ],
+   "net_profit_yearly": [
+    83,
+    6,
+    24,
+    5,
+    -11
+   ],
+   "operating_profit_yearly": [
+    107,
+    2,
+    18,
+    -7,
+    -29
+   ],
+   "op_margin_yearly_pct": [
+    31.3,
+    0.7,
+    6.0,
+    -2.4,
+    -11.3
+   ],
+   "revenue_cagr_4y_pct": -6.5,
+   "ttm_net_profit": -12.81,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NUCLEUS",
+   "name": "Nucleus Software Exports Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    213.5,
+    220.0,
+    224.8,
+    210.4,
+    227.7
+   ],
+   "operating_profit": [
+    23.4,
+    33.2,
+    35.0,
+    8.0,
+    15.8
+   ],
+   "net_profit": [
+    26.3,
+    20.7,
+    34.5,
+    23.9,
+    21.2
+   ],
+   "other_income": [
+    16.2,
+    15.1,
+    14.9,
+    17.8,
+    16.0
+   ],
+   "total_income": [
+    229.7,
+    235.2,
+    239.7,
+    228.3,
+    243.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.6,
+   "revenue_qoq_pct": 8.2,
+   "net_profit_yoy_pct": -19.2,
+   "op_margin_pct": [
+    11.0,
+    15.1,
+    15.6,
+    3.8,
+    6.9
+   ],
+   "revenue_text": [
+    "214",
+    "220",
+    "225",
+    "210",
+    "228"
+   ],
+   "net_profit_text": [
+    "26",
+    "21",
+    "35",
+    "24",
+    "21"
+   ],
+   "other_income_text": [
+    "16",
+    "15",
+    "15",
+    "18",
+    "16"
+   ],
+   "total_income_text": [
+    "230",
+    "235",
+    "240",
+    "228",
+    "244"
+   ],
+   "total_income_yoy_pct": 6.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    497,
+    634,
+    826,
+    832,
+    876
+   ],
+   "net_profit_yearly": [
+    41,
+    128,
+    192,
+    163,
+    117
+   ],
+   "operating_profit_yearly": [
+    37,
+    157,
+    220,
+    168,
+    126
+   ],
+   "op_margin_yearly_pct": [
+    7.4,
+    24.7,
+    26.7,
+    20.2,
+    14.3
+   ],
+   "revenue_cagr_4y_pct": 15.2,
+   "ttm_net_profit": 100.37,
+   "pe_ttm": 16.17
+  },
+  {
+   "symbol": "SUBEXLTD",
+   "name": "Subex Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    68.9,
+    70.8,
+    73.0,
+    79.5,
+    85.6
+   ],
+   "operating_profit": [
+    6.3,
+    9.0,
+    9.2,
+    15.0,
+    17.8
+   ],
+   "net_profit": [
+    2.9,
+    2.9,
+    9.9,
+    14.2,
+    14.3
+   ],
+   "other_income": [
+    1.5,
+    4.2,
+    7.5,
+    4.7,
+    2.6
+   ],
+   "total_income": [
+    70.4,
+    75.0,
+    80.5,
+    84.1,
+    88.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.2,
+   "revenue_qoq_pct": 7.7,
+   "net_profit_yoy_pct": 399.7,
+   "op_margin_pct": [
+    9.1,
+    12.8,
+    12.6,
+    18.9,
+    20.8
+   ],
+   "revenue_text": [
+    "69",
+    "71",
+    "73",
+    "79",
+    "86"
+   ],
+   "net_profit_text": [
+    "3",
+    "3",
+    "10",
+    "14",
+    "14"
+   ],
+   "other_income_text": [
+    "2",
+    "4",
+    "8",
+    "5",
+    "3"
+   ],
+   "total_income_text": [
+    "70",
+    "75",
+    "80",
+    "84",
+    "88"
+   ],
+   "total_income_yoy_pct": 25.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    333,
+    279,
+    310,
+    286,
+    279
+   ],
+   "net_profit_yearly": [
+    21,
+    -51,
+    -192,
+    -31,
+    29
+   ],
+   "operating_profit_yearly": [
+    35,
+    -31,
+    -16,
+    -15,
+    26
+   ],
+   "op_margin_yearly_pct": [
+    10.5,
+    -11.0,
+    -5.1,
+    -5.1,
+    9.2
+   ],
+   "revenue_cagr_4y_pct": -4.4,
+   "ttm_net_profit": 41.37,
+   "pe_ttm": 28.16
+  },
+  {
+   "symbol": "BLUECLOUDS",
+   "name": "Blue Cloud Softech Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    252.9,
+    265.4,
+    277.5,
+    292.5,
+    300.8
+   ],
+   "operating_profit": [
+    23.8,
+    32.5,
+    47.8,
+    59.6,
+    63.7
+   ],
+   "net_profit": [
+    15.4,
+    18.6,
+    12.1,
+    17.9,
+    9.9
+   ],
+   "other_income": [
+    0.3,
+    0.2,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    253.3,
+    265.6,
+    277.5,
+    292.5,
+    300.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.9,
+   "revenue_qoq_pct": 2.8,
+   "net_profit_yoy_pct": -35.6,
+   "op_margin_pct": [
+    9.4,
+    12.3,
+    17.2,
+    20.4,
+    21.2
+   ],
+   "revenue_text": [
+    "253",
+    "265",
+    "278",
+    "293",
+    "301"
+   ],
+   "net_profit_text": [
+    "15",
+    "19",
+    "12",
+    "18",
+    "10"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "253",
+    "266",
+    "278",
+    "293",
+    "301"
+   ],
+   "total_income_yoy_pct": 18.8,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    502,
+    797,
+    1002
+   ],
+   "net_profit_yearly": [
+    16,
+    44,
+    60
+   ],
+   "operating_profit_yearly": [
+    27,
+    70,
+    125
+   ],
+   "op_margin_yearly_pct": [
+    5.3,
+    8.8,
+    12.5
+   ],
+   "ttm_net_profit": 58.57,
+   "pe_ttm": 17.9
+  },
+  {
+   "symbol": "IRIS",
+   "name": "IRIS Regtech Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    28.6,
+    35.6,
+    39.1,
+    32.8,
+    38.7
+   ],
+   "operating_profit": [
+    0.1,
+    5.1,
+    5.4,
+    -1.7,
+    1.9
+   ],
+   "net_profit": [
+    116.8,
+    5.3,
+    4.2,
+    -1.0,
+    1.1
+   ],
+   "other_income": [
+    2.5,
+    2.8,
+    2.5,
+    2.5,
+    2.2
+   ],
+   "total_income": [
+    31.1,
+    38.4,
+    41.6,
+    35.2,
+    40.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.6,
+   "revenue_qoq_pct": 18.3,
+   "net_profit_yoy_pct": -99.1,
+   "op_margin_pct": [
+    0.5,
+    14.3,
+    13.7,
+    -5.1,
+    5.0
+   ],
+   "revenue_text": [
+    "29",
+    "36",
+    "39",
+    "33",
+    "39"
+   ],
+   "net_profit_text": [
+    "117",
+    "5",
+    "4",
+    "−1",
+    "1"
+   ],
+   "other_income_text": [
+    "3",
+    "3",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "31",
+    "38",
+    "42",
+    "35",
+    "41"
+   ],
+   "total_income_yoy_pct": 31.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    61,
+    74,
+    102,
+    126,
+    128
+   ],
+   "net_profit_yearly": [
+    1,
+    4,
+    9,
+    13,
+    126
+   ],
+   "operating_profit_yearly": [
+    7,
+    10,
+    15,
+    19,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    11.9,
+    13.0,
+    14.9,
+    15.1,
+    7.9
+   ],
+   "revenue_cagr_4y_pct": 20.3,
+   "ttm_net_profit": 12.07,
+   "pe_ttm": 34.5
+  },
+  {
+   "symbol": "544832",
+   "name": "Sotefin Bharat Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025"
+   ],
+   "revenue": [
+    32.4
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    4.9
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    37,
+    57,
+    94,
+    118
+   ],
+   "net_profit_yearly": [
+    4,
+    6,
+    11,
+    17
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531525",
+   "name": "Ace Software Exports Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    14.0,
+    14.9,
+    14.7,
+    14.3,
+    14.5
+   ],
+   "operating_profit": [
+    1.9,
+    1.8,
+    0.9,
+    1.3,
+    1.6
+   ],
+   "net_profit": [
+    1.8,
+    1.7,
+    -0.4,
+    1.1,
+    1.3
+   ],
+   "other_income": [
+    0.4,
+    0.6,
+    1.3,
+    0.6,
+    0.5
+   ],
+   "total_income": [
+    14.4,
+    15.5,
+    15.9,
+    14.9,
+    15.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.3,
+   "revenue_qoq_pct": 1.3,
+   "net_profit_yoy_pct": -29.1,
+   "op_margin_pct": [
+    13.6,
+    11.8,
+    6.5,
+    9.4,
+    11.3
+   ],
+   "revenue_text": [
+    "14",
+    "15",
+    "15",
+    "14",
+    "14"
+   ],
+   "net_profit_text": [
+    "2",
+    "2",
+    "−0",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "14",
+    "15",
+    "16",
+    "15",
+    "15"
+   ],
+   "total_income_yoy_pct": 3.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10,
+    10,
+    24,
+    32,
+    57
+   ],
+   "net_profit_yearly": [
+    -1,
+    0,
+    5,
+    5,
+    4
+   ],
+   "operating_profit_yearly": [
+    -1,
+    0,
+    1,
+    6,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    -9.0,
+    3.2,
+    2.4,
+    20.2,
+    10.8
+   ],
+   "revenue_cagr_4y_pct": 55.2,
+   "ttm_net_profit": 3.74,
+   "pe_ttm": 89.94
+  },
+  {
+   "symbol": "ABMKNO",
+   "name": "ABM Knowledgeware Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    22.1,
+    30.7,
+    25.5,
+    26.2,
+    26.7
+   ],
+   "operating_profit": [
+    3.2,
+    5.1,
+    3.9,
+    5.8,
+    3.0
+   ],
+   "net_profit": [
+    2.0,
+    1.9,
+    1.8,
+    2.7,
+    1.8
+   ],
+   "other_income": [
+    1.2,
+    1.6,
+    0.3,
+    2.4,
+    0.8
+   ],
+   "total_income": [
+    23.3,
+    32.3,
+    25.8,
+    28.6,
+    27.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.9,
+   "revenue_qoq_pct": 2.0,
+   "net_profit_yoy_pct": -10.4,
+   "op_margin_pct": [
+    14.5,
+    16.6,
+    15.2,
+    22.1,
+    11.2
+   ],
+   "revenue_text": [
+    "22",
+    "31",
+    "26",
+    "26",
+    "27"
+   ],
+   "net_profit_text": [
+    "2",
+    "2",
+    "2",
+    "3",
+    "2"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "0",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "23",
+    "32",
+    "26",
+    "29",
+    "28"
+   ],
+   "total_income_yoy_pct": 18.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    96,
+    80,
+    91,
+    97,
+    103
+   ],
+   "net_profit_yearly": [
+    15,
+    13,
+    14,
+    14,
+    9
+   ],
+   "operating_profit_yearly": [
+    17,
+    17,
+    18,
+    20,
+    18
+   ],
+   "op_margin_yearly_pct": [
+    17.8,
+    21.0,
+    19.4,
+    20.5,
+    17.1
+   ],
+   "revenue_cagr_4y_pct": 2.0,
+   "ttm_net_profit": 8.24,
+   "pe_ttm": 38.57
+  },
+  {
+   "symbol": "VGINFOTECH",
+   "name": "Virtual Galaxy Infotech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GOLDTECH",
+   "name": "Aion-tech Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    33.5,
+    40.6,
+    41.7,
+    27.0,
+    33.4
+   ],
+   "operating_profit": [
+    3.4,
+    3.3,
+    6.5,
+    1.3,
+    5.0
+   ],
+   "net_profit": [
+    -0.2,
+    0.0,
+    0.3,
+    -1.7,
+    -0.6
+   ],
+   "other_income": [
+    0.6,
+    1.4,
+    1.8,
+    1.1,
+    1.1
+   ],
+   "total_income": [
+    34.1,
+    42.0,
+    43.5,
+    28.1,
+    34.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.3,
+   "revenue_qoq_pct": 23.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    10.3,
+    8.0,
+    15.6,
+    5.0,
+    15.1
+   ],
+   "revenue_text": [
+    "33",
+    "41",
+    "42",
+    "27",
+    "33"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "0",
+    "−2",
+    "−1"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "34",
+    "42",
+    "43",
+    "28",
+    "34"
+   ],
+   "total_income_yoy_pct": 1.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    61,
+    93,
+    93,
+    89,
+    135
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    -2,
+    10,
+    8
+   ],
+   "operating_profit_yearly": [
+    -1,
+    2,
+    0,
+    -3,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    -2.2,
+    2.0,
+    -0.2,
+    -3.0,
+    7.2
+   ],
+   "revenue_cagr_4y_pct": 22.0,
+   "ttm_net_profit": -2.0,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "508867",
+   "name": "New Markets Avenue Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    null,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "operating_profit": [
+    0.0,
+    -0.3,
+    -0.1,
+    -0.3,
+    -0.3
+   ],
+   "net_profit": [
+    0.0,
+    -0.3,
+    -0.1,
+    -0.2,
+    -0.3
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.3,
+   "revenue_qoq_pct": 300.0,
+   "net_profit_yoy_pct": -2800.0,
+   "op_margin_pct": [
+    14.3,
+    null,
+    null,
+    -1350.0,
+    -387.5
+   ],
+   "revenue_text": [
+    "0",
+    null,
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "−0",
+    "−0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 14.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -188.9,
+    -437.5,
+    -1500.0,
+    9.5,
+    -168.4
+   ],
+   "revenue_cagr_4y_pct": 20.5,
+   "ttm_net_profit": -0.93,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VIRINCHI",
+   "name": "Virinchi Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    61.8,
+    76.9,
+    66.0,
+    70.1,
+    73.9
+   ],
+   "operating_profit": [
+    10.6,
+    25.6,
+    7.4,
+    14.9,
+    12.7
+   ],
+   "net_profit": [
+    -13.6,
+    1.7,
+    -14.6,
+    0.5,
+    -10.9
+   ],
+   "other_income": [
+    0.1,
+    0.3,
+    1.4,
+    0.1,
+    0.5
+   ],
+   "total_income": [
+    61.8,
+    77.2,
+    67.3,
+    70.2,
+    74.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.6,
+   "revenue_qoq_pct": 5.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    17.1,
+    33.4,
+    11.3,
+    21.2,
+    17.2
+   ],
+   "revenue_text": [
+    "62",
+    "77",
+    "66",
+    "70",
+    "74"
+   ],
+   "net_profit_text": [
+    "−14",
+    "2",
+    "−15",
+    "0",
+    "−11"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "62",
+    "77",
+    "67",
+    "70",
+    "74"
+   ],
+   "total_income_yoy_pct": 20.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    364,
+    312,
+    300,
+    301,
+    284
+   ],
+   "net_profit_yearly": [
+    14,
+    13,
+    14,
+    1,
+    -26
+   ],
+   "operating_profit_yearly": [
+    100,
+    106,
+    109,
+    89,
+    70
+   ],
+   "op_margin_yearly_pct": [
+    27.4,
+    34.1,
+    36.4,
+    29.6,
+    24.5
+   ],
+   "revenue_cagr_4y_pct": -6.0,
+   "ttm_net_profit": -23.35,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AVANCE",
+   "name": "Avance Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    41.4,
+    49.5,
+    30.9,
+    60.6,
+    32.2
+   ],
+   "operating_profit": [
+    -1.7,
+    1.1,
+    -0.5,
+    1.5,
+    -6.9
+   ],
+   "net_profit": [
+    -0.8,
+    2.0,
+    10.4,
+    2.5,
+    -6.0
+   ],
+   "other_income": [
+    1.0,
+    0.9,
+    11.0,
+    0.9,
+    0.9
+   ],
+   "total_income": [
+    42.4,
+    50.4,
+    41.9,
+    61.6,
+    33.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -22.3,
+   "revenue_qoq_pct": -47.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -4.2,
+    2.3,
+    -1.7,
+    2.5,
+    -21.4
+   ],
+   "revenue_text": [
+    "41",
+    "50",
+    "31",
+    "61",
+    "32"
+   ],
+   "net_profit_text": [
+    "−1",
+    "2",
+    "10",
+    "2",
+    "−6"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "11",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "42",
+    "50",
+    "42",
+    "62",
+    "33"
+   ],
+   "total_income_yoy_pct": -21.9,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    144,
+    172,
+    159
+   ],
+   "net_profit_yearly": [
+    5,
+    5,
+    13
+   ],
+   "operating_profit_yearly": [
+    2,
+    5,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    1.7,
+    2.7,
+    -0.3
+   ],
+   "ttm_net_profit": 8.9,
+   "pe_ttm": 14.47
+  },
+  {
+   "symbol": "538713",
+   "name": "Atishay Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    17.9,
+    15.4,
+    10.2,
+    13.5,
+    13.4
+   ],
+   "operating_profit": [
+    2.6,
+    2.6,
+    2.7,
+    0.5,
+    0.2
+   ],
+   "net_profit": [
+    1.8,
+    1.9,
+    1.8,
+    0.1,
+    0.2
+   ],
+   "other_income": [
+    0.5,
+    0.5,
+    0.4,
+    0.4,
+    0.5
+   ],
+   "total_income": [
+    18.4,
+    15.9,
+    10.6,
+    13.9,
+    13.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -25.2,
+   "revenue_qoq_pct": -0.7,
+   "net_profit_yoy_pct": -89.1,
+   "op_margin_pct": [
+    14.4,
+    16.8,
+    26.5,
+    3.8,
+    1.6
+   ],
+   "revenue_text": [
+    "18",
+    "15",
+    "10",
+    "14",
+    "13"
+   ],
+   "net_profit_text": [
+    "2",
+    "2",
+    "2",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "18",
+    "16",
+    "11",
+    "14",
+    "14"
+   ],
+   "total_income_yoy_pct": -24.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    20,
+    21,
+    43,
+    51,
+    56
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    6,
+    7,
+    7
+   ],
+   "operating_profit_yearly": [
+    1,
+    1,
+    8,
+    10,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    3.0,
+    3.8,
+    17.7,
+    18.7,
+    17.7
+   ],
+   "revenue_cagr_4y_pct": 29.6,
+   "ttm_net_profit": 3.98,
+   "pe_ttm": 32.29
+  },
+  {
+   "symbol": "XELPMOC",
+   "name": "Xelpmoc Design & Tech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.8,
+    1.1,
+    1.1,
+    1.0,
+    0.9
+   ],
+   "operating_profit": [
+    -1.9,
+    -1.7,
+    -1.8,
+    -1.7,
+    -2.3
+   ],
+   "net_profit": [
+    -1.9,
+    -2.0,
+    -1.8,
+    -2.2,
+    -2.2
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.1
+   ],
+   "total_income": [
+    1.0,
+    1.3,
+    1.3,
+    1.2,
+    0.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.2,
+   "revenue_qoq_pct": -10.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -243.4,
+    -155.4,
+    -166.7,
+    -179.2,
+    -262.8
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−2",
+    "−2",
+    "−2",
+    "−2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": -3.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8,
+    15,
+    6,
+    4,
+    4
+   ],
+   "net_profit_yearly": [
+    -13,
+    -16,
+    -13,
+    -8,
+    -8
+   ],
+   "operating_profit_yearly": [
+    -15,
+    -16,
+    -12,
+    -7,
+    -7
+   ],
+   "op_margin_yearly_pct": [
+    -181.7,
+    -108.1,
+    -180.8,
+    -189.0,
+    -190.1
+   ],
+   "revenue_cagr_4y_pct": -17.4,
+   "ttm_net_profit": -8.19,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "500389",
+   "name": "Silverline Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.4,
+    null,
+    6.1
+   ],
+   "operating_profit": [
+    -26.4,
+    -0.0,
+    -0.5
+   ],
+   "net_profit": [
+    -26.4,
+    -0.0,
+    -0.5
+   ],
+   "other_income": [],
+   "total_income": [
+    3.4,
+    0.0,
+    6.1
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    204
+   ],
+   "net_profit_yearly": [
+    -4
+   ],
+   "operating_profit_yearly": [
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -0.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MOBILISE",
+   "name": "Mobilise App Lab Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "revenue": [
+    5.4,
+    5.0,
+    5.2
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    1.7,
+    1.6,
+    1.3
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    12,
+    16,
+    18
+   ],
+   "net_profit_yearly": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    8
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    44.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "512093",
+   "name": "Cranes Software International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "revenue": [
+    3.1,
+    1.3,
+    1.7,
+    1.4,
+    2.6
+   ],
+   "operating_profit": [
+    -0.4,
+    -1.8,
+    -0.6,
+    -0.8,
+    -0.3
+   ],
+   "net_profit": [
+    -11.1,
+    -1.7,
+    -12.2,
+    -0.7,
+    0.2
+   ],
+   "other_income": [
+    0.8,
+    0.2,
+    0.0,
+    0.2,
+    0.6
+   ],
+   "total_income": [
+    3.9,
+    1.5,
+    1.7,
+    1.6,
+    3.1
+   ],
+   "latest_quarter": "Mar 2026",
+   "revenue_yoy_pct": -17.1,
+   "revenue_qoq_pct": 90.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -11.6,
+    -142.1,
+    -34.9,
+    -55.6,
+    -11.7
+   ],
+   "revenue_text": [
+    "3",
+    "1",
+    "2",
+    "1",
+    "3"
+   ],
+   "net_profit_text": [
+    "−11",
+    "−2",
+    "−12",
+    "−1",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "4",
+    "2",
+    "2",
+    "2",
+    "3"
+   ],
+   "total_income_yoy_pct": -19.3,
+   "years": [
+    "FY20",
+    "FY21",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    25,
+    59,
+    7,
+    8,
+    7
+   ],
+   "net_profit_yearly": [
+    -35,
+    -20,
+    -18,
+    -14,
+    -14
+   ],
+   "operating_profit_yearly": [
+    -2,
+    -23,
+    -8,
+    -3,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    -8.7,
+    -39.0,
+    -108.1,
+    -38.6,
+    -50.0
+   ],
+   "revenue_cagr_4y_pct": -27.6,
+   "ttm_net_profit": -14.4,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "52 listed companies; FinLit covers 1, worth ₹0.83 lakh Cr. Oracle Financial Services' revenue rose 7% and profit 29% in Jul–Sep 2026 as margins widened. The median stock trades at 23.6× earnings and is up 21% in a year.",
+     "text": "Companies 52 1 with full data Total market value ₹82,590 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +28.6% 1 companies, on a year earlier Sector Pulse i Bouncing back after a deep fall Industry, latest reading Median P/E i 23.6× Companies with a profit Median 1-year move +20.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 29% on revenue up 7%: Oracle Financial Services kept costs flat, so operating income rose 25%.",
+     "text": "23 Oct Oracle Financial Services : revenue ₹1,907 Cr (+7%); operating income ₹911 Cr (+25%); net income ₹702 Cr (+29%); products ₹1,716 Cr (+6%). 23 Oct Revenue was 39% below Apr–Jun, an unusually strong quarter; licence i deals make quarters lumpy. 30 Nov Services exports were $37.5 billion in October, 6.7% more than a year earlier. RBI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that sell their own software, mostly to banks and large firms, under licences and subscriptions.",
+     "text": "Oracle Financial Services Software (majority owned by Oracle) sells Flexcube and other banking products worldwide; it earns licence revenue i , then maintenance and implementation fees. Intellect, Newgen, Nucleus and Ramco also sell banking, lending and business software; FinLit keeps them without a sub-industry. Bank technology budgets and big deals drive revenue. Who does what Company What it does Oracle Financial Services Software Banking software (Oracle group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Oracle Financial Services is the only company here with FinLit data, so the table below sets out its figures, with four similar software makers FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Banking software Oracle Financial Services Software ₹0.83 lakh Cr +6.6% ₹702 Cr +28.6% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Oracle Financial Services, and similar software makers Company or measure Jul–Sep 2026 Change Notes Reported Oracle Financial Services : revenue ₹1,907 Cr +7% Products ₹1,716 Cr (+6%) 23 Oct Operating income ₹911 Cr +25% Costs about 6% lower 23 Oct Net income ₹702 Cr +29% Margin about 37% 23 Oct Intellect Design Arena Revenue +11.7% (FinLit) ₹104 Cr, +2.2% (FinLit) Banking and insurance software; no sub-industry in FinLit FinLit Newgen Software Revenue +5.3% (FinLit) ₹87 Cr, +6.3% (FinLit) Process automation software; no sub-industry in FinLit FinLit Nucleus Software Revenue +6.7% (FinLit) ₹21 Cr, −19.2% (FinLit) Lending software; no sub-industry in FinLit FinLit Ramco Systems Revenue +3.5% (FinLit) ₹0 Cr, −98.0% (FinLit) Payroll and ERP software; no sub-industry in FinLit FinLit Sources: Oracle Financial Services results, 23 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India's services exports were $37.5 billion in October 2026 (+6.7%) and $256.8 billion in Apr–Oct (+9.7%).",
+     "text": "Measure Latest Period What it tells you Services exports $37.5 billion (+6.7%) Oct 2026 Software and services demand Services exports $256.8 billion (+9.7%) Apr–Oct 2026 Year so far OFSS products revenue ₹1,716 Cr (+6%) Jul–Sep 2026 Banking software OFSS operating income ₹911 Cr (+25%) Jul–Sep 2026 Margin OFSS revenue vs Apr–Jun −39% Jul–Sep 2026 Licence deals are lumpy Sources: RBI , 30 Nov 2026; Oracle Financial Services, 23 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Software product makers sell a licence once, then earn maintenance and services for years; margins are high once the product is built. Operating margin was 48.5% against 42.2%.",
+     "text": "Licences i . Large one-off deals make quarters lumpy. Maintenance. Yearly fees, a share of the licence value, recur for as long as the bank uses the software. Cloud subscriptions. Replace upfront licences with steady fees. Currency. Most revenue is in dollars, so a weaker rupee helps."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a software product company",
+     "lead": "Read recurring revenue, deal wins and operating margin first; licence quarters swing.",
+     "text": "Check What it tells you Recurring share Stability Licence revenue i New deals Operating margin Efficiency Order book Visibility Cash and dividends Payout Median P/E here is 23.6×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 23.6% below its high and moved −17.7% in three months.",
+     "text": "Sector Pulse i Bouncing back after a deep fall Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −23.6% Latest price Median 3-month move −17.7% Weekly closes Value-weighted 3 months −17.7% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can banking software keep its margins as clients move to the cloud? OFSS's operating income rose 25% on revenue up 7%.",
+     "text": "Supporting Pressuring Operating income +25% Revenue −39% from Apr–Jun Services exports +9.7% in Apr–Oct Bank budgets Cloud subscriptions Competition from global vendors What would answer it: licence and cloud revenue in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 6.6% and net profit rose 28.6%. Profit grew at 1 of 1; the median company's sales grew 6.6%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +6.6% ₹1,907 Cr combined Operating profit +22.6% Margin 48.5% (was 42.2%) Net profit +28.6% ₹702 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Oracle Financial Services Software ₹1,907 Cr +6.6% +22.6% 48.5% ₹702 Cr +28.6% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 52 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Oracle Financial Services Software is the largest at ₹82,590 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Oracle Financial Services Software Banking software (Oracle group) 82,590 23.6× 46.4% +6.6% +20.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 52 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 11.4% (+2.78 pts in a year) and domestic institutions 7.8% (−0.68 pts); promoters hold 72.4%.",
+     "text": "Foreign institutions 11.4% +2.78 pts in a year Domestic institutions 7.8% −0.68 pts in a year Promoters 72.4% −0.14 pts in a year Company Promoter Change Foreign Change Domestic Change Oracle Financial Services Software 72.39% −0.14 pts 11.43% +2.78 pts 7.77% −0.68 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Data rules, services trade and currency shape this sub-industry.",
+     "text": "Rule What it does Source Data protection Rules for personal data. MeitY Services trade Monthly services exports. RBI Bank technology RBI rules on outsourcing and cyber security for banks. RBI Software exports Export promotion. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Lumpy deals, bank budgets and currency would show first.",
+     "text": "Risk The number that would show it early Deal timing Licence revenue Bank budgets New orders Rupee Margins Cloud shift Upfront revenue"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 52 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Oracle Financial Services do in Jul–Sep 2026? Revenue +7% to ₹1,907 Cr; net income +29% to ₹702 Cr. Why was revenue lower than in Apr–Jun? Apr–Jun was an unusually strong quarter; Jul–Sep revenue was 39% lower. How fast are India's services exports growing? +9.7% to $256.8 billion in Apr–Oct 2026 (RBI)."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "RBI : services trade, October 2026 MeitY Oracle Financial Services, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +6.6%, profit +28.6%. Source: FinLit. OFSS. Net income +29%. Source: Oracle Financial Services. Margin. Operating income +25%. Source: Oracle Financial Services. Exports. Services +6.7% in October. Source: RBI. Valuation. Median P/E 23.6×; median one-year return +20.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +6.6%, operating profit +22.6%, net profit +28.6% on a year earlier, across 1 companies; operating margin 48.5% against 42.2%.",
+     "text": "Revenue ₹1,907 Cr +6.6% YoY Operating profit ₹926 Cr +22.6% YoY Operating margin 48.5% was 42.2% Net profit ₹702 Cr +28.6% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −39.0% and operating profit −50.7%. FinLit quarterly results data. Figures cover 1 company of the 52 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 23.6×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Oracle Financial Services Software 82,590 23.6× 10.96× 16.4× 46.4% 58.3% 0.00 45.3% 9.0% +20.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 52 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹7,672 Cr of annual revenue. Oracle Financial Services Software sells the most (100%).",
+     "text": "Oracle Financial Services competes with Temenos, Infosys Finacle and TCS BaNCS in core banking; Intellect, Nucleus and Newgen compete in lending, insurance and process software. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Oracle Financial Services Software 7,672 100.0% 2,639 34.4% 58.3% 9.0% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 52 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 29%: bank spending, licence deals, cloud and currency drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Bank spending Core banking upgrades Products +6% Licences i Large deals Lumpy Cloud Subscriptions Steadier revenue Currency Dollar revenue Rupee"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Oracle Financial Services gives no numeric guidance; its operating income rose 25% in Jul–Sep 2026.",
+     "text": "Company What management said When Oracle Financial Services No numeric guidance; revenue +7%, operating income +25% in Jul–Sep. Results, 23 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 23.6×, median P/B 10.96×, median EV/EBITDA 16.4×. Lowest P/B: Oracle Financial Services Software (10.96×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Oracle Financial Services Software 23.6× 10.96× 16.4× 2.85% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 11.4% (+2.78 pts in a year) and domestic institutions 7.8% (−0.68 pts); promoters hold 72.4%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Oracle Financial Services Software 72.39% −0.14 pts 11.43% +2.78 pts 7.77% −0.68 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Oracle Financial Services Software holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Oracle Financial Services Software 82,590 100.0% ₹7,672 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 52 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −17.7%; over a year +20.9%, against +20.9% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Oracle Financial Services Software −4.3% −17.7% +20.9% −23.6% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Oracle Financial Services Software ₹82,590 Cr Banking software (Oracle group) Jul–Sep 2026: revenue ₹1,907 Cr ( +6.6% ), operating profit ₹926 Cr ( +22.6% ), net profit ₹702 Cr ( +28.6% ). P/E 23.6×, ROE 46.4%, debt/equity 0.00, 1 year +20.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Lumpy deals, bank budgets and currency would show first.",
+     "text": "Risk Most exposed Why Deal timing Companies here Licence revenue Bank budgets Companies here New orders Rupee Companies here Margins Cloud shift Companies here Upfront revenue"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Margins are high; growth depends on new bank deals and the move to cloud.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Core banking Bank upgrades Global vendors Licence wins Cloud Subscriptions Lower upfront revenue Recurring share Services Implementation Pricing Margin Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: RBI's November services data around end-December; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 31 Dec 2026 November services trade · RBI Exports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Oracle Financial Services do in Jul–Sep 2026? Revenue +7% to ₹1,907 Cr; net income +29% to ₹702 Cr. Why was revenue lower than in Apr–Jun? Apr–Jun was an unusually strong quarter; Jul–Sep revenue was 39% lower. How fast are India's services exports growing? +9.7% to $256.8 billion in Apr–Oct 2026 (RBI)."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Licence revenue One-off fees when a bank buys the right to use software; maintenance and services follow for years."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 52 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources RBI : services trade, October 2026 MeitY Oracle Financial Services, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
