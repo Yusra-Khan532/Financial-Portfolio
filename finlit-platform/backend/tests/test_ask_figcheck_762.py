@@ -275,3 +275,88 @@ async def test_the_switch_can_be_set_from_the_console_and_a_failing_check_never_
     m = await signed_in(app, "fc6@example.com", plan="gold")
     r, ev = await ask(m, "prism score please?", symbol="RELIANCE")
     assert r.status_code == 200 and ev[-1][0] == "done" and "figureCheck" not in ev[-1][1]
+    assert not [d for e, d in ev if e == "replace" and figcheck.NOT_CHECKED in d["text"]]   # the switch off: as before, no note
+
+
+# ------------------------------------------------------------------------------------------------------------------ fail closed (before launch)
+
+class _DownPool:
+    """A pool whose every read fails, as on a loaded server."""
+    def acquire(self):
+        raise ConnectionError("pool timed out")
+
+
+class _FlagPool:
+    def __init__(self, on: bool):
+        self.on = on
+
+    def acquire(self):
+        pool = self
+
+        class _C:
+            async def __aenter__(self):
+                class _Conn:
+                    async def fetchval(self, *a):
+                        return pool.on
+                return _Conn()
+
+            async def __aexit__(self, *a):
+                return False
+        return _C()
+
+
+async def test_a_switch_that_cannot_be_read_counts_as_on_never_as_off():
+    figcheck.reset()
+    try:
+        assert await figcheck.hold_on(_DownPool()) is True           # never read: a failed read counts as on
+        figcheck.reset()
+        assert await figcheck.hold_on(_FlagPool(False)) is False     # read as off ...
+        figcheck._flag["at"] = 0.0
+        assert await figcheck.hold_on(_DownPool()) is False          # ... a failed read keeps the last value read
+        figcheck.reset()
+        assert await figcheck.hold_on(_FlagPool(True)) is True
+        figcheck._flag["at"] = 0.0
+        assert await figcheck.hold_on(_DownPool()) is True
+        assert 0 < 60 - (time.monotonic() - figcheck._flag["at"]) <= 5.5   # tried again within 5 seconds, not a minute
+    finally:
+        figcheck.reset()
+
+
+@pg
+async def test_with_the_switch_on_a_check_that_cannot_run_says_so_and_never_shows_figures_as_checked(app, monkeypatch):
+    await store_prism(app)
+    await switch(app, True)
+    try:
+        def boom(*a, **k):
+            raise RuntimeError("check failed on a loaded server")
+        monkeypatch.setattr(figcheck, "check", boom)
+        enable(app, FakeClient([{"text": [LEAD, POINTS]}]))
+        m = await signed_in(app, "fc7@example.com", plan="gold")
+        r, ev = await ask(m, "prism score at last?", symbol="RELIANCE")
+        assert r.status_code == 200 and ev[-1][0] == "done" and "figureCheck" not in ev[-1][1]
+        rep = [d["text"] for e, d in ev if e == "replace"]
+        assert rep and rep[-1].endswith(figcheck.NOT_CHECKED) and rep[-1].count(figcheck.NOT_CHECKED) == 1
+        assert "left out" not in rep[-1] and "figures found" not in rep[-1]          # never a "found" line for figures not checked
+    finally:
+        await switch(app, False)
+
+
+@pg
+async def test_with_the_switch_unreadable_a_check_that_cannot_run_still_says_so(app, monkeypatch):
+    await store_prism(app)
+    figcheck.reset()
+
+    real = figcheck.hold_on
+    monkeypatch.setattr(figcheck, "hold_on", lambda pool: real(_DownPool()))   # the real switch read, on a pool that fails
+
+    def boom(*a, **k):
+        raise RuntimeError("check failed")
+    monkeypatch.setattr(figcheck, "check", boom)
+    try:
+        enable(app, FakeClient([{"text": [LEAD, POINTS]}]))
+        m = await signed_in(app, "fc8@example.com", plan="gold")
+        r, ev = await ask(m, "prism score at the end?", symbol="RELIANCE")
+        assert r.status_code == 200 and ev[-1][0] == "done"
+        assert [d for e, d in ev if e == "replace" and d["text"].endswith(figcheck.NOT_CHECKED)]
+    finally:
+        figcheck.reset()
