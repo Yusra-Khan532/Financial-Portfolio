@@ -3721,9 +3721,415 @@
   "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-financial-services--banks--other-bank.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-B-financial-services--banks--other-bank",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "unity_sfb",
+    "name": "Unity Small Finance Bank Limited",
+    "cin": null,
+    "basic_industry": "Other Bank",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Centrum Financial Services Limited (51%); Resilient Innovations Private Limited/BharatPe (49%), per ICRA's rationale of 1 Jul 2026",
+    "what": "A small finance bank on the RBI's list, with no listed shares, that began active operations on 1 Nov 2021 and took over the erstwhile PMC Bank, per ICRA's rationale of 1 Jul 2026.",
+    "aliases": [
+     "Unity SFB",
+     "Unity Bank"
+    ],
+    "site": null
+   },
+   {
+    "key": "shivalik_sfb",
+    "name": "Shivalik Small Finance Bank Limited",
+    "cin": null,
+    "basic_industry": "Other Bank",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A small finance bank on the RBI's list, registered in New Delhi, with no listed shares; it reports with no subsidiary.",
+    "aliases": [
+     "Shivalik SFB",
+     "Shivalik Bank"
+    ],
+    "site": "shivalik.bank.in"
+   },
+   {
+    "key": "airtel_pb",
+    "name": "Airtel Payments Bank Limited",
+    "cin": null,
+    "basic_industry": "Other Bank",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A payments bank on the RBI's list, registered in New Delhi, with no listed shares; it takes deposits but its credit risk comes from its own investments and placements, and it reports with no subsidiary.",
+    "aliases": [
+     "Airtel Payments Bank"
+    ],
+    "site": "airtelpayments.bank.in"
+   },
+   {
+    "key": "ippb",
+    "name": "India Post Payments Bank Limited",
+    "cin": null,
+    "basic_industry": "Other Bank",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (100% of the equity), under the Department of Posts",
+    "what": "A payments bank set up under the Department of Posts with 100% of its equity owned by the Government of India (its own site); it has no listed shares.",
+    "aliases": [
+     "IPPB",
+     "India Post Payments Bank"
+    ],
+    "site": "ippbonline.bank.in"
+   }
+  ],
+  "figures": [
+   {
+    "company": "unity_sfb",
+    "measure": "total_operating_income",
+    "label": "Total operating income, FY2026 (net interest income and non-interest income excluding trading gains)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 2056,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 4,
+    "quote": "Total operating income^ 1,912# 2,056#"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY2026 (before fair value charges)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 159,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 4,
+    "quote": "Profit after tax 482* 159*"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "total_assets",
+    "label": "Total assets, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 19024,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 4,
+    "quote": "Total assets 19,152 19,024"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "advances",
+    "label": "Net advances, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 11570,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 2,
+    "quote": "Unity SFB's net advances grew by 5% to Rs. 11,570 crore in FY2026"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "capital_adequacy",
+    "label": "CRAR, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 26.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 4,
+    "quote": "CRAR 28.75% 26.20%"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "gross_npa",
+    "label": "Gross NPA, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 5.82,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 4,
+    "quote": "Gross NPA 5.83% 5.82%"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "net_npa",
+    "label": "Net NPA, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2.07,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 4,
+    "quote": "Net NPA 1.54% 2.07%"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "casa_ratio",
+    "label": "CASA share of deposits, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 22,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 3,
+    "quote": "(CASA) deposit base increased gradually to 22% as on March 31, 2026 from 15% as"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "cost_of_funds",
+    "label": "Cost of funds, FY2026",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 7.83,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 3,
+    "quote": "Its overall cost of funds remained high at 7.83% in FY2026 (8.47% in FY2025)"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "branches",
+    "label": "Branches, 31 Mar 2026 (more than)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 291,
+    "unit": "branches",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 3,
+    "quote": "1, 2021 and had more than 291 branches as on March 31, 2026"
+   },
+   {
+    "company": "unity_sfb",
+    "measure": "capital_commitment",
+    "label": "Promoters' equity infusion required by October 2026",
+    "period": "by Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 900,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144052",
+    "page": 1,
+    "quote": "are required to infuse Rs. 900 crore of capital by October 2026"
+   },
+   {
+    "company": "shivalik_sfb",
+    "measure": "advances",
+    "label": "Gross advances, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 4030.38,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://shivalik.bank.in/assets/upload/uploads/Basel-Pillar-3-Disclosures-31-03-2026.pdf",
+    "page": 9,
+    "quote": "Gross Advances 4,030.38"
+   },
+   {
+    "company": "shivalik_sfb",
+    "measure": "deposits",
+    "label": "Deposits, total of the residual maturity table, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 4012.55,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://shivalik.bank.in/assets/upload/uploads/Basel-Pillar-3-Disclosures-31-03-2026.pdf",
+    "page": 8,
+    "quote": "Total 3,912.33 928.91 4,012.55 801.40 NIL NIL"
+   },
+   {
+    "company": "shivalik_sfb",
+    "measure": "capital_adequacy",
+    "label": "Total CRAR, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 19.97,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://shivalik.bank.in/assets/upload/uploads/Basel-Pillar-3-Disclosures-31-03-2026.pdf",
+    "page": 4,
+    "quote": "(h) Total CRAR 19.97%"
+   },
+   {
+    "company": "shivalik_sfb",
+    "measure": "gross_npa",
+    "label": "Gross NPA to gross advances, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2.93,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://shivalik.bank.in/assets/upload/uploads/Basel-Pillar-3-Disclosures-31-03-2026.pdf",
+    "page": 9,
+    "quote": "Gross NPA to Gross Advances (%) 2.93%"
+   },
+   {
+    "company": "shivalik_sfb",
+    "measure": "net_npa",
+    "label": "Net NPA to net advances, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2.05,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://shivalik.bank.in/assets/upload/uploads/Basel-Pillar-3-Disclosures-31-03-2026.pdf",
+    "page": 9,
+    "quote": "Net NPA to Net Advances (%) 2.05%"
+   },
+   {
+    "company": "shivalik_sfb",
+    "measure": "minimum_crar_required",
+    "label": "Minimum CRAR the RBI requires of a small finance bank, as the bank states it",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 15,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://shivalik.bank.in/assets/upload/uploads/Basel-Pillar-3-Disclosures-31-03-2026.pdf",
+    "page": 4,
+    "quote": "the Bank is required to maintain a minimum Capital to Risk Weighted Assets (CRAR) of 15% with minimum Tier I capital as 7.5%"
+   },
+   {
+    "company": "airtel_pb",
+    "measure": "deposits",
+    "label": "Customer deposits, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 43442,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.airtelpayments.bank.in/bank/terms/14_Pillar_3_Disclosures_31_03_26.pdf",
+    "page": 18,
+    "quote": "of which: Customer deposits 43,442"
+   },
+   {
+    "company": "airtel_pb",
+    "measure": "total_assets",
+    "label": "Balance sheet total, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 86253,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.airtelpayments.bank.in/bank/terms/14_Pillar_3_Disclosures_31_03_26.pdf",
+    "page": 18,
+    "quote": "Total 86,253"
+   },
+   {
+    "company": "airtel_pb",
+    "measure": "capital_adequacy",
+    "label": "Total capital adequacy ratio, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 20.52,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://www.airtelpayments.bank.in/bank/terms/14_Pillar_3_Disclosures_31_03_26.pdf",
+    "page": 3,
+    "quote": "Total Capital Adequacy Ratio (Tier I + Tier II) 20.52% 37.95%"
+   },
+   {
+    "company": "airtel_pb",
+    "measure": "leverage_ratio",
+    "label": "Basel III leverage ratio, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 4.83,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://www.airtelpayments.bank.in/bank/terms/14_Pillar_3_Disclosures_31_03_26.pdf",
+    "page": 29,
+    "quote": "Basel III leverage ratio 4.83%"
+   },
+   {
+    "company": "airtel_pb",
+    "measure": "minimum_crar_required",
+    "label": "Minimum total capital ratio for a payments bank, as the bank states it",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 15,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://www.airtelpayments.bank.in/bank/terms/14_Pillar_3_Disclosures_31_03_26.pdf",
+    "page": 2,
+    "quote": "The Bank has to maintain a minimum Total Capital Ratio of 15% of Credit Risk weighted assets"
+   },
+   {
+    "company": "ippb",
+    "measure": "deposits",
+    "label": "Customer deposits, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 29104.13,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://ippbonline.bank.in/documents/d/ippb/pillar-3-disclosures-under-basel-iii-framework-as-on-31-03-2026",
+    "page": 14,
+    "quote": "of which: Customer deposits 29104.13"
+   },
+   {
+    "company": "ippb",
+    "measure": "total_assets",
+    "label": "Balance sheet total, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 33085.08,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://ippbonline.bank.in/documents/d/ippb/pillar-3-disclosures-under-basel-iii-framework-as-on-31-03-2026",
+    "page": 14,
+    "quote": "Total 33085.08"
+   },
+   {
+    "company": "ippb",
+    "measure": "capital_adequacy",
+    "label": "CRAR, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 108.28,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://ippbonline.bank.in/documents/d/ippb/pillar-3-disclosures-under-basel-iii-framework-as-on-31-03-2026",
+    "page": 2,
+    "quote": "iii. Total Capital to Risk-Weighted Assets Ratio (CRAR) 108.28%"
+   },
+   {
+    "company": "ippb",
+    "measure": "government_securities",
+    "label": "Government securities held, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 23621.97,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://ippbonline.bank.in/documents/d/ippb/pillar-3-disclosures-under-basel-iii-framework-as-on-31-03-2026",
+    "page": 15,
+    "quote": "of which: Government securities 23621.97"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],
