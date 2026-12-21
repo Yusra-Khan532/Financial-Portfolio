@@ -106,6 +106,8 @@ def row(r: Dict[str, Any], today: date) -> Dict[str, Any]:
     k = adjustment(_f(r["listing_open"]), lp)
     base = issue * k if issue and k else issue          # the issue price in the same terms as our (split- and bonus-adjusted) daily prices
     since_base = base
+    # Task #895: the factor that puts the issue and listing prices in the terms of the latest close (1.0: none), and where that close comes from
+    fac, last_src = (k or 1.0), ("daily" if last is not None else None)
     # The first-day close: the exchange's own file for the listing date (as traded, so it compares directly with the issue price); else our daily closes
     d1 = _f(r.get("day1_close"))
     lclose_pct = pct(d1, issue) if d1 else pct(lclose, base)
@@ -121,8 +123,10 @@ def row(r: Dict[str, Any], today: date) -> Dict[str, Any]:
     if bhav_newer and (recent or k == 1.0 or ca is not None):
         last, last_day = _f(r["last_px"]), r.get("last_px_date")
         since_base = issue * ca if issue and ca else issue
+        fac, last_src = (ca or 1.0), (r.get("last_px_src") or "exchange")
     elif last is None and recent and r.get("quote_price"):
         last, since_base = _f(r["quote_price"]), issue
+        fac, last_src = 1.0, "quote"
         qa = r.get("quote_at")
         last_day = qa.astimezone(IST).date() if qa else None
     day1 = {"open": _f(r.get("day1_open")), "high": _f(r.get("day1_high")), "low": _f(r.get("day1_low")), "close": d1, "source": r.get("day1_src")} if d1 else None
@@ -137,7 +141,11 @@ def row(r: Dict[str, Any], today: date) -> Dict[str, Any]:
         "subscription": _f(r["subscription"]), "subQib": cats.get("qib"), "subNii": cats.get("nii"), "subRetail": cats.get("retail"),
         "gmp": _f(r["gmp"]), "gmpPct": _f(r["gmp_pct"]), "listingPrice": lp if r["listed"] else None, "listingPct": lpct if r["listed"] else None,
         "listingClose": lclose, "listingClosePct": lclose_pct, "day1": day1, "lastClose": last, "lastDay": last_day.isoformat() if last_day else None,
-        "companyPage": bool(r.get("has_page")), "sinceIpoPct": pct(last, since_base), "adjustedBy": round(k, 4) if k and k != 1.0 else None, "verdict": verdict(_f(r["gmp_pct"]), lpct) if r["listed"] else None,
+        "companyPage": bool(r.get("has_page")), "sinceIpoPct": pct(last, since_base),
+        # task #895: the change from the listing price to the latest close (both in the same terms), and where the listing price and the latest close come from
+        "sinceListingPct": pct(last, lp * fac) if r["listed"] and lp else None, "sinceAdjustedBy": round(fac, 4) if fac != 1.0 else None,
+        "listingSrc": ((r.get("day1_src") or "exchange") if r.get("day1_open") else SOURCE_NAME if r["listing_price"] is not None else None) if r["listed"] else None,
+        "lastSrc": last_src if last is not None else None, "adjustedBy": round(k, 4) if k and k != 1.0 else None, "verdict": verdict(_f(r["gmp_pct"]), lpct) if r["listed"] else None,
     }
 
 

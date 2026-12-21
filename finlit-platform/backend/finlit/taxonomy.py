@@ -134,6 +134,48 @@ def industry_name(name: Any) -> Optional[str]:
     return hit["industry"] if hit else str(name).strip()
 
 
+def resolve(name: Any) -> Optional[dict]:
+    """Task #895: a name at any of NSE's four levels ("Capital Goods", "electrical equipment", "Banks"), as FinLit's classification spells it, with
+    every level it is the name of (a few names are both, such as Power, a sector and an industry): {"name", "levels", "key"}; None when it is not one
+    of NSE's names at any level. A company is in it when any of its four levels has that name, so a name at two levels means the broader one."""
+    k = key(name)
+    if not k:
+        return None
+    by = tree()["by"]
+    levels = [level for level in LEVELS if k in by[level]]
+    if not levels:
+        return None
+    return {"name": by[levels[0]][k][levels[0]], "levels": levels, "key": k}
+
+
+def close_names(name: Any, n: int = 6) -> List[str]:
+    """NSE's names (any level) nearest to a name that is not one of them, for a refusal that says what exists."""
+    import difflib
+    by = tree()["by"]
+    names = {e[level]: None for level in LEVELS for e in by[level].values()}
+    low = str(name or "").strip().lower()
+    part = [x for x in names if low and (low in x.lower() or x.lower() in low)]
+    near = difflib.get_close_matches(str(name or ""), list(names), n=n, cutoff=0.5)
+    return list(dict.fromkeys(part + near))[:n]
+
+
+def undecided(row: Optional[dict], hit: dict) -> bool:
+    """Whether a company's stored classification can neither put it in a resolved name (`resolve`) nor out of it: no row, or no name at the name's level
+    while every level above it that is stored agrees with the name's own parents (a company placed only at its macro sector, asked about a sector of it)."""
+    if not row:
+        return True
+    top = hit["levels"][0]
+    if row.get(top):
+        return False
+    entry = tree()["by"][top][hit["key"]]
+    return all(not row.get(lv) or key(row[lv]) == key(entry.get(lv)) for lv in LEVELS[:LEVELS.index(top)])
+
+
+def in_class(row: Optional[dict], k: str) -> bool:
+    """Whether a company's stored classification (a company_classification row) has the name `k` (a key()) at any of its four levels."""
+    return bool(row) and any(key(row.get(level)) == k for level in LEVELS if row.get(level))
+
+
 def levels_index() -> dict:
     """The four lists with their parents and NSE codes, for /api/taxonomy (counts are added from the database)."""
     t = tree()

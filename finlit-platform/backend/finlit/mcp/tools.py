@@ -11,7 +11,7 @@ from typing import Any, Awaitable, Callable, Dict, List, Optional
 from zoneinfo import ZoneInfo
 
 from .gateway import Gateway, ToolError
-from .schema import SYMBOL_SCHEMA, clean_symbol
+from .schema import SYMBOL_RE, SYMBOL_SCHEMA, clean_symbol
 
 IST = ZoneInfo("Asia/Kolkata")
 DISCLAIMER = ("Describes the company's financial health from its filings and prices; not a recommendation. "
@@ -362,23 +362,75 @@ async def get_results_calendar(gw: Gateway, a: Dict[str, Any]) -> Out:
     return _results_out(b, "/api/results/quarter", [f"Companies with a result date from {today.isoformat()} to {last}, soonest first (at most 100). A date taken from the board-meeting calendar can move until the company files."])
 
 
+def nse_names(raw: List[str], what: str) -> List[Dict[str, Any]]:
+    """Task #895: names of NSE's levels (an industry, or a sector, macro sector or basic industry) as FinLit's classification spells them; a name that is
+    none of them is refused with the nearest names, never guessed."""
+    from .. import taxonomy
+    out = []
+    for name in raw:
+        hit = taxonomy.resolve(name)
+        if not hit:
+            near = taxonomy.close_names(name)
+            raise ToolError(f"'{str(name)[:60]}' is not one of NSE's industries, sectors, macro sectors or basic industries as FinLit classifies companies, so "
+                            f"{what} was not run." + (f" Nearest names: {'; '.join(near)}." if near else ""))
+        out.append(hit)
+    return out
+
+
+def _level_words(hit: Dict[str, Any]) -> str:
+    from ..taxonomy import LABELS
+    return " and ".join("an NSE " + LABELS[lv].lower() for lv in hit["levels"])
+
+
+def _paid_refusal(paid: List[str], e: ToolError) -> ToolError:
+    """Task #895: a screen naming a screener field the plan does not have is refused whole, in plain words: the fields, their tier and the plans that
+    have them. Never a list screened on the other filters with the paid ones dropped."""
+    from ..auth.entitlements import part_of
+    from ..screener.catalog import BY_KEY, RANK
+    tier = max((BY_KEY[k].tier for k in paid), key=lambda t: RANK[t])
+    names = "; ".join(f"{k} ({BY_KEY[k].label})" for k in paid)
+    one = len(paid) == 1
+    text = str(e)
+    tail = next((t for t in (" It is not included in this member's plan.", " It is not available through this free server.") if t in text), "")
+    return ToolError(f"Refused, so nothing was screened: {names} {'is a screener field' if one else 'are screener fields'} of the {tier.title()} tier, "
+                     f"part of {part_of(tier)}.{tail} Ask again without {'it' if one else 'them'} to screen on the other filters.")
+
+
 async def screen_stocks(gw: Gateway, a: Dict[str, Any]) -> Out:
+    from ..screener.catalog import BY_KEY
     filters = {k: {kk: vv for kk, vv in v.items() if kk in ("min", "max") and vv is not None} for k, v in (a.get("filters") or {}).items()}
     filters = {k: v for k, v in filters.items() if v}
     cats: Dict[str, Any] = {}
     for k in ("sector", "cap", "index"):
         if a.get(k):
             cats[k] = [a[k]] if isinstance(a[k], str) else a[k]
-    body = {"filters": filters, "cats": cats, "q": a.get("query", ""), "sort": {"key": a["sort_by"], "dir": a["order"]},
-            "columns": list(dict.fromkeys(["market_cap", "price", *filters, *([a["sort_by"]] if a["sort_by"] not in ("name", "symbol") else [])])),
+    notes = ["Values are in the units named in the filter list. The quarterly figures (q_*, ttm_*) are Silver-tier screener fields, part of every paid plan; "
+             "a screen that names one on a plan without it is refused whole, never run without it."]
+    hits = nse_names(a.get("industry") or [], "the screen")
+    if hits:      # task #895: NSE's levels as FinLit's classification table (company_classification) places each company
+        cats["nse"] = [h["name"] for h in hits]
+        notes.append("Industry: " + "; ".join(f"{h['name']} ({_level_words(h)})" for h in hits) + ", as FinLit's classification table places each company "
+                     "(NSE's industry classification); a company not yet placed there is not in the list.")
+    sort_key = a["sort_by"]
+    body = {"filters": filters, "cats": cats, "q": a.get("query", ""), "sort": {"key": sort_key, "dir": a["order"]},
+            "columns": list(dict.fromkeys(["market_cap", "price", *filters, *([sort_key] if sort_key not in ("name", "symbol") else [])])),
             "limit": a["limit"]}
-    r = await gw.json("/api/screener/query", method="POST", body=body, subject="The screener")
-    notes = ["Only the filters the free FinLit screener offers are available. Values are in the units named in the filter list."]
+    try:
+        r = await gw.json("/api/screener/query", method="POST", body=body, subject="The screener")
+    except ToolError as e:
+        paid = [k for k in dict.fromkeys([*filters, sort_key]) if k in BY_KEY and BY_KEY[k].tier != "basic"]
+        if paid and "part of" in str(e):
+            raise _paid_refusal(paid, e) from None
+        raise
     if r.get("capped"):
         notes.append(f"The free screener shows at most {r.get('limit')} rows; {r.get('total')} companies matched.")
-    rows = [{"symbol": x.get("symbol"), "name": x.get("name"), "sector": x.get("sector"), "size": x.get("cap"), "values": x.get("v")} for x in r.get("rows", [])]
-    return Out({"matched": r.get("total"), "returned": len(rows), "columns": r.get("columns"), "rows": rows}, as_of=_today_ist().isoformat(),
-               routes=["/api/screener/query"], notes=notes)
+    quarterly = any(BY_KEY[c].group == "quarterly" for c in (r.get("columns") or []) if c in BY_KEY)
+    if quarterly:
+        notes.append("quarterEnd is the quarter each company's quarterly figures are for (from its quarterly results); companies can be on different quarters.")
+    rows = [{"symbol": x.get("symbol"), "name": x.get("name"), "sector": x.get("sector"), "size": x.get("cap"), "values": x.get("v"),
+             **({"quarterEnd": x.get("qEnd")} if quarterly else {})} for x in r.get("rows", [])]
+    return Out({"matched": r.get("total"), "returned": len(rows), "columns": r.get("columns"), **({"industry": cats["nse"]} if hits else {}), "rows": rows},
+               as_of=_today_ist().isoformat(), routes=["/api/screener/query"], notes=notes)
 
 
 async def get_market_overview(gw: Gateway, a: Dict[str, Any]) -> Out:
@@ -450,15 +502,196 @@ async def get_fii_dii_flows(gw: Gateway, a: Dict[str, Any]) -> Out:
                routes=["/api/flows"], notes=notes)
 
 
+IPO_SOURCE = "FinLit Ventures IPO list (entered by FinLit from issue documents)"
+IPO_RECORD_SOURCE = ("FinLit's record of every IPO: issue details from InvestorGain's IPO pages; listing-day and latest prices from NSE's and BSE's daily price "
+                     "files, else FinLit's nightly quote; each company's NSE sector and industry from FinLit's classification table")
+PRICE_FROM = {"NSE": "NSE's daily price file", "BSE": "BSE's daily price file", "exchange": "the exchange's daily price file", "quote": "FinLit's nightly quote",
+              "daily": "FinLit's daily prices", "InvestorGain": "InvestorGain's IPO page"}
+IPO_PAGE_MAX = 25         # a full page of listed issues with their change since listing stays under FinLit AI's result size for this tool (ask/tools.py)
+IPO_NOT_PLACED_MAX = 10     # the issues with no NSE classification, listed by name on the first page (the count is always the full count)
+
+
+def _listing_window(a: Dict[str, Any]) -> Optional[tuple]:
+    """(from, to) listing dates asked, as ISO text; None when no listing date was asked."""
+    lo, hi = a.get("listed_from"), a.get("listed_to")
+    if a.get("listed_year"):
+        y = int(a["listed_year"])
+        lo, hi = max(lo or "", f"{y}-01-01"), min(hi or "9999", f"{y}-12-31")
+    if not lo and not hi:
+        return None
+    for v in (lo, hi):
+        if v:
+            try:
+                date.fromisoformat(v)
+            except ValueError:
+                raise ToolError(f"'{v}' is not a date: use YYYY-MM-DD.")
+    if lo and hi and lo > hi:
+        raise ToolError(f"The listing window is empty: {lo} is after {hi}.")
+    return lo or None, hi or None
+
+
+def since_listing(i: Dict[str, Any]) -> Dict[str, Any]:
+    """Task #895: a listed issue's change to the latest close, from the listing price (the base used) and from the issue price, each figure with its date
+    and source; a base that is not stored is said to be missing, never filled in. Arithmetic on FinLit's stored figures only (finlit/ipoapi.py row)."""
+    last, lp, issue = i.get("lastClose"), i.get("listingPrice"), i.get("issuePrice")
+    out: Dict[str, Any] = {
+        "latestClose": {"price": last, "date": i.get("lastDay"), "source": PRICE_FROM.get(i.get("lastSrc") or "", i.get("lastSrc"))} if last is not None else None,
+        "listingPrice": {"price": lp, "date": i.get("listingDate"), "source": PRICE_FROM.get(i.get("listingSrc") or "", i.get("listingSrc"))} if lp is not None else None,
+        "issuePrice": {"price": issue, "date": i.get("closeDate"), "source": "offer document (InvestorGain)"} if issue is not None else None,
+        "changeFromListingPct": i.get("sinceListingPct"), "changeFromIssuePct": i.get("sinceIpoPct"),
+        "base": "listing price" if i.get("sinceListingPct") is not None else "issue price" if i.get("sinceIpoPct") is not None else None,
+    }
+    why = []
+    if last is None:
+        why.append("no latest close is stored for this share (neither exchange's daily price file nor FinLit's quote has it yet)")
+    if lp is None:
+        why.append("the listing price is not stored")
+    if issue is None:
+        why.append("the issue price is not stored")
+    if i.get("sinceAdjustedBy"):
+        out["adjusted"] = (f"The issue and listing prices are multiplied by {i['sinceAdjustedBy']} to match the latest close after the splits and bonuses "
+                           "since listing.")
+    if why:
+        out["blank"] = "; ".join(why) + "."
+    return out
+
+
+async def _classes(gw: Gateway, syms: List[str]) -> Dict[str, Dict[str, Any]]:
+    """NSE's four levels of many companies from FinLit's classification table (/api/taxonomy/companies, 200 a call); a company not placed is left out."""
+    out: Dict[str, Dict[str, Any]] = {}
+    syms = [s for s in dict.fromkeys(x.upper() for x in syms if x) if SYMBOL_RE.fullmatch(s)]
+    for n in range(0, len(syms), 200):
+        b = await gw.json("/api/taxonomy/companies", {"symbols": ",".join(syms[n:n + 200])}, subject="FinLit's classification")
+        out.update((b or {}).get("companies") or {})
+    return out
+
+
+def _cls_of(i: Dict[str, Any], cls: Dict[str, Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    for s in (i.get("nse"), i.get("bse"), i.get("symbol")):
+        if s and str(s).upper() in cls:
+            return cls[str(s).upper()]
+    return None
+
+
+def _not_placed_why(i: Dict[str, Any], c: Optional[Dict[str, Any]]) -> str:
+    if not (i.get("nse") or i.get("bse") or i.get("symbol")):
+        return "no NSE symbol or BSE code is stored for this issue, so it cannot be looked up in FinLit's classification"
+    if not c:
+        return "the company is not in FinLit's classification table yet (it is placed when FinLit builds its company report)"
+    from ..taxonomy import LABELS, LEVELS
+    known = [(lv, c[lv]) for lv in LEVELS if c.get(lv)]
+    why = (f"FinLit's classification places it only as far as {known[-1][1]} ({LABELS[known[-1][0]].lower()})" if known
+           else "FinLit's classification holds no name for this company at any level")
+    return why + (f": {c['note']}" if c.get("note") else "")
+
+
 async def get_ipo_calendar(gw: Gateway, a: Dict[str, Any]) -> Out:
-    b = await gw.json("/api/ipos", subject="The IPO list")
-    rows = [i for i in b.get("ipos", []) if a["status"] == "all" or i.get("status") == a["status"]]
-    rows = rows[: a["limit"]]
+    """Task #895: every issue that matches, paged (with the total), by status, NSE sector or industry (FinLit's classification) and listing date; a listed
+    issue carries its change since listing. With only a status asked for an issue not listed yet, the calendar (/api/ipos) answers as before."""
+    window = _listing_window(a)
+    hit = nse_names([a["sector"]], "the IPO search")[0] if a.get("sector") else None
+    status = a["status"]
+    page, size = a["page"], a["page_size"]
+    record = window is not None or hit is not None or status in ("listed", "not_listed", "withdrawn")
     notes = ["Status is worked out from the issue's open, close and listing dates in India time."]
-    if not rows:
-        notes.append("No issues are listed for that status.")
-    return Out({"status": a["status"], "returned": len(rows), "ipos": rows}, as_of=_today_ist().isoformat(), source="FinLit Ventures IPO list (entered by FinLit from issue documents)",
-               routes=["/api/ipos"], notes=notes)
+    routes: List[str] = []
+    hist: Optional[Dict[str, Any]] = None
+    if record:
+        hist = await gw.json("/api/ipos/history", subject="FinLit's IPO record")
+        rows = list(hist.get("items") or [])
+        routes.append("/api/ipos/history")
+        source, as_of = IPO_RECORD_SOURCE, hist.get("asOf") or _today_ist().isoformat()
+    else:
+        b = await gw.json("/api/ipos", subject="The IPO list")
+        rows = list(b.get("ipos", []))
+        routes.append("/api/ipos")
+        source, as_of = IPO_SOURCE, _today_ist().isoformat()
+    if status != "all":
+        rows = [i for i in rows if i.get("status") == status]
+    if window:
+        lo, hi = window
+        rows = [i for i in rows if i.get("listingDate") and (not lo or i["listingDate"] >= lo) and (not hi or i["listingDate"] <= hi)]
+        notes.append(f"Listing date from {lo or 'the first record'} to {hi or 'today'}; an issue not listed yet is in it only by its expected listing date.")
+    not_placed: List[Dict[str, Any]] = []
+    if hit:
+        cls = await _classes(gw, [s for i in rows for s in (i.get("nse"), i.get("bse"), i.get("symbol")) if s])
+        routes.append("/api/taxonomy/companies")
+        from ..taxonomy import in_class, undecided
+        keep = []
+        for i in rows:
+            c = _cls_of(i, cls)
+            if in_class(c, hit["key"]):
+                keep.append({**i, "_cls": c})
+            elif undecided(c, hit):
+                not_placed.append({"name": i.get("name"), "symbol": i.get("symbol"), "board": i.get("board"), "listingDate": i.get("listingDate"),
+                                   "issueDocumentSector": i.get("sector"), "why": _not_placed_why(i, c)})
+        rows = keep
+        notes.append(f"Sector: {hit['name']} ({_level_words(hit)}), as FinLit's classification table places each company (NSE's industry classification), "
+                     "not the issue document's own sector words.")
+    if record:      # newest listing first; an issue with no listing date after those with one
+        rows.sort(key=lambda i: (i.get("listingDate") or "", i.get("openDate") or ""), reverse=True)
+    total = len(rows)
+    pages = max(1, -(-total // size))
+    chunk = rows[(page - 1) * size: page * size]
+    by_id: Dict[Any, Dict[str, Any]] = {}
+    if not record and any(i.get("status") == "listed" for i in chunk):     # the calendar's listed issues, with their change since listing from the record
+        try:
+            hist = await gw.json("/api/ipos/history", subject="FinLit's IPO record")
+            by_id = {h.get("id"): h for h in hist.get("items") or []}
+            routes.append("/api/ipos/history")
+        except ToolError as e:
+            notes.append(f"The change since listing could not be read: {e}")
+    out_rows = []
+    for i in chunk:
+        if record:
+            c = i.pop("_cls", None)
+            listed_now = i.get("status") == "listed"     # a listed issue: its prices are in sinceListing, so the row stays small enough for a full page
+            keys = ("id", "name", "symbol", "board", "status", "listingDate", "issueSizeCr", "subscription") if listed_now else \
+                ("id", "name", "symbol", "board", "status", "openDate", "closeDate", "listingDate", "priceLow", "priceHigh", "issuePrice", "issueSizeCr", "subscription")
+            r = {k: i.get(k) for k in keys}
+            r["issueDocumentSector"] = i.get("sector")
+            if hit:
+                r["nseClassification"] = {k: (c or {}).get(k) for k in ("sector", "industry")}
+            if listed_now:
+                r["sinceListing"] = since_listing(i)
+            out_rows.append(r)
+        else:
+            h = by_id.get(i.get("recordId")) if i.get("status") == "listed" else None
+            if i.get("status") == "listed":
+                i = {**i, "sinceListing": since_listing(h) if h else {"blank": "This issue is not matched to FinLit's IPO record, so no change since listing is "
+                                                                                 "worked out."}}
+            out_rows.append(i)
+    data: Dict[str, Any] = {"status": status, "total": total, "page": page, "pageSize": size, "pages": pages, "returned": len(out_rows),
+                            "nextPage": page + 1 if page < pages else None}
+    if window:
+        data["listedFrom"], data["listedTo"] = window
+    if hit:
+        data["sector"] = hit["name"]
+    listed = [i for i in rows if i.get("status") == "listed"] if record else []
+    if listed:
+        up = sum(1 for i in listed if (i.get("sinceListingPct") or 0) > 0)
+        down = sum(1 for i in listed if i.get("sinceListingPct") is not None and i["sinceListingPct"] < 0)
+        data["listedSummary"] = {"listed": len(listed), "aboveListingPrice": up, "belowListingPrice": down,
+                                 "flat": sum(1 for i in listed if i.get("sinceListingPct") == 0),
+                                 "noChangeWorkedOut": sum(1 for i in listed if i.get("sinceListingPct") is None),
+                                 "what": "Across every match, not only this page: the latest close against the listing price."}
+    if hit and not_placed:
+        shown = not_placed[:IPO_NOT_PLACED_MAX] if page == 1 else []
+        data["notClassified"] = {"count": len(not_placed), "shown": len(shown), "issues": shown,
+                                 "what": f"Issues that match every other filter but cannot be placed in {hit['name']} or outside it from FinLit's classification; "
+                                         "each says why (listed by name on page 1). issueDocumentSector is the issue document's own words, not NSE's classification."}
+    data["ipos"] = out_rows
+    if total == 0:
+        notes.append("No issue matches these filters in FinLit's data.")
+    elif page > pages:
+        notes.append(f"There are only {pages} page(s) for these filters.")
+    elif page < pages:
+        notes.append(f"{total} issues match; this is page {page} of {pages} ({size} a page). Ask for page {page + 1} for the next; quote the total, not the rows shown.")
+    if any(r.get("sinceListing") for r in out_rows):
+        notes.append("sinceListing: the latest close against the listing price (the open on the listing day; the base used, when stored) and against the issue "
+                     "price (fixed in the offer document, dated the day bidding closed, as InvestorGain's IPO page records it), each with its date and source; "
+                     "a missing base is named in 'blank'. Past prices only: it describes, it is not a recommendation.")
+    return Out(data, as_of=as_of, source=source, routes=list(dict.fromkeys(routes)), notes=notes)
 
 
 async def get_bulk_block_deals(gw: Gateway, a: Dict[str, Any]) -> Out:
@@ -559,8 +792,16 @@ def _basic_filter_keys() -> List[str]:
     return [m.key for m in CATALOG if m.tier == "basic" and m.key not in HIDDEN]
 
 
+def _quarter_filter_keys() -> List[str]:
+    """Task #895: the latest quarter's figures the screener holds (its "Quarterly results" group, Silver tier): offered to every caller, so the tool list is
+    one list; the screener route refuses them on a plan without them, and the tool says so in plain words."""
+    from ..screener.catalog import CATALOG, HIDDEN
+    return [m.key for m in CATALOG if m.group == "quarterly" and m.key not in HIDDEN]
+
+
 def build_tools() -> List[Tool]:
     keys = _basic_filter_keys()
+    qkeys = [k for k in _quarter_filter_keys() if k not in keys]
     lim = lambda default, hi, text="How many to return": {"type": "integer", "minimum": 1, "maximum": hi, "default": default, "description": text}  # noqa: E731
     sym = {"symbol": _sym_prop()}
     return [
@@ -588,12 +829,18 @@ def build_tools() -> List[Tool]:
               "limit": lim(25, 100)}, get_quarter_results),
         Tool("get_results_calendar", "Results calendar", "Companies due to announce quarterly results in the next few days, soonest first.",
              {"days": {"type": "integer", "minimum": 1, "maximum": 60, "default": 7, "description": "How many days ahead"}}, get_results_calendar),
-        Tool("screen_stocks", "Stock screener", "Filter listed companies on the free FinLit screener metrics (market cap, price, P/E, ROE, ROCE, margins, growth, debt, returns). Each filter is {min, max} in the metric's unit.",
-             {"filters": {"type": "object", "propertyNames": {"enum": keys}, "additionalProperties": {"type": "object", "properties": {"min": {"type": "number"}, "max": {"type": "number"}}, "additionalProperties": False},
-                          "description": "Metric name to {min, max}. Metrics: " + ", ".join(keys)},
+        Tool("screen_stocks", "Stock screener", "Filter listed companies on the free FinLit screener metrics (market cap, price, P/E, ROE, ROCE, margins, growth, debt, returns), "
+             "by NSE industry as FinLit's classification places each company, and on the latest quarter's results (sales and profit against the same quarter a "
+             "year ago and the quarter before, quarterly margins, the last 12 months), which are part of every paid plan: this free server refuses those, saying "
+             "why. Each filter is {min, max} in the metric's unit; a quarterly figure comes with the quarter it is for.",
+             {"filters": {"type": "object", "propertyNames": {"enum": keys + qkeys}, "additionalProperties": {"type": "object", "properties": {"min": {"type": "number"}, "max": {"type": "number"}}, "additionalProperties": False},
+                          "description": "Metric name to {min, max}. Metrics: " + ", ".join(keys) + ". Latest quarter (every paid plan): " + ", ".join(qkeys)},
+              "industry": {"type": "array", "items": {"type": "string", "maxLength": 80}, "maxItems": 10,
+                           "description": "NSE industries as FinLit's classification places each company, for example [\"Electrical Equipment\"]; a sector, macro sector "
+                                          "or basic industry name also works (every company placed in it)"},
               "sector": {"type": "string", "maxLength": 80, "description": "Sector name"}, "cap": {"type": "string", "enum": ["Large", "Mid", "Small", "Micro"], "description": "Company size by full market value at the last close: Large above ₹75,000 Cr, Mid ₹25,000-75,000 Cr, Small ₹10,000-25,000 Cr, Micro below ₹10,000 Cr"},
               "query": {"type": "string", "maxLength": 60, "description": "Part of a name or symbol"},
-              "sort_by": {"type": "string", "enum": ["market_cap", "price", "pe", "roe", "roce", "name", "symbol", *[k for k in keys if k not in ("market_cap", "price", "pe", "roe", "roce")]], "default": "market_cap"},
+              "sort_by": {"type": "string", "enum": ["market_cap", "price", "pe", "roe", "roce", "name", "symbol", *[k for k in keys + qkeys if k not in ("market_cap", "price", "pe", "roe", "roce")]], "default": "market_cap"},
               "order": {"type": "string", "enum": ["asc", "desc"], "default": "desc"}, "limit": lim(10, 25, "How many rows (the free screener shows at most 25)")}, screen_stocks),
         Tool("get_market_overview", "Market overview", "Index levels and day change (Nifty, Sensex, sector indices) with their P/E and P/B, and the India economy headline figures (inflation, GDP, and others) the website shows.", {}, get_market_overview),
         Tool("get_fii_dii_flows", "FII and DII flows", "Daily net buying and selling by foreign (FII) and domestic (DII) institutions in the cash market, in Rs crore, "
@@ -601,8 +848,17 @@ def build_tools() -> List[Tool]:
              {"days": {"type": "integer", "minimum": 1, "maximum": 90, "default": 10, "description": "How many recent sessions"},
               "month": {"type": "string", "pattern": r"^\d{4}-(0[1-9]|1[0-2])$", "maxLength": 7, "description": "One calendar month, for example 2026-11: its total and every session in it"}},
              get_fii_dii_flows),
-        Tool("get_ipo_calendar", "IPO calendar", "Upcoming, open, closed and listed public issues with price band, dates and issue size.",
-             {"status": {"type": "string", "enum": ["upcoming", "open", "closed", "listed", "all"], "default": "all", "description": "Which issues"}, "limit": lim(20, 50)}, get_ipo_calendar),
+        Tool("get_ipo_calendar", "IPO calendar", "Upcoming, open, closed and listed public issues with price band, dates and issue size, filtered by NSE sector or "
+             "industry (as FinLit's classification places each company) and by listing year or dates. Every match is returned, a page at a time, with the total "
+             "count. A listed issue carries its change since listing: the latest close against the listing price and against the issue price, each with its "
+             "date and source.",
+             {"status": {"type": "string", "enum": ["upcoming", "open", "closed", "listed", "not_listed", "withdrawn", "all"], "default": "all", "description": "Which issues"},
+              "sector": {"type": "string", "maxLength": 80, "description": "An NSE sector, industry, macro sector or basic industry, for example Capital Goods"},
+              "listed_year": {"type": "integer", "minimum": 1990, "maximum": 2100, "description": "Calendar year of listing, for example 2025"},
+              "listed_from": {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$", "maxLength": 10, "description": "Listed on or after, YYYY-MM-DD"},
+              "listed_to": {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$", "maxLength": 10, "description": "Listed on or before, YYYY-MM-DD"},
+              "page": {"type": "integer", "minimum": 1, "maximum": 200, "default": 1, "description": "Which page of the matches"},
+              "page_size": lim(20, IPO_PAGE_MAX, "Issues a page")}, get_ipo_calendar),
         Tool("get_bulk_block_deals", "Bulk and block deals", "NSE's bulk, block and short-selling deals: one share's deals (when a symbol is given), or the largest deals in the market over the last N days. Each trade counted once.",
              {"symbol": _sym_prop(" (optional)"), "days": {"type": "integer", "minimum": 1, "maximum": 365, "default": 7, "description": "Period for the market-wide list"},
               "kind": {"type": "string", "enum": ["all", "bulk", "block", "short"], "default": "all", "description": "Which deals"}, "limit": lim(20, 50)}, get_bulk_block_deals),

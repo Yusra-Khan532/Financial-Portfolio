@@ -1387,8 +1387,8 @@ Until now every FinLit AI tool only read. A member can now ask the chat to do th
   runs it through the site's own stores and routes with the member's session and CSRF token, says what happened in the route's own words (a plan
   limit, a duplicate alert), offers Undo and a link to the page. A watchlist is saved whole by the browser, so the server never writes it.
 - **Plans**: an alert on a measure outside the plan says which plan has it and offers no button (`alertengine.allowed`).
-- **Save a screen** comes from the filters of the answer's own `screen_stocks` call (never from the model's words); an index filter is not part
-  of a saved screen and is said to be left out. "save this screen" typed with no screen run says how.
+- **Save a screen** comes from the filters of the answer's own `screen_stocks` call (never from the model's words); an index filter and the NSE
+  industry filter (task #895) are not part of a saved screen and are said to be left out. "save this screen" typed with no screen run says how.
 - **Recorded**: every proposal and what the member did (`done`, `cancelled`, `failed` with the route's code, `undone`) is a row of `ask_actions`
   (migration 274, the member's own, 180 days, deleted with the account; POST /api/ask/actions/<id>); administrators read the totals by kind and
   outcome at GET /api/ask/actions/summary. Daily counts in `ask:served:<day>` as `action` and `clarify`.
@@ -1553,3 +1553,58 @@ and `shape.competitors` takes a competitor's credit ("via Multibagg", "(Multibag
 keeping the source the competitor named ("UltraTech presentation"). To keep another competitor out, add its domain to `COMPETITOR_DOMAINS` and its
 name to `shape.COMPETITOR_NAMES`. Tests: `backend/tests/test_ask_sources_867.py`.
 
+## IPOs by sector and listing year, and the screener by NSE industry and quarter (task #895, 21 Dec 2026)
+
+The owner's head-to-head of 20 Dec 2026 (`docs/finlit-ai/H2H-2026-12-20.md`, M6 Q25 and Q10) found two gaps: "the capital goods IPOs of 2026 and how
+each has done since listing" was cut at 2 (the IPO tool filtered by status only and returned the newest 20), and the screener tool had no NSE industry
+filter and none of the quarterly figures the screener holds. Both tools are the MCP tools (`finlit/mcp/tools.py`), so the MCP server gets the same
+parameters; no new outside fetching and no migration.
+
+**`get_ipo_calendar`** (new parameters; `limit` is replaced by `page` and `page_size`):
+
+| Parameter | What it does |
+|---|---|
+| `status` | upcoming, open, closed, listed, `not_listed`, `withdrawn` or all (default) |
+| `sector` | one NSE name at any level (macro sector, sector, industry or basic industry, any case: "capital goods", "Electrical Equipment"), matched against FinLit's classification table (`company_classification`, task #192), never the issue document's own sector words. A name that is none of NSE's is refused with the nearest names. |
+| `listed_year`, `listed_from`, `listed_to` | the listing date (a year, or a from/to window; both narrow together) |
+| `page`, `page_size` | every match, a page at a time (default 20, at most 25), with `total`, `pages` and `nextPage`; never cut silently: a full page fits FinLit AI's result size for this tool (`RESULT_CAPS` in `ask/tools.py`, 24 KB), so no page is shortened by the size limit |
+
+- A filter by sector, listing date or a status after listing reads FinLit's record of every IPO (`GET /api/ipos/history`, `finlit/ipoapi.py`), newest
+  listing first, and the classification through `GET /api/taxonomy/companies` (200 symbols a call). With only a status for issues not listed yet, the
+  calendar (`GET /api/ipos`) answers as before, a page at a time; its listed issues carry the change since listing from the record (by `recordId`).
+- A listed issue's row is short (name, symbol, board, listing date, issue size, subscription, the issue document's sector words, and with a sector
+  its NSE sector and industry); its prices are in `sinceListing`. Each listed issue has `sinceListing`: `latestClose`, `listingPrice` (the open on the listing day) and `issuePrice` (the date bidding closed), each
+  with its price, date and source (NSE's or BSE's daily price file, FinLit's nightly quote, InvestorGain's IPO page, the offer document as InvestorGain
+  records it); `changeFromListingPct` and `changeFromIssuePct`; `base` says which is used (the listing price when stored, else the issue price); `blank`
+  names what is not stored (no latest close, no listing price); `adjusted` gives the split and bonus factor since listing when one applies. The record
+  row (`ipoapi.row`) gained `sinceListingPct`, `sinceAdjustedBy`, `listingSrc` and `lastSrc` for this; the figures were already there.
+- `listedSummary` counts every match (not only the page): above, below or at the listing price, and those with no change worked out.
+- With a sector, `notClassified` lists (by name on the first page, up to 10, with the full count on every page) the issues FinLit's classification can neither put in nor out of it
+  (no symbol, not in the table yet, or placed only at a higher level that agrees), each with why and the issue document's own sector words.
+
+Example: `get_ipo_calendar {"sector": "Capital Goods", "listed_year": 2025, "status": "listed", "page_size": 20}` →
+`{"total": <every match>, "page": 1, "pages": …, "nextPage": 2, "ipos": [{"name": …, "listingDate": "2025-12-…", "nseClassification": {"sector": "Capital Goods",
+"industry": "Electrical Equipment", …}, "sinceListing": {"base": "listing price", "changeFromListingPct": …, "latestClose": {"price": …, "date":
+"2026-12-19", "source": "NSE's daily price file"}, …}}, …], "listedSummary": {…}, "notClassified": {…}}` (the shape only; the figures are what FinLit holds on the day).
+
+**`screen_stocks`** (new parameter and fields):
+- `industry`: up to 10 NSE names (an industry, or a sector, macro sector or basic industry: every company placed in it), as FinLit's classification
+  table places each company. The screener route takes them as `cats.nse` (`finlit/screener/api.py`); its in-memory table reads the classification
+  table with the other day-at-a-time rows (`data._extras`, `Table.nse_keys`; the cache format is now 3). The website's own Macro sector, Sector and
+  Industry filters are unchanged.
+- The filters and `sort_by` now also offer the screener's "Quarterly results" group: `q_revenue`, `q_net_profit`, `q_operating_profit`, `q_eps`,
+  `q_sales_yoy`, `q_profit_yoy`, `q_sales_qoq`, `q_profit_qoq`, `q_opm`, `q_npm`, `ttm_revenue`, `ttm_net_profit`, `ttm_eps`, `q_sales_up`,
+  `q_profit_up`. A row then carries `quarterEnd` (the route adds `qEnd` when a quarterly column is asked), so each figure keeps its quarter.
+- **Tier gating**: these are Silver-tier screener fields (`screener/catalog.py`), part of every paid plan. The tool list is one list for every plan;
+  the screener route is the gate (`_run` refuses a locked field with 403). The tool then refuses the whole screen in plain words, never screens with the
+  field dropped: "Refused, so nothing was screened: q_sales_yoy (Sales growth vs same quarter last year) is a screener field of the Silver tier, part
+  of every paid plan. It is not included in this member's plan. Ask again without it to screen on the other filters." (On the MCP server: "It is not
+  available through this free server.") The free fields stay as they were; Silver fields outside the quarterly group (for example `revenue`) are still
+  not offered.
+
+Example: `screen_stocks {"industry": ["Electrical Equipment"], "filters": {"q_profit_yoy": {"min": 20}}, "sort_by": "q_profit_yoy"}` on a paid plan →
+`{"matched": …, "industry": ["Electrical Equipment"], "rows": [{"symbol": …, "values": {"market_cap": …, "q_profit_yoy": …}, "quarterEnd":
+"2026-09-30"}, …]}` (the shape only; the figures are what FinLit holds on the day).
+
+The tool list's hashes changed on purpose (`TOOLS_SHA256` in `tests/test_ask_sectors.py`, `OPEN_SHA256` in `tests/test_world_ai_649.py`); only these
+two tools differ from the list before, and the system prompt is unchanged. Tests: `tests/test_ipo_screen_895.py`.
