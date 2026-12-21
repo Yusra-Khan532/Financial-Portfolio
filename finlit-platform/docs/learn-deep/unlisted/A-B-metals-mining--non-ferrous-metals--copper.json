@@ -1,0 +1,283 @@
+{
+ "doc_id": "A-B-metals-mining--non-ferrous-metals--copper",
+ "checked_on": "2026-12-22",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "ore_production",
+   "label": "India's copper ore production (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 3.56,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "The production of copper ore at 3.56 million tonnes in 2021-22 increased by 9% as compared to that in the previous year."
+  },
+  {
+   "measure": "ore_production_growth",
+   "label": "Growth of copper ore production on the year before (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "The production of copper ore at 3.56 million tonnes in 2021-22 increased by 9% as compared to that in the previous year."
+  },
+  {
+   "measure": "ore_metal_content",
+   "label": "Metal content of the copper ore produced (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 27622,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "The metal content in the ore produced in 2021-22 works out to 27,622 tonnes as against 25,623 tonnes in"
+  },
+  {
+   "measure": "ore_metal_content_fy21",
+   "label": "Metal content of the copper ore produced, a year earlier (read 22 Dec 2026 00:21 IST)",
+   "period": "FY21",
+   "value": 25623,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "The metal content in the ore produced in 2021-22 works out to 27,622 tonnes as against 25,623 tonnes in"
+  },
+  {
+   "measure": "concentrate_production",
+   "label": "India's copper concentrate production (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 114421,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "Production of copper concentrates at 1,14,421 tonnes in 2021-22 increased by about 5% as compared to that in the previous year."
+  },
+  {
+   "measure": "concentrate_mp_share",
+   "label": "Madhya Pradesh's share of copper concentrate production (about) (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 57,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "Madhya Pradesh was the leading producer of copper concentrates, accounting for about 57% of the production during 2021-22, followed by Rajasthan (43%)."
+  },
+  {
+   "measure": "concentrate_raj_share",
+   "label": "Rajasthan's share of copper concentrate production (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 43,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "Madhya Pradesh was the leading producer of copper concentrates, accounting for about 57% of the production during 2021-22, followed by Rajasthan (43%)."
+  },
+  {
+   "measure": "cathode_growth",
+   "label": "Growth of copper cathode production on the year before (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 33,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 5,
+   "quote": "The production of copper cathodes increased by 33%."
+  },
+  {
+   "measure": "refined_capacity",
+   "label": "Installed refined copper capacity of HCL, Hindalco and Sterlite (about, lakh tonnes) (read 22 Dec 2026 00:21 IST)",
+   "period": "IMYB 2022 (published Apr 2024)",
+   "value": 10.28,
+   "unit": "lakh tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 10,
+   "quote": "have current total installed refined copper capacity of about 10.28 lakh tonnes."
+  },
+  {
+   "measure": "apparent_availability",
+   "label": "Apparent availability of refined copper (production plus imports less exports) (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 514545,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 11,
+   "quote": "The apparent availability of refined copper increased from 4,30,288 tonnes in 2020-21 to 5,14,545 tonnes in 2021-22"
+  },
+  {
+   "measure": "apparent_availability_fy21",
+   "label": "Apparent availability of refined copper, a year earlier (read 22 Dec 2026 00:21 IST)",
+   "period": "FY21",
+   "value": 430288,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 11,
+   "quote": "The apparent availability of refined copper increased from 4,30,288 tonnes in 2020-21 to 5,14,545 tonnes in 2021-22"
+  },
+  {
+   "measure": "reserves_resources",
+   "label": "Copper ore reserves and resources, 1 Apr 2020 (billion tonnes) (read 22 Dec 2026 00:21 IST)",
+   "period": "1 Apr 2020",
+   "value": 1.66,
+   "unit": "billion tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "are estimated at 1.66 billion tonnes. Of these, 163.89 million tonnes (9.87%) fall under 'Reserves category'"
+  },
+  {
+   "measure": "reserves",
+   "label": "Copper ore in the reserves category, 1 Apr 2020 (read 22 Dec 2026 00:21 IST)",
+   "period": "1 Apr 2020",
+   "value": 163.89,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "are estimated at 1.66 billion tonnes. Of these, 163.89 million tonnes (9.87%) fall under 'Reserves category'"
+  },
+  {
+   "measure": "rajasthan_resources",
+   "label": "Copper ore reserves and resources in Rajasthan (read 22 Dec 2026 00:21 IST)",
+   "period": "1 Apr 2020",
+   "value": 868,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "Largest reserves/resources of copper ore to the tune of 868 million tonnes (52.25%) are in the State of Rajasthan followed by Madhya Pradesh with 387 million tonnes (23.28%) and Jharkhand with 251 million tonnes (15.14%)."
+  },
+  {
+   "measure": "rajasthan_share",
+   "label": "Rajasthan's share of copper ore reserves and resources (read 22 Dec 2026 00:21 IST)",
+   "period": "1 Apr 2020",
+   "value": 52.25,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 2,
+   "quote": "Largest reserves/resources of copper ore to the tune of 868 million tonnes (52.25%) are in the State of Rajasthan followed by Madhya Pradesh with 387 million tonnes (23.28%) and Jharkhand with 251 million tonnes (15.14%)."
+  },
+  {
+   "measure": "grade",
+   "label": "Average copper content of the ore produced (% Cu) (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 0.77,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 5,
+   "quote": "During the year 2021-22, the average copper content in the ore produced was 0.77% Cu as against 0.78% in the previous year."
+  },
+  {
+   "measure": "hcl_reserves_metal",
+   "label": "Hindustan Copper's reserves in copper metal (about), 1 Apr 2022 (read 22 Dec 2026 00:21 IST)",
+   "period": "1 Apr 2022",
+   "value": 2.73,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 10,
+   "quote": "HCL hold around two-fifths of the copper ore reserves and resources in India with an average grade 1.32%. As on 1.4.2022, HCL has reserves (proved & probable) of about 2.73 million tonnes in terms of copper metal"
+  },
+  {
+   "measure": "secondary_copper",
+   "label": "Secondary copper production reported in IBM's market survey (lakh tonnes a year) (read 22 Dec 2026 00:21 IST)",
+   "period": "IMYB 2022",
+   "value": 1.07,
+   "unit": "lakh tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 11,
+   "quote": "production of 1.07 lakh tonnes per annum of secondary copper was reported"
+  },
+  {
+   "measure": "china_refined",
+   "label": "China's refined copper production in 2021 (read 22 Dec 2026 00:21 IST)",
+   "period": "2021",
+   "value": 10.49,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 12,
+   "quote": "China was the largest producer of refined copper with 10.49 million tonnes in the year 2021 (42% of world production)"
+  },
+  {
+   "measure": "china_refined_share",
+   "label": "China's share of world refined copper production in 2021 (read 22 Dec 2026 00:21 IST)",
+   "period": "2021",
+   "value": 42,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 12,
+   "quote": "China was the largest producer of refined copper with 10.49 million tonnes in the year 2021 (42% of world production)"
+  },
+  {
+   "measure": "china_smelter_share",
+   "label": "China's share of world copper smelter production in 2022 (almost) (read 22 Dec 2026 00:21 IST)",
+   "period": "2022",
+   "value": 50,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 12,
+   "quote": "In 2022, China accounted for almost 50% of world copper smelter production"
+  },
+  {
+   "measure": "china_consumption",
+   "label": "China's apparent usage of refined copper in 2022 (around) (read 22 Dec 2026 00:21 IST)",
+   "period": "2022",
+   "value": 14.7,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 12,
+   "quote": "China was also the largest consumer of refined copper in 2022 with apparent usage of around 14.7 million tonnes"
+  },
+  {
+   "measure": "rakha_lease",
+   "label": "Hindustan Copper's Rakha mining lease: extension sought for a further period (years) (read 22 Dec 2026 00:21 IST)",
+   "period": "Lease expired 28.8.2021",
+   "value": 20,
+   "unit": "years",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 10,
+   "quote": "Rakha Mining Lease has expired on 28.8.2021 and Application for extension of lease for further period of 20 years beyond 28.8.2021 was submitted to the office of DC, Government of Jharkhand on 30.4.2020."
+  },
+  {
+   "measure": "rakha_prebid",
+   "label": "Hindustan Copper's Rakha mine developer cum operator: pre-bid meeting held on 15.2.2023 (day of month) (read 22 Dec 2026 00:21 IST)",
+   "period": "15 Feb 2023",
+   "value": 15.2,
+   "unit": "date (day.month)",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 10,
+   "quote": "Pre-bid meeting has been conducted on 15.2.2023 wherein four prospective bidders participated."
+  },
+  {
+   "measure": "mine_labour",
+   "label": "Average daily employment of labour in copper mines (read 22 Dec 2026 00:21 IST)",
+   "period": "FY22",
+   "value": 2931,
+   "unit": "people",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf",
+   "page": 5,
+   "quote": "The average daily employment of labour in copper mines in 2021-22 was 2,931 as against 2,829 in the preceding year."
+  }
+ ]
+}
