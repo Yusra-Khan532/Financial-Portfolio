@@ -32,7 +32,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -155,28 +155,82 @@ def classify(base: str, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
     return out
 
 
-def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[str, Any]:
+class FetchFailed(Exception):
+    """A call that did not answer (429, a 5xx, a timeout, a broken connection, a reply that is not JSON) after its tries: never an empty answer."""
+
+
+class FactBuildFailed(SystemExit):
+    """The fact file is not written: companies whose results could not be fetched (named), so no sum or median is ever made without them."""
+
+
+RATE_WAIT_S = 60.0       # after a 429: at least this long (longer when the server says so in Retry-After)
+RETRY_WAIT_S = 5.0       # after a 5xx, a timeout or a broken reply: at least this long, more each try
+
+
+def fetch_json(base: str, path: str, tries: int = 3, sleep: Any = None) -> Optional[Any]:
+    """For #789: one GET told apart three ways. A reply is returned; a 404 is an answer ("nothing here", None); a 429, a 5xx, a timeout, a
+    broken connection or a reply that is not JSON is a failure, tried again after a wait (a 429: at least RATE_WAIT_S or the server's
+    Retry-After; else RETRY_WAIT_S more each try), at most `tries` times, then FetchFailed. Never loosens the callers' own pace."""
+    sleep = sleep or time.sleep
+    why = ""
+    for i in range(tries):
+        wait = RETRY_WAIT_S * (i + 1)
+        try:
+            req = urllib.request.Request(base + path, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=60) as r:   # nosec B310 - a fixed https base given by the operator
+                raw = r.read()
+            try:
+                return json.loads(raw.decode("utf-8"))
+            except ValueError:
+                why = "a reply that is not JSON"
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return None
+            why = f"HTTP {exc.code}"
+            if exc.code == 429:
+                try:
+                    wait = max(RATE_WAIT_S, float(exc.headers.get("Retry-After") or 0))
+                except (TypeError, ValueError):
+                    wait = RATE_WAIT_S
+            elif exc.code < 500:
+                raise FetchFailed(why) from None             # a refusal (400, 401, 403): asking again would not change it
+        except Exception as exc:   # noqa: BLE001 - a timeout or a broken connection
+            why = type(exc).__name__
+        if i < tries - 1:
+            sleep(wait)
+    raise FetchFailed(why)
+
+
+def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: Any = None) -> Tuple[Dict[str, Any], Dict[str, str]]:
     """The stored financials (consolidated, as /api/stocks/<symbol>/financials serves them) of many companies: one batch call per 150 (stored
     copies only, nothing prepared), then the single route, one a second, only for the `prepare` companies (the largest) the batch does not hold:
-    that route may prepare a report from the data provider, which is not asked of the live site for a small company's last four quarters."""
+    that route may prepare a report from the data provider, which is not asked of the live site for a small company's last four quarters.
+    For #789: returns (financials, failed). A company the batch answered without is a real "no results"; a company whose call failed after its
+    tries is in `failed` with the reason, never silently treated as having none."""
+    sleep = sleep or time.sleep
     out: Dict[str, Any] = {}
+    failed: Dict[str, str] = {}
     for i in range(0, len(symbols), 150):
         part = symbols[i:i + 150]
-        time.sleep(1.0)
+        sleep(1.0)
         try:
-            got = get(base, "/api/batch/stocks/financials?symbols=" + urllib.parse.quote(",".join(part), safe=","))
+            got = fetch_json(base, "/api/batch/stocks/financials?symbols=" + urllib.parse.quote(",".join(part), safe=","), sleep=sleep) or {}
             out.update({k: v for k, v in (got.get("items") or {}).items() if v})
-        except Exception:   # noqa: BLE001
-            pass
+        except FetchFailed as exc:
+            failed.update({s: f"the batch call failed: {exc}" for s in part})
     for sym in prepare:
         if sym in out:
             continue
-        time.sleep(1.0)
+        sleep(1.0)
         try:
-            out[sym] = get(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials")
-        except Exception as exc:   # noqa: BLE001
-            out[sym] = {"error": type(exc).__name__}
-    return out
+            got = fetch_json(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials", sleep=sleep)
+        except FetchFailed as exc:
+            failed[sym] = f"its results call failed: {exc}"
+            continue
+        failed.pop(sym, None)
+        if got:
+            out[sym] = got
+    return out, {s: w for s, w in failed.items() if s not in out}
 
 
 def q_rows(f: Dict[str, Any]) -> Any:
@@ -330,7 +384,11 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
 
     # the results of every company worth ₹100 Cr or more (their last four quarters' profit gives the P/E basis of point 4), in full for the largest `top`
     big_syms = [c["symbol"] for c in companies if (c["market_cap"] or 0) >= figures.BIG_CR]
-    fin = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
+    fin, failed = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
+    if failed:      # for #789: never a sum or median without a company whose results could not be fetched; the file is not written
+        names = {c["symbol"]: c.get("name") or c["symbol"] for c in companies}
+        raise FactBuildFailed("not written: the results of " + str(len(failed)) + " companies could not be fetched (try again later): "
+                              + "; ".join(f"{names.get(s, s)} ({s}): {w}" for s, w in sorted(failed.items())))
     for c in companies:
         per, qr = q_rows(fin.get(c["symbol"]) or {})
         ends = (((fin.get(c["symbol"]) or {}).get("quarterly") or {}).get("pl") or {}).get("periodEnds")

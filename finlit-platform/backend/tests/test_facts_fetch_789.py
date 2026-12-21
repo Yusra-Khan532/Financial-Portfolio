@@ -1,0 +1,138 @@
+"""For #789: a fact build never records a failed fetch as "no results" (data-even found six companies recorded so during a 429 spell, which moved
+two reports' sums and medians). A successful empty answer and a failed call are told apart; a failed call is tried again after a wait (a 429: at
+least 60 s); a company still failing stops the build, names it, and no fact file is written."""
+from __future__ import annotations
+
+import importlib.util
+import io
+import json
+import sys
+import urllib.error
+from pathlib import Path
+
+import pytest
+
+
+def _facts():
+    p = Path(__file__).resolve().parents[1] / "scripts" / "deep_report_facts.py"
+    spec = importlib.util.spec_from_file_location("deep_report_facts_789", p)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class _Reply:
+    def __init__(self, body: bytes):
+        self.body = body
+
+    def read(self):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _http(code, retry_after=None):
+    hdrs = {"Retry-After": retry_after} if retry_after else {}
+    return urllib.error.HTTPError("https://x/p", code, "err", hdrs, io.BytesIO(b""))
+
+
+def _serve(monkeypatch, facts, plan):
+    """Each call takes the next step of `plan`: a dict (a JSON reply), bytes (a raw reply), or an exception to raise."""
+    calls = []
+
+    def fake(req, timeout=60):
+        calls.append(req.full_url)
+        step = plan.pop(0) if len(plan) > 1 else plan[0]
+        if isinstance(step, Exception):
+            raise step
+        return _Reply(step if isinstance(step, bytes) else json.dumps(step).encode())
+    monkeypatch.setattr(facts.urllib.request, "urlopen", fake)
+    return calls
+
+
+def test_a_429_then_success_waits_at_least_a_minute_and_returns_the_answer(monkeypatch):
+    facts = _facts()
+    waits = []
+    calls = _serve(monkeypatch, facts, [_http(429), {"items": {"AAA": {"quarterly": {}}}}])
+    got = facts.fetch_json("https://x", "/api/batch/stocks/financials?symbols=AAA", sleep=waits.append)
+    assert got == {"items": {"AAA": {"quarterly": {}}}} and len(calls) == 2 and waits == [60.0]
+
+
+def test_retry_after_longer_than_a_minute_is_kept_and_other_failures_wait_five_seconds_more_each_try(monkeypatch):
+    facts = _facts()
+    waits = []
+    _serve(monkeypatch, facts, [_http(429, "90"), _http(503), {"ok": 1}])
+    assert facts.fetch_json("https://x", "/p", sleep=waits.append) == {"ok": 1} and waits == [90.0, 10.0]
+    waits.clear()
+    _serve(monkeypatch, facts, [TimeoutError(), b"<html>busy</html>", {"ok": 2}])
+    assert facts.fetch_json("https://x", "/p", sleep=waits.append) == {"ok": 2} and waits == [5.0, 10.0]
+
+
+def test_a_404_is_an_answer_and_a_refusal_is_not_asked_again(monkeypatch):
+    facts = _facts()
+    _serve(monkeypatch, facts, [_http(404)])
+    assert facts.fetch_json("https://x", "/p", sleep=lambda s: None) is None
+    calls = _serve(monkeypatch, facts, [_http(403)])
+    with pytest.raises(facts.FetchFailed):
+        facts.fetch_json("https://x", "/p", sleep=lambda s: None)
+    assert len(calls) == 1
+
+
+def test_a_persistent_429_stops_after_three_tries(monkeypatch):
+    facts = _facts()
+    waits = []
+    calls = _serve(monkeypatch, facts, [_http(429)])
+    with pytest.raises(facts.FetchFailed) as e:
+        facts.fetch_json("https://x", "/p", sleep=waits.append)
+    assert "429" in str(e.value) and len(calls) == 3 and waits == [60.0, 60.0]
+
+
+def test_a_company_the_batch_answered_without_is_no_results_but_a_failed_call_is_named(monkeypatch):
+    facts = _facts()
+    # batch 1 answers without BBB (a real "no results"); the single route for the largest, CCC, fails three times
+    _serve(monkeypatch, facts, [{"items": {"AAA": {"quarterly": {"pl": {}}}}}, _http(429), _http(429), _http(429)])
+    fin, failed = facts.fetch_financials("https://x", ["AAA", "BBB", "CCC"], ["CCC"], sleep=lambda s: None)
+    assert set(fin) == {"AAA"} and "BBB" not in failed and set(failed) == {"CCC"} and "429" in failed["CCC"]
+    # a whole batch that fails names every company in it
+    _serve(monkeypatch, facts, [_http(502)])
+    fin, failed = facts.fetch_financials("https://x", ["AAA", "BBB"], [], sleep=lambda s: None)
+    assert fin == {} and set(failed) == {"AAA", "BBB"} and "502" in failed["AAA"]
+
+
+def test_a_build_with_a_failed_company_writes_no_fact_file(monkeypatch, tmp_path):
+    facts = _facts()
+    out = tmp_path / "facts"
+
+    def fake_build(doc_id, base, top, prices_from=None):
+        raise facts.FactBuildFailed("not written: the results of 1 companies could not be fetched (try again later): Balaji Amines "
+                                    "(BALAMINES): its results call failed: HTTP 429")
+    monkeypatch.setattr(facts, "build", fake_build)
+    monkeypatch.setattr(sys, "argv", ["deep_report_facts.py", "A-I-x", "--out", str(out)])
+    with pytest.raises(SystemExit) as e:
+        facts.main()
+    assert e.value.code and "BALAMINES" in str(e.value.code) and not (out / "A-I-x.json").exists()
+
+
+def test_the_build_refuses_before_any_sum_when_a_fetch_failed(monkeypatch):
+    facts = _facts()
+    rows = [{"symbol": s, "name": n, "market_cap": mc, "cls_macro": "Financial Services", "cls_sector": "Financial Services", "cls_industry": "Banks",
+             "nse_industry": "Banks"} for s, n, mc in (("AAA", "Aaa Bank", 50000.0), ("NEOGEN", "Neogen", 4000.0))]
+
+    def fake_get(base, path, tries=3):
+        if path.startswith("/api/screener/universe"):
+            return {"rows": rows, "as_of": "2026-12-19"}
+        if path.startswith("/api/taxonomy/companies"):
+            return {"companies": {r["symbol"]: {"macro_sector": "Financial Services", "sector": "Financial Services", "industry": "Banks",
+                                                "basic_industry": "Private Sector Bank"} for r in rows}}
+        return {}
+    monkeypatch.setattr(facts, "get", fake_get)
+    monkeypatch.setattr(facts, "fetch_financials",
+                        lambda base, syms, prep, sleep=None: ({"AAA": {}}, {"NEOGEN": "its results call failed: HTTP 429"}))
+    with pytest.raises(facts.FactBuildFailed) as e:
+        facts.build("A-I-financial-services--banks", "https://x", 25)
+    assert "Neogen (NEOGEN): its results call failed: HTTP 429" in str(e.value.code)
