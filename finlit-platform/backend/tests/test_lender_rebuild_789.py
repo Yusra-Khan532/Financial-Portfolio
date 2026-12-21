@@ -71,6 +71,8 @@ async def test_a_report_the_code_says_to_rebuild_comes_before_a_merely_stale_one
             await conn.execute("DELETE FROM snapshots WHERE symbol = $1", sym)
             await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, $2, now() - $3::interval, {sel} FROM snapshots "  # nosec B608
                                "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'summary'", sym, json.dumps(b), age)
+            await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, body, now() - $2::interval, {sel} FROM snapshots "  # nosec B608
+                               "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'financials' ON CONFLICT DO NOTHING", sym, age)
     try:
         pending = await store.pending_symbols()
         assert top in pending and low in pending                              # both selected, as before
@@ -101,6 +103,8 @@ async def test_a_company_attempted_last_night_waits_behind_a_page_built_days_ago
         await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", [old, tried, fresh])
         await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, $2, now() - interval '3 days', {sel} FROM snapshots "  # nosec B608
                            "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'summary'", old, body)
+        await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, body, now() - $2::interval, {sel} FROM snapshots "  # nosec B608
+                           "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'financials' ON CONFLICT DO NOTHING", old, timedelta(days=3))
         await conn.execute("INSERT INTO ingest_runs (symbol, statement, status, started_at) VALUES ($1, 'consolidated', 'failed', now() - interval '12 hours')",
                            tried)
     try:
@@ -114,6 +118,8 @@ async def test_a_company_attempted_last_night_waits_behind_a_page_built_days_ago
         async with store.pool.acquire() as conn:
             await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, $2, now() - interval '1 day', {sel} FROM snapshots "  # nosec B608
                                "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'summary' ON CONFLICT DO NOTHING", tried, json.dumps(lender))
+            await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, body, now() - $2::interval, {sel} FROM snapshots "  # nosec B608
+                               "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'financials' ON CONFLICT DO NOTHING", tried, timedelta(days=1))
         pending = await store.pending_symbols()
         assert pending.index(old) < pending.index(tried)
         async with store.pool.acquire() as conn:
@@ -145,6 +151,8 @@ async def test_a_lender_outside_the_top_set_is_rebuilt_after_the_whole_top_set_o
             await conn.execute("DELETE FROM snapshots WHERE symbol = $1", sym)
             await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, $2, now() - $3::interval, {sel} FROM snapshots "  # nosec B608
                                "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'summary'", sym, json.dumps(b), age)
+            await conn.execute(f"INSERT INTO snapshots (symbol, body, generated_at, {sel}) SELECT $1, body, now() - $2::interval, {sel} FROM snapshots "  # nosec B608
+                               "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'financials' ON CONFLICT DO NOTHING", sym, age)
 
         stale = dict(body, iqInputs={**body["iqInputs"], "lender": False})
         lender = dict(body, iqInputs={**body["iqInputs"], "lender": True}, meta={k: v for k, v in body["meta"].items() if k != "lenderOp"})
@@ -170,3 +178,34 @@ async def test_a_lender_outside_the_top_set_is_rebuilt_after_the_whole_top_set_o
             await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", [top, low])
             await conn.execute("DELETE FROM company_classification WHERE symbol = $1 AND source = 'test'", low)
             await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTY50' AND symbol = 'TCS'")
+
+
+async def test_a_summary_without_a_financials_section_is_built_again_with_the_never_built_ones(store):  # noqa: F811
+    # 21 Dec 2026: Bikaji, Dodla and EIFFL answered "busy" for their financials: a report with a summary but no financials section was picked only
+    # once its summary went stale. Now it is picked whatever its age, ordered with the never-built ones (after the code-driven rebuilds), once.
+    async with FinEdgeClient(make_settings()) as client:
+        await worker.refresh_universe(client, store)
+        await worker.ingest_one(client, store, "RELIANCE")
+    half, old = "TCS", "INFY"
+    async with store.pool.acquire() as conn:
+        cols = [r["column_name"] for r in await conn.fetch("SELECT column_name FROM information_schema.columns WHERE table_name = 'snapshots'")]
+        sel = ", ".join(c for c in cols if c not in ("symbol", "generated_at", "id"))
+        await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", [half, old])
+        # TCS: a fresh summary only; INFY: every section, built three days ago
+        await conn.execute(f"INSERT INTO snapshots (symbol, generated_at, {sel}) SELECT $1, now() - interval '1 hour', {sel} FROM snapshots "  # nosec B608
+                           "WHERE symbol = 'RELIANCE' AND statement = 'consolidated' AND section = 'summary'", half)
+        await conn.execute(f"INSERT INTO snapshots (symbol, generated_at, {sel}) SELECT $1, now() - interval '3 days', {sel} FROM snapshots "  # nosec B608
+                           "WHERE symbol = 'RELIANCE' AND statement = 'consolidated'", old)
+    try:
+        pending = await store.pending_symbols()
+        assert half in pending and old in pending and "RELIANCE" not in pending   # summary only: picked; both sections and fresh: not picked
+        assert pending.index(half) < pending.index(old)                           # with the never-built ones, before a merely stale page
+        assert await store.financials_missing() == 1
+        async with store.pool.acquire() as conn:                                  # tried since that summary was built (and failed): waits its turn
+            await conn.execute("INSERT INTO ingest_runs (symbol, statement, status, started_at) VALUES ($1, 'consolidated', 'failed', now() - interval '10 minutes')", half)
+        pending = await store.pending_symbols()
+        assert half in pending and pending.index(old) < pending.index(half)
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", [half, old])
+            await conn.execute("DELETE FROM ingest_runs WHERE symbol = $1", half)

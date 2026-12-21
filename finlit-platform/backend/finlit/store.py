@@ -1095,12 +1095,15 @@ class Store:
             rows = await conn.fetch(
                 f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
                 "SELECT r.symbol FROM ranked r LEFT JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' "
+                # the financials section's presence only (primary-key look-up): a report with a summary but no financials is half-stored
+                "LEFT JOIN LATERAL (SELECT true AS held FROM snapshots f WHERE f.symbol = r.symbol AND f.statement = $1 AND f.section = 'financials') f ON true "
                 "LEFT JOIN LATERAL (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = r.symbol AND x.statement = $1 "
                 "ORDER BY x.started_at DESC LIMIT 1) la ON true "   # the last attempt (ingest_runs_symbol_idx)
                 # task #789 (21 Dec 2026, the coordinator's option b): a lender's report built before #1845 is rebuilt even outside the top set (about
                 # 406 of the 571 Finance companies are outside the top 2,500), once each, after the whole top set (ordered first below)
                 f"WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[]) OR (s.symbol IS NOT NULL AND {self.LENDER_STALE})) AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
                 "OR (jsonb_array_length(coalesce(s.body::jsonb -> 'dataQuality' -> 'missing', '[]'::jsonb)) > 0 AND s.generated_at < now() - interval '3 hours') "   # a part the provider failed to send: ask again
+                "OR f.held IS NULL "   # 21 Dec 2026 (Bikaji, Dodla, EIFFL answered "busy"): a summary but no financials section is built again, whatever its age
                 f"OR {self.REBUILD}) "
                 # refused by the accuracy checks within the refresh window: asked again once per window, not first in every run (14 Nov 2026: 105 rebuilds a day)
                 "AND NOT coalesce(la.status = 'rejected' AND la.started_at > now() - make_interval(hours => $2), false) "
@@ -1110,7 +1113,9 @@ class Store:
                 # the night's budget no longer re-reads the top-ranked companies while a low-ranked lender waits for days, and a company that keeps
                 # failing (about 20% of the top set has no page) waits its turn instead of going first every night.
                 f"ORDER BY (r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at)) DESC, "
-                "coalesce(greatest(s.generated_at, la.started_at), '-infinity'::timestamptz), r.rn",
+                # a summary without a financials section, not yet attempted since that summary was built, goes with the never-built ones ('-infinity')
+                "coalesce(CASE WHEN s.symbol IS NOT NULL AND f.held IS NULL AND (la.started_at IS NULL OR la.started_at <= s.generated_at) THEN NULL "
+                "ELSE greatest(s.generated_at, la.started_at) END, '-infinity'::timestamptz), r.rn",
                 statement, older_than_hours, limit or 100000, pinned)
         return [r["symbol"] for r in rows]
 
@@ -1124,6 +1129,16 @@ class Store:
                 f"JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' WHERE {self.LENDER_STALE}",
                 statement, limit or 100000)
         return {"top": int(row["top"] or 0), "outside": int(row["outside"] or 0)}
+
+    async def financials_missing(self, statement: str = "consolidated", limit: Optional[int] = None) -> int:
+        """How many companies of the top set (the first `limit` by rank) have a stored summary but no financials section: ingest-all logs it
+        before and after each run (21 Dec 2026: Bikaji, Dodla and EIFFL answered "busy" for their financials)."""
+        async with self.pool.acquire() as conn:
+            return int(await conn.fetchval(
+                f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
+                "SELECT count(*) FROM ranked r JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' "
+                "WHERE r.rn <= $2 AND NOT EXISTS (SELECT 1 FROM snapshots f WHERE f.symbol = r.symbol AND f.statement = $1 AND f.section = 'financials')",
+                statement, limit or 100000) or 0)
 
     # ------------------------------------------------------------------ members' own companies (kept stored, kept fresh, opened instantly)
     USER_KEEP = 100          # companies remembered per member (most recent first)

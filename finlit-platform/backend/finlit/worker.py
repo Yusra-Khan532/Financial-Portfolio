@@ -734,6 +734,7 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     pending = await store.pending_symbols(statement, hours, limit)
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
     lenders_before = await _lenders_pending(store, statement, limit)
+    fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
     deadline = time.monotonic() + max_minutes * 60 if max_minutes is not None else None
     tried = 0
@@ -753,11 +754,27 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
     lenders_after = await _lenders_pending(store, statement, limit)
+    fin_after = await _count(store, "financials_missing", statement, limit)
     out = {**done, "tried": tried, "waiting": len(pending) - tried}
+    if fin_before is not None:
+        out["financialsMissing"] = {"before": fin_before, "after": fin_after}
+        log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
     if lenders_before is not None:
         out["lendersPending"] = {"before": lenders_before, "after": lenders_after}
         log.info("ingest-all: lenders still before #1845 (no lenderOp): before %s, after %s", lenders_before, lenders_after)
     return out
+
+
+async def _count(store, name: str, statement: str, limit: Optional[int]) -> Optional[int]:
+    """One of the store's counts for the run's log and result (financials_missing); None when the store cannot tell. Never raises."""
+    count = getattr(store, name, None)
+    if count is None:
+        return None
+    try:
+        return await count(statement, limit)
+    except Exception:   # noqa: BLE001 - a count never stops the run
+        log.warning("ingest-all: %s not read", name, exc_info=True)
+        return None
 
 
 async def _lenders_pending(store, statement: str, limit: Optional[int]) -> Optional[Dict[str, int]]:
