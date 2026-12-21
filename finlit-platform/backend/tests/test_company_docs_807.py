@@ -40,3 +40,25 @@ async def test_a_run_builds_each_companys_document_as_a_visitor_and_serves_it_pu
     from finlit.ask import scorecard as SC
     body = await SC.build(app)
     assert {r["key"]: r for r in body["rows"]}["coverage"]["numbers"].get("deepCompanies", res["built"]) == res["built"]
+
+
+@pg
+async def test_never_built_companies_go_largest_first_and_digit_codes_last(app):  # noqa: F811
+    """The first runs cover the companies members open most: never built first, by market cap (largest first), a code made only of digits
+    last, then the oldest documents past 20 hours. The run's size and memory are unchanged."""
+    syms = ["ZZBIG807", "AASMALL807", "AANOCAP807", "100807", "OLD807"]
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM company_docs")
+        for s in syms:
+            await conn.execute("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1, 'consolidated', 'financials', '{}', 'e', now()) "
+                               "ON CONFLICT DO NOTHING", s)
+        for s, mc in (("ZZBIG807", 900000), ("AASMALL807", 10), ("OLD807", 5000000)):
+            await conn.execute("INSERT INTO scores (symbol, statement, model, market_cap) VALUES ($1, 'consolidated', 'b807', $2) ON CONFLICT DO NOTHING", s, mc)
+        await conn.execute("INSERT INTO company_docs (symbol, title, doc, figures, traced, built_at) VALUES ('OLD807', 'Old', '{}'::jsonb, 0, 0, now() - interval '30 hours')")
+        try:
+            order = [s for s in await CD.due(app.state.store.pool, 100_000) if s in syms]
+            assert order == ["ZZBIG807", "AASMALL807", "AANOCAP807", "100807", "OLD807"]   # the largest first, not the alphabet; a stale one after
+        finally:
+            await conn.execute("DELETE FROM company_docs WHERE symbol = ANY($1::text[])", syms)
+            await conn.execute("DELETE FROM scores WHERE model = 'b807'")
+            await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", syms)
