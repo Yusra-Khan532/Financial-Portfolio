@@ -1,0 +1,5143 @@
+{
+ "doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar",
+ "industry": "Agricultural Food & other Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:47:07+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Sugar",
+  "column": "basic_industry",
+  "value": "Sugar",
+  "industry": "Agricultural Food & other Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "nslsug",
+    "name": "NSL Sugars Ltd",
+    "cin": null,
+    "basic_industry": "Sugar",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by the Nuziveedu Seeds Group; the group holding company is Mandava Holdings Pvt Ltd (ICRA)",
+    "what": "A sugar company incorporated in 1999 that makes and markets sugar, generates power and produces ethanol at three units, two in Karnataka (Koppa and Aland) and one at Pawarwadi in Maharashtra (ICRA).",
+    "aliases": [
+     "NSL Sugars Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "kprsal",
+    "name": "KPR Sugar And Apparels Ltd",
+    "cin": null,
+    "basic_industry": "Other Textile Products",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "K.P.R. Mill Ltd, listed, which holds all of it (CareEdge Ratings)",
+    "what": "A wholly owned subsidiary of K.P.R. Mill, incorporated in October 2020, with a 10,000-TCD sugar mill, a 230-KLPD ethanol unit and a 50-MW co-generation plant at Afzalpur in Karnataka beside a garment and spinning business; CareEdge classifies it under textiles (CareEdge Ratings).",
+    "aliases": [
+     "KPRSAL",
+     "KPR Sugar and Apparels Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "vijsug",
+    "name": "Vijayanagar Sugar Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Sugar",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Celebrity Group, 53.91% (CareEdge Ratings)",
+    "what": "An integrated sugar company in Gadag district, Karnataka, with a 5,000-TCD sugar plant, a 35.5-MW co-generation plant and a 150-KLPD distillery; its customers include Coca-Cola, Nestle and the oil marketing companies (CareEdge Ratings).",
+    "aliases": [
+     "VSPL",
+     "Vijayanagar Sugar Private Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "jaywant",
+    "name": "Jaywant Sugars Ltd",
+    "cin": null,
+    "basic_industry": "Sugar",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A sugar company at Dhawarwadi, Karad, in Satara district, Maharashtra, promoted in January 2006, with a 5,600-TCD sugar mill, 15 MW of co-generation and a 110-KLPD distillery (CareEdge Ratings).",
+    "aliases": [
+     "JSL",
+     "Jaywant Sugars Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "shamanur",
+    "name": "Shamanur Sugars Ltd",
+    "cin": null,
+    "basic_industry": "Sugar",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A public limited sugar company that began commercial operations in 1999, with a 2,500-TCD integrated sugar mill, a 22-MW co-generation plant and a 60-KLPD ethanol plant (CareEdge Ratings).",
+    "aliases": [
+     "SSL",
+     "Shamanur Sugars Limited"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "nslsug",
+    "measure": "revenue",
+    "label": "Operating income, standalone, provisional (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1111.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 3,
+    "quote": "Operating income 1,140.1 1,020.1 1,111.4"
+   },
+   {
+    "company": "nslsug",
+    "measure": "revenue",
+    "label": "Operating income, standalone (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1020.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 3,
+    "quote": "Operating income 1,140.1 1,020.1 1,111.4"
+   },
+   {
+    "company": "nslsug",
+    "measure": "revenue",
+    "label": "Operating income, standalone (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1140.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 3,
+    "quote": "Operating income 1,140.1 1,020.1 1,111.4"
+   },
+   {
+    "company": "nslsug",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, provisional (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": -155.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 3,
+    "quote": "PAT -80.1 -26.1 -155.3"
+   },
+   {
+    "company": "nslsug",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": -26.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 3,
+    "quote": "PAT -80.1 -26.1 -155.3"
+   },
+   {
+    "company": "nslsug",
+    "measure": "op_margin",
+    "label": "Operating profit (OPBDIT) over operating income, provisional (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 6.4,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 3,
+    "quote": "OPBDIT/OI 4.7% 6.2% 6.4%"
+   },
+   {
+    "company": "nslsug",
+    "measure": "operating_profit",
+    "label": "Operating profit (OPBDITA), provisional (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 71.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 1,
+    "quote": "rise in OPBDITA to Rs. 71.3 crore"
+   },
+   {
+    "company": "nslsug",
+    "measure": "debt",
+    "label": "Total debt, provisional (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "as of 31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1582.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 1,
+    "quote": "The total debt increased further to Rs. 1,582.7 crore as of March 2026"
+   },
+   {
+    "company": "nslsug",
+    "measure": "capacity",
+    "label": "Sugar crushing capacity (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "as of 29 May 2026",
+    "period_end": "2026-05-29",
+    "value": 25500,
+    "unit": "tonnes of cane a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 2,
+    "quote": "NSL’s sugar operations, with a capacity of 25,500 TCD, are forward integrated with 90-MW co-generation and 310-KLPD distillery capacities"
+   },
+   {
+    "company": "nslsug",
+    "measure": "cogeneration_capacity",
+    "label": "Co-generation capacity (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "as of 29 May 2026",
+    "period_end": "2026-05-29",
+    "value": 90,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 2,
+    "quote": "NSL’s sugar operations, with a capacity of 25,500 TCD, are forward integrated with 90-MW co-generation and 310-KLPD distillery capacities"
+   },
+   {
+    "company": "nslsug",
+    "measure": "distillery_capacity",
+    "label": "Distillery capacity (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "as of 29 May 2026",
+    "period_end": "2026-05-29",
+    "value": 310,
+    "unit": "kilolitres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 2,
+    "quote": "NSL’s sugar operations, with a capacity of 25,500 TCD, are forward integrated with 90-MW co-generation and 310-KLPD distillery capacities"
+   },
+   {
+    "company": "kprsal",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1979,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 6,
+    "quote": "KPRSAL’s TOI grew by ~13% on a year-over-year (y-o-y) basis to ₹1,979 crore (FY25: ₹1,758 crore)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1758,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 6,
+    "quote": "KPRSAL’s TOI grew by ~13% on a year-over-year (y-o-y) basis to ₹1,979 crore (FY25: ₹1,758 crore)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "op_margin",
+    "label": "Overall PBILDT margin (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 22.57,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 6,
+    "quote": "KPRSAL’s overall profitability improved by 143 bps to 22.57% in FY26 (FY25: 21.14%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "sugar_division_margin",
+    "label": "Sugar division (with co-generation and ethanol) PBILDT margin (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 21.49,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 6,
+    "quote": "Sugar division (includes co-gen and ethanol) profitability recovered to 21.49% (FY25: 14.95%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "sugar_division_margin",
+    "label": "Sugar division (with co-generation and ethanol) PBILDT margin (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 14.95,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 6,
+    "quote": "Sugar division (includes co-gen and ethanol) profitability recovered to 21.49% (FY25: 14.95%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "sugar_share_of_revenue",
+    "label": "Sugar sales, share of total operating income (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 18,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "followed by sugar sales at 18% (FY25: 20%), ethanol at 13% (FY25: 11%), and power generation at 3% (FY25: 3%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "ethanol_share_of_revenue",
+    "label": "Ethanol, share of total operating income (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 13,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "followed by sugar sales at 18% (FY25: 20%), ethanol at 13% (FY25: 11%), and power generation at 3% (FY25: 3%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "power_share_of_revenue",
+    "label": "Power generation, share of total operating income (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 3,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "followed by sugar sales at 18% (FY25: 20%), ethanol at 13% (FY25: 11%), and power generation at 3% (FY25: 3%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "textile_share_of_revenue",
+    "label": "Textile segment, share of total operating income (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 66,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "In FY26, the textile segment contributed ~66% of KPRSAL’s TOI (FY25: 66%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "sugar_share_of_revenue",
+    "label": "Sugar sales, share of total operating income (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 20,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "followed by sugar sales at 18% (FY25: 20%), ethanol at 13% (FY25: 11%), and power generation at 3% (FY25: 3%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "ethanol_share_of_revenue",
+    "label": "Ethanol, share of total operating income (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 11,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "followed by sugar sales at 18% (FY25: 20%), ethanol at 13% (FY25: 11%), and power generation at 3% (FY25: 3%)"
+   },
+   {
+    "company": "kprsal",
+    "measure": "capacity",
+    "label": "Sugar crushing capacity (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 12 Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 10000,
+    "unit": "tonnes of cane a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "a sugar mill having a capacity of 10,000 TCD, ethanol unit of 230 KLPD and a 50-MW multi-fuel (bagasse / coal / biomass based) co-gen power plant"
+   },
+   {
+    "company": "kprsal",
+    "measure": "distillery_capacity",
+    "label": "Ethanol capacity (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 12 Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 230,
+    "unit": "kilolitres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "a sugar mill having a capacity of 10,000 TCD, ethanol unit of 230 KLPD and a 50-MW multi-fuel (bagasse / coal / biomass based) co-gen power plant"
+   },
+   {
+    "company": "kprsal",
+    "measure": "cogeneration_capacity",
+    "label": "Co-generation capacity (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 12 Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 50,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "a sugar mill having a capacity of 10,000 TCD, ethanol unit of 230 KLPD and a 50-MW multi-fuel (bagasse / coal / biomass based) co-gen power plant"
+   },
+   {
+    "company": "kprsal",
+    "measure": "debt",
+    "label": "Total debt, of which most is funding from the parent and group (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 867,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "As on March 31, 2026, KPRSAL’s total debt stood at ₹867 crore, of which ₹700 crore comprised preference shares infused by the parent"
+   },
+   {
+    "company": "kprsal",
+    "measure": "cash_from_operations",
+    "label": "Cash flow from operations (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 432,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 6,
+    "quote": "The company’s cashflow from operations (CFO) stood healthy at ₹432 crore in FY26"
+   },
+   {
+    "company": "kprsal",
+    "measure": "group_sugar_capacity",
+    "label": "K.P.R. Mill group's sugar capacity across its two sugar subsidiaries, KPRSAL included (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 12 Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 20000,
+    "unit": "tonnes of cane a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "Through its two subsidiaries (including KPRSAL), KPR has aggregate sugar manufacturing capacity of 20,000 TCD (tonnes of canes crushed per day), ethanol unit of 480 kilolitres per day (KLPD), and 90 MW of co-gen power plant."
+   },
+   {
+    "company": "kprsal",
+    "measure": "group_distillery_capacity",
+    "label": "K.P.R. Mill group's ethanol capacity across its two sugar subsidiaries, KPRSAL included (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 12 Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 480,
+    "unit": "kilolitres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 5,
+    "quote": "Through its two subsidiaries (including KPRSAL), KPR has aggregate sugar manufacturing capacity of 20,000 TCD (tonnes of canes crushed per day), ethanol unit of 480 kilolitres per day (KLPD), and 90 MW of co-gen power plant."
+   },
+   {
+    "company": "kprsal",
+    "measure": "group_segment_revenue",
+    "label": "K.P.R. Mill's consolidated sugar and ethanol segment revenue (inside a listed company's results) (CareEdge Ratings, 12 Oct 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1173,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131017_KPR_Sugar_And_Apparels_Limited.pdf",
+    "page": 3,
+    "quote": "Revenue from the sugar and ethanol segment grew by ~5% to ₹1,173 crore (FY25: ₹1,115 crore)"
+   },
+   {
+    "company": "vijsug",
+    "measure": "revenue",
+    "label": "Total operating income, standalone, audited (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 471.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company’s total operating income (TOI) declined by 4.68% to ₹471.60 crore in FY26 from ₹494.76 crore in FY25"
+   },
+   {
+    "company": "vijsug",
+    "measure": "revenue",
+    "label": "Total operating income, standalone, audited (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 494.76,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company’s total operating income (TOI) declined by 4.68% to ₹471.60 crore in FY26 from ₹494.76 crore in FY25"
+   },
+   {
+    "company": "vijsug",
+    "measure": "op_margin",
+    "label": "PBILDT margin (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 10.0,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The PBILDT margin improved to 10.00% in FY26 from 6.36% in FY25, supported by improved contribution from the distillery division."
+   },
+   {
+    "company": "vijsug",
+    "measure": "op_margin",
+    "label": "PBILDT margin (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 6.36,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The PBILDT margin improved to 10.00% in FY26 from 6.36% in FY25, supported by improved contribution from the distillery division."
+   },
+   {
+    "company": "vijsug",
+    "measure": "operating_profit",
+    "label": "PBILDT, audited (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 47.15,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 31.47 47.15"
+   },
+   {
+    "company": "vijsug",
+    "measure": "net_profit",
+    "label": "Profit after tax, audited (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 2.42,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) -8.91 2.42"
+   },
+   {
+    "company": "vijsug",
+    "measure": "net_profit",
+    "label": "Profit after tax, audited (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": -8.91,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) -8.91 2.42"
+   },
+   {
+    "company": "vijsug",
+    "measure": "gearing",
+    "label": "Overall gearing (debt to net worth), times (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 0.8,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 2,
+    "quote": "with overall gearing improving to 0.80x as on March 31, 2026, from 1.07x as on March 31, 2025"
+   },
+   {
+    "company": "vijsug",
+    "measure": "operating_cycle",
+    "label": "Operating cycle (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 69,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company’s operating cycle improved to 69 days in FY26 from 103 days in FY25, mainly due to a decline in receivables."
+   },
+   {
+    "company": "vijsug",
+    "measure": "capacity",
+    "label": "Sugar crushing capacity (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 22 Sep 2026",
+    "period_end": "2026-09-22",
+    "value": 5000,
+    "unit": "tonnes of cane a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 3,
+    "quote": "VSPL has an integrated sugar plant comprising a 5000-TCD sugar plant, a 35.5-MW co-generation power plant, and a 150-KLPD distillery."
+   },
+   {
+    "company": "vijsug",
+    "measure": "cogeneration_capacity",
+    "label": "Co-generation capacity (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 22 Sep 2026",
+    "period_end": "2026-09-22",
+    "value": 35.5,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 3,
+    "quote": "VSPL has an integrated sugar plant comprising a 5000-TCD sugar plant, a 35.5-MW co-generation power plant, and a 150-KLPD distillery."
+   },
+   {
+    "company": "vijsug",
+    "measure": "distillery_capacity",
+    "label": "Distillery capacity (CareEdge Ratings, 22 Sep 2026; read 21 Dec 2026 17:06 IST)",
+    "period": "as of 22 Sep 2026",
+    "period_end": "2026-09-22",
+    "value": 150,
+    "unit": "kilolitres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120906_Vijayanagar_Sugar_Private_Limited.pdf",
+    "page": 3,
+    "quote": "VSPL has an integrated sugar plant comprising a 5000-TCD sugar plant, a 35.5-MW co-generation power plant, and a 150-KLPD distillery."
+   },
+   {
+    "company": "jaywant",
+    "measure": "revenue",
+    "label": "Total operating income, audited (from CareEdge's review of 22 Dec 2025; the company did not cooperate with the latest review) (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 384.86,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 1,
+    "quote": "TOI grew by 15% to ₹384.86 crore in FY25 over FY24 on account of higher sugar quantity sold during the year"
+   },
+   {
+    "company": "jaywant",
+    "measure": "revenue",
+    "label": "Total operating income, audited (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 333.57,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 333.57 384.86 248.61"
+   },
+   {
+    "company": "jaywant",
+    "measure": "net_profit",
+    "label": "Profit after tax, audited (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 0.53,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 0.34 0.53 NA"
+   },
+   {
+    "company": "jaywant",
+    "measure": "op_margin",
+    "label": "PBILDT margin (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 11.81,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 1,
+    "quote": "It stood moderate at 11.81% during FY25, with a y-o-y moderation of 360 bps on account of proportionately higher increase in sugarcane prices against sales realization"
+   },
+   {
+    "company": "jaywant",
+    "measure": "sugar_sold",
+    "label": "Sugar sold (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 68828,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 1,
+    "quote": "The quantity of sugar sold has increased from 64432 metric tonnes (MT) in FY24 to 68828 MT in FY25."
+   },
+   {
+    "company": "jaywant",
+    "measure": "sugar_sold",
+    "label": "Sugar sold (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 64432,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 1,
+    "quote": "The quantity of sugar sold has increased from 64432 metric tonnes (MT) in FY24 to 68828 MT in FY25."
+   },
+   {
+    "company": "jaywant",
+    "measure": "gearing",
+    "label": "Overall gearing (debt to net worth), times (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "as of 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 25.71,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 2,
+    "quote": "overall gearing of 25.71x as on March 31, 2025 as against 39.09x as on March 31, 2024"
+   },
+   {
+    "company": "jaywant",
+    "measure": "capacity",
+    "label": "Sugar crushing capacity (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "as of 30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 5600,
+    "unit": "tonnes of cane a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 3,
+    "quote": "JSL’s sugar mill plant has installed capacity of 5600 tons of cane crushed per day (TCD)."
+   },
+   {
+    "company": "jaywant",
+    "measure": "distillery_capacity",
+    "label": "Distillery capacity (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "as of 30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 110,
+    "unit": "kilolitres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 3,
+    "quote": "a distillery unit having total capacity of 110 kilo litres per day (KLPD) as of September 30, 2025"
+   },
+   {
+    "company": "jaywant",
+    "measure": "cogeneration_capacity",
+    "label": "Co-generation capacity (CareEdge Ratings, 25 Nov 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "as of 30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 15,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202611121141_Jaywant_Sugars_Limited.pdf",
+    "page": 3,
+    "quote": "The company has total cogeneration capacity of 15 megawatt (MW)"
+   },
+   {
+    "company": "shamanur",
+    "measure": "capacity",
+    "label": "Sugar crushing capacity (the company did not cooperate with the review) (CareEdge Ratings, 26 Feb 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "as of 26 Feb 2026",
+    "period_end": "2026-02-26",
+    "value": 2500,
+    "unit": "tonnes of cane a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602130221_Shamanur_Sugars_Limited.pdf",
+    "page": 1,
+    "quote": "SSL operates a fully integrated sugar mill with aggregate crushing capacity of 2500 tonnes of cane per day (TCD), a co-generation plant (based on multi-fuel technology), with an installed capacity of 22 MW."
+   },
+   {
+    "company": "shamanur",
+    "measure": "cogeneration_capacity",
+    "label": "Co-generation capacity (CareEdge Ratings, 26 Feb 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "as of 26 Feb 2026",
+    "period_end": "2026-02-26",
+    "value": 22,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602130221_Shamanur_Sugars_Limited.pdf",
+    "page": 1,
+    "quote": "SSL operates a fully integrated sugar mill with aggregate crushing capacity of 2500 tonnes of cane per day (TCD), a co-generation plant (based on multi-fuel technology), with an installed capacity of 22 MW."
+   },
+   {
+    "company": "shamanur",
+    "measure": "distillery_capacity",
+    "label": "Ethanol plant capacity (CareEdge Ratings, 26 Feb 2026; read 21 Dec 2026 17:07 IST)",
+    "period": "as of 26 Feb 2026",
+    "period_end": "2026-02-26",
+    "value": 60,
+    "unit": "kilolitres a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602130221_Shamanur_Sugars_Limited.pdf",
+    "page": 1,
+    "quote": "an ethanol plant with 60 KLPD-capacity was implemented in March 2010."
+   },
+   {
+    "company": "nslsug",
+    "measure": "cane_crushed_growth",
+    "label": "Growth in total cane crushing volumes, year on year (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 61,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 1,
+    "quote": "The operating performance improved in FY2026 with a ~61% year-on-year (YoY) increase in total cane crushing volumes, leading to a ~9% YoY increase in operating income"
+   },
+   {
+    "company": "nslsug",
+    "measure": "revenue_growth",
+    "label": "Growth in operating income, year on year (ICRA, 29 May 2026; read 21 Dec 2026 13:26 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 9,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143344",
+    "page": 1,
+    "quote": "The operating performance improved in FY2026 with a ~61% year-on-year (YoY) increase in total cane crushing volumes, leading to a ~9% YoY increase in operating income"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 39,
+  "companies_100cr_plus": 29,
+  "total_value_cr": 49013,
+  "total_value_text": "49,013",
+  "top5_share_pct": 64.9,
+  "top10_share_pct": 83.6,
+  "median_pe": 14.6,
+  "median_pb": 1.2,
+  "median_roe": 9.4,
+  "median_roce": 12.8,
+  "median_operating_margin": 7.2,
+  "median_sales_cagr": 4.2,
+  "median_profit_cagr": -3.5,
+  "median_return_1y": 16.3,
+  "median_dividend_yield": 0.2,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 15.6,
+  "with_pe_ttm": 18,
+  "rose_1y": 17,
+  "fell_1y": 11,
+  "with_return_1y": 28,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 24,
+  "pe_stored_differs": [
+   {
+    "symbol": "BAJAJHIND",
+    "pe_stored": 34.21,
+    "pe_ttm": 39.52,
+    "differs_pct": -13.4
+   },
+   {
+    "symbol": "DBOL",
+    "pe_stored": 7.95,
+    "pe_ttm": 13.18,
+    "differs_pct": -39.7
+   },
+   {
+    "symbol": "MVKAGRO",
+    "pe_stored": 17.33,
+    "pe_ttm": 15.56,
+    "differs_pct": 11.4
+   },
+   {
+    "symbol": "DWARKESH",
+    "pe_stored": 25.43,
+    "pe_ttm": 24.77,
+    "differs_pct": 2.7
+   },
+   {
+    "symbol": "MAWANASUG",
+    "pe_stored": 14.77,
+    "pe_ttm": 23.41,
+    "differs_pct": -36.9
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 18,
+   "revenue": [
+    12157.9,
+    11551.8,
+    12179.7,
+    11789.5,
+    11628.3
+   ],
+   "net_profit": [
+    -438.1,
+    365.1,
+    1087.9,
+    -341.5,
+    68.7
+   ],
+   "revenue_text": [
+    "12,158",
+    "11,552",
+    "12,180",
+    "11,790",
+    "11,628"
+   ],
+   "net_profit_text": [
+    "−438",
+    "365",
+    "1,088",
+    "−342",
+    "69"
+   ],
+   "revenue_yoy_pct": -4.4,
+   "revenue_qoq_pct": -1.4,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    0.5,
+    9.4,
+    13.8,
+    0.7,
+    5.7
+   ]
+  },
+  "quarter_profit_grew": 7,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 4
+ },
+ "companies": [
+  {
+   "symbol": "BALRAMCHIN",
+   "isin": "INE119A01028",
+   "name": "Balrampur Chini Mills Ltd",
+   "market_cap": 13553.87,
+   "pe": 31.76,
+   "pb": 2.76,
+   "roe": 8.83,
+   "roce": 10.39,
+   "dividend_yield": 0.63,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 5.44,
+   "profit_cagr": -4.63,
+   "operating_margin": 10.0,
+   "return_1y": 44.01,
+   "ret_3m": -3.48,
+   "ret_6m": 17.15,
+   "pct_from_high": 17.98,
+   "sector": "Sugar",
+   "market_cap_text": "13,554",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 419.44,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.31,
+   "pe_stored_vs_ttm_pct": -1.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 27.7
+  },
+  {
+   "symbol": "TRIVENI",
+   "isin": "INE256C01024",
+   "name": "Triveni Engineering & Industries Ltd",
+   "market_cap": 5790.92,
+   "pe": 16.52,
+   "pb": 1.86,
+   "roe": 11.25,
+   "roce": 15.05,
+   "dividend_yield": 1.05,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 10.13,
+   "profit_cagr": -1.82,
+   "operating_margin": 7.18,
+   "return_1y": 15.07,
+   "ret_3m": 10.09,
+   "ret_6m": 5.41,
+   "pct_from_high": 16.47,
+   "sector": "Sugar",
+   "market_cap_text": "5,791",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 348.87,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.6,
+   "pe_stored_vs_ttm_pct": -0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 11.8
+  },
+  {
+   "symbol": "RENUKA",
+   "isin": "INE087H01022",
+   "name": "Shree Renuka Sugars Ltd",
+   "market_cap": 4318.71,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 21.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 10.17,
+   "profit_cagr": 46.72,
+   "operating_margin": 0.81,
+   "return_1y": -24.38,
+   "ret_3m": -11.88,
+   "ret_6m": -12.45,
+   "pct_from_high": 32.9,
+   "sector": "Sugar",
+   "market_cap_text": "4,319",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": -605.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.8
+  },
+  {
+   "symbol": "DALMIASUG",
+   "isin": "INE495A01022",
+   "name": "Dalmia Bharat Sugar & Industries Ltd",
+   "market_cap": 4197.92,
+   "pe": 16.85,
+   "pb": 1.29,
+   "roe": 7.66,
+   "roce": 10.32,
+   "dividend_yield": 1.16,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 11.71,
+   "profit_cagr": -2.62,
+   "operating_margin": 11.22,
+   "return_1y": 73.27,
+   "ret_3m": 33.47,
+   "ret_6m": 53.02,
+   "pct_from_high": 7.05,
+   "sector": "Sugar",
+   "market_cap_text": "4,198",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 251.34,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.7,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.6
+  },
+  {
+   "symbol": "BAJAJHIND",
+   "isin": "INE306A01021",
+   "name": "Bajaj Hindusthan Sugar Ltd",
+   "market_cap": 3935.04,
+   "pe": 34.21,
+   "pb": 1.14,
+   "roe": 2.84,
+   "roce": 0.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.99,
+   "sales_cagr": -3.93,
+   "profit_cagr": null,
+   "operating_margin": 1.58,
+   "return_1y": -10.51,
+   "ret_3m": -14.13,
+   "ret_6m": -13.56,
+   "pct_from_high": 36.69,
+   "sector": "Sugar",
+   "market_cap_text": "3,935",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 99.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 39.52,
+   "pe_stored_vs_ttm_pct": -13.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 8.0
+  },
+  {
+   "symbol": "BANARISUG",
+   "isin": "INE459A01010",
+   "name": "Bannari Amman Sugars Ltd",
+   "market_cap": 3926.31,
+   "pe": 35.69,
+   "pb": 2.0,
+   "roe": 5.69,
+   "roce": 5.62,
+   "dividend_yield": 0.4,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 4.19,
+   "profit_cagr": 9.93,
+   "operating_margin": 7.8,
+   "return_1y": -14.23,
+   "ret_3m": -6.17,
+   "ret_6m": -13.56,
+   "pct_from_high": 26.61,
+   "sector": "Sugar",
+   "market_cap_text": "3,926",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 110.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 35.69,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.0
+  },
+  {
+   "symbol": "AVADHSUGAR",
+   "isin": "INE349W01017",
+   "name": "Avadh Sugar & Energy Ltd",
+   "market_cap": 1665.43,
+   "pe": 20.3,
+   "pb": 1.5,
+   "roe": 7.37,
+   "roce": 12.81,
+   "dividend_yield": 1.2,
+   "debt_to_equity": 0.37,
+   "sales_cagr": -0.13,
+   "profit_cagr": -5.88,
+   "operating_margin": 7.08,
+   "return_1y": 114.71,
+   "ret_3m": 15.43,
+   "ret_6m": 85.9,
+   "pct_from_high": 18.61,
+   "sector": "Sugar",
+   "market_cap_text": "1,665",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 82.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.17,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.4
+  },
+  {
+   "symbol": "UTTAMSUGAR",
+   "isin": "INE786F01031",
+   "name": "Uttam Sugar Mills Ltd",
+   "market_cap": 1419.12,
+   "pe": 15.69,
+   "pb": 1.62,
+   "roe": 10.35,
+   "roce": 15.15,
+   "dividend_yield": 0.67,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 3.49,
+   "profit_cagr": -12.9,
+   "operating_margin": 7.7,
+   "return_1y": 39.5,
+   "ret_3m": 42.77,
+   "ret_6m": 54.86,
+   "pct_from_high": 12.54,
+   "sector": "Sugar",
+   "market_cap_text": "1,419",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 90.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.69,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.9
+  },
+  {
+   "symbol": "DHAMPURSUG",
+   "isin": "INE041A01016",
+   "name": "Dhampur Sugar Mills Ltd",
+   "market_cap": 1132.43,
+   "pe": 12.48,
+   "pb": 0.96,
+   "roe": 7.53,
+   "roce": 12.31,
+   "dividend_yield": 1.14,
+   "debt_to_equity": 0.33,
+   "sales_cagr": -7.88,
+   "profit_cagr": -22.25,
+   "operating_margin": 6.2,
+   "return_1y": 38.05,
+   "ret_3m": 14.74,
+   "ret_6m": 26.99,
+   "pct_from_high": 19.83,
+   "sector": "Sugar",
+   "market_cap_text": "1,132",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 90.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.48,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  },
+  {
+   "symbol": "DBOL",
+   "isin": "INE0I3401014",
+   "name": "Dhampur Bio Organics Ltd",
+   "market_cap": 1035.65,
+   "pe": 7.95,
+   "pb": 0.95,
+   "roe": 11.97,
+   "roce": 14.06,
+   "dividend_yield": 0.96,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 5.69,
+   "profit_cagr": -39.03,
+   "operating_margin": 4.93,
+   "return_1y": 100.08,
+   "ret_3m": 34.03,
+   "ret_6m": 33.94,
+   "pct_from_high": 6.39,
+   "sector": "Sugar",
+   "market_cap_text": "1,036",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 78.55,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.18,
+   "pe_stored_vs_ttm_pct": -39.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.1
+  },
+  {
+   "symbol": "MVKAGRO",
+   "isin": "INE0SGC01015",
+   "name": "MVK Agro Food Product Ltd",
+   "market_cap": 863.62,
+   "pe": 17.33,
+   "pb": 2.07,
+   "roe": 11.93,
+   "roce": 11.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.57,
+   "sales_cagr": 113.64,
+   "profit_cagr": 399.79,
+   "operating_margin": 19.81,
+   "return_1y": -76.39,
+   "ret_3m": -30.41,
+   "ret_6m": -57.37,
+   "pct_from_high": 78.97,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "864",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 55.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.56,
+   "pe_stored_vs_ttm_pct": 11.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "DWARKESH",
+   "isin": "INE366A01041",
+   "name": "Dwarikesh Sugar Industries Ltd",
+   "market_cap": 842.02,
+   "pe": 25.43,
+   "pb": 1.09,
+   "roe": 4.31,
+   "roce": 7.57,
+   "dividend_yield": 0.21,
+   "debt_to_equity": 0.15,
+   "sales_cagr": -5.28,
+   "profit_cagr": -19.56,
+   "operating_margin": 4.96,
+   "return_1y": 20.05,
+   "ret_3m": 12.78,
+   "ret_6m": 5.84,
+   "pct_from_high": 24.13,
+   "sector": "Sugar",
+   "market_cap_text": "842",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 34.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.77,
+   "pe_stored_vs_ttm_pct": 2.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "MAGADSUGAR",
+   "isin": "INE347W01011",
+   "name": "Magadh Sugar & Energy Ltd",
+   "market_cap": 778.56,
+   "pe": 12.53,
+   "pb": 0.91,
+   "roe": 7.3,
+   "roce": 10.83,
+   "dividend_yield": 2.26,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 5.51,
+   "profit_cagr": 18.59,
+   "operating_margin": 9.77,
+   "return_1y": 10.72,
+   "ret_3m": 13.03,
+   "ret_6m": 21.99,
+   "pct_from_high": 14.87,
+   "sector": "Sugar",
+   "market_cap_text": "779",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 62.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.53,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "ZUARIIND",
+   "isin": "INE217A01012",
+   "name": "Zuari Industries Ltd",
+   "market_cap": 668.93,
+   "pe": 5.37,
+   "pb": 0.16,
+   "roe": 3.05,
+   "roce": 2.77,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 4.62,
+   "profit_cagr": null,
+   "operating_margin": 12.35,
+   "return_1y": -25.12,
+   "ret_3m": -15.1,
+   "ret_6m": -2.95,
+   "pct_from_high": 32.95,
+   "sector": "Sugar",
+   "market_cap_text": "669",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "MAWANASUG",
+   "isin": "INE636A01039",
+   "name": "Mawana Sugars Ltd",
+   "market_cap": 644.84,
+   "pe": 14.77,
+   "pb": 1.23,
+   "roe": 7.07,
+   "roce": 13.37,
+   "dividend_yield": 2.43,
+   "debt_to_equity": 0.8,
+   "sales_cagr": 1.35,
+   "profit_cagr": -12.72,
+   "operating_margin": 6.79,
+   "return_1y": 99.96,
+   "ret_3m": 28.58,
+   "ret_6m": 51.99,
+   "pct_from_high": 12.96,
+   "sector": "Sugar",
+   "market_cap_text": "645",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 27.54,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 23.41,
+   "pe_stored_vs_ttm_pct": -36.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "DCMSRIND",
+   "isin": "INE843D01027",
+   "name": "DCM Shriram Industries Ltd",
+   "market_cap": 595.9,
+   "pe": 14.41,
+   "pb": 1.62,
+   "roe": 11.22,
+   "roce": 16.61,
+   "dividend_yield": 0.58,
+   "debt_to_equity": 0.18,
+   "sales_cagr": -9.8,
+   "profit_cagr": -8.78,
+   "operating_margin": 7.17,
+   "return_1y": 39.93,
+   "ret_3m": 79.24,
+   "ret_6m": 78.03,
+   "pct_from_high": 7.43,
+   "sector": "Sugar",
+   "market_cap_text": "596",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 42.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.18,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "CKKRETAIL",
+   "isin": "INE0SMX01019",
+   "name": "C K K Retail Mart Ltd",
+   "market_cap": 498.53,
+   "pe": null,
+   "pb": null,
+   "roe": 8.98,
+   "roce": 11.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 34.96,
+   "profit_cagr": 32.66,
+   "operating_margin": 1.65,
+   "return_1y": null,
+   "ret_3m": -72.81,
+   "ret_6m": -70.68,
+   "pct_from_high": 85.6,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "499",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "UGARSUGAR",
+   "isin": "INE071E01023",
+   "name": "The Ugar Sugar Works Ltd",
+   "market_cap": 444.4,
+   "pe": 16.26,
+   "pb": 2.24,
+   "roe": 13.73,
+   "roce": 37.11,
+   "dividend_yield": 0.25,
+   "debt_to_equity": 2.22,
+   "sales_cagr": 6.27,
+   "profit_cagr": -4.41,
+   "operating_margin": 6.09,
+   "return_1y": -9.02,
+   "ret_3m": -26.61,
+   "ret_6m": 2.18,
+   "pct_from_high": 40.8,
+   "sector": "Sugar",
+   "market_cap_text": "444",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "KMSUGAR",
+   "isin": "INE157H01023",
+   "name": "KMSugar Mills Ltd",
+   "market_cap": 304.9,
+   "pe": 8.35,
+   "pb": 0.78,
+   "roe": 13.63,
+   "roce": 20.55,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.64,
+   "sales_cagr": 5.54,
+   "profit_cagr": 15.28,
+   "operating_margin": 12.21,
+   "return_1y": 24.01,
+   "ret_3m": 10.06,
+   "ret_6m": 25.4,
+   "pct_from_high": 12.9,
+   "sector": "Sugar",
+   "market_cap_text": "305",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "KCPSUGIND",
+   "isin": "INE790B01024",
+   "name": "KCP Sugar & Industries Corporation Ltd",
+   "market_cap": 285.5,
+   "pe": 3.7,
+   "pb": 0.52,
+   "roe": 14.13,
+   "roce": 15.26,
+   "dividend_yield": 0.4,
+   "debt_to_equity": 0.14,
+   "sales_cagr": -4.58,
+   "profit_cagr": -13.74,
+   "operating_margin": 25.8,
+   "return_1y": -2.27,
+   "ret_3m": -13.28,
+   "ret_6m": 15.29,
+   "pct_from_high": 30.23,
+   "sector": "Sugar",
+   "market_cap_text": "286",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 77.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 3.7,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "PONNIERODE",
+   "isin": "INE838E01017",
+   "name": "Ponni Sugars (Erode) Ltd",
+   "market_cap": 279.11,
+   "pe": 4.94,
+   "pb": 0.48,
+   "roe": 9.72,
+   "roce": 17.11,
+   "dividend_yield": 1.54,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.12,
+   "profit_cagr": 13.36,
+   "operating_margin": 12.35,
+   "return_1y": 17.62,
+   "ret_3m": -8.72,
+   "ret_6m": 2.34,
+   "pct_from_high": 28.53,
+   "sector": "Sugar",
+   "market_cap_text": "279",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 56.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.93,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "SAKHTISUG",
+   "isin": "INE623A01011",
+   "name": "Sakthi Sugars Ltd",
+   "market_cap": 239.6,
+   "pe": 2.92,
+   "pb": 0.93,
+   "roe": 31.84,
+   "roce": 21.73,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.99,
+   "sales_cagr": 7.25,
+   "profit_cagr": null,
+   "operating_margin": 16.27,
+   "return_1y": 7.38,
+   "ret_3m": 9.36,
+   "ret_6m": 10.81,
+   "pct_from_high": 13.36,
+   "sector": "Sugar",
+   "market_cap_text": "240",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 81.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 2.93,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "532102",
+   "isin": "INE948G01019",
+   "name": "Sbec Sugar Ltd",
+   "market_cap": 237.79,
+   "pe": 3.07,
+   "pb": 1.36,
+   "roe": 44.24,
+   "roce": 46.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.03,
+   "sales_cagr": -1.1,
+   "profit_cagr": null,
+   "operating_margin": 1.97,
+   "return_1y": 50.6,
+   "ret_3m": -22.37,
+   "ret_6m": 72.12,
+   "pct_from_high": 43.83,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "238",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "KOTARISUG",
+   "isin": "INE419A01022",
+   "name": "Kothari Sugars & Chemicals Ltd",
+   "market_cap": 172.16,
+   "pe": 12.45,
+   "pb": 0.57,
+   "roe": 4.61,
+   "roce": 3.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -10.09,
+   "profit_cagr": -19.05,
+   "operating_margin": -5.21,
+   "return_1y": -25.35,
+   "ret_3m": -23.8,
+   "ret_6m": -21.59,
+   "pct_from_high": 48.0,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "172",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": 13.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.58,
+   "pe_stored_vs_ttm_pct": -1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "541347",
+   "isin": "INE295Z01015",
+   "name": "Parvati Sweetners & Power Ltd",
+   "market_cap": 171.37,
+   "pe": null,
+   "pb": 2.03,
+   "roe": -9.1,
+   "roce": -5.78,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": -21.02,
+   "profit_cagr": null,
+   "operating_margin": -10.28,
+   "return_1y": 72.99,
+   "ret_3m": 74.01,
+   "ret_6m": 72.49,
+   "pct_from_high": 4.65,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "171",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": -7.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "531065",
+   "isin": "INE906K01027",
+   "name": "Oswal Overseas Ltd",
+   "market_cap": 145.89,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -32.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -53.3,
+   "profit_cagr": null,
+   "operating_margin": -195.86,
+   "return_1y": -17.86,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 17.05,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "146",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "532879",
+   "isin": null,
+   "name": "Sir Shadi Lal Enterprises Ltd",
+   "market_cap": 138.36,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -1.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -11.6,
+   "profit_cagr": null,
+   "operating_margin": 0.06,
+   "return_1y": -9.74,
+   "ret_3m": 1.37,
+   "ret_6m": 10.69,
+   "pct_from_high": 13.31,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "138",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": -23.73,
+   "ttm_quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "500319",
+   "isin": "INE557C01017",
+   "name": "Indian Sucrose Ltd",
+   "market_cap": 121.37,
+   "pe": 3.82,
+   "pb": 0.41,
+   "roe": 10.8,
+   "roce": 19.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.75,
+   "sales_cagr": 3.47,
+   "profit_cagr": 6.81,
+   "operating_margin": 15.63,
+   "return_1y": -17.39,
+   "ret_3m": -14.48,
+   "ret_6m": -9.43,
+   "pct_from_high": 25.7,
+   "sector": "Sugar",
+   "market_cap_text": "121",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "531923",
+   "isin": "INE956B01013",
+   "name": "Dhampure Speciality Sugars Ltd",
+   "market_cap": 111.88,
+   "pe": 16.87,
+   "pb": 2.29,
+   "roe": 13.58,
+   "roce": 17.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 29.83,
+   "profit_cagr": 27.81,
+   "operating_margin": 12.41,
+   "return_1y": 40.47,
+   "ret_3m": 0.12,
+   "ret_6m": 7.35,
+   "pct_from_high": 23.26,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "112",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "RAJSREESUG",
+   "isin": "INE562B01019",
+   "name": "Rajshree Sugars & Chemicals Ltd",
+   "market_cap": 96.49,
+   "pe": null,
+   "pb": 0.41,
+   "roe": -0.91,
+   "roce": 2.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.28,
+   "sales_cagr": 8.42,
+   "profit_cagr": null,
+   "operating_margin": 2.54,
+   "return_1y": -15.47,
+   "ret_3m": -7.59,
+   "ret_6m": -13.23,
+   "pct_from_high": 30.67,
+   "sector": "Sugar",
+   "market_cap_text": "96",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "VISHWARAJ",
+   "isin": "INE430N01022",
+   "name": "Vishwaraj Sugar Industries Ltd",
+   "market_cap": 94.1,
+   "pe": null,
+   "pb": 0.46,
+   "roe": -19.98,
+   "roce": -5.48,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.79,
+   "sales_cagr": -2.45,
+   "profit_cagr": null,
+   "operating_margin": -5.19,
+   "return_1y": -36.56,
+   "ret_3m": -18.64,
+   "ret_6m": -22.58,
+   "pct_from_high": 39.75,
+   "sector": "Sugar",
+   "market_cap_text": "94",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "507498",
+   "isin": "INE544C01023",
+   "name": "Piccadily Sugar & Allied Ltd",
+   "market_cap": 76.43,
+   "pe": null,
+   "pb": 5.11,
+   "roe": -6.75,
+   "roce": -3.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.9,
+   "sales_cagr": -43.16,
+   "profit_cagr": -18.1,
+   "operating_margin": -38.8,
+   "return_1y": -28.99,
+   "ret_3m": -17.92,
+   "ret_6m": -16.84,
+   "pct_from_high": 28.26,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "76",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "507180",
+   "isin": "INE133B01027",
+   "name": "Kesar Enterprises Ltd",
+   "market_cap": 69.95,
+   "pe": null,
+   "pb": 1.94,
+   "roe": -137.74,
+   "roce": -36.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.21,
+   "sales_cagr": -11.07,
+   "profit_cagr": null,
+   "operating_margin": -12.06,
+   "return_1y": 4.05,
+   "ret_3m": -44.39,
+   "ret_6m": 6.93,
+   "pct_from_high": 48.48,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "70",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "532183",
+   "isin": "INE622E01023",
+   "name": "Gayatri Sugars Ltd",
+   "market_cap": 53.71,
+   "pe": null,
+   "pb": 1.31,
+   "roe": -4.87,
+   "roce": 3.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.52,
+   "sales_cagr": 8.13,
+   "profit_cagr": null,
+   "operating_margin": 3.2,
+   "return_1y": -38.2,
+   "ret_3m": -14.3,
+   "ret_6m": -16.23,
+   "pct_from_high": 39.24,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "54",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "PRUDMOULI",
+   "isin": "INE024D01016",
+   "name": "Prudential Sugar Corporation Ltd",
+   "market_cap": 40.61,
+   "pe": 6.95,
+   "pb": 0.34,
+   "roe": 4.86,
+   "roce": 7.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 74.58,
+   "profit_cagr": 23.3,
+   "operating_margin": 9.72,
+   "return_1y": -46.95,
+   "ret_3m": -23.95,
+   "ret_6m": -18.62,
+   "pct_from_high": 51.14,
+   "sector": "Sugar",
+   "market_cap_text": "41",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "507300",
+   "isin": "INE615A01025",
+   "name": "The Ravalgaon Sugar Farm Ltd",
+   "market_cap": 29.95,
+   "pe": null,
+   "pb": 3.34,
+   "roe": -54.99,
+   "roce": -25.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": -35.91,
+   "profit_cagr": 10.75,
+   "operating_margin": -373.14,
+   "return_1y": -7.65,
+   "ret_3m": -4.45,
+   "ret_6m": -8.8,
+   "pct_from_high": 22.99,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "30",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "SIMBHALS",
+   "isin": "INE748T01016",
+   "name": "Simbhaoli Sugars Ltd",
+   "market_cap": 25.14,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 26.1,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -9.54,
+   "profit_cagr": 54.15,
+   "operating_margin": -7.36,
+   "return_1y": -34.48,
+   "ret_3m": -13.04,
+   "ret_6m": -9.0,
+   "pct_from_high": 51.08,
+   "sector": "Sugar",
+   "market_cap_text": "25",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "537709",
+   "isin": "INE101H01013",
+   "name": "Shree Hanuman Sugar & Industries Ltd",
+   "market_cap": 6.02,
+   "pe": null,
+   "pb": 0.04,
+   "roe": -0.6,
+   "roce": -0.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": 14.87,
+   "profit_cagr": 13.68,
+   "operating_margin": -2214.88,
+   "return_1y": -37.5,
+   "ret_3m": -12.37,
+   "ret_6m": -13.71,
+   "pct_from_high": 41.96,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "6",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "DOLLEX",
+   "isin": "INE0JHH01011",
+   "name": "Dollex Agrotech Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": 7.0,
+   "roce": 5.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.56,
+   "sales_cagr": 26.76,
+   "profit_cagr": 11.34,
+   "operating_margin": 6.09,
+   "return_1y": 24.45,
+   "ret_3m": 23.19,
+   "ret_6m": 62.15,
+   "pct_from_high": -2.83,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": null,
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Sugar",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "BALRAMCHIN",
+   "name": "Balrampur Chini Mills Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1670.8,
+    1454.1,
+    1604.0,
+    1636.8,
+    1876.3
+   ],
+   "operating_profit": [
+    120.4,
+    201.8,
+    284.8,
+    113.9,
+    171.4
+   ],
+   "net_profit": [
+    53.9,
+    113.4,
+    159.6,
+    44.1,
+    102.3
+   ],
+   "other_income": [
+    8.7,
+    9.5,
+    12.2,
+    14.9,
+    33.6
+   ],
+   "total_income": [
+    1679.5,
+    1463.7,
+    1616.2,
+    1651.7,
+    1909.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.3,
+   "revenue_qoq_pct": 14.6,
+   "net_profit_yoy_pct": 89.8,
+   "op_margin_pct": [
+    7.2,
+    13.9,
+    17.8,
+    7.0,
+    9.1
+   ],
+   "revenue_text": [
+    "1,671",
+    "1,454",
+    "1,604",
+    "1,637",
+    "1,876"
+   ],
+   "net_profit_text": [
+    "54",
+    "113",
+    "160",
+    "44",
+    "102"
+   ],
+   "other_income_text": [
+    "9",
+    "10",
+    "12",
+    "15",
+    "34"
+   ],
+   "total_income_text": [
+    "1,680",
+    "1,464",
+    "1,616",
+    "1,652",
+    "1,910"
+   ],
+   "total_income_yoy_pct": 13.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4846,
+    4666,
+    5594,
+    5415,
+    6271
+   ],
+   "net_profit_yearly": [
+    465,
+    284,
+    534,
+    437,
+    378
+   ],
+   "operating_profit_yearly": [
+    700,
+    512,
+    786,
+    704,
+    741
+   ],
+   "op_margin_yearly_pct": [
+    14.4,
+    11.0,
+    14.1,
+    13.0,
+    11.8
+   ],
+   "revenue_cagr_4y_pct": 6.7,
+   "ttm_net_profit": 419.44,
+   "pe_ttm": 32.31
+  },
+  {
+   "symbol": "TRIVENI",
+   "name": "Triveni Engineering & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2014.5,
+    1818.3,
+    1833.7,
+    1950.1,
+    2049.1
+   ],
+   "operating_profit": [
+    66.1,
+    150.8,
+    277.2,
+    53.0,
+    144.7
+   ],
+   "net_profit": [
+    25.9,
+    84.1,
+    167.4,
+    3.6,
+    93.7
+   ],
+   "other_income": [
+    20.6,
+    24.1,
+    8.5,
+    10.4,
+    20.4
+   ],
+   "total_income": [
+    2035.0,
+    1842.4,
+    1842.2,
+    1960.6,
+    2069.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 1.7,
+   "revenue_qoq_pct": 5.1,
+   "net_profit_yoy_pct": 261.6,
+   "op_margin_pct": [
+    3.3,
+    8.3,
+    15.1,
+    2.7,
+    7.1
+   ],
+   "revenue_text": [
+    "2,014",
+    "1,818",
+    "1,834",
+    "1,950",
+    "2,049"
+   ],
+   "net_profit_text": [
+    "26",
+    "84",
+    "167",
+    "4",
+    "94"
+   ],
+   "other_income_text": [
+    "21",
+    "24",
+    "8",
+    "10",
+    "20"
+   ],
+   "total_income_text": [
+    "2,035",
+    "1,842",
+    "1,842",
+    "1,961",
+    "2,069"
+   ],
+   "total_income_yoy_pct": 1.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4694,
+    6310,
+    6151,
+    6808,
+    7621
+   ],
+   "net_profit_yearly": [
+    424,
+    1792,
+    395,
+    238,
+    269
+   ],
+   "operating_profit_yearly": [
+    634,
+    616,
+    626,
+    476,
+    548
+   ],
+   "op_margin_yearly_pct": [
+    13.5,
+    9.8,
+    10.2,
+    7.0,
+    7.2
+   ],
+   "revenue_cagr_4y_pct": 12.9,
+   "ttm_net_profit": 348.87,
+   "pe_ttm": 16.6
+  },
+  {
+   "symbol": "RENUKA",
+   "name": "Shree Renuka Sugars Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2422.8,
+    2273.4,
+    2548.5,
+    2120.2,
+    1905.0
+   ],
+   "operating_profit": [
+    -182.2,
+    248.9,
+    38.7,
+    -76.3,
+    29.6
+   ],
+   "net_profit": [
+    -368.6,
+    -38.3,
+    -122.2,
+    -251.5,
+    -193.3
+   ],
+   "other_income": [
+    37.5,
+    26.8,
+    62.2,
+    11.1,
+    16.3
+   ],
+   "total_income": [
+    2460.3,
+    2300.2,
+    2610.7,
+    2131.3,
+    1921.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -21.4,
+   "revenue_qoq_pct": -10.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -7.5,
+    10.9,
+    1.5,
+    -3.6,
+    1.6
+   ],
+   "revenue_text": [
+    "2,423",
+    "2,273",
+    "2,548",
+    "2,120",
+    "1,905"
+   ],
+   "net_profit_text": [
+    "−369",
+    "−38",
+    "−122",
+    "−252",
+    "−193"
+   ],
+   "other_income_text": [
+    "38",
+    "27",
+    "62",
+    "11",
+    "16"
+   ],
+   "total_income_text": [
+    "2,460",
+    "2,300",
+    "2,611",
+    "2,131",
+    "1,921"
+   ],
+   "total_income_yoy_pct": -21.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6433,
+    9021,
+    11319,
+    10914,
+    9169
+   ],
+   "net_profit_yearly": [
+    -137,
+    -197,
+    -627,
+    -300,
+    -792
+   ],
+   "operating_profit_yearly": [
+    393,
+    564,
+    674,
+    601,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    6.1,
+    6.2,
+    6.0,
+    5.5,
+    0.2
+   ],
+   "revenue_cagr_4y_pct": 9.3,
+   "ttm_net_profit": -605.3,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DALMIASUG",
+   "name": "Dalmia Bharat Sugar & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    990.7,
+    697.8,
+    990.7,
+    848.2,
+    1060.8
+   ],
+   "operating_profit": [
+    170.2,
+    109.4,
+    170.2,
+    43.3,
+    113.7
+   ],
+   "net_profit": [
+    104.5,
+    69.7,
+    104.5,
+    7.7,
+    69.5
+   ],
+   "other_income": [
+    34.3,
+    28.7,
+    34.3,
+    27.5,
+    29.6
+   ],
+   "total_income": [
+    1025.1,
+    726.5,
+    1025.1,
+    875.7,
+    1090.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Mar 2025, Dec 2025, Mar 2026, Jun 2026, Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": 25.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    17.2,
+    15.7,
+    17.2,
+    5.1,
+    10.7
+   ],
+   "revenue_text": [
+    "991",
+    "698",
+    "991",
+    "848",
+    "1,061"
+   ],
+   "net_profit_text": [
+    "104",
+    "70",
+    "104",
+    "8",
+    "69"
+   ],
+   "other_income_text": [
+    "34",
+    "29",
+    "34",
+    "28",
+    "30"
+   ],
+   "total_income_text": [
+    "1,025",
+    "726",
+    "1,025",
+    "876",
+    "1,090"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2899,
+    3618,
+    3618
+   ],
+   "net_profit_yearly": [
+    272,
+    237,
+    237
+   ],
+   "operating_profit_yearly": [
+    412,
+    426,
+    426
+   ],
+   "op_margin_yearly_pct": [
+    14.2,
+    11.8,
+    11.8
+   ],
+   "ttm_net_profit": 251.34,
+   "pe_ttm": 16.7
+  },
+  {
+   "symbol": "BAJAJHIND",
+   "name": "Bajaj Hindusthan Sugar Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1157.2,
+    1380.4,
+    1668.7,
+    1126.0,
+    968.4
+   ],
+   "operating_profit": [
+    -53.9,
+    73.0,
+    373.4,
+    -119.8,
+    -42.5
+   ],
+   "net_profit": [
+    -105.1,
+    14.8,
+    390.7,
+    -184.7,
+    -121.2
+   ],
+   "other_income": [
+    5.1,
+    2.7,
+    11.0,
+    2.3,
+    2.4
+   ],
+   "total_income": [
+    1162.3,
+    1383.1,
+    1679.7,
+    1128.3,
+    970.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -16.3,
+   "revenue_qoq_pct": -14.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -4.7,
+    5.3,
+    22.4,
+    -10.6,
+    -4.4
+   ],
+   "revenue_text": [
+    "1,157",
+    "1,380",
+    "1,669",
+    "1,126",
+    "968"
+   ],
+   "net_profit_text": [
+    "−105",
+    "15",
+    "391",
+    "−185",
+    "−121"
+   ],
+   "other_income_text": [
+    "5",
+    "3",
+    "11",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "1,162",
+    "1,383",
+    "1,680",
+    "1,128",
+    "971"
+   ],
+   "total_income_yoy_pct": -16.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5576,
+    6338,
+    6104,
+    5575,
+    5455
+   ],
+   "net_profit_yearly": [
+    -268,
+    -135,
+    -86,
+    -24,
+    127
+   ],
+   "operating_profit_yearly": [
+    171,
+    263,
+    247,
+    290,
+    366
+   ],
+   "op_margin_yearly_pct": [
+    3.1,
+    4.1,
+    4.1,
+    5.2,
+    6.7
+   ],
+   "revenue_cagr_4y_pct": -0.5,
+   "ttm_net_profit": 99.58,
+   "pe_ttm": 39.52
+  },
+  {
+   "symbol": "BANARISUG",
+   "name": "Bannari Amman Sugars Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    571.6,
+    644.1,
+    282.3,
+    172.4,
+    340.2
+   ],
+   "operating_profit": [
+    74.9,
+    82.7,
+    3.7,
+    -5.2,
+    45.4
+   ],
+   "net_profit": [
+    42.7,
+    48.4,
+    41.6,
+    -10.9,
+    30.9
+   ],
+   "other_income": [
+    6.7,
+    5.4,
+    27.0,
+    6.0,
+    12.5
+   ],
+   "total_income": [
+    578.4,
+    649.5,
+    309.3,
+    178.4,
+    352.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -40.5,
+   "revenue_qoq_pct": 97.3,
+   "net_profit_yoy_pct": -27.5,
+   "op_margin_pct": [
+    13.1,
+    12.8,
+    1.3,
+    -3.0,
+    13.3
+   ],
+   "revenue_text": [
+    "572",
+    "644",
+    "282",
+    "172",
+    "340"
+   ],
+   "net_profit_text": [
+    "43",
+    "48",
+    "42",
+    "−11",
+    "31"
+   ],
+   "other_income_text": [
+    "7",
+    "5",
+    "27",
+    "6",
+    "12"
+   ],
+   "total_income_text": [
+    "578",
+    "649",
+    "309",
+    "178",
+    "353"
+   ],
+   "total_income_yoy_pct": -39.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1998,
+    2526,
+    2220,
+    1793,
+    1917
+   ],
+   "net_profit_yearly": [
+    80,
+    143,
+    152,
+    105,
+    148
+   ],
+   "operating_profit_yearly": [
+    215,
+    304,
+    306,
+    210,
+    198
+   ],
+   "op_margin_yearly_pct": [
+    10.8,
+    12.0,
+    13.8,
+    11.7,
+    10.3
+   ],
+   "revenue_cagr_4y_pct": -1.0,
+   "ttm_net_profit": 110.0,
+   "pe_ttm": 35.69
+  },
+  {
+   "symbol": "AVADHSUGAR",
+   "name": "Avadh Sugar & Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    668.1,
+    638.1,
+    670.6,
+    779.2,
+    651.6
+   ],
+   "operating_profit": [
+    17.9,
+    55.4,
+    119.6,
+    36.5,
+    38.2
+   ],
+   "net_profit": [
+    -6.6,
+    16.7,
+    55.6,
+    0.2,
+    10.0
+   ],
+   "other_income": [
+    2.0,
+    1.0,
+    1.7,
+    1.8,
+    3.4
+   ],
+   "total_income": [
+    670.2,
+    639.2,
+    672.3,
+    781.0,
+    654.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.5,
+   "revenue_qoq_pct": -16.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    2.7,
+    8.7,
+    17.8,
+    4.7,
+    5.9
+   ],
+   "revenue_text": [
+    "668",
+    "638",
+    "671",
+    "779",
+    "652"
+   ],
+   "net_profit_text": [
+    "−7",
+    "17",
+    "56",
+    "0",
+    "10"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "2",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "670",
+    "639",
+    "672",
+    "781",
+    "655"
+   ],
+   "total_income_yoy_pct": -2.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2744,
+    2798,
+    2694,
+    2636,
+    2694
+   ],
+   "net_profit_yearly": [
+    124,
+    100,
+    128,
+    88,
+    57
+   ],
+   "operating_profit_yearly": [
+    303,
+    255,
+    330,
+    276,
+    221
+   ],
+   "op_margin_yearly_pct": [
+    11.0,
+    9.1,
+    12.3,
+    10.5,
+    8.2
+   ],
+   "revenue_cagr_4y_pct": -0.5,
+   "ttm_net_profit": 82.58,
+   "pe_ttm": 20.17
+  },
+  {
+   "symbol": "UTTAMSUGAR",
+   "name": "Uttam Sugar Mills Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    581.5,
+    521.2,
+    470.1,
+    606.4,
+    494.0
+   ],
+   "operating_profit": [
+    22.9,
+    57.4,
+    98.4,
+    26.2,
+    22.6
+   ],
+   "net_profit": [
+    1.0,
+    30.0,
+    54.8,
+    1.2,
+    4.5
+   ],
+   "other_income": [
+    3.3,
+    2.0,
+    1.8,
+    1.3,
+    1.6
+   ],
+   "total_income": [
+    584.8,
+    523.3,
+    471.9,
+    607.6,
+    495.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -15.1,
+   "revenue_qoq_pct": -18.5,
+   "net_profit_yoy_pct": 352.5,
+   "op_margin_pct": [
+    3.9,
+    11.0,
+    20.9,
+    4.3,
+    4.6
+   ],
+   "revenue_text": [
+    "582",
+    "521",
+    "470",
+    "606",
+    "494"
+   ],
+   "net_profit_text": [
+    "1",
+    "30",
+    "55",
+    "1",
+    "4"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "2",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "585",
+    "523",
+    "472",
+    "608",
+    "496"
+   ],
+   "total_income_yoy_pct": -15.3,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2056,
+    1846,
+    2202
+   ],
+   "net_profit_yearly": [
+    132,
+    88,
+    100
+   ],
+   "operating_profit_yearly": [
+    null,
+    213,
+    229
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    11.5,
+    10.4
+   ],
+   "ttm_net_profit": 90.45,
+   "pe_ttm": 15.69
+  },
+  {
+   "symbol": "DHAMPURSUG",
+   "name": "Dhampur Sugar Mills Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    712.1,
+    667.4,
+    687.4,
+    786.2,
+    694.4
+   ],
+   "operating_profit": [
+    9.5,
+    55.9,
+    85.0,
+    31.3,
+    41.1
+   ],
+   "net_profit": [
+    -7.9,
+    26.5,
+    45.6,
+    6.0,
+    12.6
+   ],
+   "other_income": [
+    1.9,
+    6.1,
+    7.4,
+    5.8,
+    5.7
+   ],
+   "total_income": [
+    714.0,
+    673.6,
+    694.7,
+    792.0,
+    700.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.5,
+   "revenue_qoq_pct": -11.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    1.3,
+    8.4,
+    12.4,
+    4.0,
+    5.9
+   ],
+   "revenue_text": [
+    "712",
+    "667",
+    "687",
+    "786",
+    "694"
+   ],
+   "net_profit_text": [
+    "−8",
+    "26",
+    "46",
+    "6",
+    "13"
+   ],
+   "other_income_text": [
+    "2",
+    "6",
+    "7",
+    "6",
+    "6"
+   ],
+   "total_income_text": [
+    "714",
+    "674",
+    "695",
+    "792",
+    "700"
+   ],
+   "total_income_yoy_pct": -1.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2163,
+    2874,
+    2647,
+    2656,
+    2808
+   ],
+   "net_profit_yearly": [
+    144,
+    158,
+    134,
+    52,
+    65
+   ],
+   "operating_profit_yearly": [
+    291,
+    303,
+    266,
+    170,
+    173
+   ],
+   "op_margin_yearly_pct": [
+    13.5,
+    10.6,
+    10.1,
+    6.4,
+    6.2
+   ],
+   "revenue_cagr_4y_pct": 6.7,
+   "ttm_net_profit": 90.73,
+   "pe_ttm": 12.48
+  },
+  {
+   "symbol": "DBOL",
+   "name": "Dhampur Bio Organics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    824.9,
+    751.3,
+    773.6,
+    918.6,
+    1026.3
+   ],
+   "operating_profit": [
+    -8.1,
+    42.6,
+    94.9,
+    8.9,
+    60.9
+   ],
+   "net_profit": [
+    -16.0,
+    16.9,
+    46.3,
+    36.8,
+    29.1
+   ],
+   "other_income": [
+    13.5,
+    8.9,
+    7.8,
+    1.2,
+    2.6
+   ],
+   "total_income": [
+    838.4,
+    760.2,
+    781.4,
+    919.8,
+    1028.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.4,
+   "revenue_qoq_pct": 11.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1.0,
+    5.7,
+    12.3,
+    1.0,
+    5.9
+   ],
+   "revenue_text": [
+    "825",
+    "751",
+    "774",
+    "919",
+    "1,026"
+   ],
+   "net_profit_text": [
+    "−16",
+    "17",
+    "46",
+    "37",
+    "29"
+   ],
+   "other_income_text": [
+    "13",
+    "9",
+    "8",
+    "1",
+    "3"
+   ],
+   "total_income_text": [
+    "838",
+    "760",
+    "781",
+    "920",
+    "1,029"
+   ],
+   "total_income_yoy_pct": 22.7,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2654,
+    2394,
+    2693,
+    3133
+   ],
+   "net_profit_yearly": [
+    111,
+    46,
+    45,
+    25
+   ],
+   "operating_profit_yearly": [
+    205,
+    136,
+    135,
+    131
+   ],
+   "op_margin_yearly_pct": [
+    7.7,
+    5.7,
+    5.0,
+    4.2
+   ],
+   "ttm_net_profit": 78.55,
+   "pe_ttm": 13.18
+  },
+  {
+   "symbol": "MVKAGRO",
+   "name": "MVK Agro Food Product Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    19.8,
+    112.0,
+    133.9,
+    65.5,
+    61.5
+   ],
+   "operating_profit": [
+    5.2,
+    14.2,
+    29.1,
+    7.1,
+    11.3
+   ],
+   "net_profit": [
+    1.0,
+    10.2,
+    30.6,
+    6.4,
+    8.3
+   ],
+   "other_income": [
+    0.3,
+    4.0,
+    12.9,
+    4.9,
+    4.8
+   ],
+   "total_income": [
+    20.0,
+    116.0,
+    146.8,
+    70.5,
+    66.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 211.0,
+   "revenue_qoq_pct": -6.2,
+   "net_profit_yoy_pct": 740.4,
+   "op_margin_pct": [
+    26.5,
+    12.7,
+    21.7,
+    10.8,
+    18.4
+   ],
+   "revenue_text": [
+    "20",
+    "112",
+    "134",
+    "66",
+    "61"
+   ],
+   "net_profit_text": [
+    "1",
+    "10",
+    "31",
+    "6",
+    "8"
+   ],
+   "other_income_text": [
+    "0",
+    "4",
+    "13",
+    "5",
+    "5"
+   ],
+   "total_income_text": [
+    "20",
+    "116",
+    "147",
+    "70",
+    "66"
+   ],
+   "total_income_yoy_pct": 230.8,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    150,
+    320
+   ],
+   "net_profit_yearly": [
+    9,
+    47
+   ],
+   "operating_profit_yearly": [
+    18,
+    57
+   ],
+   "op_margin_yearly_pct": [
+    12.0,
+    17.8
+   ],
+   "ttm_net_profit": 55.49,
+   "pe_ttm": 15.56
+  },
+  {
+   "symbol": "DWARKESH",
+   "name": "Dwarikesh Sugar Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    245.9,
+    325.1,
+    425.4,
+    358.1,
+    256.6
+   ],
+   "operating_profit": [
+    -41.2,
+    37.6,
+    86.6,
+    -25.7,
+    -14.6
+   ],
+   "net_profit": [
+    -32.6,
+    15.4,
+    57.4,
+    -25.7,
+    -13.1
+   ],
+   "other_income": [
+    2.3,
+    3.0,
+    1.3,
+    1.9,
+    5.5
+   ],
+   "total_income": [
+    248.2,
+    328.2,
+    426.7,
+    360.1,
+    262.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.3,
+   "revenue_qoq_pct": -28.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -16.8,
+    11.6,
+    20.3,
+    -7.2,
+    -5.7
+   ],
+   "revenue_text": [
+    "246",
+    "325",
+    "425",
+    "358",
+    "257"
+   ],
+   "net_profit_text": [
+    "−33",
+    "15",
+    "57",
+    "−26",
+    "−13"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "1",
+    "2",
+    "6"
+   ],
+   "total_income_text": [
+    "248",
+    "328",
+    "427",
+    "360",
+    "262"
+   ],
+   "total_income_yoy_pct": 5.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1974,
+    2103,
+    1710,
+    1359,
+    1402
+   ],
+   "net_profit_yearly": [
+    155,
+    105,
+    84,
+    23,
+    31
+   ],
+   "operating_profit_yearly": [
+    291,
+    215,
+    205,
+    113,
+    87
+   ],
+   "op_margin_yearly_pct": [
+    14.7,
+    10.2,
+    12.0,
+    8.4,
+    6.2
+   ],
+   "revenue_cagr_4y_pct": -8.2,
+   "ttm_net_profit": 34.0,
+   "pe_ttm": 24.77
+  },
+  {
+   "symbol": "MAGADSUGAR",
+   "name": "Magadh Sugar & Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    324.4,
+    296.4,
+    290.7,
+    310.5,
+    289.7
+   ],
+   "operating_profit": [
+    1.8,
+    48.3,
+    78.0,
+    0.7,
+    14.5
+   ],
+   "net_profit": [
+    -10.3,
+    25.1,
+    48.5,
+    -12.2,
+    0.7
+   ],
+   "other_income": [
+    0.4,
+    0.9,
+    2.1,
+    0.7,
+    0.6
+   ],
+   "total_income": [
+    324.9,
+    297.3,
+    292.7,
+    311.3,
+    290.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -10.7,
+   "revenue_qoq_pct": -6.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    0.6,
+    16.3,
+    26.8,
+    0.2,
+    5.0
+   ],
+   "revenue_text": [
+    "324",
+    "296",
+    "291",
+    "311",
+    "290"
+   ],
+   "net_profit_text": [
+    "−10",
+    "25",
+    "49",
+    "−12",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "2",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "325",
+    "297",
+    "293",
+    "311",
+    "290"
+   ],
+   "total_income_yoy_pct": -10.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    995,
+    953,
+    1097,
+    1322,
+    1245
+   ],
+   "net_profit_yearly": [
+    46,
+    50,
+    116,
+    109,
+    64
+   ],
+   "operating_profit_yearly": [
+    124,
+    131,
+    213,
+    211,
+    147
+   ],
+   "op_margin_yearly_pct": [
+    12.5,
+    13.7,
+    19.4,
+    15.9,
+    11.8
+   ],
+   "revenue_cagr_4y_pct": 5.8,
+   "ttm_net_profit": 62.12,
+   "pe_ttm": 12.53
+  },
+  {
+   "symbol": "ZUARIIND",
+   "name": "Zuari Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MAWANASUG",
+   "name": "Mawana Sugars Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    400.5,
+    429.0,
+    367.0,
+    374.4,
+    415.7
+   ],
+   "operating_profit": [
+    -0.6,
+    -10.1,
+    27.8,
+    87.7,
+    -16.6
+   ],
+   "net_profit": [
+    -13.5,
+    -16.1,
+    3.9,
+    62.8,
+    -23.1
+   ],
+   "other_income": [
+    0.7,
+    0.4,
+    1.1,
+    1.5,
+    0.7
+   ],
+   "total_income": [
+    401.3,
+    429.3,
+    368.1,
+    375.9,
+    416.3
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 3.8,
+   "revenue_qoq_pct": 11.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.1,
+    -2.4,
+    7.6,
+    23.4,
+    -4.0
+   ],
+   "revenue_text": [
+    "401",
+    "429",
+    "367",
+    "374",
+    "416"
+   ],
+   "net_profit_text": [
+    "−14",
+    "−16",
+    "4",
+    "63",
+    "−23"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "1",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "401",
+    "429",
+    "368",
+    "376",
+    "416"
+   ],
+   "total_income_yoy_pct": 3.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1478,
+    1482,
+    1355,
+    1446,
+    1571
+   ],
+   "net_profit_yearly": [
+    26,
+    13,
+    38,
+    109,
+    37
+   ],
+   "operating_profit_yearly": [
+    106,
+    77,
+    91,
+    122,
+    105
+   ],
+   "op_margin_yearly_pct": [
+    7.2,
+    5.2,
+    6.7,
+    8.4,
+    6.7
+   ],
+   "revenue_cagr_4y_pct": 1.5,
+   "ttm_net_profit": 27.54,
+   "pe_ttm": 23.41
+  },
+  {
+   "symbol": "DCMSRIND",
+   "name": "DCM Shriram Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    526.9,
+    257.6,
+    273.5,
+    293.6,
+    311.1
+   ],
+   "operating_profit": [
+    15.7,
+    25.1,
+    33.0,
+    7.2,
+    25.2
+   ],
+   "net_profit": [
+    3.1,
+    11.5,
+    15.9,
+    1.6,
+    13.0
+   ],
+   "other_income": [
+    5.0,
+    0.8,
+    2.4,
+    6.2,
+    0.6
+   ],
+   "total_income": [
+    531.8,
+    258.5,
+    275.9,
+    299.8,
+    311.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -41.0,
+   "revenue_qoq_pct": 5.9,
+   "net_profit_yoy_pct": 325.5,
+   "op_margin_pct": [
+    3.0,
+    9.7,
+    12.1,
+    2.4,
+    8.1
+   ],
+   "revenue_text": [
+    "527",
+    "258",
+    "274",
+    "294",
+    "311"
+   ],
+   "net_profit_text": [
+    "3",
+    "12",
+    "16",
+    "2",
+    "13"
+   ],
+   "other_income_text": [
+    "5",
+    "1",
+    "2",
+    "6",
+    "1"
+   ],
+   "total_income_text": [
+    "532",
+    "258",
+    "276",
+    "300",
+    "312"
+   ],
+   "total_income_yoy_pct": -41.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2123,
+    2351,
+    2083,
+    2052,
+    1160
+   ],
+   "net_profit_yearly": [
+    66,
+    60,
+    115,
+    100,
+    42
+   ],
+   "operating_profit_yearly": [
+    142,
+    143,
+    225,
+    199,
+    100
+   ],
+   "op_margin_yearly_pct": [
+    6.7,
+    6.1,
+    10.8,
+    9.7,
+    8.6
+   ],
+   "revenue_cagr_4y_pct": -14.0,
+   "ttm_net_profit": 42.02,
+   "pe_ttm": 14.18
+  },
+  {
+   "symbol": "CKKRETAIL",
+   "name": "C K K Retail Mart Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "UGARSUGAR",
+   "name": "The Ugar Sugar Works Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KMSUGAR",
+   "name": "KMSugar Mills Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KCPSUGIND",
+   "name": "KCP Sugar & Industries Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    67.2,
+    64.6,
+    68.8,
+    78.0,
+    78.3
+   ],
+   "operating_profit": [
+    2.9,
+    3.1,
+    -4.8,
+    2.6,
+    9.1
+   ],
+   "net_profit": [
+    0.4,
+    6.8,
+    -15.2,
+    46.2,
+    39.3
+   ],
+   "other_income": [
+    1.2,
+    8.6,
+    -8.9,
+    55.5,
+    40.0
+   ],
+   "total_income": [
+    68.4,
+    73.1,
+    59.9,
+    133.6,
+    118.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.6,
+   "revenue_qoq_pct": 0.4,
+   "net_profit_yoy_pct": 9261.9,
+   "op_margin_pct": [
+    4.3,
+    4.7,
+    -7.0,
+    3.3,
+    11.7
+   ],
+   "revenue_text": [
+    "67",
+    "65",
+    "69",
+    "78",
+    "78"
+   ],
+   "net_profit_text": [
+    "0",
+    "7",
+    "−15",
+    "46",
+    "39"
+   ],
+   "other_income_text": [
+    "1",
+    "9",
+    "−9",
+    "56",
+    "40"
+   ],
+   "total_income_text": [
+    "68",
+    "73",
+    "60",
+    "134",
+    "118"
+   ],
+   "total_income_yoy_pct": 73.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    319,
+    289,
+    346,
+    310,
+    260
+   ],
+   "net_profit_yearly": [
+    4,
+    57,
+    66,
+    14,
+    11
+   ],
+   "operating_profit_yearly": [
+    14,
+    4,
+    19,
+    12,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    4.4,
+    1.4,
+    5.6,
+    3.8,
+    0.3
+   ],
+   "revenue_cagr_4y_pct": -5.0,
+   "ttm_net_profit": 77.12,
+   "pe_ttm": 3.7
+  },
+  {
+   "symbol": "PONNIERODE",
+   "name": "Ponni Sugars (Erode) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    113.7,
+    151.3,
+    89.5,
+    91.9,
+    159.6
+   ],
+   "operating_profit": [
+    17.3,
+    9.3,
+    17.9,
+    -1.8,
+    33.5
+   ],
+   "net_profit": [
+    14.6,
+    9.5,
+    26.7,
+    -1.2,
+    21.7
+   ],
+   "other_income": [
+    1.0,
+    3.7,
+    6.5,
+    3.1,
+    2.0
+   ],
+   "total_income": [
+    114.7,
+    155.0,
+    96.0,
+    95.0,
+    161.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 40.3,
+   "revenue_qoq_pct": 73.7,
+   "net_profit_yoy_pct": 49.0,
+   "op_margin_pct": [
+    15.2,
+    6.2,
+    20.0,
+    -1.9,
+    21.0
+   ],
+   "revenue_text": [
+    "114",
+    "151",
+    "90",
+    "92",
+    "160"
+   ],
+   "net_profit_text": [
+    "15",
+    "9",
+    "27",
+    "−1",
+    "22"
+   ],
+   "other_income_text": [
+    "1",
+    "4",
+    "6",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "115",
+    "155",
+    "96",
+    "95",
+    "162"
+   ],
+   "total_income_yoy_pct": 40.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    288,
+    435,
+    421,
+    359,
+    415
+   ],
+   "net_profit_yearly": [
+    29,
+    38,
+    47,
+    19,
+    48
+   ],
+   "operating_profit_yearly": [
+    36,
+    40,
+    43,
+    26,
+    36
+   ],
+   "op_margin_yearly_pct": [
+    12.3,
+    9.3,
+    10.2,
+    7.3,
+    8.6
+   ],
+   "revenue_cagr_4y_pct": 9.5,
+   "ttm_net_profit": 56.61,
+   "pe_ttm": 4.93
+  },
+  {
+   "symbol": "SAKHTISUG",
+   "name": "Sakthi Sugars Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    168.3,
+    126.3,
+    301.9,
+    376.9,
+    363.5
+   ],
+   "operating_profit": [
+    -0.3,
+    -10.7,
+    69.7,
+    26.7,
+    68.4
+   ],
+   "net_profit": [
+    -23.1,
+    -34.2,
+    86.5,
+    -1.8,
+    31.2
+   ],
+   "other_income": [
+    1.4,
+    1.1,
+    80.3,
+    4.5,
+    2.3
+   ],
+   "total_income": [
+    169.6,
+    127.5,
+    382.2,
+    381.4,
+    365.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 116.0,
+   "revenue_qoq_pct": -3.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.2,
+    -8.4,
+    23.1,
+    7.1,
+    18.8
+   ],
+   "revenue_text": [
+    "168",
+    "126",
+    "302",
+    "377",
+    "364"
+   ],
+   "net_profit_text": [
+    "−23",
+    "−34",
+    "86",
+    "−2",
+    "31"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "80",
+    "4",
+    "2"
+   ],
+   "total_income_text": [
+    "170",
+    "128",
+    "382",
+    "381",
+    "366"
+   ],
+   "total_income_yoy_pct": 115.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    788,
+    1054,
+    1069,
+    929,
+    899
+   ],
+   "net_profit_yearly": [
+    -150,
+    418,
+    129,
+    80,
+    28
+   ],
+   "operating_profit_yearly": [
+    53,
+    90,
+    74,
+    86,
+    88
+   ],
+   "op_margin_yearly_pct": [
+    6.7,
+    8.6,
+    6.9,
+    9.3,
+    9.8
+   ],
+   "revenue_cagr_4y_pct": 3.3,
+   "ttm_net_profit": 81.72,
+   "pe_ttm": 2.93
+  },
+  {
+   "symbol": "532102",
+   "name": "Sbec Sugar Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KOTARISUG",
+   "name": "Kothari Sugars & Chemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    68.0,
+    70.1,
+    42.0,
+    83.4,
+    89.0
+   ],
+   "operating_profit": [
+    -8.0,
+    -6.0,
+    -2.9,
+    -6.2,
+    4.2
+   ],
+   "net_profit": [
+    -7.2,
+    12.0,
+    0.6,
+    0.1,
+    1.0
+   ],
+   "other_income": [
+    2.2,
+    2.6,
+    1.8,
+    3.7,
+    2.3
+   ],
+   "total_income": [
+    70.3,
+    72.7,
+    43.7,
+    87.1,
+    91.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 30.7,
+   "revenue_qoq_pct": 6.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -11.7,
+    -8.6,
+    -6.9,
+    -7.5,
+    4.7
+   ],
+   "revenue_text": [
+    "68",
+    "70",
+    "42",
+    "83",
+    "89"
+   ],
+   "net_profit_text": [
+    "−7",
+    "12",
+    "1",
+    "0",
+    "1"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "2",
+    "4",
+    "2"
+   ],
+   "total_income_text": [
+    "70",
+    "73",
+    "44",
+    "87",
+    "91"
+   ],
+   "total_income_yoy_pct": 29.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    423,
+    610,
+    503,
+    310,
+    247
+   ],
+   "net_profit_yearly": [
+    34,
+    42,
+    29,
+    10,
+    7
+   ],
+   "operating_profit_yearly": [
+    50,
+    61,
+    44,
+    12,
+    -16
+   ],
+   "op_margin_yearly_pct": [
+    11.7,
+    9.9,
+    8.8,
+    4.0,
+    -6.4
+   ],
+   "revenue_cagr_4y_pct": -12.6,
+   "ttm_net_profit": 13.69,
+   "pe_ttm": 12.58
+  },
+  {
+   "symbol": "541347",
+   "name": "Parvati Sweetners & Power Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.2,
+    0.1,
+    15.1,
+    35.7,
+    13.7
+   ],
+   "operating_profit": [
+    -1.8,
+    -2.5,
+    -1.2,
+    1.5,
+    -0.4
+   ],
+   "net_profit": [
+    -3.3,
+    -3.7,
+    -2.5,
+    0.3,
+    -2.0
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    0.2,
+    0.1,
+    15.2,
+    35.8,
+    13.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8481.2,
+   "revenue_qoq_pct": -61.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1137.5,
+    -4200.0,
+    -7.9,
+    4.3,
+    -3.2
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "15",
+    "36",
+    "14"
+   ],
+   "net_profit_text": [
+    "−3",
+    "−4",
+    "−2",
+    "0",
+    "−2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "15",
+    "36",
+    "14"
+   ],
+   "total_income_yoy_pct": 5654.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    71,
+    89,
+    81,
+    54,
+    18
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    1,
+    -13
+   ],
+   "operating_profit_yearly": [
+    9,
+    9,
+    11,
+    7,
+    -8
+   ],
+   "op_margin_yearly_pct": [
+    12.3,
+    10.6,
+    13.6,
+    13.3,
+    -42.9
+   ],
+   "revenue_cagr_4y_pct": -29.1,
+   "ttm_net_profit": -7.92,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "39 listed sugar companies, worth ₹44,854 Cr together. The government sets what mills pay for cane (₹365 a quintal this season, up 2.81%), and the stocks have had a strong year: the median one rose 40%.",
+     "text": "Companies 39 12 with full data Total market value ₹44,854 Cr Largest 5 hold 74% · 11 Dec 2026 Net profit, Jul–Sep 2026 +35.1% 6 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 17.5× Companies with a profit Median 1-year move +40.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "A new cane price took effect on 1 Oct, the off-season Jul–Sep quarter showed higher margins, and the stocks are losing steam after a strong year.",
+     "text": "9 Dec Sector Pulse i reads Losing steam for the group. 1 Oct The 2026-27 Sugar season i began, with an FRP i of ₹365 a quintal at a 10.25% recovery rate i (₹355 last season). PIB 26 Aug A government note put 2025-26 cane output at 500 million tonnes and exports at 8 lakh tonnes. PIB 5 May The Cabinet approved the 2026-27 cane price; mills with recovery below 9.5% pay ₹338.30 a quintal with no further deduction."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Mills buy cane from farmers at a government-set price, crush it in winter, and sell sugar through the year; most also turn by-products into ethanol and power.",
+     "text": "A sugar mill crushes cane for about six months, from November to April, and stores the sugar to sell over the year. The Sugar season i runs October to September, so July–September results show sales from stock, not crushing. Most listed mills are integrated i : molasses and cane juice go to distilleries that make ethanol for Ethanol blending i , and bagasse fuels power plants. Who does what Company What it does Balrampur Chini Mills Sugar, ethanol and power in Uttar Pradesh; building a bioplastics (PLA) plant Triveni Engineering & Industries Sugar and ethanol in UP, plus gears and water-treatment engineering Dalmia Bharat Sugar & Industries Sugar and ethanol in UP and Maharashtra Bajaj Hindusthan Sugar One of the largest cane crushers, in UP; heavily indebted for years Shree Renuka Sugars Sugar refining and ethanol; controlled by Wilmar Bannari Amman Sugars Sugar, power and granite in Tamil Nadu and Karnataka Avadh Sugar & Energy Sugar and ethanol in UP Uttam Sugar Mills Sugar and ethanol in UP and Uttarakhand Dhampur Sugar Mills Sugar and ethanol in UP Dhampur Bio Organics Sugar, ethanol and spirits in UP (Dhampur Bio Organics) Dwarikesh Sugar Industries Sugar and ethanol in UP"
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "A mill earns the gap between sugar and ethanol prices and the cane price it must pay; the government sets the cane price, the minimum sugar price, export quotas and ethanol prices.",
+     "text": "Cane cost. The FRP i is the floor; some states (notably Uttar Pradesh) set a higher state price. Cane is by far a mill's largest cost. Sugar price. Domestic prices depend on output, the government's monthly sale quotas and export permission. Higher recovery i means more sugar per tonne of cane. Ethanol. Oil companies buy ethanol at government-set prices. Distilleries smooth profits across the season. Power and by-products. Bagasse-fired power is sold to the grid or used in the mill. Working capital. Mills hold months of sugar stock, often on bank loans, so interest rates matter."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "The cane price is ₹365 a quintal for 2026-27, 2.81% higher than last season; 2025-26 cane output was 500 million tonnes and exports were 8 lakh tonnes.",
+     "text": "Indicator Latest Period What it means here Doc Cane FRP i ₹365/qtl 2026-27 season Floor cane cost; +2.81% on 2025-26. Monsoon and farm output Cane production 500 Mt 2025-26 Third advance estimate; sets how much sugar mills can make. Monsoon and farm output Sugar exports 8 lakh t 2025-26 Allowed only within government quotas. Trade CPI inflation 6.09% Oct 2026 Sugar is part of food inflation, which the government watches when allowing exports. CPI Sources: Cabinet decision, 5 May 2026; PIB note on the sugar industry , 26 Aug 2026; MoSPI."
+    },
+    {
+     "key": "read",
+     "title": "How to read a sugar company",
+     "lead": "Read the whole season, not one quarter: crushing volume, recovery, distillery volume and debt. Jul–Sep profits say little because mills are not crushing.",
+     "text": "Check What it tells you Cane crushed and recovery How much sugar the season will yield Distillery volume How much of profit comes from ethanol, which is steadier Sugar stock and debt Working capital tied up; interest cost Cane dues paid Whether the mill pays farmers on time (a sign of financial strain if not) State Uttar Pradesh mills pay a state price above the FRP Median P/E here is 17.5× and median P/B 1.70×; valuations swing with the sugar cycle."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "9 of 12 stocks are above their 50-day average and 4 trade within 10% of their 52-week high; the median stock is 13.4% below its high and moved +5.0% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 9 of 12 11 Dec 2026 Within 10% of 52-week high 4 of 12 11 Dec 2026 Median from 52-week high −13.4% Latest price Median 3-month move +5.0% Weekly closes Value-weighted 3 months +1.7% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Whether higher cane costs this season can be passed on: the cane price is up 2.81%, while sugar sale quotas, exports and ethanol prices are set by the government.",
+     "text": "Helping mills Squeezing mills Operating margin in Jul–Sep was higher than a year earlier Cane price up 2.81% from 1 Oct Ethanol demand from blending gives a second market Sugar prices and exports depend on government decisions Cane output was large in 2025-26 (500 Mt) A big crop can push sugar prices down What would answer it: the government's monthly sugar sale quotas, any export decision for 2026-27, and Oct–Dec results by 14 Feb 2027, the first quarter of the new crushing season."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 12 companies that reported, revenue fell 4.2% and net profit rose 35.1%. Profit grew at 4 of 12; the median company's sales grew -0.4%.",
+     "text": "Companies reported 12 of 12 Jul–Sep 2026 Revenue −4.2% ₹11,384 Cr combined Operating profit +42.4% Margin 9.1% (was 7.2%) Net profit +35.1% ₹309 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Balrampur Chini Mills ₹1,876 Cr +12.3% +42.4% 9.1% ₹102 Cr +89.8% Triveni Engineering & Industries ₹2,049 Cr +1.7% – 7.1% ₹94 Cr +261.6% Dalmia Bharat Sugar & Industries ₹1,061 Cr +7.1% – 10.7% ₹69 Cr −33.5% Bajaj Hindusthan Sugar ₹968 Cr −16.3% – -4.4% ₹−121 Cr Loss Shree Renuka Sugars ₹1,905 Cr −21.4% – 1.6% ₹−193 Cr Loss Bannari Amman Sugars ₹340 Cr −40.5% – 13.3% ₹31 Cr −27.5% Avadh Sugar & Energy ₹652 Cr −2.5% – 5.9% ₹10 Cr From a loss Uttam Sugar Mills ₹494 Cr −15.1% – 4.6% ₹4 Cr +352.5% Dhampur Sugar Mills ₹694 Cr −2.5% – 5.9% ₹13 Cr From a loss Dhampur Bio Organics ₹1,026 Cr +24.4% – 5.9% ₹29 Cr From a loss MVK Agro Food Product ₹61 Cr +211.0% – 18.4% ₹8 Cr +740.4% Dwarikesh Sugar Industries ₹257 Cr +4.3% – -5.7% ₹−13 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 12 companies of the 39 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Balrampur Chini Mills is the largest at ₹14,661 Cr, 33% of the group's value; the top five hold 74%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Balrampur Chini Mills Sugar, ethanol and power in Uttar Pradesh 14,661 34.3× 8.8% +12.3% +56.1% Triveni Engineering & Industries Sugar and ethanol in UP, plus gears and water-treatment engi 5,851 16.7× 11.2% +1.7% +24.4% Dalmia Bharat Sugar & Industries Sugar and ethanol in UP and Maharashtra 4,375 17.5× 7.7% +7.1% +82.9% Bajaj Hindusthan Sugar One of the largest cane crushers, in UP 4,241 36.9× 2.8% −16.3% −9.9% Shree Renuka Sugars Sugar refining and ethanol 4,210 – – −21.4% −26.6% Bannari Amman Sugars Sugar, power and granite in Tamil Nadu and Karnataka 3,898 35.4× 5.7% −40.5% −13.7% Avadh Sugar & Energy Sugar and ethanol in UP 1,914 23.1× 7.4% −2.5% +159.5% Uttam Sugar Mills Sugar and ethanol in UP and Uttarakhand 1,517 17.2× 10.3% −15.1% +69.4% Dhampur Sugar Mills Sugar and ethanol in UP 1,257 13.7× 7.5% −2.5% +66.8% Dhampur Bio Organics Sugar, ethanol and spirits in UP (Dhampur Bio Organics) 1,042 8.0× 12.0% +24.4% +100.2% MVK Agro Food Product MVKAGRO 956 17.3× 11.9% +211.0% −75.2% Dwarikesh Sugar Industries Sugar and ethanol in UP 933 27.4× 4.3% +4.3% +24.1% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 12 companies of the 39 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 4.6% (−0.62 pts in a year) and domestic institutions 16.4% (+4.55 pts); promoters hold 51.3%.",
+     "text": "Foreign institutions 4.6% −0.62 pts in a year Domestic institutions 16.4% +4.55 pts in a year Promoters 51.3% −1.15 pts in a year Over the year, foreign investors added most at Triveni Engineering & Industries (+1.79 pts); cut most at Balrampur Chini Mills (−2.25 pts); domestic institutions added most at Bajaj Hindusthan Sugar (+42.75 pts). Company Promoter Change Foreign Change Domestic Change Balrampur Chini Mills 42.79% −0.07 pts 8.96% −2.25 pts 30.93% +3.33 pts Triveni Engineering & Industries 60.58% −0.40 pts 7.50% +1.79 pts 6.18% −2.18 pts Dalmia Bharat Sugar & Industries 74.91% 0.00 pts 0.89% −0.08 pts 0.33% +0.27 pts Bajaj Hindusthan Sugar 13.33% −11.62 pts 1.11% −0.78 pts 50.59% +42.75 pts Shree Renuka Sugars 62.48% 0.00 pts 2.58% −0.91 pts 6.82% −3.30 pts Bannari Amman Sugars 58.70% 0.00 pts 0.27% −0.01 pts 0.00% 0.00 pts Avadh Sugar & Energy 60.39% 0.00 pts 2.04% +0.25 pts 0.55% −0.71 pts Uttam Sugar Mills 74.71% +0.32 pts 0.28% +0.21 pts 0.18% +0.18 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 12 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The government sets the cane price, the sugar sold each month, export quotas and ethanol prices, so policy decides much of a mill's profit.",
+     "text": "Rule What it does Source Cane FRP i ₹365 a quintal for 2026-27 at 10.25% recovery; ₹3.56 more for each 0.1 point of recovery above that. Cabinet Committee on Economic Affairs, 5 May 2026 State advised price Some states, mainly Uttar Pradesh, set a higher cane price. State governments Monthly sale quotas The Centre sets how much sugar each mill can sell each month. Department of Food and Public Distribution Export quotas Exports only within amounts the government allows; 8 lakh tonnes went out in 2025-26. DFPD Ethanol procurement Oil companies buy ethanol at prices the government sets for each feedstock. Ministry of Petroleum and Natural Gas"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weather, government decisions on prices and exports, and cane dues are the risks that would show first.",
+     "text": "Risk The number that would show it early Poor monsoon or pest damage Cane output and recovery estimates Cane price rises faster than sugar FRP and state prices against mill sugar prices Export or quota limits DFPD orders each month Ethanol prices not revised Oil-company procurement prices Debt and unpaid cane dues Cane arrears in state data; interest cost"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 39 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "5 short answers, each taken from a section above.",
+     "text": "Why do sugar companies report weak July–September results? Mills crush cane from about November to April; July–September sales come from stored sugar and distilleries. What is the cane price for 2026-27? ₹365 a quintal at a 10.25% recovery rate, 2.81% more than last season. Why does ethanol matter to sugar mills? Molasses and cane juice can be turned into ethanol for petrol blending, giving mills a second, steadier market. Can India export sugar freely? No. Exports are allowed only within government quotas; 8 lakh tonnes were exported in 2025-26. Why have sugar stocks risen so much? The median stock here rose 40% in a year. Results show higher margins; prices also reflect expectations about sugar and ethanol policy."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Cabinet Committee on Economic Affairs, FRP for 2026-27, 5 May 2026 ( PIB ) PIB, India's sugar industry: sector, value chain and recent price rise , 26 Aug 2026 MoSPI CPI, October 2026 FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Margins improved in the off-season quarter. Operating margin 9.1% against 7.2% a year earlier; revenue −4.2%. Source: FinLit results data. Cane costs rise this season. FRP ₹365 a quintal from 1 Oct 2026, +2.81%. Source: Cabinet decision, 5 May 2026. Stocks had a strong year. Median 1-year move +40.2%; Sector Pulse now reads Losing steam. Source: FinLit data. Supply was large. Cane output 500 Mt in 2025-26; exports 8 lakh t. Source: PIB, 26 Aug 2026."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue −4.2%, operating profit +42.4%, net profit +35.1% on a year earlier, across 12 companies; operating margin 9.1% against 7.2%.",
+     "text": "Revenue ₹11,384 Cr −4.2% YoY Operating profit ₹171 Cr +42.4% YoY Operating margin 9.1% was 7.2% Net profit ₹309 Cr +35.1% YoY Profit grew at 4 of 12 Year on year In a loss 3 of 12 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +14.6% and operating profit +50.4%. FinLit quarterly results data. Figures cover 12 companies of the 39 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 12 companies side by side. ROE runs from 2.8% to 12.0%, median 7.7%; median P/E 17.5×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Balrampur Chini Mills 14,661 34.3× 2.98× 21.2× 8.8% 10.4% 0.33 11.8% 5.4% +56.1% Triveni Engineering & Industries 5,851 16.7× 1.87× 11.8× 11.2% 15.1% 0.15 7.2% 10.1% +24.4% Dalmia Bharat Sugar & Industries 4,375 17.5× 1.34× 10.5× 7.7% 10.3% 0.17 11.8% 12.2% +82.9% Bajaj Hindusthan Sugar 4,241 36.9× 1.21× 26.7× 2.8% 0.9% 0.99 6.7% -3.9% −9.9% Shree Renuka Sugars 4,210 – – 31.7× – 21.4% – 0.2% 10.2% −26.6% Bannari Amman Sugars 3,898 35.4× 2.01× 21.9× 5.7% 5.6% 0.01 10.3% 4.2% −13.7% Avadh Sugar & Energy 1,914 23.1× 1.70× 13.0× 7.4% 12.8% 0.37 8.2% -0.1% +159.5% Uttam Sugar Mills 1,517 17.2× 1.79× 10.6× 10.3% 15.2% 0.08 10.4% – +69.4% Dhampur Sugar Mills 1,257 13.7× 1.03× 8.9× 7.5% 12.3% 0.33 6.2% -7.9% +66.8% Dhampur Bio Organics 1,042 8.0× 0.96× 9.2× 12.0% 14.1% 0.20 4.2% – +100.2% MVK Agro Food Product 956 17.3× 2.07× 13.5× 11.9% 11.7% 0.57 17.8% – −75.2% Dwarikesh Sugar Industries 933 27.4× 1.18× 13.1× 4.3% 7.6% 0.15 6.2% -5.3% +24.1% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 12 companies of the 39 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 69% of the group's ₹46,608 Cr of annual revenue, against 74% of its market value. Shree Renuka Sugars sells the most (20%).",
+     "text": "Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Shree Renuka Sugars 9,169 19.7% −792 -8.6% 21.4% 10.2% Triveni Engineering & Industries 7,621 16.4% 269 3.5% 15.1% 10.1% Balrampur Chini Mills 6,271 13.5% 378 6.0% 10.4% 5.4% Bajaj Hindusthan Sugar 5,455 11.7% 127 2.3% 0.9% -3.9% Dalmia Bharat Sugar & Industries 3,618 7.8% 237 6.5% 10.3% 12.2% Dhampur Bio Organics 3,133 6.7% 25 0.8% 14.1% – Dhampur Sugar Mills 2,808 6.0% 65 2.3% 12.3% -7.9% Avadh Sugar & Energy 2,694 5.8% 57 2.1% 12.8% -0.1% Uttam Sugar Mills 2,202 4.7% 100 4.6% 15.2% – Bannari Amman Sugars 1,917 4.1% 148 7.7% 5.6% 4.2% Dwarikesh Sugar Industries 1,402 3.0% 31 2.2% 7.6% -5.3% MVK Agro Food Product 320 0.7% 47 14.6% 11.7% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 12 companies of the 39 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 12 companies with a figure hold more cash than debt; median debt is 0.20× equity. Most stretched: Shree Renuka Sugars, with net debt 368.1× a year's operating profit.",
+     "text": "Company Debt / equity Net debt / EBITDA ROCE ROE Balrampur Chini Mills 0.33× 4.3× 10.4% 8.8% Triveni Engineering & Industries 0.15× 3.8× 15.1% 11.2% Dalmia Bharat Sugar & Industries 0.17× 3.4× 10.3% 7.7% Bajaj Hindusthan Sugar 0.99× 9.5× 0.9% 2.8% Shree Renuka Sugars – 368.1× 21.4% – Bannari Amman Sugars 0.01× Net cash 5.6% 5.7% Avadh Sugar & Energy 0.37× 6.3× 12.8% 7.4% Uttam Sugar Mills 0.08× 3.1× 15.2% 10.3% Dhampur Sugar Mills 0.33× 5.0× 12.3% 7.5% Dhampur Bio Organics 0.20× 8.0× 14.1% 12.0% MVK Agro Food Product 0.57× 4.1× 11.7% 11.9% Dwarikesh Sugar Industries 0.15× 3.7× 7.6% 4.3% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 12 companies of the 39 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Companies report on the crushing season ahead in Oct–Dec results; Jul–Sep calls focused on ethanol and stock levels.",
+     "text": "Company What management said When Balrampur Chini Sugar, distillery and its bioplastics project; see its Jul–Sep filing for season guidance. Results, Nov 2026 Triveni Engineering Sugar and distillery, plus engineering orders. Results, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 17.5×, median P/B 1.70×, median EV/EBITDA 13.0×. Lowest P/B: Dhampur Bio Organics (0.96×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Balrampur Chini Mills 34.3× 2.98× 21.2× 0.57% Triveni Engineering & Industries 16.7× 1.87× 11.8× 1.04% Dalmia Bharat Sugar & Industries 17.5× 1.34× 10.5× 1.11% Bajaj Hindusthan Sugar 36.9× 1.21× 26.7× 0.00% Bannari Amman Sugars 35.4× 2.01× 21.9× 0.40% Avadh Sugar & Energy 23.1× 1.70× 13.0× 1.04% Uttam Sugar Mills 17.2× 1.79× 10.6× 0.63% Dhampur Sugar Mills 13.7× 1.03× 8.9× 1.03% Dhampur Bio Organics 8.0× 0.96× 9.2× 0.95% MVK Agro Food Product 17.3× 2.07× 13.5× 0.00% Dwarikesh Sugar Industries 27.4× 1.18× 13.1× 0.20% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 4.6% (−0.62 pts in a year) and domestic institutions 16.4% (+4.55 pts); promoters hold 51.3%.",
+     "text": "Over the year, foreign investors added most at Triveni Engineering & Industries (+1.79 pts); cut most at Balrampur Chini Mills (−2.25 pts); domestic institutions added most at Bajaj Hindusthan Sugar (+42.75 pts). Company Promoter Change Foreign Change Domestic Change Balrampur Chini Mills 42.79% −0.07 pts 8.96% −2.25 pts 30.93% +3.33 pts Triveni Engineering & Industries 60.58% −0.40 pts 7.50% +1.79 pts 6.18% −2.18 pts Dalmia Bharat Sugar & Industries 74.91% 0.00 pts 0.89% −0.08 pts 0.33% +0.27 pts Bajaj Hindusthan Sugar 13.33% −11.62 pts 1.11% −0.78 pts 50.59% +42.75 pts Shree Renuka Sugars 62.48% 0.00 pts 2.58% −0.91 pts 6.82% −3.30 pts Bannari Amman Sugars 58.70% 0.00 pts 0.27% −0.01 pts 0.00% 0.00 pts Avadh Sugar & Energy 60.39% 0.00 pts 2.04% +0.25 pts 0.55% −0.71 pts Uttam Sugar Mills 74.71% +0.32 pts 0.28% +0.21 pts 0.18% +0.18 pts Dhampur Sugar Mills 49.85% −0.02 pts 3.55% +1.50 pts 0.67% +0.19 pts Dhampur Bio Organics 51.00% +0.35 pts 0.55% +0.20 pts 0.37% −0.08 pts MVK Agro Food Product 59.82% 0.00 pts 0.00% −0.02 pts 0.33% +0.33 pts Dwarikesh Sugar Industries 42.14% +0.04 pts 1.01% −0.73 pts 0.10% +0.10 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 74% of the group's ₹44,854 Cr; Balrampur Chini Mills alone holds 33%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Balrampur Chini Mills 14,661 32.7% ₹6,271 Cr Triveni Engineering & Industries 5,851 13.0% ₹7,621 Cr Dalmia Bharat Sugar & Industries 4,375 9.8% ₹3,618 Cr Bajaj Hindusthan Sugar 4,241 9.5% ₹5,455 Cr Shree Renuka Sugars 4,210 9.4% ₹9,169 Cr Bannari Amman Sugars 3,898 8.7% ₹1,917 Cr Avadh Sugar & Energy 1,914 4.3% ₹2,694 Cr Uttam Sugar Mills 1,517 3.4% ₹2,202 Cr Dhampur Sugar Mills 1,257 2.8% ₹2,808 Cr Dhampur Bio Organics 1,042 2.3% ₹3,133 Cr MVK Agro Food Product 956 2.1% ₹320 Cr Dwarikesh Sugar Industries 933 2.1% ₹1,402 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 12 companies of the 39 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +5.0%; over a year +40.2%, against +37.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Balrampur Chini Mills +7.3% +0.6% +56.1% −11.3% Triveni Engineering & Industries +10.8% +0.7% +24.4% −15.6% Dalmia Bharat Sugar & Industries +17.6% +25.8% +82.9% −3.1% Bajaj Hindusthan Sugar −5.0% −16.5% −9.9% −31.8% Shree Renuka Sugars +7.2% −20.5% −26.6% −34.6% Bannari Amman Sugars +0.2% −13.6% −13.7% −28.5% Avadh Sugar & Energy +14.2% +20.4% +159.5% −6.5% Uttam Sugar Mills +13.9% +45.0% +69.4% −6.0% Dhampur Sugar Mills +17.7% +13.2% +66.8% −11.0% Dhampur Bio Organics +13.5% +30.2% +100.2% −5.9% MVK Agro Food Product −17.1% −6.7% −75.2% −76.9% Dwarikesh Sugar Industries +16.4% +9.2% +24.1% −16.0% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 12 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Balrampur Chini Mills ₹14,661 Cr Sugar, ethanol and power in Uttar Pradesh; building a bioplastics (PLA) plant Jul–Sep 2026: revenue ₹1,876 Cr ( +12.3% ), operating profit ₹171 Cr ( +42.4% ), net profit ₹102 Cr ( +89.8% ). P/E 34.3×, ROE 8.8%, debt/equity 0.33, 1 year +56.1% . Open the company report Triveni Engineering & Industries ₹5,851 Cr Sugar and ethanol in UP, plus gears and water-treatment engineering Jul–Sep 2026: revenue ₹2,049 Cr ( +1.7% ), operating profit ₹145 Cr (–), net profit ₹94 Cr ( +261.6% ). P/E 16.7×, ROE 11.2%, debt/equity 0.15, 1 year +24.4% . Open the company report Dalmia Bharat Sugar & Industries ₹4,375 Cr Sugar and ethanol in UP and Maharashtra Jul–Sep 2026: revenue ₹1,061 Cr ( +7.1% ), operating profit ₹114 Cr (–), net profit ₹69 Cr ( −33.5% ). P/E 17.5×, ROE 7.7%, debt/equity 0.17, 1 year +82.9% . Open the company report Bajaj Hindusthan Sugar ₹4,241 Cr One of the largest cane crushers, in UP; heavily indebted for years Jul–Sep 2026: revenue ₹968 Cr ( −16.3% ), operating profit ₹−42 Cr (–), net profit ₹−121 Cr. P/E 36.9×, ROE 2.8%, debt/equity 0.99, 1 year −9.9% . Open the company report Shree Renuka Sugars ₹4,210 Cr Sugar refining and ethanol; controlled by Wilmar Jul–Sep 2026: revenue ₹1,905 Cr ( −21.4% ), operating profit ₹30 Cr (–), net profit ₹−193 Cr. P/E –, ROE –, debt/equity –, 1 year −26.6% . Open the company report Bannari Amman Sugars ₹3,898 Cr Sugar, power and granite in Tamil Nadu and Karnataka Jul–Sep 2026: revenue ₹340 Cr ( −40.5% ), operating profit ₹45 Cr (–), net profit ₹31 Cr ( −27.5% ). P/E 35.4×, ROE 5.7%, debt/equity 0.01, 1 year −13.7% . Open the company report Avadh Sugar & Energy ₹1,914 Cr Sugar and ethanol in UP Jul–Sep 2026: revenue ₹652 Cr ( −2.5% ), operating profit ₹38 Cr (–), net profit ₹10 Cr. P/E 23.1×, ROE 7.4%, debt/equity 0.37, 1 year +159.5% . Open the company report Uttam Sugar Mills ₹1,517 Cr Sugar and ethanol in UP and Uttarakhand Jul–Sep 2026: revenue ₹494 Cr ( −15.1% ), operating profit ₹23 Cr (–), net profit ₹4 Cr ( +352.5% ). P/E 17.2×, ROE 10.3%, debt/equity 0.08, 1 year +69.4% . Open the company report Dhampur Sugar Mills ₹1,257 Cr Sugar and ethanol in UP Jul–Sep 2026: revenue ₹694 Cr ( −2.5% ), operating profit ₹41 Cr (–), net profit ₹13 Cr. P/E 13.7×, ROE 7.5%, debt/equity 0.33, 1 year +66.8% . Open the company report Dhampur Bio Organics ₹1,042 Cr Sugar, ethanol and spirits in UP (Dhampur Bio Organics) Jul–Sep 2026: revenue ₹1,026 Cr ( +24.4% ), operating profit ₹61 Cr (–), net profit ₹29 Cr. P/E 8.0×, ROE 12.0%, debt/equity 0.20, 1 year +100.2% . Open the company report MVK Agro Food Product ₹956 Cr . Jul–Sep 2026: revenue ₹61 Cr ( +211.0% ), operating profit ₹11 Cr (–), net profit ₹8 Cr ( +740.4% ). P/E 17.3×, ROE 11.9%, debt/equity 0.57, 1 year −75.2% . Open the company report Dwarikesh Sugar Industries ₹933 Cr Sugar and ethanol in UP Jul–Sep 2026: revenue ₹257 Cr ( +4.3% ), operating profit ₹−15 Cr (–), net profit ₹−13 Cr. P/E 27.4×, ROE 4.3%, debt/equity 0.15, 1 year +24.1% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Uttar Pradesh mills carry state cane prices; indebted mills are most exposed to delays in payment and rates.",
+     "text": "Risk Most exposed Why State cane price above FRP UP mills (Balrampur, Triveni, Dalmia, Bajaj Hindusthan, Dhampur) Cane cost set by the state Debt Bajaj Hindusthan, Renuka Long history of losses and borrowing Sugar refining margins Renuka Refines imported raw sugar Ethanol prices Mills with large distilleries More profit from ethanol"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: monthly sugar quotas, Oct–Dec results by 14 Feb 2027 and the Union Budget on 1 Feb.",
+     "text": "Monthly Sugar sale quota · DFPD How much mills can sell. Mon 1 Feb 2027 Union Budget 2027-28 · Ministry of Finance Ethanol and farm policy. By 14 Feb 2027 Oct–Dec results · Companies First quarter of the crushing season."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "5 short answers, each taken from this page.",
+     "text": "Why do sugar companies report weak July–September results? Mills crush cane from about November to April; July–September sales come from stored sugar and distilleries. What is the cane price for 2026-27? ₹365 a quintal at a 10.25% recovery rate, 2.81% more than last season. Why does ethanol matter to sugar mills? Molasses and cane juice can be turned into ethanol for petrol blending, giving mills a second, steadier market. Can India export sugar freely? No. Exports are allowed only within government quotas; 8 lakh tonnes were exported in 2025-26. Why have sugar stocks risen so much? The median stock here rose 40% in a year. Results show higher margins; prices also reflect expectations about sugar and ethanol policy."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Sugar season October to September. Mills crush cane from about November to April, so July–September is the off-season quarter. FRP Fair and Remunerative Price: the minimum price per quintal that sugar mills must pay farmers for cane, set by the central government each season. Recovery rate Kilograms of sugar made from 100 kg of cane. A higher recovery means more sugar from the same cane, and a higher FRP. Integrated mill A sugar mill with its own distillery (ethanol) and power plant, so cane by-products earn money too. Ethanol blending Mixing ethanol made from cane juice, molasses or grain into petrol. Oil companies buy it from distilleries at government-set prices."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 12 companies of the 39 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. July–September is the off-season quarter; results are not comparable with crushing-season quarters. FinLit makes no forecast and no recommendation. Sources Cabinet Committee on Economic Affairs, FRP for 2026-27, 5 May 2026 ( PIB ) PIB, India's sugar industry: sector, value chain and recent price rise , 26 Aug 2026 MoSPI CPI, October 2026 FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
