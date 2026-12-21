@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from finlit.learn import figures, groups, measures, tree
+from finlit.learn import figures, groups, measures, pack, tree
 from test_integration import store  # noqa: F401
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -108,7 +108,10 @@ def test_the_ranking_file_is_in_the_repository_and_names_every_doc_once():
     # task #862: A3-extra, the family-A docs with no Full report yet, ranked 228 and up for the pipeline (queue "auto"), each once
     extra = [line.split("`")[1] for line in rows if line.split("|")[2].strip() == "auto"]
     assert len(extra) == len(set(extra)) and not set(extra) & set(ids)
-    assert set(extra) <= {d["doc_id"] for d in tree.by_id().values() if d.get("family") == "A" and not d.get("full_report")}
+    # each had no Full report in the team's pack; a session's hand-written deep report (A3-even-2, ranks 228-245) is its first, and
+    # tree's full_report counts deep reports too, so the pack's own index is the check
+    team_full = {k[0] for k in pack._index() if k[1] == "full"}
+    assert set(extra) <= {d["doc_id"] for d in tree.by_id().values() if d.get("family") == "A" and d["doc_id"] not in team_full}
 
 
 # ---------------------------------------------------------------------------------------------------------- 2. the night, by level

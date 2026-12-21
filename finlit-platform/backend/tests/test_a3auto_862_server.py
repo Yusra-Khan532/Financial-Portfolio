@@ -63,6 +63,10 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch
         row = next(r for r in queue.ranking() if r["rank"] == rank and r["queue"] == "even")
         assert queue.session_holds(row) and row["doc_id"] not in {r["doc_id"] for r in q}
     assert [r for r in q if r["queue"] == "auto"] and all(r["rank"] >= 228 for r in q if r["queue"] == "auto")    # A3-extra, after the 227
+    # 21 Dec 2026, 22:05 UTC: A3-extra ranks 228-245 are A3-even-2's to hand-write; the pipeline's A3-extra starts at 246
+    autos = {r["rank"]: r for r in queue.ranking() if r["queue"] == "auto"}
+    assert all(queue.holder(autos[k]) == "A3-even-2" for k in range(228, 246) if k in autos)
+    assert not [r for r in q if r["queue"] == "auto" and r["rank"] <= 245] and queue.holder(autos[246]) is None
     first = q[0]["doc_id"]
     assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
     assert queue.why_not("A-I-financial-services--banks") == "a session's deep report is on main"
@@ -150,7 +154,8 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
     assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 226}
-    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219])]
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219]),
+                                                                                              ("A3-even-2", 228, 245, [])]
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 
