@@ -752,6 +752,48 @@ BUILD = {"key": None, "overview": None, "demand": None, "money": _money, "quarte
          "drivers": _drivers, "policy": _policy, "val": _val, "risk": _risk, "watch": _watch, "cos": _cos, "faq": _faq, "gloss": _gloss}
 
 
+def _aspect_spec(aid: str) -> Tuple[str, str]:
+    """(title, what) of an aspect, from the standard's list (task #871's aspect data included)."""
+    from ..aspect_meta import NEW_ASPECTS
+    spec = aspects_mod.ASPECTS.get(aid) or NEW_ASPECTS.get(aid) or next((lv[aid] for lv in aspects_mod.LEVEL_ASPECTS.values() if aid in lv), None)
+    return (spec[1], spec[2]) if spec else (aid, aid)
+
+
+NO_FIGURE = ("business", "value_chain", "technology")       # aspects a description covers without a figure (aspects.check)
+
+
+def one_per_aspect(blocks: List[Block]) -> List[Block]:
+    """UPGRADE-PLAN L3 (task #862 step c/f): one writer slot per aspect, so each aspect is written, checked, held and recorded on its own and a
+    new aspect is a new slot, never a rewrite. Numbered siblings (drivers.1-4, risk.1-5) take one aspect each; any other slot that carried
+    several keeps its id, its fallback and the first aspect, and the rest become slots of their own right after it ('<section>.<aspect>'), the
+    words shared out so the section's length stays the same."""
+    out: List[Block] = []
+    numbered = [b.slot for b in blocks if b.slot and re.fullmatch(r"[a-z]+\.\d+", b.slot.id)]
+    for b in blocks:
+        sl = b.slot
+        if sl is None or len(sl.aspects) <= 1:
+            out.append(b)
+            continue
+        if sl in numbered and len(numbered) >= len(sl.aspects):
+            for x, aid in zip(numbered, sl.aspects):           # one aspect each to the numbered siblings, in order
+                x.aspects = (aid,)
+            out.append(b)
+            continue
+        first, rest = sl.aspects[0], sl.aspects[1:]
+        n = len(sl.aspects)
+        lo, hi = max(40, sl.words[0] // n), max(60, sl.words[1] // n)
+        sec = sl.id.split(".")[0]
+        t0, w0 = _aspect_spec(first)
+        sl.aspects, sl.words = (first,), (lo, hi)
+        sl.brief = f"{sl.brief} This paragraph is the part on {t0.lower()}: {w0}; {lo} to {hi} words."
+        out.append(b)
+        for aid in rest:
+            t, what = _aspect_spec(aid)
+            out.append(Block(slot=Slot(f"{sec}.{aid}", f"{t}: {what}. {lo} to {hi} words, every figure with its period, from the handles offered.",
+                                       (lo, hi), sl.handles, aspects=(aid,))))
+    return out
+
+
 def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted: Sequence[str], facts: Dict[str, Any]) -> Dict[str, Tuple[str, str]]:
     """Every applicable aspect that neither a code-filled block covers nor a slot is the place for: no data, with the reason; plus the family's
     not-applicable aspects, with theirs. {aspect: (title, reason)}."""
@@ -809,6 +851,7 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
                 covered[a_], ev_text[a_] = key, e
             elif a_ not in covered:
                 covered[a_], ev_text[a_] = key, e
+    built = {k: one_per_aspect(v) for k, v in built.items()}       # L3: one writer slot per aspect
     slotted = sorted({a_ for bl in built.values() for b in bl if b.slot for a_ in b.slot.aspects})
     owed = _owed(level, industry, covered, slotted, facts)
     built["meth"], _ = _meth(facts, reg, c, w, owed)
@@ -830,6 +873,53 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ assembling
+def _evidence(rendered: str, aid: str) -> Optional[str]:
+    """The evidence phrase of a written slot's aspect: the opening of its first sentence with a figure (any sentence for an aspect a description
+    covers), as the audit reads the section (aspects._text), so it is found there word for word."""
+    t = aspects_mod._text(rendered)
+    for sent in re.split(r"(?<=[.!?])\s+", t):
+        if len(sent) >= 12 and (aid in NO_FIGURE or re.search(r"\d", sent)):
+            return sent[:80].strip()
+    return None
+
+
+def _slot_aspects(rep: Report, sections: List[Dict[str, Any]], written: Dict[str, str], held: Dict[str, List[str]]) -> Dict[str, Dict[str, str]]:
+    """The report's aspects once the slots are written (L3): each slot's aspect covered by its own text when it passed, with that text's
+    evidence; owed when the slot was held, with the reason, which the method's 'Not covered here, and why' list then names word for word."""
+    asp = dict(rep.aspects)
+    owed: List[Tuple[str, str]] = []
+    for s in rep.sections:
+        for b in [Block(slot=s.lead)] + list(s.blocks):
+            if b.slot is None or not b.slot.aspects:
+                continue
+            for aid in b.slot.aspects:
+                if aid in asp and asp[aid].get("status") == "covered":
+                    continue                     # a code-filled block already covers it
+                ev = _evidence(written[b.slot.id], aid) if b.slot.id in written else None
+                if ev:
+                    asp[aid] = {"status": "covered", "section": s.key, "evidence": ev}
+                    continue
+                why = ("not written yet" if held.get(b.slot.id) == ["not written yet"] else
+                       f"held by the checks ({'; '.join(held.get(b.slot.id) or ['no sentence with a figure'])[:160]})")
+                reason = f"the writer's text for this part is {why}; the section's code-filled tables and figures stand."
+                asp[aid] = {"status": "no_data", "reason": reason}
+                owed.append((_aspect_spec(aid)[0], reason))
+    if owed:
+        meth = next((x for x in sections if x["key"] == "meth"), None)
+        if meth is not None:
+            items = "".join(f"<li><b>{esc(t)}</b> {esc(why)}</li>" for t, why in owed)
+            h = meth["body_html"]
+            if "<h4>Not covered here, and why</h4><ul>" in h:
+                i = h.index("<h4>Not covered here, and why</h4><ul>") + len("<h4>Not covered here, and why</h4><ul>")
+                meth["body_html"] = h[:i] + items + h[i:]
+            else:
+                j = h.rfind(f"<p>{esc(DISCLAIMER)}</p>")
+                block = f"<h4>Not covered here, and why</h4><ul>{items}</ul>"
+                meth["body_html"] = (h[:j] + block + h[j:]) if j >= 0 else h + block
+    return asp
+
+
+
 def _rows_html(reg: Registry, text: str, head: Sequence[str], caption: str) -> str:
     rows = []
     for line in (text or "").splitlines():
@@ -869,6 +959,7 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
     brief's own checks (brief.server_check: only the slot's handles, each company's figure in a sentence about it, the direction words)."""
     prose = prose or {}
     held: Dict[str, List[str]] = {}
+    written: Dict[str, str] = {}                 # slot id -> its rendered writer text (the evidence of its aspect)
 
     def one(slot: Slot, split: bool = True) -> str:
         text = prose.get(slot.id)
@@ -877,7 +968,8 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
         else:
             why = reg.check(text) + (check(slot.id, text) if check else [])
             if not why:
-                return render_slot(reg, slot, text, split)
+                written[slot.id] = render_slot(reg, slot, text, split)
+                return written[slot.id]
             held[slot.id] = why
         fb = slot.fallback
         if fb and not reg.check(fb) and all(reg.has(m.group(1)) for m in re.finditer(r"\{\{\s*([^}|\s]+)", fb)):
@@ -893,9 +985,10 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
         sections.append({"no": s.no, "key": s.key, "title": s.title, "short": s.short, "access": s.access, "layer": "quarterly",
                          "lead": lead_html, "body_html": body, "blocks": [], "lenses": list(LENSES[s.key]),
                          "words": len(re.sub(r"<[^>]+>", " ", re.sub(r"<table[\s\S]*?</table>", " ", body)).split())})
+    asp = _slot_aspects(rep, sections, written, held)
     doc = {"doc_id": rep.doc_id, "path": rep.path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
            "sub": rep.sub, "as_of": rep.as_of, "reviewed": None, "facts": rep.facts_path, "type": "full", "questions": [], "sections": sections,
-           "standard": STANDARD, "aspects": dict(rep.aspects), "writer": {"by": "a3-auto", "held": sorted(held)},
+           "standard": STANDARD, "aspects": asp, "writer": {"by": "a3-auto", "held": sorted(held)},
            # task #862 (the 90-day guard): the period the figures are of and the day the report was written, both shown, never one for the other
            "data_period": {"prices": rep.as_of, "quarter": quarter_label((rep.quarters or [None])[-1]) if rep.quarters else None},
            "written": date.today().isoformat()}

@@ -335,3 +335,44 @@ def test_the_kpi_table_is_covered_only_when_a_company_filed_and_the_next_compani
     for d in many:
         a = _build(d)[3]["aspects"]["named_midsize"]
         assert a["status"] == "covered" and a["section"] == "cos" and a["evidence"].startswith("The next largest companies")
+
+
+TXT = "The {{g.word}} counts {{g.companies}} listed companies worth {{g.total_value}} on {{g.date}}."
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_every_writer_slot_is_the_place_for_one_aspect_at_most(doc_id):
+    # UPGRADE-PLAN L3 (#862 step c/f): one handle per aspect, so an aspect is written, checked, held and recorded on its own
+    f, reg, rep, doc, held = _build(doc_id)
+    slots = rep.slots()
+    assert all(len(s.aspects) <= 1 for s in slots)
+    carried = [a for s in slots for a in s.aspects]
+    assert len(carried) == len(set(carried))                                      # each aspect in one slot only
+    d = {s.id: s.aspects for s in slots}
+    assert d["drivers.1"] == ("cycles",) and d["drivers.4"] == ("technology",) and d["risk.3"] == ("esg",)
+    assert d["demand.read"] == ("end_markets",) and d["demand.trade"] == ("trade",) and d["demand.read"] != d["demand.capacity"]
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_a_written_slot_covers_its_aspect_with_its_own_evidence_and_a_held_one_is_owed_in_the_method(doc_id):
+    f = _facts(doc_id)
+    reg = handles.Registry(f)
+    rep = sections.skeleton(f, reg, doc_id=doc_id)
+    prose = {s.id: TXT for s in rep.slots()}
+    prose["demand.trade"] = "Exports rose sharply."                                # no handle and no figure: held by the checks
+    doc, held = sections.assemble(rep, reg, prose)
+    errs, cov = aspects.of_doc(doc)
+    assert errs == []                                                              # every aspect accounted for, evidence found
+    end = doc["aspects"]["end_markets"]
+    assert end["status"] == "covered" and end["section"] == "demand" and "listed companies worth" in end["evidence"]
+    trade = doc["aspects"]["trade"]
+    meth = aspects._text(next(s["body_html"] for s in doc["sections"] if s["key"] == "meth"))
+    assert trade["status"] == "no_data" and "held by the checks" in trade["reason"] and aspects._text(trade["reason"]) in meth
+
+
+def test_with_nothing_written_every_writer_aspect_is_owed_with_its_reason_and_the_audit_accounts_for_all():
+    f, reg, rep, doc, held = _build(PILOT[0])
+    errs, cov = aspects.of_doc(doc)
+    assert errs == [] and cov["covered"] >= 1
+    assert doc["aspects"]["end_markets"] == {"status": "no_data", "reason": "the writer's text for this part is not written yet; the section's "
+                                                                           "code-filled tables and figures stand."}

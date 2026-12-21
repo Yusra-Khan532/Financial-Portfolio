@@ -252,6 +252,14 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   the method with their reasons until the fact file carries their data. Measured on the 85 fact files: no new audit error; highlights
   covered in 85, named mid-size in 61 (24 have no company beyond the snapshots), the KPI table in 2 (the others' registry rows are not
   filed yet).
+- **One handle per aspect (UPGRADE-PLAN L3, step c/f; 21 Dec 2026).** Every writer slot is the place for one aspect at most
+  (`sections.one_per_aspect`): the numbered drivers and risks take one aspect each, and a slot that carried several keeps its id, fallback
+  and first aspect while the rest become slots of their own (`<section>.<aspect>`), the words shared out so each section keeps its length.
+  When the report is assembled, a slot that passed covers its aspect with its own text's evidence (its first sentence with a figure); a held
+  or unwritten slot owes it, with the reason, named word for word in the method's list. A new aspect is therefore a new slot, never a
+  rewrite. Measured on all 205 fact files in the tree: the aspect check's errors went from 3,107 (every writer aspect unaccounted) to 0,
+  with nothing written and with every slot written (then 7,685 aspects covered and 2,628 owed with their reasons). (The 3,107 quoted in
+  #2040 was this same count over all 205 files, not 85.)
 - **Redirected sub-industries (A14 and the coordinator, 21 Dec 2026).** A single-child sub-industry whose page redirects to its industry
   (tree `canonical`) is never queued, and a report for one is held on the server (`queue.redirected`): it would sit unseen behind the
   redirect, so the pipeline writes the industry's report instead, from industry-level facts. Seven such subs left the queue (164 docs; 95 once every even rank went to the hand writers).
