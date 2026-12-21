@@ -207,7 +207,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 201 | odd | `A-I-fast-moving-consumer-goods--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | industry | 7 | 29,717 | deep |
 | 202 | even | `A-B-consumer-durables--consumer-durables--ceramics` | Ceramics | sub | 12 | 27,005 |  |
 | 203 | odd | `A-I-forest-materials--paper-forest-jute-products` | Paper, Forest & Jute Products | industry | 63 | 24,781 | deep |
-| 204 | even | `A-S-forest-materials` | Forest Materials | sector | 63 | 24,781 |  |
+| 204 | even | `A-S-forest-materials` | Forest Materials | sector | 63 | 24,781 | deep |
 | 205 | odd | `A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition` | Film Production, Distribution & Exhibition | sub | 38 | 24,445 | deep |
 | 206 | even | `A-B-financial-services--finance--microfinance-institutions` | Microfinance Institutions | sub | 5 | 24,097 |  |
 | 207 | odd | `A-B-fast-moving-consumer-goods--food-products--animal-feed` | Animal Feed | sub | 7 | 22,762 | deep |

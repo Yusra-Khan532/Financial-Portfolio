@@ -1,0 +1,206 @@
+{
+ "doc_id": "A-S-forest-materials",
+ "checked_on": "2026-12-21",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "pcso_mills",
+   "label": "Jute mills in the Jute Commissioner's PCSO allocation list (posted 12 May 2026) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 71,
+   "unit": "mills",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "71 Yucon Exports Private Limited 2480 2484 2480 0.53%"
+  },
+  {
+   "measure": "pcso_commitment",
+   "label": "Total commitment capacity of the mills in the PCSO list (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 510698,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "Total Commitment 510698"
+  },
+  {
+   "measure": "pcso_installed",
+   "label": "Total installed capacity of the mills in the PCSO list (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 487951,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "Total Installed 487951"
+  },
+  {
+   "measure": "pcso_largest_share",
+   "label": "Largest single mill's share of the PCSO allocation (Hukumchand Jute Mills) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 6.61,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "HUKUMCHAND JUTE MILLS 31000 30862 30862 6.61%"
+  },
+  {
+   "measure": "pcso_cheviot",
+   "label": "Cheviot Company's share of the PCSO allocation (listed) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 2.98,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "16 CHEVIOT COMPANY LIMITED 15000 13883 13883 2.98%"
+  },
+  {
+   "measure": "pcso_gloster",
+   "label": "Gloster Limited's share of the PCSO allocation (listed) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 2.04,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "28 GLOSTER LIMITED 9500 10564 9500 2.04%"
+  },
+  {
+   "measure": "pcso_gloster_nuvo",
+   "label": "Gloster Nuvo Limited's share of the PCSO allocation (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 1.39,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "29 GLOSTER NUVO LIMITED 6500 6676 6500 1.39%"
+  },
+  {
+   "measure": "pcso_ludlow",
+   "label": "Ludlow Jute Mills' share of the PCSO allocation (listed) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 3.59,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 3,
+   "quote": "45 LUDLOW JUTE MILLS 20000 16748 16748 3.59%"
+  },
+  {
+   "measure": "gst_paper_new",
+   "label": "GST on uncoated writing and printing paper, kraft paper and coated paperboard, from 22 Sep 2025 (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%)"
+  },
+  {
+   "measure": "gst_paper_old",
+   "label": "GST on those papers before 22 Sep 2025 (GST Council) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 12,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%)"
+  },
+  {
+   "measure": "gst_pulp_cartons",
+   "label": "GST on wood pulp (other than dissolving grades), cartons and boxes of paper and paper sacks, from 22 Sep 2025 (GST Council) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 5%)"
+  },
+  {
+   "measure": "gst_jute_bags",
+   "label": "GST on hand bags and shopping bags of jute (4202 22 30), from 22 Sep 2025 (GST Council) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 5%)"
+  },
+  {
+   "measure": "pcso_ambica",
+   "label": "Share of the PCSO allocation of Ambica Jute Mills (posted 12 May 2026) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 3.11,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "3 AMBICA JUTE MILLS LIMITED 20000 14531 14531 3.11%"
+  },
+  {
+   "measure": "pcso_bally",
+   "label": "Share of the PCSO allocation of Bally Jute Company (posted 12 May 2026) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 3.02,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "8 BALLY JUTE COMPANY 14300 14102 14102 3.02%"
+  },
+  {
+   "measure": "pcso_kelvin",
+   "label": "Share of the PCSO allocation of Kelvin Jute (posted 12 May 2026) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 2.28,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 3,
+   "quote": "42 KELVIN JUTE LIMITED 13000 10654 10654 2.28%"
+  },
+  {
+   "measure": "pcso_reliance",
+   "label": "Share of the PCSO allocation of Reliance Jute Mills (posted 12 May 2026) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 3.52,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 4,
+   "quote": "56 RELIANCE JUTE MILLS 18600 16448 16448 3.52%"
+  },
+  {
+   "measure": "pcso_naihati",
+   "label": "Share of the PCSO allocation of The Naihati Jute Mills (posted 12 May 2026) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 2.46,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 4,
+   "quote": "68 THE NAIHATI JUTE MILLS 12000 11480 11480 2.46%"
+  },
+  {
+   "measure": "pcso_ganges",
+   "label": "Share of the PCSO allocation of Ganges Jute (posted 12 May 2026) (read 22 Dec 2026 00:13 IST)",
+   "period": "May 2026",
+   "value": 0.91,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "27 GANGES JUTE PRIVATE 7000 4251 4251 0.91%"
+  }
+ ]
+}
