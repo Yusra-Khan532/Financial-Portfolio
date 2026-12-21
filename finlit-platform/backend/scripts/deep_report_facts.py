@@ -39,8 +39,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 UA = "FinLit-deep-report-facts/1.0"
 
 
+PACE_S = 15.0            # the builder's own pace: at most one call to the live site every 15 s (--pace; all sessions, 21 Dec 13:16Z)
+_LAST = [0.0]
+
+
+def pace(sleep: Any = None, clock: Any = None) -> None:
+    """Waits until PACE_S has passed since the builder's last call to the live site (every call, the retries included, goes through here)."""
+    sleep, clock = sleep or time.sleep, clock or time.monotonic
+    wait = PACE_S - (clock() - _LAST[0])
+    if _LAST[0] and wait > 0:
+        sleep(wait)
+    _LAST[0] = clock()
+
+
 def get(base: str, path: str, tries: int = 3) -> Any:
     for i in range(tries):
+        pace()
         try:
             req = urllib.request.Request(base + path, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -163,7 +177,7 @@ class FactBuildFailed(SystemExit):
     """The fact file is not written: companies whose results could not be fetched (named), so no sum or median is ever made without them."""
 
 
-RATE_WAIT_S = 60.0       # after a 429: at least this long (longer when the server says so in Retry-After)
+RATE_WAIT_S = 900.0      # after a 429: at least 15 minutes (longer when the server says so in Retry-After); still at most 3 tries
 RETRY_WAIT_S = 5.0       # after a 5xx, a timeout or a broken reply: at least this long, more each try
 
 
@@ -175,6 +189,7 @@ def fetch_json(base: str, path: str, tries: int = 3, sleep: Any = None) -> Optio
     why = ""
     for i in range(tries):
         wait = RETRY_WAIT_S * (i + 1)
+        pace(sleep)
         try:
             req = urllib.request.Request(base + path, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=60) as r:   # nosec B310 - a fixed https base given by the operator
@@ -201,7 +216,6 @@ def fetch_json(base: str, path: str, tries: int = 3, sleep: Any = None) -> Optio
     raise FetchFailed(why)
 
 
-SINGLE_PACE_S = 5.0      # a company the batch left out is asked on the single route at most once every 5 s (the build's pace)
 
 
 def _stored(got: Any) -> Optional[bool]:
@@ -226,7 +240,6 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: A
     not_stored: Dict[str, str] = {}
     for i in range(0, len(symbols), 150):
         part = symbols[i:i + 150]
-        sleep(1.0)
         try:
             got = fetch_json(base, "/api/batch/stocks/financials?symbols=" + urllib.parse.quote(",".join(part), safe=","), sleep=sleep) or {}
             out.update({k: v for k, v in (got.get("items") or {}).items() if v})
@@ -234,7 +247,6 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: A
             failed.update({s: f"the batch call failed: {exc}" for s in part})
     rest = [s for s in dict.fromkeys(list(prepare) + list(symbols)) if s not in out]
     for sym in rest:
-        sleep(1.0 if sym in prepare else SINGLE_PACE_S)
         try:
             got = fetch_json(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials", sleep=sleep)
         except FetchFailed as exc:
@@ -586,15 +598,18 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
 
 
 def main() -> None:
+    global PACE_S
     ap = argparse.ArgumentParser()
     ap.add_argument("doc_id")
     ap.add_argument("--base", default="https://finlitventures.com")
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts"))
     ap.add_argument("--prices-from", help="keep the companies and prices of this fact file (the date a report was written on); results are fetched now")
+    ap.add_argument("--pace", type=float, default=PACE_S, help="seconds between calls to the live site (at least 15 unless told otherwise)")
     ap.add_argument("--refresh", help="rewrite only these blocks of the existing fact file, comma-separated (" + ", ".join(REFRESHABLE) + "); "
                                       "every other figure, price and date stays as it was")
     a = ap.parse_args()
+    PACE_S = max(0.0, a.pace)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if a.refresh:

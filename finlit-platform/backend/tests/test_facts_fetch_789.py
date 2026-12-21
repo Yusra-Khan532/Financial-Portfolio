@@ -19,6 +19,7 @@ def _facts():
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
+    mod.PACE_S = 0.0           # the pace has its own test below; here only the retries' waits are counted
     return mod
 
 
@@ -55,19 +56,19 @@ def _serve(monkeypatch, facts, plan):
     return calls
 
 
-def test_a_429_then_success_waits_at_least_a_minute_and_returns_the_answer(monkeypatch):
+def test_a_429_then_success_waits_fifteen_minutes_and_returns_the_answer(monkeypatch):
     facts = _facts()
     waits = []
     calls = _serve(monkeypatch, facts, [_http(429), {"items": {"AAA": {"quarterly": {}}}}])
     got = facts.fetch_json("https://x", "/api/batch/stocks/financials?symbols=AAA", sleep=waits.append)
-    assert got == {"items": {"AAA": {"quarterly": {}}}} and len(calls) == 2 and waits == [60.0]
+    assert got == {"items": {"AAA": {"quarterly": {}}}} and len(calls) == 2 and waits == [900.0]
 
 
-def test_retry_after_longer_than_a_minute_is_kept_and_other_failures_wait_five_seconds_more_each_try(monkeypatch):
+def test_a_shorter_retry_after_still_waits_fifteen_minutes_and_other_failures_wait_five_seconds_more_each_try(monkeypatch):
     facts = _facts()
     waits = []
     _serve(monkeypatch, facts, [_http(429, "90"), _http(503), {"ok": 1}])
-    assert facts.fetch_json("https://x", "/p", sleep=waits.append) == {"ok": 1} and waits == [90.0, 10.0]
+    assert facts.fetch_json("https://x", "/p", sleep=waits.append) == {"ok": 1} and waits == [900.0, 10.0]
     waits.clear()
     _serve(monkeypatch, facts, [TimeoutError(), b"<html>busy</html>", {"ok": 2}])
     assert facts.fetch_json("https://x", "/p", sleep=waits.append) == {"ok": 2} and waits == [5.0, 10.0]
@@ -89,7 +90,7 @@ def test_a_persistent_429_stops_after_three_tries(monkeypatch):
     calls = _serve(monkeypatch, facts, [_http(429)])
     with pytest.raises(facts.FetchFailed) as e:
         facts.fetch_json("https://x", "/p", sleep=waits.append)
-    assert "429" in str(e.value) and len(calls) == 3 and waits == [60.0, 60.0]
+    assert "429" in str(e.value) and len(calls) == 3 and waits == [900.0, 900.0]
 
 
 def test_a_company_the_batch_left_out_is_asked_once_on_the_single_route(monkeypatch):
@@ -101,7 +102,7 @@ def test_a_company_the_batch_left_out_is_asked_once_on_the_single_route(monkeypa
     fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB", "DDD"], [], sleep=waits.append)
     assert set(fin) == {"AAA"} and failed == {} and set(not_stored) == {"DDD"} and "busy" in not_stored["DDD"]
     assert "BBB" not in not_stored                                                   # a 404 is an answer: no results
-    assert [c.rsplit("/", 2)[-2] for c in calls[1:]] == ["BBB", "DDD"] and waits.count(5.0) == 2     # one call each, at the build's pace
+    assert [c.rsplit("/", 2)[-2] for c in calls[1:]] == ["BBB", "DDD"] and len(calls) == 3                                   # one call each
 
 
 def test_a_failed_single_call_is_named_and_a_stored_answer_is_kept(monkeypatch):
@@ -168,3 +169,22 @@ def test_a_company_not_stored_at_build_time_is_named_in_the_fact_file(monkeypatc
     assert f["results_not_stored"] == [{"symbol": "BIKAJI", "name": "Bikaji Foods",
                                         "why": "not stored at build time: FinLit's copy of its statements was being prepared (busy)"}]
     assert "results_not_stored" in f["rules"] and "never count as companies with no results" in f["rules"]
+
+
+def test_every_live_call_keeps_the_builders_pace(monkeypatch):
+    facts = _facts()
+    facts.PACE_S = 15.0
+    facts._LAST[0] = 0.0
+    now = [1000.0]
+    waits = []
+
+    def sleep(s):
+        waits.append(s)
+        now[0] += s
+    facts.pace(sleep, lambda: now[0])                        # the first call: no wait
+    now[0] += 4.0
+    facts.pace(sleep, lambda: now[0])                        # 4 s later: waits the other 11 s
+    now[0] += 20.0
+    facts.pace(sleep, lambda: now[0])                        # 20 s later: no wait
+    assert waits == [11.0]
+    assert facts.RATE_WAIT_S == 900.0 and facts.PACE_S >= 15.0
