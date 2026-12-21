@@ -155,11 +155,12 @@ def test_the_lint_reads_commands_token_by_token_and_a_hostile_line_is_answered_a
         assert not ok(bad), bad
     # the string the code scanner named: under the earlier single regex this took exponential time
     hostile = ["python -m finlit.world.offload.client a- ---" + " --- ---" * n + suffix for n in (25, 5_000) for suffix in ("", " !", "\x00")]
-    t0 = time.perf_counter()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t0 = time.thread_time()
     for h in hostile:
         assert not ok(h)
         assert lint.check_workflow(tmp_path / "offload-x.yml", f"on: workflow_dispatch\npermissions:\n  contents: read\njobs:\n  r:\n    steps:\n      - run: {h}\n")
-    assert time.perf_counter() - t0 < 1.0
+    assert time.thread_time() - t0 < 1.0
 
 
 def test_the_client_prints_counts_only():

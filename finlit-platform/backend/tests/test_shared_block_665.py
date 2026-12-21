@@ -71,9 +71,10 @@ def test_the_block_carries_no_page_summaries():
 def test_reading_the_page_s_links_stays_fast_on_odd_text():
     import time
     for odd in ("<a " * 20000, '<a href=""' * 20000, "<a href=" + '"x"' * 20000):
-        t = time.perf_counter()
+        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+        t = time.thread_time()
         seo._body("Example", ["Text."], seo.NAV, "about", lead=odd)
-        assert time.perf_counter() - t < 2, odd[:12]          # the parser reads it once; a regular expression took polynomial time (CodeQL)
+        assert time.thread_time() - t < 2, odd[:12]          # the parser reads it once; a regular expression took polynomial time (CodeQL)
 
 
 def test_link_texts_are_read_as_people_see_them():

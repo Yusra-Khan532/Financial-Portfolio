@@ -50,6 +50,19 @@ describe("deep report charts (task #890)", () => {
     expect(table.textContent).toContain("₹3,50,000 Cr");
     expect(container.querySelector(".achart-src")!.textContent).toMatch(/prices of 18 Dec 2026/);
   });
+  it("a KPI trend lists where its newest figures come from, each linked to its filing page", () => {
+    const K: ReportChart = { ...Q, id: "kpi", kind: "line", title: "Gross NPA, five quarters", unit: "%",
+      series: [{ name: "HDFC Bank Ltd", values: [1.33, 1.4, 1.42, 1.3, 1.24] }],
+      links: [{ label: "HDFC Bank Ltd, results for Jul–Sep 2026, 18 Oct 2026, page 9", href: "https://www.bseindia.com/x.pdf#page=9" },
+        { label: "ICICI Bank Ltd, results for Jul–Sep 2026, 18 Oct 2026", href: "https://www.bseindia.com/y.pdf" }] };
+    const { container } = render(<ReportCharts charts={[K]} />);
+    const items = [...container.querySelectorAll(".lkc-links li")];
+    expect(items.map((li) => li.textContent)).toEqual(["HDFC Bank Ltd, results for Jul–Sep 2026, 18 Oct 2026, page 9 · open that page",
+      "ICICI Bank Ltd, results for Jul–Sep 2026, 18 Oct 2026 · open the document"]);
+    const a = items[0].querySelector("a")!;
+    expect(a.getAttribute("href")).toBe("https://www.bseindia.com/x.pdf#page=9");
+    expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+  });
   it("a chart that could not be built shows its reason in its place", () => {
     const { container } = render(<ReportCharts notes={["Five quarters of margins: a bank's operating margin is measured against its total income."]} />);
     expect(container.querySelector(".lkc-why")!.textContent).toMatch(/total income/);

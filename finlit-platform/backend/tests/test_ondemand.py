@@ -23,11 +23,14 @@ class SlowTransport(httpx.AsyncBaseTransport):
         self.inner, self.latency, self.alias, self.fail = fixture_transport(), latency, alias, tuple(fail)
         self.inflight = self.peak = self.total = 0
         self.paths = []
+        self.rounds = self.done_round = 0    # a call's round: one more than the latest round finished when it started (the calls' own critical path)
 
     async def handle_async_request(self, request):
         self.inflight += 1; self.total += 1
         self.peak = max(self.peak, self.inflight)
         self.paths.append(request.url.path)
+        mine = self.done_round + 1
+        self.rounds = max(self.rounds, mine)
         try:
             await asyncio.sleep(self.latency)
             if any(f in request.url.path for f in self.fail):
@@ -36,6 +39,7 @@ class SlowTransport(httpx.AsyncBaseTransport):
             return await self.inner.handle_async_request(real)
         finally:
             self.inflight -= 1
+            self.done_round = max(self.done_round, mine)
 
 
 def client_with(transport, **kw):
@@ -46,13 +50,15 @@ def client_with(transport, **kw):
 async def test_first_paint_asks_for_the_key_parts_only_and_is_much_faster():
     t_full, t_ess = SlowTransport(), SlowTransport()
     c1, c2 = client_with(t_full), client_with(t_ess)
-    s = time.perf_counter(); full = await c1.fetch_bundle("TCS", "consolidated"); full_s = time.perf_counter() - s
-    s = time.perf_counter(); ess = await c2.fetch_bundle("TCS", "consolidated", only=ESSENTIAL_KEYS); ess_s = time.perf_counter() - s
+    full = await c1.fetch_bundle("TCS", "consolidated")
+    ess = await c2.fetch_bundle("TCS", "consolidated", only=ESSENTIAL_KEYS)
     assert c1.calls == 23 and c2.calls == 18                        # 16 key parts + the two small calls that choose consolidated or standalone; 5 parts wait
     assert set(ess) - {"symbol", "statement", "requestedStatement", "errors", "pl_annual_standalone"} == set(ESSENTIAL_KEYS)
     assert set(CORE_PARTS) <= set(ESSENTIAL_KEYS)                   # everything a report must have is in the first load
     assert len(full) > len(ess)
-    assert ess_s <= full_s + 0.02 and ess_s < 0.5                  # 18 calls at 100 ms, 8 at a time: three rounds
+    # 18 calls, 8 at a time: three rounds of waiting on the provider, never more than the full load. Counted as rounds of calls, not wall seconds
+    # (before: ess_s <= full_s + 0.02 and < 0.5 on the wall clock), so a busy CI runner cannot fail it.
+    assert t_ess.rounds <= t_full.rounds and t_ess.rounds <= 3, (t_ess.rounds, t_full.rounds)
 
 
 async def test_sequential_versus_bounded_concurrency_on_the_same_calls():
@@ -237,7 +243,9 @@ async def _app(store, **overrides):
 
 async def test_the_first_request_waits_for_the_key_numbers_and_returns_the_page(ingested):
     """No 'preparing' page at all when the key numbers arrive inside the wait: the same request answers with the report."""
-    app, tr = await _app(ingested, ondemand_wait_seconds=8.0)
+    # The wait is far longer than the work (about 1-2 s here), so an answer that came only at the end of the wait (60 s) is told apart from one that
+    # came when the key numbers arrived by a margin no loaded runner reaches (before: took < 4.0 against an 8 s wait; 4.45 s on PR #1983's runner).
+    app, tr = await _app(ingested, ondemand_wait_seconds=60.0)
     c = client_with(SlowTransport(0.05))
     async def the_worker():                                  # the always-on drain loop, started by the enqueue's flag
         for _ in range(100):
@@ -251,7 +259,7 @@ async def test_the_first_request_waits_for_the_key_numbers_and_returns_the_page(
         took = time.perf_counter() - t0
         await task
     assert r.status_code == 200 and r.json()["meta"]["symbol"] == "TCS" and r.json()["quote"]["price"]
-    assert took < 4.0
+    assert took < 30.0, took                                 # answered when the numbers arrived, long before the 60 s wait ran out
 
 
 async def test_a_block_still_loading_says_so_instead_of_queueing_the_company_again(ingested):
@@ -501,7 +509,7 @@ async def test_a_stalled_first_paint_frees_its_lane_and_tells_the_page(monkeypat
     monkeypatch.setattr(worker, "FIRST_PAINT_TIMEOUT_S", 0.05)
     s = time.perf_counter()
     res = await worker.serve_one(None, Store(), "SLOW", "consolidated", asyncio.Semaphore(1), set())
-    assert time.perf_counter() - s < 1
+    assert time.perf_counter() - s < 30                      # cut at 0.05 s, not after the 60 s stall (CI, 21 Dec 2026: the limit sits far between the time the cut-off takes and the hang, so a busy runner cannot fail it while a run that waits still does)
     assert res["status"] == "failed" and res["retry"] is False
     assert "pending:SLOW:consolidated" not in Store.redis.kv
     assert Store.redis.kv["ingest:fail:SLOW:consolidated"] == "failed"
