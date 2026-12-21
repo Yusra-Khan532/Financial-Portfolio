@@ -1,0 +1,2251 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--petrochemicals",
+ "industry": "Chemicals & Petrochemicals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:32:10+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Petrochemicals",
+  "column": "basic_industry",
+  "value": "Petrochemicals",
+  "industry": "Chemicals & Petrochemicals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-chemicals--chemicals-petrochemicals--petrochemicals.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 15,
+  "companies_100cr_plus": 10,
+  "total_value_cr": 32189,
+  "total_value_text": "32,189",
+  "top5_share_pct": 89.6,
+  "top10_share_pct": 99.4,
+  "median_pe": 10.3,
+  "median_pb": 1.1,
+  "median_roe": 15.5,
+  "median_roce": 18.9,
+  "median_operating_margin": 10.9,
+  "median_sales_cagr": 10.1,
+  "median_profit_cagr": 5.8,
+  "median_return_1y": -3.4,
+  "median_dividend_yield": 0.7,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 8.8,
+  "with_pe_ttm": 9,
+  "rose_1y": 5,
+  "fell_1y": 5,
+  "with_return_1y": 10,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 10,
+  "pe_stored_differs": [
+   {
+    "symbol": "DCW",
+    "pe_stored": 21.72,
+    "pe_ttm": 21.09,
+    "differs_pct": 3.0
+   },
+   {
+    "symbol": "TNPETRO",
+    "pe_stored": 5.57,
+    "pe_ttm": 5.41,
+    "differs_pct": 3.0
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 10,
+   "revenue": [
+    8648.5,
+    8739.4,
+    8831.2,
+    10317.6,
+    11267.6
+   ],
+   "net_profit": [
+    263.5,
+    175.6,
+    674.2,
+    736.7,
+    1020.5
+   ],
+   "revenue_text": [
+    "8,648",
+    "8,739",
+    "8,831",
+    "10,318",
+    "11,268"
+   ],
+   "net_profit_text": [
+    "264",
+    "176",
+    "674",
+    "737",
+    "1,020"
+   ],
+   "revenue_yoy_pct": 30.3,
+   "revenue_qoq_pct": 9.2,
+   "net_profit_yoy_pct": 287.3,
+   "net_profit_qoq_pct": 38.5,
+   "op_margin_pct": [
+    10.5,
+    8.8,
+    10.0,
+    15.7,
+    11.8
+   ]
+  },
+  "quarter_profit_grew": 8,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "SPLPETRO",
+   "isin": "INE663A01033",
+   "name": "Supreme Petrochem Ltd",
+   "market_cap": 12636.38,
+   "pe": 23.74,
+   "pb": 4.94,
+   "roe": 20.83,
+   "roce": 27.05,
+   "dividend_yield": 1.56,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 11.27,
+   "return_1y": 5.59,
+   "ret_3m": -22.33,
+   "ret_6m": -6.84,
+   "pct_from_high": 25.25,
+   "sector": "Petrochemicals",
+   "market_cap_text": "12,636",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 532.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.72,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 39.3
+  },
+  {
+   "symbol": "SWANCORP",
+   "isin": "INE665A01038",
+   "name": "SWAN Corp Ltd",
+   "market_cap": 8521.01,
+   "pe": 11.6,
+   "pb": 1.1,
+   "roe": 9.51,
+   "roce": 3.68,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 68.64,
+   "profit_cagr": null,
+   "operating_margin": 8.37,
+   "return_1y": -42.31,
+   "ret_3m": -7.85,
+   "ret_6m": -14.78,
+   "pct_from_high": 44.94,
+   "sector": "Petrochemicals",
+   "market_cap_text": "8,521",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 734.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.6,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 26.5
+  },
+  {
+   "symbol": "RAIN",
+   "isin": "INE855B01025",
+   "name": "Rain Industries Ltd",
+   "market_cap": 5060.99,
+   "pe": 7.89,
+   "pb": 0.63,
+   "roe": 8.03,
+   "roce": 12.45,
+   "dividend_yield": 1.0,
+   "debt_to_equity": 1.35,
+   "sales_cagr": 10.12,
+   "profit_cagr": -40.25,
+   "operating_margin": 11.04,
+   "return_1y": 35.55,
+   "ret_3m": -27.28,
+   "ret_6m": -20.45,
+   "pct_from_high": 40.28,
+   "sector": "Petrochemicals",
+   "market_cap_text": "5,061",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 641.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.89,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.7
+  },
+  {
+   "symbol": "DCW",
+   "isin": "INE500A01029",
+   "name": "DCW Ltd",
+   "market_cap": 1431.5,
+   "pe": 21.72,
+   "pb": 1.32,
+   "roe": 6.06,
+   "roce": 7.45,
+   "dividend_yield": 0.62,
+   "debt_to_equity": 0.29,
+   "sales_cagr": 7.92,
+   "profit_cagr": 66.25,
+   "operating_margin": 4.68,
+   "return_1y": -13.37,
+   "ret_3m": 10.0,
+   "ret_6m": -1.31,
+   "pct_from_high": 21.58,
+   "sector": "Petrochemicals",
+   "market_cap_text": "1,432",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 67.89,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.09,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 4.4
+  },
+  {
+   "symbol": "MANALIPETC",
+   "isin": "INE201A01024",
+   "name": "Manali Petrochemicals Ltd",
+   "market_cap": 1198.33,
+   "pe": 5.38,
+   "pb": 0.86,
+   "roe": 15.98,
+   "roce": 19.43,
+   "dividend_yield": 0.72,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 0.06,
+   "profit_cagr": -8.37,
+   "operating_margin": 17.6,
+   "return_1y": 19.24,
+   "ret_3m": -13.71,
+   "ret_6m": 6.65,
+   "pct_from_high": 25.08,
+   "sector": "Petrochemicals",
+   "market_cap_text": "1,198",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 225.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.32,
+   "pe_stored_vs_ttm_pct": 1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.7
+  },
+  {
+   "symbol": "TNPETRO",
+   "isin": "INE148A01019",
+   "name": "Tamilnadu PetroProducts Ltd",
+   "market_cap": 937.14,
+   "pe": 5.57,
+   "pb": 0.84,
+   "roe": 15.05,
+   "roce": 18.46,
+   "dividend_yield": 1.44,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 5.06,
+   "profit_cagr": -5.04,
+   "operating_margin": 10.83,
+   "return_1y": 2.86,
+   "ret_3m": -15.69,
+   "ret_6m": 18.22,
+   "pct_from_high": 29.05,
+   "sector": "Petrochemicals",
+   "market_cap_text": "937",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 173.11,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.41,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.9
+  },
+  {
+   "symbol": "KOTHARIPET",
+   "isin": "INE720A01015",
+   "name": "Kothari Petrochemicals Ltd",
+   "market_cap": 646.66,
+   "pe": 8.97,
+   "pb": 1.63,
+   "roe": 18.15,
+   "roce": 23.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 20.91,
+   "profit_cagr": 26.31,
+   "operating_margin": 16.01,
+   "return_1y": -9.59,
+   "ret_3m": -18.41,
+   "ret_6m": -9.94,
+   "pct_from_high": 29.32,
+   "sector": "Chemicals",
+   "market_cap_text": "647",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 73.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.85,
+   "pe_stored_vs_ttm_pct": 1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "AGARIND",
+   "isin": "INE204E01012",
+   "name": "Agarwal Industrial Corporation Ltd",
+   "market_cap": 607.8,
+   "pe": 13.68,
+   "pb": 0.85,
+   "roe": 6.21,
+   "roce": 9.42,
+   "dividend_yield": 0.81,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 12.82,
+   "profit_cagr": 1.45,
+   "operating_margin": 5.15,
+   "return_1y": -43.63,
+   "ret_3m": -2.42,
+   "ret_6m": -26.84,
+   "pct_from_high": 47.23,
+   "sector": "Petrochemicals",
+   "market_cap_text": "608",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 44.44,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.68,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "PASUPTAC",
+   "isin": "INE818B01023",
+   "name": "Pasupati Acrylon Ltd",
+   "market_cap": 540.23,
+   "pe": 4.88,
+   "pb": 1.1,
+   "roe": 22.51,
+   "roce": 26.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.21,
+   "sales_cagr": 14.85,
+   "profit_cagr": 10.19,
+   "operating_margin": 15.37,
+   "return_1y": 14.73,
+   "ret_3m": -12.25,
+   "ret_6m": -6.27,
+   "pct_from_high": 29.83,
+   "sector": "Petrochemicals",
+   "market_cap_text": "540",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 111.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.85,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "NEPTUNE",
+   "isin": "INE156901014",
+   "name": "Neptune Petrochemicals Ltd",
+   "market_cap": 403.9,
+   "pe": 11.69,
+   "pb": 2.37,
+   "roe": 17.8,
+   "roce": 24.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 9.68,
+   "profit_cagr": 20.84,
+   "operating_margin": 4.41,
+   "return_1y": -20.74,
+   "ret_3m": -0.31,
+   "ret_6m": -2.06,
+   "pct_from_high": 27.78,
+   "sector": "Chemicals",
+   "market_cap_text": "404",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "514165",
+   "isin": "INE862B01013",
+   "name": "Indian Acrylics Ltd",
+   "market_cap": 69.13,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -0.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -7.74,
+   "profit_cagr": null,
+   "operating_margin": -2.51,
+   "return_1y": -25.04,
+   "ret_3m": -13.38,
+   "ret_6m": -13.67,
+   "pct_from_high": 35.15,
+   "sector": "Chemicals",
+   "market_cap_text": "69",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "544920",
+   "isin": "INE0RMA01019",
+   "name": "Amtech Esters Ltd",
+   "market_cap": 54.74,
+   "pe": 13.69,
+   "pb": 2.76,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 22.31,
+   "profit_cagr": 18.47,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -44.09,
+   "ret_6m": null,
+   "pct_from_high": 51.52,
+   "sector": "Chemicals",
+   "market_cap_text": "55",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "531454",
+   "isin": "INE323D01020",
+   "name": "Polylink Polymers (India) Ltd",
+   "market_cap": 43.01,
+   "pe": 29.06,
+   "pb": 1.36,
+   "roe": 4.66,
+   "roce": 6.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 17.97,
+   "profit_cagr": 0.5,
+   "operating_margin": 2.44,
+   "return_1y": -5.44,
+   "ret_3m": -13.24,
+   "ret_6m": -2.31,
+   "pct_from_high": 25.19,
+   "sector": "Chemicals",
+   "market_cap_text": "43",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "506858",
+   "isin": "INE636P01011",
+   "name": "Gujarat Petrosynthese Ltd",
+   "market_cap": 29.61,
+   "pe": 9.84,
+   "pb": 0.55,
+   "roe": 5.59,
+   "roce": 6.91,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 3.15,
+   "profit_cagr": -14.01,
+   "operating_margin": 11.93,
+   "return_1y": -20.0,
+   "ret_3m": -6.4,
+   "ret_6m": -13.06,
+   "pct_from_high": 31.02,
+   "sector": "Chemicals",
+   "market_cap_text": "30",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": 3.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.84,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "530027",
+   "isin": "INE563D01013",
+   "name": "Aadi Industries Ltd",
+   "market_cap": 8.17,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 3.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": 11.28,
+   "operating_margin": -142.18,
+   "return_1y": 49.36,
+   "ret_3m": -2.96,
+   "ret_6m": -5.75,
+   "pct_from_high": 39.17,
+   "sector": "Chemicals",
+   "market_cap_text": "8",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Petrochemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SPLPETRO",
+   "name": "Supreme Petrochem Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1117.8,
+    1280.9,
+    1605.7,
+    1714.5,
+    1983.5
+   ],
+   "operating_profit": [
+    78.7,
+    70.8,
+    255.3,
+    332.4,
+    151.9
+   ],
+   "net_profit": [
+    48.3,
+    30.6,
+    168.6,
+    237.3,
+    96.2
+   ],
+   "other_income": [
+    8.7,
+    8.8,
+    10.7,
+    17.4,
+    11.4
+   ],
+   "total_income": [
+    1126.5,
+    1289.8,
+    1616.4,
+    1731.9,
+    1994.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 77.5,
+   "revenue_qoq_pct": 15.7,
+   "net_profit_yoy_pct": 99.2,
+   "op_margin_pct": [
+    7.0,
+    5.5,
+    15.9,
+    19.4,
+    7.7
+   ],
+   "revenue_text": [
+    "1,118",
+    "1,281",
+    "1,606",
+    "1,715",
+    "1,984"
+   ],
+   "net_profit_text": [
+    "48",
+    "31",
+    "169",
+    "237",
+    "96"
+   ],
+   "other_income_text": [
+    "9",
+    "9",
+    "11",
+    "17",
+    "11"
+   ],
+   "total_income_text": [
+    "1,126",
+    "1,290",
+    "1,616",
+    "1,732",
+    "1,995"
+   ],
+   "total_income_yoy_pct": 77.1,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5406
+   ],
+   "net_profit_yearly": [
+    329
+   ],
+   "operating_profit_yearly": [
+    521
+   ],
+   "op_margin_yearly_pct": [
+    9.6
+   ],
+   "ttm_net_profit": 532.63,
+   "pe_ttm": 23.72
+  },
+  {
+   "symbol": "SWANCORP",
+   "name": "SWAN Corp Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1138.3,
+    1150.0,
+    869.6,
+    1013.8,
+    1045.9
+   ],
+   "operating_profit": [
+    5.0,
+    25.3,
+    -260.9,
+    -3.8,
+    -4.5
+   ],
+   "net_profit": [
+    -3.8,
+    -9.9,
+    268.7,
+    -31.4,
+    507.0
+   ],
+   "other_income": [
+    47.0,
+    27.5,
+    638.9,
+    34.0,
+    76.2
+   ],
+   "total_income": [
+    1185.3,
+    1177.5,
+    1508.6,
+    1047.7,
+    1122.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.1,
+   "revenue_qoq_pct": 3.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    0.4,
+    2.2,
+    -30.0,
+    -0.4,
+    -0.4
+   ],
+   "revenue_text": [
+    "1,138",
+    "1,150",
+    "870",
+    "1,014",
+    "1,046"
+   ],
+   "net_profit_text": [
+    "−4",
+    "−10",
+    "269",
+    "−31",
+    "507"
+   ],
+   "other_income_text": [
+    "47",
+    "27",
+    "639",
+    "34",
+    "76"
+   ],
+   "total_income_text": [
+    "1,185",
+    "1,178",
+    "1,509",
+    "1,048",
+    "1,122"
+   ],
+   "total_income_yoy_pct": -5.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    487,
+    1438,
+    5017,
+    4938,
+    4371
+   ],
+   "net_profit_yearly": [
+    -158,
+    -61,
+    301,
+    755,
+    274
+   ],
+   "operating_profit_yearly": [
+    68,
+    231,
+    868,
+    -141,
+    -204
+   ],
+   "op_margin_yearly_pct": [
+    14.0,
+    16.1,
+    17.3,
+    -2.9,
+    -4.7
+   ],
+   "revenue_cagr_4y_pct": 73.1,
+   "ttm_net_profit": 734.35,
+   "pe_ttm": 11.6
+  },
+  {
+   "symbol": "RAIN",
+   "name": "Rain Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4475.7,
+    4300.7,
+    4520.7,
+    5167.2,
+    5485.9
+   ],
+   "operating_profit": [
+    626.9,
+    500.8,
+    696.6,
+    964.0,
+    842.8
+   ],
+   "net_profit": [
+    106.0,
+    13.5,
+    121.4,
+    296.2,
+    210.7
+   ],
+   "other_income": [
+    35.0,
+    50.5,
+    46.1,
+    33.1,
+    35.6
+   ],
+   "total_income": [
+    4510.7,
+    4351.2,
+    4566.9,
+    5200.2,
+    5521.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.6,
+   "revenue_qoq_pct": 6.2,
+   "net_profit_yoy_pct": 98.7,
+   "op_margin_pct": [
+    14.0,
+    11.6,
+    15.4,
+    18.7,
+    15.4
+   ],
+   "revenue_text": [
+    "4,476",
+    "4,301",
+    "4,521",
+    "5,167",
+    "5,486"
+   ],
+   "net_profit_text": [
+    "106",
+    "14",
+    "121",
+    "296",
+    "211"
+   ],
+   "other_income_text": [
+    "35",
+    "51",
+    "46",
+    "33",
+    "36"
+   ],
+   "total_income_text": [
+    "4,511",
+    "4,351",
+    "4,567",
+    "5,200",
+    "5,521"
+   ],
+   "total_income_yoy_pct": 22.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14527,
+    21011,
+    18141,
+    15374,
+    16946
+   ],
+   "net_profit_yearly": [
+    580,
+    1439,
+    -938,
+    -564,
+    43
+   ],
+   "operating_profit_yearly": [
+    2361,
+    3536,
+    933,
+    1274,
+    2137
+   ],
+   "op_margin_yearly_pct": [
+    16.3,
+    16.8,
+    5.1,
+    8.3,
+    12.6
+   ],
+   "revenue_cagr_4y_pct": 3.9,
+   "ttm_net_profit": 641.82,
+   "pe_ttm": 7.89
+  },
+  {
+   "symbol": "DCW",
+   "name": "DCW Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    539.2,
+    519.8,
+    609.1,
+    541.9,
+    662.9
+   ],
+   "operating_profit": [
+    58.0,
+    45.2,
+    64.6,
+    35.8,
+    47.5
+   ],
+   "net_profit": [
+    13.8,
+    4.9,
+    18.1,
+    34.5,
+    10.4
+   ],
+   "other_income": [
+    4.6,
+    4.8,
+    5.6,
+    5.7,
+    7.1
+   ],
+   "total_income": [
+    543.8,
+    524.6,
+    614.7,
+    547.6,
+    670.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.9,
+   "revenue_qoq_pct": 22.3,
+   "net_profit_yoy_pct": -25.0,
+   "op_margin_pct": [
+    10.8,
+    8.7,
+    10.6,
+    6.6,
+    7.2
+   ],
+   "revenue_text": [
+    "539",
+    "520",
+    "609",
+    "542",
+    "663"
+   ],
+   "net_profit_text": [
+    "14",
+    "5",
+    "18",
+    "35",
+    "10"
+   ],
+   "other_income_text": [
+    "5",
+    "5",
+    "6",
+    "6",
+    "7"
+   ],
+   "total_income_text": [
+    "544",
+    "525",
+    "615",
+    "548",
+    "670"
+   ],
+   "total_income_yoy_pct": 23.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2455,
+    2634,
+    1872,
+    2000,
+    2144
+   ],
+   "net_profit_yearly": [
+    108,
+    192,
+    16,
+    30,
+    48
+   ],
+   "operating_profit_yearly": [
+    325,
+    428,
+    176,
+    193,
+    222
+   ],
+   "op_margin_yearly_pct": [
+    13.2,
+    16.3,
+    9.4,
+    9.7,
+    10.3
+   ],
+   "revenue_cagr_4y_pct": -3.3,
+   "ttm_net_profit": 67.89,
+   "pe_ttm": 21.09
+  },
+  {
+   "symbol": "MANALIPETC",
+   "name": "Manali Petrochemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    248.0,
+    247.0,
+    292.7,
+    274.7,
+    395.6
+   ],
+   "operating_profit": [
+    20.3,
+    14.0,
+    24.9,
+    82.8,
+    79.0
+   ],
+   "net_profit": [
+    18.1,
+    68.4,
+    29.0,
+    64.4,
+    63.5
+   ],
+   "other_income": [
+    12.9,
+    19.8,
+    6.8,
+    13.8,
+    18.8
+   ],
+   "total_income": [
+    260.9,
+    266.8,
+    299.4,
+    288.5,
+    414.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 59.5,
+   "revenue_qoq_pct": 44.0,
+   "net_profit_yoy_pct": 249.9,
+   "op_margin_pct": [
+    8.2,
+    5.7,
+    8.5,
+    30.1,
+    20.0
+   ],
+   "revenue_text": [
+    "248",
+    "247",
+    "293",
+    "275",
+    "396"
+   ],
+   "net_profit_text": [
+    "18",
+    "68",
+    "29",
+    "64",
+    "64"
+   ],
+   "other_income_text": [
+    "13",
+    "20",
+    "7",
+    "14",
+    "19"
+   ],
+   "total_income_text": [
+    "261",
+    "267",
+    "299",
+    "288",
+    "414"
+   ],
+   "total_income_yoy_pct": 58.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1672,
+    1181,
+    1032,
+    897,
+    1022
+   ],
+   "net_profit_yearly": [
+    381,
+    51,
+    19,
+    29,
+    130
+   ],
+   "operating_profit_yearly": [
+    529,
+    79,
+    45,
+    58,
+    82
+   ],
+   "op_margin_yearly_pct": [
+    31.6,
+    6.6,
+    4.3,
+    6.5,
+    8.0
+   ],
+   "revenue_cagr_4y_pct": -11.6,
+   "ttm_net_profit": 225.32,
+   "pe_ttm": 5.32
+  },
+  {
+   "symbol": "TNPETRO",
+   "name": "Tamilnadu PetroProducts Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    457.3,
+    421.3,
+    124.5,
+    780.1,
+    937.1
+   ],
+   "operating_profit": [
+    41.3,
+    31.1,
+    11.4,
+    120.5,
+    104.9
+   ],
+   "net_profit": [
+    34.2,
+    19.9,
+    8.1,
+    80.1,
+    65.0
+   ],
+   "other_income": [
+    13.5,
+    8.2,
+    3.6,
+    6.7,
+    7.5
+   ],
+   "total_income": [
+    470.8,
+    429.4,
+    128.1,
+    786.9,
+    944.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 104.9,
+   "revenue_qoq_pct": 20.1,
+   "net_profit_yoy_pct": 89.9,
+   "op_margin_pct": [
+    9.0,
+    7.4,
+    9.2,
+    15.5,
+    11.2
+   ],
+   "revenue_text": [
+    "457",
+    "421",
+    "124",
+    "780",
+    "937"
+   ],
+   "net_profit_text": [
+    "34",
+    "20",
+    "8",
+    "80",
+    "65"
+   ],
+   "other_income_text": [
+    "13",
+    "8",
+    "4",
+    "7",
+    "7"
+   ],
+   "total_income_text": [
+    "471",
+    "429",
+    "128",
+    "787",
+    "945"
+   ],
+   "total_income_yoy_pct": 100.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1806,
+    2150,
+    1669,
+    1827,
+    1466
+   ],
+   "net_profit_yearly": [
+    175,
+    94,
+    50,
+    58,
+    97
+   ],
+   "operating_profit_yearly": [
+    248,
+    128,
+    72,
+    63,
+    131
+   ],
+   "op_margin_yearly_pct": [
+    13.7,
+    5.9,
+    4.3,
+    3.5,
+    8.9
+   ],
+   "revenue_cagr_4y_pct": -5.1,
+   "ttm_net_profit": 173.11,
+   "pe_ttm": 5.41
+  },
+  {
+   "symbol": "KOTHARIPET",
+   "name": "Kothari Petrochemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    143.0,
+    134.8,
+    152.9,
+    146.5,
+    165.4
+   ],
+   "operating_profit": [
+    25.0,
+    25.4,
+    23.9,
+    21.9,
+    24.2
+   ],
+   "net_profit": [
+    18.4,
+    18.7,
+    17.8,
+    17.0,
+    19.5
+   ],
+   "other_income": [
+    2.1,
+    2.3,
+    2.5,
+    2.9,
+    3.3
+   ],
+   "total_income": [
+    145.1,
+    137.1,
+    155.4,
+    149.4,
+    168.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.6,
+   "revenue_qoq_pct": 12.9,
+   "net_profit_yoy_pct": 6.0,
+   "op_margin_pct": [
+    17.5,
+    18.8,
+    15.6,
+    14.9,
+    14.7
+   ],
+   "revenue_text": [
+    "143",
+    "135",
+    "153",
+    "146",
+    "165"
+   ],
+   "net_profit_text": [
+    "18",
+    "19",
+    "18",
+    "17",
+    "20"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "2",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "145",
+    "137",
+    "155",
+    "149",
+    "169"
+   ],
+   "total_income_yoy_pct": 16.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    382,
+    482,
+    603,
+    577,
+    591
+   ],
+   "net_profit_yearly": [
+    33,
+    39,
+    64,
+    66,
+    72
+   ],
+   "operating_profit_yearly": [
+    50,
+    57,
+    96,
+    80,
+    97
+   ],
+   "op_margin_yearly_pct": [
+    13.1,
+    11.8,
+    15.9,
+    13.9,
+    16.4
+   ],
+   "revenue_cagr_4y_pct": 11.6,
+   "ttm_net_profit": 73.05,
+   "pe_ttm": 8.85
+  },
+  {
+   "symbol": "AGARIND",
+   "name": "Agarwal Industrial Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    244.8,
+    408.4,
+    405.4,
+    433.3,
+    308.6
+   ],
+   "operating_profit": [
+    28.0,
+    20.6,
+    32.5,
+    29.9,
+    32.4
+   ],
+   "net_profit": [
+    12.0,
+    2.8,
+    15.8,
+    10.3,
+    15.5
+   ],
+   "other_income": [
+    5.0,
+    4.5,
+    6.4,
+    2.8,
+    3.5
+   ],
+   "total_income": [
+    249.8,
+    413.0,
+    411.8,
+    436.1,
+    312.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.1,
+   "revenue_qoq_pct": -28.8,
+   "net_profit_yoy_pct": 29.6,
+   "op_margin_pct": [
+    11.4,
+    5.1,
+    8.0,
+    6.9,
+    10.5
+   ],
+   "revenue_text": [
+    "245",
+    "408",
+    "405",
+    "433",
+    "309"
+   ],
+   "net_profit_text": [
+    "12",
+    "3",
+    "16",
+    "10",
+    "16"
+   ],
+   "other_income_text": [
+    "5",
+    "5",
+    "6",
+    "3",
+    "4"
+   ],
+   "total_income_text": [
+    "250",
+    "413",
+    "412",
+    "436",
+    "312"
+   ],
+   "total_income_yoy_pct": 24.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1598,
+    2015,
+    2125,
+    2399,
+    1652
+   ],
+   "net_profit_yearly": [
+    64,
+    92,
+    109,
+    116,
+    44
+   ],
+   "operating_profit_yearly": [
+    106,
+    136,
+    173,
+    202,
+    117
+   ],
+   "op_margin_yearly_pct": [
+    6.6,
+    6.7,
+    8.1,
+    8.4,
+    7.1
+   ],
+   "revenue_cagr_4y_pct": 0.8,
+   "ttm_net_profit": 44.44,
+   "pe_ttm": 13.68
+  },
+  {
+   "symbol": "PASUPTAC",
+   "name": "Pasupati Acrylon Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    280.2,
+    269.2,
+    244.6,
+    238.3,
+    274.7
+   ],
+   "operating_profit": [
+    27.1,
+    39.2,
+    38.8,
+    39.0,
+    45.6
+   ],
+   "net_profit": [
+    16.2,
+    25.7,
+    26.3,
+    27.4,
+    32.0
+   ],
+   "other_income": [
+    1.4,
+    2.3,
+    2.3,
+    3.1,
+    1.8
+   ],
+   "total_income": [
+    281.6,
+    271.6,
+    246.9,
+    241.3,
+    276.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.0,
+   "revenue_qoq_pct": 15.3,
+   "net_profit_yoy_pct": 97.6,
+   "op_margin_pct": [
+    9.7,
+    14.6,
+    15.8,
+    16.4,
+    16.6
+   ],
+   "revenue_text": [
+    "280",
+    "269",
+    "245",
+    "238",
+    "275"
+   ],
+   "net_profit_text": [
+    "16",
+    "26",
+    "26",
+    "27",
+    "32"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "2",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "282",
+    "272",
+    "247",
+    "241",
+    "277"
+   ],
+   "total_income_yoy_pct": -1.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    776,
+    828,
+    575,
+    621,
+    1010
+   ],
+   "net_profit_yearly": [
+    46,
+    36,
+    13,
+    35,
+    70
+   ],
+   "operating_profit_yearly": [
+    62,
+    50,
+    16,
+    45,
+    111
+   ],
+   "op_margin_yearly_pct": [
+    8.1,
+    6.0,
+    2.8,
+    7.2,
+    11.0
+   ],
+   "revenue_cagr_4y_pct": 6.8,
+   "ttm_net_profit": 111.37,
+   "pe_ttm": 4.85
+  },
+  {
+   "symbol": "NEPTUNE",
+   "name": "Neptune Petrochemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "514165",
+   "name": "Indian Acrylics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544920",
+   "name": "Amtech Esters Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2024"
+   ],
+   "revenue": [
+    8.4
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    0.7
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    27,
+    37,
+    41
+   ],
+   "net_profit_yearly": [
+    3,
+    4,
+    4
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531454",
+   "name": "Polylink Polymers (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "506858",
+   "name": "Gujarat Petrosynthese Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4.2,
+    7.3,
+    6.0,
+    7.3,
+    8.0
+   ],
+   "operating_profit": [
+    -0.2,
+    0.6,
+    -0.2,
+    0.4,
+    0.2
+   ],
+   "net_profit": [
+    0.3,
+    1.0,
+    0.4,
+    0.9,
+    0.7
+   ],
+   "other_income": [
+    0.7,
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "total_income": [
+    5.0,
+    8.1,
+    6.8,
+    8.2,
+    8.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 88.0,
+   "revenue_qoq_pct": 8.9,
+   "net_profit_yoy_pct": 121.9,
+   "op_margin_pct": [
+    -5.9,
+    8.5,
+    -3.3,
+    5.4,
+    2.9
+   ],
+   "revenue_text": [
+    "4",
+    "7",
+    "6",
+    "7",
+    "8"
+   ],
+   "net_profit_text": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "5",
+    "8",
+    "7",
+    "8",
+    "9"
+   ],
+   "total_income_yoy_pct": 74.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30,
+    20,
+    14,
+    17,
+    23
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    2,
+    1,
+    2
+   ],
+   "operating_profit_yearly": [
+    1,
+    0,
+    -1,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    2.8,
+    -1.0,
+    -9.9,
+    -3.9,
+    0.6
+   ],
+   "revenue_cagr_4y_pct": -6.9,
+   "ttm_net_profit": 3.01,
+   "pe_ttm": 9.84
+  },
+  {
+   "symbol": "530027",
+   "name": "Aadi Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "15 listed companies; FinLit covers 1, worth ₹0.13 lakh Cr. Supreme Petrochem's revenue rose 77% and profit roughly doubled in Jul–Sep 2026 as volumes rose 24% and prices climbed. The median stock trades at 24.0× earnings and is up 3% in a year.",
+     "text": "Companies 15 1 with full data Total market value ₹12,883 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +99.2% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 24.0× Companies with a profit Median 1-year move +3.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 77% and profit roughly doubled: volumes rose 24% and selling prices climbed with crude.",
+     "text": "23 Oct Supreme Petrochem : revenue ₹1,984 Cr (+77.4%); profit ₹97 Cr, about double a year earlier; sales volume 95,242 tonnes (+24%). 23 Oct Profit was lower than in Apr–Jun; festive demand and more speciality grades helped the quarter. Oct The Indian crude basket averaged $119.91 a barrel in October, against $65.08 a year earlier. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that turn oil and gas products into plastics and chemical building blocks.",
+     "text": "Supreme Petrochem is India's largest maker of polystyrene i and expandable polystyrene, used in fridges, air conditioners, TVs, packaging and insulation. It buys styrene and sells to appliance and packaging makers. FinLit lists Supreme Petrochem alone here; the big integrated refiners that also make plastics are classified elsewhere. Who does what Company What it does Supreme Petrochem Polystyrene, expandable polystyrene"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Supreme Petrochem is the only company here, so the table below sets out its quarter as reported.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Polystyrene and styrenics Supreme Petrochem ₹0.13 lakh Cr +77.5% ₹96 Cr +99.2% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Supreme Petrochem, Jul–Sep 2026, as reported Measure Jul–Sep 2026 Change Notes Reported Revenue from operations ₹1,984 Cr +77.4% ₹1,118 Cr a year earlier 23 Oct Sales volume 95,242 tonnes +24% Higher prices did the rest 23 Oct Operating profit (EBITDA) ₹149 Cr +91% Margin 7.6% against 7.1% 23 Oct Profit ₹97 Cr About double Below Apr–Jun 23 Oct Sources: Supreme Petrochem results and investor presentation, 23 Oct 2026, on NSE ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Consumer durables output rose 21.4% in October 2026; appliance makers are Supreme Petrochem's biggest buyers.",
+     "text": "Measure Latest Period What it tells you Consumer durables output (IIP) +21.4% Oct 2026 Appliance demand Indian crude basket $119.91 a barrel Oct 2026 $65.08 a year earlier Supreme Petrochem volume 95,242 tonnes (+24%) Jul–Sep 2026 Demand Supreme Petrochem revenue ₹1,984 Cr (+77.4%) Jul–Sep 2026 Volumes and prices Operating margin 7.6% Jul–Sep 2026 7.1% a year earlier Sources: MoSPI ; PPAC ; Supreme Petrochem."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Polystyrene i makers earn the spread between styrene costs and product prices; when crude rises, prices and revenue rise, but the spread matters more. Operating margin was 7.7% against 7.0%.",
+     "text": "Spread. Product price minus styrene cost. Volumes. Follow appliance and packaging demand. Speciality grades. Earn more than standard grades. Inventory. Rising prices give gains; falling prices, losses."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a petrochemical company",
+     "lead": "Read volumes, margin per tonne and inventory gains first; revenue moves with crude.",
+     "text": "Check What it tells you Volumes Real demand Margin per tonne Spread Inventory gains One-off price effects Speciality share Mix Crude price Revenue level Median P/E here is 24.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 23.8% below its high and moved −16.3% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −23.8% Latest price Median 3-month move −16.3% Weekly closes Value-weighted 3 months −16.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Part of the jump came from prices: volumes rose 24%, but revenue 77% as crude nearly doubled.",
+     "text": "Supporting Pressuring Volumes +24% Profit lower than Apr–Jun Appliance demand strong Crude price swings More speciality grades Import competition What would answer it: volumes and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 77.5% and net profit rose 99.2%. Profit grew at 1 of 1; the median company's sales grew 77.5%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +77.5% ₹1,984 Cr combined Operating profit +93.0% Margin 7.7% (was 7.0%) Net profit +99.2% ₹96 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Supreme Petrochem ₹1,984 Cr +77.5% +93.0% 7.7% ₹96 Cr +99.2% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Supreme Petrochem is the largest at ₹12,883 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Supreme Petrochem Polystyrene, expandable polystyrene 12,883 24.0× 20.8% +77.5% +3.2% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 4.3% (+0.61 pts in a year) and domestic institutions 3.8% (−0.04 pts); promoters hold 64.2%.",
+     "text": "Foreign institutions 4.3% +0.61 pts in a year Domestic institutions 3.8% −0.04 pts in a year Promoters 64.2% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Supreme Petrochem 64.24% 0.00 pts 4.31% +0.61 pts 3.84% −0.04 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Import duties, quality rules and crude prices shape petrochemical makers.",
+     "text": "Rule What it does Source Chemicals policy Petrochemical policy and data. Department of Chemicals and Petrochemicals Crude prices Indian crude basket. PPAC Standards Quality control orders on polymers. BIS Trade Imports and anti-dumping. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Falling prices, weaker appliance demand and imports would show first.",
+     "text": "Risk The number that would show it early Price falls Inventory losses Appliance demand Volumes Imports Spreads Crude Working capital"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 15 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Supreme Petrochem do in Jul–Sep 2026? Revenue +77.4% to ₹1,984 Cr; profit about doubled to ₹97 Cr; volumes +24%. What is polystyrene used for? Appliance parts, packaging and foam insulation. Why did revenue rise so much? Higher volumes and higher prices as crude nearly doubled."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC : crude basket MoSPI : IIP, October 2026 Supreme Petrochem, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +77.5%, profit +99.2%. Source: FinLit. Supreme Petrochem. Revenue +77.4%. Source: Supreme Petrochem. Volumes. +24%. Source: Supreme Petrochem. Crude. $119.91 a barrel in October. Source: PPAC. Valuation. Median P/E 24.0×; median one-year return +3.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +77.5%, operating profit +93.0%, net profit +99.2% on a year earlier, across 1 companies; operating margin 7.7% against 7.0%.",
+     "text": "Revenue ₹1,984 Cr +77.5% YoY Operating profit ₹152 Cr +93.0% YoY Operating margin 7.7% was 7.0% Net profit ₹96 Cr +99.2% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +15.7% and operating profit −54.3%. FinLit quarterly results data. Figures cover 1 company of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 24.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Supreme Petrochem 12,883 24.0× 4.99× 14.8× 20.8% 27.1% 0.00 9.6% – +3.2% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹5,406 Cr of annual revenue. Supreme Petrochem sells the most (100%).",
+     "text": "Supreme Petrochem competes with INEOS Styrolution, imports from Asia and the Middle East, and other plastics. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Supreme Petrochem 5,406 100.0% 329 6.1% 27.1% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 77%: appliance demand, crude prices, spreads and speciality grades drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Appliances Fridges, ACs, TVs Strong Crude Styrene costs Nearly doubled Spreads Margin per tonne Profit Speciality Higher margins Rising share"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Supreme Petrochem gave no numeric guidance with its results.",
+     "text": "Company What management said When Supreme Petrochem No numeric guidance; volumes +24% and more speciality grades. Results, 23 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 24.0×, median P/B 4.99×, median EV/EBITDA 14.8×. Lowest P/B: Supreme Petrochem (4.99×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Supreme Petrochem 24.0× 4.99× 14.8× 1.53% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 4.3% (+0.61 pts in a year) and domestic institutions 3.8% (−0.04 pts); promoters hold 64.2%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Supreme Petrochem 64.24% 0.00 pts 4.31% +0.61 pts 3.84% −0.04 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Supreme Petrochem holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Supreme Petrochem 12,883 100.0% ₹5,406 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −16.3%; over a year +3.2%, against +3.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Supreme Petrochem −2.8% −16.3% +3.2% −23.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Supreme Petrochem ₹12,883 Cr Polystyrene, expandable polystyrene Jul–Sep 2026: revenue ₹1,984 Cr ( +77.5% ), operating profit ₹152 Cr ( +93.0% ), net profit ₹96 Cr ( +99.2% ). P/E 24.0×, ROE 20.8%, debt/equity 0.00, 1 year +3.2% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Falling prices, weaker appliance demand and imports would show first.",
+     "text": "Risk Most exposed Why Price falls Companies here Inventory losses Appliance demand Companies here Volumes Imports Companies here Spreads Crude Companies here Working capital"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand is strong; profit depends on spreads as crude moves.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Polystyrene i Appliances Imports Volumes Expandable polystyrene Packaging, insulation Prices Spreads Speciality grades Higher value Qualification Mix Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: industrial output for November around 12 Jan 2027; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 12 Jan 2027 Industrial output (IIP) for November · MoSPI Consumer durables output. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Supreme Petrochem do in Jul–Sep 2026? Revenue +77.4% to ₹1,984 Cr; profit about doubled to ₹97 Cr; volumes +24%. What is polystyrene used for? Appliance parts, packaging and foam insulation. Why did revenue rise so much? Higher volumes and higher prices as crude nearly doubled."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Polystyrene A plastic made from styrene, used in appliance parts, packaging and disposable items; expandable polystyrene is the light foam used in packing."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources PPAC : crude basket MoSPI : IIP, October 2026 Supreme Petrochem, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
