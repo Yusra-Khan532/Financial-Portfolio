@@ -3,7 +3,7 @@
  "industry": "Pharmaceuticals & Biotechnology",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:34:35+00:00",
+ "fetched_at": "2026-12-21T13:03:03+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -1396,6 +1396,9 @@
   },
   "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Biotechnology answered 404"
+ },
  "unlisted": {
   "doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--biotechnology",
   "checked_on": "2026-12-21",
@@ -2743,41 +2746,11 @@
   },
   {
    "symbol": "539470",
-   "name": "Shree Ganesh Biotech (India) Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "539206",
-   "name": "Genomic Valley Biotech Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "ENNATURE",

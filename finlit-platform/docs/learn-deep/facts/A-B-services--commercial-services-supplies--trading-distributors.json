@@ -3,7 +3,7 @@
  "industry": "Commercial Services & Supplies",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:36:26+00:00",
+ "fetched_at": "2026-12-21T13:04:58+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Trading%20%26%20Distributors answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-services--commercial-services-supplies--trading-distributors",
@@ -536,14 +539,20 @@
   "median_return_1y": -7.2,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 16.6,
-  "with_pe_ttm": 15,
+  "median_pe_ttm": 18.7,
+  "with_pe_ttm": 16,
   "rose_1y": 20,
   "fell_1y": 24,
   "with_return_1y": 44,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
   "with_pe": 37,
   "pe_stored_differs": [
+   {
+    "symbol": "BNAGROCHEM",
+    "pe_stored": 124.13,
+    "pe_ttm": 130.85,
+    "differs_pct": -5.1
+   },
    {
     "symbol": "512109",
     "pe_stored": 11.68,
@@ -583,39 +592,39 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 10,
+   "companies": 11,
    "revenue": [
-    30728.3,
-    32554.0,
-    34966.4,
-    36591.6,
-    44301.5
+    30944.8,
+    32746.1,
+    35227.8,
+    36849.2,
+    45051.5
    ],
    "net_profit": [
-    634.5,
-    592.9,
-    561.2,
-    678.4,
-    720.1
+    652.4,
+    586.1,
+    564.2,
+    681.4,
+    728.4
    ],
    "revenue_text": [
-    "30,728",
-    "32,554",
-    "34,966",
-    "36,592",
-    "44,302"
+    "30,945",
+    "32,746",
+    "35,228",
+    "36,849",
+    "45,052"
    ],
    "net_profit_text": [
-    "634",
-    "593",
-    "561",
-    "678",
-    "720"
+    "652",
+    "586",
+    "564",
+    "681",
+    "728"
    ],
-   "revenue_yoy_pct": 44.2,
-   "revenue_qoq_pct": 21.1,
-   "net_profit_yoy_pct": 13.5,
-   "net_profit_qoq_pct": 6.1,
+   "revenue_yoy_pct": 45.6,
+   "revenue_qoq_pct": 22.3,
+   "net_profit_yoy_pct": 11.6,
+   "net_profit_qoq_pct": 6.9,
    "op_margin_pct": [
     2.0,
     2.0,
@@ -625,7 +634,7 @@
    ]
   },
   "quarter_profit_grew": 7,
-  "quarter_profit_fell": 2,
+  "quarter_profit_fell": 3,
   "quarter_in_loss": 2
  },
  "companies": [
@@ -835,11 +844,16 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 7.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 130.85,
+   "pe_stored_vs_ttm_pct": -5.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 1.6
   },
   {
@@ -8315,60 +8329,126 @@
   },
   {
    "symbol": "517172",
-   "name": "Pervasive Commodities Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "CNL",
-   "name": "Creative Newtech Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "BNAGROCHEM",
    "name": "BN Agrochem Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    216.5,
+    192.1,
+    261.4,
+    257.6,
+    750.0
+   ],
+   "operating_profit": [
+    1.3,
+    -16.2,
+    4.2,
+    5.9,
+    11.1
+   ],
+   "net_profit": [
+    17.9,
+    -6.8,
+    3.0,
+    3.0,
+    8.3
+   ],
+   "other_income": [
+    0.0,
+    8.8,
+    0.4,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    216.5,
+    200.9,
+    261.7,
+    257.6,
+    750.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 246.5,
+   "revenue_qoq_pct": 191.2,
+   "net_profit_yoy_pct": -53.9,
+   "op_margin_pct": [
+    0.6,
+    -8.4,
+    1.6,
+    2.3,
+    1.5
+   ],
+   "revenue_text": [
+    "216",
+    "192",
+    "261",
+    "258",
+    "750"
+   ],
+   "net_profit_text": [
+    "18",
+    "−7",
+    "3",
+    "3",
+    "8"
+   ],
+   "other_income_text": [
+    "0",
+    "9",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "216",
+    "201",
+    "262",
+    "258",
+    "750"
+   ],
+   "total_income_yoy_pct": 246.5,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    299,
+    873
+   ],
+   "net_profit_yearly": [
+    -3,
+    20,
+    34
+   ],
+   "operating_profit_yearly": [
+    -3,
+    -37,
+    22
+   ],
+   "op_margin_yearly_pct": [
+    -44.0,
+    -12.5,
+    2.5
+   ],
+   "ttm_net_profit": 7.42,
+   "pe_ttm": 130.85
   },
   {
    "symbol": "HPTL",
@@ -8807,60 +8887,15 @@
   },
   {
    "symbol": "538563",
-   "name": "Smt Engineering Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "532645",
-   "name": "Beeyu Overseas Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "524480",
-   "name": "Riddhi Siddhi Gluco Biols Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "OSWALAGRO",
@@ -8990,22 +9025,7 @@
   },
   {
    "symbol": "523874",
-   "name": "East India Drums & Barrels Manufacturing Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "KOTHARIPRO",
@@ -9135,60 +9155,15 @@
   },
   {
    "symbol": "531191",
-   "name": "Filtron Engineers Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "538537",
-   "name": "Pipan Oils Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "512026",
-   "name": "Vega Jewellers Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "539834",
