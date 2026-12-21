@@ -29,9 +29,200 @@
   "status": "not at the sector level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-S-diversified.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-S-diversified",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "tatasons",
+    "name": "Tata Sons Private Limited",
+    "cin": null,
+    "basic_industry": "Diversified",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The principal investment holding company and promoter of the Tata companies and owner of the Tata brand; with its subsidiaries, associates and joint ventures it works in technology, steel, automotive, consumer and retail, infrastructure, financial services, aerospace and defence, tourism, telecom and media, trading and investments.",
+    "aliases": [
+     "Tata Sons"
+    ],
+    "site": "tata.com"
+   },
+   {
+    "key": "bcipl",
+    "name": "Bahadur Chand Investments Private Limited",
+    "cin": null,
+    "basic_industry": "Diversified",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Brijmohan Lal Om Parkash, a partnership firm (about 100%)",
+    "what": "A core investment company that is a holding company of the Munjal family's Hero Group: with its parent it holds about 34% of Hero MotoCorp, and both hold stakes in other Hero group companies such as Hero FinCorp and Hero Future Energies.",
+    "aliases": [
+     "BCIPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "tatasons",
+    "measure": "revenue",
+    "label": "Total revenue (consolidated)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 592673.56,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+    "page": 2,
+    "quote": "Total Revenue showed an increase of 24% to ` 5,92,673.56 crore."
+   },
+   {
+    "company": "tatasons",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 40985.19,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+    "page": 2,
+    "quote": "Profit after tax for the year was ` 40,985.19 crore compared to ` 49,000.66 crore in the previous year."
+   },
+   {
+    "company": "tatasons",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 49000.66,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+    "page": 2,
+    "quote": "Profit after tax for the year was ` 40,985.19 crore compared to ` 49,000.66 crore in the previous year."
+   },
+   {
+    "company": "tatasons",
+    "measure": "gross_debt",
+    "label": "Gross debt (consolidated)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 346230.41,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+    "page": 2,
+    "quote": "Gross debt 2,71,473.94 3,46,230.41 74,756.47"
+   },
+   {
+    "company": "tatasons",
+    "measure": "net_worth",
+    "label": "Net worth (consolidated)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 317881.24,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+    "page": 2,
+    "quote": "Networth 2,77,022.69 3,17,881.24 40,858.55"
+   },
+   {
+    "company": "tatasons",
+    "measure": "subsidiaries",
+    "label": "Number of subsidiaries",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 323,
+    "unit": "companies",
+    "source_kind": "annual_report",
+    "link": "https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Management-Discussion-Analysis-FY25.pdf",
+    "page": 1,
+    "quote": "As on March 31, 2025, Tata Sons has 323 subsidiaries and the Company together with its subsidiaries has 39 associates"
+   },
+   {
+    "company": "bcipl",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 600.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141048",
+    "page": 4,
+    "quote": "Operating income (OI) 582.7 600.8 987.1 1,028.3"
+   },
+   {
+    "company": "bcipl",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 582.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141048",
+    "page": 4,
+    "quote": "Operating income (OI) 582.7 600.8 987.1 1,028.3"
+   },
+   {
+    "company": "bcipl",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 199.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141048",
+    "page": 4,
+    "quote": "PAT 103.4 199.5 296.8 406.3"
+   },
+   {
+    "company": "bcipl",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 103.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141048",
+    "page": 4,
+    "quote": "PAT 103.4 199.5 296.8 406.3"
+   },
+   {
+    "company": "bcipl",
+    "measure": "stake",
+    "label": "Combined stake of the holding entities in Hero MotoCorp",
+    "period": "11 Feb 2026",
+    "period_end": "2026-02-11",
+    "value": 34,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141048",
+    "page": 1,
+    "quote": "shareholding in HMCL (valued at about Rs. 38,700 crore for a combined ~34% stake as of February 11, 2026)"
+   },
+   {
+    "company": "bcipl",
+    "measure": "net_debt",
+    "label": "Net external debt of the holding entities",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 3923,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141048",
+    "page": 3,
+    "quote": "net external debt 1 of Rs. 3,923 crore as on December 31, 2025"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],
