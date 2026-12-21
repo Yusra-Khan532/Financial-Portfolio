@@ -1,0 +1,2868 @@
+{
+ "doc_id": "A-B-consumer-services--leisure-services--restaurants",
+ "industry": "Leisure Services",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:42:16+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Restaurants",
+  "column": "basic_industry",
+  "value": "Restaurants",
+  "industry": "Leisure Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-services--leisure-services--restaurants",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "encalm",
+    "name": "Encalm Hospitality Private Limited",
+    "cin": null,
+    "basic_industry": "Restaurants",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": "Cranesbill Investment Pte Ltd (owned by a Gateway Fund)",
+    "what": "Operates airport lounges, meet and greet services, spa and other hospitality services at the Delhi, Hyderabad and Goa airports under concession agreements, and is a subsidiary of Cranesbill Investment Pte Ltd, owned by a Gateway Fund (per CareEdge Ratings, 2 Apr 2026).",
+    "aliases": [
+     "Encalm Hospitality",
+     "Encalm"
+    ],
+    "site": null
+   },
+   {
+    "key": "impresario",
+    "name": "Impresario Entertainment and Hospitality Private Limited",
+    "cin": null,
+    "basic_industry": "Restaurants",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Runs restaurants and cafes under its own brands, Social and Smoke House Deli its flagships, in Mumbai, Delhi, Pune, Chandigarh, Bangalore, Chennai and Indore; promoted by Riyaaz Amlani, with India Resurgence Fund the majority shareholder (per CareEdge Ratings, 24 Dec 2024).",
+    "aliases": [
+     "Impresario Entertainment and Hospitality",
+     "Impresario"
+    ],
+    "site": null
+   },
+   {
+    "key": "cdgl",
+    "name": "Coffee Day Global Limited",
+    "cin": null,
+    "basic_industry": "Restaurants",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coffee Day Enterprises Limited (listed)",
+    "what": "An integrated coffee retailer, from buying coffee to its Cafe Coffee Day cafes, with cafe, Xpress, vending, packaged coffee and procurement and exports divisions; a subsidiary of the listed Coffee Day Enterprises (per CareEdge Ratings, 20 Oct 2025).",
+    "aliases": [
+     "Coffee Day Global"
+    ],
+    "site": null
+   },
+   {
+    "key": "sankalp",
+    "name": "Sankalp Recreation Private Limited",
+    "cin": null,
+    "basic_industry": "Hotels & Resorts",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Flagship company of the Ahmedabad-based Sankalp group, operating restaurants under the 'Sankalp' brand (owned and franchised), Ramada-branded hotels, catering for IRCTC and spice and frozen-food making (per CareEdge Ratings).",
+    "aliases": [
+     "Sankalp Recreation",
+     "Sankalp"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "encalm",
+    "measure": "revenue",
+    "label": "Total operating income, year (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 907.42,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 3,
+    "quote": "Total operating income 673.85 907.42 795.35"
+   },
+   {
+    "company": "encalm",
+    "measure": "revenue",
+    "label": "Total operating income, year (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 673.85,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 3,
+    "quote": "Total operating income 673.85 907.42 795.35"
+   },
+   {
+    "company": "encalm",
+    "measure": "revenue",
+    "label": "Total operating income, nine months to December (unaudited) (read 21 Dec 2026 16:01 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 795.35,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 3,
+    "quote": "Total operating income 673.85 907.42 795.35"
+   },
+   {
+    "company": "encalm",
+    "measure": "net_profit",
+    "label": "Profit after tax, year (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 174.29,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 110.54 174.29 140.47"
+   },
+   {
+    "company": "encalm",
+    "measure": "net_profit",
+    "label": "Profit after tax, nine months to December (unaudited) (read 21 Dec 2026 16:01 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 140.47,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 110.54 174.29 140.47"
+   },
+   {
+    "company": "encalm",
+    "measure": "operating_margin",
+    "label": "PBILDT margin, year (read 21 Dec 2026 16:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 28.41,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 1,
+    "quote": "PBILDT margins from 27.33% in FY24 to 28.41% in FY25"
+   },
+   {
+    "company": "encalm",
+    "measure": "lounges",
+    "label": "Airport lounges operated (14 at Delhi, 7 at Hyderabad, 4 at Goa), as at the rating of 13 Mar 2025 (read 21 Dec 2026 16:01 IST)",
+    "period": "13 Mar 2025",
+    "period_end": "2025-03-13",
+    "value": 25,
+    "unit": "lounges",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 2,
+    "quote": "Currently the company is operating a total of 25 lounges; 14 at DIAL, 7 at GHIAL and 4 at GGIAL."
+   },
+   {
+    "company": "encalm",
+    "measure": "lounge_revenue_share",
+    "label": "Lounges' share of total operating income, year (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 87,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 2,
+    "quote": "The revenue from lounges accounts for ~87% (PY-72%) of the total operating income during FY24 and 91% during 9MFY25 (PY-87%)."
+   },
+   {
+    "company": "encalm",
+    "measure": "lounge_revenue_share",
+    "label": "Lounges' share of total operating income, nine months to December (read 21 Dec 2026 16:01 IST)",
+    "period": "Apr–Dec 2024",
+    "period_end": "2024-12-31",
+    "value": 91,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 2,
+    "quote": "The revenue from lounges accounts for ~87% (PY-72%) of the total operating income during FY24 and 91% during 9MFY25 (PY-87%)."
+   },
+   {
+    "company": "encalm",
+    "measure": "aggregator_share",
+    "label": "Aggregators' share of lounge revenue (read 21 Dec 2026 16:01 IST)",
+    "period": "Apr–Dec 2024",
+    "period_end": "2024-12-31",
+    "value": 64,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 2,
+    "quote": "Amongst the revenue from lounges, around 64% (PY-78%) is constituted by aggregators."
+   },
+   {
+    "company": "encalm",
+    "measure": "capex_plan",
+    "label": "Total cost of its new lounge projects, FY2024-25 to FY2026-27 (read 21 Dec 2026 16:01 IST)",
+    "period": "FY25–FY27",
+    "period_end": "2027-03-31",
+    "value": 300,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130400_ENCALM_HOSPITALITY_PRIVATE_LIMITED.pdf",
+    "page": 2,
+    "quote": "The total cost of the project is ~Rs. 300 crores funded through available liquidity and debt during FY2024-25 to 2026-27."
+   },
+   {
+    "company": "impresario",
+    "measure": "outlets_planned",
+    "label": "New outlets planned in each of FY25 and FY26, upper end of the range (10 to 15) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY25–FY26",
+    "period_end": "2026-03-31",
+    "value": 15,
+    "unit": "outlets",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company also plans to open 10-15 additional outlets in FY25 & FY26 each."
+   },
+   {
+    "company": "impresario",
+    "measure": "revenue",
+    "label": "Total operating income, year (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 577.36,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 504.21 577.36"
+   },
+   {
+    "company": "impresario",
+    "measure": "revenue",
+    "label": "Total operating income, year (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 504.21,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 504.21 577.36"
+   },
+   {
+    "company": "impresario",
+    "measure": "net_profit",
+    "label": "Profit after tax, year (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -8.01,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT -6.76 -8.01"
+   },
+   {
+    "company": "impresario",
+    "measure": "operating_margin",
+    "label": "PBILDT margin, year (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 13.96,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 1,
+    "quote": "the PBILDT margins stood moderate at 13.96% in FY24 as against 13.23% in FY23"
+   },
+   {
+    "company": "impresario",
+    "measure": "restaurants",
+    "label": "Restaurants and cafes operated under its own brands (read 21 Dec 2026 16:01 IST)",
+    "period": "31 Oct 2023",
+    "period_end": "2023-10-31",
+    "value": 53,
+    "unit": "restaurants",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 2,
+    "quote": "As on October 31, 2023, IEHPL operates 53 restaurants/cafes"
+   },
+   {
+    "company": "impresario",
+    "measure": "cash_from_operations",
+    "label": "Cash flow from operations, year (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 91.45,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The cash flow from operations stood positive at Rs. 91.45 crore as on March 31, 2024 (PY: Rs. 64.69 crore)"
+   },
+   {
+    "company": "impresario",
+    "measure": "creditor_days",
+    "label": "Average creditor period, year (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 41,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 1,
+    "quote": "average creditor period stood at 41 days in FY24 vis-à-vis 39 days in FY23"
+   },
+   {
+    "company": "impresario",
+    "measure": "inventory_days",
+    "label": "Inventory days, year (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 18,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 1,
+    "quote": "Inventory days stood at 18 days in FY24 vis-à-vis 17 days in FY23"
+   },
+   {
+    "company": "impresario",
+    "measure": "collection_days",
+    "label": "Collection days, year (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 1,
+    "quote": "collection days remained low at 3 days in FY24 from 2 days in FY23"
+   },
+   {
+    "company": "impresario",
+    "measure": "new_outlet_cost",
+    "label": "Average set-up cost of a new outlet, upper end of the range the rationale gives (3 to 5 crore) (read 21 Dec 2026 16:01 IST)",
+    "period": "Dec 2024",
+    "period_end": "2024-12-24",
+    "value": 5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 2,
+    "quote": "On average, the set-up cost of a new outlet is about 3-5 crores."
+   },
+   {
+    "company": "impresario",
+    "measure": "industry_organised_share",
+    "label": "Organised segment's share of India's restaurant industry as the rationale describes it, lower end (an industry figure, not the company's) (read 21 Dec 2026 16:01 IST)",
+    "period": "Dec 2024",
+    "period_end": "2024-12-24",
+    "value": 30,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The organized segment accounts for about 30-35% of the industry"
+   },
+   {
+    "company": "impresario",
+    "measure": "industry_organised_share",
+    "label": "Organised segment's share of India's restaurant industry as the rationale describes it, upper end (an industry figure, not the company's) (read 21 Dec 2026 16:01 IST)",
+    "period": "Dec 2024",
+    "period_end": "2024-12-24",
+    "value": 35,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121234_Impresario_Entertainment_and_Hospitality_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The organized segment accounts for about 30-35% of the industry"
+   },
+   {
+    "company": "cdgl",
+    "measure": "revenue",
+    "label": "Total operating income, year, consolidated (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1034.63,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121004_Coffee_Day_Global_Limited.pdf",
+    "page": 2,
+    "quote": "Total operating income 965.76 1034.63"
+   },
+   {
+    "company": "cdgl",
+    "measure": "revenue",
+    "label": "Total operating income, year, consolidated (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 965.76,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121004_Coffee_Day_Global_Limited.pdf",
+    "page": 2,
+    "quote": "Total operating income 965.76 1034.63"
+   },
+   {
+    "company": "cdgl",
+    "measure": "net_profit",
+    "label": "Profit after tax, year, consolidated (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -175.94,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121004_Coffee_Day_Global_Limited.pdf",
+    "page": 2,
+    "quote": "PAT 154.65 -175.94"
+   },
+   {
+    "company": "cdgl",
+    "measure": "net_profit",
+    "label": "Profit after tax, year, consolidated (audited) (read 21 Dec 2026 16:01 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 154.65,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121004_Coffee_Day_Global_Limited.pdf",
+    "page": 2,
+    "quote": "PAT 154.65 -175.94"
+   },
+   {
+    "company": "sankalp",
+    "measure": "revenue",
+    "label": "Total operating income, year (provisional) (read 21 Dec 2026 13:10 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 176.04,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120441_Sankalp_Recreation_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 99.57 127.81 176.04"
+   },
+   {
+    "company": "sankalp",
+    "measure": "net_profit",
+    "label": "Profit after tax, year (provisional) (read 21 Dec 2026 13:10 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 18.58,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120441_Sankalp_Recreation_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 13.65 13.10 18.58"
+   },
+   {
+    "company": "sankalp",
+    "measure": "restaurants",
+    "label": "Restaurants operated (14 owned, 199 franchised) (read 21 Dec 2026 13:10 IST)",
+    "period": "25 Mar 2025",
+    "period_end": "2025-03-25",
+    "value": 213,
+    "unit": "restaurants",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120441_Sankalp_Recreation_Private_Limited.pdf",
+    "page": 1,
+    "quote": "As on March 25, 2025, SRPL operated 213"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 16,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 85841,
+  "total_value_text": "85,841",
+  "top5_share_pct": 85.9,
+  "top10_share_pct": 99.0,
+  "median_pe": 48.6,
+  "median_pb": 7.7,
+  "median_roe": 5.2,
+  "median_roce": 9.3,
+  "median_operating_margin": 6.1,
+  "median_sales_cagr": 22.6,
+  "median_profit_cagr": 13.1,
+  "median_return_1y": -8.5,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 50.9,
+  "with_pe_ttm": 6,
+  "rose_1y": 5,
+  "fell_1y": 6,
+  "with_return_1y": 11,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 8,
+  "pe_stored_differs": [
+   {
+    "symbol": "JUBLFOOD",
+    "pe_stored": 76.23,
+    "pe_ttm": 79.62,
+    "differs_pct": -4.3
+   },
+   {
+    "symbol": "WESTLIFE",
+    "pe_stored": 4742.08,
+    "pe_ttm": 4601.32,
+    "differs_pct": 3.1
+   },
+   {
+    "symbol": "506134",
+    "pe_stored": 76.92,
+    "pe_ttm": 74.59,
+    "differs_pct": 3.1
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 11,
+   "revenue": [
+    6920.7,
+    7396.1,
+    7374.9,
+    7962.9,
+    7960.8
+   ],
+   "net_profit": [
+    195.0,
+    201.2,
+    260.6,
+    236.8,
+    266.2
+   ],
+   "revenue_text": [
+    "6,921",
+    "7,396",
+    "7,375",
+    "7,963",
+    "7,961"
+   ],
+   "net_profit_text": [
+    "195",
+    "201",
+    "261",
+    "237",
+    "266"
+   ],
+   "revenue_yoy_pct": 15.0,
+   "revenue_qoq_pct": -0.0,
+   "net_profit_yoy_pct": 36.5,
+   "net_profit_qoq_pct": 12.4,
+   "op_margin_pct": [
+    16.5,
+    18.2,
+    18.1,
+    17.7,
+    17.1
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 6
+ },
+ "companies": [
+  {
+   "symbol": "JUBLFOOD",
+   "isin": "INE797F01020",
+   "name": "Jubilant Foodworks Ltd",
+   "market_cap": 28333.66,
+   "pe": 76.23,
+   "pb": 10.9,
+   "roe": 14.31,
+   "roce": 13.52,
+   "dividend_yield": 0.28,
+   "debt_to_equity": 0.66,
+   "sales_cagr": 23.49,
+   "profit_cagr": 13.09,
+   "operating_margin": 10.09,
+   "return_1y": -29.82,
+   "ret_3m": -12.91,
+   "ret_6m": -2.34,
+   "pct_from_high": 26.22,
+   "sector": "Restaurants",
+   "market_cap_text": "28,334",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": 355.84,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 79.62,
+   "pe_stored_vs_ttm_pct": -4.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 33.0
+  },
+  {
+   "symbol": "DEVYANI",
+   "isin": "INE872J01023",
+   "name": "Devyani International Ltd",
+   "market_cap": 15462.3,
+   "pe": null,
+   "pb": 10.22,
+   "roe": -0.39,
+   "roce": 5.45,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.64,
+   "sales_cagr": 28.1,
+   "profit_cagr": null,
+   "operating_margin": 4.85,
+   "return_1y": 1.5,
+   "ret_3m": -8.97,
+   "ret_6m": 11.03,
+   "pct_from_high": 21.35,
+   "sector": "Restaurants",
+   "market_cap_text": "15,462",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": -9.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 18.0
+  },
+  {
+   "symbol": "TRAVELFOOD",
+   "isin": "INE103V01028",
+   "name": "Travel Food Services Ltd",
+   "market_cap": 14327.43,
+   "pe": 27.31,
+   "pb": 9.07,
+   "roe": 33.21,
+   "roce": 33.5,
+   "dividend_yield": 0.94,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 35.4,
+   "return_1y": -13.47,
+   "ret_3m": -13.31,
+   "ret_6m": -18.3,
+   "pct_from_high": 25.75,
+   "sector": "Consumer Services",
+   "market_cap_text": "14,327",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": 526.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.22,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 16.7
+  },
+  {
+   "symbol": "WESTLIFE",
+   "isin": "INE274F01020",
+   "name": "Westlife Foodworld Ltd",
+   "market_cap": 8972.57,
+   "pe": 4742.08,
+   "pb": 14.58,
+   "roe": 0.32,
+   "roce": 5.68,
+   "dividend_yield": 0.07,
+   "debt_to_equity": 0.55,
+   "sales_cagr": 21.64,
+   "profit_cagr": null,
+   "operating_margin": 5.69,
+   "return_1y": 9.36,
+   "ret_3m": 0.82,
+   "ret_6m": 22.57,
+   "pct_from_high": 20.41,
+   "sector": "Restaurants",
+   "market_cap_text": "8,973",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": 1.95,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4601.32,
+   "pe_stored_vs_ttm_pct": 3.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 10.5
+  },
+  {
+   "symbol": "RBA",
+   "isin": "INE07T201019",
+   "name": "Restaurant Brands Asia Ltd",
+   "market_cap": 6677.05,
+   "pe": null,
+   "pb": 3.22,
+   "roe": -7.93,
+   "roce": 1.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 17.31,
+   "profit_cagr": null,
+   "operating_margin": 1.48,
+   "return_1y": 49.07,
+   "ret_3m": -1.53,
+   "ret_6m": 34.4,
+   "pct_from_high": 14.94,
+   "sector": "Restaurants",
+   "market_cap_text": "6,677",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": -134.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.8
+  },
+  {
+   "symbol": "SAPPHIRE",
+   "isin": "INE806T01020",
+   "name": "Sapphire Foods India Ltd",
+   "market_cap": 6633.34,
+   "pe": null,
+   "pb": 4.73,
+   "roe": -0.35,
+   "roce": 4.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.08,
+   "profit_cagr": null,
+   "operating_margin": 4.35,
+   "return_1y": -8.54,
+   "ret_3m": -10.3,
+   "ret_6m": 11.68,
+   "pct_from_high": 22.39,
+   "sector": "Restaurants",
+   "market_cap_text": "6,633",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": -4.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.7
+  },
+  {
+   "symbol": "UFBL",
+   "isin": "INE382M01027",
+   "name": "United Foodbrands Ltd",
+   "market_cap": 2002.04,
+   "pe": null,
+   "pb": 6.35,
+   "roe": -7.64,
+   "roce": 5.15,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.48,
+   "sales_cagr": 21.43,
+   "profit_cagr": -8.12,
+   "operating_margin": 3.62,
+   "return_1y": 193.87,
+   "ret_3m": -26.09,
+   "ret_6m": -18.05,
+   "pct_from_high": 40.0,
+   "sector": "Restaurants",
+   "market_cap_text": "2,002",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": -23.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  },
+  {
+   "symbol": "539895",
+   "isin": "INE631E01024",
+   "name": "Spice Lounge Food Works Ltd",
+   "market_cap": 1392.85,
+   "pe": 60.0,
+   "pb": 9.6,
+   "roe": 16.01,
+   "roce": 10.64,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.71,
+   "sales_cagr": 50.49,
+   "profit_cagr": 71.5,
+   "operating_margin": 13.11,
+   "return_1y": -60.1,
+   "ret_3m": -39.34,
+   "ret_6m": -18.58,
+   "pct_from_high": 63.67,
+   "sector": "Consumer Services",
+   "market_cap_text": "1,393",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "SPECIALITY",
+   "isin": "INE247M01014",
+   "name": "Speciality Restaurants Ltd",
+   "market_cap": 612.31,
+   "pe": 23.92,
+   "pb": 1.74,
+   "roe": 7.27,
+   "roce": 9.69,
+   "dividend_yield": 0.79,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 25.98,
+   "profit_cagr": null,
+   "operating_margin": 9.68,
+   "return_1y": 16.06,
+   "ret_3m": -11.69,
+   "ret_6m": 16.85,
+   "pct_from_high": 24.12,
+   "sector": "Restaurants",
+   "market_cap_text": "612",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": 25.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.72,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "544765",
+   "isin": "INE1L3801017",
+   "name": "Vegorama Punjabi Angithi Ltd",
+   "market_cap": 598.0,
+   "pe": 37.27,
+   "pb": 22.68,
+   "roe": 45.64,
+   "roce": 54.41,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 12.62,
+   "return_1y": null,
+   "ret_3m": 61.73,
+   "ret_6m": 147.68,
+   "pct_from_high": 6.49,
+   "sector": "Consumer Services",
+   "market_cap_text": "598",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "COFFEEDAY",
+   "isin": "INE335K01011",
+   "name": "Coffee Day Enterprises Ltd",
+   "market_cap": 565.09,
+   "pe": 2.56,
+   "pb": 0.2,
+   "roe": 7.89,
+   "roce": 8.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 5.51,
+   "profit_cagr": null,
+   "operating_margin": 5.51,
+   "return_1y": -20.02,
+   "ret_3m": -11.4,
+   "ret_6m": -21.78,
+   "pct_from_high": 37.49,
+   "sector": "Consumer Services",
+   "market_cap_text": "565",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": 223.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 2.53,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "506134",
+   "isin": "INE512D01028",
+   "name": "Gourmet Gateway India Ltd",
+   "market_cap": 151.41,
+   "pe": 76.92,
+   "pb": 2.29,
+   "roe": 3.09,
+   "roce": 10.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 46.11,
+   "profit_cagr": null,
+   "operating_margin": 6.44,
+   "return_1y": -31.03,
+   "ret_3m": -11.5,
+   "ret_6m": -27.17,
+   "pct_from_high": 40.17,
+   "sector": "Consumer Services",
+   "market_cap_text": "151",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": 2.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 74.59,
+   "pe_stored_vs_ttm_pct": 3.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "BIRDYS",
+   "isin": "INE0PC901019",
+   "name": "Grill Splendour Services Ltd",
+   "market_cap": 47.58,
+   "pe": null,
+   "pb": 1.74,
+   "roe": -41.44,
+   "roce": -39.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.14,
+   "sales_cagr": -12.69,
+   "profit_cagr": null,
+   "operating_margin": -55.44,
+   "return_1y": -46.18,
+   "ret_3m": -21.59,
+   "ret_6m": -33.53,
+   "pct_from_high": 53.02,
+   "sector": "Consumer Services",
+   "market_cap_text": "48",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "539659",
+   "isin": "INE564S01019",
+   "name": "Vikram Kamats Hospitality Ltd",
+   "market_cap": 40.04,
+   "pe": null,
+   "pb": 0.65,
+   "roe": -2.28,
+   "roce": 2.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.49,
+   "sales_cagr": 62.0,
+   "profit_cagr": null,
+   "operating_margin": 4.21,
+   "return_1y": -60.22,
+   "ret_3m": -30.45,
+   "ret_6m": -47.18,
+   "pct_from_high": 63.03,
+   "sector": "Consumer Services",
+   "market_cap_text": "40",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": -1.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539273",
+   "isin": "INE484S01010",
+   "name": "Pecos Hotels & Pubs Ltd",
+   "market_cap": 24.89,
+   "pe": 12.69,
+   "pb": 4.36,
+   "roe": 34.32,
+   "roce": 47.61,
+   "dividend_yield": 2.11,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 34.3,
+   "profit_cagr": null,
+   "operating_margin": 22.9,
+   "return_1y": -31.79,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 41.82,
+   "sector": "Consumer Services",
+   "market_cap_text": "25",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539403",
+   "isin": null,
+   "name": "Arambhan Hospitality Services Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": null,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Restaurants",
+   "market_cap_text": null,
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Leisure Services",
+   "nse_industry": "Leisure Services",
+   "basic_industry": "Restaurants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "JUBLFOOD",
+   "name": "Jubilant Foodworks Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2340.2,
+    2437.2,
+    2499.5,
+    2569.7,
+    2607.9
+   ],
+   "operating_profit": [
+    476.2,
+    482.4,
+    484.9,
+    503.9,
+    513.1
+   ],
+   "net_profit": [
+    194.6,
+    70.9,
+    79.8,
+    97.2,
+    107.9
+   ],
+   "other_income": [
+    15.2,
+    17.9,
+    23.3,
+    18.7,
+    19.2
+   ],
+   "total_income": [
+    2355.4,
+    2455.1,
+    2522.8,
+    2588.3,
+    2627.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.4,
+   "revenue_qoq_pct": 1.5,
+   "net_profit_yoy_pct": -44.5,
+   "op_margin_pct": [
+    20.3,
+    19.8,
+    19.4,
+    19.6,
+    19.7
+   ],
+   "revenue_text": [
+    "2,340",
+    "2,437",
+    "2,499",
+    "2,570",
+    "2,608"
+   ],
+   "net_profit_text": [
+    "195",
+    "71",
+    "80",
+    "97",
+    "108"
+   ],
+   "other_income_text": [
+    "15",
+    "18",
+    "23",
+    "19",
+    "19"
+   ],
+   "total_income_text": [
+    "2,355",
+    "2,455",
+    "2,523",
+    "2,588",
+    "2,627"
+   ],
+   "total_income_yoy_pct": 11.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4396,
+    5158,
+    5654,
+    8142,
+    9513
+   ],
+   "net_profit_yearly": [
+    420,
+    353,
+    399,
+    211,
+    428
+   ],
+   "operating_profit_yearly": [
+    1109,
+    1152,
+    1143,
+    1572,
+    1888
+   ],
+   "op_margin_yearly_pct": [
+    25.2,
+    22.3,
+    20.2,
+    19.3,
+    19.8
+   ],
+   "revenue_cagr_4y_pct": 21.3,
+   "ttm_net_profit": 355.84,
+   "pe_ttm": 79.62
+  },
+  {
+   "symbol": "DEVYANI",
+   "name": "Devyani International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1376.8,
+    1440.9,
+    1436.9,
+    1580.5,
+    1519.4
+   ],
+   "operating_profit": [
+    192.3,
+    231.1,
+    220.3,
+    254.2,
+    232.6
+   ],
+   "net_profit": [
+    -21.9,
+    -10.4,
+    -10.0,
+    14.7,
+    -0.2
+   ],
+   "other_income": [
+    5.1,
+    12.3,
+    14.2,
+    19.2,
+    12.0
+   ],
+   "total_income": [
+    1381.9,
+    1453.2,
+    1451.0,
+    1599.7,
+    1531.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.4,
+   "revenue_qoq_pct": -3.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    14.0,
+    16.0,
+    15.3,
+    16.1,
+    15.3
+   ],
+   "revenue_text": [
+    "1,377",
+    "1,441",
+    "1,437",
+    "1,581",
+    "1,519"
+   ],
+   "net_profit_text": [
+    "−22",
+    "−10",
+    "−10",
+    "15",
+    "−0"
+   ],
+   "other_income_text": [
+    "5",
+    "12",
+    "14",
+    "19",
+    "12"
+   ],
+   "total_income_text": [
+    "1,382",
+    "1,453",
+    "1,451",
+    "1,600",
+    "1,531"
+   ],
+   "total_income_yoy_pct": 10.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2084,
+    2998,
+    3556,
+    4951,
+    5611
+   ],
+   "net_profit_yearly": [
+    156,
+    265,
+    47,
+    9,
+    -39
+   ],
+   "operating_profit_yearly": [
+    472,
+    655,
+    646,
+    811,
+    850
+   ],
+   "op_margin_yearly_pct": [
+    22.7,
+    21.9,
+    18.2,
+    16.4,
+    15.1
+   ],
+   "revenue_cagr_4y_pct": 28.1,
+   "ttm_net_profit": -9.57,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "TRAVELFOOD",
+   "name": "Travel Food Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    355.9,
+    456.2,
+    460.7,
+    452.2,
+    425.3
+   ],
+   "operating_profit": [
+    135.2,
+    181.2,
+    186.3,
+    161.9,
+    157.9
+   ],
+   "net_profit": [
+    95.8,
+    132.7,
+    120.8,
+    126.7,
+    146.2
+   ],
+   "other_income": [
+    20.7,
+    22.8,
+    30.6,
+    46.2,
+    79.7
+   ],
+   "total_income": [
+    376.6,
+    478.9,
+    491.3,
+    498.4,
+    505.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.5,
+   "revenue_qoq_pct": -6.0,
+   "net_profit_yoy_pct": 52.6,
+   "op_margin_pct": [
+    38.0,
+    39.7,
+    40.4,
+    35.8,
+    37.1
+   ],
+   "revenue_text": [
+    "356",
+    "456",
+    "461",
+    "452",
+    "425"
+   ],
+   "net_profit_text": [
+    "96",
+    "133",
+    "121",
+    "127",
+    "146"
+   ],
+   "other_income_text": [
+    "21",
+    "23",
+    "31",
+    "46",
+    "80"
+   ],
+   "total_income_text": [
+    "377",
+    "479",
+    "491",
+    "498",
+    "505"
+   ],
+   "total_income_yoy_pct": 34.1,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1648
+   ],
+   "net_profit_yearly": [
+    441
+   ],
+   "operating_profit_yearly": [
+    649
+   ],
+   "op_margin_yearly_pct": [
+    39.4
+   ],
+   "ttm_net_profit": 526.38,
+   "pe_ttm": 27.22
+  },
+  {
+   "symbol": "WESTLIFE",
+   "name": "Westlife Foodworld Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    641.9,
+    670.7,
+    655.4,
+    735.6,
+    746.7
+   ],
+   "operating_profit": [
+    67.1,
+    97.5,
+    86.9,
+    92.9,
+    93.3
+   ],
+   "net_profit": [
+    27.7,
+    1.0,
+    2.4,
+    0.6,
+    -2.0
+   ],
+   "other_income": [
+    10.7,
+    7.4,
+    6.5,
+    6.6,
+    5.9
+   ],
+   "total_income": [
+    652.5,
+    678.1,
+    661.9,
+    742.2,
+    752.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.3,
+   "revenue_qoq_pct": 1.5,
+   "net_profit_yoy_pct": -107.4,
+   "op_margin_pct": [
+    10.5,
+    14.5,
+    13.3,
+    12.6,
+    12.5
+   ],
+   "revenue_text": [
+    "642",
+    "671",
+    "655",
+    "736",
+    "747"
+   ],
+   "net_profit_text": [
+    "28",
+    "1",
+    "2",
+    "1",
+    "−2"
+   ],
+   "other_income_text": [
+    "11",
+    "7",
+    "6",
+    "7",
+    "6"
+   ],
+   "total_income_text": [
+    "653",
+    "678",
+    "662",
+    "742",
+    "753"
+   ],
+   "total_income_yoy_pct": 15.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1576,
+    2278,
+    2392,
+    2491,
+    2626
+   ],
+   "net_profit_yearly": [
+    -2,
+    112,
+    69,
+    12,
+    32
+   ],
+   "operating_profit_yearly": [
+    189,
+    374,
+    369,
+    320,
+    337
+   ],
+   "op_margin_yearly_pct": [
+    12.0,
+    16.4,
+    15.4,
+    12.8,
+    12.8
+   ],
+   "revenue_cagr_4y_pct": 13.6,
+   "ttm_net_profit": 1.95,
+   "pe_ttm": 4601.32
+  },
+  {
+   "symbol": "RBA",
+   "name": "Restaurant Brands Asia Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    703.4,
+    714.6,
+    706.8,
+    822.6,
+    844.9
+   ],
+   "operating_profit": [
+    71.0,
+    89.5,
+    95.0,
+    100.2,
+    110.1
+   ],
+   "net_profit": [
+    -58.6,
+    -43.5,
+    -43.0,
+    -28.4,
+    -19.6
+   ],
+   "other_income": [
+    8.2,
+    10.3,
+    8.1,
+    19.8,
+    22.0
+   ],
+   "total_income": [
+    711.7,
+    725.0,
+    714.9,
+    842.4,
+    866.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.1,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    10.1,
+    12.5,
+    13.4,
+    12.2,
+    13.0
+   ],
+   "revenue_text": [
+    "703",
+    "715",
+    "707",
+    "823",
+    "845"
+   ],
+   "net_profit_text": [
+    "−59",
+    "−44",
+    "−43",
+    "−28",
+    "−20"
+   ],
+   "other_income_text": [
+    "8",
+    "10",
+    "8",
+    "20",
+    "22"
+   ],
+   "total_income_text": [
+    "712",
+    "725",
+    "715",
+    "842",
+    "867"
+   ],
+   "total_income_yoy_pct": 21.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1490,
+    2054,
+    2437,
+    2551,
+    2823
+   ],
+   "net_profit_yearly": [
+    -196,
+    -221,
+    -218,
+    -216,
+    -187
+   ],
+   "operating_profit_yearly": [
+    97,
+    111,
+    242,
+    268,
+    328
+   ],
+   "op_margin_yearly_pct": [
+    6.5,
+    5.4,
+    9.9,
+    10.5,
+    11.6
+   ],
+   "revenue_cagr_4y_pct": 17.3,
+   "ttm_net_profit": -134.46,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SAPPHIRE",
+   "name": "Sapphire Foods India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    742.4,
+    813.8,
+    792.2,
+    891.0,
+    888.0
+   ],
+   "operating_profit": [
+    102.1,
+    134.2,
+    124.5,
+    139.8,
+    126.9
+   ],
+   "net_profit": [
+    -12.8,
+    -4.8,
+    -12.6,
+    14.0,
+    -1.5
+   ],
+   "other_income": [
+    9.2,
+    7.1,
+    5.0,
+    5.7,
+    7.0
+   ],
+   "total_income": [
+    751.7,
+    820.9,
+    797.2,
+    896.6,
+    895.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.6,
+   "revenue_qoq_pct": -0.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    13.8,
+    16.5,
+    15.7,
+    15.7,
+    14.3
+   ],
+   "revenue_text": [
+    "742",
+    "814",
+    "792",
+    "891",
+    "888"
+   ],
+   "net_profit_text": [
+    "−13",
+    "−5",
+    "−13",
+    "14",
+    "−1"
+   ],
+   "other_income_text": [
+    "9",
+    "7",
+    "5",
+    "6",
+    "7"
+   ],
+   "total_income_text": [
+    "752",
+    "821",
+    "797",
+    "897",
+    "895"
+   ],
+   "total_income_yoy_pct": 19.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1722,
+    2266,
+    2594,
+    2882,
+    3125
+   ],
+   "net_profit_yearly": [
+    46,
+    233,
+    53,
+    19,
+    -32
+   ],
+   "operating_profit_yearly": [
+    305,
+    428,
+    461,
+    477,
+    474
+   ],
+   "op_margin_yearly_pct": [
+    17.7,
+    18.9,
+    17.8,
+    16.5,
+    15.2
+   ],
+   "revenue_cagr_4y_pct": 16.1,
+   "ttm_net_profit": -4.85,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "UFBL",
+   "name": "United Foodbrands Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    304.8,
+    376.6,
+    360.4,
+    425.9,
+    429.4
+   ],
+   "operating_profit": [
+    37.7,
+    54.8,
+    54.4,
+    69.9,
+    60.0
+   ],
+   "net_profit": [
+    -22.2,
+    -7.1,
+    -13.4,
+    3.1,
+    -6.5
+   ],
+   "other_income": [
+    8.1,
+    1.7,
+    3.1,
+    1.2,
+    4.5
+   ],
+   "total_income": [
+    312.8,
+    378.3,
+    363.5,
+    427.1,
+    433.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 40.9,
+   "revenue_qoq_pct": 0.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    12.4,
+    14.6,
+    15.1,
+    16.4,
+    14.0
+   ],
+   "revenue_text": [
+    "305",
+    "377",
+    "360",
+    "426",
+    "429"
+   ],
+   "net_profit_text": [
+    "−22",
+    "−7",
+    "−13",
+    "3",
+    "−6"
+   ],
+   "other_income_text": [
+    "8",
+    "2",
+    "3",
+    "1",
+    "5"
+   ],
+   "total_income_text": [
+    "313",
+    "378",
+    "363",
+    "427",
+    "434"
+   ],
+   "total_income_yoy_pct": 38.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    861,
+    1234,
+    1255,
+    1233,
+    1339
+   ],
+   "net_profit_yearly": [
+    -26,
+    17,
+    -13,
+    -28,
+    -59
+   ],
+   "operating_profit_yearly": [
+    134,
+    231,
+    212,
+    211,
+    193
+   ],
+   "op_margin_yearly_pct": [
+    15.5,
+    18.7,
+    16.9,
+    17.1,
+    14.4
+   ],
+   "revenue_cagr_4y_pct": 11.7,
+   "ttm_net_profit": -23.93,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539895",
+   "name": "Spice Lounge Food Works Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SPECIALITY",
+   "name": "Speciality Restaurants Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    116.4,
+    134.8,
+    116.4,
+    127.0,
+    135.8
+   ],
+   "operating_profit": [
+    19.3,
+    28.4,
+    17.5,
+    24.4,
+    25.0
+   ],
+   "net_profit": [
+    4.6,
+    8.5,
+    3.3,
+    7.1,
+    6.9
+   ],
+   "other_income": [
+    3.5,
+    4.9,
+    3.8,
+    4.3,
+    4.1
+   ],
+   "total_income": [
+    120.0,
+    139.8,
+    120.2,
+    131.3,
+    140.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.7,
+   "revenue_qoq_pct": 6.9,
+   "net_profit_yoy_pct": 49.2,
+   "op_margin_pct": [
+    16.6,
+    21.1,
+    15.1,
+    19.2,
+    18.4
+   ],
+   "revenue_text": [
+    "116",
+    "135",
+    "116",
+    "127",
+    "136"
+   ],
+   "net_profit_text": [
+    "5",
+    "8",
+    "3",
+    "7",
+    "7"
+   ],
+   "other_income_text": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "120",
+    "140",
+    "120",
+    "131",
+    "140"
+   ],
+   "total_income_yoy_pct": 16.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    253,
+    375,
+    405,
+    436,
+    476
+   ],
+   "net_profit_yearly": [
+    8,
+    97,
+    29,
+    22,
+    22
+   ],
+   "operating_profit_yearly": [
+    42,
+    76,
+    70,
+    73,
+    83
+   ],
+   "op_margin_yearly_pct": [
+    16.8,
+    20.4,
+    17.3,
+    16.6,
+    17.4
+   ],
+   "revenue_cagr_4y_pct": 17.2,
+   "ttm_net_profit": 25.81,
+   "pe_ttm": 23.72
+  },
+  {
+   "symbol": "544765",
+   "name": "Vegorama Punjabi Angithi Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    141
+   ],
+   "net_profit_yearly": [
+    12
+   ],
+   "operating_profit_yearly": [
+    16
+   ],
+   "op_margin_yearly_pct": [
+    11.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "COFFEEDAY",
+   "name": "Coffee Day Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    279.5,
+    286.4,
+    280.5,
+    289.9,
+    298.2
+   ],
+   "operating_profit": [
+    31.7,
+    35.0,
+    50.7,
+    47.4,
+    33.9
+   ],
+   "net_profit": [
+    -12.5,
+    55.3,
+    132.1,
+    0.8,
+    35.1
+   ],
+   "other_income": [
+    3.0,
+    16.7,
+    13.0,
+    3.3,
+    10.6
+   ],
+   "total_income": [
+    282.6,
+    303.1,
+    293.5,
+    293.2,
+    308.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.7,
+   "revenue_qoq_pct": 2.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    11.3,
+    12.2,
+    18.1,
+    16.4,
+    11.4
+   ],
+   "revenue_text": [
+    "280",
+    "286",
+    "281",
+    "290",
+    "298"
+   ],
+   "net_profit_text": [
+    "−12",
+    "55",
+    "132",
+    "1",
+    "35"
+   ],
+   "other_income_text": [
+    "3",
+    "17",
+    "13",
+    "3",
+    "11"
+   ],
+   "total_income_text": [
+    "283",
+    "303",
+    "293",
+    "293",
+    "309"
+   ],
+   "total_income_yoy_pct": 9.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    582,
+    924,
+    1013,
+    1078,
+    1116
+   ],
+   "net_profit_yearly": [
+    -121,
+    -380,
+    -322,
+    -58,
+    203
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -247,
+    167,
+    133,
+    136
+   ],
+   "op_margin_yearly_pct": [
+    -0.1,
+    -26.7,
+    16.5,
+    12.4,
+    12.1
+   ],
+   "revenue_cagr_4y_pct": 17.7,
+   "ttm_net_profit": 223.28,
+   "pe_ttm": 2.53
+  },
+  {
+   "symbol": "506134",
+   "name": "Gourmet Gateway India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    47.4,
+    51.0,
+    49.0,
+    53.5,
+    55.0
+   ],
+   "operating_profit": [
+    7.5,
+    8.2,
+    7.4,
+    9.2,
+    10.4
+   ],
+   "net_profit": [
+    0.3,
+    0.1,
+    -0.3,
+    0.7,
+    1.6
+   ],
+   "other_income": [
+    0.8,
+    0.3,
+    1.1,
+    0.5,
+    0.4
+   ],
+   "total_income": [
+    48.2,
+    51.3,
+    50.1,
+    54.0,
+    55.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.9,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": 503.8,
+   "op_margin_pct": [
+    15.8,
+    16.1,
+    15.1,
+    17.2,
+    18.9
+   ],
+   "revenue_text": [
+    "47",
+    "51",
+    "49",
+    "53",
+    "55"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−0",
+    "1",
+    "2"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "48",
+    "51",
+    "50",
+    "54",
+    "55"
+   ],
+   "total_income_yoy_pct": 14.8,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    62,
+    146,
+    166,
+    193
+   ],
+   "net_profit_yearly": [
+    3,
+    5,
+    -2,
+    0
+   ],
+   "operating_profit_yearly": [
+    13,
+    24,
+    22,
+    30
+   ],
+   "op_margin_yearly_pct": [
+    20.6,
+    16.2,
+    13.1,
+    15.4
+   ],
+   "ttm_net_profit": 2.03,
+   "pe_ttm": 74.59
+  },
+  {
+   "symbol": "BIRDYS",
+   "name": "Grill Splendour Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    13,
+    10,
+    10
+   ],
+   "net_profit_yearly": [
+    2,
+    0,
+    -5,
+    -11
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    -5,
+    -6
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    -51.2,
+    -62.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539659",
+   "name": "Vikram Kamats Hospitality Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12.0,
+    13.9,
+    17.1,
+    15.0,
+    10.2
+   ],
+   "operating_profit": [
+    2.5,
+    2.3,
+    5.1,
+    3.0,
+    -0.9
+   ],
+   "net_profit": [
+    0.0,
+    -1.5,
+    1.5,
+    0.3,
+    -1.7
+   ],
+   "other_income": [
+    0.4,
+    0.3,
+    0.7,
+    0.4,
+    0.3
+   ],
+   "total_income": [
+    12.4,
+    14.3,
+    17.9,
+    15.3,
+    10.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -15.1,
+   "revenue_qoq_pct": -31.9,
+   "net_profit_yoy_pct": -5733.3,
+   "op_margin_pct": [
+    21.0,
+    16.6,
+    29.6,
+    19.8,
+    -8.5
+   ],
+   "revenue_text": [
+    "12",
+    "14",
+    "17",
+    "15",
+    "10"
+   ],
+   "net_profit_text": [
+    "0",
+    "−1",
+    "1",
+    "0",
+    "−2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "12",
+    "14",
+    "18",
+    "15",
+    "10"
+   ],
+   "total_income_yoy_pct": -15.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8,
+    25,
+    29,
+    39,
+    56
+   ],
+   "net_profit_yearly": [
+    0,
+    2,
+    2,
+    1,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    2,
+    4,
+    7,
+    13
+   ],
+   "op_margin_yearly_pct": [
+    2.2,
+    7.4,
+    15.1,
+    18.0,
+    22.7
+   ],
+   "revenue_cagr_4y_pct": 62.0,
+   "ttm_net_profit": -1.4,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539273",
+   "name": "Pecos Hotels & Pubs Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539403",
+   "name": "Arambhan Hospitality Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "16 listed restaurant companies, mostly franchisees of global fast-food brands, worth ₹87,065 Cr together. Sales grew 16% in Jul–Sep 2026 as chains kept opening outlets, but combined profit fell.",
+     "text": "Companies 16 12 with full data Total market value ₹87,065 Cr Largest 5 hold 86% · 11 Dec 2026 Net profit, Jul–Sep 2026 −8.7% 5 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 49.9× Companies with a profit Median 1-year move −11.5% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Same-store sales picked up at most chains in Jul–Sep, Domino's kept opening fast while its profit fell, and the KFC–Pizza Hut merger cleared the competition regulator.",
+     "text": "30 Oct The Competition Commission approved the merger of Sapphire Foods into Devyani International, putting India's KFC and Pizza Hut franchises under one company. CCI Oct–Nov Results for Jul–Sep: same-store sales i at McDonald's (Westlife) up 10.1% and Burger King India up 14%; KFC at Devyani up 4.4%. 7 Oct Jubilant FoodWorks : revenue up 11.9% to ₹2,608.7 Cr; Domino's India like-for-like growth 4.1% (2.5% in Apr–Jun); 88 new Domino's outlets, 2,601 in all. Jul–Sep Profit at Jubilant fell 45% in the quarter even as sales grew; several chains are still loss-making after opening costs and depreciation."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Mostly fast-food chains that run global brands under licence, opening hundreds of outlets a year; plus airport food, casual dining and cafés.",
+     "text": "Most listed restaurant companies are franchisees i : Jubilant runs Domino's, Westlife runs McDonald's in the west and south, Devyani and Sapphire run KFC and Pizza Hut, and Restaurant Brands Asia runs Burger King. They pay the brand owner a royalty and grow by opening outlets. The rest are casual-dining chains, cafés and airport food courts. Fast food i sells through three channels: dine-in, takeaway and delivery. Delivery runs partly through delivery platforms i , which charge a commission. Who does what Company What it does Jubilant Foodworks Domino's, Popeyes, Dunkin' and Hong's Kitchen in India; Domino's in Turkey and nearby countries Devyani International KFC, Pizza Hut and Costa Coffee in India; merging with Sapphire Foods Travel Food Services Food and lounges at airports and highways Westlife Foodworld McDonald's in west and south India Sapphire Foods India KFC and Pizza Hut in India and Sri Lanka; merging into Devyani Restaurant Brands Asia Burger King in India (Restaurant Brands Asia) United Foodbrands Barbeque Nation and other casual-dining brands Speciality Restaurants Mainland China and other restaurants, plus sweets Coffee Day Enterprises Café Coffee Day outlets"
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "A chain earns when existing outlets take more orders (same-store growth) and new ones reach their expected sales; food costs, rent, staff and delivery commissions decide the margin.",
+     "text": "Same-store sales. Same-store sales growth i is the core number. Domino's India reported 4.1% in Jul–Sep 2026, up from 2.5% in Apr–Jun. New outlets. Chains add hundreds a year; each takes a while to reach normal daily sales i . Opening too fast lowers average sales per outlet. Food costs. Cheese, flour, chicken and cooking oil set the Gross margin i , typically in the high 60s to mid 70s percent for pizza chains. Rent, staff and power. Mostly fixed per outlet, so a small change in sales moves profit a lot. Delivery mix. Own-app delivery keeps more margin than orders through third-party platforms. Royalty. Franchisees pay the brand owner a share of sales, usually a few percent."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Retail inflation was 6.09% in October and the RBI raised rates on 4 Dec, both of which squeeze what households spend on eating out.",
+     "text": "Indicator Latest Period What it means here Doc CPI inflation 6.09% Oct 2026 High inflation leaves less for eating out and lifts food costs. CPI RBI repo rate 6.00% From 4 Dec 2026 Higher rates cool discretionary spending. RBI policy GST on restaurant meals 5% In force Without input tax credit for most restaurants; changes move menu prices. GST Same-store sales (companies) Domino's India 4.1% Jul–Sep 2026 The demand signal; each chain reports its own. – Sources: MoSPI; RBI; GST Council; company releases."
+    },
+    {
+     "key": "read",
+     "title": "How to read a restaurant chain",
+     "lead": "Read same-store sales first, then outlet additions, gross margin and restaurant-level margin; P/E is often very high or meaningless because profits are thin.",
+     "text": "Check What it tells you Same-store sales growth i Whether existing outlets are busier Outlet additions Growth that costs capital and rent before it pays back Gross margin i Food-cost pressure Average daily sales i Whether new outlets are as busy as older ones Delivery share How much depends on third-party apps Net profit after rent and depreciation Many chains run at a loss once these are counted Median P/E here is 49.9× among the few profitable companies; several large chains have no P/E because they made a loss over the last year."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 12 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 22.1% below its high and moved −10.4% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 3 of 12 11 Dec 2026 Within 10% of 52-week high 1 of 12 11 Dec 2026 Median from 52-week high −22.1% Latest price Median 3-month move −10.4% Weekly closes Value-weighted 3 months −8.8% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Whether the pick-up in same-store sales lasts long enough to lift profits, which still lag sales because chains keep opening outlets.",
+     "text": "Pointing to recovery Pointing to pressure Same-store sales up at McDonald's (10.1%) and Burger King (14%) after a weak year Jubilant's profit fell even as Domino's sales grew Domino's India like-for-like up for a second quarter (2.5% then 4.1%) Inflation at 6.09% and a rate rise on 4 Dec KFC–Pizza Hut merger aims to cut costs Fast outlet openings lower average sales per outlet What would answer it: Oct–Dec same-store sales (business updates in early January) and restaurant margins in the results by 14 Feb 2027."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 11 companies that reported, revenue rose 15.5% and net profit fell 8.7%. Profit grew at 4 of 11; the median company's sales grew 16.6%.",
+     "text": "Companies reported 11 of 12 Jul–Sep 2026 Revenue +15.5% ₹8,035 Cr combined Operating profit +12.4% Margin 19.8% (was 19.7%) Net profit −8.7% ₹273 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Jubilant Foodworks ₹2,608 Cr +11.4% +7.8% 19.7% ₹108 Cr −44.5% Devyani International ₹1,519 Cr +10.4% +20.9% 15.3% ₹−0 Cr Loss Travel Food Services ₹425 Cr +19.5% +16.8% 37.1% ₹146 Cr +52.6% Westlife Foodworld ₹747 Cr +16.3% – 12.5% ₹−2 Cr Loss Sapphire Foods India ₹888 Cr +19.6% – 14.3% ₹−1 Cr Loss Restaurant Brands Asia ₹845 Cr +20.1% – 13.0% ₹−20 Cr Loss United Foodbrands ₹429 Cr +40.9% – 14.0% ₹−6 Cr Loss Spice Lounge Food Works ₹84 Cr +82.3% – 13.9% ₹10 Cr +193.0% Speciality Restaurants ₹136 Cr +16.6% – 18.4% ₹7 Cr +49.2% Coffee Day Enterprises ₹298 Cr +6.7% – 11.4% ₹35 Cr From a loss Gourmet Gateway India ₹55 Cr +15.9% – 18.9% ₹2 Cr +503.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 12 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Jubilant Foodworks is the largest at ₹27,252 Cr, 31% of the group's value; the top five hold 86%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Jubilant Foodworks Domino's, Popeyes, Dunkin' and Hong's Kitchen in India 27,252 75.1× 14.3% +11.4% −32.0% Devyani International KFC, Pizza Hut and Costa Coffee in India 16,076 – -0.4% +10.4% −8.2% Travel Food Services Food and lounges at airports and highways 14,778 28.4× 33.2% +19.5% −11.5% Westlife Foodworld McDonald's in west and south India 9,754 5149.2× 0.3% +16.3% +12.4% Sapphire Foods India KFC and Pizza Hut in India and Sri Lanka 6,948 – -0.3% +19.6% −15.2% Restaurant Brands Asia Burger King in India (Restaurant Brands Asia) 6,798 – -7.9% +20.1% +49.3% United Foodbrands Barbeque Nation and other casual-dining brands 2,077 – -7.6% +40.9% +197.5% Spice Lounge Food Works 539895 1,393 60.0× 16.0% +82.3% −60.1% Speciality Restaurants Mainland China and other restaurants, plus sweets 639 24.9× 7.3% +16.6% +13.8% Vegorama Punjabi Angithi 544765 611 39.8× 45.6% – – Coffee Day Enterprises Café Coffee Day outlets 595 2.7× 7.9% +6.7% −14.6% Gourmet Gateway India 506134 144 76.4× 3.1% +15.9% −29.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 12 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.4% (−4.36 pts in a year) and domestic institutions 27.8% (+2.45 pts); promoters hold 52.9%.",
+     "text": "Foreign institutions 9.4% −4.36 pts in a year Domestic institutions 27.8% +2.45 pts in a year Promoters 52.9% +2.63 pts in a year Over the year, foreign investors added most at United Foodbrands (+1.23 pts); cut most at Restaurant Brands Asia (−12.25 pts); domestic institutions added most at Jubilant Foodworks (+7.09 pts). Company Promoter Change Foreign Change Domestic Change Jubilant Foodworks 40.27% 0.00 pts 13.29% −6.81 pts 40.34% +7.09 pts Devyani International 61.36% −0.06 pts 6.12% −0.43 pts 20.88% +1.12 pts Travel Food Services 86.17% −0.02 pts 1.51% −1.26 pts 9.92% +1.88 pts Westlife Foodworld 57.85% +1.60 pts 7.51% −2.90 pts 27.10% +2.31 pts Sapphire Foods India 26.06% 0.00 pts 24.02% −7.29 pts 43.14% +5.89 pts Restaurant Brands Asia 41.73% +30.46 pts 8.40% −12.25 pts 26.70% −13.37 pts United Foodbrands 34.59% +0.86 pts 10.91% +1.23 pts 17.38% −1.24 pts Speciality Restaurants 50.82% +0.62 pts 0.52% +0.05 pts 0.00% −1.59 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 10 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST at 5% on restaurant meals, food-safety licensing and the KFC–Pizza Hut merger approvals matter most now.",
+     "text": "Rule What it does Source GST on restaurant service 5% without input tax credit for most restaurants; 18% with credit in some hotels. GST Council Food safety licence Every outlet needs an FSSAI licence or registration and must follow labelling and hygiene rules. FSSAI, Food Safety and Standards Act, 2006 Devyani–Sapphire merger Approved by the Competition Commission on 30 Oct 2026; still needs the company law tribunal and shareholders. 177 Devyani shares for every 100 Sapphire shares. CCI Franchise agreements Brand owners set store standards, menus and royalties; terms run for years. Company filings"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak spending, food costs, opening too fast and dependence on delivery apps are the risks that would show first in same-store sales and margins.",
+     "text": "Risk The number that would show it early Spending slows Same-store sales; CPI inflation (6.09% in Oct) Food costs rise Gross margin each quarter Opening too fast Average daily sales falling while outlet count rises Delivery commissions Delivery share and margin Merger integration Costs and store closures at Devyani after the merger"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 16 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "Five short answers, each taken from a section above.",
+     "text": "Why do restaurant chains report losses while opening so many outlets? New outlets cost rent, staff and fit-out before they reach normal sales, and depreciation and lease costs are counted in profit. What is like-for-like growth? Sales growth at outlets open in both periods. Domino's India reported 4.1% for Jul–Sep 2026. What is happening with KFC and Pizza Hut in India? Sapphire Foods is merging into Devyani International. The Competition Commission approved it on 30 Oct 2026; other approvals are pending. What GST applies to a restaurant meal? 5% for most restaurants, without input tax credit. Do these companies own the brands? Mostly not. They are franchisees paying royalties to Domino's, McDonald's, Yum! Brands and Burger King."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Company updates for Jul–Sep 2026, regulator decisions to 30 Oct 2026, FinLit data to 11 Dec.",
+     "text": "Company releases for Jul–Sep 2026: Jubilant FoodWorks (update 7 Oct), Westlife Foodworld, Restaurant Brands Asia, Devyani International, as filed on NSE Competition Commission of India, approval of the Sapphire Foods–Devyani International merger, 30 Oct 2026 ( CCI ) MoSPI CPI for October 2026; RBI repo rate, 4 Dec 2026; GST Council rates FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "Four things from the Jul–Sep 2026 results, each with its source.",
+     "text": "Sales grew 16%, profit did not. Openings drove sales; rent, depreciation and costs held profit back. Source: FinLit results data. Same-store sales picked up. McDonald's 10.1%, Burger King 14%, Domino's India 4.1%, KFC 4.4%. Source: company releases. KFC and Pizza Hut are consolidating. Sapphire merging into Devyani; competition approval on 30 Oct 2026. Source: CCI. Stocks are below trend. 3 of 12 above their 50-day average; median 1-year move −11.5%. Source: FinLit data."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +15.5%, operating profit +12.4%, net profit −8.7% on a year earlier, across 11 companies; operating margin 19.8% against 19.7%.",
+     "text": "Revenue ₹8,035 Cr +15.5% YoY Operating profit ₹904 Cr +12.4% YoY Operating margin 19.8% was 19.7% Net profit ₹273 Cr −8.7% YoY Profit grew at 4 of 11 Year on year In a loss 5 of 11 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −1.1% and operating profit −1.8%. FinLit quarterly results data. Figures cover 12 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 12 companies side by side. ROE runs from -7.9% to 45.6%, median 5.2%; median P/E 49.9×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Jubilant Foodworks 27,252 75.1× 10.74× 14.2× 14.3% 13.5% 0.66 19.9% 23.5% −32.0% Devyani International 16,076 – 9.94× 17.4× -0.4% 5.5% 0.64 15.1% – −8.2% Travel Food Services 14,778 28.4× 9.43× 17.0× 33.2% 33.5% 0.00 39.4% – −11.5% Westlife Foodworld 9,754 5149.2× 15.83× 25.9× 0.3% 5.7% 0.55 12.8% 21.6% +12.4% Sapphire Foods India 6,948 – 4.62× 13.1× -0.3% 4.4% 0.00 15.2% – −15.2% Restaurant Brands Asia 6,798 – 3.29× 15.6× -7.9% 1.2% 0.15 11.6% – +49.3% United Foodbrands 2,077 – 6.63× 8.8× -7.6% 5.2% 0.48 14.4% 21.4% +197.5% Spice Lounge Food Works 1,393 60.0× 9.60× 52.0× 16.0% 10.6% 0.71 8.2% – −60.1% Speciality Restaurants 639 24.9× 1.81× 5.8× 7.3% 9.7% 0.00 17.4% 26.0% +13.8% Vegorama Punjabi Angithi 611 39.8× 23.18× 26.9× 45.6% 54.4% 0.17 11.7% – – Coffee Day Enterprises 595 2.7× 0.21× 2.5× 7.9% 8.8% 0.27 12.2% 5.5% −14.6% Gourmet Gateway India 144 76.4× 2.28× 4.0× 3.1% 10.3% 0.16 15.3% – −29.7% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 12 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Jubilant kept opening outlets quickly; Devyani pointed to the merger's savings.",
+     "text": "Company What management said When Jubilant FoodWorks Domino's India like-for-like 4.1% (2.5% in Apr–Jun); 108 new outlets across the group, 3,820 in all; Domino's Turkey and nearby like-for-like −2.1%. Update, 7 Oct 2026 Devyani International Expects savings of ₹210–225 Cr a year from the second full year after the Sapphire merger; KFC same-store sales up 4.4% in Jul–Sep. Merger announcement Jan 2026; results Nov 2026 Westlife Foodworld McDonald's same-store sales up 10.1%, with more customers visiting. Results, Oct 2026 As reported in company filings on NSE . FinLit makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 49.9×, median P/B 8.03×, median EV/EBITDA 14.9×. Lowest P/B: Coffee Day Enterprises (0.21×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Jubilant Foodworks 75.1× 10.74× 14.2× 0.30% Devyani International – 9.94× 17.4× 0.00% Travel Food Services 28.4× 9.43× 17.0× 0.91% Westlife Foodworld 5149.2× 15.83× 25.9× 0.06% Sapphire Foods India – 4.62× 13.1× 0.00% Restaurant Brands Asia – 3.29× 15.6× 0.00% United Foodbrands – 6.63× 8.8× 0.00% Spice Lounge Food Works 60.0× 9.60× 52.0× 0.00% Speciality Restaurants 24.9× 1.81× 5.8× 0.75% Vegorama Punjabi Angithi 39.8× 23.18× 26.9× 0.00% Coffee Day Enterprises 2.7× 0.21× 2.5× 0.00% Gourmet Gateway India 76.4× 2.28× 4.0× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.4% (−4.36 pts in a year) and domestic institutions 27.8% (+2.45 pts); promoters hold 52.9%.",
+     "text": "Over the year, foreign investors added most at United Foodbrands (+1.23 pts); cut most at Restaurant Brands Asia (−12.25 pts); domestic institutions added most at Jubilant Foodworks (+7.09 pts). Company Promoter Change Foreign Change Domestic Change Jubilant Foodworks 40.27% 0.00 pts 13.29% −6.81 pts 40.34% +7.09 pts Devyani International 61.36% −0.06 pts 6.12% −0.43 pts 20.88% +1.12 pts Travel Food Services 86.17% −0.02 pts 1.51% −1.26 pts 9.92% +1.88 pts Westlife Foodworld 57.85% +1.60 pts 7.51% −2.90 pts 27.10% +2.31 pts Sapphire Foods India 26.06% 0.00 pts 24.02% −7.29 pts 43.14% +5.89 pts Restaurant Brands Asia 41.73% +30.46 pts 8.40% −12.25 pts 26.70% −13.37 pts United Foodbrands 34.59% +0.86 pts 10.91% +1.23 pts 17.38% −1.24 pts Speciality Restaurants 50.82% +0.62 pts 0.52% +0.05 pts 0.00% −1.59 pts Vegorama Punjabi Angithi 69.55% – 0.00% – 9.66% – Coffee Day Enterprises 7.77% −0.44 pts 0.32% −0.15 pts 1.20% +0.02 pts Gourmet Gateway India 46.72% −0.13 pts 0.21% −0.04 pts 0.00% −0.07 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 86% of the group's ₹87,065 Cr; Jubilant Foodworks alone holds 31%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Jubilant Foodworks 27,252 31.3% ₹9,513 Cr Devyani International 16,076 18.5% ₹5,611 Cr Travel Food Services 14,778 17.0% ₹1,648 Cr Westlife Foodworld 9,754 11.2% ₹2,626 Cr Sapphire Foods India 6,948 8.0% ₹3,125 Cr Restaurant Brands Asia 6,798 7.8% ₹2,823 Cr United Foodbrands 2,077 2.4% ₹1,339 Cr Spice Lounge Food Works 1,393 1.6% ₹158 Cr Speciality Restaurants 639 0.7% ₹476 Cr Vegorama Punjabi Angithi 611 0.7% ₹141 Cr Coffee Day Enterprises 595 0.7% ₹1,116 Cr Gourmet Gateway India 144 0.2% ₹193 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 12 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −10.4%; over a year −11.5%, against −5.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Jubilant Foodworks −6.5% −13.5% −32.0% −31.9% Devyani International −6.5% −10.5% −8.2% −18.2% Travel Food Services −5.2% −10.4% −11.5% −23.4% Westlife Foodworld −8.2% +8.5% +12.4% −12.9% Sapphire Foods India −8.9% −11.2% −15.2% −18.7% Restaurant Brands Asia +10.0% −1.2% +49.3% −13.4% United Foodbrands +1.0% −25.4% +197.5% −37.8% Spice Lounge Food Works −2.9% −39.3% −60.1% −63.7% Speciality Restaurants −5.2% −6.4% +13.8% −20.8% Vegorama Punjabi Angithi +39.6% +75.1% – −4.4% Coffee Day Enterprises −6.4% −9.9% −14.6% −34.2% Gourmet Gateway India −11.4% −19.7% −29.7% −43.0% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 12 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Jubilant Foodworks ₹27,252 Cr Domino's, Popeyes, Dunkin' and Hong's Kitchen in India; Domino's in Turkey and nearby countries Jul–Sep 2026: revenue ₹2,608 Cr ( +11.4% ), operating profit ₹513 Cr ( +7.8% ), net profit ₹108 Cr ( −44.5% ). P/E 75.1×, ROE 14.3%, debt/equity 0.66, 1 year −32.0% . Open the company report Devyani International ₹16,076 Cr KFC, Pizza Hut and Costa Coffee in India; merging with Sapphire Foods Jul–Sep 2026: revenue ₹1,519 Cr ( +10.4% ), operating profit ₹233 Cr ( +20.9% ), net profit ₹−0 Cr. P/E –, ROE -0.4%, debt/equity 0.64, 1 year −8.2% . Open the company report Travel Food Services ₹14,778 Cr Food and lounges at airports and highways Jul–Sep 2026: revenue ₹425 Cr ( +19.5% ), operating profit ₹158 Cr ( +16.8% ), net profit ₹146 Cr ( +52.6% ). P/E 28.4×, ROE 33.2%, debt/equity 0.00, 1 year −11.5% . Open the company report Westlife Foodworld ₹9,754 Cr McDonald's in west and south India Jul–Sep 2026: revenue ₹747 Cr ( +16.3% ), operating profit ₹93 Cr (–), net profit ₹−2 Cr. P/E 5149.2×, ROE 0.3%, debt/equity 0.55, 1 year +12.4% . Open the company report Sapphire Foods India ₹6,948 Cr KFC and Pizza Hut in India and Sri Lanka; merging into Devyani Jul–Sep 2026: revenue ₹888 Cr ( +19.6% ), operating profit ₹127 Cr (–), net profit ₹−1 Cr. P/E –, ROE -0.3%, debt/equity 0.00, 1 year −15.2% . Open the company report Restaurant Brands Asia ₹6,798 Cr Burger King in India (Restaurant Brands Asia) Jul–Sep 2026: revenue ₹845 Cr ( +20.1% ), operating profit ₹110 Cr (–), net profit ₹−20 Cr. P/E –, ROE -7.9%, debt/equity 0.15, 1 year +49.3% . Open the company report United Foodbrands ₹2,077 Cr Barbeque Nation and other casual-dining brands Jul–Sep 2026: revenue ₹429 Cr ( +40.9% ), operating profit ₹60 Cr (–), net profit ₹−6 Cr. P/E –, ROE -7.6%, debt/equity 0.48, 1 year +197.5% . Open the company report Spice Lounge Food Works ₹1,393 Cr . Jul–Sep 2026: revenue ₹84 Cr ( +82.3% ), operating profit ₹12 Cr (–), net profit ₹10 Cr ( +193.0% ). P/E 60.0×, ROE 16.0%, debt/equity 0.71, 1 year −60.1% . Open the company report Speciality Restaurants ₹639 Cr Mainland China and other restaurants, plus sweets Jul–Sep 2026: revenue ₹136 Cr ( +16.6% ), operating profit ₹25 Cr (–), net profit ₹7 Cr ( +49.2% ). P/E 24.9×, ROE 7.3%, debt/equity 0.00, 1 year +13.8% . Open the company report Vegorama Punjabi Angithi ₹611 Cr . P/E 39.8×, ROE 45.6%, debt/equity 0.17, 1 year –. Open the company report Coffee Day Enterprises ₹595 Cr Café Coffee Day outlets Jul–Sep 2026: revenue ₹298 Cr ( +6.7% ), operating profit ₹34 Cr (–), net profit ₹35 Cr. P/E 2.7×, ROE 7.9%, debt/equity 0.27, 1 year −14.6% . Open the company report Gourmet Gateway India ₹144 Cr . Jul–Sep 2026: revenue ₹55 Cr ( +15.9% ), operating profit ₹10 Cr (–), net profit ₹2 Cr ( +503.9% ). P/E 76.4×, ROE 3.1%, debt/equity 0.16, 1 year −29.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Loss-making chains are most exposed to a spending slowdown; airport food depends on air travel; casual dining depends on dine-in.",
+     "text": "Risk Most exposed Why Spending slowdown Devyani, Sapphire, Burger King Already loss-making over the last year Air travel Travel Food Services Sales depend on airport footfall Dine-in weakness Barbeque Nation, Speciality Restaurants Casual dining has little delivery Merger execution Devyani and Sapphire Integration costs before savings"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec business updates in early January, results by 14 Feb 2027.",
+     "text": "Early Jan 2027 Oct–Dec business updates · Companies Same-store sales. Mon 1 Feb 2027 Union Budget 2027-28 · Ministry of Finance Consumption and tax changes. By 14 Feb 2027 Oct–Dec results · Companies Margins. 2027 Devyani–Sapphire tribunal and shareholder approvals · NCLT The merger's last steps."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the restaurant terms on this page.",
+     "text": "Same-store sales growth Sales growth at restaurants open in both periods; also called like-for-like (LFL) growth. It shows demand without the lift from new outlets. Franchisee A company that runs a global brand in a country under licence, paying the brand owner a royalty on sales. Most listed Indian chains are franchisees. QSR Quick-service restaurant: fast food with counter service and delivery, such as pizza, burger and fried-chicken chains. Delivery platforms Apps that take orders and deliver for restaurants for a commission on each order. Average daily sales What a typical restaurant sells in a day. Falling daily sales at new outlets can mean a chain is opening too fast. Gross margin Sales minus the cost of food and packaging, as a share of sales. Cheese, flour, chicken and oil prices move it."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; operating data from company releases.",
+     "text": "Figures cover 12 companies of the 16 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. Same-store sales are each company's own measure and are not strictly comparable across chains. Sources Company releases for Jul–Sep 2026: Jubilant FoodWorks (update 7 Oct), Westlife Foodworld, Restaurant Brands Asia, Devyani International, as filed on NSE Competition Commission of India, approval of the Sapphire Foods–Devyani International merger, 30 Oct 2026 ( CCI ) MoSPI CPI for October 2026; RBI repo rate, 4 Dec 2026; GST Council rates FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing"
+    }
+   ]
+  }
+ }
+}
