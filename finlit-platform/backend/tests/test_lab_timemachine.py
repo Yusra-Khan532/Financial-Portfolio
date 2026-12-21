@@ -4,6 +4,7 @@ describe-only wording."""
 import math
 import random
 import time
+import types
 from datetime import date, datetime, timedelta
 
 import pytest
@@ -338,6 +339,12 @@ async def test_the_route_limits_new_replays_and_waits_for_a_busy_machine(app, mo
     await _seed_db(app, weekdays_before(next_weekday(today), 22))
     admin = await admin_with_mfa(app, "tm-limit@example.com")
     monkeypatch.setattr(T, "PER_MINUTE", 3)
+    # The limiter counts per wall-clock minute (security.RateLimiter: the key is now // 60). Four replays that straddled a minute boundary started a
+    # new count at :00 and the fourth got 200 (seen on #2034, 21 Dec 2026, on a loaded runner where each replay takes longer). The limiter's clock
+    # is held at one moment here, so all four count in the same minute; what is asserted is unchanged.
+    from finlit import security
+    frozen = (int(time.time()) // 60) * 60 + 10
+    monkeypatch.setattr(security, "time", types.SimpleNamespace(time=lambda: frozen))
     for k in range(3):
         assert (await admin.post("/api/lab/timemachine", json=plan_json(upper=101 + k / 10))).status_code == 200
     assert (await admin.post("/api/lab/timemachine", json=plan_json(upper=101))).json()["cached"] is True       # a cached plan is not counted

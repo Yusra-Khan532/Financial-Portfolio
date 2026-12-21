@@ -78,6 +78,14 @@ Every change to what the server keeps is written here: what changed, what was re
 | `kpi_rule_values` (migration 324): KPI values read by rules from the tables an industry must file (first: the analytical ratios of each bank results filing: CRAR, CET1, % gross and net NPA, RoA), each with its document, page, line, column date and basis | new table; about 15 rows (a few hundred bytes each) per bank results filing, at most the kept results filings of the 41 listed banks (8 quarters each): under 5,000 rows | the database | `DROP TABLE kpi_rule_values` (the job reads the filings again) |
 | `kpi_rule_reads` (migration 324): one row a document read by a rule reader (status, what was dropped and why) | new table, a few hundred bytes a document | the database | `DROP TABLE kpi_rule_reads` (every filing would be read again) |
 
+**21 Dec 2026, task #907** (for #907: a period whose figures are exactly an earlier period's is served blank with its reason, `docs/DUPLICATE-PERIODS.md`; no table, no migration, nothing removed or moved, the provider's raw answers in `finedge_raw` left exactly as they are):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The stored `financials` section (`snapshots` and its Redis copy) gains a `blanked` list in a table that holds a copy (`yearly.pl`, `yearly.bs`, `yearly.cf`, `quarterly.pl`), and the copy's column is stored null | written at each report build from the deploy on; a few hundred bytes in about 2% of companies; reports built before keep their row unchanged and are blanked when read (`store.get_section`, `screener/compute`) until the nightly refresh rebuilds them | the database and Redis, as before | remove the `duplicates` call from `normalize/statements._table` and `store._guarded`; the next build stores the figures again (they were never removed from `finedge_raw`) |
+| The stored `summary` section's `dataQuality` gains `duplicatePeriods` | added field only, the same entries | the database and Redis, as before | as above |
+| `ingest_runs.errors` gains `duplicatePeriods` (one line per refused period) | added key in the existing jsonb column; rows are pruned after 30 days as before | the database | as above |
+
 **21 Dec 2026, task #896** (for #896: the EPS each company reported in its own filings, kept beside the provider's figure: two new database tables and two new fields in the stored financials section, nothing removed or moved, the provider's EPS left as it is; created at the first deploy of this change, `worker migrate`; filled by the new `reported-eps` job, rules only, no model; docs/finlit-ai/REPORTED-EPS.md):
 
 | What | Done | Where it is now | Undo |
@@ -253,6 +261,14 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | Automatic deploys | paused at 09:34 IST by someone else; every deploy since 06:44 IST was stopped by systemd after 45 minutes (`TimeoutStartSec`) while its database backup was still running in the swap; resumed by the owner at 09:59 IST | `/opt/finlit/state` (`auto_paused` removed) | `auto-deploy.sh pause` |
 | What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
 | The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
+
+**21 Dec 2026, memory headroom (PR #2028)** (MemAvailable 259 MB at 13:45 UTC, the owner's `free -m`; the jobs gate keeps 250 MB, so results (190 MB) could not start. `/api/jobs/status` at 13:38 UTC: MemAvailable 208 MB, swap 1224 MB used, swap-in 79.5 pages/s, the website 277 MB in RAM plus 247 MB in swap. Nothing removed or moved; no data touched):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Postgres's and Redis's memory settings (`shared_buffers`, `effective_cache_size`, `work_mem`, `maintenance_work_mem`, `max_connections`, Redis `maxmemory`) | read from `/opt/finlit/.env.aws` (`PG_SHARED_BUFFERS`, `PG_EFFECTIVE_CACHE_SIZE`, `PG_WORK_MEM`, `PG_MAINTENANCE_WORK_MEM`, `PG_MAX_CONNECTIONS`, `REDIS_MAXMEMORY`); the defaults are the old values, so the merge restarts neither db nor redis (same `docker compose config --hash`; `backend/tests/test_memory_headroom.py`) | `deploy/aws/docker-compose.aws.yml`; the steps are in `deploy/aws/README.md`, "Memory settings" | revert the PR (nothing changes while `.env.aws` has no such line) |
+| `PG_SHARED_BUFFERS=128MB` (proposed; **not applied yet**) | to be added to `.env.aws` by the owner and applied by recreating db alone, in the quiet gap (21:30 to 23:00 IST, no long job running); 10 to 20 s of 503s, and the jobs retry. Expected: about 128 MB more MemAvailable (estimate, from the measured "shared 267") | the server's `.env.aws` | delete the line and recreate db again |
+| glibc's mmap threshold for every Python process (`MALLOC_MMAP_THRESHOLD_=131072`, next to `MALLOC_ARENA_MAX=2`) | `deploy/start.sh` (website, site backend, migrations) and `deploy/jobs.sh` (supervisor and every job); a freed block of 128 KB or more goes back to the kernel at once. Synthetic burst, measured locally: 185 MB held after the free by default, 13 MB with it. Gain on the server not measured yet | the image; the website gets it at its normal zero-downtime deploy, the jobs at their next `deploy.sh jobs` | revert the PR |
 
 **18 Dec 2026, task #773** (FinLit AI plan C0, the filing feed after FinEdge: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
