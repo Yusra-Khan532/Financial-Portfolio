@@ -55,6 +55,7 @@ const OrderFlowPage = lazy(() => import("./pages/OrderFlow").then((m) => ({ defa
 const BrowserExtensionPage = lazy(() => import("./pages/BrowserExtension").then((m) => ({ default: m.BrowserExtensionPage })));
 const CompaniesPage = lazy(() => import("./pages/Companies").then((m) => ({ default: m.CompaniesPage })));
 const GlossaryPage = lazy(() => import("./pages/Glossary").then((m) => ({ default: m.GlossaryPage })));
+const FilingPage = lazy(() => import("./pages/FilingPage").then((m) => ({ default: m.FilingPage })));   // task #840 (D7): a filing page from an answer's figure
 const ResearchReports = lazy(() => import("./pages/ResearchReports").then((m) => ({ default: m.ResearchReports })));   // task #804 (D5): research on demand
 const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.WatchlistPage })));
 const SectorPagesRoute = lazy(() => import("./sectorPages/SectorPages").then((m) => ({ default: m.SectorPagesRoute })));   // task #753: Sector Pulse and Sector Rotation, one frame
@@ -114,6 +115,7 @@ const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ 
 const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
+const BriefPage = lazy(() => import("./pages/Brief").then((m) => ({ default: m.BriefPage })));   // task #831 (FinLit AI D10): the morning brief
 const MfPortfolioPage = lazy(() => import("./pages/MfPortfolio").then((m) => ({ default: m.MfPortfolioPage })));
 const EtfPortfolioPage = lazy(() => import("./pages/EtfPortfolio").then((m) => ({ default: m.EtfPortfolioPage })));
 const HoldingsPage = lazy(() => import("./pages/Holdings").then((m) => ({ default: m.HoldingsPage })));
@@ -218,6 +220,7 @@ export default function App() {
             <Route path="mf-portfolio" element={<MfPortfolioPage />} />
             <Route path="etf-portfolio" element={<EtfPortfolioPage />} />
             <Route path="alerts" element={<AlertsPage />} />
+            <Route path="brief" element={<BriefPage />} />
             <Route path="forum/*" element={<ForumPage />} />
             <Route path="ipo" element={<IpoPage />} />
             <Route path="ipo/all" element={<IpoAllRedirect />} />
@@ -272,6 +275,7 @@ export default function App() {
             <Route path="research-reports" element={<ResearchReports />} />
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="glossary/:id" element={<GlossaryPage />} />
+            <Route path="filing/:id/:page" element={<FilingPage />} />
             <Route path="browser-extension" element={<BrowserExtensionPage />} />
             <Route path="account" element={<Account />} />
             <Route path="account/:tab" element={<Account />} />

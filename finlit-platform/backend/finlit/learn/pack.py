@@ -8,6 +8,7 @@ lens_notes, words}]}. The returned dicts are shared: callers copy what they chan
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import lzma
 from functools import lru_cache
@@ -23,9 +24,38 @@ MANIFEST = DATA / "docs_manifest.json"
 DEEP = DATA / "deep"
 
 
+# Task #862 (A3-auto, docs/finlit-ai/A3-AUTO.md): a deep report the pipeline wrote and published (table deep_auto_doc) is laid over the repo seed
+# by the nightly learn-docs run (loader.sync -> set_overlay); the repo's data/deep files stay the seed. Empty until something is published.
+OVERLAY: Dict[str, Dict[str, Any]] = {}
+_OVERLAY_DIGEST = {"v": ""}
+
+
+def set_overlay(docs: Dict[str, Dict[str, Any]]) -> str:
+    """Lay the published pipeline reports over the seed (a report for a doc with a repo deep file is ignored: a session's report stays its
+    session's). Returns their digest, which content.content_hash adds, so a newly published version is written on the next run."""
+    seeds = _deep_files()
+    keep = {k: v for k, v in (docs or {}).items() if k not in seeds}
+    OVERLAY.clear()
+    OVERLAY.update(keep)
+    _OVERLAY_DIGEST["v"] = hashlib.sha1(json.dumps(keep, sort_keys=True, ensure_ascii=False).encode("utf-8"),
+                                        usedforsecurity=False).hexdigest()[:16] if keep else ""
+    deep_ids.cache_clear()
+    doc.cache_clear()
+    return _OVERLAY_DIGEST["v"]
+
+
+def overlay_digest() -> str:
+    return _OVERLAY_DIGEST["v"]
+
+
 @lru_cache(maxsize=None)
 def deep_ids() -> Tuple[str, ...]:
-    return tuple(sorted(p.stem for p in DEEP.glob("*.json"))) if DEEP.is_dir() else ()
+    return tuple(sorted(set(_deep_files()) | set(OVERLAY)))
+
+
+def _deep_files() -> Dict[str, Path]:
+    """Each deep report's id and its file, from the folder's own listing: a doc id from a request only picks a listed file, never builds a path."""
+    return {p.stem: p for p in DEEP.glob("*.json")} if DEEP.is_dir() else {}
 
 
 @lru_cache(maxsize=1)
@@ -58,8 +88,11 @@ def has(doc_id: str, view: str = "quick") -> bool:
 @lru_cache(maxsize=64)
 def doc(doc_id: str, view: str = "quick") -> Optional[Dict[str, Any]]:
     """The pack's doc for one view (a deep report in place of its Full report, task #754), or None when the pack has no such file."""
-    if view == "full" and doc_id in deep_ids():
-        return json.loads((DEEP / f"{doc_id}.json").read_text(encoding="utf-8"))
+    if view == "full" and doc_id in OVERLAY:
+        return json.loads(json.dumps(OVERLAY[doc_id]))
+    path = _deep_files().get(doc_id) if view == "full" else None
+    if path is not None:
+        return json.loads(path.read_text(encoding="utf-8"))
     body = _index().get((doc_id, view))
     return json.loads(body) if body is not None else None
 

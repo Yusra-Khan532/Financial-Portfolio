@@ -1215,8 +1215,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
-    p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
-    p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi"), help="only this family (repeatable)")
+    p_rw = sub.add_parser("learn-rewrites", help="results season (task #838, plan C3): --export writes a brief per flagged Full report for a writer; --import audits rewritten sections and publishes or holds each (finlit/learn/rewrites.py)")
+    p_rw.add_argument("--export", metavar="DIR", help="write one brief (JSON) per flagged Full report into this folder")
+    p_rw.add_argument("--import", dest="import_files", nargs="+", metavar="FILE", help="rewritten sections (JSON: one object or a list) to audit and publish or hold")
+    p_mb = sub.add_parser("member-brief", help="weekday mornings: each member's brief of what was filed and published about the companies they hold and follow, and trend alerts on holdings (task #831; finlit/brief/)")
+    p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
+    p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows, CEA's power generation, capacity and peak demand; UPI recorded as refused (tasks #826, #894; finlit/altdata/)")
+    p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi", "cea"), help="only this family (repeatable)")
     sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
     p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")
     p_it.add_argument("--limit", type=int, default=150, help="PDFs read in this run")
@@ -1231,6 +1236,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_dh.add_argument("symbols", nargs="*", help="only these companies")
     p_hh = sub.add_parser("run-h2h-check", help="daily: FinLit AI's head-to-head set (task #566; finlit/ask/irisjob.py), asked and scored only when due (the set changed, or the last run is 7 days old)")
     p_hh.add_argument("--force", action="store_true", help="run the set even when it is not due")
+    p_cd = sub.add_parser("company-docs", help="nightly: one document per listed company (task #807, FinLit AI A4; finlit/company_docs.py), built by code from FinLit's public data, every figure traced, no outside model")
+    p_cd.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
+    p_cd.add_argument("--limit", type=int, default=400, help="companies built in this run")
     p_cm = sub.add_parser("connection-map", help="nightly: the connection map (task #811, FinLit AI D4; finlit/connections.py): company, industry, raw material, customer, policy and indicator links from the classification and the filings, by rules, no model")
     p_cm.add_argument("--max-minutes", type=float, default=20.0, help="stop reading passages after this many minutes; the companies finished are kept")
     p_nd = sub.add_parser("ai-never-dead-end", help="daily: FinLit AI's drill (task #771; finlit/ask/drill.py): 40 questions of the bank asked with every outside engine off in-process (no API cost), recording the share still answered from FinLit's own data, by rung")
@@ -1241,12 +1249,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn piece (task #760) and every filing passage embedded on our own server by the image's bge-small model")
     p_ov.add_argument("--max-minutes", type=float, default=40.0, help="stop after this many minutes; the next run continues")
     p_ov.add_argument("--limit", type=int, default=4000, help="texts embedded in this run")
+    p_pr = sub.add_parser("build-promises", help="FinLit AI's promise tracker (task #839; finlit/ask/promises.py): call guidance against what was reported next")
+    p_pr.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes")
     p_ac = sub.add_parser("build-ask-cards", help="FinLit AI's answer cards (task #767; finlit/ask/cards.py): the most-asked questions' cards from the Glossary and the Learn docs, kept for both Learn tiers")
     p_ac.add_argument("--limit", type=int, default=500, help="questions given their cards in this run")
     p_ac.add_argument("--max-minutes", type=float, default=20.0, help="build no new card after this many minutes")
     p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
+    sub.add_parser("world-lines", help="FinLit AI plan A7 (task #828; finlit/world_lines.py): the Global Desk's kept stories as What changed lines in the industry documents")
+    gs = sub.add_parser("gov-schemes", help="FinLit AI plan A6 (task #825; finlit/schemes.py): PIB releases linked to the central schemes they name")
+    gs.add_argument("--limit", type=int, default=20000)
     sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
@@ -1258,6 +1271,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
+    p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
+    p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
+    p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -1388,6 +1404,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_od.add_argument("--task", default=None, help="only this offloaded task")
     p_od.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the NIGHT window too), or run the reduced version on the server now")
+    p_ow = sub.add_parser("own-writer", help="every 30 minutes: FinLit AI's own writer (task #814, plan F6; ask/ownwriter.py): in the NIGHT window the night's data packs of the most-asked questions (FinLit's data as the Free plan sees it, no outside AI), then the own-writer task sent to GitHub Actions (a small open model writes; every answer checked here before it is kept); the facts-only version when the runner did not deliver")
+    p_ow.add_argument("--max-minutes", type=float, default=15.0, help="stop reading packs after this many minutes")
+    p_ow.add_argument("--force", choices=("packs", "dispatch", "fallback"), default=None, help="read the packs now, send now, or store the facts-only version now")
     p_is = sub.add_parser("impact-stats", help="every 30 minutes on weekday nights: Global Desk factor statistics (Part 14a) and analogs and event studies (Part 14b); sends the factor-betas and analog-stats tasks to GitHub Actions (workflow_dispatch), expires a run past its deadline and, when the runner did not deliver, computes the reduced version on the server (factor-betas: the 35 sectors and the 100 largest companies; analog-stats: the 35 sectors; world/offload/factors.py and analogs.py; docs/WORLD.md Part 14)")
     p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
@@ -1985,6 +2004,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
             return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "own-writer":
+            from .ask import ownwriter
+            from .mf import record_run
+            from .jobs.reasons import PARTIAL_EXIT
+            try:
+                result = await ownwriter.run(settings, store, max_minutes=args.max_minutes, force=args.force)
+            except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(json.dumps(result, default=str)[:3000])
+            return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
         if args.cmd == "impact-stats":
             from .world.offload import dispatch as offload_dispatch
             from .world.offload.factors import TASK as FACTOR_TASK
@@ -2372,6 +2402,36 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 log.warning("read-filings: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
+        if args.cmd == "learn-rewrites":
+            from pathlib import Path as _P
+            from .learn import rewrites
+            out: Dict[str, Any] = {"exported": 0, "published": 0, "held": 0, "issues": []}
+            async with store.pool.acquire() as conn:
+                if args.export:
+                    d = _P(args.export)
+                    d.mkdir(parents=True, exist_ok=True)
+                    for item in await rewrites.queue(conn):
+                        b = await rewrites.brief(conn, item["docId"])
+                        if b:
+                            (d / f"{item['docId']}.json").write_text(json.dumps(b, indent=1, default=str, ensure_ascii=False))
+                            out["exported"] += 1
+                for f in args.import_files or []:
+                    items = json.loads(_P(f).read_text())
+                    for it in (items if isinstance(items, list) else [items]):
+                        res = await rewrites.submit(conn, it["doc_id"], it["section_key"], it.get("lead") or "", it["body_html"],
+                                                    it.get("written_by") or "a session", it.get("view") or "full", it.get("facts_digest"))
+                        out[res["status"] if res["status"] in ("published", "held") else "held"] += 1
+                        if res["issues"]:
+                            out["issues"].append({"doc": it["doc_id"], "section": it["section_key"], "issues": res["issues"][:5]})
+            print(json.dumps(out, default=str, ensure_ascii=False)[:6000])
+            return 0
+        if args.cmd == "member-brief":
+            from .brief import job as brief_job
+            from .mf import record_run
+            res = await brief_job.run(store, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "alt-data":
             from .altdata import job as alt_job
             from .mf import record_run
@@ -2426,6 +2486,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0 if res.get("status") != "failed" else 1
+        if args.cmd == "company-docs":
+            from . import company_docs
+            from .mf import record_run
+            try:
+                res = await company_docs.run(settings, store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "connection-map":
             from . import connections
             from .mf import record_run
@@ -2472,6 +2543,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             print(json.dumps(res, default=str)[:3000])
             from .jobs.reasons import PARTIAL_EXIT
             return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "build-promises":
+            from .ask import promises
+            from .mf import record_run
+            try:
+                res = await promises.run(store, max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "build-ask-cards":
             from .ask import cards
             from .mf import record_run
@@ -2495,6 +2577,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "world-lines":
+            from . import world_lines
+            from .mf import record_run
+            res = await world_lines.run(store)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str))
+            return 0
+        if args.cmd == "gov-schemes":
+            from . import schemes
+            from .mf import record_run
+            res = await schemes.run(store, limit=args.limit)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str))
             return 0
         if args.cmd == "ai-cost-rollup":
             from .ai import ledger
@@ -2549,6 +2645,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await articles.run(store, settings.anthropic_api_key, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "kpi-registry":
+            from .kpireg import service as kpireg
+            from .mf import record_run
+            try:
+                res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
@@ -2640,8 +2747,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0
         if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
             from . import data_source
-            res = await data_source.run_night(store, settings, max_minutes=args.max_minutes)
             from .mf import record_run
+            try:
+                res = await data_source.run_night(store, settings, max_minutes=args.max_minutes)
+            except Exception as e:
+                # task #899 (21 Dec 2026): data-shadow failed three times on 18 Dec and left no reason anywhere public, so Console > Data source
+                # showed Announcements at "0 compared" with no cause. The failure is now recorded (secrets taken out) so /api/mf/status and the
+                # Console show why; the run still fails, so its retries and alerts are as before.
+                from .dataplatform import redact_secrets
+                await record_run(store, args.cmd, {"status": "failed", "error": redact_secrets(f"{type(e).__name__}: {str(e)[:300]}",
+                                                                                               settings.finedge_api_key, getattr(settings, "data_platform_api_key", ""))})
+                raise
             await record_run(store, args.cmd, {"status": "ok", "summary": f"night {res['night']}: {res['compared']} compared, {res['mismatched']} differ, "
                                                                           f"{res['missing']} not on the platform ({res['status']})"})
             print(json.dumps(res, default=str)[:2000])
@@ -2688,6 +2804,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
                 wrong_host = res.get("status") == "skipped"            # Part 13: FINEDGE_BASE_URL is not FinEdge's own host: nothing captured
                 limited = bool((res.get("run") or {}).get("dailyLimit"))   # FinEdge's daily limit (owner, 1 Dec 2026): stopped, alerted
+                from .finedge_capture import plan_ended
+                ended = plan_ended(res)                                # task #899: FinEdge's plan ended on 20 Dec 2026: a completed run, said plainly
+                if ended:
+                    await record_run(store, args.cmd, {"status": "ok", "summary": ended})
+                    print(ended)
+                    return 0
                 if res.get("status") == "limit-wait":                  # already stopped for today: no call, recorded as waiting, not a failure
                     await record_run(store, args.cmd, {"status": "ok", "summary": f"finedge capture: {res.get('stop')}"})
                     print(f"finedge capture: {res.get('stop')}")
@@ -2912,6 +3034,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if not looping:
             await wake.mark_end(store.redis, args.cmd)
         await _ledger.flush()                 # the calls this job made, written before the process ends
+        from .ai import pairs as _pairs
+        await _pairs.flush()                  # task #782 (plan F1): and the training pairs it kept
         await store.close()
     return 0
 

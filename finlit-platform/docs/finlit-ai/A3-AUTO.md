@@ -44,12 +44,12 @@ A small open model on a free machine's CPU writes fluent sentences but can drift
 | b | The runner task: the writer fills the slots of 10 docs on the offload contract of F6 (#1818: GitHub Actions first, Kaggle second), measured: slots passing, words, time, peak memory | free machine | next |
 | c | The server side: the queue, the checks again on the server, held sections, versioned storage over the repo seed, Learn pieces (B2) and own vectors (B1) on publish, the Console panel, the switch (off) | FinLit server, light | after b |
 | d | Shadow run on the 65 session-written reports, numbers beside them | free machine + server | after c |
-| e | Switch on for the not-started ranks (odd 145+, even 48+), flipped in Console by the team or the coordinator, recorded on #862 | Console | after d's numbers pass |
+| e | Switch on for the not-started ranks (odd 145+, even 58+), flipped in Console by the team or the coordinator, recorded on #862 | Console | after d's numbers pass |
 | f | The coverage loop, weekly in the quiet hours: questions as the test, the public comparison, gaps turned into aspects, facts or rewrites | server, light | after c |
 
 ### 1. The queue
 Docs not yet deep, in `A3-RANKING.md` order, then rewrites flagged by C1 (a doc whose figures moved) and C2 (a filing-day line). Never a doc a
-session is writing: on 20 Dec the A3 sessions hold odd ranks to 143 and even ranks to 46, and any rank with an open pull request or a branch from
+session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`), and any rank with an open pull request or a branch from
 the last day. The queue reads `A3-RANKING.md`, the deep files on main and the open A3 branches named on #796 before it takes a doc.
 
 ### 2. Facts on the server
@@ -65,6 +65,13 @@ results route. Each slot is offered only the handles it needs, within the model'
 slot is about, the pack sections it draws on; a macro sector's full catalogue runs to 24,590 handles). The model is F6's Qwen3 1.7B (Apache-2.0, official GGUF, pinned by SHA-256, llama.cpp on CPU: 12-16 tokens a second, 4.3 GB
 peak on the Actions runner). Step b measures whether it is good enough; if not, it measures a bigger Apache-2.0 or MIT model that fits the
 runner's 16 GB and the workflow's time limit, pinned the same way, and records the choice and the numbers in the step's pull request.
+
+**Measured (step b, 20 Dec 2026, PR #1889):** F6's Qwen3 1.7B passed 32-44% of slots and misread comparisons; Qwen3 4B (Apache-2.0, the
+official GGUF at Q4_K_M, pinned by revision bc640142 and SHA-256 7485fe6f…fdf5) passed 62%, about 2 hours a report on 4 CPU cores (an upper
+bound), 5.8 GB peak. **The writer is Qwen3 4B; Kaggle's free GPU is the main writing route and GitHub Actions the fallback** (2 reports a run on
+CPU against the 6-hour limit; F6's order, Actions first, is reversed for this task because of the report length). Until step d's shadow numbers
+reach the sessions', the pipeline stays facts-plus-held: the code-filled tables and figures, prose sections held. The earlier estimate below was
+made before the measurement.
 
 A report has about 5,000 to 6,000 words of prose: at 12-16 tokens a second that is roughly 8 to 12 minutes of generation per report on one
 runner, so one workflow run (200 minutes) writes about 10 to 15 reports. The 132 not-started ranks are about 10 to 13 nights.
@@ -111,6 +118,27 @@ Weekly, in the quiet hours:
   through the same writer and audit.
 - A per-doc "questions answered" score on the panel and on the scorecard's coverage row; the weekly change posted on task #862. When the
   standard changes, the A3 sessions are told through the coordinator, so their reports gain the new aspects too.
+
+## When it runs: the Sunday pass (the owner, 20 Dec 2026, 12:40 UTC)
+"Server jobs can build for Sunday. On Sunday our market is closed, so other things are closed too. Not much use of the services, the server is
+fairly free. So the job can be done there to update the documents, deep reports."
+- **Saturday night, off the server:** the offload runner (GitHub Actions first, Kaggle second) writes the queued docs' prose, so the sections are
+  back for the Sunday pass.
+- **Sunday, on the server, one weekly job (IST):** the facts of the queued docs (C1's `doc_facts`, #1790, once it is live), the second check
+  and the audit of the returned sections, held or published versions in `deep_auto_doc`, then the `learn-docs` run lays the published reports
+  over the seed, cuts them into Learn pieces (B2) and the `own-embed` job gives them our vectors (B1); then step f's weekly coverage loop.
+- **Never older than 90 days** (the public comparison of 20 Dec 2026 found 52 reports there past 90 days, their date labels not matching their
+  data period): every report states both its data period (the prices' date and the latest quarter) and the day it was written
+  (`data_period`, `written`); a published pipeline report is queued for its rewrite at 75 days (`store.REWRITE_DAYS`), so with a weekly pass
+  it never passes 90 (`MAX_DAYS`); any report past 90 days, the pipeline's or a session's, is shown in red on the Console panel.
+- **Weekday nights stay light:** A5's live prices and C2's filing-day lines only.
+- **Turns:** the job has a rhythm (weekly) and a weight, so the supervisor's starved rule of task #861 (PR #1883: a due job waiting longer than
+  its rhythm plus 3 hours goes first) applies to it; it yields to the memory gate like every job and never starves or slows another.
+- **Heavy first runs** (the first embedding of many docs, a backfill) run only on a Sunday between 21:30 and 23:00 IST with no long job
+  running, in batches that resume.
+- **Measured before it ships:** `/api/jobs/status` (memoryGate, jobs, supervisor) is read across Sunday 21 Dec 2026: the jobs container's free
+  memory hour by hour and which other jobs run on Sundays (the weekly ones, the backups). The job's weight and batch size are set from those
+  numbers, recorded here and on task #862. Not measured yet (this PR adds no job).
 
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.

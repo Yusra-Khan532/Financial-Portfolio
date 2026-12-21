@@ -542,7 +542,8 @@ async def test_a_company_named_in_the_question_is_read_first_even_off_its_page(a
 def test_the_web_is_one_of_the_tools_last_with_two_searches_at_most_and_india_first():
     d = T.definitions()
     assert d[-1] == {"type": "web_search_20250305", "name": "web_search", "max_uses": 2,
-                     "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}}
+                     "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"},
+                     "blocked_domains": ["multibagg.ai", "multibagg.com", "multibagg.in"]}   # task #867: never a competitor's site
     assert [x["name"] for x in d[:-1]] == [t.name for t in T.TOOLS]                 # FinLit's own tools unchanged, in the same order
 
 

@@ -1,0 +1,344 @@
+{
+ "doc_id": "A-B-capital-goods--electrical-equipment--other-electrical-equipment",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "avaadaelectro",
+   "name": "Avaada Electro Ltd",
+   "cin": null,
+   "basic_industry": "Other Electrical Equipment",
+   "ownership": [
+    "private",
+    "ipo_candidate"
+   ],
+   "parent": "Avaada group (promoters Vineet Mittal, Sindoor Vineet Mittal and Avaada Ventures)",
+   "what": "A maker of TOPCon solar cells and solar modules at Nagpur and Dadri that sells almost all its modules to Avaada Energy, a group power producer; it filed an updated draft offer document with SEBI in August 2026.",
+   "aliases": [
+    "Avaada Electro"
+   ],
+   "site": null
+  },
+  {
+   "key": "goldi",
+   "name": "Goldi Solar Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Other Electrical Equipment",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Gujarat solar module maker that, with its wholly owned subsidiary Goldi Sun, runs module lines at Navsari, Nana Borsara and Kosamba and is building a solar cell line.",
+   "aliases": [
+    "Goldi Solar",
+    "Goldi Sun",
+    "Goldi Group"
+   ],
+   "site": null
+  },
+  {
+   "key": "rayzon",
+   "name": "Rayzon Solar Ltd",
+   "cin": null,
+   "basic_industry": "Other Electrical Equipment",
+   "ownership": [
+    "private",
+    "ipo_candidate"
+   ],
+   "parent": null,
+   "what": "A Surat solar module maker on the ALMM list that is building a TOPCon solar cell plant through its subsidiary Rayzon Energy; it has a draft offer document with SEBI.",
+   "aliases": [
+    "Rayzon Solar",
+    "Rayzon"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "avaadaelectro",
+   "measure": "revenue",
+   "label": "Revenue from operations",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 53035.24,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 3,
+   "quote": "The revenue from operations was ₹53,035.24 million and ₹9,116.15 million in Fiscal 2026 and 2025, respectively."
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "revenue",
+   "label": "Revenue from operations",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 9116.15,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 3,
+   "quote": "The revenue from operations was ₹53,035.24 million and ₹9,116.15 million in Fiscal 2026 and 2025, respectively."
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "net_profit",
+   "label": "Restated profit after tax",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8887.36,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 7,
+   "quote": "Profit/(loss) for the year after tax(4)                           8,887.36"
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "net_profit",
+   "label": "Restated profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1733.0,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 7,
+   "quote": "Profit/(loss) for the year after tax(4)                           8,887.36                     1,733.00"
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "ebitda_margin",
+   "label": "EBITDA margin",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 23.74,
+   "unit": "%",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 8,
+   "quote": "EBITDA Margin(8)                                     %                                23.74%                  26.51%"
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "ebitda_margin",
+   "label": "EBITDA margin",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 26.51,
+   "unit": "%",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 8,
+   "quote": "EBITDA Margin(8)                                     %                                23.74%                  26.51%"
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "module_production",
+   "label": "Modules produced",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.77,
+   "unit": "GW",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 8,
+   "quote": "Modules                                              GW                                   3.77                    0.63"
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "capacity_utilisation",
+   "label": "Module capacity utilisation",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 62.31,
+   "unit": "%",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 8,
+   "quote": "Modules                                              %                                62.31%                  83.18%"
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 19106.22,
+   "unit": "MW",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 8,
+   "quote": "Order Book(5)                                       MW                              19,106.22                2,555.00"
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "module_capacity",
+   "label": "Operational solar module capacity",
+   "period": "Aug 2026",
+   "period_end": "2026-08-25",
+   "value": 8.5,
+   "unit": "GW",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 3,
+   "quote": "We have 8.50 GW of operational solar module manufacturing capacity as of the date of this Draft Abridged Prospectus."
+  },
+  {
+   "company": "avaadaelectro",
+   "measure": "cell_capacity",
+   "label": "Operational TOPCon solar cell capacity",
+   "period": "Aug 2026",
+   "period_end": "2026-08-25",
+   "value": 3.0,
+   "unit": "GW",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Avaada%20Electro%20Limited%20-%20Draft%20Abridged%20Prospectus_p.pdf",
+   "page": 3,
+   "quote": "Further, we have 3.00 GW of operational tunnel oxide passivated contact (\"TOPCon\") solar cell manufacturing capacity"
+  },
+  {
+   "company": "goldi",
+   "measure": "total_income",
+   "label": "Consolidated operating income (provisional)",
+   "period": "9M FY26 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 5043.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141599",
+   "page": 1,
+   "quote": "The consolidated operating income increased to Rs. 5,043.8 crores in 9MFY2026 compared to Rs. 3,430.1 crore in FY2025."
+  },
+  {
+   "company": "goldi",
+   "measure": "total_income",
+   "label": "Consolidated operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3430.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141599",
+   "page": 1,
+   "quote": "The consolidated operating income increased to Rs. 5,043.8 crores in 9MFY2026 compared to Rs. 3,430.1 crore in FY2025."
+  },
+  {
+   "company": "goldi",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax (provisional)",
+   "period": "9M FY26 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 314.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141599",
+   "page": 3,
+   "quote": "PAT                                                                                 59.4                        145.9                        314.0"
+  },
+  {
+   "company": "goldi",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 145.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141599",
+   "page": 3,
+   "quote": "PAT                                                                                 59.4                        145.9                        314.0"
+  },
+  {
+   "company": "goldi",
+   "measure": "op_margin",
+   "label": "Operating margin (OPBDIT/OI)",
+   "period": "9M FY26 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 12.2,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141599",
+   "page": 1,
+   "quote": "Further, the operating margin improved to 12.2% in 9MFY2026 from 9.0% in FY2025"
+  },
+  {
+   "company": "goldi",
+   "measure": "op_margin",
+   "label": "Operating margin (OPBDIT/OI)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 9.0,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141599",
+   "page": 1,
+   "quote": "Further, the operating margin improved to 12.2% in 9MFY2026 from 9.0% in FY2025"
+  },
+  {
+   "company": "goldi",
+   "measure": "module_capacity",
+   "label": "Installed solar module capacity",
+   "period": "Mar 2026",
+   "period_end": "2026-03-16",
+   "value": 14.7,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141599",
+   "page": 1,
+   "quote": "the leading market players in the domestic solar module manufacturing industry with an installed capacity of 14.7 GW."
+  },
+  {
+   "company": "goldi",
+   "measure": "cell_capacity",
+   "label": "Solar cell capacity being set up",
+   "period": "Mar 2026",
+   "period_end": "2026-03-16",
+   "value": 1.2,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141599",
+   "page": 1,
+   "quote": "company is setting up 1.2-GW cell manufacturing capacity with an estimated investment of ~Rs. 800 crore by October 2026"
+  },
+  {
+   "company": "rayzon",
+   "measure": "module_capacity",
+   "label": "ALMM-enlisted solar module capacity",
+   "period": "3 Aug 2026",
+   "period_end": "2026-08-03",
+   "value": 11.3,
+   "unit": "GW",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789624666577.pdf",
+   "page": 7,
+   "quote": "We are a certified manufacturer under the Ministry of New and Renewable Energy’s ALMM, with an enlisted capacity of 11.3 GW, constituting 5.2% of the total ALMM enlisted capacity as of August 3, 2026."
+  },
+  {
+   "company": "rayzon",
+   "measure": "almm_share",
+   "label": "Share of total ALMM-enlisted module capacity",
+   "period": "3 Aug 2026",
+   "period_end": "2026-08-03",
+   "value": 5.2,
+   "unit": "%",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789624666577.pdf",
+   "page": 7,
+   "quote": "We are a certified manufacturer under the Ministry of New and Renewable Energy’s ALMM, with an enlisted capacity of 11.3 GW, constituting 5.2% of the total ALMM enlisted capacity as of August 3, 2026."
+  },
+  {
+   "company": "rayzon",
+   "measure": "project_cost",
+   "label": "Estimated cost of the 3.5 GW TOPCon cell plant",
+   "period": "Sep 2026",
+   "period_end": "2026-09-11",
+   "value": 19473.11,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789624666577.pdf",
+   "page": 5,
+   "quote": "The total estimated cost to establish the Project Site amounts to ₹ 19,473.11 million (including GST amounting to ₹"
+  }
+ ]
+}

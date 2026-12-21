@@ -145,6 +145,25 @@ def _router() -> APIRouter:
             body = {"features": [], "error": f"not read just now ({type(e).__name__})"}
         return Response(content=jsonx.dumps(body), media_type="application/json", headers=NO_STORE)
 
+    @r.get("/pairs")
+    async def get_pairs(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
+        """Task #782 (plan F1): the training pairs kept, per feature and verdict, their stored size and the last 14 days' growth."""
+        from . import pairs
+        try:
+            body = await pairs.counts(request.app.state.store.pool)
+        except Exception as e:      # before migration 285: said plainly
+            body = {"features": [], "error": f"not read just now ({type(e).__name__})"}
+        return Response(content=jsonx.dumps(body), media_type="application/json", headers=NO_STORE)
+
+    @r.get("/pairs/export")
+    async def export_pairs(request: Request, feature: str = Query("", max_length=40), verdict: str = Query("", max_length=12),
+                           since: Optional[date] = None, ctx: Ctx = Depends(admin_ctx)):
+        """The pairs as JSON lines, streamed (for F7: FinLit's own models). Administrators only; public inputs only, no member data."""
+        from fastapi.responses import StreamingResponse
+        from . import pairs
+        return StreamingResponse(pairs.export(request.app.state.store.pool, feature, verdict, since.isoformat() if since else None),
+                                 media_type="application/x-ndjson", headers={**NO_STORE, "Content-Disposition": 'attachment; filename="finlit-training-pairs.jsonl"'})
+
     return r
 
 

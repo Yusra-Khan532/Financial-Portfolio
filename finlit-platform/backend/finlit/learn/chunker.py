@@ -162,8 +162,9 @@ def _split_long(html: str) -> List[str]:
     return runs or [html]
 
 
-# Task #844 (PLAN B2): in these sections each risk and each driver is a row of a table (Risk · Most exposed · Why; Driver · What it means · The
-# evidence), so each row is its own piece: a question about one risk finds that row, and the row is read with its column names.
+# Task #844 (PLAN B2): in these sections each risk and each driver is its own piece: a question about one risk finds it. In a pack page each is a
+# row of a table (Risk · Most exposed · Why; Driver · What it means · The evidence), cut into one piece per row read with its column names; in a
+# deep report (docs/learn-deep/STANDARD.md) each is an <h3> with its text, one piece per heading, never joined to its neighbour.
 ITEM_SECTIONS = ("risk", "drivers")
 
 
@@ -227,7 +228,10 @@ def pieces(doc: Dict[str, Any], as_of: str) -> List[Dict[str, Any]]:
                 heading, html = _join(carry, (heading, html))
                 carry = None
             prose, rows = _text(html)
-            if _words(prose, rows) < MIN_WORDS and len(made) > 1:
+            # in a risks or drivers section a part under its own heading is one risk or driver: it stays its own piece however short
+            # (task #844; a deep report writes each one as <h3> and text, not as a table row)
+            own_item = s["key"] in ITEM_SECTIONS and heading is not None
+            if _words(prose, rows) < MIN_WORDS and len(made) > 1 and not own_item:
                 carry = (heading, html)
                 continue
             merged.append((heading, html))
@@ -238,12 +242,16 @@ def pieces(doc: Dict[str, Any], as_of: str) -> List[Dict[str, Any]]:
                 merged.append(carry)
         if s["key"] in ITEM_SECTIONS:        # each risk or driver its own piece (task #844)
             split: List[Tuple[Optional[str], str]] = []
+            headed = sum(1 for h, _ in merged if h) >= 2          # a deep report: each risk or driver an <h3> and its text
             for heading, html in merged:
                 # only a section that is one table of risks or drivers; a part under its own sub-heading is already one risk or driver,
                 # and a table inside it lists companies, not items
                 got = item_rows(html) if heading is None and len(merged) == 1 else None
                 if got is None:
-                    split.append((heading, html))
+                    # a deep report's risk or driver says which industry and section it is about, as a table row's piece does, so
+                    # "The rupee: exporters gain." is not read as the rupee of another industry (task #844, B7's note)
+                    pre = f"<p>{doc['title']}, {s['title']}: {heading}.</p>" if headed and heading else ""
+                    split.append((heading, pre + html))
                     continue
                 outside, head, items = got
                 for j, (name, tr) in enumerate(items):
