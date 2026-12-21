@@ -213,7 +213,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 207 | odd | `A-B-fast-moving-consumer-goods--food-products--animal-feed` | Animal Feed | sub | 7 | 22,762 | deep |
 | 208 | even | `A-B-forest-materials--paper-forest-jute-products--paper-paper-products` | Paper & Paper Products | sub | 54 | 22,756 | deep |
 | 209 | odd | `A-I-information-technology--it-hardware` | IT - Hardware | industry | 28 | 21,984 | deep |
-| 210 | even | `A-B-information-technology--it-hardware--computers-hardware-equipments` | Computers Hardware & Equipments | sub | 27 | 21,942 |  |
+| 210 | even | `A-B-information-technology--it-hardware--computers-hardware-equipments` | Computers Hardware & Equipments | sub | 27 | 21,942 | deep |
 | 211 | odd | `A-B-metals-mining--ferrous-metals--sponge-iron` | Sponge Iron | sub | 7 | 20,690 | deep |
 | 212 | even | `A-B-consumer-durables--consumer-durables--furniture-home-furnishing` | Furniture, Home Furnishing | sub | 24 | 20,159 |  |
 | 213 | odd | `A-B-consumer-durables--consumer-durables--houseware` | Houseware | sub | 11 | 18,647 | deep |
