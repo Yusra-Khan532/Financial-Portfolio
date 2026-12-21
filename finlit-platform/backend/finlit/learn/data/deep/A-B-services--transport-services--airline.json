@@ -1,0 +1,532 @@
+{
+ "doc_id": "A-B-services--transport-services--airline",
+ "path": "/learn/sectors/services/transport-services/airline",
+ "title": "Airline",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's 4 listed airline companies earn: IndiGo's lead, the fuel and rupee squeeze in the Jul–Sep 2026 results, DGCA's traffic figures and the unlisted Air India Group, Akasa Air and Alliance Air beside them.",
+ "as_of": "2026-12-20",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-services--transport-services--airline.json",
+ "type": "full",
+ "questions": [
+  "Why did IndiGo lose ₹1,879 Cr in Jul–Sep 2026 when its revenue rose 25.9%?",
+  "How much of India's domestic air traffic do the unlisted Air India Group and Akasa Air carry?",
+  "Why does no listed airline company have a P/E?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "4 listed airline companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,18,168</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, and InterGlobe Aviation (IndiGo) is <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>% of that; IndiGo's Jul–Sep 2026 revenue rose 25.9% but it lost ₹1,879 Cr.",
+   "body_html": "<ul><li><b>One airline is almost the whole listed group.</b> FinLit counts 4 listed companies in the Airline sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,18,168</span> Cr together on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/INDIGO\">InterGlobe Aviation</a>, which flies as IndiGo, is ₹<span class=\"lv\" data-lv=\"c:INDIGO:market_cap:0g\">2,15,845</span> Cr of that, or <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>%; <a class=\"kd-lk2\" href=\"/stocks/500285\">SpiceJet</a>, <a class=\"kd-lk2\" href=\"/stocks/FLYSBS\">FlySBS Aviation</a> and <a class=\"kd-lk2\" href=\"/stocks/GLOBALVECT\">Global Vectra Helicorp</a> share the rest.</li><li><b>Revenue up, still a loss.</b> IndiGo's revenue from operations rose 25.9% to ₹23,364 Cr in Jul–Sep 2026, yet its net profit attributable to shareholders was a loss of ₹1,879 Cr, against a loss of ₹2,582 Cr a year earlier. Its fuel costs rose 67.2% to ₹9,967 Cr (IndiGo's results, 29 Oct 2026).</li><li><b>Fewer flyers.</b> Domestic airlines carried 132.96 lakh passengers in October 2026, 5.22% fewer than the 140.28 lakh of October 2025, and 1,356.48 lakh in Jan–Oct 2026, 1.27% fewer than a year earlier (DGCA).</li><li><b>IndiGo's share rose.</b> IndiGo carried 66.2% of domestic passengers in October 2026, up from 65.4% in September; the unlisted Air India Group's share fell to 24.5% from 26.8%, and Akasa Air's rose to 6.7% from 5.6% (DGCA).</li><li><b>Cheaper jet fuel from December.</b> Jet fuel for domestic flights in Delhi was cut 17% to ₹1,15,009 a kilolitre on 1 Dec 2026, from ₹1,38,588 in November, after four monthly increases (PPAC and the oil companies).</li><li><b>The unlisted rivals lose money too.</b> Akasa Air reported consolidated operating income of ₹6,167.9 Cr and a loss after tax of ₹2,716.0 Cr in FY26 (ICRA rating rationale, 10 Sep 2026); the government's Alliance Air reported a loss of ₹682.80 Cr in FY25 (its annual report).</li><li><b>Stocks over the year.</b> Of the 4 companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell over the year to <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−17.3</span>%. None has a P/E on the report's basis: IndiGo and SpiceJet lost money over their last four reported quarters.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 308
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "4 listed airline companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,18,168</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, IndiGo alone <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>%; in October 2026 IndiGo carried 66.2% of domestic passengers and the unlisted Air India Group 24.5% (DGCA).",
+   "body_html": "<p>Airlines sell seats. A passenger buys a ticket, usually online and weeks or days before the flight, and the airline flies the aircraft, crews it, fuels it and pays the airport and air navigation charges on the way. The fare is most of the revenue; the rest is cargo carried in the hold, fees for bags, seats and changes, and income from loyalty and partner programmes. India's domestic market is mostly short flights between the large metros and from the metros to state capitals and smaller cities, flown with narrow-body jets of about 180 to 230 seats; the long-haul international routes need wide-body aircraft that only the Air India Group flies among Indian airlines. Smaller operators fly turboprops to regional airports, helicopters to offshore oil platforms and hill stations, and charter jets for companies and individuals. Their customers are holidaymakers, people visiting family, business travellers, students and migrant workers on international routes, and on the helicopter side oil and gas companies and state governments.</p><p><b>The value chain.</b> At the top sit the aircraft and engine makers, almost all foreign, and the leasing companies that purchase the aircraft and rent them to airlines; most Indian airlines lease rather than own, which keeps the cost of the aircraft off the purchase line but leaves a monthly rent owed in dollars. Jet fuel comes from the state oil companies and private refiners at a price revised every month. Airports, run by the Airports Authority of India or private operators, charge for landing, parking and each departing passenger, at rates the regulator sets for the larger airports. Maintenance, repair and overhaul shops, ground handlers and caterers sell services to the airline. The airline then sells the seat directly through its website and app or through travel agents and booking sites, and DGCA, the aviation regulator, licenses the airline, its crews and its aircraft.</p><p><b>Where this sub-industry sits.</b> Airline is one of the sub-industries of FinLit's Transport Services industry, its 4 companies beside the logistics, shipping, road transport and transport-related services companies. The <a class=\"kd-lk2\" href=\"/learn/sectors/services/transport-services\">Transport Services industry report</a> compares airlines with those neighbours and covers the industry's split; this report goes into the 4 listed airline companies alone, their traffic, costs, players and unlisted rivals, and does not repeat it.</p><p><b>Shape.</b> FinLit counts 4 listed companies in this sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,18,168</span> Cr together on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, all 4 worth ₹100 Cr or more. Value is as concentrated as it can be (prices of 20 Dec 2026): <a class=\"kd-lk2\" href=\"/stocks/INDIGO\">InterGlobe Aviation</a> is worth ₹<span class=\"lv\" data-lv=\"c:INDIGO:market_cap:0g\">2,15,845</span> Cr (98.9% of the total), <a class=\"kd-lk2\" href=\"/stocks/500285\">SpiceJet</a> ₹<span class=\"lv\" data-lv=\"c:500285:market_cap:0g\">1,224</span> Cr (0.6%), <a class=\"kd-lk2\" href=\"/stocks/FLYSBS\">FlySBS Aviation</a> ₹<span class=\"lv\" data-lv=\"c:FLYSBS:market_cap:0\">943</span> Cr (0.4%) and <a class=\"kd-lk2\" href=\"/stocks/GLOBALVECT\">Global Vectra Helicorp</a> ₹156 Cr (0.1%). The five largest are all four, so the top-5 and top-10 shares are both 100.0%. Every median and count in this report is across these 4 companies, or the part of them with the figure.</p><p><b>Parts and their weights.</b> NSE places all 4 companies in a single basic industry, Airline, so there is no official split below this sub-industry. By business the 4 fall into three kinds. Two are scheduled passenger airlines: IndiGo, worth <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>% of the value, and SpiceJet, worth <span class=\"lv\" data-lv=\"c:500285:share_of_value_pct:1\">0.6</span>%, which carried 66.2% and 1.0% of domestic passengers in October 2026 (DGCA). Global Vectra Helicorp, worth <span class=\"lv\" data-lv=\"c:GLOBALVECT:share_of_value_pct:1\">0.1</span>%, flies helicopters, largely for offshore oil and gas work; its revenue was ₹521 Cr in FY26. FlySBS Aviation, worth <span class=\"lv\" data-lv=\"c:FLYSBS:share_of_value_pct:1\">0.4</span>%, runs charter flights; FinLit's data holds its ratios but no quarterly or yearly results. The table below sets the three groups side by side.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 4 listed companies grouped by business (values of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>)</caption><thead><tr><th>Group</th><th>Companies</th><th class=\"kd-r\">Listed</th><th class=\"kd-r\">Market value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">Latest yearly revenue ₹ Cr</th></tr></thead><tbody><tr><td>Scheduled passenger airlines</td><td>InterGlobe Aviation, SpiceJet</td><td class=\"kd-r\">2</td><td class=\"kd-r\">2,15,845 and 1,224</td><td class=\"kd-r\">98.9% and 0.6%</td><td class=\"kd-r\">84,962 and 4,719 (FY26)</td></tr><tr><td>Helicopter services</td><td>Global Vectra Helicorp</td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GLOBALVECT:market_cap:0g\">156</span></td><td class=\"kd-r\">0.1%</td><td class=\"kd-r\">521 (FY26)</td></tr><tr><td>Charter flights</td><td>FlySBS Aviation</td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FLYSBS:market_cap:0g\">943</span></td><td class=\"kd-r\">0.4%</td><td class=\"kd-r\">–</td></tr><tr><td><b>All airline companies</b></td><td></td><td class=\"kd-r\"><b>4</b></td><td class=\"kd-r\"><b>2,18,168</b></td><td class=\"kd-r\"><b>100.0%</b></td><td class=\"kd-r\"></td></tr></tbody></table></div><p><b>Listed and unlisted.</b> Unlike most listed groups, airlines have an official count of the whole market. DGCA's monthly table lists 8 scheduled domestic airlines: IndiGo and SpiceJet, which are listed, and the Air India Group (Air India and Air India Express, owned by the Tata group), Akasa Air, the government's Alliance Air, Fly91, Star Air and IndiaOne Air, which are not. In October 2026 the two listed airlines carried 88.05 lakh and 1.39 lakh of the 132.96 lakh domestic passengers; the six unlisted ones carried the rest, led by the Air India Group's 32.63 lakh and Akasa Air's 8.93 lakh. In Jan–Oct 2026 the listed IndiGo held 64.9% of domestic passengers and SpiceJet 2.5%; the unlisted Air India Group held 25.6% and Akasa Air 5.6%. So a quarter of India's domestic flyers, and nearly all its long-haul international flying by Indian airlines, sit with companies that have no share price. The market is fully organised in the official sense: every scheduled airline holds a DGCA permit and reports its traffic every month. Market values, P/E ratios and medians in this report are of the 4 listed companies only.</p><p><b>Operating environment.</b> The year to December 2026 was hard for airlines. Domestic passengers fell 1.27% in Jan–Oct 2026, by DGCA's count, and 5.22% in October alone. Jet fuel rose for four months in a row before the 17% cut on 1 Dec 2026, and IndiGo's fuel bill rose 67.2% in Jul–Sep 2026. The rupee weakened, which raises every lease rent and maintenance bill owed in dollars. Prices in the wider economy rose too: wholesale prices were 12.29% higher in October 2026 than a year earlier and consumer prices 6.09% higher (Office of the Economic Adviser, MoSPI). IndiGo answered by cutting capacity by 1% and charging higher fares, so its revenue still rose 25.9%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">4</td><td>20 Dec 2026</td><td>FinLit's classification table, NSE basic industry Airline</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,18,168</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">20 Dec 2026</span></td><td>the 4 listed companies; unlisted airlines have no market value</td></tr><tr><td>IndiGo's share of value</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>%</td><td>20 Dec 2026</td><td>one company is nearly all the listed value</td></tr><tr><td>Domestic passengers</td><td class=\"kd-r\">132.96 lakh</td><td>Oct 2026</td><td>5.22% fewer than in Oct 2025 (DGCA)</td></tr><tr><td>Domestic passengers, year to date</td><td class=\"kd-r\">1,356.48 lakh</td><td>Jan–Oct 2026</td><td>1.27% fewer than a year earlier (DGCA)</td></tr><tr><td>IndiGo's share of domestic passengers</td><td class=\"kd-r\">66.2%</td><td>Oct 2026</td><td>65.4% in September (DGCA)</td></tr><tr><td>Air India Group's share</td><td class=\"kd-r\">24.5%</td><td>Oct 2026</td><td>the largest unlisted airline group; 26.8% in September</td></tr><tr><td>Jet fuel, domestic, Delhi</td><td class=\"kd-r\">₹1,15,009 a kilolitre</td><td>from 1 Dec 2026</td><td>cut 17% from ₹1,38,588 (PPAC)</td></tr><tr><td>Wholesale price inflation</td><td class=\"kd-r\">12.29%</td><td>Oct 2026</td><td>the cost pressure across the economy (Office of the Economic Adviser)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 890
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Domestic airlines carried 1,356.48 lakh passengers in Jan–Oct 2026, 1.27% fewer than a year earlier, and 132.96 lakh in October, down 5.22%; IndiGo carried 66.2% of them (DGCA).",
+   "body_html": "<p>Demand for air travel comes from people, not factories, so it follows incomes, holidays, weddings, exams and the price of a ticket. Most of it, for the listed airlines, is domestic: DGCA counts every passenger the scheduled domestic airlines carry each month, and that count is the official measure of the market. In Jan–Oct 2026 domestic airlines carried 1,356.48 lakh passengers, against 1,373.97 lakh in the same months of 2025, a fall of 1.27%. October 2026 alone saw 132.96 lakh passengers, against 140.28 lakh in October 2025, a fall of 5.22%. Fewer people flew in 2026 than in 2025, so the airlines' revenue growth this year came from fares, not from more travellers.</p><p><b>Segments.</b> The market splits four ways. <em>Domestic scheduled flying</em> is the largest and the one every listed passenger airline depends on; IndiGo carried 880.87 lakh domestic passengers in Jan–Oct 2026 and SpiceJet 33.49 lakh. <em>International scheduled flying</em> is where the Air India Group's wide-body fleet earns much of its revenue, and where IndiGo and Akasa Air have added routes with narrow-body jets; Akasa Air flew to 33 destinations in September 2026, 26 domestic and seven international (ICRA). FinLit's sources for this report hold no official count of international passengers by airline for 2026, so the international segment is described here, not sized.</p><p><em>Regional flying</em> to small airports is served by the government's Alliance Air, Fly91, Star Air and IndiaOne Air. Each carried less than 1 lakh passengers in October 2026: Star Air 0.73 lakh, Fly91 0.75 lakh, Alliance Air 0.45 lakh and IndiaOne Air 0.02 lakh (DGCA). Their seats are fewer and their aircraft smaller, so their share of domestic passengers, 0.6% each for Fly91 and Star Air and 0.3% for Alliance Air, understates how many towns they reach. <em>Non-scheduled flying</em>, the helicopters and charter aircraft of Global Vectra Helicorp and FlySBS Aviation, sells by the hour or the contract to oil companies, governments and private customers, and is not in DGCA's scheduled-passenger table.</p><p><b>Who carried the passengers.</b> The table below is DGCA's own split of domestic passengers for October 2026 and for Jan–Oct 2026. It shows the market's concentration more clearly than market values can, because it counts the unlisted airlines too. IndiGo carried 88.05 lakh passengers in October 2026, 66.2% of the total; the Air India Group 32.63 lakh, 24.5%; Akasa Air 8.93 lakh, 6.7%; SpiceJet 1.39 lakh, 1.0%. Over Jan–Oct 2026 IndiGo's share was 64.9% and the Air India Group's 25.6%, so IndiGo's October share was above its average for the year and the Air India Group's below.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Domestic passengers by airline, October 2026 and January–October 2026 (DGCA)</caption><thead><tr><th>Airline</th><th>Listed?</th><th class=\"kd-r\">Passengers, Oct 2026 (lakh)</th><th class=\"kd-r\">Share, Oct 2026</th><th class=\"kd-r\">Passengers, Jan–Oct 2026 (lakh)</th><th class=\"kd-r\">Share, Jan–Oct 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDIGO\">InterGlobe Aviation</a> (IndiGo)</td><td>Yes</td><td class=\"kd-r\">88.05</td><td class=\"kd-r\">66.2%</td><td class=\"kd-r\">880.87</td><td class=\"kd-r\">64.9%</td></tr><tr><td>Air India Group (Air India, Air India Express)</td><td>No (Tata group)</td><td class=\"kd-r\">32.63</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">347.02</td><td class=\"kd-r\">25.6%</td></tr><tr><td>Akasa Air (SNV Aviation)</td><td>No</td><td class=\"kd-r\">8.93</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">76.32</td><td class=\"kd-r\">5.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500285\">SpiceJet</a></td><td>Yes</td><td class=\"kd-r\">1.39</td><td class=\"kd-r\">1.0%</td><td class=\"kd-r\">33.49</td><td class=\"kd-r\">2.5%</td></tr><tr><td>Fly91</td><td>No</td><td class=\"kd-r\">0.75</td><td class=\"kd-r\">0.6%</td><td class=\"kd-r\">4.92</td><td class=\"kd-r\">0.4%</td></tr><tr><td>Star Air</td><td>No</td><td class=\"kd-r\">0.73</td><td class=\"kd-r\">0.6%</td><td class=\"kd-r\">8.21</td><td class=\"kd-r\">0.6%</td></tr><tr><td>Alliance Air</td><td>No (government)</td><td class=\"kd-r\">0.45</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">5.49</td><td class=\"kd-r\">0.4%</td></tr><tr><td>IndiaOne Air</td><td>No</td><td class=\"kd-r\">0.02</td><td class=\"kd-r\">0.0%</td><td class=\"kd-r\">0.16</td><td class=\"kd-r\">0.01%</td></tr><tr><td><b>All scheduled domestic airlines</b></td><td></td><td class=\"kd-r\"><b>132.96</b></td><td class=\"kd-r\"><b>100%</b></td><td class=\"kd-r\"><b>1,356.48</b></td><td class=\"kd-r\"><b>100%</b></td></tr></tbody></table></div><p><b>Capacity and its use.</b> An airline's capacity is its seats multiplied by the distance flown, the available seat kilometre (ASK). IndiGo flew 40.8 billion ASKs in Jul–Sep 2026, 1% fewer than a year earlier, after it chose to cut capacity rather than fly empty seats into a weak market; it said it expected early single-digit capacity growth in Oct–Dec 2026 (results, 29 Oct 2026). How full the seats are is the passenger load factor. DGCA put IndiGo's at 79.9% in October 2026, the Air India Group's at 79.6%, SpiceJet's at 80.5% and Akasa Air's at 87.1%, the highest of the eight; Alliance Air filled 63.0% and IndiaOne Air 60.5%. Fleets grow slowly and in steps, because aircraft arrive years after they are ordered: Akasa Air flew 43 leased aircraft on 31 Aug 2026 and had 183 more on order (ICRA), and Alliance Air had 21 aircraft on 31 Mar 2025 (annual report).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Passenger load factor by airline, October 2026 (DGCA)</caption><thead><tr><th>Airline</th><th class=\"kd-r\">Load factor</th><th class=\"kd-r\">Cancellation rate</th></tr></thead><tbody><tr><td>Akasa Air</td><td class=\"kd-r\">87.1%</td><td class=\"kd-r\">0.13%</td></tr><tr><td>SpiceJet</td><td class=\"kd-r\">80.5%</td><td class=\"kd-r\">18.00%</td></tr><tr><td>IndiGo</td><td class=\"kd-r\">79.9%</td><td class=\"kd-r\">0.40%</td></tr><tr><td>Fly91</td><td class=\"kd-r\">79.9%</td><td class=\"kd-r\">–</td></tr><tr><td>Air India Group</td><td class=\"kd-r\">79.6%</td><td class=\"kd-r\">0.75%</td></tr><tr><td>Star Air</td><td class=\"kd-r\">73.9%</td><td class=\"kd-r\">–</td></tr><tr><td>Alliance Air</td><td class=\"kd-r\">63.0%</td><td class=\"kd-r\">4.01%</td></tr><tr><td>IndiaOne Air</td><td class=\"kd-r\">60.5%</td><td class=\"kd-r\">–</td></tr><tr><td><b>All scheduled domestic airlines</b></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><b>0.84%</b></td></tr></tbody></table></div><p><b>Reliability.</b> DGCA also counts cancelled flights. Across all scheduled domestic airlines, 0.84% of flights were cancelled in October 2026. SpiceJet cancelled 18.00% of its flights and Alliance Air 4.01%; IndiGo cancelled 0.40%, the Air India Group 0.75% and Akasa Air 0.13%. A high cancellation rate usually goes with grounded aircraft or a shortage of spare parts, and it is one reason passengers move between airlines.</p><p><b>What the economy says.</b> Air travel competes with every other household expense. Consumer prices were 6.09% higher in October 2026 than a year earlier and wholesale prices 12.29% higher (MoSPI, Office of the Economic Adviser), so families paid more for everything, air fares included, in a year when fewer of them flew. Industrial output of capital goods grew 22.5% in October 2026 (MoSPI's index of industrial production), a sign of business activity that business travel usually follows. The official figures do not say how much of the fall in passengers came from fares and how much from incomes; this report does not guess.</p><p><b>Exports and imports.</b> India's airlines sell tickets abroad on international routes and lease almost all their aircraft from foreign lessors, so the business is tied to world trade in services and aircraft. FinLit's sources for this report hold no official trade series for air transport services or aircraft imports, so that side is not sized here (see Method).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 803
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IndiGo turned ₹23,364 Cr of Jul–Sep 2026 revenue into ₹1,907 Cr of operating profit, an 8.2% margin, but a net loss attributable to shareholders of ₹1,879 Cr after aircraft costs, interest and the rupee.",
+   "body_html": "<p>An airline earns when the fares and fees on a flight are more than what the flight costs, and most of those costs are fixed once the flight is scheduled. The aircraft's lease rent, the crew's pay and the maintenance reserve are owed whether the plane is full or half empty; fuel and airport charges move with each flight. So the business turns on three things: how many seats it flies (capacity), how many of them it sells (the load factor), and at what average fare (the yield, revenue per passenger kilometre). A one-point change in load factor or a small change in fare moves profit a long way, which is why airline profits swing more than their revenue.</p><p>Two further things make airline accounts unusual. First, <b>fuel</b> is one of the largest costs and its price is set monthly by the oil companies, so it changes faster than an airline can change its fares. Akasa Air's rating agency says fuel makes up 35-40% of its expenses (ICRA, 10 Sep 2026). Second, the <b>rupee</b>: lease rents, maintenance contracts and part of the fuel price are owed in dollars, and an airline's lease obligations sit on its balance sheet as a dollar liability. When the rupee weakens, the airline books a foreign-exchange loss on that liability even if no cash has moved, so a quarter's net profit can fall while the flying itself earned more.</p><p><b>A worked example: IndiGo, Jul–Sep 2026.</b> <a class=\"kd-lk2\" href=\"/stocks/INDIGO\">InterGlobe Aviation</a> earned revenue from operations of ₹23,364 Cr in the quarter, 25.9% more than the ₹18,555 Cr of Jul–Sep 2025. Revenue here is ticket fares, cargo and ancillary fees; other income, mostly interest on the cash IndiGo holds, was a further ₹948 Cr, making total income ₹24,312 Cr. After paying for fuel, aircraft and engine maintenance, staff, airport charges and other operating costs, it kept an operating profit of ₹1,907 Cr, before interest, depreciation, other income and tax. That is an operating margin of 8.2%, up from 3.1% a year earlier, when operating profit was ₹580 Cr.</p><p>Below operating profit come three lines that matter more for an airline than for most businesses: depreciation of the aircraft it owns or holds on lease, interest on its lease obligations, and the foreign-exchange result on the dollar amounts it owes. Other income of ₹948 Cr was added back. After all of them and tax, IndiGo's net profit attributable to shareholders, the consolidated profit after minority interests on which earnings per share is quoted, was a loss of ₹1,879 Cr, against a loss of ₹2,582 Cr in Jul–Sep 2025. IndiGo said fuel costs rose 67.2% to ₹9,967 Cr and the rupee weakened, and that it cut capacity and managed fares to offset them (results, 29 Oct 2026). So the quarter's flying earned more than a year earlier, by ₹1,907 Cr of operating profit against ₹580 Cr, while the lines below it kept the company in a loss.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>IndiGo's Jul–Sep 2026 quarter, from revenue to net profit (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">23,364</td><td class=\"kd-r\">18,555</td><td class=\"kd-r\"><span class=\"kd-up\">+25.9%</span></td></tr><tr><td>Other income</td><td class=\"kd-r\">948</td><td class=\"kd-r\">1,044</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">24,312</td><td class=\"kd-r\">19,600</td><td class=\"kd-r\"><span class=\"kd-up\">+24.0%</span></td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">1,907</td><td class=\"kd-r\">580</td><td class=\"kd-r\"><span class=\"kd-up\">+229.1%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">3.1%</td><td class=\"kd-r\">–</td></tr><tr><td>Fuel costs (company statement)</td><td class=\"kd-r\">9,967</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-dn\">+67.2%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">−1,879</td><td class=\"kd-r\">−2,582</td><td class=\"kd-r\">smaller loss</td></tr></tbody></table></div><p><b>The seasons inside a year.</b> The same company shows how much an airline's quarter depends on when people fly. In Oct–Dec 2025, the festive and winter-holiday quarter, IndiGo earned revenue of ₹23,472 Cr and an operating profit of ₹5,367 Cr, a margin of 22.9%, and made a net profit of ₹550 Cr. In Jan–Mar 2026 the margin fell back to 3.6% and the net result to a loss of ₹2,536 Cr. Fixed costs stay; the fares and loads that cover them do not.</p><p><b>A growing airline: Akasa Air.</b> The unlisted Akasa Air, which began flying on 7 Aug 2022, shows the economics of an airline still building its network. Its consolidated operating income rose to ₹6,167.9 Cr in FY26 from ₹4,582.7 Cr in FY25, but it lost money before depreciation and interest: its operating profit before depreciation, interest and tax was −25.6% of operating income in FY26, against −23.0% in FY25, and its loss after tax was ₹2,716.0 Cr, against ₹1,983.5 Cr. Its rating agency says these cash losses are funded largely by gains on selling new aircraft to lessors and leasing them back (sale and leaseback) as they are delivered, by fresh equity from investors in FY26, and by ₹740 Cr of bank lines sanctioned under the government's Emergency Credit Line Guarantee Scheme in Apr–Sep 2026 (ICRA, 10 Sep 2026). A young airline's profit and loss account therefore depends on its delivery schedule as much as on its fares.</p><p><b>A regional airline: Alliance Air.</b> The government's Alliance Air flies turboprops to small airports, many of them on routes the regional connectivity scheme supports. Its total revenue, operating revenue and other income together, was ₹821.35 Cr in FY25 against total expenses of ₹1,504.29 Cr, and its net loss after tax and comprehensive income was ₹682.80 Cr (annual report 2024-25). Small aircraft carry fewer passengers per flight to share the fixed costs of crew, maintenance and airport handling, which is why regional flying relies on support from the scheme.</p><p><b>Helicopters and charters.</b> <a class=\"kd-lk2\" href=\"/stocks/GLOBALVECT\">Global Vectra Helicorp</a> hires out helicopters and crews, mainly to offshore oil and gas operators, on contracts that pay for hours flown and aircraft on standby; its revenue was ₹88 Cr in Jul–Sep 2026, 24.9% less than a year earlier, with an operating loss of ₹7 Cr and a net loss of ₹26 Cr. <a class=\"kd-lk2\" href=\"/stocks/FLYSBS\">FlySBS Aviation</a> sells charter flights; FinLit's data holds no results for it, only its ratios, among them an operating margin of 27.0%.</p><p><b>Per seat and per passenger.</b> Airlines judge themselves by revenue and cost per available seat kilometre and by yield. FinLit's sources for this report hold IndiGo's capacity (40.8 billion ASKs) and revenue, but not its own published revenue and cost per seat kilometre or its passengers, so no per-unit figure is worked out here; the method lists this gap.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 952
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Revenue of the 2 airline companies with five quarters of results rose 25.6% to ₹23,452 Cr in Jul–Sep 2026, while their net profit attributable to shareholders was a loss of ₹1,905 Cr, against ₹2,588 Cr.",
+   "body_html": "<p>FinLit's data holds five quarters of results to Jul–Sep 2026 for 2 of the 4 companies, IndiGo and Global Vectra Helicorp, and the sums below add those 2. SpiceJet's results in FinLit's data stop at Jan–Mar 2026, and FlySBS Aviation has none, so neither is in the quarter's sums; SpiceJet's last five quarters are shown separately below. Because IndiGo is so large, the sums are close to IndiGo's own figures, and this section names each company's part.</p><p><b>The quarter's sums.</b> The 2 companies earned revenue of ₹23,452 Cr in Jul–Sep 2026, 25.6% more than the ₹18,673 Cr of Jul–Sep 2025 and 5.1% less than the ₹24,715 Cr of Apr–Jun 2026. Their combined net profit attributable to shareholders was a loss of ₹1,905 Cr, against a loss of ₹2,588 Cr a year earlier and a loss of ₹249 Cr in Apr–Jun 2026; a growth rate cannot be worked out from one loss to another. Their combined operating margin was 8.1%, against 3.1% a year earlier and 13.3% in Apr–Jun 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Quarter sums of the 2 companies with five quarters of results (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit attributable to shareholders</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">18,673</td><td class=\"kd-r\">−2,588</td><td class=\"kd-r\">3.1%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">23,619</td><td class=\"kd-r\">539</td><td class=\"kd-r\">22.8%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">22,566</td><td class=\"kd-r\">−2,542</td><td class=\"kd-r\">3.6%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">24,715</td><td class=\"kd-r\">−249</td><td class=\"kd-r\">13.3%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">23,452</td><td class=\"kd-r\">−1,905</td><td class=\"kd-r\">8.1%</td></tr><tr><td><b>Change, Jul–Sep 2026 on a year earlier</b></td><td class=\"kd-r\"><span class=\"kd-up\"><b>+25.6%</b></span></td><td class=\"kd-r\">loss narrowed</td><td class=\"kd-r\">–</td></tr></tbody></table></div><p><b>Who grew and who fell.</b> Of the 2 companies in the sums, revenue rose at one and fell at one, and both were in a loss in Jul–Sep 2026, so net profit grew at none and fell at none on FinLit's count. <a class=\"kd-lk2\" href=\"/stocks/INDIGO\">InterGlobe Aviation</a>'s revenue rose 25.9% to ₹23,364 Cr and its loss narrowed to ₹1,879 Cr from ₹2,582 Cr. <a class=\"kd-lk2\" href=\"/stocks/GLOBALVECT\">Global Vectra Helicorp</a>'s revenue fell 24.9% to ₹88 Cr, and 32.5% on the quarter before, and its loss widened to ₹26 Cr from ₹6 Cr. Outside the sums, <a class=\"kd-lk2\" href=\"/stocks/500285\">SpiceJet</a>'s latest quarter in FinLit's data, Jan–Mar 2026, showed revenue of ₹1,398 Cr, 4.6% less than a year earlier, and a loss of ₹693 Cr against a profit of ₹342 Cr in Jan–Mar 2025.</p><p><b>What explains the spread.</b> The figures point to fares and capacity, not traffic. IndiGo cut its capacity by 1% and still grew revenue 25.9%, so its revenue per seat flown rose; domestic passengers across all airlines fell 5.22% in October 2026, so the growth did not come from more travellers. IndiGo's own explanation is that it managed fares to offset fuel, whose cost rose 67.2%, and a weaker rupee. Global Vectra's revenue depends on helicopter contracts rather than passenger fares, and its fall has no explanation in FinLit's sources. SpiceJet's revenue has fallen every year since FY23 and its cancellation rate was 18.00% in October 2026 (DGCA), against 0.84% for all airlines.</p><p><b>Seasonality.</b> IndiGo's five quarters show the pattern of Indian air travel. Oct–Dec, with the festive season and winter holidays, was the strongest: in 2025 it brought the highest operating margin of the five quarters, 22.9%, and the only net profit, ₹550 Cr. Jul–Sep, the monsoon quarter, was the weakest, with margins of 3.1% in 2025 and 8.2% in 2026. Apr–Jun, the summer holiday quarter, brought the highest revenue of the five, ₹24,584 Cr in 2026. The Oct–Dec 2026 results will show whether the pattern held.</p><p><b>Management's own words.</b> IndiGo said on 29 Oct 2026 that it cut capacity and managed fares to offset higher fuel costs and a weaker rupee, and that it expects early single-digit capacity growth in Oct–Dec 2026, after a 1% cut in Jul–Sep (results statement, as recorded in the team's pack of 11 Dec 2026). That is the company's statement, not FinLit's forecast.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 553
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IndiGo is worth ₹<span class=\"lv\" data-lv=\"c:INDIGO:market_cap:0g\">2,15,845</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>% of the sub-industry; in October 2026 it carried 66.2% of domestic passengers, the unlisted Air India Group 24.5% and Akasa Air 6.7% (DGCA).",
+   "body_html": "<p>With only 4 listed companies, the peer table is every listed company, and one of them is <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>% of the value. The table puts their market values and ratios side by side; FinLit's ratios are for the trailing year, and the P/E is on the report's basis (market value over the last four quarters' profit attributable to shareholders), which none of the 4 has: IndiGo and SpiceJet lost money over their last four reported quarters, Global Vectra did too, and FinLit holds no quarterly results for FlySBS Aviation.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 4 listed airline companies (prices of 20 Dec 2026; ratios trailing year)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Market value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Sales growth, 5 years a year</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDIGO\">InterGlobe Aviation</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDIGO:market_cap:0g\">2,15,845</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDIGO:pb:1\">44.2</span>×</td><td class=\"kd-r\">−82.1%</td><td class=\"kd-r\">2.2%</td><td class=\"kd-r\">4.2%</td><td class=\"kd-r\">42.1%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:INDIGO:return_1y:1s\">+9.1</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500285\">SpiceJet</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500285:market_cap:0g\">1,224</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−28.9%</td><td class=\"kd-r\">−30.1%</td><td class=\"kd-r\">−1.8%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:500285:return_1y:1s\">−76.7</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/FLYSBS\">FlySBS Aviation</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FLYSBS:market_cap:0g\">943</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FLYSBS:pb:1\">3.7</span>×</td><td class=\"kd-r\">28.3%</td><td class=\"kd-r\">38.4%</td><td class=\"kd-r\">27.0%</td><td class=\"kd-r\">72.8%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:FLYSBS:return_1y:1s\">+7.6</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GLOBALVECT\">Global Vectra Helicorp</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GLOBALVECT:market_cap:0g\">156</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−9.1%</td><td class=\"kd-r\">−8.0%</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GLOBALVECT:return_1y:1s\">−42.1</span>%</span></td></tr><tr><td><b>Median of the 4</b></td><td class=\"kd-r\"></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">24.0</span>×</td><td class=\"kd-r\">−26.9%</td><td class=\"kd-r\">−3.4%</td><td class=\"kd-r\">−1.9%</td><td class=\"kd-r\">27.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−17.3</span>%</td></tr></tbody></table></div><p><b>What the table shows.</b> IndiGo is the only one of size, and its ratios carry the marks of the year. Its return on equity is −82.1% because its trailing net profit is a loss (₹4,103 Cr over the last four quarters) on a small equity base; its price is <span class=\"lv\" data-lv=\"c:INDIGO:pb:1\">44.2</span> times book value for the same reason, a large company value over thin shareholders' funds. Its return on capital employed is 2.2% and its trailing operating margin 4.2%. Over five years its sales grew 42.1% a year, from a low base in FY22, when it lost ₹6,162 Cr. SpiceJet's operating margin is −30.1% and its return on capital −28.9%, and its value <span class=\"lv\" data-lv=\"w:c:500285:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:500285:return_1y:1\">76.7</span>% over the year. FlySBS Aviation, the small charter company, shows the best ratios in the table, a 38.4% return on capital and a 27.0% operating margin, from figures FinLit holds without its results. Global Vectra's return on capital is −9.1%.</p><p><b>Market-share moves.</b> DGCA's traffic figures show who is gaining. IndiGo's share of domestic passengers was 66.2% in October 2026, up from 65.4% in September and above its 64.9% for Jan–Oct 2026; the Air India Group's fell to 24.5% from 26.8%; Akasa Air's rose to 6.7% from 5.6%. SpiceJet's share was 1.0% in October and 2.5% over Jan–Oct 2026, so its share in the year's later months was below its average for the year. In FinLit's results, IndiGo's revenue grew from ₹80,803 Cr in FY25 to ₹84,962 Cr in FY26 while SpiceJet's fell from ₹5,326 Cr to ₹4,719 Cr.</p><p><b>The unlisted players.</b> A quarter of the market is unlisted, and the table below gives what their own filings, rating rationales and DGCA's tables report. They have no share price, so no market value, P/E or return; every figure has its period and source, and none is added to the listed sums.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted airlines: reported figures, with period and source</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Domestic passengers, Jan–Oct 2026 (lakh)</th><th class=\"kd-r\">Share, Oct 2026</th><th class=\"kd-r\">Load factor, Oct 2026</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th class=\"kd-r\">Fleet</th><th>Source</th></tr></thead><tbody><tr><td>Air India Group (Air India, Air India Express)</td><td>Tata group</td><td class=\"kd-r\">347.02</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">79.6%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>DGCA</td></tr><tr><td>Akasa Air (SNV Aviation)</td><td>Jhunjhunwala and Dube families, investors</td><td class=\"kd-r\">76.32</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">87.1%</td><td class=\"kd-r\">6,167.9 (operating income, FY26)</td><td class=\"kd-r\">−2,716.0 (FY26)</td><td class=\"kd-r\">43 (31 Aug 2026)</td><td>DGCA; ICRA, 10 Sep 2026</td></tr><tr><td>Star Air</td><td>private</td><td class=\"kd-r\">8.21</td><td class=\"kd-r\">0.6%</td><td class=\"kd-r\">73.9%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>DGCA</td></tr><tr><td>Alliance Air</td><td>Government of India</td><td class=\"kd-r\">5.49</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">63.0%</td><td class=\"kd-r\">821.35 (total revenue, FY25)</td><td class=\"kd-r\">−682.80 (FY25)</td><td class=\"kd-r\">21 (31 Mar 2025)</td><td>DGCA; annual report 2024-25</td></tr><tr><td>Fly91</td><td>private</td><td class=\"kd-r\">4.92</td><td class=\"kd-r\">0.6%</td><td class=\"kd-r\">79.9%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>DGCA</td></tr><tr><td>IndiaOne Air</td><td>private</td><td class=\"kd-r\">0.16</td><td class=\"kd-r\">0.0%</td><td class=\"kd-r\">60.5%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>DGCA</td></tr></tbody></table></div><p>The Air India Group is the one large player without published figures in FinLit's sources: its own site offered no annual report and FinLit found no rating rationale on the allowed agencies, so only DGCA's traffic figures are given. The shares above are DGCA's shares of the official total, the base on which a market share can be stated.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 453
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IndiGo's operating margin went from 3.1% to 22.9%, 3.6%, 13.3% and 8.2% across the five quarters to Jul–Sep 2026; over five years it peaked at 23.7% in FY24 and fell to 14.1% in FY26.",
+   "body_html": "<p>Airline margins move more than most because the costs are mostly fixed and fuel, the largest variable one, is priced every month. Five quarters of IndiGo's figures show it: its operating margin went from 3.1% in Jul–Sep 2025 to 22.9% in Oct–Dec 2025, back to 3.6% in Jan–Mar 2026, up to 13.3% in Apr–Jun 2026 and down to 8.2% in Jul–Sep 2026. The table sets out the leaders' last five quarters.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters of the listed airlines with results (₹ Cr; operating margin in brackets)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>IndiGo: revenue</td><td class=\"kd-r\">18,555</td><td class=\"kd-r\">23,472</td><td class=\"kd-r\">22,438</td><td class=\"kd-r\">24,584</td><td class=\"kd-r\">23,364</td></tr><tr><td>IndiGo: operating profit</td><td class=\"kd-r\">580 (3.1%)</td><td class=\"kd-r\">5,367 (22.9%)</td><td class=\"kd-r\">810 (3.6%)</td><td class=\"kd-r\">3,267 (13.3%)</td><td class=\"kd-r\">1,907 (8.2%)</td></tr><tr><td>IndiGo: net profit attributable to shareholders</td><td class=\"kd-r\">−2,582</td><td class=\"kd-r\">550</td><td class=\"kd-r\">−2,536</td><td class=\"kd-r\">−238</td><td class=\"kd-r\">−1,879</td></tr><tr><td>Global Vectra: revenue</td><td class=\"kd-r\">118</td><td class=\"kd-r\">147</td><td class=\"kd-r\">128</td><td class=\"kd-r\">131</td><td class=\"kd-r\">88</td></tr><tr><td>Global Vectra: operating margin</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">−6.5%</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">−8.3%</td></tr><tr><td>Global Vectra: net profit attributable to shareholders</td><td class=\"kd-r\">−6</td><td class=\"kd-r\">−11</td><td class=\"kd-r\">−6</td><td class=\"kd-r\">−12</td><td class=\"kd-r\">−26</td></tr></tbody></table></div><p><b>SpiceJet's last five reported quarters</b> run one quarter earlier, Jan–Mar 2025 to Jan–Mar 2026. Its revenue went ₹1,466 Cr, ₹1,120 Cr, ₹792 Cr, ₹1,408 Cr and ₹1,398 Cr; its operating margin 5.0%, −7.3%, −54.9%, −12.8% and −45.7%; and its net profit attributable to shareholders ₹342 Cr, then losses of ₹234 Cr, ₹621 Cr, ₹261 Cr and ₹693 Cr. Its one profitable quarter, Jan–Mar 2025, carried other income of ₹492 Cr, larger than its operating profit of ₹73 Cr.</p><p><b>Margins over five years.</b> IndiGo's yearly figures run through a full cycle. In FY22 it earned revenue of ₹25,931 Cr at an operating margin of 2.1% and lost ₹6,162 Cr. As travel returned, revenue rose to ₹54,446 Cr in FY23 (margin 11.9%, a loss of ₹306 Cr) and ₹68,904 Cr in FY24, when the margin reached 23.7% and net profit ₹8,172 Cr. FY25 brought ₹80,803 Cr of revenue at 22.3% and a profit of ₹7,258 Cr. In FY26 revenue reached ₹84,962 Cr but the margin fell to 14.1% and the company lost ₹2,392 Cr. SpiceJet's margin was negative in every one of the five years, from −13.9% in FY22 to −28.3% in FY26, and Global Vectra's fell from 13.7% to 3.9%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin and net profit over five years</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>IndiGo: operating margin</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">23.7%</td><td class=\"kd-r\">22.3%</td><td class=\"kd-r\">14.1%</td></tr><tr><td>IndiGo: net profit attributable to shareholders, ₹ Cr</td><td class=\"kd-r\">−6,162</td><td class=\"kd-r\">−306</td><td class=\"kd-r\">8,172</td><td class=\"kd-r\">7,258</td><td class=\"kd-r\">−2,392</td></tr><tr><td>SpiceJet: operating margin</td><td class=\"kd-r\">−13.9%</td><td class=\"kd-r\">−11.3%</td><td class=\"kd-r\">−9.1%</td><td class=\"kd-r\">−8.3%</td><td class=\"kd-r\">−28.3%</td></tr><tr><td>SpiceJet: net profit attributable to shareholders, ₹ Cr</td><td class=\"kd-r\">−1,744</td><td class=\"kd-r\">−1,513</td><td class=\"kd-r\">−423</td><td class=\"kd-r\">62</td><td class=\"kd-r\">−1,809</td></tr><tr><td>Global Vectra: operating margin</td><td class=\"kd-r\">13.7%</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">17.1%</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">3.9%</td></tr><tr><td>Global Vectra: net profit attributable to shareholders, ₹ Cr</td><td class=\"kd-r\">−5</td><td class=\"kd-r\">−17</td><td class=\"kd-r\">1</td><td class=\"kd-r\">−1</td><td class=\"kd-r\">−32</td></tr></tbody></table></div><p><b>Fuel, the main input.</b> Jet fuel (aviation turbine fuel, ATF) is refined from crude oil and priced by the state oil companies each month, with taxes added by the centre and the states. PPAC, the oil ministry's data cell, records the price. Jet fuel for domestic flights in Delhi rose for four months in a row in 2026 and stood at ₹1,38,588 a kilolitre in November; on 1 Dec 2026 it was cut 17% to ₹1,15,009. IndiGo's fuel bill for Jul–Sep 2026 was ₹9,967 Cr, 67.2% more than a year earlier, on 1% less capacity, so the rise came from the price, not from more flying. Wholesale prices across the economy were 12.29% higher in October 2026 than a year earlier.</p><p><b>Staff, airports and logistics.</b> The other costs that move an airline's margin are crew and engineers' pay, airport landing and parking charges, navigation fees, and maintenance, much of it priced in dollars. FinLit's file does not split the airlines' costs into these lines (the method lists the gap); Alliance Air's annual report shows the shape for one airline, with total expenses of ₹1,504.29 Cr in FY25 against total revenue of ₹821.35 Cr.</p><p><b>Pricing power.</b> History shows how much of a cost rise the leader could pass on. In Jul–Sep 2026 IndiGo's fuel costs rose 67.2% and its revenue 25.9% on 1% less capacity, and its operating margin still widened to 8.2% from 3.1%, so it raised fares enough to cover fuel and more. In FY26 as a whole, though, its margin fell to 14.1% from 22.3%, so over the full year costs rose faster than fares. SpiceJet's margins fell in the same year. Akasa Air's rating agency says a mid-sized airline in the price-sensitive low-cost segment cannot charge a premium (ICRA, 10 Sep 2026). With IndiGo carrying 66.2% of domestic passengers, its fares set the market's.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 577
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IndiGo's debt is 0.46 times its equity, but its return on equity is −82.1% after a trailing loss of ₹4,103 Cr; Akasa Air had 183 aircraft on order beside the 43 it flew on 31 Aug 2026.",
+   "body_html": "<p>An airline's balance sheet is mostly aircraft and the obligations that pay for them. Indian airlines lease most of their fleets, and under the accounting rules a lease shows as an asset (the right to use the aircraft) and a liability (the rents owed), much of it in dollars. That is why a weaker rupee raises an airline's liabilities and why its debt ratios can look different from its bank borrowing. FinLit's debt-to-equity figure is the companies' borrowings over shareholders' funds, as its data provider reports them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns of the listed airline companies (trailing year)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Net profit attributable to shareholders, last four quarters ₹ Cr</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDIGO\">InterGlobe Aviation</a></td><td class=\"kd-r\">0.46</td><td class=\"kd-r\">−82.1%</td><td class=\"kd-r\">2.2%</td><td class=\"kd-r\">−4,103</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500285\">SpiceJet</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−28.9%</td><td class=\"kd-r\">−1,809 (to Jan–Mar 2026)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/FLYSBS\">FlySBS Aviation</a></td><td class=\"kd-r\">0.09</td><td class=\"kd-r\">28.3%</td><td class=\"kd-r\">38.4%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GLOBALVECT\">Global Vectra Helicorp</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−9.1%</td><td class=\"kd-r\">−55</td></tr><tr><td><b>Median of the companies with the figure</b></td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">−26.9%</td><td class=\"kd-r\">−3.4%</td><td class=\"kd-r\">–</td></tr></tbody></table></div><p><b>What it shows.</b> IndiGo's debt is 0.46 times its equity on FinLit's figures. Its return on equity, −82.1%, and its price of <span class=\"lv\" data-lv=\"c:INDIGO:pb:1\">44.2</span> times book value both say the same thing: after the losses of FY26, its shareholders' funds are small against the size of the business. SpiceJet and Global Vectra have no debt-to-equity figure in FinLit's data, and SpiceJet no return on equity, which happens when shareholders' funds are negative or not reported. FlySBS Aviation, with debt of 0.09 times equity, is the least indebted. The median debt to equity of the 2 companies with the figure is 0.3.</p><p><b>Capital spending.</b> Because airlines lease, their capital spending shows less as purchases than as aircraft orders and the leases signed when the aircraft arrive. Akasa Air had 183 aircraft on order on 31 Aug 2026, beside the 43 it flew,; its rating agency says the gains from selling each new aircraft to a lessor and leasing it back are a main source of its cash, so a delay in Boeing's deliveries would cut its liquidity (ICRA, 10 Sep 2026). FinLit's file holds no cash-flow lines for the listed airlines, so their own spending on aircraft, engines and spare parts is not shown (see Method).</p><p><b>Working capital.</b> Airlines are paid before they fly: tickets are sold weeks ahead, and the cash sits as advance sales until the flight. That usually gives them more cash than their profit alone would, but FinLit's file holds no cash-flow or advance-sales figures for these companies, so cash conversion is not measured here.</p><p><b>The sub-industry's own measures.</b> The measures that matter most for airlines are passengers carried, capacity (ASKs), load factor, fleet and yield. FinLit's KPI feed from filings does not cover airlines yet; the table below brings together what the companies and DGCA report, each figure with its document.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating figures (KPIs) of the airlines, with their source</caption><thead><tr><th>Airline</th><th class=\"kd-r\">Passengers, Oct 2026 (lakh)</th><th class=\"kd-r\">Load factor, Oct 2026</th><th>Capacity or fleet</th><th>Source</th></tr></thead><tbody><tr><td>IndiGo</td><td class=\"kd-r\">88.05</td><td class=\"kd-r\">79.9%</td><td>40.8 billion ASKs in Jul–Sep 2026 (−1%)</td><td>DGCA; IndiGo results, 29 Oct 2026</td></tr><tr><td>SpiceJet</td><td class=\"kd-r\">1.39</td><td class=\"kd-r\">80.5%</td><td>–</td><td>DGCA</td></tr><tr><td>Air India Group (unlisted)</td><td class=\"kd-r\">32.63</td><td class=\"kd-r\">79.6%</td><td>–</td><td>DGCA</td></tr><tr><td>Akasa Air (unlisted)</td><td class=\"kd-r\">8.93</td><td class=\"kd-r\">87.1%</td><td>43 leased aircraft, 31 Aug 2026; 183 on order</td><td>DGCA; ICRA, 10 Sep 2026</td></tr><tr><td>Alliance Air (unlisted)</td><td class=\"kd-r\">0.45</td><td class=\"kd-r\">63.0%</td><td>21 aircraft, 31 Mar 2025</td><td>DGCA; annual report 2024-25</td></tr></tbody></table></div><p>Yield, the fare per passenger kilometre, is the one measure missing: none of the documents in FinLit's file gives it for 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 413
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IndiGo's revenue rose 25.9% in Jul–Sep 2026 on 1% less capacity while passengers fell; fares, fuel (cut 17% on 1 Dec 2026), aircraft deliveries and the rupee drive the sub-industry.",
+   "body_html": "<p>Four things drive the airlines' revenue and profit: what passengers pay, what fuel costs, how many aircraft the airlines can fly, and how the rupee moves. Each has left its mark on the figures of 2026.</p><h3>Fares and capacity discipline</h3><p>In Jul–Sep 2026 IndiGo's revenue rose 25.9% on 1% less capacity, while domestic passengers across all airlines fell; in October 2026 they were 5.22% fewer than a year earlier (DGCA). The revenue came from higher fares and fuller, better-priced flights, not from more travellers. IndiGo said it cut capacity and managed fares to offset fuel and the rupee (29 Oct 2026). With IndiGo carrying 66.2% of domestic passengers in October 2026, its decision to fly fewer seats lifts fares across the market. The Oct–Dec 2026 quarter, when IndiGo expects early single-digit capacity growth, will show whether fares hold as seats return.</p><h3>Fuel</h3><p>Jet fuel is the cost airlines control least. Akasa Air's rating agency puts fuel at 35-40% of its expenses (ICRA, 10 Sep 2026), and IndiGo's fuel bill rose 67.2% to ₹9,967 Cr in Jul–Sep 2026. The price is set monthly: domestic jet fuel in Delhi rose for four months before it was cut 17% to ₹1,15,009 a kilolitre on 1 Dec 2026 from ₹1,38,588 in November (PPAC). The world price of crude sets the base. ICRA's rationale says the conflict in West Asia since the end of February 2026 pushed crude up and put pressure on airline costs, and that its easing is key to relief. The December cut is the first fall after the rises.</p><h3>Aircraft and the cycle</h3><p>Airlines grow only as fast as aircraft arrive. Akasa Air flew 43 leased aircraft on 31 Aug 2026 and had 183 on order; its liquidity depends on Boeing delivering them on time, because each delivery brings a sale-and-leaseback gain (ICRA, 10 Sep 2026). History shows how far profits swing. IndiGo lost ₹6,162 Cr in FY22 at an operating margin of 2.1%, earned ₹8,172 Cr in FY24 at 23.7%, and lost ₹2,392 Cr in FY26 at 14.1%; SpiceJet lost money in four of the five years. The cycle is history, not a forecast: margins rose when travel recovered and fares held, and fell when fuel and the rupee turned.</p><h3>The rupee, new owners and new airlines</h3><p>Lease rents and maintenance are owed in dollars, so a weaker rupee raises costs and brings a foreign-exchange loss on the lease liability; IndiGo named the weaker rupee in its Jul–Sep 2026 results, and Akasa Air's rating agency says Akasa does not hedge its currency exposure (ICRA). The players have changed too. Akasa Air, flying since 7 Aug 2022, took fresh equity in FY26 from Premji Invest, funds managed by 360 ONE Asset, Claypond Capital and the Jhunjhunwala family, and its share of domestic passengers rose to 6.7% in October 2026. The Air India Group, owned by the Tata group, held 24.5%. Regional airlines such as Fly91 and Star Air, each with 0.6% in October 2026, fly to smaller airports.</p><p><b>Technology.</b> The changes in how airlines work come through their aircraft and their data. Akasa Air's rating agency ties its future yield to the gradual addition of new aircraft and international routes, so fleet renewal and delivery schedules shape costs and reach; and DGCA now publishes each airline's cancellations, complaints and on-time record every month, which makes reliability visible to passengers. FinLit's sources do not measure the effect of either on costs.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 569
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Jet fuel prices are set monthly, cut 17% to ₹1,15,009 a kilolitre on 1 Dec 2026 (PPAC); DGCA licenses and counts every airline, and Akasa Air drew ₹740 Cr of government-guaranteed credit lines in 2026.",
+   "body_html": "<p>Airlines are one of the most regulated businesses in India. DGCA, the Directorate General of Civil Aviation, licenses every airline, pilot, engineer and aircraft, sets crew duty and rest rules, inspects safety and publishes the monthly traffic figures this report uses. The Ministry of Civil Aviation sets aviation policy, including the regional connectivity scheme UDAN, under which the government supports fares on routes to small airports. The Airports Economic Regulatory Authority (AERA) sets the charges at the major airports, which airlines pay per landing, per hour parked and per passenger. The state oil companies revise jet fuel prices on the first of each month, and the centre and the states tax jet fuel, so a state's tax rate changes what airlines pay at its airports.</p><p><b>Support in 2026.</b> Akasa Air availed ₹740 Cr of bank lines under the government's Emergency Credit Line Guarantee Scheme (ECLGS) in Apr–Sep 2026, according to its rating agency, and the same rationale names lower airport tariffs and lower state taxes on jet fuel in some states among the supportive measures (ICRA, 10 Sep 2026). FinLit's file does not hold the official notifications of those measures or their amounts, so they are described as the rating agency reports them.</p><p><b>Consumer rules.</b> DGCA's monthly report records what each airline paid passengers for cancellations and delays and how many complaints it received; in October 2026 the overall cancellation rate was 0.84%. A rule on compensation or crew rest changes an airline's costs directly, and the airlines with high cancellation rates, SpiceJet at 18.00% and Alliance Air at 4.01% in October 2026, are the most affected by such rules.</p><p><b>Taxes.</b> Jet fuel is taxed by the centre and the states, and Akasa Air's rating agency names lower state VAT on jet fuel in some states as a relief in 2026 (ICRA, 10 Sep 2026). FinLit's file does not hold the GST rate on tickets or the current fuel tax rates, so they are not quoted here. The Union Budget on 1 Feb 2027 will set the central duties for the coming year.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter to airlines</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Jet fuel price for domestic flights, Delhi, cut 17% to ₹1,15,009 a kilolitre (PPAC)</td><td>1 Dec 2026</td><td>every airline; fuel is 35-40% of Akasa Air's expenses</td></tr><tr><td>Next jet fuel revision by the oil companies</td><td>1 Jan 2027</td><td>every airline</td></tr><tr><td>ECLGS bank lines of ₹740 Cr sanctioned to Akasa Air (ICRA)</td><td>Apr–Sep 2026</td><td>Akasa Air</td></tr><tr><td>DGCA monthly traffic, cancellation and complaints report</td><td>monthly; October data on 30 Nov 2026</td><td>every scheduled airline</td></tr><tr><td>Airport charges at major airports set by AERA</td><td>per tariff period</td><td>every airline flying to those airports</td></tr><tr><td>Regional connectivity scheme (UDAN), Ministry of Civil Aviation</td><td>in force</td><td>Alliance Air, Fly91, Star Air, IndiaOne Air</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>duties on jet fuel and aircraft parts</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 343
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "None of the 4 listed airline companies has a P/E on the report's basis; IndiGo trades at <span class=\"lv\" data-lv=\"c:INDIGO:pb:1\">44.2</span> times book value, and the median one-year return across the 4 is <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−17.3</span>% (prices of 20 Dec 2026).",
+   "body_html": "<p>Valuation measures that need a profit do not work for most of this group. None of the 4 listed companies has a P/E on the report's basis, the market value over the last four quarters' profit attributable to shareholders: IndiGo's last four quarters add to a loss of ₹4,103 Cr, SpiceJet's to a loss of ₹1,809 Cr and Global Vectra's to a loss of ₹55 Cr, and FinLit holds no quarterly results for FlySBS Aviation. So the median P/E is not defined for this sub-industry, and this report gives none.</p><p><b>Price to book.</b> 2 of the 4 have a price-to-book figure in FinLit's data. IndiGo trades at <span class=\"lv\" data-lv=\"c:INDIGO:pb:1\">44.2</span> times its book value and FlySBS Aviation at <span class=\"lv\" data-lv=\"c:FLYSBS:pb:1\">3.7</span> times; the median of the two is <span class=\"lv\" data-lv=\"a:median_pb:1\">24.0</span> times. IndiGo's multiple reflects small shareholders' funds after its losses as much as its market value. SpiceJet and Global Vectra have no P/B figure.</p><p><b>Returns.</b> Over the year to <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, 2 of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, and the median one-year return was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−17.3</span>%. IndiGo <span class=\"lv\" data-lv=\"w:c:INDIGO:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:INDIGO:return_1y:1\">9.1</span>% over the year, <span class=\"lv\" data-lv=\"c:INDIGO:ret_3m:1\">13.5</span>% over three months and <span class=\"lv\" data-lv=\"c:INDIGO:ret_6m:1\">11.4</span>% over six, and is <span class=\"lv\" data-lv=\"c:INDIGO:pct_from_high:1\">4.2</span>% below its 52-week high. FlySBS Aviation <span class=\"lv\" data-lv=\"w:c:FLYSBS:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:FLYSBS:return_1y:1\">7.6</span>% over the year. SpiceJet <span class=\"lv\" data-lv=\"w:c:500285:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:500285:return_1y:1\">76.7</span>% and is <span class=\"lv\" data-lv=\"c:500285:pct_from_high:1\">74.8</span>% below its 52-week high; Global Vectra <span class=\"lv\" data-lv=\"w:c:GLOBALVECT:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:GLOBALVECT:return_1y:1\">42.1</span>% and is <span class=\"lv\" data-lv=\"c:GLOBALVECT:pct_from_high:1\">50.4</span>% below its high. Because IndiGo is <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>% of the value, the group weighted by value moves almost exactly with it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns of the 4 listed companies (prices of 20 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDIGO\">InterGlobe Aviation</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDIGO:pb:1\">44.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDIGO:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:INDIGO:return_1y:1s\">+9.1</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:INDIGO:ret_3m:1s\">+13.5</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:INDIGO:ret_6m:1s\">+11.4</span>%</span></td><td class=\"kd-r\">−4.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500285\">SpiceJet</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500285:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:500285:return_1y:1s\">−76.7</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:500285:ret_3m:1s\">−14.7</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:500285:ret_6m:1s\">−34.0</span>%</span></td><td class=\"kd-r\">−74.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/FLYSBS\">FlySBS Aviation</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FLYSBS:pb:1\">3.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FLYSBS:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:FLYSBS:return_1y:1s\">+7.6</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:FLYSBS:ret_3m:1s\">−18.7</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:FLYSBS:ret_6m:1s\">+7.1</span>%</span></td><td class=\"kd-r\">−24.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GLOBALVECT\">Global Vectra Helicorp</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GLOBALVECT:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GLOBALVECT:return_1y:1s\">−42.1</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GLOBALVECT:ret_3m:1s\">−15.3</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:GLOBALVECT:ret_6m:1s\">−31.8</span>%</span></td><td class=\"kd-r\">−50.4%</td></tr><tr><td><b>Median of the 4</b></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">24.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−17.3</span>%</td><td class=\"kd-r\"></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td></tr></tbody></table></div><p><b>Against growth and returns.</b> IndiGo's sales grew 42.1% a year over five years and its revenue 34.5% a year from FY22 to FY26, but its return on equity is −82.1% and its return on capital employed 2.2% for the trailing year; its value reflects the business's size and its record in FY24 and FY25, when it made ₹8,172 Cr and ₹7,258 Cr, more than the trailing loss. FlySBS Aviation's <span class=\"lv\" data-lv=\"c:FLYSBS:pb:1\">3.7</span> times book sits beside a 28.3% return on equity. None of the 4 pays a dividend: the median dividend yield is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%.</p><p><b>Ownership.</b> At IndiGo, promoters held 41.56% on 30 Sep 2026, 0.02 points less than a year earlier. Foreign institutions held 19.89%, down 8.55 points in a year, and domestic institutions 33.31%, up 8.65 points (FinLit shareholding data). Weighted by value the sub-industry's ownership is IndiGo's: in the year to 30 Sep 2026 domestic institutions' share rose by about as much as foreign institutions' fell. FinLit's file holds no fund-flow series for airlines beyond these holdings, from NSDL or AMFI.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 427
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IndiGo's fuel bill rose 67.2% in Jul–Sep 2026 and domestic passengers fell 5.22% in October; SpiceJet, with an 18.00% cancellation rate and a −45.7% margin in Jan–Mar 2026, is the most exposed listed airline.",
+   "body_html": "<p>The risks below are the ones the year's figures show. Each names the companies most exposed according to the data; none is a forecast.</p><h3>Fuel prices</h3><p>Fuel is 35-40% of Akasa Air's expenses (ICRA) and IndiGo's fuel bill rose 67.2% to ₹9,967 Cr in Jul–Sep 2026. Jet fuel prices are revised every month, so a rise reaches costs within weeks, while fares compete with rivals'. The most exposed are the companies with the thinnest margins: SpiceJet, whose operating margin was −45.7% in Jan–Mar 2026, Akasa Air at −25.6% before depreciation in FY26, and IndiGo, whose operating margin was 3.1% in Jul–Sep 2025.</p><h3>The rupee</h3><p>Leases, maintenance and part of fuel are priced in dollars, so a weaker rupee raises costs and brings foreign-exchange losses on lease liabilities. IndiGo named the weaker rupee as a cause of its Jul–Sep 2026 loss of ₹1,879 Cr, and Akasa Air does not hedge its currency exposure, its rating agency says. FinLit's file holds no rupee series from RBI or FBIL, so the size of the move is not quoted. IndiGo and the unlisted airlines that lease their fleets are all exposed; FinLit's file does not hold the size of each one's dollar obligations.</p><h3>Weak demand</h3><p>Domestic passengers fell 5.22% in October 2026 and 1.27% in Jan–Oct 2026 (DGCA). If fewer people fly, airlines must cut fares or capacity. IndiGo, with 66.2% of domestic passengers, depends on domestic flying more than any other listed company; the regional airlines, with load factors of 63.0% at Alliance Air and 60.5% at IndiaOne Air in October 2026, have the least room before a flight stops paying.</p><h3>Aircraft availability and reliability</h3><p>Airlines can lose capacity they have paid for when aircraft are grounded for engines, parts or checks, or when deliveries are late. SpiceJet cancelled 18.00% of its flights in October 2026 against 0.84% for all airlines, and its revenue fell from ₹8,874 Cr in FY23 to ₹4,719 Cr in FY26. Akasa Air's liquidity depends on timely Boeing deliveries, with 183 aircraft on order (ICRA). Alliance Air cancelled 4.01% of its flights.</p><h3>Weak balance sheets and concentration</h3><p>Losses eat into equity. IndiGo's return on equity is −82.1% and its price <span class=\"lv\" data-lv=\"c:INDIGO:pb:1\">44.2</span> times book value, both signs of small shareholders' funds; SpiceJet's return on capital is −28.9% and Global Vectra's −9.1%. Among the unlisted airlines, Akasa Air lost ₹2,716.0 Cr in FY26 and relies on equity, sale-and-leaseback gains and ₹740 Cr of guaranteed credit lines (ICRA); Alliance Air lost ₹682.80 Cr in FY25. For an investor in listed airlines the concentration is itself a risk: one company is <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>% of the value.</p><p><b>Sustainability disclosures.</b> Airlines burn fuel and emit carbon, and listed companies of their size file business responsibility and sustainability reports (BRSR) under SEBI's rules. FinLit's file holds none of these reports yet, so the airlines' emissions and targets are not quoted (see Method).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 476
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "DGCA's November 2026 traffic in late December, the jet fuel price on 1 Jan 2027, the Union Budget on 1 Feb 2027 and the Oct–Dec results by 14 Feb 2027 will show whether October's 5.22% fall in passengers continued.",
+   "body_html": "<p>These are the figures and dates that will show where the airlines' traffic, fares and margins stand. None of them is a forecast.</p><p>DGCA's traffic report for November 2026, due in late December, will show whether the 5.22% fall in passengers in October continued and whether IndiGo's 66.2% share held. The oil companies revise jet fuel prices on 1 Jan 2027, after the 17% cut to ₹1,15,009 a kilolitre on 1 Dec 2026. The Oct–Dec 2026 results, due by 14 Feb 2027, cover the festive and holiday quarter that brought IndiGo a 22.9% operating margin in 2025, and will show whether its early single-digit capacity growth held fares. The Union Budget on 1 Feb 2027 sets the central duties on jet fuel and aircraft parts. SpiceJet's results after Jan–Mar 2026, which FinLit's data does not yet hold, will show its recent quarters.</p><p>For the unlisted side, DGCA's monthly tables update the Air India Group's and Akasa Air's traffic, and a new rating rationale on Akasa Air would update its fleet, losses and funding. Insider-trading and substantial-acquisition disclosures, which FinLit adds under plan A10, will show promoters' and insiders' own trades in the listed airlines.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th><th>Source</th></tr></thead><tbody><tr><td>November 2026 domestic traffic</td><td>passengers, shares and load factors after October's 5.22% fall</td><td>late Dec 2026</td><td>DGCA</td></tr><tr><td>Jet fuel price</td><td>the largest variable cost (₹1,15,009 a kilolitre from 1 Dec 2026)</td><td>1 Jan 2027</td><td>oil companies, PPAC</td></tr><tr><td>Union Budget</td><td>duties on jet fuel and aircraft parts</td><td>1 Feb 2027</td><td>Ministry of Finance</td></tr><tr><td>Oct–Dec 2026 results</td><td>the festive quarter; IndiGo's margin was 22.9% a year earlier</td><td>by 14 Feb 2027</td><td>NSE and BSE filings</td></tr><tr><td>Consumer and wholesale prices</td><td>household budgets (6.09%) and costs (12.29%) in Oct 2026</td><td>monthly</td><td>MoSPI, Office of the Economic Adviser</td></tr><tr><td>Insider and substantial-acquisition disclosures</td><td>promoter and insider trades</td><td>as filed</td><td>NSE and BSE</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 194
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IndiGo is the largest of the 4 listed airline companies, worth ₹2,15,845 Cr (prices of 20 Dec 2026); among the unlisted ones, the Air India Group carried 24.5% of domestic passengers in October 2026 and Akasa Air 6.7%.",
+   "body_html": "<p>All 4 listed companies are profiled first, largest first by market value, then the largest unlisted airlines with the figures their own filings, rating agencies and DGCA report. Each listed snapshot ends with a link to FinLit's company report; each unlisted one with its source.</p><h3>1. InterGlobe Aviation (IndiGo)</h3><p>India's largest airline, a low-cost carrier flying narrow-body jets on domestic routes and a growing international network. It is worth ₹<span class=\"lv\" data-lv=\"c:INDIGO:market_cap:0g\">2,15,845</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>% of the sub-industry, and carried 66.2% of domestic passengers in October 2026 (DGCA). In Jul–Sep 2026 its revenue rose 25.9% to ₹23,364 Cr, its operating profit rose 229.1% to ₹1,907 Cr and its net profit attributable to shareholders was a loss of ₹1,879 Cr, against ₹2,582 Cr a year earlier, as fuel costs rose 67.2% to ₹9,967 Cr. It flew 40.8 billion seat kilometres, 1% fewer than a year earlier. Its debt is 0.46 times equity, its return on equity −82.1% and its price <span class=\"lv\" data-lv=\"c:INDIGO:pb:1\">44.2</span> times book; it has no P/E on the report's basis after a trailing loss of ₹4,103 Cr. FY26 revenue was ₹84,962 Cr. Promoters held 41.56% on 30 Sep 2026. Its value <span class=\"lv\" data-lv=\"w:c:INDIGO:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:INDIGO:return_1y:1\">9.1</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/INDIGO\">Open the InterGlobe Aviation company report</a>.</p><h3>2. SpiceJet</h3><p>A low-cost airline that now carries a small share of the market: 1.0% of domestic passengers in October 2026 and 2.5% over Jan–Oct 2026 (DGCA). It is worth ₹<span class=\"lv\" data-lv=\"c:500285:market_cap:0g\">1,224</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. FinLit's results for it stop at Jan–Mar 2026, when revenue was ₹1,398 Cr, 4.6% less than a year earlier, and its net loss attributable to shareholders ₹693 Cr, after an operating loss of ₹639 Cr. Its yearly revenue fell from ₹8,874 Cr in FY23 to ₹4,719 Cr in FY26, and it lost ₹1,809 Cr in FY26. It cancelled 18.00% of its flights in October 2026, the highest of any airline in DGCA's table. Its return on capital is −28.9% and its value <span class=\"lv\" data-lv=\"w:c:500285:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:500285:return_1y:1\">76.7</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/500285\">Open the SpiceJet company report</a>.</p><h3>3. FlySBS Aviation</h3><p>A small charter company that flies private and business aircraft on hire. It is worth ₹<span class=\"lv\" data-lv=\"c:FLYSBS:market_cap:0\">943</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:FLYSBS:share_of_value_pct:1\">0.4</span>% of the sub-industry. FinLit holds no quarterly or yearly results for it, so it is outside every sum in this report; its ratios show a return on equity of 28.3%, a return on capital of 38.4%, an operating margin of 27.0%, debt of 0.09 times equity and sales growth of 72.8% a year over five years. It trades at <span class=\"lv\" data-lv=\"c:FLYSBS:pb:1\">3.7</span> times book. Its value <span class=\"lv\" data-lv=\"w:c:FLYSBS:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:FLYSBS:return_1y:1\">7.6</span>% over the year but <span class=\"lv\" data-lv=\"w:c:FLYSBS:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:FLYSBS:ret_3m:1\">18.7</span>% over three months. Its screener sector reads Services while FinLit's classification table places it in Airline, which is the group this report follows. <a class=\"kd-lk2\" href=\"/stocks/FLYSBS\">Open the FlySBS Aviation company report</a>.</p><h3>4. Global Vectra Helicorp</h3><p>A helicopter operator that flies mainly for offshore oil and gas companies, hiring out aircraft and crews on contract. It is worth ₹<span class=\"lv\" data-lv=\"c:GLOBALVECT:market_cap:0\">156</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. In Jul–Sep 2026 its revenue fell 24.9% to ₹88 Cr, it made an operating loss of ₹7 Cr, a margin of −8.3%, and its net loss attributable to shareholders widened to ₹26 Cr from ₹6 Cr. Its yearly revenue grew from ₹332 Cr in FY22 to ₹542 Cr in FY25 and was ₹521 Cr in FY26, when it lost ₹32 Cr and its operating margin fell to 3.9% from 10.1%. Its return on capital is −9.1% and its value <span class=\"lv\" data-lv=\"w:c:GLOBALVECT:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:GLOBALVECT:return_1y:1\">42.1</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/GLOBALVECT\">Open the Global Vectra Helicorp company report</a>.</p><p><b>The next largest.</b> There are no other listed airline companies: the 4 above are the whole sub-industry, and the two smallest, FlySBS Aviation and Global Vectra Helicorp, are its mid-size and small names. The rest of India's airlines are unlisted.</p><h3>5. Air India Group (unlisted)</h3><p>The Tata group's airlines: Air India, the full-service carrier with the long-haul wide-body fleet, and Air India Express, its low-cost arm, which DGCA reports together. The group carried 32.63 lakh domestic passengers in October 2026, 24.5% of the market, down from 26.8% in September, and 347.02 lakh in Jan–Oct 2026, 25.6%. Its load factor was 79.6% and it cancelled 0.75% of its flights in October 2026. It has no share price. FinLit found no annual report on its own site and no rating rationale on the allowed agencies, so no revenue or profit is given. <a class=\"kd-lk2\" href=\"https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename\">Read DGCA's monthly traffic report for October 2026</a>.</p><h3>6. Akasa Air (SNV Aviation, unlisted)</h3><p>A low-cost airline that began flying on 7 Aug 2022, owned by the Jhunjhunwala and Dube families with Premji Invest, Claypond Capital and funds managed by 360 ONE Asset. It flew 43 leased aircraft on 31 Aug 2026 with 183 more on order, and served 33 destinations, 26 of them domestic. Its consolidated operating income was ₹6,167.9 Cr in FY26, up from ₹4,582.7 Cr, and its loss after tax ₹2,716.0 Cr, against ₹1,983.5 Cr. It carried 8.93 lakh domestic passengers in October 2026, 6.7% of the market, with the highest load factor of any airline in DGCA's table, 87.1%. Its cash losses are funded by equity, sale-and-leaseback gains and ₹740 Cr of guaranteed credit lines. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517\">Read the ICRA rating rationale of 10 Sep 2026</a>.</p><h3>7. Alliance Air (unlisted, government-owned)</h3><p>The government's regional airline, flying ATR turboprops to small airports, many of them under the regional connectivity scheme. It had 21 aircraft on 31 Mar 2025. In FY25 its total revenue was ₹821.35 Cr against total expenses of ₹1,504.29 Cr, and its net loss after tax and comprehensive income ₹682.80 Cr (annual report 2024-25). It carried 0.45 lakh domestic passengers in October 2026, 0.3% of the market, with a load factor of 63.0% and a cancellation rate of 4.01% (DGCA). <a class=\"kd-lk2\" href=\"https://plone.allianceair.in/allianceair/en/assets/mgt-7/annual-report-for-financial-year-2024-25.pdf\">Read Alliance Air's annual report 2024-25</a>.</p><h3>8. Star Air, Fly91 and IndiaOne Air (unlisted)</h3><p>Three small regional airlines. Star Air carried 0.73 lakh domestic passengers in October 2026 and 8.21 lakh in Jan–Oct 2026, 0.6% of the market, at a load factor of 73.9%. Fly91 carried 0.75 lakh in October, 0.6%, and 4.92 lakh in Jan–Oct 2026, at a load factor of 79.9%. IndiaOne Air carried 0.02 lakh in October and 0.16 lakh in Jan–Oct 2026, at a load factor of 60.5%. FinLit's sources hold no revenue or profit for them. <a class=\"kd-lk2\" href=\"https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename\">Read DGCA's monthly traffic report for October 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1065
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report.",
+   "body_html": "<details><summary>Why did IndiGo lose money in Jul–Sep 2026 when its revenue rose 25.9%?</summary><p>Its costs rose faster below the revenue line. Fuel costs rose 67.2% to ₹9,967 Cr and the rupee weakened, which raises lease and maintenance costs owed in dollars; its operating profit rose to ₹1,907 Cr, but after aircraft costs, interest and currency its net result was a loss of ₹1,879 Cr, against ₹2,582 Cr a year earlier.</p></details><details><summary>How big is IndiGo's share of the market?</summary><p>IndiGo carried 66.2% of domestic passengers in October 2026, up from 65.4% in September, and 64.9% over Jan–Oct 2026 (DGCA). By market value it is <span class=\"lv\" data-lv=\"c:INDIGO:share_of_value_pct:1\">98.9</span>% of the 4 listed airline companies on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>.</p></details><details><summary>Are fewer people flying?</summary><p>Yes, in 2026. Domestic airlines carried 132.96 lakh passengers in October 2026, 5.22% fewer than in October 2025, and 1,356.48 lakh in Jan–Oct 2026, 1.27% fewer than a year earlier (DGCA).</p></details><details><summary>What happened to jet fuel prices?</summary><p>After four monthly increases, jet fuel for domestic flights in Delhi was cut 17% on 1 Dec 2026, to ₹1,15,009 a kilolitre from ₹1,38,588 in November (PPAC). The next revision is on 1 Jan 2027.</p></details><details><summary>Are Air India and Akasa Air listed?</summary><p>No. The Air India Group belongs to the Tata group and Akasa Air (SNV Aviation) to private owners, so neither has a share price. The Air India Group carried 24.5% of domestic passengers in October 2026 and Akasa Air 6.7%; Akasa Air reported a loss after tax of ₹2,716.0 Cr in FY26 (ICRA rating rationale).</p></details><details><summary>Why is there no P/E for these companies?</summary><p>The report's P/E divides market value by the last four quarters' profit attributable to shareholders, and IndiGo, SpiceJet and Global Vectra all lost money over their last four reported quarters; IndiGo's loss was ₹4,103 Cr. FinLit holds no quarterly results for FlySBS Aviation.</p></details><details><summary>What is happening at SpiceJet?</summary><p>Its share of domestic passengers was 1.0% in October 2026 and it cancelled 18.00% of its flights (DGCA). Its revenue fell to ₹4,719 Cr in FY26 from ₹8,874 Cr in FY23, and FinLit's results for it stop at Jan–Mar 2026, when it lost ₹693 Cr.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 355
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms used in this report, in plain words.",
+   "body_html": "<dl><dt>Available seat kilometre (ASK)</dt><dd>Seats flown multiplied by the distance flown: the standard measure of an airline's capacity.</dd><dt>Passenger load factor (PLF)</dt><dd>The share of seats flown that were sold, in per cent.</dd><dt>Yield</dt><dd>The average fare per passenger kilometre: what an airline earns for carrying one passenger one kilometre.</dd><dt>Low-cost carrier</dt><dd>An airline that sells a basic fare and charges extra for bags, seats and meals.</dd><dt>Sale and leaseback (SLB)</dt><dd>An airline sells a newly delivered aircraft to a leasing company and leases it back; a gain on the sale brings cash.</dd><dt>Aviation turbine fuel (ATF)</dt><dd>Jet fuel, priced monthly by the oil companies.</dd><dt>Foreign-exchange loss</dt><dd>A loss booked when the rupee weakens, because lease rents and maintenance obligations are owed in dollars.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests; the basis earnings per share is quoted on.</dd><dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders; not defined when that profit is a loss.</dd><dt>P/B</dt><dd>Market value divided by shareholders' funds (book value).</dd><dt>Rating rationale</dt><dd>A credit rating agency's published reasons for a rating, with the company's reported figures; a source for unlisted companies.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 208
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data read on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span> with results to Jul–Sep 2026; traffic from DGCA's October 2026 report; the unlisted airlines' figures from DGCA, ICRA's rating rationale and Alliance Air's annual report.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 4 listed companies FinLit's classification table (NSE Indices, July 2023) places in the Airline sub-industry of the Transport Services industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. All 4 are worth ₹100 Cr or more, and medians and rose/fell counts are across those 4, each median over those with the figure (P/B over 2, ROE over 2, debt to equity over 2, the one-year return over 4).</li><li><b>Revenue</b> is revenue from operations (sales): for an airline, ticket fares, cargo and ancillary fees; other income, such as interest on cash, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company in this sub-industry is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. A company's own release may give another figure; the figures quoted from IndiGo's results statement of 29 Oct 2026 (fuel costs, capacity) are the company's own.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders. None of the 4 companies has one: three made a loss over their last four reported quarters and FinLit holds no quarterly results for FlySBS Aviation, so no median P/E is given (0 companies with the figure). The screener's own stored P/E is not used.</li><li>Quarter sums cover the 2 companies with five quarters of results to Jul–Sep 2026 in FinLit's data, IndiGo and Global Vectra Helicorp. SpiceJet's results in FinLit's data stop at Jan–Mar 2026 and are shown separately; FlySBS Aviation has no results in FinLit's data. No company in this sub-industry is inside another listed company's results on FinLit's overlap list, so nothing is left out of the sums, and none is listed twice.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for all 4 companies); the grouping by business in the overview is this report's, from what each company does.</li><li><b>Official traffic figures</b> are from DGCA's monthly report on the performance of domestic airlines for October 2026 (published 30 Nov 2026), listed on DGCA's site under Data and Reports, Air Traffic, Monthly Statistics, its file served from DGCA's own file store: passengers carried and market share by airline (page 3), load factors (page 17), cancellation rates (page 2) and the year-to-date total (page 1). They cover every scheduled domestic airline, listed and unlisted, and are the base of every market share in this report.</li><li><b>Unlisted players</b>: Akasa Air's figures from its published credit rating rationale (ICRA, a SEBI-registered rating agency, 10 Sep 2026); Alliance Air's from its own annual report for 2024-25; the Air India Group's, Fly91's, Star Air's and IndiaOne Air's from DGCA's traffic tables only. Each figure has its period, quote and page in FinLit's checked file. They are reported figures, never estimates; the unlisted airlines have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share of value and median. FinLit found no annual report or rating rationale with the Air India Group's figures on the allowed sources, and the Ministry of Civil Aviation's site refused FinLit's automated read on 20 Dec 2026, so its annual report's airline tables are left out rather than read another way.</li><li>Fuel prices are from PPAC and the oil companies' notice of 1 Dec 2026; consumer and wholesale prices and industrial production from MoSPI and the Office of the Economic Adviser for October 2026; shareholding from FinLit's data at 30 Sep 2026; management statements from IndiGo's results of 29 Oct 2026 as recorded in the team's Quick view and Full report of 11 Dec 2026.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/services/transport-services\">Transport Services industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename\">DGCA, monthly statistics</a>: performance of domestic airlines, October 2026</li><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in\">PPAC</a>: jet fuel prices, November and December 2026</li><li><a class=\"kd-lk2\" href=\"https://www.mospi.gov.in\">MoSPI</a>: consumer price index and index of industrial production, October 2026</li><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: wholesale price index, October 2026</li><li>Company results for Jul–Sep 2026 (IndiGo, 29 Oct 2026) on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> and <a class=\"kd-lk2\" href=\"https://www.bseindia.com\">BSE</a></li><li>Rating rationale: <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517\">ICRA on SNV Aviation (Akasa Air), 10 Sep 2026</a></li><li>Annual report: <a class=\"kd-lk2\" href=\"https://plone.allianceair.in/allianceair/en/assets/mgt-7/annual-report-for-financial-year-2024-25.pdf\">Alliance Air Aviation, 2024-25</a></li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Exports and imports</b>: FinLit's sources for this report hold no official trade series for air transport services or for aircraft and parts imports; it waits for the Ministry of Commerce's services and import data to be added.</li><li><b>Energy, labour and logistics</b>: FinLit's file does not split the airlines' costs into fuel, staff, airport charges and maintenance; it waits for the expense lines from filings (task #763).</li><li><b>Unit economics</b>: The documents in FinLit's file give IndiGo's capacity and revenue but not its own published revenue and cost per seat kilometre, passengers or yield, so no per-unit figure is shown (task #763).</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow lines or advance ticket sales for the airlines, so cash conversion cannot be shown; it waits for cash-flow data from filings.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Taxes and duties</b>: FinLit's file does not hold the GST rate on air tickets or the central and state taxes on jet fuel from the GST Council, CBIC or the states; Akasa Air's rating rationale mentions lower state VAT on jet fuel without rates.</li><li><b>Currency and interest rates</b>: FinLit's file holds no RBI or FBIL rupee or interest-rate series for this report, so the airlines' exposure through dollar leases, maintenance and fuel cannot be measured yet.</li><li><b>Sustainability and ESG disclosures</b>: FinLit's file holds none of the airlines' business responsibility and sustainability reports (BRSR) yet; they come with the SEBI BRSR filings feed.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1057
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Airlines sell seats"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "At the top sit the aircraft and engine makers"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "By business the 4 fall into three kinds"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "DGCA's monthly table lists 8 scheduled domestic airlines"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the top-5 and top-10 shares are both 100.0%"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Airline is one of the sub-industries of FinLit's Transport Services industry, its 4 companies"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Akasa Air flew to 33 destinations in September 2026, 26 domestic and seven international"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "In Jan–Oct 2026 domestic airlines carried 1,356.48 lakh passengers"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "IndiGo flew 40.8 billion ASKs in Jul–Sep 2026"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "earned revenue from operations of ₹23,364 Cr in the quarter"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The 2 companies earned revenue of ₹23,452 Cr in Jul–Sep 2026"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "in 2025 it brought the highest operating margin of the five quarters, 22.9%"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Of the 2 companies in the sums, revenue rose at one and fell at one"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "IndiGo said on 29 Oct 2026 that it cut capacity and managed fares"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Its return on equity is −82.1%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "IndiGo's share of domestic passengers was 66.2% in October 2026, up from 65.4% in September"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "The largest unlisted airlines: reported figures, with period and source"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Five quarters of IndiGo's figures show it"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "In FY26 revenue reached ₹84,962 Cr but the margin fell to 14.1%"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "on 1 Dec 2026 it was cut 17% to ₹1,15,009"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its operating margin still widened to 8.2% from 3.1%"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "IndiGo's debt is 0.46 times its equity"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Akasa Air had 183 aircraft on order on 31 Aug 2026"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Operating figures (KPIs) of the airlines, with their source"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "IndiGo lost ₹6,162 Cr in FY22 at an operating margin of 2.1%"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "the conflict in West Asia since the end of February 2026 pushed crude up"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "took fresh equity in FY26 from Premji Invest"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The changes in how airlines work come through their aircraft"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "A rule on compensation or crew rest changes an airline's costs directly"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Akasa Air availed ₹740 Cr of bank lines under the government's Emergency Credit Line Guarantee Scheme (ECLGS)"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "IndiGo trades at 44.2 times its book value"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "2 of the 4 companies worth ₹100 Cr or more rose and 2 fell"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "At IndiGo, promoters held 41.56% on 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign institutions held 19.89%, down 8.55 points in a year"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "SpiceJet cancelled 18.00% of its flights in October 2026"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "FinLit holds no quarterly or yearly results for it, so it is outside every sum in this report"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The oil companies revise jet fuel prices on 1 Jan 2027"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report hold no official trade series for air transport services or for aircraft and parts imports; it waits for the Ministry of Commerce's services and import data to be added."
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's file does not split the airlines' costs into fuel, staff, airport charges and maintenance; it waits for the expense lines from filings (task #763)."
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "The documents in FinLit's file give IndiGo's capacity and revenue but not its own published revenue and cost per seat kilometre, passengers or yield, so no per-unit figure is shown (task #763)."
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow lines or advance ticket sales for the airlines, so cash conversion cannot be shown; it waits for cash-flow data from filings."
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file does not hold the GST rate on air tickets or the central and state taxes on jet fuel from the GST Council, CBIC or the states; Akasa Air's rating rationale mentions lower state VAT on jet fuel without rates."
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no RBI or FBIL rupee or interest-rate series for this report, so the airlines' exposure through dollar leases, maintenance and fuel cannot be measured yet."
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit's file holds none of the airlines' business responsibility and sustainability reports (BRSR) yet; they come with the SEBI BRSR filings feed."
+  }
+ }
+}

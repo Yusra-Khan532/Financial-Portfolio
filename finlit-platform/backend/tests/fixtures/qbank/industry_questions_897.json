@@ -1,0 +1,843 @@
+{
+ "source": "finlit/learn/aspect_meta.py META (branch claude/871-aspects-data, head 53ce441, A3-odd session, 20 Dec 2026): 55 aspects x 2 questions, with the intended qbank buckets",
+ "questions": [
+  {
+   "aspect": "business",
+   "question": "What do companies in this industry actually do?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "business",
+   "question": "Who are the customers of this industry?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "value_chain",
+   "question": "How does the value chain of this industry work?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "value_chain",
+   "question": "Who supplies this industry and who does it sell to?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "sub_split",
+   "question": "Which parts make up this sector and how big is each?",
+   "buckets": [
+    "MKT",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "sub_split",
+   "question": "What share of the sector's value is each industry?",
+   "buckets": [
+    "MKT",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "organised",
+   "question": "How much of this market is organised?",
+   "buckets": [
+    "ECO",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "organised",
+   "question": "What share of the market do listed companies have?",
+   "buckets": [
+    "ECO",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "concentration",
+   "question": "How concentrated is this industry?",
+   "buckets": [
+    "COM",
+    "MKT"
+   ]
+  },
+  {
+   "aspect": "concentration",
+   "question": "What share do the top five companies have?",
+   "buckets": [
+    "COM",
+    "MKT"
+   ]
+  },
+  {
+   "aspect": "end_markets",
+   "question": "Where does demand for this industry come from?",
+   "buckets": [
+    "ECO",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "end_markets",
+   "question": "Which segments buy the most?",
+   "buckets": [
+    "ECO",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "market_size",
+   "question": "How big is this market in India?",
+   "buckets": [
+    "ECO"
+   ]
+  },
+  {
+   "aspect": "market_size",
+   "question": "How fast is the market growing?",
+   "buckets": [
+    "ECO"
+   ]
+  },
+  {
+   "aspect": "trade",
+   "question": "How much does India export and import in this industry?",
+   "buckets": [
+    "XIM"
+   ]
+  },
+  {
+   "aspect": "trade",
+   "question": "Do imports compete with Indian makers?",
+   "buckets": [
+    "XIM"
+   ]
+  },
+  {
+   "aspect": "seasonality",
+   "question": "Which quarter is usually strongest for this industry?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "seasonality",
+   "question": "Is this business seasonal?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "cycles",
+   "question": "Is this a cyclical industry?",
+   "buckets": [
+    "COM",
+    "MAC"
+   ]
+  },
+  {
+   "aspect": "cycles",
+   "question": "How did these companies do in the last downturn?",
+   "buckets": [
+    "COM",
+    "MAC"
+   ]
+  },
+  {
+   "aspect": "capacity",
+   "question": "How much capacity does this industry have?",
+   "buckets": [
+    "COM",
+    "ECO"
+   ]
+  },
+  {
+   "aspect": "capacity",
+   "question": "How much of the capacity is being used?",
+   "buckets": [
+    "COM",
+    "ECO"
+   ]
+  },
+  {
+   "aspect": "inputs",
+   "question": "What are the main raw materials and what do they cost?",
+   "buckets": [
+    "CMD",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "inputs",
+   "question": "How do input costs affect margins here?",
+   "buckets": [
+    "CMD",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "energy_labour",
+   "question": "How much do power, fuel and staff cost these companies?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "energy_labour",
+   "question": "Do freight costs matter here?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "pricing_power",
+   "question": "Do these companies have pricing power?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "pricing_power",
+   "question": "Did margins hold when costs rose?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "model",
+   "question": "How do companies in this industry make money?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "model",
+   "question": "What does one quarter's revenue turn into as profit?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "unit_economics",
+   "question": "What is the revenue or profit per tonne, unit or customer?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "unit_economics",
+   "question": "How do unit economics compare?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "margins_5y",
+   "question": "How have margins changed over five years?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "margins_5y",
+   "question": "What is the industry's net margin?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "working_capital",
+   "question": "How much of their profit turns into cash?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "working_capital",
+   "question": "How long are receivables in this industry?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "capex",
+   "question": "How much are these companies spending on new capacity?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "capex",
+   "question": "Who is expanding fastest?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "debt",
+   "question": "How much debt does this industry carry?",
+   "buckets": [
+    "COM",
+    "BNK"
+   ]
+  },
+  {
+   "aspect": "debt",
+   "question": "Which companies have the most debt?",
+   "buckets": [
+    "COM",
+    "BNK"
+   ]
+  },
+  {
+   "aspect": "quarter",
+   "question": "How did the industry do in the latest quarter?",
+   "buckets": [
+    "COM",
+    "NEW"
+   ]
+  },
+  {
+   "aspect": "quarter",
+   "question": "What was revenue and profit growth last quarter?",
+   "buckets": [
+    "COM",
+    "NEW"
+   ]
+  },
+  {
+   "aspect": "five_quarters",
+   "question": "How have the leaders done over the last five quarters?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "five_quarters",
+   "question": "Is profit rising quarter after quarter?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "spread",
+   "question": "How many companies grew last quarter?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "spread",
+   "question": "Who grew fastest and who fell most?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "mgmt_words",
+   "question": "What did management say about demand?",
+   "buckets": [
+    "COM",
+    "NEW"
+   ]
+  },
+  {
+   "aspect": "mgmt_words",
+   "question": "What did the companies say in their results?",
+   "buckets": [
+    "COM",
+    "NEW"
+   ]
+  },
+  {
+   "aspect": "leaders",
+   "question": "Who are the biggest companies in this industry?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "leaders",
+   "question": "How do the leaders compare?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "mid_new",
+   "question": "Which mid-size companies are in this industry?",
+   "buckets": [
+    "COM",
+    "DEA"
+   ]
+  },
+  {
+   "aspect": "mid_new",
+   "question": "Which companies listed recently?",
+   "buckets": [
+    "COM",
+    "DEA"
+   ]
+  },
+  {
+   "aspect": "share_moves",
+   "question": "Who is gaining market share?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "share_moves",
+   "question": "Who lost share of revenue?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "deals",
+   "question": "Were there mergers or demergers in this industry?",
+   "buckets": [
+    "DEA"
+   ]
+  },
+  {
+   "aspect": "deals",
+   "question": "Which IPOs came in this industry?",
+   "buckets": [
+    "DEA"
+   ]
+  },
+  {
+   "aspect": "ownership",
+   "question": "Who owns these companies?",
+   "buckets": [
+    "COM",
+    "MFD"
+   ]
+  },
+  {
+   "aspect": "ownership",
+   "question": "How much do foreign investors and mutual funds hold?",
+   "buckets": [
+    "COM",
+    "MFD"
+   ]
+  },
+  {
+   "aspect": "unlisted",
+   "question": "Which big companies in this industry are not listed?",
+   "buckets": [
+    "COM",
+    "PEQ"
+   ]
+  },
+  {
+   "aspect": "unlisted",
+   "question": "How big are the unlisted players?",
+   "buckets": [
+    "COM",
+    "PEQ"
+   ]
+  },
+  {
+   "aspect": "insider",
+   "question": "Have promoters been buying or selling?",
+   "buckets": [
+    "COM",
+    "REG"
+   ]
+  },
+  {
+   "aspect": "insider",
+   "question": "Were there big insider trades?",
+   "buckets": [
+    "COM",
+    "REG"
+   ]
+  },
+  {
+   "aspect": "policy",
+   "question": "What rules affect this industry?",
+   "buckets": [
+    "REG"
+   ]
+  },
+  {
+   "aspect": "policy",
+   "question": "Did any regulation change recently?",
+   "buckets": [
+    "REG"
+   ]
+  },
+  {
+   "aspect": "schemes",
+   "question": "Which government schemes help this industry?",
+   "buckets": [
+    "FIS",
+    "REG"
+   ]
+  },
+  {
+   "aspect": "schemes",
+   "question": "How much PLI money went to this industry?",
+   "buckets": [
+    "FIS",
+    "REG"
+   ]
+  },
+  {
+   "aspect": "taxes",
+   "question": "What GST rate applies to this industry?",
+   "buckets": [
+    "FIS",
+    "PFT"
+   ]
+  },
+  {
+   "aspect": "taxes",
+   "question": "What import duties apply?",
+   "buckets": [
+    "FIS",
+    "PFT"
+   ]
+  },
+  {
+   "aspect": "world",
+   "question": "How do global prices affect this industry?",
+   "buckets": [
+    "MAC",
+    "CMD"
+   ]
+  },
+  {
+   "aspect": "world",
+   "question": "How do Indian companies compare with global peers?",
+   "buckets": [
+    "MAC",
+    "CMD"
+   ]
+  },
+  {
+   "aspect": "currency_rates",
+   "question": "How does the rupee affect these companies?",
+   "buckets": [
+    "CUR",
+    "CBK"
+   ]
+  },
+  {
+   "aspect": "currency_rates",
+   "question": "How do interest rates affect this industry?",
+   "buckets": [
+    "CUR",
+    "CBK"
+   ]
+  },
+  {
+   "aspect": "val_history",
+   "question": "What is the industry's P/E?",
+   "buckets": [
+    "COM",
+    "MKT"
+   ]
+  },
+  {
+   "aspect": "val_history",
+   "question": "How does its valuation compare with its history and peers?",
+   "buckets": [
+    "COM",
+    "MKT"
+   ]
+  },
+  {
+   "aspect": "index_breadth",
+   "question": "How many stocks in this industry rose this year?",
+   "buckets": [
+    "MKT"
+   ]
+  },
+  {
+   "aspect": "index_breadth",
+   "question": "What did the industry return over a year?",
+   "buckets": [
+    "MKT"
+   ]
+  },
+  {
+   "aspect": "flows",
+   "question": "Are foreign investors buying this sector?",
+   "buckets": [
+    "MKT",
+    "MFD"
+   ]
+  },
+  {
+   "aspect": "flows",
+   "question": "How much did mutual funds put into it?",
+   "buckets": [
+    "MKT",
+    "MFD"
+   ]
+  },
+  {
+   "aspect": "technology",
+   "question": "What new technology is changing this industry?",
+   "buckets": [
+    "COM",
+    "VCS"
+   ]
+  },
+  {
+   "aspect": "technology",
+   "question": "Is anything disrupting this business?",
+   "buckets": [
+    "COM",
+    "VCS"
+   ]
+  },
+  {
+   "aspect": "esg",
+   "question": "What ESG rules apply to these companies?",
+   "buckets": [
+    "ESG"
+   ]
+  },
+  {
+   "aspect": "esg",
+   "question": "Do they publish a BRSR?",
+   "buckets": [
+    "ESG"
+   ]
+  },
+  {
+   "aspect": "risks",
+   "question": "What are the main risks for this industry?",
+   "buckets": [
+    "COM",
+    "PRT"
+   ]
+  },
+  {
+   "aspect": "risks",
+   "question": "Which companies are most exposed to each risk?",
+   "buckets": [
+    "COM",
+    "PRT"
+   ]
+  },
+  {
+   "aspect": "watch",
+   "question": "What should I track for this industry next?",
+   "buckets": [
+    "NEW",
+    "ECO"
+   ]
+  },
+  {
+   "aspect": "watch",
+   "question": "When is the next data release or results date?",
+   "buckets": [
+    "NEW",
+    "ECO"
+   ]
+  },
+  {
+   "aspect": "sector_standing",
+   "question": "How does each sector in this group compare?",
+   "buckets": [
+    "MKT"
+   ]
+  },
+  {
+   "aspect": "sector_standing",
+   "question": "Which sector grew fastest?",
+   "buckets": [
+    "MKT"
+   ]
+  },
+  {
+   "aspect": "industry_compare",
+   "question": "Which industry in this sector is largest?",
+   "buckets": [
+    "MKT",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "industry_compare",
+   "question": "How do the industries compare on margins?",
+   "buckets": [
+    "MKT",
+    "COM"
+   ]
+  },
+  {
+   "aspect": "kpis",
+   "question": "What numbers is this industry judged by?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "kpis",
+   "question": "What are the main KPIs for these companies?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "links_up",
+   "question": "Where does this sub-industry sit in its industry?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "links_up",
+   "question": "How big is it inside its industry?",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "product_split",
+   "question": "What is the split between products in this industry?",
+   "buckets": [
+    "COM",
+    "ECO"
+   ]
+  },
+  {
+   "aspect": "product_split",
+   "question": "How much of cement sales is white cement or ready-mix?",
+   "buckets": [
+    "COM",
+    "ECO"
+   ]
+  },
+  {
+   "aspect": "entry_barriers",
+   "question": "How hard is it to enter this industry?",
+   "buckets": [
+    "COM",
+    "REG"
+   ]
+  },
+  {
+   "aspect": "entry_barriers",
+   "question": "What licences or capital does a new company need?",
+   "buckets": [
+    "COM",
+    "REG"
+   ]
+  },
+  {
+   "aspect": "esg_metrics",
+   "question": "What are the emissions of these companies?",
+   "buckets": [
+    "ESG"
+   ]
+  },
+  {
+   "aspect": "esg_metrics",
+   "question": "How much green power do they use?",
+   "buckets": [
+    "ESG"
+   ]
+  },
+  {
+   "aspect": "kpi_table",
+   "question": "What is each bank's CASA ratio, NIM and gross NPA?",
+   "buckets": [
+    "COM",
+    "BNK"
+   ]
+  },
+  {
+   "aspect": "kpi_table",
+   "question": "Which IT company has the highest attrition?",
+   "buckets": [
+    "COM",
+    "BNK"
+   ]
+  },
+  {
+   "aspect": "reg_transition",
+   "question": "How will the new expected credit loss rules affect banks?",
+   "buckets": [
+    "BNK",
+    "REG"
+   ]
+  },
+  {
+   "aspect": "reg_transition",
+   "question": "Which lenders need the most extra provisions?",
+   "buckets": [
+    "BNK",
+    "REG"
+   ]
+  },
+  {
+   "aspect": "rate_linked",
+   "question": "How much of a bank's loan book is linked to the repo rate?",
+   "buckets": [
+    "BNK",
+    "CBK"
+   ]
+  },
+  {
+   "aspect": "rate_linked",
+   "question": "How fast do lenders' loan rates change when the RBI cuts rates?",
+   "buckets": [
+    "BNK",
+    "CBK"
+   ]
+  },
+  {
+   "aspect": "highlights",
+   "question": "What are the key points about this industry?",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "highlights",
+   "question": "Give me the main facts in short.",
+   "buckets": [
+    "COM",
+    "EDU"
+   ]
+  },
+  {
+   "aspect": "named_midsize",
+   "question": "Tell me about the smaller companies in this industry.",
+   "buckets": [
+    "COM"
+   ]
+  },
+  {
+   "aspect": "named_midsize",
+   "question": "Which companies come after the top 15?",
+   "buckets": [
+    "COM"
+   ]
+  }
+ ]
+}

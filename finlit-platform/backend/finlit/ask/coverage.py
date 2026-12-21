@@ -70,8 +70,8 @@ FAMILIES: Tuple[Family, ...] = (
     Family("economy", "India's economy (MoSPI, RBI)", ("macro_indicators", "macro_points"), ("get_india_economy", "get_market_series"), ("macro",),
            sections=(("T6", "tiles"), ("T2", "glance")), fresh_hours=8 * 24),
     Family("rbi", "RBI policy", ("macro_points",), ("get_india_economy",), ("macro",), sections=(("T3", "hist"),), fresh_hours=8 * 24),
-    Family("schemes", "Government schemes and policy", (), (), (), sections=(("T1", "pol"),),
-           note="Plan step A6: no store, tool or job yet."),
+    Family("schemes", "Government schemes and policy", ("gov_schemes", "gov_scheme_releases"), ("get_government_schemes",), ("gov-schemes",),
+           sections=(("T1", "pol"),), note="Plan step A6 (task #825): the schemes from official sources, each PIB release linked to its scheme."),
     Family("trade", "Trade policy and tariffs", ("trade_notice",), ("get_trade_policy",), ("trade-policy",), sections=(("T11", "us"),),
            fresh_hours=50, note="Task #884: DGFT's notifications, public notices and trade notices (trade_notice, the nightly trade-policy job, "
                                 "get_trade_policy); CBIC's customs notifications refused (its certificate chain does not verify)."),

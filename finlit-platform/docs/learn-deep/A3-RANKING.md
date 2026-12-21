@@ -15,7 +15,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 9 | odd | `A-S-healthcare` | Healthcare | sector | 353 | 41,98,249 | deep |
 | 10 | even | `A-B-financial-services--banks--private-sector-bank` | Private Sector Bank | sub | 19 | 40,00,759 |  |
 | 11 | odd | `A-S-automobile-and-auto-components` | Automobile and Auto Components | sector | 212 | 36,13,545 | deep |
-| 12 | even | `A-I-financial-services--finance` | Finance | industry | 568 | 34,15,672 |  |
+| 12 | even | `A-I-financial-services--finance` | Finance | industry | 568 | 34,15,672 | deep |
 | 13 | odd | `A-I-healthcare--pharmaceuticals-biotechnology` | Pharmaceuticals & Biotechnology | industry | 233 | 32,89,356 | deep |
 | 14 | even | `A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals` | Pharmaceuticals | sub | 222 | 32,27,171 |  |
 | 15 | odd | `A-M-energy` | Energy | macro | 68 | 32,00,794 | deep |
@@ -35,98 +35,98 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 29 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing` | Refineries & Marketing | sub | 14 | 21,46,453 | deep |
 | 30 | even | `A-I-automobile-and-auto-components--automobiles` | Automobiles | industry | 28 | 20,78,242 | deep |
 | 31 | odd | `A-S-consumer-services` | Consumer Services | sector | 272 | 20,55,112 | deep |
-| 32 | even | `A-I-financial-services--capital-markets` | Capital Markets | industry | 75 | 20,05,308 |  |
+| 32 | even | `A-I-financial-services--capital-markets` | Capital Markets | industry | 75 | 20,05,308 | deep |
 | 33 | odd | `A-B-financial-services--banks--public-sector-bank` | Public Sector Bank | sub | 12 | 19,77,374 | deep |
 | 34 | even | `A-M-utilities` | Utilities | macro | 73 | 19,05,690 |  |
 | 35 | odd | `A-I-power--power` | Power | industry | 44 | 18,68,140 | deep |
 | 36 | even | `A-S-power` | Power | sector | 44 | 18,68,140 |  |
 | 37 | odd | `A-B-financial-services--finance--non-banking-financial-company` | Non Banking Financial Company (NBFC) | sub | 292 | 18,62,970 | deep |
-| 38 | even | `A-I-consumer-durables--consumer-durables` | Consumer Durables | industry | 307 | 16,45,552 |  |
+| 38 | even | `A-I-consumer-durables--consumer-durables` | Consumer Durables | industry | 307 | 16,45,552 | deep |
 | 39 | odd | `A-S-consumer-durables` | Consumer Durables | sector | 307 | 16,45,552 | deep |
-| 40 | even | `A-I-capital-goods--electrical-equipment` | Electrical Equipment | industry | 137 | 15,86,178 |  |
+| 40 | even | `A-I-capital-goods--electrical-equipment` | Electrical Equipment | industry | 137 | 15,86,178 | deep |
 | 41 | odd | `A-I-automobile-and-auto-components--auto-components` | Auto Components | industry | 184 | 15,35,302 | deep |
-| 42 | even | `A-I-consumer-services--retailing` | Retailing | industry | 87 | 15,03,662 |  |
-| 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 |  |
+| 42 | even | `A-I-consumer-services--retailing` | Retailing | industry | 87 | 15,03,662 | deep |
+| 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 | deep |
 | 44 | even | `A-B-automobile-and-auto-components--auto-components--auto-components-equipments` | Auto Components & Equipments | sub | 157 | 13,64,085 |  |
-| 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 |  |
+| 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 | deep |
 | 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 |  |
-| 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 |  |
+| 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 | deep |
 | 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 |  |
-| 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 |  |
+| 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 | deep |
 | 50 | even | `A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles` | Passenger Cars & Utility Vehicles | sub | 8 | 11,44,326 |  |
-| 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 |  |
+| 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 | deep |
 | 52 | even | `A-B-financial-services--insurance--life-insurance` | Life Insurance | sub | 6 | 9,61,889 |  |
-| 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 |  |
+| 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 | deep |
 | 54 | even | `A-I-capital-goods--aerospace-defense` | Aerospace & Defense | industry | 33 | 9,42,809 |  |
-| 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 |  |
+| 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 | deep |
 | 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 |  |
-| 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 |  |
+| 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 | deep |
 | 58 | even | `A-S-construction` | Construction | sector | 180 | 9,17,821 |  |
 | 59 | odd | `A-I-construction-materials--cement-cement-products` | Cement & Cement Products | industry | 46 | 9,17,531 | deep |
 | 60 | even | `A-B-construction-materials--cement-cement-products--cement-cement-products` | Cement & Cement Products | sub | 45 | 9,17,458 |  |
-| 61 | odd | `A-B-construction--construction--civil-construction` | Civil Construction | sub | 176 | 9,13,439 |  |
+| 61 | odd | `A-B-construction--construction--civil-construction` | Civil Construction | sub | 176 | 9,13,439 | deep |
 | 62 | even | `A-B-capital-goods--aerospace-defense--aerospace-defense` | Aerospace & Defense | sub | 29 | 9,09,441 |  |
-| 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 |  |
+| 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 | deep |
 | 64 | even | `A-I-fast-moving-consumer-goods--diversified-fmcg` | Diversified FMCG | industry | 5 | 8,90,749 |  |
-| 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 |  |
+| 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 | deep |
 | 66 | even | `A-I-healthcare--healthcare-services` | Healthcare Services | industry | 92 | 8,53,950 |  |
-| 67 | odd | `A-I-metals-mining--ferrous-metals` | Ferrous Metals | industry | 36 | 8,46,121 |  |
+| 67 | odd | `A-I-metals-mining--ferrous-metals` | Ferrous Metals | industry | 36 | 8,46,121 | deep |
 | 68 | even | `A-I-realty--realty` | Realty | industry | 197 | 8,34,175 |  |
-| 69 | odd | `A-S-realty` | Realty | sector | 197 | 8,34,175 |  |
+| 69 | odd | `A-S-realty` | Realty | sector | 197 | 8,34,175 | deep |
 | 70 | even | `A-B-realty--realty--residential-commercial-projects` | Residential, Commercial Projects | sub | 177 | 8,09,075 |  |
-| 71 | odd | `A-B-metals-mining--ferrous-metals--iron-steel` | Iron & Steel | sub | 14 | 8,02,603 |  |
+| 71 | odd | `A-B-metals-mining--ferrous-metals--iron-steel` | Iron & Steel | sub | 14 | 8,02,603 | deep |
 | 72 | even | `A-B-consumer-services--retailing--e-retail-e-commerce` | E-Retail/ E- Commerce | sub | 20 | 7,44,636 |  |
-| 73 | odd | `A-B-healthcare--healthcare-services--hospital` | Hospital | sub | 42 | 7,21,040 |  |
+| 73 | odd | `A-B-healthcare--healthcare-services--hospital` | Hospital | sub | 42 | 7,21,040 | deep |
 | 74 | even | `A-I-metals-mining--non-ferrous-metals` | Non - Ferrous Metals | industry | 33 | 6,88,068 |  |
-| 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 |  |
+| 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 | deep |
 | 76 | even | `A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches` | Gems, Jewellery And Watches | sub | 111 | 6,38,681 |  |
-| 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 |  |
+| 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 | deep |
 | 78 | even | `A-B-chemicals--chemicals-petrochemicals--specialty-chemicals` | Specialty Chemicals | sub | 130 | 5,91,198 |  |
-| 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 |  |
+| 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 | deep |
 | 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 |  |
-| 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 |  |
+| 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 | deep |
 | 82 | even | `A-I-consumer-services--leisure-services` | Leisure Services | industry | 131 | 4,91,275 |  |
-| 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 |  |
+| 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 | deep |
 | 84 | even | `A-B-financial-services--finance--holding-company` | Holding Company | sub | 16 | 4,71,306 |  |
-| 85 | odd | `A-I-services--transport-services` | Transport Services | industry | 122 | 4,34,465 |  |
+| 85 | odd | `A-I-services--transport-services` | Transport Services | industry | 122 | 4,34,465 | deep |
 | 86 | even | `A-I-fast-moving-consumer-goods--agricultural-food-other-products` | Agricultural Food & other Products | industry | 196 | 4,28,684 |  |
-| 87 | odd | `A-B-fast-moving-consumer-goods--food-products--packaged-foods` | Packaged Foods | sub | 55 | 4,27,401 |  |
+| 87 | odd | `A-B-fast-moving-consumer-goods--food-products--packaged-foods` | Packaged Foods | sub | 55 | 4,27,401 | deep |
 | 88 | even | `A-B-financial-services--finance--investment-company` | Investment Company | sub | 69 | 4,18,782 |  |
-| 89 | odd | `A-B-financial-services--capital-markets--stockbroking-allied` | Stockbroking & Allied | sub | 44 | 4,17,200 |  |
+| 89 | odd | `A-B-financial-services--capital-markets--stockbroking-allied` | Stockbroking & Allied | sub | 44 | 4,17,200 | deep |
 | 90 | even | `A-B-metals-mining--non-ferrous-metals--aluminium` | Aluminium | sub | 20 | 4,10,407 |  |
-| 91 | odd | `A-I-oil-gas-consumable-fuels--oil` | Oil | industry | 23 | 4,05,378 |  |
+| 91 | odd | `A-I-oil-gas-consumable-fuels--oil` | Oil | industry | 23 | 4,05,378 | deep |
 | 92 | even | `A-I-fast-moving-consumer-goods--beverages` | Beverages | industry | 35 | 3,94,761 |  |
-| 93 | odd | `A-B-financial-services--finance--financial-institution` | Financial Institution | sub | 9 | 3,63,116 |  |
+| 93 | odd | `A-B-financial-services--finance--financial-institution` | Financial Institution | sub | 9 | 3,63,116 | deep |
 | 94 | even | `A-B-oil-gas-consumable-fuels--oil--oil-exploration-production` | Oil Exploration & Production | sub | 6 | 3,59,676 |  |
-| 95 | odd | `A-B-consumer-services--retailing--speciality-retail` | Speciality Retail | sub | 27 | 3,57,271 |  |
+| 95 | odd | `A-B-consumer-services--retailing--speciality-retail` | Speciality Retail | sub | 27 | 3,57,271 | deep |
 | 96 | even | `A-B-fast-moving-consumer-goods--personal-products--personal-care` | Personal Care | sub | 23 | 3,54,978 |  |
-| 97 | odd | `A-I-fast-moving-consumer-goods--personal-products` | Personal Products | industry | 23 | 3,54,978 |  |
+| 97 | odd | `A-I-fast-moving-consumer-goods--personal-products` | Personal Products | industry | 23 | 3,54,978 | deep |
 | 98 | even | `A-I-oil-gas-consumable-fuels--gas` | Gas | industry | 13 | 3,53,311 |  |
-| 99 | odd | `A-I-metals-mining--metals-minerals-trading` | Metals & Minerals Trading | industry | 14 | 3,50,634 |  |
+| 99 | odd | `A-I-metals-mining--metals-minerals-trading` | Metals & Minerals Trading | industry | 14 | 3,50,634 | deep |
 | 100 | even | `A-B-capital-goods--industrial-products--iron-steel-products` | Iron & Steel Products | sub | 155 | 3,48,930 |  |
-| 101 | odd | `A-B-consumer-durables--consumer-durables--paints` | Paints | sub | 10 | 3,30,360 |  |
+| 101 | odd | `A-B-consumer-durables--consumer-durables--paints` | Paints | sub | 10 | 3,30,360 | deep |
 | 102 | even | `A-B-metals-mining--metals-minerals-trading--trading-minerals` | Trading - Minerals | sub | 4 | 3,29,019 |  |
-| 103 | odd | `A-I-capital-goods--agricultural-commercial-construction-vehicles` | Agricultural, Commercial & Construction Vehicles | industry | 16 | 3,27,059 |  |
+| 103 | odd | `A-I-capital-goods--agricultural-commercial-construction-vehicles` | Agricultural, Commercial & Construction Vehicles | industry | 16 | 3,27,059 | deep |
 | 104 | even | `A-I-textiles--textiles-apparels` | Textiles & Apparels | industry | 369 | 3,23,181 |  |
-| 105 | odd | `A-S-textiles` | Textiles | sector | 369 | 3,23,181 |  |
+| 105 | odd | `A-S-textiles` | Textiles | sector | 369 | 3,23,181 || deep |
 | 106 | even | `A-I-chemicals--fertilizers-agrochemicals` | Fertilizers & Agrochemicals | industry | 64 | 3,15,081 |  |
-| 107 | odd | `A-B-capital-goods--electrical-equipment--other-electrical-equipment` | Other Electrical Equipment | sub | 81 | 3,04,438 |  |
+| 107 | odd | `A-B-capital-goods--electrical-equipment--other-electrical-equipment` | Other Electrical Equipment | sub | 81 | 3,04,438 || deep |
 | 108 | even | `A-B-consumer-services--leisure-services--hotels-resorts` | Hotels & Resorts | sub | 76 | 3,02,170 |  |
-| 109 | odd | `A-B-consumer-durables--consumer-durables--household-appliances` | Household Appliances | sub | 26 | 3,01,166 |  |
+| 109 | odd | `A-B-consumer-durables--consumer-durables--household-appliances` | Household Appliances | sub | 26 | 3,01,166 || deep |
 | 110 | even | `A-I-information-technology--it-services` | IT - Services | industry | 118 | 2,98,763 |  |
-| 111 | odd | `A-B-information-technology--it-services--it-enabled-services` | IT Enabled Services | sub | 111 | 2,94,262 |  |
+| 111 | odd | `A-B-information-technology--it-services--it-enabled-services` | IT Enabled Services | sub | 111 | 2,94,262 || deep |
 | 112 | even | `A-B-consumer-services--retailing--diversified-retail` | Diversified Retail | sub | 17 | 2,85,585 |  |
-| 113 | odd | `A-I-oil-gas-consumable-fuels--consumable-fuels` | Consumable Fuels | industry | 8 | 2,59,440 |  |
+| 113 | odd | `A-I-oil-gas-consumable-fuels--consumable-fuels` | Consumable Fuels | industry | 8 | 2,59,440 || deep |
 | 114 | even | `A-I-services--commercial-services-supplies` | Commercial Services & Supplies | industry | 459 | 2,55,751 |  |
-| 115 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles` | Commercial Vehicles | sub | 4 | 2,50,488 |  |
+| 115 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles` | Commercial Vehicles | sub | 4 | 2,50,488 || deep |
 | 116 | even | `A-B-power--power--power-transmission` | Power - Transmission | sub | 1 | 2,48,419 |  |
-| 117 | odd | `A-B-fast-moving-consumer-goods--beverages--breweries-distilleries` | Breweries & Distilleries | sub | 29 | 2,48,044 |  |
+| 117 | odd | `A-B-fast-moving-consumer-goods--beverages--breweries-distilleries` | Breweries & Distilleries | sub | 29 | 2,48,044 || deep |
 | 118 | even | `A-B-financial-services--insurance--general-insurance` | General Insurance | sub | 6 | 2,34,556 |  |
-| 119 | odd | `A-B-capital-goods--industrial-products--compressors-pumps-diesel-engines` | Compressors, Pumps & Diesel Engines | sub | 15 | 2,30,086 |  |
+| 119 | odd | `A-B-capital-goods--industrial-products--compressors-pumps-diesel-engines` | Compressors, Pumps & Diesel Engines | sub | 15 | 2,30,086 || deep |
 | 120 | even | `A-B-metals-mining--non-ferrous-metals--zinc` | Zinc | sub | 2 | 2,27,991 |  |
-| 121 | odd | `A-B-services--transport-services--airline` | Airline | sub | 4 | 2,14,715 |  |
+| 121 | odd | `A-B-services--transport-services--airline` | Airline | sub | 4 | 2,14,715 || deep |
 | 122 | even | `A-I-financial-services--financial-technology` | Financial Technology (Fintech) | industry | 15 | 2,11,971 |  |
-| 123 | odd | `A-B-textiles--textiles-apparels--other-textile-products` | Other Textile Products | sub | 283 | 2,11,604 |  |
+| 123 | odd | `A-B-textiles--textiles-apparels--other-textile-products` | Other Textile Products | sub | 283 | 2,11,604 || deep |
 | 124 | even | `A-B-financial-services--financial-technology--financial-technology` | Financial Technology (Fintech) | sub | 14 | 2,08,422 |  |
 | 125 | odd | `A-B-financial-services--finance--housing-finance-company` | Housing Finance Company | sub | 20 | 2,04,771 |  |
 | 126 | even | `A-B-capital-goods--industrial-products--cables-electricals` | Cables - Electricals | sub | 26 | 2,04,319 |  |
@@ -231,3 +231,73 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 225 | odd | `A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry` | Meat Products including Poultry | sub | 6 | 5,462 |  |
 | 226 | even | `A-I-media-entertainment-publication--printing-publication` | Printing & Publication | industry | 11 | 4,759 |  |
 | 227 | odd | `A-B-media-entertainment-publication--printing-publication--printing-publication` | Printing & Publication | sub | 9 | 1,185 |  |
+
+## A3-extra: the NSE groups with no Full report yet (task #862, 20 Dec 2026)
+
+Why: the 227 above are the family-A Learn docs that have a Full report. FinLit's Learn tree holds 63 more NSE groups (61 basic industries
+and 2 industries) with a Quick view only, so no deep report was ever planned for them; the public comparison of 20 Dec 2026 showed reports on 37 of
+them elsewhere (Coal, Packaging, Railway Wagons, Waste Management, Power Trading, Pharmacy Retail and others). They are ranked here the same way (the
+companies `learn/groups.py` places in each, market values from /api/screener/universe of 2026-12-20, made by `backend/scripts/deep_report_rank.py`
+with `rank(..., extra=True)`), as ranks 228 and up. Queue `auto`: the pipeline's (A3-auto, `docs/finlit-ai/A3-AUTO.md`), never an A3 session's. A
+deep report for one of them also gives the doc its Full report.
+
+| Rank | Queue | Doc | Name | Level | Companies | Value (₹ Cr) | Status |
+|---|---|---|---|---|---|---|---|
+| 228 | auto | `A-B-capital-goods--industrial-manufacturing--industrial-products` | Industrial Products | sub | 193 | 5,23,903 |  |
+| 229 | auto | `A-B-oil-gas-consumable-fuels--consumable-fuels--coal` | Coal | sub | 4 | 2,55,591 |  |
+| 230 | auto | `A-B-capital-goods--industrial-products--packaging` | Packaging | sub | 102 | 52,346 |  |
+| 231 | auto | `A-B-capital-goods--industrial-products--aluminium-copper-zinc-products` | Aluminium, Copper & Zinc Products | sub | 25 | 25,208 |  |
+| 232 | auto | `A-B-utilities--other-utilities--water-supply-management` | Water Supply & Management | sub | 9 | 22,128 |  |
+| 233 | auto | `A-B-metals-mining--metals-minerals-trading--trading-metals` | Trading - Metals | sub | 10 | 21,455 |  |
+| 234 | auto | `A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments` | Dyes And Pigments | sub | 18 | 20,296 |  |
+| 235 | auto | `A-B-capital-goods--industrial-manufacturing--railway-wagons` | Railway Wagons | sub | 3 | 18,792 |  |
+| 236 | auto | `A-B-consumer-services--retailing--pharmacy-retail` | Pharmacy Retail | sub | 3 | 15,258 |  |
+| 237 | auto | `A-B-services--transport-services--transport-related-services` | Transport Related Services | sub | 3 | 12,086 |  |
+| 238 | auto | `A-B-consumer-services--other-consumer-services--education` | Education | sub | 31 | 11,941 |  |
+| 239 | auto | `A-B-utilities--other-utilities--waste-management` | Waste Management | sub | 16 | 11,292 |  |
+| 240 | auto | `A-B-services--engineering-services--dredging` | Dredging | sub | 2 | 11,124 |  |
+| 241 | auto | `A-I-services--engineering-services` | Engineering Services | industry | 2 | 11,124 |  |
+| 242 | auto | `A-B-fast-moving-consumer-goods--household-products--household-products` | Household Products | sub | 10 | 10,875 |  |
+| 243 | auto | `A-B-metals-mining--non-ferrous-metals--precious-metals` | Precious Metals | sub | 3 | 10,598 |  |
+| 244 | auto | `A-B-capital-goods--industrial-products--rubber` | Rubber | sub | 15 | 9,641 |  |
+| 245 | auto | `A-B-financial-services--capital-markets--ratings` | Ratings | sub | 2 | 9,310 |  |
+| 246 | auto | `A-B-capital-goods--industrial-products--glass-industrial` | Glass - Industrial | sub | 6 | 7,906 |  |
+| 247 | auto | `A-B-textiles--textiles-apparels--trading-textile-products` | Trading - Textile Products | sub | 10 | 7,343 |  |
+| 248 | auto | `A-B-consumer-services--other-consumer-services--other-consumer-services` | Other Consumer Services | sub | 12 | 6,795 |  |
+| 249 | auto | `A-B-consumer-durables--consumer-durables--leather-and-leather-products` | Leather And Leather Products | sub | 11 | 6,746 |  |
+| 250 | auto | `A-B-oil-gas-consumable-fuels--oil--oil-equipment-services` | Oil Equipment & Services | sub | 8 | 6,242 |  |
+| 251 | auto | `A-B-metals-mining--ferrous-metals--pig-iron` | Pig Iron | sub | 1 | 6,132 |  |
+| 252 | auto | `A-B-media-entertainment-publication--media--print-media` | Print Media | sub | 7 | 5,946 |  |
+| 253 | auto | `A-B-services--commercial-services-supplies--consulting-services` | Consulting Services | sub | 35 | 5,400 |  |
+| 254 | auto | `A-B-media-entertainment-publication--media--advertising-media-agencies` | Advertising & Media Agencies | sub | 28 | 4,638 |  |
+| 255 | auto | `A-B-power--power--power-trading` | Power Trading | sub | 1 | 3,964 |  |
+| 256 | auto | `A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling` | Offshore Support Solution Drilling | sub | 5 | 3,934 |  |
+| 257 | auto | `A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity` | Road Assets–Toll, Annuity, Hybrid- Annuity | sub | 7 | 3,093 |  |
+| 258 | auto | `A-B-chemicals--chemicals-petrochemicals--trading-chemicals` | Trading - Chemicals | sub | 14 | 3,088 |  |
+| 259 | auto | `A-B-automobile-and-auto-components--automobiles--auto-dealer` | Auto Dealer | sub | 7 | 3,071 |  |
+| 260 | auto | `A-B-financial-services--capital-markets--other-capital-market-related-services` | Other Capital Market related Services | sub | 5 | 2,700 |  |
+| 261 | auto | `A-B-fast-moving-consumer-goods--food-products--seafood` | Seafood | sub | 10 | 2,694 |  |
+| 262 | auto | `A-B-consumer-durables--consumer-durables--diversified-consumer-products` | Diversified consumer products | sub | 3 | 2,293 |  |
+| 263 | auto | `A-B-financial-services--insurance--insurance-distributors` | Insurance Distributors | sub | 1 | 1,834 |  |
+| 264 | auto | `A-B-forest-materials--paper-forest-jute-products--jute-jute-products` | Jute & Jute Products | sub | 5 | 1,686 |  |
+| 265 | auto | `A-B-services--transport-services--road-transport` | Road Transport | sub | 12 | 1,649 |  |
+| 266 | auto | `A-B-consumer-durables--consumer-durables--glass-consumer` | Glass - Consumer | sub | 1 | 1,643 |  |
+| 267 | auto | `A-B-automobile-and-auto-components--auto-components--trading-auto-components` | Trading - Auto Components | sub | 2 | 1,554 |  |
+| 268 | auto | `A-B-media-entertainment-publication--media--web-based-media-and-service` | Web based media and service | sub | 4 | 1,339 |  |
+| 269 | auto | `A-B-utilities--other-utilities--multi-utilities` | Multi Utilities | sub | 1 | 1,318 |  |
+| 270 | auto | `A-B-media-entertainment-publication--media--electronic-media` | Electronic Media | sub | 4 | 982 |  |
+| 271 | auto | `A-B-realty--realty--real-estate-related-services` | Real Estate related services | sub | 9 | 864 |  |
+| 272 | auto | `A-B-consumer-services--retailing--distributors` | Distributors | sub | 7 | 723 |  |
+| 273 | auto | `A-B-consumer-services--leisure-services--wellness` | Wellness | sub | 3 | 656 |  |
+| 274 | auto | `A-B-consumer-durables--consumer-durables--leisure-products` | Leisure Products | sub | 6 | 489 |  |
+| 275 | auto | `A-B-capital-goods--agricultural-commercial-construction-vehicles--dealers-commercial-vehicles-tractors-construction-vehicles` | Dealers– Commercial Vehicles, Tractors, Construction Vehicles | sub | 3 | 441 |  |
+| 276 | auto | `A-B-chemicals--chemicals-petrochemicals--printing-inks` | Printing Inks | sub | 1 | 429 |  |
+| 277 | auto | `A-B-services--commercial-services-supplies--data-processing-services` | Data Processing Services | sub | 2 | 260 |  |
+| 278 | auto | `A-B-forest-materials--paper-forest-jute-products--forest-products` | Forest Products | sub | 3 | 238 |  |
+| 279 | auto | `A-B-oil-gas-consumable-fuels--consumable-fuels--trading-coal` | Trading - Coal | sub | 3 | 77 |  |
+| 280 | auto | `A-B-utilities--other-utilities--other-utilities` | Other Utilities | sub | 2 | 60 |  |
+| 281 | auto | `A-B-consumer-durables--consumer-durables--cycles` | Cycles | sub | 1 | 56 |  |
+| 282 | auto | `A-B-consumer-services--other-consumer-services--food-storage-facilities` | Food Storage Facilities | sub | 1 | 9 |  |
+
+Not ranked, no listed company in FinLit's classification table on 2026-12-20 (a deep report needs its companies' figures; ranked when one lists):
+`A-B-financial-services--finance--securitisation` (Securitisation); `A-B-financial-services--insurance--other-insurance-companies` (Other Insurance Companies); `A-B-realty--realty--real-estate-investment-trusts` (Real Estate Investment Trusts (REITs)); `A-B-services--public-services--development-authority` (Development Authority); `A-B-services--public-services--urban-local-bodies` (Urban Local Bodies); `A-B-services--transport-services--railways` (Railways); `A-B-utilities--other-utilities--emergency-services` (Emergency Services); `A-I-services--public-services` (Public Services).

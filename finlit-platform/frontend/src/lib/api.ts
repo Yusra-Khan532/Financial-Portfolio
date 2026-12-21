@@ -20,7 +20,7 @@ export type Quote = {
   upperCircuit?: number | null; lowerCircuit?: number | null;   // the day's price band, only in a quote from Dhan (worker.refresh_quotes)
 };
 export type Note = { key: string; title: string; text: string; value: number | null };
-export type KeyMetric = { key: string; value: number; unit: string | null; label: string; period: string };
+export type KeyMetric = { key: string; value: number; unit: string | null; label: string; period: string; basis?: string };   // basis: task #874, the P/E's basis in words
 export type Return = { period: string; price: number | null; dividend: number | null; total: number | null; annualised: number | null; withheld?: string };   // withheld: why the figure is not shown (it failed a data check)
 export type QualityIssue = { key: string; severity: "critical" | "warning"; message: string; value?: number };
 export type DataQuality = {
@@ -40,7 +40,7 @@ export type Summary = {
   thesis?: string | null; strengths: Note[]; watchouts: Note[]; keyMetrics: KeyMetric[]; returns: Return[]; dataQuality: DataQuality;
 };
 export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table } };
-export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null };
+export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null; note?: string; basis?: string };
 export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: (string | { k: string; t: string })[] };   // task #509: a line may lead with a bold label (k)
 export type PillarInput = { key: string; label: string; value: number | null; score: number | null; thresholds: number[]; lowerIsBetter: boolean };
 export type Ratios = {
