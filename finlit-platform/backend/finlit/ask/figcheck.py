@@ -20,7 +20,9 @@ Pure functions, no model and no reading: a few milliseconds and well under 1 MB 
 from __future__ import annotations
 
 import bisect
+import hashlib
 import json
+from urllib.parse import quote
 import logging
 import math
 import re
@@ -156,10 +158,54 @@ def scale_key(unit: str, money: bool) -> str:
     return key or ("money" if money else "")
 
 
+DOC_READS = ("search_documents", "read_company_document", "search_company_filings")
+
+
+def doc_pages(res: Any) -> List[Dict[str, Any]]:
+    """Task #840 (plan D7): the filing pages inside a document read's result, each {link, page, document, filed, text}, so a figure is traced to
+    its page and not only to the read. Any dict with a page number and its text counts; its link, document and date come from it or from the
+    nearest dict above it that has them. Pure: tested."""
+    try:
+        data = json.loads(res) if isinstance(res, str) else res
+    except (TypeError, ValueError):
+        return []
+    out: List[Dict[str, Any]] = []
+
+    def walk(x: Any, ctx: Dict[str, Any]) -> None:
+        if isinstance(x, dict):
+            here = {**ctx, **{k: x[k] for k in ("link", "document", "filed") if isinstance(x.get(k), str)}}
+            if isinstance(x.get("page"), int) and isinstance(x.get("text"), str) and here.get("link"):
+                out.append({"link": here["link"], "page": x["page"], "document": here.get("document") or "",
+                            "filed": here.get("filed") or "", "text": x["text"]})
+                return
+            for v in x.values():
+                walk(v, here)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, ctx)
+    walk(data, {})
+    return out
+
+
+def filing_id(link: str) -> str:
+    """The short id of a kept filing (the first 16 hex of its link's md5), as GET /api/filings/page and the /filing page read it. Pure: tested."""
+    return hashlib.md5((link or "").encode("utf-8")).hexdigest()[:16]  # nosec B324 - an id, not a secret
+
+
 class Sources:
-    """The numbers an answer read, with the read each came from, sorted once per scale for quick look-ups."""
+    """The numbers an answer read, with the read each came from, sorted once per scale for quick look-ups. A filing read is split into one read per
+    page (task #840, plan D7), so a figure found in it carries its document, date and page."""
 
     def __init__(self, reads: Sequence[Tuple[str, Dict[str, Any], Any]]):
+        expanded: List[Tuple[str, Dict[str, Any], Any]] = []
+        for name, args, res in reads:
+            pages = doc_pages(res) if name in DOC_READS else []
+            if pages:
+                expanded += [(name, {**(args or {}), "_link": p["link"], "_page": p["page"], "_doc": p["document"], "_filed": p["filed"]}, p["text"])
+                             for p in pages]
+            else:
+                expanded.append((name, args, res))
+        reads = expanded
         self.reads: List[Tuple[str, Dict[str, Any]]] = []
         vals: List[Tuple[float, int]] = []
         seen = 0
@@ -224,10 +270,16 @@ def check(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]], link_of=N
             found += 1
             name, args = src.reads[who]
             page = None
-            try:
-                page = link_of(name, args) if link_of else None
-            except Exception:
-                page = None
+            if args.get("_link"):            # task #840 (D7): the filing page itself, the figure to highlight in the address
+                from ..report_format import date_in
+                day = date_in(str(args.get("_filed") or "")[:10]) if args.get("_filed") else ""
+                label = ", ".join(x for x in (str(args.get("_doc") or "Filing"), day) if x) + f", p.{args['_page']}"
+                page = {"label": label[:80], "to": f"/filing/{filing_id(args['_link'])}/{int(args['_page'])}?f={quote(f['text'][:40], safe='')}"[:199]}
+            else:
+                try:
+                    page = link_of(name, args) if link_of else None
+                except Exception:
+                    page = None
             it["source"] = page or {"label": source_label(name, args)}
         elif not f["lead"] and not f["table"]:
             missing_lines.append(f["line"])

@@ -143,7 +143,7 @@ def test_the_drill_samples_rotate_through_the_bank_and_name_each_rung():
     assert drill.rung_of({"text": "x", "done": {"engine": "refusal"}}) == "refusal"
     assert drill.rung_of({"text": "", "done": {"fallback": "data"}}) == "none" and drill.rung_of({"text": "x", "done": None}) == "none"
     s = drill.summarise(["data", "data", "have", "guard", "none"], 61.0, 210.0, "2026-12-18")
-    assert s == {"day": "2026-12-18", "asked": 5, "useful": 3, "usefulPct": 60.0, "answered": 4, "byRung": {"data": 2, "have": 1, "guard": 1, "none": 1},
+    assert s == {"day": "2026-12-18", "asked": 5, "useful": 3, "usefulPct": 60.0, "answered": 4, "byRung": {"data": 2, "have": 1, "guard": 1, "none": 1}, "workingNotes": 0,
                  "seconds": 61.0, "peakMb": 210.0}
 
 

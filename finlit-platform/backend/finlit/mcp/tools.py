@@ -188,6 +188,9 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
     missing = [name for code, name in (("pl", "profit and loss"), ("bs", "balance sheet"), ("cf", "cash flow")) if not block.get(code)]
     if missing:
         notes.append(f"Not available for the {period} view: {', '.join(missing)}.")
+    eps_extra = eps_reported_view(f, n) if period != "quarterly" else {}
+    if eps_extra:
+        notes += eps_notes(eps_extra)
     last = ((out.get("profitAndLoss") or {}).get("periodEnds") or [None])[-1]
     basis = (f.get("meta") or {}).get("statement")
     routes = [f"/api/stocks/{sym}/financials"]
@@ -210,9 +213,51 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
         else:
             notes.append(f"These figures are {basis}; the {other} statements are not stored in FinLit.")
     return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": basis,
-                "perShareBasis": "adjusted for every later split, bonus and rights issue", **out,
+                "perShareBasis": "adjusted for every later split, bonus and rights issue", **out, **eps_extra,
                 **({"otherBasis": other_basis} if other_basis else {})},
                as_of=last, routes=routes, notes=notes)
+
+
+# Task #896 (seen 20 Dec 2026, M5 Q5): beside the provider's eps row, the EPS each company reported in its own results filing or annual report
+# (finlit/repeps), with the bonus and split adjustment named, and the provider's basis where FinLit can show it. Runtime result data and notes only:
+# the tool's description and schema are unchanged (their hashes are pinned in tests/test_ask_sectors.py and test_world_ai_649.py).
+def eps_reported_view(f: Dict[str, Any], n: int) -> Dict[str, Any]:
+    rep, basis = f.get("epsReported"), f.get("epsBasis")
+    if not isinstance(rep, dict) and not isinstance(basis, dict):
+        return {}
+    out: Dict[str, Any] = {}
+    if isinstance(rep, dict):
+        years = [{k: y.get(k) for k in ("fiscalYear", "basis", "epsBasic", "epsDiluted", "adjusted", "provider", "source")}
+                 for y in (rep.get("years") or []) if isinstance(y, dict)][-n:]
+        out["epsReported"] = {"years": years, "missing": (rep.get("missing") or [])[-n:]}
+        if rep.get("error"):
+            out["epsReported"]["error"] = rep["error"]
+    if isinstance(basis, dict):
+        out["epsBasis"] = {k: basis.get(k) for k in ("provider", "providerKind", "reported") if basis.get(k)}
+    return out
+
+
+def eps_notes(extra: Dict[str, Any]) -> List[str]:
+    rep = extra.get("epsReported") or {}
+    prov = (extra.get("epsBasis") or {}).get("provider")
+    years = rep.get("years") or []
+    notes: List[str] = []
+    if years:
+        shown = ", ".join(f"{y['fiscalYear']} Rs {y['epsBasic']:g} as reported ({y['basis']}"
+                          + (f"; Rs {y['adjusted']['epsBasic']:g} after {' and '.join(y['adjusted']['actions'])}" if (y.get("adjusted") or {}).get("status") == "adjusted" else "")
+                          + ")" for y in years[-3:] if isinstance(y.get("epsBasic"), (int, float)))
+        notes.append("For EPS history and growth, use epsReported first: the EPS the company reported in its own results filing or annual report "
+                     "(document, page and basis given), and its 'adjusted' figure, already divided by each bonus and split dated after that filing "
+                     f"(never adjust it again). Name the basis of every EPS figure you give. Latest: {shown}.")
+        notes.append("Work a growth rate from the adjusted reported figures of both years when both are in epsReported; otherwise from the eps row "
+                     "of both years, saying it is the provider's figure. Never mix the two in one growth rate.")
+    else:
+        why = "; ".join(f"{m['fiscalYear']}: {m['reason']}" for m in (rep.get("missing") or [])[-2:] if isinstance(m, dict))
+        notes.append("No EPS reported in the company's own filings is held for these years" + (f" ({why})" if why else "") +
+                     "; the eps row is the provider's figure: say so when giving it.")
+    if prov:
+        notes.append(f"Basis of the eps row: {prov}")
+    return notes
 
 
 async def get_ratios(gw: Gateway, a: Dict[str, Any]) -> Out:

@@ -48,20 +48,36 @@ def test_market_cap_falls_back_to_the_profile_everywhere(reliance_bundle):
     assert screener_compute.compute(s)["market_cap"] == cap
 
 
-def test_finedge_pe_and_pb_are_shown_as_sent(reliance_bundle):
+def test_finedge_pb_is_shown_as_sent_and_the_pe_is_finlits_own_with_its_basis(reliance_bundle):
+    """Task #874 (the owner's run of 20 Dec 2026: HDFC Bank's 16.85x matched neither filed basis): the P/E is FinLit's own wherever four quarters
+    of results are held, market value over their net profit attributable to shareholders, the basis of the deep reports and the screener, and
+    it says so beside it; P/B, P/S and P/FCF stay FinEdge's figures as sent."""
     b = _bundle(reliance_bundle)
     row = _set_latest_price_ratios(b, pe=34.72, pb=9.49, ps=3.1, pfcf=21.5)
     s = build(b)
-    for key, sent in (("pe", 34.72), ("pb", 9.49)):
-        m = _metric(s, key)
-        assert m["value"] == sent and m["period"].startswith("As of ")   # not re-priced at the live quote
-        assert s["ratios"]["latest"][key]["rule"] == "finedge" and "note" not in s["ratios"]["latest"][key]
+    m = _metric(s, "pb")
+    assert m["value"] == 9.49 and m["period"].startswith("As of ")   # not re-priced at the live quote
+    assert s["ratios"]["latest"]["pb"]["rule"] == "finedge" and "note" not in s["ratios"]["latest"]["pb"]
     assert s["ratios"]["latest"]["ps"]["value"] == 3.1 and s["ratios"]["latest"]["pfcf"]["value"] == 21.5
     assert row["quote_date"]
-    # the screener shows the same number, even after the price has moved since the report was built
+    cap = _metric(s, "market_cap")["value"]
+    profit_ttm = sum(s["financials"]["quarterly"]["pl"]["rows"]["net_profit"][-4:])
+    pe, mpe = s["ratios"]["latest"]["pe"], _metric(s, "pe")
+    assert pe["rule"] == "override" and pe["period"] == "TTM" and abs(pe["value"] - cap / profit_ttm) < 0.01 and pe["value"] != 34.72
+    assert "FinLit's P/E" in pe["note"] and "attributable to shareholders" in pe["note"]
+    word = "Consolidated" if s["summary"]["meta"]["statement"] == "consolidated" else "Standalone"
+    assert mpe["value"] == pe["value"] and mpe["basis"] == pe["basis"] == f"{word}, last 4 quarters, attributable profit"
+    assert "basis" not in _metric(s, "pb")                              # only the P/E carries a basis label
+    # the screener shows FinEdge's P/B as sent, and FinLit's P/E moved with the price, as every FinLit ratio is
     s["summary"]["quote"]["refPrice"] = s["summary"]["quote"]["price"] * 1.1
     m = screener_compute.compute(s)
-    assert m["pe"] == 34.72 and m["pb"] == 9.49
+    assert m["pb"] == 9.49 and abs(m["pe"] - round(pe["value"] / 1.1, 2)) < 0.02
+
+
+def test_the_basis_names_the_statement_the_report_is_built_on(reliance_bundle):
+    for statement, word in (("consolidated", "Consolidated"), ("standalone", "Standalone")):
+        s = build(_bundle(reliance_bundle, statement=statement))
+        assert s["summary"]["meta"]["statement"] == statement and _metric(s, "pe")["basis"] == f"{word}, last 4 quarters, attributable profit"
 
 
 def test_pe_and_pb_fall_back_to_ours_with_a_note_when_finedge_sends_none(reliance_bundle):
@@ -71,7 +87,7 @@ def test_pe_and_pb_fall_back_to_ours_with_a_note_when_finedge_sends_none(relianc
     cap = _metric(s, "market_cap")["value"]
     pe, pb = s["ratios"]["latest"]["pe"], s["ratios"]["latest"]["pb"]
     assert pe["rule"] == pb["rule"] == "fallback"
-    assert "FinEdge sent no P/E" in pe["note"] and "FinEdge sent no P/B" in pb["note"]
+    assert "FinLit's P/E" in pe["note"] and "FinEdge sent no P/B" in pb["note"]     # task #874: FinLit's P/E is the rule, not a stand-in
     fin = s["financials"]
     profit_ttm = sum(fin["quarterly"]["pl"]["rows"]["net_profit"][-4:])
     equity = fin["yearly"]["bs"]["rows"]["total_equity"][-1]
@@ -88,7 +104,19 @@ def test_a_loss_gives_no_pe_and_says_why(reliance_bundle):
         row.pop("profitOrLossAttributableToOwners", None)
     s = build(b)
     assert "pe" not in s["ratios"]["latest"]
-    assert "FinEdge sent no P/E" in s["ratios"]["blanks"]["pe"]
+    assert "No P/E: the last four quarters' net profit attributable to shareholders is a loss" in s["ratios"]["blanks"]["pe"]
+
+
+def test_a_loss_drops_finedges_pe_of_another_date(reliance_bundle):
+    """Task #874: FinEdge's P/E is never kept beside a four-quarter loss in FinLit's own results."""
+    b = _bundle(reliance_bundle)
+    _set_latest_price_ratios(b, pe=34.72)
+    for row in b["pl_quarterly"]["financials"]:
+        row["profitLossForPeriod"] = -abs(row.get("profitLossForPeriod") or 1e9)
+        row.pop("profitOrLossAttributableToOwners", None)
+    s = build(b)
+    assert "pe" not in s["ratios"]["latest"] and _metric(s, "pe") is None
+    assert "is a loss" in s["ratios"]["blanks"]["pe"]
 
 
 def test_derived_overrides_that_remain_are_labelled(reliance_sections):
