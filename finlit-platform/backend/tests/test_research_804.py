@@ -56,7 +56,7 @@ async def test_a_company_report_is_built_from_finlits_data_audited_kept_and_serv
     r = await m.post("/api/research", json={"kind": "company", "symbols": ["RELIANCE"]})
     assert r.status_code == 200, r.text
     rep = r.json()
-    assert rep["again"] is False and rep["kind"] == "company" and "## Overview" in rep["text"] and "(RELIANCE)" in rep["text"]
+    assert rep["again"] is False and rep["kind"] == "company" and rep["text"].startswith("1. Overview\n") and "## " not in rep["text"] and "(RELIANCE)" in rep["text"]
     assert rep["audit"]["figures"] >= 1 and rep["audit"]["found"] == rep["audit"]["figures"] and rep["audit"]["advice"] == 0
     assert "get_company_card" in rep["sources"] and rep["builtWith"] == "FinLit's data, no outside model" and client.calls == []
     assert "not investment advice" in rep["disclaimer"]
@@ -74,7 +74,7 @@ async def test_a_comparison_and_an_industry_report(app):
     m = await signed_in(app, "r804c@example.com", plan="gold")
     rep = (await m.post("/api/research", json={"kind": "compare", "symbols": ["RELIANCE", "TCS"]})).json()
     # the fixtures hold RELIANCE only: TCS is said to be not available, never filled in
-    assert "## Key figures side by side" in rep["text"] and "| Measure | RELIANCE |" in rep["text"]
+    assert rep["text"].startswith("1. Key figures side by side\n") and "| Measure | RELIANCE |" in rep["text"]
     assert "- TCS: the company page: FinLit could not read it just now" in rep["text"] and rep["missing"]
     assert rep["audit"]["found"] == rep["audit"]["figures"]
     ind = await m.post("/api/research", json={"kind": "industry", "industry": "banks"})
@@ -119,3 +119,39 @@ def test_the_line_marks_come_off_as_the_old_pattern_took_them():
         assert figcheck._after_mark(ln) == old.sub("", ln, count=1), ln
     for ln in ["|---|---|", "| :--- | ---: |", "---", "  |  --", ":--", "| a | b |", "|-", "- item", "  "]:
         assert bool(figcheck.TABLE_RULE.match(ln)) == bool(_re.match(r"^\s*\|?\s*:?-{2,}", ln)), ln
+
+
+# ---------------------------------------------------------------- the owner's signed-in check of 21 Dec 2026: what a member reads
+def test_figures_read_in_the_indian_way_with_their_units():
+    assert R.fmt(192113.4) == "1,92,113" and R.fmt(918994) == "9,18,994" and R.fmt(12345678) == "1,23,45,678" and R.fmt(999.5) == "999.5"
+    assert R.fmt(-150000) == "-1,50,000" and R.fmt(1000) == "1,000" and R.fmt(None) == "–"
+    v = {"value": 192113, "unit": "cr", "period": "FY26", "source": "statements"}
+    assert R.shown(v) == "₹1,92,113 Cr (FY26) [FinLit, the yearly statements]"
+    assert R.shown({"value": 38.2, "unit": "%", "period": "Q2 FY27", "source": "filing",
+                    "document": {"kind": "Investor presentation", "filed": "2026-10-20", "page": 12}}) == "38.2% (Q2 FY27) [Investor presentation, 2026-10-20, p.12]"
+    assert "| Market cap | ₹9,18,994 Cr (Today) |" in R.compare_table([{"symbol": "TCS", "keyMetrics": [{"key": "mcap", "label": "Market cap", "value": 918994, "unit": "Cr", "period": "Today"}]}])
+
+
+def test_sections_are_numbered_headings_and_no_raw_markdown_is_left():
+    text = R.assemble([("Overview", ["- Price ₹1,200"]), ("Empty", []), ("What the newest filings say", R.article_lines([
+        {"document": "Call transcript", "filed": "2026-11-21", "sections": {"Demand": [{"point": "Volumes rose 8%.", "page": 4}]}}]))])
+    assert text.startswith("1. Overview\n") and "\n\n2. What the newest filings say\n" in text and "Empty" not in text
+    assert "##" not in text and "*Call" not in text and "From the Call transcript, filed 2026-11-21:" in text
+
+
+def test_learn_questions_keep_their_question_and_the_intro_is_left_out():
+    pieces = [{"heading": "Questions people ask", "section": "Questions people ask", "text": "Short answers to what investors ask most about the Nifty Bank. 14, a fixed number since 2016.", "cite": "/learn/indices/nifty-bank"},
+              {"heading": "How many banks are in the Nifty Bank?", "section": "Questions people ask", "text": "14, a fixed number since 2016.", "cite": "/learn/indices/nifty-bank"},
+              {"heading": "Market size", "section": "Market size", "text": "Deposits grew 11% in FY26 &amp; loans 12%.", "cite": "/learn/sectors/banks"}]
+    kept = R.learn_pieces(pieces)
+    assert len(kept) == 2 and kept[0]["heading"].startswith("How many banks")
+    lines = R.learn_lines(kept)
+    assert lines[0] == "- **How many banks are in the Nifty Bank?:** 14, a fixed number since 2016. [FinLit Learn, /learn/indices/nifty-bank]"
+    assert lines[1].startswith("- **Market size:** Deposits grew 11% in FY26 & loans 12%.")
+
+
+def test_an_industry_with_no_measures_says_so_plainly():
+    assert R.industry_table({"measures": []}) == []
+    t = R.industry_table({"measures": [{"label": "CASA ratio", "companies": [{"symbol": "HDFCBANK", "latest": {"value": 38.2, "unit": "%", "period": "Q2 FY27", "source": "filing",
+                                                                                             "document": {"kind": "Investor presentation", "filed": "2026-10-20", "page": 12}}}]}]})
+    assert t[1:] == ["| Company | CASA ratio |", "|---|---|", "| HDFCBANK | 38.2% (Q2 FY27) [Investor presentation, 2026-10-20, p.12] |"]

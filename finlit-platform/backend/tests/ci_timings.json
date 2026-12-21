@@ -352,7 +352,6 @@
 "tests/test_mailpolicy.py": 7.2,
 "tests/test_markdown_copies_678.py": 0.1,
 "tests/test_mcp.py": 71.9,
-"tests/test_mcp_crawler_page_665.py": 0.0,
 "tests/test_mcp_describe_719.py": 0.0,
 "tests/test_mcp_page.py": 0.0,
 "tests/test_mcp_registry_678.py": 0.0,

@@ -618,6 +618,8 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
             for m in re.finditer(r'<span class="lv" data-lv="([^"]+)">([^<]*)</span>', h):
                 if m.group(1) != "d" and not m.group(1).startswith("w:"):
                     marks.setdefault(m.group(1), set()).add(m.group(2).strip())
+    # task #834: a warning until every deep report (both A3 queues) passes, then an error
+    warns += ["warn: " + w for w in bare_counts(doc, facts)]
     for k, texts in marks.items():
         if len(texts) > 1:
             errs.append(f"one figure written two ways: {k} reads {sorted(texts)}")
@@ -656,6 +658,32 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
                 errs.append(f"meth: a source with no date: {text_of(li)[:140]}")
     return errs, warns
 
+
+_COUNT_OFFICIAL = re.compile(r'\b(?:RBI|IRDAI|NHB|TRAI|SEBI|DGCA|AMFI|PFRDA)\b[^.;]{0,60}\bcount|\bcount(?:s|ed)?\b[^.;]{0,30}\b(?:RBI|IRDAI|NHB|TRAI|SEBI|DGCA|AMFI|PFRDA)\b', re.I)   # a regulator's own count (the RBI's 12 public sector banks) is not FinLit's
+_COUNT_DATED = re.compile(r"\b(?:data|prices|figures) of\b|\bon \d{1,2} " + MONTH + r"\b|\b\d{1,2} " + MONTH + r" \d{4}\b", re.I)
+
+
+def bare_counts(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """Task #834 (data-even and A3-odd, 21 Dec 2026): the group's own count of listed companies (the fact file's aggregate.companies, followed
+    by "companies", "listed companies" or the group's noun: banks, lenders, makers, insurers, exchanges, as #869's frozen_twins counts) moves when a listing stops trading, so it is either the live mark a:companies:0 or dated in its sentence
+    ("in FinLit's data of <date>", "(prices of <date>)", "on <date>"). Counts of a part of the group, and counts in tables, are not this check's."""
+    n = ((facts or {}).get("aggregate") or {}).get("companies")
+    if not n:
+        return []
+    num = re.escape(f"{int(n):,}") + "|" + re.escape(str(int(n)))
+    pat = re.compile(r"(?<![\d,.₹])(?:" + num + r")(?![\d,.])(?!\s+of\b)\s+(?:listed\s+)?(?:[a-z&-]+\s+){0,3}?(?:compan(?:y|ies)|banks?|lenders?|makers?|insurers?|exchanges?)\b(?!\s+(?:worth|with|that|whose|in\s+the\s+quarter))", re.I)
+    out = []
+    for s in doc["sections"]:
+        for part in ("lead", "body_html"):
+            h = re.sub(r"<table[\s\S]*?</table>", " ", s.get(part) or "")
+            h = re.sub(r'<span class="lv" data-lv="(?!d")[^"]+">[^<]*</span>', "LIVE", h)   # any live figure is live (a live date keeps its text)
+            t = text_of(h)
+            for sent in re.split(r"(?<=[.;!?])\s", t):
+                for m in pat.finditer(sent):
+                    if not _COUNT_DATED.search(sent) and not _COUNT_OFFICIAL.search(sent):
+                        out.append(f"{s['key']} {part}: the group's count {m.group(0)!r} is neither live (a:companies:0) nor dated in its sentence "
+                                   f"(task #834): {sent[:140]}")
+    return out
 
 def _total_rows(tbl: List[List[str]]) -> List[str]:
     """A table whose last row is its Total: each plain additive column (counts, ₹ values, shares) adds up to it, within rounding."""
