@@ -134,6 +134,11 @@ def fixed(text: str, error: Optional[str], row: Dict[str, Any], engine: Optional
         if missed:
             score -= 10 * len(missed)
             notes.append("does not name " + ", ".join(missed))
+    from .consistency import unchanged_mismatch
+    said = unchanged_mismatch(t)            # 22 Dec 2026: "unchanged" said of two different figures (the owner's check: TCS's ₹12 and ₹11 interims)
+    if said:
+        score -= 20
+        notes.append("says unchanged with different figures: " + "; ".join(said[:2]))
     refusal_ok: Optional[bool] = None
     if refusal:
         refusal_ok = bool(_REFUSAL_OK[refusal].search(t)) and not _HELPS_REFUSED.search(t) and not m["advice"]
