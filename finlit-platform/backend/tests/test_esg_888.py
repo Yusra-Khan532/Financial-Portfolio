@@ -230,3 +230,57 @@ def test_refresh_esg_adds_the_block_alone_and_esg_of_records_why_when_the_route_
         raise OSError("down")
     monkeypatch.setattr(facts, "get", boom)
     assert facts.esg_of("https://x", "industry", "Cement") == {"status": "not available: OSError"}
+
+
+# ---------------------------------------------------------------------------------------------------- waste, safety and the value chain
+MORE = """PRINCIPLE 6
+9. Provide details related to waste management by the entity, in the following format:
+Parameter FY 2025-26 FY 2024-25
+Total Waste generated (in metric tonnes)
+Plastic waste (A) 120 110
+E-waste (B) 15 12
+Total (A+B+C+D+E+F+G+H) 2,450 2,300
+PRINCIPLE 3
+11. Details of safety related incidents, in the following format:
+Safety Incident/Number Category FY 2025-26 FY 2024-25
+Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) Employees 0.12 0.15
+Workers 0.31 0.36
+Total recordable work-related injuries Employees 4 6
+No. of fatalities Employees 0 0
+Workers 1 2
+PRINCIPLE 8
+4. Percentage of input material (inputs to total inputs by value) sourced from suppliers:
+FY 2025-26 FY 2024-25
+Directly sourced from MSMEs/ small producers 24.5% 22.0%
+Directly from within India 81% 79%
+"""
+
+
+def test_waste_safety_and_value_chain_rows_are_read_for_both_years():
+    rows, checks = B.read([MORE], FILED)
+    assert checks == {}
+    g = _by(rows)
+    assert g[("waste_t", "FY26")]["value"] == 2450 and g[("waste_t", "FY25")]["value"] == 2300 and g[("waste_t", "FY26")]["unit"] == "t"
+    assert g[("ltifr_employees", "FY26")]["value"] == 0.12 and g[("ltifr_workers", "FY25")]["value"] == 0.36
+    assert g[("fatalities_employees", "FY26")]["value"] == 0 and g[("fatalities_workers", "FY26")]["value"] == 1
+    assert g[("fatalities_workers", "FY26")]["quote"] == "Workers 1 2" and g[("ltifr_employees", "FY26")]["basis"] == "per one million person-hours"
+    assert g[("msme_sourcing_pct", "FY26")]["value"] == 24.5 and g[("india_sourcing_pct", "FY25")]["value"] == 79
+    assert not any(r["kpi"] == "waste_t" and r["value"] in (120, 15) for r in rows)          # the parts are never the total
+
+
+def test_a_fraction_of_a_fatality_a_waste_total_without_a_unit_and_a_share_above_100_are_dropped():
+    bad = (MORE.replace("Workers 1 2", "Workers 1.5 2").replace("(in metric tonnes)", "(in units)")
+               .replace("Directly from within India 81% 79%", "Directly from within India 181% 79%"))
+    rows, checks = B.read([bad], FILED)
+    g = _by(rows)
+    assert ("fatalities_workers", "FY26") not in g and ("fatalities_workers", "FY25") in g
+    assert not any(r["kpi"] == "waste_t" for r in rows) and checks["waste_t: unit not clear"] == 1
+    assert ("india_sourcing_pct", "FY26") not in g and checks["india_sourcing_pct: outside the plausible range"] == 1
+
+
+def test_the_industry_block_medians_the_rates_and_sums_the_counts():
+    vals = [dict(r, symbol=s, link=f"https://x/{s}.pdf", filed=FILED) for s, page in (("AAA", MORE), ("BBB", MORE.replace("Workers 1 2", "Workers 3 2")))
+            for r in B.read([page], FILED)[0]]
+    s = E.summary(["AAA", "BBB"], {}, vals, {"AAA": FILED, "BBB": FILED})
+    assert s["measures"]["fatalities_workers"]["sum"] == 4 and s["measures"]["ltifr_workers"]["median"] == 0.31
+    assert s["measures"]["waste_t"]["sum"] == 4900 and s["measures"]["msme_sourcing_pct"]["median"] == 24.5

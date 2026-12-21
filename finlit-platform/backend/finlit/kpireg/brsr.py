@@ -12,6 +12,9 @@ rows are fixed by the format:
   scope2_t           total Scope 2 emissions, tonnes of CO2 equivalent
   water_withdrawal_kl, water_consumption_kl   total water withdrawal and consumption, kilolitres
   employees          employees, permanent and other than permanent: the total (D+E) of the employees table, with the women's share
+  waste_t            total waste generated (the waste table's "Total (A+B+C+D+E+F+G+H)"), tonnes
+  ltifr_employees, ltifr_workers, fatalities_employees, fatalities_workers   the safety table's rows, each for employees and workers
+  msme_sourcing_pct, india_sourcing_pct   input material sourced directly from MSMEs / small producers, and from within India, % of purchases
 
 How a figure is kept (each step tested, tests/test_esg_888.py):
 - the two year columns are read from the table's head ("FY 2025-26 (Current Financial Year)", "FY 2024-25", "2025-26 2024-25", "FY26");
@@ -33,7 +36,7 @@ from typing import Any, Dict, List, Optional, Pattern, Sequence, Tuple
 from .bank_results import _FIGURE_TOKEN, header_dates, tokens
 
 READER = "brsr-1"
-PAGES = r"brsr|business\s+responsibility|scope\s*[12]|energy\s+consumption|water\s+withdrawal|principle\s+6|employees\s+and\s+workers"   # the pages worth reading
+PAGES = r"brsr|business\s+responsibility|scope\s*[12]|energy\s+consumption|water\s+withdrawal|principle\s+6|employees\s+and\s+workers|lost\s+time\s+injury|fatalit|msmes?|waste\s+generated"   # the pages worth reading
 
 _FY_RANGE = re.compile(r"\b(?:fy\s*)?(20\d{2})\s*[-–/]\s*(\d{2}|20\d{2})\b", re.I)
 _BRACKETS = re.compile(r"\([^()]{0,240}\)")
@@ -80,7 +83,9 @@ _CARBON = (("million\\s+(?:metric\\s+)?tonnes?", 1_000_000.0), ("\\bmtco2e?q?\\b
            ("thousand\\s+(?:metric\\s+)?tonnes?", 1000.0), ("\\bktco2e?q?\\b", 1000.0), ("(?:metric\\s+)?tonnes?", 1.0), ("\\btco2e?q?\\b", 1.0))
 _WATER = (("mega\\s*litres?", 1000.0), ("megalitres?", 1000.0), ("\\bml\\b", 1000.0), ("million\\s+litres?", 1000.0), ("lakh\\s+kl", 100_000.0),
           ("kilo\\s*litres?", 1.0), ("kilolitres?", 1.0), ("\\bkl\\b", 1.0), ("m3|m³|cubic\\s+met(?:re|er)s?", 1.0), ("\\blitres?\\b", 0.001))
-UNITS = {"energy": _ENERGY, "carbon": _CARBON, "water": _WATER}
+_MASS = (("million\\s+(?:metric\\s+)?tonnes?", 1_000_000.0), ("'?000\\s+(?:metric\\s+)?tonnes?", 1000.0), ("thousand\\s+(?:metric\\s+)?tonnes?", 1000.0),
+         ("\\bkt\\b", 1000.0), ("(?:metric\\s+)?tonnes?", 1.0), ("\\bmt\\b", 1.0), ("\\bkgs?\\b|kilo\\s*grams?", 0.001))
+UNITS = {"energy": _ENERGY, "carbon": _CARBON, "water": _WATER, "mass": _MASS}
 
 
 def _p(rx: str) -> Pattern[str]:
@@ -95,9 +100,21 @@ SPECS: Tuple[Tuple[str, Pattern[str], str, float, float], ...] = (
     ("scope2_t", _p(r"^\s*(?:\d+\.?\s*)?total\s+scope\s*2\s+emissions"), "carbon", 0.0, 5e9),
     ("water_withdrawal_kl", _p(r"^\s*(?:\d+\.?\s*)?total\s+volume\s+of\s+water\s+withdrawal"), "water", 0.0, 1e12),
     ("water_consumption_kl", _p(r"^\s*(?:\d+\.?\s*)?total\s+volume\s+of\s+water\s+consumption"), "water", 0.0, 1e12),
+    # waste: the total row of the waste table is printed as its formula, "Total (A+B+C+D+E+F+G+H)", under "Total Waste generated (in metric tonnes)"
+    ("waste_t", _p(r"^\s*(?:\d+\.?\s*)?total\s*(?:waste\s+generated\s*)?\(\s*a\s*\+\s*b\s*\+\s*c\s*\+\s*d\s*\+\s*e\s*\+\s*f\s*\+\s*g\s*\+\s*h\s*\)"),
+     "mass", 0.0, 1e10),
+    # value chain (BRSR Core, Principle 8): input material sourced from MSMEs and small producers, and from within India, % of purchases
+    ("msme_sourcing_pct", _p(r"^\s*(?:\d+\.?\s*)?directly\s+sourced\s+from\s+msmes?(?:\s*/\s*small\s+producers)?"), "pct", 0.0, 100.0),
+    ("india_sourcing_pct", _p(r"^\s*(?:\d+\.?\s*)?(?:sourced\s+)?directly\s+from\s+within\s+india"), "pct", 0.0, 100.0),
 )
+# safety (Principle 3): rows of the safety table, each for employees and for workers, two years
+SAFETY = (("ltifr", _p(r"^\s*(?:\d+\.?\s*)?lost\s+time\s+injury\s+frequency\s+rate"), 0.0, 100.0),
+          ("fatalities", _p(r"^\s*(?:\d+\.?\s*)?(?:no\.?\s+of\s+|number\s+of\s+)?fatalit(?:y|ies)\b"), 0.0, 10_000.0))
+_WHO = re.compile(r"\b(employees|workers)\b", re.I)
 UNIT_OF = {"energy_gj": "GJ", "energy_re_gj": "GJ", "energy_intensity": "as printed", "scope1_t": "tCO2e", "scope2_t": "tCO2e",
-           "water_withdrawal_kl": "kL", "water_consumption_kl": "kL", "employees": "count", "employees_women_pct": "%"}
+           "water_withdrawal_kl": "kL", "water_consumption_kl": "kL", "employees": "count", "employees_women_pct": "%", "waste_t": "t",
+           "msme_sourcing_pct": "%", "india_sourcing_pct": "%", "ltifr_employees": "per million hours", "ltifr_workers": "per million hours",
+           "fatalities_employees": "count", "fatalities_workers": "count"}
 _UNIT_WORDS = re.compile(r"metric\s+tonnes?\s+of\s+co2\s+equivalent|tonnes?\s+of\s+co2\s*(?:e|eq\.?|equivalent)?|t?co2e?q?\b|kilo\s*litres?|"
                          r"\bkl\b|giga\s*joules?|\bgj\b|\btj\b|\bmwh\b|\bkwh\b|mega\s*litres?|cubic\s+met(?:re|er)s?|\bm3\b", re.I)
 _EMP = _p(r"^\s*(?:\d+\.?\s*)?total\s+(?:permanent\s+)?employees\s*\(\s*d\s*\+\s*e\s*\)")
@@ -188,6 +205,31 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                 else:
                     drop("employees: the row does not add up or is not total, men, %, women, %")
                 continue
+            hit = next(((k, p, lo, hi) for k, p, lo, hi in SAFETY if p.search(ln)), None)
+            if hit:
+                k, pat, lo, hi = hit
+                ys = years("\n".join(lines[max(0, i - 20):i])) or years(page[:2500])
+                if ys is None:
+                    drop(f"{k}: no year columns")
+                    continue
+                rows = [ln[pat.search(ln).end():]] + [x for x in lines[i + 1:i + 3] if _WHO.match(x)]
+                for row in rows:
+                    who = _WHO.search(row)
+                    if not who:
+                        continue
+                    vals = _figures(row[who.end():])
+                    if len(vals) != 2:
+                        drop(f"{k}_{who.group(1).lower()}: {len(vals)} figures for 2 years")
+                        continue
+                    for end, v in zip(ys, vals):
+                        if v is None:
+                            continue
+                        if not (lo <= v <= hi) or (k == "fatalities" and not float(v).is_integer()):
+                            drop(f"{k}_{who.group(1).lower()}: outside the plausible range")
+                            continue
+                        keep(f"{k}_{who.group(1).lower()}", end, v, n, (ln if row is rows[0] else row), "per one million person-hours"
+                             if k == "ltifr" else "")
+                continue
             for kpi, pat, family, lo, hi in SPECS:
                 m = pat.search(ln)
                 if not m:
@@ -203,7 +245,9 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                 if ys is None:
                     drop(f"{kpi}: no year columns")
                     break
-                if family:
+                if family == "pct":
+                    f, word = 1.0, "%"
+                elif family:
                     f, word = unit_factor(family, ln)
                     if f is None:
                         f, word = unit_factor(family, "\n".join(lines[max(0, i - UNIT_LOOKBACK):i]))

@@ -15,12 +15,18 @@ from typing import Any, Dict, List, Optional, Sequence
 from . import brsr as B
 
 ANNUAL = "Annual report"
-MEASURES = ("energy_gj", "energy_re_gj", "energy_intensity", "scope1_t", "scope2_t", "water_withdrawal_kl", "water_consumption_kl", "employees",
-            "employees_women_pct")
+MEASURES = ("energy_gj", "energy_re_gj", "energy_intensity", "scope1_t", "scope2_t", "water_withdrawal_kl", "water_consumption_kl", "waste_t",
+            "employees", "employees_women_pct", "ltifr_employees", "ltifr_workers", "fatalities_employees", "fatalities_workers",
+            "msme_sourcing_pct", "india_sourcing_pct")
+MEDIAN = ("energy_intensity", "employees_women_pct", "renewable_pct", "ltifr_employees", "ltifr_workers", "msme_sourcing_pct", "india_sourcing_pct")
 NAMES = {"energy_gj": "Total energy consumed (GJ)", "energy_re_gj": "Energy from renewable sources (GJ)",
          "energy_intensity": "Energy intensity per rupee of turnover (as printed)", "scope1_t": "Scope 1 emissions (tCO2e)",
          "scope2_t": "Scope 2 emissions (tCO2e)", "water_withdrawal_kl": "Water withdrawn (kL)", "water_consumption_kl": "Water consumed (kL)",
-         "employees": "Employees, permanent and other (D+E)", "employees_women_pct": "Women among employees (%)", "renewable_pct": "Renewable share of energy (%)"}
+         "employees": "Employees, permanent and other (D+E)", "employees_women_pct": "Women among employees (%)", "renewable_pct": "Renewable share of energy (%)",
+         "waste_t": "Waste generated (t)", "ltifr_employees": "Lost-time injury frequency rate, employees (per million hours)",
+         "ltifr_workers": "Lost-time injury frequency rate, workers (per million hours)", "fatalities_employees": "Fatalities, employees",
+         "fatalities_workers": "Fatalities, workers", "msme_sourcing_pct": "Input material sourced from MSMEs and small producers (%)",
+         "india_sourcing_pct": "Input material sourced from within India (%)"}
 NOTE = ("From each company's Business Responsibility and Sustainability Report (BRSR, SEBI's format), printed in its annual report and read by "
         "rules: each figure with its report, page and year. SEBI requires a BRSR from the 1,000 largest listed companies; FinLit keeps annual "
         "reports for about the 500 largest, so a company without a figure is named with its reason, never counted as 0. Sums and medians are "
@@ -120,7 +126,7 @@ def summary(syms: Sequence[str], names: Dict[str, str], values: Sequence[Dict[st
         if not per:
             continue
         vals = [p["value"] for p in per.values()]
-        agg = "median" if kpi in ("energy_intensity", "employees_women_pct", "renewable_pct") else "sum"
+        agg = "median" if kpi in MEDIAN else "sum"
         measures[kpi] = {
             "name": NAMES[kpi], "companies": len(per), agg: round(_median(vals) if agg == "median" else sum(vals), 10),   # an intensity per rupee is a small number
             "by": sorted(({"symbol": s, "name": names.get(s, s), "value": p["value"],

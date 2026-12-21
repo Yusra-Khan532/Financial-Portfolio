@@ -19,6 +19,10 @@ named with its reason, never counted as 0.
 | `scope1_t`, `scope2_t` | Total Scope 1 / Scope 2 emissions | tCO2e (from thousand or million tonnes) |
 | `water_withdrawal_kl`, `water_consumption_kl` | Total volume of water withdrawal / consumption | kL (from megalitres, litres, m³) |
 | `employees`, `employees_women_pct` | Total employees (D + E): total, men, %, women, % | count, % |
+| `waste_t` | Total (A+B+C+D+E+F+G+H) of the waste table | tonnes (from thousand or million tonnes, kg) |
+| `ltifr_employees`, `ltifr_workers` | Lost Time Injury Frequency Rate, employees and workers rows | per one million person-hours |
+| `fatalities_employees`, `fatalities_workers` | No. of fatalities, employees and workers rows (whole numbers only) | count |
+| `msme_sourcing_pct`, `india_sourcing_pct` | Input material sourced directly from MSMEs / small producers; from within India | % of purchases |
 
 The rules:
 - **Columns:** the two year columns come from the table head ("FY 2025-26 (Current Financial Year)", "2025-26", "FY26"). The employees table
@@ -56,7 +60,6 @@ The rules:
 
 - Only kept annual reports are read, about the 500 largest companies.
 - A BRSR filed apart from the annual report is not kept by doc-history today.
-- Waste, safety (LTIFR, fatalities) and the value-chain disclosures are not read yet: their tables vary more between companies. That is the next
-  step, with the same rules.
+- Rows outside the list above (water discharge, air emissions other than GHG, complaints, CSR) are not read yet.
 
 Describes, never advises; the disclaimer travels with the route's answer.
