@@ -26,7 +26,2213 @@
   "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
-  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/life-insurance",
+  "registry": [
+   {
+    "id": "solvency",
+    "name": "Solvency ratio",
+    "definition": "Available solvency margin as a multiple of the required margin, at the end of the quarter.",
+    "unit": "x",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The insurer's capital cushion against its obligations; IRDAI's minimum is 1.5 times.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance",
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "expense_ratio",
+    "name": "Expense of management ratio",
+    "definition": "Operating expenses and commission as a % of premium, as IRDAI defines it for the insurer's kind.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "What it costs the insurer to run its business, against the premium it writes.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance",
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "persistency_13m",
+    "name": "13th month persistency",
+    "definition": "Share of premium (regular and limited pay, individual) still being paid in the 13th month after the policy was sold, premium basis.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "How many policies customers keep paying for after the first year.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance"
+    ]
+   },
+   {
+    "id": "persistency_61m",
+    "name": "61st month persistency",
+    "definition": "Share of premium still being paid in the 61st month after the policy was sold, premium basis.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "How many policies customers keep paying for after five years.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance"
+    ]
+   },
+   {
+    "id": "conservation",
+    "name": "Conservation ratio",
+    "definition": "Renewal premium of the period as a % of the first-year and renewal premium of the year before.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "How much of last year's premium keeps coming back.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance"
+    ]
+   },
+   {
+    "id": "combined_ratio",
+    "name": "Combined ratio",
+    "definition": "Claims plus expenses and commission as a % of premium earned.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Above 100% the insurance business itself paid out more than it earned in premium, before investment income.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "net_retention",
+    "name": "Net retention ratio",
+    "definition": "Net written premium as a % of gross direct premium.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "How much of the risk the insurer keeps rather than passing to reinsurers.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "net_commission",
+    "name": "Net commission ratio",
+    "definition": "Commission paid, net of commission received from reinsurers, as a % of net written premium.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "What the insurer pays its distributors, against the premium it keeps.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "ronw",
+    "name": "Return on net worth",
+    "definition": "Profit as a % of average net worth; the filing says whether the quarter's figure is annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Profit earned on the shareholders' money in the insurer.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "General Insurance"
+    ]
+   }
+  ],
+  "note": "Life and general insurers print different ratios in IRDAI's format for a listed insurer's quarterly results (its analytical ratios); each KPI says which kind of insurer it is for, and an insurance distributor (a broker or an aggregator) files none of them.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "solvency",
+    "label": "Solvency ratio",
+    "unit": "x"
+   },
+   {
+    "measure": "expense_ratio",
+    "label": "Expense of management ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "persistency_13m",
+    "label": "13th month persistency",
+    "unit": "%"
+   },
+   {
+    "measure": "persistency_61m",
+    "label": "61st month persistency",
+    "unit": "%"
+   },
+   {
+    "measure": "conservation",
+    "label": "Conservation ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "combined_ratio",
+    "label": "Combined ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "net_retention",
+    "label": "Net retention ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "net_commission",
+    "label": "Net commission ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "ronw",
+    "label": "Return on net worth",
+    "unit": "%"
+   }
+  ],
+  "companies": [],
+  "table": [
+   {
+    "symbol": "CANHLIFE",
+    "name": "Canara HSBC Life Insurance Company Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; Canara HSBC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; Canara HSBC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; Canara HSBC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; Canara HSBC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "HDFCLIFE",
+    "name": "HDFC Life Insurance Company Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; HDFC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; HDFC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; HDFC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; HDFC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ICICILIFE",
+    "name": "ICICI Life Insurance Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Solvency ratio is printed in the results filing and investor presentation; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Expense of management ratio is printed in the results filing; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "13th month persistency is printed in the results filing and investor presentation; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "61st month persistency is printed in the results filing and investor presentation; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Conservation ratio is printed in the results filing; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; ICICI Life Insurance Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; ICICI Life Insurance Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; ICICI Life Insurance Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; ICICI Life Insurance Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "LICI",
+    "name": "Life Insurance Corporation Of India",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; Life Insurance Corporation Of India is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; Life Insurance Corporation Of India is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; Life Insurance Corporation Of India is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; Life Insurance Corporation Of India is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "MFSL",
+    "name": "Max Financial Services Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; Max Financial Services Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; Max Financial Services Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; Max Financial Services Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; Max Financial Services Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SBILIFE",
+    "name": "SBI Life Insurance Company Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; SBI Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; SBI Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; SBI Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; SBI Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 6,
+   "cells": 270,
+   "filled": 0,
+   "notFilled": 270,
+   "companiesWithAValue": 0,
+   "asOf": "2026-12-21"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
  "unlisted": {
   "doc_id": "A-B-financial-services--insurance--life-insurance",
@@ -2270,5 +4476,8 @@
     }
    ]
   }
+ },
+ "refreshed": {
+  "kpis": "2026-12-21T05:38:49+00:00"
  }
 }
