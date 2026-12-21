@@ -144,6 +144,22 @@
      "SHPL"
     ],
     "site": null
+   },
+   {
+    "key": "agilus",
+    "name": "Agilus Diagnostics Limited",
+    "cin": null,
+    "basic_industry": "Healthcare Service Provider",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Fortis Healthcare Limited (listed)",
+    "what": "The diagnostics arm of the Fortis group (formerly SRL): pathology labs and collection centres that run medical tests.",
+    "aliases": [
+     "Agilus",
+     "SRL Diagnostics"
+    ],
+    "site": null
    }
   ],
   "figures": [
@@ -458,6 +474,32 @@
     "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144959",
     "page": 1,
     "quote": "has 24 hospitals with a capacity of around 4800 beds and 11,400 employees"
+   },
+   {
+    "company": "agilus",
+    "measure": "revenue",
+    "label": "Revenue, FY2025 (read 20 Dec 2026 18:44 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1402,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+    "page": null,
+    "quote": "Revenue Rs crore 1402 1371"
+   },
+   {
+    "company": "agilus",
+    "measure": "net_profit",
+    "label": "Reported profit after tax, FY2025 (read 20 Dec 2026 18:44 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 170,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 170 67"
    }
   ],
   "totals": [

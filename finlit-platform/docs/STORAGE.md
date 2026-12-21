@@ -52,12 +52,55 @@ Every change to what the server keeps is written here: what changed, what was re
 | The 6 sample docs of pack v1 (`backend/finlit/learn/data/samples/*.stored.json`, 319,013 bytes) | removed from the tree: v44 replaces them in full | git history, commit a0b894a15 (`git show a0b894a15:finlit-platform/backend/finlit/learn/data/samples/ad.stored.json`) | `git checkout a0b894a15 -- finlit-platform/backend/finlit/learn/data/samples` |
 | Rows of `doc`, `doc_section`, `doc_change` and the FinLit AI doc chunks | rewritten by the next `learn-docs` run (383 docs, 590 views) because the content hash changed; how many rows is not measured on the live database | the database | revert the PR; the next run writes the old docs back |
 
+**18 Dec 2026, task #844** (FinLit AI plan B2: no new table, nothing removed or moved; the Learn loader rewrites `ai_piece` at the next nightly refresh as it always does):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ai_piece`: the risk and driver sections that are one table are cut into one piece per row | about 2,110 more rows (12,931 -> 15,041), a few hundred bytes each; their own vectors (`own_vectors`, src learn) are made by the own-embed job for the changed pieces only (measured: 25 s for 2,898 pieces) | the database | revert the code; the next refresh writes the pieces as before and own-embed drops the vectors of pieces that are gone |
+| `mf_meta` `doc-search-history` and each doc-search-test run gain `learn` (the Learn measure) | a few numbers a week | the database | none needed |
+
 **18 Dec 2026, task #763** (FinLit AI plan A2: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`; filled by the new `doc-kpis` job):
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**18 Dec 2026, task #807** (FinLit AI plan A4: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Table `company_docs` (migration `271_company_docs.sql`): one document per company with a page, rebuilt nightly by the job `company-docs` | new table; a few KB a company (about 2,000 companies: about 10 to 20 MB) | the database | `DROP TABLE company_docs` (rebuilt by the next night's run; nothing in it is written by hand) |
+
+**20 Dec 2026, task #887** (UPGRADE-PLAN.md L1a, the Industry KPI registry, Banks pilot: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`; filled by the new `kpi-registry` job, rules only, no model):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `kpi_rule_values` (migration 324): KPI values read by rules from the tables an industry must file (first: the analytical ratios of each bank results filing: CRAR, CET1, % gross and net NPA, RoA), each with its document, page, line, column date and basis | new table; about 15 rows (a few hundred bytes each) per bank results filing, at most the kept results filings of the 41 listed banks (8 quarters each): under 5,000 rows | the database | `DROP TABLE kpi_rule_values` (the job reads the filings again) |
+| `kpi_rule_reads` (migration 324): one row a document read by a rule reader (status, what was dropped and why) | new table, a few hundred bytes a document | the database | `DROP TABLE kpi_rule_reads` (every filing would be read again) |
+
+**21 Dec 2026, task #896** (for #896: the EPS each company reported in its own filings, kept beside the provider's figure: two new database tables and two new fields in the stored financials section, nothing removed or moved, the provider's EPS left as it is; created at the first deploy of this change, `worker migrate`; filled by the new `reported-eps` job, rules only, no model; docs/finlit-ai/REPORTED-EPS.md):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `reported_eps` (migration `327_reported_eps.sql`): the EPS a company printed in its own results filing or annual report (basic, diluted, consolidated or standalone, year or quarter), each with its document, page, line and the check it passed; never updated in place (a trigger refuses it), a new reading adds a row and supersedes the old | new table; about 5 to 10 rows (a few hundred bytes each) per results filing and up to 30 per annual report, at most the kept results filings and annual reports (`document_pages`, about 400 days): measured 560 rows from 120 documents on a local copy | the database | `DROP TABLE reported_eps` (the job reads the filings again) |
+| `reported_eps_reads` (migration 327): one row a document read (status, values kept, values not read by reason) | new table, a few hundred bytes a document | the database | `DROP TABLE reported_eps_reads` (every filing would be read again) |
+| The stored `financials` section (`snapshots` and its Redis copy) gains `epsReported` and `epsBasis` | added fields only, about 1 to 3 KB a company; written at each report build and by the job for each company it read (`store.save_sections`; Redis refreshed only for a company already cached) | the database and Redis, as before | remove `repeps.attach` from `worker._build_sections`; the next build drops the fields |
+
+**18 Dec 2026, task #814** (FinLit AI plan F6, our own writer: three new tables and one Redis key a day, nothing removed or moved; created at the first deploy of this change, `worker migrate`; migration `297_own_writer.sql`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Table `own_writer_packs`: the night's questions (bank wording or the head-to-head set's), the lines of FinLit's own data on each (read as the Free plan sees FinLit) and the reads behind them, the share of the question's words they hold | new table, at most 150 rows, about 0.5 MB, replaced each night in one transaction | the database | `DROP TABLE own_writer_packs` (the next night rebuilds it) |
+| Table `own_answers`: every answer the runner sent, kept or dropped with the reason, its figures and traced figures, sources | new table, at most about 150 rows a night, kept 14 days (deleted by the results write) | the database | `DROP TABLE own_answers`; nothing reads it for members yet |
+| Table `own_writer_scores`: the drill's daily score of the kept answers against outside mode | new table, one row a day | the database | `DROP TABLE own_writer_scores`; the live gate then reads "not ready" |
+| Redis `ask:bankhits:<day>`: how often each bank question was the nearest to a question asked (the bank id and a count only; never a member or their words) | one small hash a day, expires after 20 days | Redis | `DEL` the keys; the most-asked order then falls back to the bank's own order |
+
+**18 Dec 2026, task #804** (FinLit AI plan D5, research on demand: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Table `research_reports` (migration `270_research_reports.sql`): each member's research reports (kind, subject, plan, day, the report as JSON) | new table; a report is a few KB; at most 30 a member a day | the database (removed with the member's account) | `DROP TABLE research_reports` (the page then builds every report afresh) |
+
 **18 Dec 2026, task #811** (FinLit AI plan D4: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
@@ -97,6 +140,52 @@ Every change to what the server keeps is written here: what changed, what was re
 | `ask_cost_log.first_seconds` (migration `251_ask_first_words.sql`): seconds to the first words of each fresh answer, beside `seconds` | new column, empty for older rows; one real (4 bytes) per fresh answer | the database, in the cost table | `ALTER TABLE ask_cost_log DROP COLUMN first_seconds` (nothing reads it but the scorecard) |
 | `ask:served:YYYY-MM-DD` (`finlit/ask/api.py` `served()`): one hash a day (India time) counting answers by how they were served (fresh, cached, computed, guard, refusal) and the figure lines of fresh answers (figures, cited); no question, member or answer text | new keys; each expires 120 days after its last write, like `ask:usage:*`; a few hundred bytes a day | Redis | the keys expire on their own; `DEL` removes one at once |
 
+**18 Dec 2026, task #839** (FinLit AI plan D3; a new table and a Redis key, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `promise_claims` (migration `313_promise_claims.sql`): each guidance or margin point of a checked call-transcript article as a claim, with its quote, page, date, the measure, range and period read by rules, and what the company reported next; no member data | new table, rebuilt each night by `promise-tracker`; size not measured on the live database (a few hundred bytes a claim; at most the guidance and margin points of the kept transcripts, 8 quarters) | the database | `DROP TABLE promise_claims` (nothing else reads it but `/api/stocks/{symbol}/promises` and FinLit AI's company section "promises") |
+| `promises:last`: the job's last counts | one key, kept 8 days | Redis | expires on its own |
+
+**18 Dec 2026, task #840 part 2** (FinLit AI plan D7, replay; two new tables, off by default, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+Measured first (18 Dec 2026, the tools' own output from the live site's public routes, 20 large companies; compressed with zlib level 6): company card
+7.6 KB raw / 2.9 KB kept, ratios 4.2 / 1.3 KB, financials 3.9 / 1.9 KB, shareholding 2.4 / 1.0 KB, quote 0.6 / 0.4 KB, India economy 11.7 / 3.9 KB; a
+filing read is a reference, about 100 bytes a page. A typical answer (two company cards, ratios, financials, the economy page) keeps about 13 KB
+before sharing (the same read by two answers is kept once). Answers a day are not readable from outside the server (the cost table), so the growth
+is given per rate: 100 answers a day about 39 MB a month, 300 a day about 117 MB, 1,000 a day about 390 MB, at most 30 days kept (the table stops
+growing after 30 days). Above 50 MB a month at about 130 answers a day, so it stays **off** until the team switches it on (Console > Features).
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask_trace` (migration `316_ask_trace.sql`): one row per kept answer (question, answer, engine, the reads as references or shas; no member id) | new table, empty while the switch is off; rows older than 30 days pruned as answers are written | the database | `DROP TABLE ask_trace, ask_trace_blob` |
+| `ask_trace_blob`: each distinct read once, zlib | new table; a blob no trace uses is pruned after a day | the database | as above |
+| `feature_flags` row `ask_trace`, off | one row | the database | `DELETE FROM feature_flags WHERE name = 'ask_trace'` |
+| `ask:trace:pruned` | one key, an hour | Redis | expires on its own |
+
+**18 Dec 2026, task #840** (FinLit AI plan D7; one index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `document_pages_fid` (migration `315_document_pages_fid.sql`): an index on the first 16 hex of each kept filing's link md5, so `/api/filings/{id}/{page}` finds it | new index; size not measured on the live database (16 bytes and a pointer a filing) | the database | `DROP INDEX document_pages_fid` |
+
+**18 Dec 2026, task #827** (FinLit AI plan E1; a new switch row and new Redis keys, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feature_flags` row `ai_cards_open` (migration `314_ai_cards_open.sql`), off | one row | the database | `DELETE FROM feature_flags WHERE name = 'ai_cards_open'` (the route then stays closed) |
+| `ask:open:v:<day>:<hash>`: a visitor's answer cards of the day, by a keyed hash of address, browser and day; the address is never stored | new keys, a few bytes each, kept 2 days | Redis | expire on their own |
+| `ask:open:m:<month>:<user id>`: a Free member's answer cards of the month | new keys, a few bytes each, kept 40 days | Redis | expire on their own |
+| `ask:served:YYYY-MM-DD` gains `open_card` | one more number in the daily hash | Redis | expires with the hash |
+
+**18 Dec 2026, task #767** (FinLit AI plan B3, answer cards; new Redis keys and new fields in an existing hash, nothing removed or moved, no database change; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask:card:c1:<tier>:<hash>` (`finlit/ask/cards.py`): an answer card built from the Glossary or the Learn docs, by the Learn access tier (`free` or `paid`) and a hash of the question's words; the card's text, links and kind only, never the question, the member or their plan beyond the tier | new keys, written by the nightly `ask-cards` job (kept 36 hours) and when a member's question is answered by such a card (kept 6 hours); measured 984 to 1,624 bytes a key in Redis (18 Dec 2026, local copy of the full library); at most about 1,000 keys from the job (500 questions, 2 tiers), so about 1.6 MB at most, plus the asked ones | Redis (a cache: an empty Redis builds them again) | they expire on their own; `redis-cli --scan --pattern 'ask:card:*' \| xargs redis-cli del` removes them at once |
+| `ask:cards:last`: the nightly job's last summary (counts by tier and kind, the share answered, where the questions came from; no question text) | one key, kept 8 days, a few hundred bytes | Redis | expires on its own |
+| `ask:served:YYYY-MM-DD` gains two fields, `card` (answers given as a card, also counted in `computed`) and `card_ms` (their milliseconds from the question to the card, added up) | two more numbers in the existing daily hash | Redis | expires with the hash (120 days) |
+
 **18 Dec 2026, tasks #759 and #760** (FinLit AI plan B1 and B2: two new database tables, nothing removed or moved; created at the first deploy of these changes, `worker migrate`; the live database was 6.4 GB and the disk 68.4% used on 17 Dec 2026, `/api/jobs/status`):
 
 | What | Done | Where it is now | Undo |
@@ -134,8 +223,25 @@ Every change to what the server keeps is written here: what changed, what was re
 | `unlisted_industry_total` (migration 292): an industry's official counts and totals from A12a's per-industry files ("totals"), the base of a listed-and-unlisted count or a market share; official hosts only, never changed in place | new table; a few rows per document (empty until A12a's files land) | the database | as above |
 | `unlisted_source` (migration 292): one row per source family (13), its last read, period, link, SHA-256, counts and unmatched names | new table; 13 rows | the database | as above |
 | `unlisted_figure` and `unlisted_industry_total`, task #797 (A12b part 2): the General Insurance Council's and FADA's monthly figures | no new table; measured locally on the November 2026 releases: 157 figure rows and 8 industry totals a month (under 1 MB a year) | the database | revert the PR (the rows stay, marked by `reader` 'gic' and 'fada') |
+| `unlisted_source.seen_links` (migration 293, task #801): the offer documents already tried, read or refused, so each is downloaded once | new column; a few hundred addresses a year | the database | `ALTER TABLE unlisted_source DROP COLUMN seen_links` and remove migration 293 with the PR |
+| `unlisted_figure`, task #801 (A12b part 3): restated figures from SEBI's draft abridged prospectuses | no new table; measured: 61 rows for 3 documents (about 20 a document) | the database | revert the PR (the rows stay, marked by `reader` 'sebi') |
 | The image: `docs/learn-deep/unlisted/` copied to `/app/finlit/unlisted/files/` (Dockerfile) | one folder of small JSON files (now only its README) | the image | remove the Dockerfile line |
-| TRAI's release PDF (about 6 MB), and since task #797 GI Council's (450 KB) and FADA's (740 KB) | streamed to a temporary file while it is read (the first 6 pages), deleted when the read ends; never kept in Redis | the jobs container's temporary folder, for seconds | nothing to undo |
+| TRAI's release PDF (about 6 MB), since task #797 GI Council's (450 KB) and FADA's (740 KB), since task #801 SEBI's abridged prospectuses (under 1 MB) | streamed to a temporary file while it is read (the first 6 pages), deleted when the read ends; never kept in Redis | the jobs container's temporary folder, for seconds | nothing to undo |
+
+**18 Dec 2026, task #816** (FinLit AI plan D14, broker import read-only; migration 300):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The switch `broker_link` (feature_flags) | one new row, off | the database | delete the row and remove migration 300 with the PR |
+| A linked broker's holdings | held 10 minutes in Redis (`broker:import:<member>:<nonce>`), this member only, read once then deleted; the broker's token is never stored anywhere | Redis, for minutes | nothing to undo (they expire by themselves) |
+
+**18 Dec 2026, task #821** (FinLit AI plan D9, the learning loop; migration 302):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ai_learning_gap`: counts of missed questions by bank id, kind of miss, reason and Learn document; never a member's words | new table; measured locally: 1,000 votes on 10 different questions made 46 rows (one per bank question, reason and document); a few thousand rows a year at most | the database | drop the table and remove migration 302 with the PR |
+| `ai_learning_mark`: how far the votes have been read | new table, 1 row | the database | as above |
+| `ask_check_runs` constraint: the question set "members" allowed | the check constraint recreated with one more value; no rows changed | the database | recreate it without 'members' |
 
 **18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
 
@@ -151,10 +257,29 @@ Every change to what the server keeps is written here: what changed, what was re
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
+| `gov_schemes`, `gov_scheme_releases`, `gov_scheme_candidates`, `gov_scheme_state` (migration 304, task #825): the central schemes, each PIB release that names one (title, date, link, the amount and period it states), releases announcing an unlisted scheme, and the last release read; no member data | new tables; about 32 schemes, a few hundred releases a year (about 300 bytes each): under 1 MB a year; never pruned | the database | drop the tables and the job |
+| `ai_cost_log` columns `route`, `outcome` and `ai_cost_daily` (migration 284, task #780): every outside AI call, counts only (feature, provider, model, route, tokens, seconds, cost, outcome; no prompt, answer, question, member or document text), and its daily sum per feature | about 100 bytes a call; estimated 2,000 to 10,000 calls a day across articles, KPIs, checks, the re-ranker, Gemini and the AI router: 0.2 to 1 MB a day, 70 to 365 MB a year (measured live from the first week); the rollup a few hundred rows a month. Kept: no 90-day delete (the owner's rule of 11 Dec 2026); a prune, after a verified copy, is the team's decision | the database | drop the columns and the table; the features are unchanged |
+| `ai_coverage_runs` (migration 303, task #823): the FinLit AI coverage table once a month (summary and the checks of each data family; no member data) | new table; one row a month of about 10 KB: about 120 KB a year; never pruned | the database | drop the table and the job |
+| `training_pairs` (migration 285, task #782, plan F1): each distinct input and reply of an outside model for a feature whose input is public (filing articles, KPIs, company briefs, the mutual fund summary, the AI router's public tasks), zlib-compressed, with the checks' verdict and counts and where the input came from; no member id, nothing a member wrote or owns | about 300 to 500 KB a year per 1,000 small replies; the large ones are the filing prompts (up to 400,000 characters each, about 25% after compression): at about 300 articles and 300 KPI reads a day roughly 5 to 10 MB a day, 2 to 4 GB a year (estimate; measured live by `GET /api/admin/ai-costs/pairs`, its 14-day growth, from the first day). Kept: nothing deleted (the owner's rule of 11 Dec 2026). Should go into the off-server backups (F1: "copied off the server with the backups"); a move of old pairs off the server, after a verified copy, is the team's decision. `PAIRS_STORE_CAP_MB` (default 3,000; confirmed by the coordinator 18 Dec): past it new pairs keep their reply and refs, not their input text; the Console card shows the table against the cap and warns from 80%; the team can raise it in `.env.aws` once the disk allows (the server decision is the owner's, task #542) | the database | drop the table; the features are unchanged |
+| `ai_models` (migration 320, task #848, plan F7): one row per trained model, named by its SHA-256, with its manifest, its held-out eval and the features it may serve | a few KB per model; nothing deleted. The model files themselves never live on FinLit's server (made and kept on the free training machine and wherever the team keeps them) | the database | drop the table |
 | `filing_feed_seen` (migration 272): each announcement once per source (FinEdge, the platform, FinLit's store) with its exchange time and when it was first seen; no text, no member data | new table; about 120 bytes a row; roughly 1,000 to 3,000 announcements a day for each source answering (three until FinEdge ends, then two): about 110 to 170 MB a year (estimate, measured live from the first evening); never pruned by the job (a prune, after a verified copy, is the team's decision) | the database | drop the table and the job |
 | `filing_feed_daily` (migration 272): one row per day and source with the counts, delays and status | new table; three rows a day, kept | the database | drop the table |
 | `flows_meta` key `filing-feed:last` | the last run's summary | the database | delete the row |
 | `feature_flags` row `filing_feed_fill` (off) and, once on, the filings NSE lists that FinLit had not stored, added to `feed_items` as exchange filings | one row; then the missing filings only (de-duplicated by link) | the database | switch it off; the added rows are ordinary filings (source "Exchange filing") |
+
+**18 Dec 2026, FinLit AI plan F3, local filing articles** (one new database table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `doc_articles_local` (migration 288): each kept document's article written from its own sentences (no model), its check report and its comparison with the model's article | new table; one row per kept document (about 7,000 today), a few KB each (estimate); never pruned | the database | drop the table and the job |
+
+**18 Dec 2026, task #793** (FinLit AI plan C5, a line for every filing: five new nullable columns on `feed_items` and one partial index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feed_items.line`, `line_kind`, `line_rules`, `line_from_lead`, `line_at` (migration 278): each exchange filing's one-line summary and kind, made by rules | new nullable columns (adding them rewrites no row); then about 120 bytes a filing as the job fills them (estimate; the table's size is read in Console > Storage) | the database | drop the columns |
+| `feature_flags` row `filing_feed_bse` (migration 321, off) and, once on, the filings of BSE-only companies FinLit had not stored, added to `feed_items` | one row; then the missing filings only (de-duplicated) | the database | switch it off; the added rows are ordinary exchange filings |
+| `feed_items_line_todo_idx`: the filings still without a line | a partial index, built at the migration like migration 237's `feed_kind_newest_idx` (writes to `feed_items` wait while it builds; the deploy runs in its window); it shrinks to nothing once the backlog is done | the database | drop the index |
 
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
 
@@ -168,17 +293,40 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `ask_actions` (migration `274_ask_actions.sql`): one row per action FinLit AI proposes (add to or take off a watchlist, set an alert, save a screen) and what the member did with it (proposed, done, cancelled, failed with the route's code, undone); the action itself runs through the site's own routes and is stored where it always was (`user_state.watchlist`, `alerts`, `user_state.screens`) | new table; a row is about 300 bytes (the details shown, capped at 4,000 characters); a member's rows older than 180 days are deleted on their next proposal; deleted with the account (`ON DELETE CASCADE`). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ask_actions` (only the record of proposals goes; every watchlist, alert and screen stays) |
 
+**18 Dec 2026, task #838** (FinLit AI plan C3, rewrites on results season: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `doc_rewrite` (migration `312_doc_rewrite.sql`): each rewritten section of a flagged Full report, published (laid over the pack by the learn-docs run), held with its reasons (never shown) or superseded | new table; a few hundred sections a results season, a few KB each: well under 10 MB a year (estimate) | the database | `DROP TABLE doc_rewrite` and revert the PR: the pack's own text is shown again at the next learn-docs run |
+
 **18 Dec 2026, task #781** (FinLit AI plan D18, memory and history: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `ai_member_facts` (migration `276_ai_member_facts.sql`): the facts a member asked FinLit AI to remember, in their own words (at most 30 of 200 characters per member), shown and editable in Account > FinLit AI | new table; at most about 7 KB per member; deleted with the account (`ON DELETE CASCADE`) and by the member (one, or all). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ai_member_facts` (the members' facts go; take a copy first with `pg_dump -t ai_member_facts` and check its checksum) |
+| `push_subscriptions`, `push_reminders` and `notifications.pushed_at` / `push_tries` (migration `319_push.sql`, task #854, FinLit AI plan D15): each browser or phone a member switched notifications on for (its push address on a browser push service and the browser's public key and secret for the message encryption; what it gets), one row per reminder made (member, company, result or call, day), and when each notice flagged for the browser was pushed | new tables and two columns; a few hundred bytes per device and per reminder, a few MB a year (estimate, not measured: nobody is subscribed at deploy). A device switched off or dropped by its browser is marked (`gone_at`), never deleted; a member's rows go with the account (`ON DELETE CASCADE`) | the database | `DROP TABLE push_subscriptions, push_reminders; ALTER TABLE notifications DROP COLUMN pushed_at, DROP COLUMN push_tries` and revert the PR (take a copy first with `pg_dump -t push_subscriptions -t push_reminders` and check its checksum) |
+
+**18 Dec 2026, task #831** (FinLit AI plan D10, the morning brief: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `member_brief` (migration `310_member_brief.sql`): one row per member and weekday with something new: the brief's lines (companies, figures, source links; nothing the member typed) | new table; measured about 830 bytes a row stored (1,000 members, 21 lines each on a local copy); for 1,000 such members about 0.2 GB a year (not measured live) | the database | `DROP TABLE member_brief` and revert the PR |
+| `member_trend_alert` (same migration): one short row per member, company, quarter and measure already alerted | new table | the database | `DROP TABLE member_trend_alert` |
+| `notifications` rows of kind `brief` and `trend` | one a member a morning, plus one per trend break | the existing bell table | the member clears them |
+
+**18 Dec 2026, task #826** (FinLit AI plan A9, official alternate data: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows, and since task #894 CEA's power generation, capacity and peak demand) with its official link, date and the line it was read from; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first live run stored 78. Task #894 adds 28 CEA series: 28 rows a month, about 340 a year (each row under 1 KB with its quoted line: well under 1 MB a year). Task #893 adds FADA's tractor growth and the listed makers' retail units and shares (54 maker series, family "vehicles"; no new table or migration): at most 55 rows a month, 53 in November 2026, about 660 a year (each row under 1 KB with its quoted table row: under 1 MB a year) | the database | `DROP TABLE alt_point` and revert the PR |
+| `alt_source` (same migration): each family's state (ok, refused with the reason, ...) and the release links already read | new table; four rows | the database | `DROP TABLE alt_source` |
 
 **18 Dec 2026, task #820** (FinLit AI plan A10, insider and SAST trades: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `insider_trade` (migration `301_insider_trades.sql`): one row per trade read from an insider-trading (Form C) or SAST (Regulation 29) filing already in `feed_items`, kept only when the form's own sum agrees; the person's name and category as filed, never a PAN, address or telephone number | new table; about 200 bytes a row with its indexes; some 100,000 rows a year (estimate: 150 to 300 such filings a day, 1 to 3 rows each; not measured on the live feed), about 40 MB a year | the database | `DROP TABLE insider_trade` and revert the PR; nothing else reads it but `/api/insider*` |
+| `world_local_lines` (migration `287_world_local_lines.sql`, task #852, FinLit AI plan F3): one row per Global Desk story (its newest version) and per official wire item: the one-liner made with no model, the model's line of the same item when it has one, and how the two compare | new table; about 400 bytes a row with its index; a few hundred rows a day (estimate, not measured: the desk is not open yet), some 50 MB a year; a story's row is replaced when its version moves; nothing is removed | the database | `DROP TABLE world_local_lines` and revert the PR; only `/api/admin/world-local` reads it (the desk never does) |
 | `insider_read` (same migration): one row per filing tried (ok, none, not a form, no text, failed with its retry date), so a file is never fetched twice | new table; one short row per filing | the database | `DROP TABLE insider_read` |
 
 **18 Dec 2026, task #845** (FinLit AI plan C4, "Since you last read" and "tell me when": three new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
@@ -189,6 +337,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `learn_watch` (same migration): the companies and topics a member asked to be told about (at most 30 each) | new table; a few short rows a member | the database | `DROP TABLE learn_watch` |
 | `learn_tell_state` (same migration): the learn-tell-me job's cursor and each doc's section-version signature | new table; one row per doc | the database | `DROP TABLE learn_tell_state` (the next run takes its bearings again and tells nothing old) |
 | `notifications` rows of kind `learn` | one a member a night when something they follow changed | the existing bell table | the member clears them |
+
+**20 Dec 2026, task #862** (FinLit AI plan A3-auto, step c, `docs/finlit-ai/A3-AUTO.md`: one new table and one switch, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `deep_auto_doc` (migration `322_deep_auto.sql`): one row per version of a deep report the pipeline wrote: its fact file, the writer's prose, the assembled report, the held slots with their reasons, the audit, the shadow scores, a SHA-256 of the report | new table, empty until the writer runs (steps b-d); about 250-400 KB a row; 227 docs with 5 versions each about 450 MB at most; nothing is removed (a newer published version marks the older one `superseded`) | the database | `DROP TABLE deep_auto_doc` (nothing reads it while nothing is published) |
+| feature flag `deep_auto_publish` (same migration) | new row, **off**: nothing the pipeline writes is published (laid over the repo seed by the `learn-docs` run) until it is switched on after the shadow numbers pass | `feature_flags` | switch it off in Console > Features: the next `learn-docs` run writes the repo seed again |
 
 ## Console > Storage (live, administrators only)
 
@@ -210,6 +365,29 @@ Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-d
 
 Where that server is (measured 13 Dec 2026, task #700): the FinData server, like the live server, is an EC2 server in Sydney (ap-southeast-2). Both addresses (54.66.237.222 and the live 54.253.190.17) are in AWS's published EC2 ranges for ap-southeast-2 (https://ip-ranges.amazonaws.com/ip-ranges.json). The privacy notice (/legal/privacy, "Where it is stored") says so, and `backend/tests/test_privacy_hosting_700.py` keeps the two in step.
 
+**20 Dec 2026, Redis's leftover processes** (a container setting, no data removed or moved; measured with the owner's read-only commands at 09:11 to 09:30 IST: 83 zombie processes, all children of `redis-server`, PID 1442, up 25 days):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `init: true` on the `redis` service | Redis is PID 1 in its container and its health check runs a shell every 5 s; under swap pressure the check hits its 5 s timeout, Docker kills the shell and its `redis-cli`/`grep` children are handed to Redis, which never reaps them. A tiny init (as `app`, `jobs` and `app-b` have) reaps them | `deploy/aws/docker-compose.aws.yml`; the next deploy recreates Redis with it (`up -d ... redis`), emptying the cache once (it rebuilds itself) | remove the line; the next deploy recreates Redis without it |
+
+**20 Dec 2026, WhatsApp alerts** (a new Docker volume, only once the owner sets `COMPOSE_PROFILES=...whatsapp`; nothing removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The linked WhatsApp session of FinLit's own number (WAHA's login keys for that one number; a few MB). Members' data is not in it: their opt-ins and the message log are in Postgres (`whatsapp_links`, `whatsapp_log`, migration 309; the log is pruned after 30 days by the `whatsapp-send` job). | The `waha` container keeps the session here so a restart or deploy does not need a new QR scan. Losing it only means scanning the QR again in Console > WhatsApp. | named volume `finlit_waha_sessions`, mounted at `/app/.sessions` in `waha` only | Console > WhatsApp > Log out; remove `whatsapp` from `COMPOSE_PROFILES`; `docker compose ... stop waha`; then, after a copy (`docker run --rm -v finlit_waha_sessions:/s -v /opt/finlit/backups:/b alpine tar czf /b/waha_sessions.tgz -C /s .` and its checksum), `docker volume rm finlit_waha_sessions` |
+
+**21 Dec 2026, 00:30 to 01:20 IST, task #899 (FinEdge ended) and the offload keys** (settings added and one copy made off the server; nothing removed; the owner ran each command in the server window and the result was read before the next; restarts done at 01:00 IST with no job running, the owner's exception to the 21:30-23:00 gap for that night):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `/opt/finlit/.env.aws` | backups first: `.env.aws.bak-20261221` (before the offload keys) and `.env.aws.bak-21dec` (before FINEDGE_ROUTE), each with a matching sha256. Added `OFFLOAD_GH_TOKEN` (93 characters), `OFFLOAD_SECRET` (a new random 64-character value, the same as the GitHub Actions secret, checked different from the token) and `FINEDGE_ROUTE=platform` (line 123). Checked by name and length only; no value was shown | the server's settings file; the two backups beside it | `sudo cp -p /opt/finlit/.env.aws.bak-21dec /opt/finlit/.env.aws` (or `.bak-20261221`), then `deploy.sh restart app` and `deploy.sh jobs force` |
+| Website and jobs read the new settings | `deploy.sh restart app` (only 350 MB free, under the 400 MB `app-b` needs, so app restarted in place; Caddy held requests about 45 s, `/api/health` ok) and `deploy.sh jobs force` (no job running; the supervisor started 19:30 UTC). Console > Data health > Offloaded work then read both keys "set" | running containers | the undo above |
+| The FinEdge export (`/data/exports/finedge_capture` in the `scores_export` volume: 642 MB, 128 files) | copied to the backup server (the FinData server, `ubuntu@54.66.237.222`) into `~/finedge_capture_20261221/` (outside `/srv/finlit-backups`, so the dump pruning never touches it), with the manifest `~/finedge_capture.sha256` (128 lines, made on the live server). There, `sha256sum -c` printed ALL-MATCH (642 MB, 128 files). The original stays on the live server | both servers; the manifest in `/home/ubuntu/finedge_capture.sha256` on the live server and beside the copy | nothing to undo; the copy can be removed there only by the owner's decision |
+| Console > Data source: Announcements | Shadow → FinLit Data (00:43 IST, the switch log has the row); the other 17 datasets unchanged | Redis/database switch rows | Undo on the switch-log row |
+
+The stored copy of FinEdge's answers (`finedge_raw`) is inside the database, so it is also in every nightly dump on the backup server (the newest there: 20 Dec 18:54 IST).
+
 **13 Dec 2026, task #682** (a new Docker volume; nothing removed or moved; created at the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
@@ -224,9 +402,22 @@ Where that server is (measured 13 Dec 2026, task #700): the FinData server, like
 
 `finlit/asset_archive.py`. A page Google fetched before a deploy and draws after it, or a tab left open, asks for the build files it was made with. Until 13 Dec 2026 those answered 404 once a deploy replaced them: 2% of Googlebot's requests in Search Console's crawl stats, many of them old chunks. The size is in the website's log line `asset archive: {...}` at each start (`deploy.sh logs app`). The cap is 400 MB, 1% of the disk.
 
+**18 Dec 2026, S6 (task #666)** (new files inside the app image only; no volume, nothing on the server's disk outside the image; nothing removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| A Brotli copy of each build script and style sheet (`/assets/<name>.br`, next to the file), written once by `frontend/scripts/precompress.mjs` in the image build. Measured 18 Dec 2026: 257 copies, 5.2 MB, beside 22.6 MB of plain files (their gzip would be 6.1 MB). | The website sends the copy, marked `Content-Encoding: br`, to a browser that takes br (`finlit/web.py` `precompressed`); every other browser gets the plain file, which Caddy compresses as before. The copies are build output, the same for everyone, nothing personal. They are not put in the old-build archive above (`asset_archive.servable` leaves `.br` out), so the archive's size does not change. | inside the image, `/app/web/assets` | remove the `precompress.mjs` line from the Dockerfile and deploy: the website then sends the plain files as before |
+
 ## Build cache
 
 The app image is built on GitHub and pulled, so the server seldom builds. The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.
+
+## Listings that no longer trade (task #789, 18 Dec 2026)
+`listing_seen` (migration 311): one row per listed symbol: the last night the provider's whole-market quote list held it (`last_seen`), the first
+day it was missing after that (`missing_since`, the day after its last stored close when FinLit holds one), that last close (`last_close`) and the
+night it was first counted as not trading (`stopped_on`). Written by the `listing` job inside its own transaction (`screener/trading.py`
+`record`); about 5,900 small rows, never pruned (a row is overwritten, never added twice). Nothing is deleted: a listing missing for more than 14
+days is only left out of counts, sums, medians and screens, and comes back the night the list holds it again.
 
 ## Next steps (not done yet)
 
@@ -235,3 +426,10 @@ The app image is built on GitHub and pulled, so the server seldom builds. The da
 3. **Copy backups off the server**: built on 11 Dec 2026 (`deploy/aws/backup-offsite.sh`, to another server over SSH; README "Backups on another server"). Once `BACKUP_REMOTE` is set, each dump is copied and checked there within the hour and the live server keeps only the newest 2 (7 GB of dumps on 11 Dec 2026 becomes about 1.8 GB). An S3 copy in another region (launch readiness item 2) is still open.
 4. **Give back the space of dead rows** in the tables rewritten every day (the "Dead rows" column) with `pg_repack`, outside market hours.
 5. **Clean up run logs** older than 180 days in tables with no clean-up rule (`ingest_runs`, `macro_run_log`, `macro_audit_log`, `digest_log`, `disclosure_runs`).
+
+**18 Dec 2026, task #802** (FinLit AI plan C1: one new table, nothing removed; created at the first deploy, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `doc_facts` (migration 260): each Learn doc with a Full report, its facts worked out every night from FinLit's own database (`finlit/learn/nightfacts.py`), the fingerprint of the figures a report writes in words, and what moved | new table; one row per doc (227 at most), a few KB of JSON each (not measured live yet: read `GET /api/admin/learn/facts` after the first night); the step runs inside `learn-docs` with a 4-minute budget, the docs worked out longest ago first | the database | drop the table and remove migration 260 with the PR (nothing else reads it) |
+

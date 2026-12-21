@@ -41,10 +41,11 @@ from fastapi.responses import Response
 from .. import jsonx
 from ..auth.routes import NO_STORE, Ctx, admin_ctx, fail, user_ctx
 from . import articles as A
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.kpis")
 
-PROMPT_VERSION = "kpi-1"
+PROMPT_VERSION = "kpi-2"   # kpi-2 (task #887): CET1, RoA and RoE added to the bank measures
 MODEL_DEFAULT = "claude-haiku-5-5"   # DOC_KPI_MODEL changes it
 DOC_CHARS = 90_000                   # the pages handed to the reader (about 24,000 tokens): the KPI pages of a presentation fit well within it
 MAX_TOKENS = 6000
@@ -81,6 +82,10 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("pcr", "Provision coverage ratio", "%", "provision coverage ratio (PCR)"),
         Measure("credit_cost", "Credit cost", "%", "credit cost (provisions as a % of average advances)"),
         Measure("car", "Capital adequacy ratio", "%", "capital adequacy ratio (CRAR or CAR, total)"),
+        # task #887 (the KPI registry, Banks pilot): the three the registry's bank KPIs add
+        Measure("cet1", "CET1 ratio", "%", "common equity tier 1 (CET1) ratio"),
+        Measure("roa", "Return on assets", "%", "return on assets (RoA), annualised when printed so"),
+        Measure("roe", "Return on equity", "%", "return on equity (RoE), annualised when printed so"),
     ),
     "cement": (
         Measure("volume", "Sales volume", "mt", "cement (and clinker) sales volume in the period"),
@@ -127,7 +132,7 @@ ALL_KEYS = {m.key: m for ms in MEASURES.values() for m in ms}
 
 
 # measures that are a balance on a date (not a flow over the period): "FY26" and "Q4 FY26" are the same 31 March, kept as "Q4 FY26"
-STOCK = {"deposits", "advances", "casa", "gnpa", "nnpa", "pcr", "car", "capacity", "headcount", "anda_filed", "anda_pending", "net_debt"}
+STOCK = {"deposits", "advances", "casa", "gnpa", "nnpa", "pcr", "car", "cet1", "capacity", "headcount", "anda_filed", "anda_pending", "net_debt"}
 
 
 def label_for(measure: str, label: str) -> str:
@@ -281,7 +286,7 @@ Reply with JSON only, no other text:
 {pages}"""
 
 KPI_WORDS = re.compile(r"\b(deposit|advance|casa|npa|nim|margin|coverage|credit cost|capital adequacy|crar|volume|capacity|mtpa|tonne|realisation|"
-                       r"constant currency|deal|tcv|headcount|employee|attrition|utili[sz]ation|geograph|north america|europe|anda|r&d|research|"
+                       r"cet\s*1|return on (?:assets|equity)|\bro[ae]\b|constant currency|deal|tcv|headcount|employee|attrition|utili[sz]ation|geograph|north america|europe|anda|r&d|research|"
                        r"formulation|units|vehicles|dispatch|export|electric|ev\b|cash flow|capex|net debt|borrowing)", re.I)
 
 
@@ -486,21 +491,31 @@ async def read_one(client: Any, model: str, doc: Dict[str, Any]) -> Tuple[str, L
     if not any(str(p or "").strip() for p in pages):
         return "empty", [], {"reason": "no readable page"}, 0
     prompt = build_prompt(doc["symbol"], doc["industry"], doc["kind"], doc.get("filed"), doc.get("title") or "", pages)
-    msg = await client.messages.create(model=model, max_tokens=MAX_TOKENS, messages=[{"role": "user", "content": prompt}])
+    msg = await ledger.anthropic(client, "doc-kpis", route="job:doc-kpis", model=model, max_tokens=MAX_TOKENS, messages=[{"role": "user", "content": prompt}])
     u = getattr(msg, "usage", None)
     usage = {"input": getattr(u, "input_tokens", 0) or 0, "output": getattr(u, "output_tokens", 0) or 0,
              "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0, "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0}
     micro = int(round(cost(model, usage) * 1e6))
     text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
+    from ..ai import pairs     # task #782 (plan F1): the input and reply kept as a training pair, with the checks' verdict
+
+    def lesson(verdict: str, grade: Dict[str, Any]) -> None:
+        pairs.keep("doc-kpis", model, prompt, text, verdict, {k: v for k, v in grade.items() if isinstance(v, (int, float, str, bool))},
+                   {"link": doc.get("link"), "symbol": doc.get("symbol"), "industry": doc.get("industry"), "kind": doc.get("kind"),
+                    "filed": str(doc.get("filed") or ""), "pages": len(pages)})
     got = parse(text)
     if got is None:
         stop = getattr(msg, "stop_reason", None)
+        lesson("failed", {"reason": "not the JSON asked for"})
         return "failed", [], {"reason": "the model declined" if stop == "refusal" else "the reply was not the JSON asked for", "stop": stop}, micro
     rows, report = check(got, pages, doc["industry"], doc.get("filed"))
     if not got:
+        lesson("unchecked", {**report, "reason": "the document prints none of the measures"})     # no check can confirm a "none"
         return "none", [], {**report, "reason": "the document prints none of the measures"}, micro
     if not rows:
+        lesson("failed", {**report, "reason": "no value survived the checks"})
         return "none", [], {**report, "reason": "no value survived the checks"}, micro
+    lesson("passed", report)
     return "ok", rows, report, micro
 
 

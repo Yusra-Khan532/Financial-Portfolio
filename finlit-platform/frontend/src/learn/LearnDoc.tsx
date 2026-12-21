@@ -9,9 +9,15 @@ import { useDocTitle } from "../lib/title";
 import { Icon } from "../lib/icons";
 import { LiveBlock } from "./LiveBlock";
 import { PeerFilters } from "./PeerFilters";
+import { FigureSources, useFigureNumbers } from "./FigureSources";
+import { ReportCharts } from "./ReportCharts";
 import { SinceLine } from "./TellMe";
+import { HighlightsBox } from "./Highlights";
+import { WhatChanged } from "./WhatChanged";
 import { HUB, PLAN_NAME, askAi, cleanHtml, follow, isGone, runs, sortTable, useLearnDoc, type DocPayload, type DocSection } from "./learnApi";
 import "../styles/learn640.css";
+import { LevelSwitch, SectionWords, useReaderLevel } from "../components/ReaderWords";
+import type { ReaderLevel } from "../lib/readerLevel";
 import { SelfCheck, TableExplainers, TermsPanel } from "./Analyst";   // task #795 (D12): from reader to analyst
 import { termsOf, type Term } from "./analyst";
 
@@ -31,6 +37,7 @@ function Body({ s, doc, terms = [] }: { s: DocSection; doc: DocPayload; terms?: 
   const box = useRef<HTMLDivElement>(null);
   const whole = useRef<HTMLDivElement>(null);           // task #795: the section's text and blocks, for "Explain this table" on every table
   const html = useMemo(() => cleanHtml(s.body_html), [s.body_html]);
+  useFigureNumbers(box, html, `src-${s.key}`);          // task #890 (A14, step c): each sourced figure numbered, its source listed below
   useEffect(() => {          // the doc tables' sort buttons (kd-sort): sort in place, a second press reverses
     const el = box.current;
     if (!el) return;
@@ -55,7 +62,9 @@ function Body({ s, doc, terms = [] }: { s: DocSection; doc: DocPayload; terms?: 
       <TableExplainers box={whole} html={html + (s.blocks || []).map((b) => b.html || "").join("")} terms={terms} docTitle={doc.title} aiOn={!!doc.ai_on} />
       {peer && html && <PeerFilters kind={peer} box={box} />}
       {s.kind ? <LiveBlock kind={s.kind} data={s.data} level={doc.level} /> : null}
+      <ReportCharts charts={s.charts} notes={s.chart_notes} />
       {html && <div ref={box} className="lk-html" dangerouslySetInnerHTML={{ __html: html }} />}
+      <FigureSources html={html} id={`src-${s.key}`} />
       {(s.blocks || []).map((b) => (
         <div key={b.id} className={"lk-blk" + (b.locked ? " is-locked" : "")}>
           {b.held ? <><div className="lk-bh"><b>{b.title}</b><Held /></div><div dangerouslySetInnerHTML={{ __html: cleanHtml(b.html) }} /></>
@@ -66,7 +75,11 @@ function Body({ s, doc, terms = [] }: { s: DocSection; doc: DocPayload; terms?: 
   );
 }
 
-function Section({ s, n, doc, skim, open, fold, unfold, terms }: { s: DocSection; n: number; doc: DocPayload; skim: boolean; open: (key: string) => void; fold?: string; unfold?: () => void; terms?: Term[] }) {
+function Section({ s, n, doc, skim, open, fold, unfold, level = "standard", terms }: { s: DocSection; n: number; doc: DocPayload; skim: boolean; open: (key: string) => void; fold?: string; unfold?: () => void; level?: ReaderLevel; terms?: Term[] }) {
+  // task #819 (D8): at the simple level a section shows its one-line answer and its words, the full text one tap away
+  const [full, setFull] = useState(false);
+  // only a section with written text folds; a locked, unwritten or live-data section shows as it always does
+  const short = level === "simple" && !full && !fold && !s.locked && !s.writing && !s.kind && !!s.body_html;
   return (
     <section id={s.key} className={"lk-sec" + (skim ? " is-skim" : "") + (fold ? " is-fold" : "")} aria-labelledby={`lk-h-${s.key}`}>
       <header className="lk-sh">
@@ -78,7 +91,10 @@ function Section({ s, n, doc, skim, open, fold, unfold, terms }: { s: DocSection
       </header>
       {s.lead && (skim ? <button type="button" className="lk-lead lk-open" onClick={() => open(s.key)}>{plainText(s.lead)}</button>
         : <p className="lk-lead" dangerouslySetInnerHTML={{ __html: cleanHtml(s.lead) }} />)}
-      {!skim && (fold ? <button type="button" className="lk-btn lk-btn-2 lk-unf" onClick={unfold}><Icon name="chevronDown" size={16} />Show this section</button> : <Body s={s} doc={doc} terms={terms} />)}
+      {!skim && !fold && !s.locked && <SectionWords lead={s.lead ?? ""} html={s.body_html ?? ""} level={level} />}
+      {!skim && (fold ? <button type="button" className="lk-btn lk-btn-2 lk-unf" onClick={unfold}><Icon name="chevronDown" size={16} />Show this section</button>
+        : short ? <p className="rw-more"><button type="button" className="lk-btn lk-btn-2" onClick={() => setFull(true)}><Icon name="chevronDown" size={16} />Read the full section</button></p>
+        : <Body s={s} doc={doc} terms={terms} />)}
     </section>
   );
 }
@@ -100,6 +116,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
   const nav = useNavigate();
   const qc = useQueryClient();
   const [skim, setSkim] = useState(false);
+  const [level, setLevel] = useReaderLevel();
   const [lens, setLens] = useState("all");
   const [unf, setUnf] = useState<Record<string, true>>({});
   const lensed = doc.view === "full" && doc.sections.some((s) => (s.lenses?.length ?? 0) > 0);
@@ -145,7 +162,10 @@ export function DocView({ doc }: { doc: DocPayload }) {
             : <Link className="lk-btn lk-btn-2" to="/plans" title="FinLit AI comes with paid plans">FinLit AI comes with paid plans</Link>}
         </span>
       </div>
+      <HighlightsBox box={doc.highlights} />
+      <LevelSwitch level={level} onChange={setLevel} />
       <SinceLine since={doc.since} jump={jump} />
+      <WhatChanged changed={doc.changed} jump={jump} />
       <TermsPanel terms={terms} />
       <p className="lk-legend"><span className="lk-acc lk-acc-free">Free</span> for everyone <span className="lk-acc lk-acc-gold">Gold</span> detail on Gold and up
         <span className="lk-acc lk-acc-plat">Platinum</span> Sector Pulse and Rotation detail <span className="lk-viewas">Viewing as: <b>{PLAN_NAME[doc.plan]}</b></span></p>
@@ -157,7 +177,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
       <label className="lk-jump"><span>Jump to a section</span>
         <select value="" onChange={(e) => e.target.value && jump(e.target.value)}><option value="">Choose…</option>{doc.sections.map((s) => <option key={s.key} value={s.key}>{s.no}. {s.title}{s.locked ? " (locked)" : ""}{s.held ? ` (${HELD_TAG})` : ""}</option>)}</select></label>
       <div className={"lk-secs" + (skim ? " is-skim" : "")}>
-        {parts.map((p, i) => (p.locked ? <LockGroup key={"g" + i} items={p.items} n={n} signedIn={doc.signed_in} skim={skim} /> : <Section key={p.s.key} s={p.s} n={n} doc={doc} skim={skim} open={open}
+        {parts.map((p, i) => (p.locked ? <LockGroup key={"g" + i} items={p.items} n={n} signedIn={doc.signed_in} skim={skim} /> : <Section key={p.s.key} s={p.s} n={n} doc={doc} skim={skim} open={open} level={level}
           fold={folded(p.s) ? reader.toLowerCase() : undefined} unfold={() => setUnf((u) => ({ ...u, [p.s.key]: true }))} terms={terms} />))}
       </div>
       {!skim && <SelfCheck doc={doc} terms={terms} />}

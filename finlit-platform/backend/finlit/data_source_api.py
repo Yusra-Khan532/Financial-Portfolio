@@ -2,7 +2,8 @@
 
   GET  /api/admin/data-source               every dataset's mode and the source live now, the refused-key state, the switch log, the ready-to-switch
                                             summary (shadow nights), the worst differences, the jobs the platform will replace
-  POST /api/admin/data-source/mode          one dataset: {dataset, mode}
+  POST /api/admin/data-source/mode          one dataset: {dataset, mode, confirmNotReady}; FinLit Data or Frozen for a dataset that is not ready
+                                            (fewer clean shadow nights than needed) answers 409 unless confirmNotReady is true (task #899)
   POST /api/admin/data-source/main          the main switch: {target: finedge | platform, includeNotReady}
   POST /api/admin/data-source/undo          {id}: back to the mode before that switch
   POST /api/admin/data-source/finedge-ok    FinEdge answers again: the safety net steps back
@@ -68,6 +69,12 @@ class ModeIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     dataset: str = Field(max_length=40)
     mode: Literal["finedge", "shadow", "platform", "frozen"]
+    confirmNotReady: bool = False
+
+
+# Task #899: the modes that take the dataset off FinEdge's live answers. Shadow still serves FinEdge (the platform is only compared in the
+# background, and that is how a dataset becomes ready), so it needs no confirmation; FinEdge is the way back.
+NEEDS_READY = ("platform", "frozen")
 
 
 class MainIn(BaseModel):
@@ -105,10 +112,18 @@ async def set_mode(body: ModeIn, request: Request, ctx=Depends(admin_ctx)):
         raise HTTPException(status_code=422, detail="unknown dataset")
     if body.mode == "platform" and not dp.platform_configured(request.app.state.settings):
         raise HTTPException(status_code=422, detail="Set DATA_PLATFORM_API_KEY on the server first: without it the platform cannot be asked.")
-    await limit(request, "data_source", ctx.user_id or "admin", 60, 600)
     store = request.app.state.store
+    if body.mode in NEEDS_READY and not body.confirmNotReady:
+        async with store.pool.acquire() as conn:
+            current = (await dsrc.load(conn))["modes"].get(body.dataset, "finedge")
+            rd = next((x for x in await dsrc.readiness(conn) if x["dataset"] == body.dataset), None)
+        if current != body.mode and not (rd and rd["ready"]):
+            nights = f"{rd['cleanNights']} of {rd['needed']} clean nights" if rd else "no clean nights"
+            label = rd["label"] if rd else body.dataset
+            raise HTTPException(status_code=409, detail=f"{label} is not ready: {nights}. Confirm to switch it anyway (confirmNotReady).")
+    await limit(request, "data_source", ctx.user_id or "admin", 60, 600)
     res = await dsrc.set_mode(store.pool, store.redis, _actor(ctx), body.dataset, body.mode)
-    await audit(store.pool, ctx.user_id, "data_source_switch", f"{body.dataset}:{body.mode}", ip_of(request))
+    await audit(store.pool, ctx.user_id, "data_source_switch", f"{body.dataset}:{body.mode}{' +not-ready' if body.confirmNotReady else ''}", ip_of(request))
     return _out({**res, **await _state(request)})
 
 
