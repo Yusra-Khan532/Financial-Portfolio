@@ -898,7 +898,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="A company's revenue mix by segment and by geography (task #889, docs/finlit-ai/UPGRADE-PLAN.md section 3 point 5): each kept "
                  "results filing read by rules, no model, for the segment revenue table SEBI's Reg 33 makes every company with more than one "
                  "segment print (three quarters and the full year a filing), each row kept with its page and line and only when the segments "
-                 "add up to the printed total; newest first; database only; /api/company-mix/<symbol>; resumable"),
+                 "add up to the printed total; and each kept annual report for its geography note (two years); newest first; database only; "
+                 "/api/company-mix/<symbol>; resumable"),
         Job("reported-eps", ("reported-eps", "--max-minutes", "8", "--limit", "120", "--batch", "20"), cls="light", priority=64, max_runtime_min=12,
             weight_mb=170, stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="reported-eps",
             min_gap_min=30,
