@@ -51,15 +51,15 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 | deep |
 | 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 |  |
 | 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 | deep |
-| 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 |  |
+| 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 | deep |
 | 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 | deep |
-| 50 | even | `A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles` | Passenger Cars & Utility Vehicles | sub | 8 | 11,44,326 |  |
+| 50 | even | `A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles` | Passenger Cars & Utility Vehicles | sub | 8 | 11,44,326 | deep |
 | 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 | deep |
-| 52 | even | `A-B-financial-services--insurance--life-insurance` | Life Insurance | sub | 6 | 9,61,889 |  |
+| 52 | even | `A-B-financial-services--insurance--life-insurance` | Life Insurance | sub | 6 | 9,61,889 | deep |
 | 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 | deep |
-| 54 | even | `A-I-capital-goods--aerospace-defense` | Aerospace & Defense | industry | 33 | 9,42,809 |  |
+| 54 | even | `A-I-capital-goods--aerospace-defense` | Aerospace & Defense | industry | 33 | 9,42,809 | deep |
 | 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 | deep |
-| 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 |  |
+| 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 | deep |
 | 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 | deep |
 | 58 | even | `A-S-construction` | Construction | sector | 180 | 9,17,821 |  |
 | 59 | odd | `A-I-construction-materials--cement-cement-products` | Cement & Cement Products | industry | 46 | 9,17,531 | deep |
