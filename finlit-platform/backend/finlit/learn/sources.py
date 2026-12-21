@@ -103,8 +103,9 @@ def _file(url: Optional[str]) -> str:
 def matched(cell_src: Any, doc_link: Optional[str], doc_src: Any = None) -> Optional[Dict[str, Any]]:
     """The source a figure may carry when its record holds both its own src and the document it is printed in (A13's KPI cells, #1975; the
     acceptance rule of A3-auto and the coordinator, 21 Dec 2026). Without a document link: the src checked. Without a src: the document's
-    (`doc_src`, else nothing). With both: the src only when its file is the document's file and both pass check(); otherwise None, and the
-    figure is written unmarked, never linked to a page that is not its document."""
+    (`doc_src`, else nothing). With both: the src when its file is the document's file and both pass check(); otherwise the document's
+    own source (`doc_src`, else the src pointed at the document's link), checked, so a stale src never points away from the document and a
+    document that fails check() leaves the figure unmarked (A3-auto's spec, 21 Dec 2026)."""
     c = check(cell_src) if cell_src else None
     if not doc_link:
         return c
@@ -113,4 +114,4 @@ def matched(cell_src: Any, doc_link: Optional[str], doc_src: Any = None) -> Opti
     d = check(doc_src) if doc_src else check(dict(cell_src, url=doc_link) if isinstance(cell_src, dict) else None)
     if c and d and _file(c["url"]) == _file(d["url"]):
         return c
-    return None
+    return d
