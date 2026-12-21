@@ -157,7 +157,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 151 | odd | `A-B-textiles--textiles-apparels--garments-apparels` | Garments & Apparels | sub | 66 | 1,03,243 || deep |
 | 152 | even | `A-B-metals-mining--diversified-metals--diversified-metals` | Diversified Metals | sub | 5 | 1,02,254 |  |
 | 153 | odd | `A-I-metals-mining--diversified-metals` | Diversified Metals | industry | 5 | 1,02,254 || deep |
-| 154 | even | `A-B-consumer-services--retailing--internet-catalogue-retail` | Internet & Catalogue Retail | sub | 10 | 1,00,190 |  |
+| 154 | even | `A-B-consumer-services--retailing--internet-catalogue-retail` | Internet & Catalogue Retail | sub | 10 | 1,00,190 | deep |
 | 155 | odd | `A-B-services--transport-infrastructure--airport-airport-services` | Airport & Airport services | sub | 2 | 99,156 || deep |
 | 156 | even | `A-I-diversified--diversified` | Diversified | industry | 19 | 97,567 |  |
 | 157 | odd | `A-M-diversified` | Diversified | macro | 19 | 97,567 || deep |
