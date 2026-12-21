@@ -31,9 +31,11 @@ export function markSentences(text: string, figure: string | null): { s: string;
   const out: { s: string; hit: boolean }[] = [];
   for (const s of parts.filter(Boolean)) {
     const hit = !!d && (s.includes(d) || (!!plain && s.replace(/,/g, "").includes(plain)));
-    const at = hit && d ? s.indexOf(d) : -1;
-    if (!hit || s.length <= LONG || at < 0) { out.push({ s, hit }); continue; }
-    let from = Math.max(0, at - AROUND), to = Math.min(s.length, at + d!.length + AROUND);
+    // the figure as the page prints it, with or without thousands commas (the link's "12075" finds the page's "12,075", and the other way round)
+    const found = hit && plain ? new RegExp(plain.split("").map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(",?")).exec(s) : null;
+    if (!hit || s.length <= LONG || !found) { out.push({ s, hit }); continue; }
+    const at = found.index;
+    let from = Math.max(0, at - AROUND), to = Math.min(s.length, at + found[0].length + AROUND);
     while (from > 0 && s[from - 1] !== " ") from--;          // whole words only
     while (to < s.length && s[to] !== " ") to++;
     if (from > 0) out.push({ s: s.slice(0, from).trim(), hit: false });

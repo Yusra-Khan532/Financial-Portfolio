@@ -38,6 +38,16 @@ describe("a filing page from an answer's figure", () => {
     expect(hit[0].s.length).toBeLessThan(160);
     expect(m.map((x) => x.s).join(" ").replace(/\s+/g, " ")).toBe(`${filler} Gross NPA ratio 2.39 for the quarter ${filler}`);   // nothing lost
   });
+  it("windows the figure when the page prints thousands commas the link does not have (B3's review)", () => {
+    const filler = Array.from({ length: 60 }, (_, i) => `item${i} ${i * 3}`).join(" ");
+    const hit = markSentences(`${filler} Net profit 12,075 crore ${filler}`, "₹12075 Cr").filter((x) => x.hit);
+    expect(hit).toHaveLength(1);
+    expect(hit[0].s).toContain("12,075");
+    expect(hit[0].s.length).toBeLessThan(160);
+    const dot = markSentences(`${filler} Gross NPA 2.39 per cent ${filler}`, "2.39%").filter((x) => x.hit);
+    expect(dot).toHaveLength(1);
+    expect(dot[0].s).toContain("2.39");                                       // a decimal point is matched as a point, not any character
+  });
   it("marks the sentence, names the page and opens the exchange's file at it", async () => {
     render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/filing/0123456789abcdef/7?f=%E2%82%B912%2C075%20Cr"]}>
       <Routes><Route path="/filing/:id/:page" element={<FilingPage />} /></Routes></MemoryRouter></QueryClientProvider>);
