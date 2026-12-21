@@ -19,6 +19,18 @@ BANKS = "A-I-financial-services--banks"
 FINTECH = "A-I-financial-services--financial-technology"
 AMC = "A-B-financial-services--capital-markets--asset-management-company"
 CAP_MKTS = "A-I-financial-services--capital-markets"
+# task #894: power (CEA). Doc ids of finlit/learn/tree.py, ranked in docs/learn-deep/A3-RANKING.md: the Utilities macro sector (34), the Power
+# industry (35) and sector (36), the Power Generation (63) and Integrated Power Utilities (80) sub-industries.
+UTILITIES = "A-M-utilities"
+POWER_SEC = "A-S-power"
+POWER = "A-I-power--power"
+POWER_GEN = "A-B-power--power--power-generation"
+POWER_INT = "A-B-power--power--integrated-power-utilities"
+# The all India totals describe the whole power industry (every power sub-industry gets them through its parent: generation, transmission,
+# distribution, trading); the breakdowns by fuel and by owner describe the generators.
+POWER_ALL = (UTILITIES, POWER_SEC, POWER)
+POWER_GENS = (UTILITIES, POWER_SEC, POWER, POWER_GEN, POWER_INT)
+_GEN = "CEA's monthly generation report (thermal, nuclear and large hydro stations above 25 MW, and imports from Bhutan; other renewables excluded)"
 
 
 @dataclass(frozen=True)
@@ -49,6 +61,36 @@ SERIES: Tuple[Series, ...] = (
     Series("mf_aum", "Mutual fund assets under management", "Rs crore", "amfi", (AMC, CAP_MKTS), "Net assets under management at the month's end"),
     Series("upi_volume", "UPI transactions", "million", "upi", (FINTECH, BANKS), "UPI transactions in the month (not read: see the family's state)"),
     Series("upi_value", "UPI value", "Rs crore", "upi", (FINTECH, BANKS), "Value of UPI transactions in the month (not read: see the family's state)"),
+    Series("cea_gen_total", "Power generation, all India", "BU", "cea", POWER_ALL, f"Electricity generated in the month: {_GEN}"),
+    Series("cea_gen_thermal", "Power generation, thermal", "BU", "cea", POWER_GENS, "Thermal (coal, lignite, gas, diesel) stations' generation in the month"),
+    Series("cea_gen_nuclear", "Power generation, nuclear", "BU", "cea", POWER_GENS, "Nuclear stations' generation in the month"),
+    Series("cea_gen_hydro", "Power generation, large hydro", "BU", "cea", POWER_GENS, "Hydro stations above 25 MW: generation in the month"),
+    Series("cea_gen_bhutan", "Power imports from Bhutan", "BU", "cea", POWER_GENS, "Electricity imported from Bhutan's hydro stations in the month"),
+    Series("cea_gen_total_growth", "Power generation, growth on last year", "%", "cea", POWER_ALL,
+           "The month's all India generation against the same month last year, as CEA's report states it"),
+    Series("cea_gen_ytd", "Power generation, April to date", "BU", "cea", POWER_ALL, f"Electricity generated from April to the month: {_GEN}"),
+    Series("cea_gen_ytd_growth", "Power generation April to date, growth on last year", "%", "cea", POWER_ALL,
+           "April-to-date generation against the same period last year, as CEA's report states it"),
+    Series("cea_cap_total", "Installed power capacity, all India", "MW", "cea", POWER_ALL, "All India installed capacity at the month's end, every mode and owner"),
+    Series("cea_cap_thermal", "Installed capacity, thermal", "MW", "cea", POWER_GENS, "Coal, lignite, gas and diesel capacity at the month's end"),
+    Series("cea_cap_coal", "Installed capacity, coal", "MW", "cea", POWER_GENS, "Coal-fired capacity at the month's end"),
+    Series("cea_cap_lignite", "Installed capacity, lignite", "MW", "cea", POWER_GENS, "Lignite-fired capacity at the month's end"),
+    Series("cea_cap_gas", "Installed capacity, gas", "MW", "cea", POWER_GENS, "Gas-fired capacity at the month's end"),
+    Series("cea_cap_hydro", "Installed capacity, large hydro", "MW", "cea", POWER_GENS, "Hydro capacity at the month's end (small hydro is with the renewables)"),
+    Series("cea_cap_nuclear", "Installed capacity, nuclear", "MW", "cea", POWER_GENS, "Nuclear capacity at the month's end"),
+    Series("cea_cap_res", "Installed capacity, renewable sources", "MW", "cea", POWER_GENS, "Solar, wind, small hydro and bio-power capacity at the month's end"),
+    Series("cea_cap_solar", "Installed capacity, solar", "MW", "cea", POWER_GENS, "Solar capacity at the month's end"),
+    Series("cea_cap_wind", "Installed capacity, wind", "MW", "cea", POWER_GENS, "Wind capacity at the month's end"),
+    Series("cea_cap_small_hydro", "Installed capacity, small hydro", "MW", "cea", POWER_GENS, "Small hydro capacity at the month's end"),
+    Series("cea_cap_bio", "Installed capacity, bio-power", "MW", "cea", POWER_GENS, "Biomass, cogeneration and waste-to-energy capacity at the month's end"),
+    Series("cea_cap_central", "Installed capacity, central sector", "MW", "cea", POWER_GENS, "Capacity owned by central government companies at the month's end"),
+    Series("cea_cap_state", "Installed capacity, state sector", "MW", "cea", POWER_GENS, "Capacity owned by state utilities at the month's end"),
+    Series("cea_cap_private", "Installed capacity, private sector", "MW", "cea", POWER_GENS, "Privately owned capacity at the month's end"),
+    Series("cea_peak_demand", "Peak power demand, all India", "MW", "cea", POWER_ALL, "The month's highest all India demand (CEA's power supply position)"),
+    Series("cea_peak_met", "Peak power demand met, all India", "MW", "cea", POWER_ALL, "The month's highest all India demand met"),
+    Series("cea_peak_not_met", "Peak demand not met, all India", "MW", "cea", POWER_ALL, "Peak demand less peak met in the month"),
+    Series("cea_peak_demand_ytd", "Peak power demand, April to date", "MW", "cea", POWER_ALL, "The highest all India demand from April to the month"),
+    Series("cea_peak_met_ytd", "Peak power demand met, April to date", "MW", "cea", POWER_ALL, "The highest all India demand met from April to the month"),
 )
 BY_KEY: Dict[str, Series] = {s.key: s for s in SERIES}
 
@@ -61,6 +103,10 @@ FAMILIES: Dict[str, Dict[str, str]] = {
              "routes": "1. FinLit's own copy of AMFI's monthly report (the mf-industry job); 2. AMFI's site through the server's relay (the same job)"},
     "upi": {"name": "NPCI, UPI product statistics", "home": "https://www.npci.org.in/what-we-do/upi/product-statistics",
             "routes": "1. NPCI's product statistics page; 2. PIB's and the Department of Financial Services' press releases; 3. RBI's payment system indicators"},
+    "cea": {"name": "Central Electricity Authority: monthly generation, installed capacity and peak power supply position",
+            "home": "https://cea.nic.in/?lang=en",
+            "routes": "1. each report at its own monthly address (npp.gov.in for generation and capacity, cea.nic.in for peak demand), the newest "
+                      "complete month first; 2. links.json, a fallback for an address CEA moves"},
 }
 
 
