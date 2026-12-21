@@ -1,0 +1,1688 @@
+{
+ "doc_id": "A-I-fast-moving-consumer-goods--diversified-fmcg",
+ "industry": "Diversified FMCG",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T06:05:54+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Diversified FMCG",
+  "column": "industry",
+  "value": "Diversified FMCG",
+  "industry": null,
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-fast-moving-consumer-goods--diversified-fmcg",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "rcpl",
+    "name": "Reliance Consumer Products",
+    "cin": null,
+    "basic_industry": "Diversified FMCG",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Reliance Industries Limited (83.56%)",
+    "what": "The Reliance group's FMCG business, a direct 83.56% subsidiary of the listed Reliance Industries, making, distributing and selling beverages, staples, confectionery, snacks, biscuits, processed food, personal and home care and pet food; the FMCG business was transferred to it with effect from 1 December 2025, and its results sit inside Reliance Industries' consolidated results.",
+    "aliases": [
+     "Reliance Consumer Products Limited",
+     "RCPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "patanjali_ayurved",
+    "name": "Patanjali Ayurved",
+    "cin": null,
+    "basic_industry": "Diversified FMCG",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The flagship company of the Patanjali group, established in 2006, making and trading FMCG, herbal and Ayurvedic products under the PATANJALI brand; its present business covers Ayurvedic products and their trading, rice trading, biscuits and confectionery, dairy, packaging and pooja items.",
+    "aliases": [
+     "Patanjali Ayurved Limited",
+     "PAL"
+    ],
+    "site": null
+   },
+   {
+    "key": "wipro_enterprises",
+    "name": "Wipro Enterprises",
+    "cin": null,
+    "basic_industry": "Diversified",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The Azim Premji-owned company that took over Wipro Limited's non-IT divisions from 1 April 2012; its Wipro Consumer Care and Lighting division sells personal wash, skin care, toiletries, wellness and household products (Santoor, Enchanteur, Bio-Essence and Yardley among its brands), lighting and office furniture, and its Wipro Infrastructure Engineering division makes hydraulics and automation equipment. CareEdge classifies it as Diversified.",
+    "aliases": [
+     "Wipro Enterprises (P) Limited",
+     "Wipro Enterprises Private Limited",
+     "WEL"
+    ],
+    "site": null
+   },
+   {
+    "key": "cavinkare",
+    "name": "CavinKare",
+    "cin": null,
+    "basic_industry": "Personal Care",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An FMCG maker incorporated in 1990 by C K Ranganathan that began in personal care (shampoos such as Chik, Meera and Nyle, hair colour, talcs) and diversified into dairy (Cavin), foods, snacks and fruit-based beverages; personal care is about 70% of its revenue, and its non-FMCG business moved to CKR Retail from 1 April 2023.",
+    "aliases": [
+     "CavinKare Private Limited",
+     "CavinKare Pvt Ltd",
+     "CKPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "rcpl",
+    "measure": "revenue",
+    "label": "Revenue of the FMCG business, about (CareEdge, 29 Apr 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "Apr–Dec 2025 (9M FY2026)",
+    "period_end": "2025-12-31",
+    "value": 15000,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120417_Reliance_Consumer_Products_Limited.pdf",
+    "page": 2,
+    "quote": "RCPL’s FMCG business has demonstrated healthy growth in its scale of operations with revenue of ~₹15,000 crore for 9MFY26 (1.8x y-o-y growth)."
+   },
+   {
+    "company": "rcpl",
+    "measure": "revenue_growth_multiple",
+    "label": "Revenue growth on a year earlier, times (CareEdge, 29 Apr 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "Apr–Dec 2025 (9M FY2026)",
+    "period_end": "2025-12-31",
+    "value": 1.8,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120417_Reliance_Consumer_Products_Limited.pdf",
+    "page": 2,
+    "quote": "RCPL’s FMCG business has demonstrated healthy growth in its scale of operations with revenue of ~₹15,000 crore for 9MFY26 (1.8x y-o-y growth)."
+   },
+   {
+    "company": "rcpl",
+    "measure": "net_worth",
+    "label": "Net worth (CareEdge, 29 Apr 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "as on 1 Dec 2025",
+    "period_end": "2025-12-01",
+    "value": 3925,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120417_Reliance_Consumer_Products_Limited.pdf",
+    "page": 2,
+    "quote": "The company has comfortable financial risk profile supported by a net worth of ₹3,925 crore against debt of ₹6,344 crore as on December 1, 2025"
+   },
+   {
+    "company": "rcpl",
+    "measure": "debt",
+    "label": "Debt (CareEdge, 29 Apr 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "as on 1 Dec 2025",
+    "period_end": "2025-12-01",
+    "value": 6344,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120417_Reliance_Consumer_Products_Limited.pdf",
+    "page": 2,
+    "quote": "The company has comfortable financial risk profile supported by a net worth of ₹3,925 crore against debt of ₹6,344 crore as on December 1, 2025"
+   },
+   {
+    "company": "rcpl",
+    "measure": "parent_holding",
+    "label": "Reliance Industries' stake (CareEdge, 29 Apr 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "as on 29 Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 83.56,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120417_Reliance_Consumer_Products_Limited.pdf",
+    "page": 2,
+    "quote": "Reliance Consumer Products Limited (RCPL) is a direct 83.56% subsidiary of Reliance Industries Limited"
+   },
+   {
+    "company": "rcpl",
+    "measure": "rated_facilities",
+    "label": "Bank facilities rated (CareEdge, 29 Apr 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "as on 29 Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 12000,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120417_Reliance_Consumer_Products_Limited.pdf",
+    "page": 1,
+    "quote": "Long-term/short-term bank facilities 12,000"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "revenue",
+    "label": "Operating revenue, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 2691.78,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "Operating Revenue Rs. Crs. 6420.7 3780.83 2691.78"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "revenue",
+    "label": "Operating revenue, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 3780.83,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "Operating Revenue Rs. Crs. 6420.7 3780.83 2691.78"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "revenue",
+    "label": "Operating revenue, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 6420.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "Operating Revenue Rs. Crs. 6420.7 3780.83 2691.78"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "ebitda",
+    "label": "EBITDA, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 201.86,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "EBITDA Rs. Crs. 620.7 348.22 201.86"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "ebitda",
+    "label": "EBITDA, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 348.22,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "EBITDA Rs. Crs. 620.7 348.22 201.86"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "ebitda",
+    "label": "EBITDA, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 620.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "EBITDA Rs. Crs. 620.7 348.22 201.86"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 265.51,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "PAT Rs. Crs. 2820.38 2132.67 265.51"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2132.67,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "PAT Rs. Crs. 2820.38 2132.67 265.51"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 2820.38,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "PAT Rs. Crs. 2820.38 2132.67 265.51"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "net_worth",
+    "label": "Tangible net worth, standalone (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 9781.19,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "Tangible Net Worth Rs. Crs. 7374.92 9510.30 9781.19"
+   },
+   {
+    "company": "patanjali_ayurved",
+    "measure": "promoter_holding",
+    "label": "Shares held by the managing director (Brickwork, 12 Nov 2026) (read 21 Dec 2026 11:33 IST)",
+    "period": "as on 12 Nov 2026",
+    "period_end": "2026-11-12",
+    "value": 98.54,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.brickworkratings.com/Admin/PressRelease/Patanjali-Ayurved-12Nov2026.pdf",
+    "page": 2,
+    "quote": "A majority (98.54%) of the Company’s shareholding is held by Acharya Balkrishna (Managing Director)."
+   },
+   {
+    "company": "wipro_enterprises",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, 16 Dec 2024) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 16934,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121201_Wipro_Enterprises_(P)_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 15,407 16,934"
+   },
+   {
+    "company": "wipro_enterprises",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, 16 Dec 2024) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 15407,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121201_Wipro_Enterprises_(P)_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 15,407 16,934"
+   },
+   {
+    "company": "wipro_enterprises",
+    "measure": "ebitda",
+    "label": "PBILDT, consolidated (CareEdge, 16 Dec 2024) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 2002,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121201_Wipro_Enterprises_(P)_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT 1,478 2,002"
+   },
+   {
+    "company": "wipro_enterprises",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, 16 Dec 2024) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1903,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121201_Wipro_Enterprises_(P)_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 1,410 1,903"
+   },
+   {
+    "company": "wipro_enterprises",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, 16 Dec 2024) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 1410,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121201_Wipro_Enterprises_(P)_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 1,410 1,903"
+   },
+   {
+    "company": "wipro_enterprises",
+    "measure": "consumer_care_share",
+    "label": "Share of consolidated total income from consumer care (CareEdge, 16 Dec 2024) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 61,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121201_Wipro_Enterprises_(P)_Limited.pdf",
+    "page": 2,
+    "quote": "In FY24, ~61% (PY: 65%) of the consolidated total income was derived from the consumer care segment."
+   },
+   {
+    "company": "wipro_enterprises",
+    "measure": "consumer_care_growth",
+    "label": "Consumer care and lighting sales growth (CareEdge, 16 Dec 2024) (read 21 Dec 2026 11:33 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 3,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121201_Wipro_Enterprises_(P)_Limited.pdf",
+    "page": 2,
+    "quote": "CCLG sales saw a modest growth of 3% in FY24."
+   },
+   {
+    "company": "cavinkare",
+    "measure": "revenue",
+    "label": "Revenue, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1911,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "CKPL’s revenues increased by 10% to Rs.1911 crore in fiscal 2025 from Rs.1766 crore in fiscal 2024"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "revenue",
+    "label": "Revenue, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1766,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "CKPL’s revenues increased by 10% to Rs.1911 crore in fiscal 2025 from Rs.1766 crore in fiscal 2024"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "net_profit",
+    "label": "Profit after tax (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 185,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "driven profit after tax of Rs.185 crore during the fiscal 2025"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "op_margin",
+    "label": "Operating margin, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 11,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "Operating margin of CKPL on consolidated basis improved to 11% in fiscal 2025 as compared to 7% in fiscal 2024"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "op_margin",
+    "label": "Operating margin, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "Operating margin of CKPL on consolidated basis improved to 11% in fiscal 2025 as compared to 7% in fiscal 2024"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "advertising_share",
+    "label": "Advertising and sales promotion, share of revenue (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 14,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "increased its advertising and sales promotion expenses from 12% in fiscal 2024 to 14% in fiscal 2025"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "advertising_share",
+    "label": "Advertising and sales promotion, share of revenue (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 12,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "increased its advertising and sales promotion expenses from 12% in fiscal 2024 to 14% in fiscal 2025"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "debt",
+    "label": "Overall debt (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "as on 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 106,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "The company’s overall debt was at Rs.106 crore as of March 31, 2025"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "personal_care_share",
+    "label": "Personal care share of revenue, about (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 70,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "PC segment (~70% of revenues) grew by 5%"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "personal_care_growth",
+    "label": "Personal care revenue growth (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "PC segment (~70% of revenues) grew by 5%"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "palm_stearin_share",
+    "label": "Palm stearin, share of raw material requirement (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 11:34 IST)",
+    "period": "as on 17 Oct 2025",
+    "period_end": "2025-10-17",
+    "value": 60,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "sensitive to the prices of palm stearin, which accounts for 60% of the raw material requirement"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 5,
+  "total_value_cr": 901456,
+  "total_value_text": "9,01,456",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 32.7,
+  "median_pb": 5.2,
+  "median_roe": 13.1,
+  "median_roce": 14.2,
+  "median_operating_margin": 6.9,
+  "median_sales_cagr": 7.4,
+  "median_profit_cagr": 9.5,
+  "median_return_1y": -3.9,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 32.2,
+  "with_pe_ttm": 5,
+  "rose_1y": 2,
+  "fell_1y": 3,
+  "with_return_1y": 5,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 5,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 5,
+   "revenue": [
+    39311.6,
+    40035.1,
+    42291.2,
+    49087.7,
+    50957.0
+   ],
+   "net_profit": [
+    7790.6,
+    11595.2,
+    8502.2,
+    7070.0,
+    6983.8
+   ],
+   "revenue_text": [
+    "39,312",
+    "40,035",
+    "42,291",
+    "49,088",
+    "50,957"
+   ],
+   "net_profit_text": [
+    "7,791",
+    "11,595",
+    "8,502",
+    "7,070",
+    "6,984"
+   ],
+   "revenue_yoy_pct": 29.6,
+   "revenue_qoq_pct": 3.8,
+   "net_profit_yoy_pct": -10.4,
+   "net_profit_qoq_pct": -1.2,
+   "op_margin_pct": [
+    26.7,
+    27.0,
+    25.9,
+    18.8,
+    19.4
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "HINDUNILVR",
+   "isin": "INE030A01027",
+   "name": "Hindustan Unilever Ltd",
+   "market_cap": 511647.0,
+   "pe": 48.34,
+   "pb": 10.49,
+   "roe": 21.82,
+   "roce": 22.97,
+   "dividend_yield": 1.88,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.51,
+   "profit_cagr": 13.47,
+   "operating_margin": 21.73,
+   "return_1y": -3.88,
+   "ret_3m": 12.71,
+   "ret_6m": -1.84,
+   "pct_from_high": 12.18,
+   "sector": "Diversified FMCG",
+   "market_cap_text": "5,11,647",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Diversified FMCG",
+   "nse_industry": "Diversified FMCG",
+   "basic_industry": "Diversified FMCG",
+   "ttm_net_profit": 10577.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 48.37,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 56.8
+  },
+  {
+   "symbol": "ITC",
+   "isin": "INE154A01025",
+   "name": "ITC Ltd",
+   "market_cap": 382180.75,
+   "pe": 20.26,
+   "pb": 5.36,
+   "roe": 26.44,
+   "roce": 33.01,
+   "dividend_yield": 4.75,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.09,
+   "profit_cagr": 9.47,
+   "operating_margin": 23.33,
+   "return_1y": -23.83,
+   "ret_3m": 16.28,
+   "ret_6m": 4.76,
+   "pct_from_high": 25.45,
+   "sector": "Diversified FMCG",
+   "market_cap_text": "3,82,181",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Diversified FMCG",
+   "nse_industry": "Diversified FMCG",
+   "basic_industry": "Diversified FMCG",
+   "ttm_net_profit": 18881.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.24,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 42.4
+  },
+  {
+   "symbol": "HNDFDS",
+   "isin": "INE254N01026",
+   "name": "Hindustan Foods Ltd",
+   "market_cap": 6548.87,
+   "pe": 39.84,
+   "pb": 5.19,
+   "roe": 13.14,
+   "roce": 14.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.94,
+   "sales_cagr": 25.12,
+   "profit_cagr": 34.08,
+   "operating_margin": 6.93,
+   "return_1y": 3.76,
+   "ret_3m": -13.7,
+   "ret_6m": -2.57,
+   "pct_from_high": 20.39,
+   "sector": "Diversified FMCG",
+   "market_cap_text": "6,549",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Diversified FMCG",
+   "nse_industry": "Diversified FMCG",
+   "basic_industry": "Diversified FMCG",
+   "ttm_net_profit": 165.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 39.58,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "GODAVARIB",
+   "isin": "INE497S01012",
+   "name": "Godavari Biorefineries Ltd",
+   "market_cap": 856.38,
+   "pe": 32.74,
+   "pb": 1.15,
+   "roe": 3.53,
+   "roce": 7.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": -0.58,
+   "profit_cagr": -43.57,
+   "operating_margin": 4.37,
+   "return_1y": -38.33,
+   "ret_3m": -30.57,
+   "ret_6m": -43.07,
+   "pct_from_high": 52.66,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "856",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Diversified FMCG",
+   "nse_industry": "Diversified FMCG",
+   "basic_industry": "Diversified FMCG",
+   "ttm_net_profit": 26.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.23,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "RANASUG",
+   "isin": "INE625B01014",
+   "name": "Rana Sugars Ltd",
+   "market_cap": 222.83,
+   "pe": 14.37,
+   "pb": 0.39,
+   "roe": 2.69,
+   "roce": 8.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.26,
+   "sales_cagr": 7.36,
+   "profit_cagr": -31.48,
+   "operating_margin": 1.51,
+   "return_1y": 14.16,
+   "ret_3m": 0.55,
+   "ret_6m": 12.83,
+   "pct_from_high": 11.79,
+   "sector": "Sugar",
+   "market_cap_text": "223",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Diversified FMCG",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": null,
+   "ttm_net_profit": 15.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.44,
+   "pe_stored_vs_ttm_pct": -0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "HINDUNILVR",
+   "name": "Hindustan Unilever Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    16241.0,
+    16441.0,
+    16351.0,
+    17341.0,
+    18226.0
+   ],
+   "operating_profit": [
+    3729.0,
+    3788.0,
+    3841.0,
+    3947.0,
+    4089.0
+   ],
+   "net_profit": [
+    2685.0,
+    6607.0,
+    2992.0,
+    2673.0,
+    2790.0
+   ],
+   "other_income": [
+    147.0,
+    139.0,
+    264.0,
+    188.0,
+    160.0
+   ],
+   "total_income": [
+    16388.0,
+    16580.0,
+    16615.0,
+    17529.0,
+    18386.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.2,
+   "revenue_qoq_pct": 5.1,
+   "net_profit_yoy_pct": 3.9,
+   "op_margin_pct": [
+    23.0,
+    23.0,
+    23.5,
+    22.8,
+    22.4
+   ],
+   "revenue_text": [
+    "16,241",
+    "16,441",
+    "16,351",
+    "17,341",
+    "18,226"
+   ],
+   "net_profit_text": [
+    "2,685",
+    "6,607",
+    "2,992",
+    "2,673",
+    "2,790"
+   ],
+   "other_income_text": [
+    "147",
+    "139",
+    "264",
+    "188",
+    "160"
+   ],
+   "total_income_text": [
+    "16,388",
+    "16,580",
+    "16,615",
+    "17,529",
+    "18,386"
+   ],
+   "total_income_yoy_pct": 12.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    52446,
+    60580,
+    61896,
+    63121,
+    64468
+   ],
+   "net_profit_yearly": [
+    8879,
+    10120,
+    10277,
+    10649,
+    15040
+   ],
+   "operating_profit_yearly": [
+    12857,
+    14149,
+    14663,
+    14851,
+    15054
+   ],
+   "op_margin_yearly_pct": [
+    24.5,
+    23.4,
+    23.7,
+    23.5,
+    23.4
+   ],
+   "revenue_cagr_4y_pct": 5.3,
+   "ttm_net_profit": 10577.0,
+   "pe_ttm": 48.37
+  },
+  {
+   "symbol": "ITC",
+   "name": "ITC Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    21255.9,
+    21706.6,
+    23821.5,
+    29523.3,
+    30578.4
+   ],
+   "operating_profit": [
+    6694.7,
+    6882.5,
+    6924.2,
+    5180.9,
+    5644.8
+   ],
+   "net_profit": [
+    5126.1,
+    4931.2,
+    5388.0,
+    4394.1,
+    4168.4
+   ],
+   "other_income": [
+    584.4,
+    574.0,
+    585.1,
+    655.7,
+    507.4
+   ],
+   "total_income": [
+    21840.3,
+    22280.7,
+    24406.6,
+    30179.0,
+    31085.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 43.9,
+   "revenue_qoq_pct": 3.6,
+   "net_profit_yoy_pct": -18.7,
+   "op_margin_pct": [
+    31.5,
+    31.7,
+    29.1,
+    17.5,
+    18.5
+   ],
+   "revenue_text": [
+    "21,256",
+    "21,707",
+    "23,821",
+    "29,523",
+    "30,578"
+   ],
+   "net_profit_text": [
+    "5,126",
+    "4,931",
+    "5,388",
+    "4,394",
+    "4,168"
+   ],
+   "other_income_text": [
+    "584",
+    "574",
+    "585",
+    "656",
+    "507"
+   ],
+   "total_income_text": [
+    "21,840",
+    "22,281",
+    "24,407",
+    "30,179",
+    "31,086"
+   ],
+   "total_income_yoy_pct": 42.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    65205,
+    76518,
+    76840,
+    81613,
+    89913
+   ],
+   "net_profit_yearly": [
+    15243,
+    19192,
+    20459,
+    34747,
+    20689
+   ],
+   "operating_profit_yearly": [
+    20658,
+    25665,
+    26254,
+    25978,
+    27318
+   ],
+   "op_margin_yearly_pct": [
+    31.7,
+    33.5,
+    34.2,
+    31.8,
+    30.4
+   ],
+   "revenue_cagr_4y_pct": 8.4,
+   "ttm_net_profit": 18881.69,
+   "pe_ttm": 20.24
+  },
+  {
+   "symbol": "HNDFDS",
+   "name": "Hindustan Foods Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1038.6,
+    998.2,
+    1116.8,
+    1201.1,
+    1266.0
+   ],
+   "operating_profit": [
+    85.8,
+    91.1,
+    100.0,
+    100.3,
+    111.9
+   ],
+   "net_profit": [
+    35.2,
+    36.1,
+    41.5,
+    42.8,
+    45.0
+   ],
+   "other_income": [
+    4.1,
+    1.9,
+    4.2,
+    5.9,
+    3.4
+   ],
+   "total_income": [
+    1042.7,
+    1000.1,
+    1120.9,
+    1207.0,
+    1269.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.9,
+   "revenue_qoq_pct": 5.4,
+   "net_profit_yoy_pct": 27.8,
+   "op_margin_pct": [
+    8.3,
+    9.1,
+    9.0,
+    8.4,
+    8.8
+   ],
+   "revenue_text": [
+    "1,039",
+    "998",
+    "1,117",
+    "1,201",
+    "1,266"
+   ],
+   "net_profit_text": [
+    "35",
+    "36",
+    "42",
+    "43",
+    "45"
+   ],
+   "other_income_text": [
+    "4",
+    "2",
+    "4",
+    "6",
+    "3"
+   ],
+   "total_income_text": [
+    "1,043",
+    "1,000",
+    "1,121",
+    "1,207",
+    "1,269"
+   ],
+   "total_income_yoy_pct": 21.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2040,
+    2598,
+    2755,
+    3564,
+    4251
+   ],
+   "net_profit_yearly": [
+    45,
+    71,
+    93,
+    110,
+    149
+   ],
+   "operating_profit_yearly": [
+    115,
+    173,
+    222,
+    293,
+    363
+   ],
+   "op_margin_yearly_pct": [
+    5.6,
+    6.7,
+    8.0,
+    8.2,
+    8.5
+   ],
+   "revenue_cagr_4y_pct": 20.1,
+   "ttm_net_profit": 165.45,
+   "pe_ttm": 39.58
+  },
+  {
+   "symbol": "GODAVARIB",
+   "name": "Godavari Biorefineries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    430.8,
+    459.9,
+    564.1,
+    557.9,
+    549.2
+   ],
+   "operating_profit": [
+    -7.9,
+    43.1,
+    86.2,
+    0.5,
+    10.3
+   ],
+   "net_profit": [
+    -41.6,
+    8.2,
+    52.9,
+    -19.3,
+    -15.2
+   ],
+   "other_income": [
+    3.5,
+    2.1,
+    5.9,
+    2.0,
+    0.5
+   ],
+   "total_income": [
+    434.3,
+    461.9,
+    570.0,
+    559.9,
+    549.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 27.5,
+   "revenue_qoq_pct": -1.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1.8,
+    9.4,
+    15.3,
+    0.1,
+    1.9
+   ],
+   "revenue_text": [
+    "431",
+    "460",
+    "564",
+    "558",
+    "549"
+   ],
+   "net_profit_text": [
+    "−42",
+    "8",
+    "53",
+    "−19",
+    "−15"
+   ],
+   "other_income_text": [
+    "4",
+    "2",
+    "6",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "434",
+    "462",
+    "570",
+    "560",
+    "550"
+   ],
+   "total_income_yoy_pct": 26.6,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2023,
+    1701,
+    1870,
+    1988
+   ],
+   "net_profit_yearly": [
+    20,
+    12,
+    -23,
+    4
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    104,
+    127
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    5.5,
+    6.4
+   ],
+   "ttm_net_profit": 26.57,
+   "pe_ttm": 32.23
+  },
+  {
+   "symbol": "RANASUG",
+   "name": "Rana Sugars Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    345.3,
+    429.4,
+    437.8,
+    464.4,
+    337.4
+   ],
+   "operating_profit": [
+    -9.4,
+    23.2,
+    20.0,
+    -10.9,
+    10.8
+   ],
+   "net_profit": [
+    -14.1,
+    12.7,
+    27.8,
+    -20.6,
+    -4.4
+   ],
+   "other_income": [
+    3.6,
+    6.8,
+    12.3,
+    3.1,
+    1.3
+   ],
+   "total_income": [
+    348.9,
+    436.2,
+    450.2,
+    467.5,
+    338.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.3,
+   "revenue_qoq_pct": -27.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -2.7,
+    5.4,
+    4.6,
+    -2.3,
+    3.2
+   ],
+   "revenue_text": [
+    "345",
+    "429",
+    "438",
+    "464",
+    "337"
+   ],
+   "net_profit_text": [
+    "−14",
+    "13",
+    "28",
+    "−21",
+    "−4"
+   ],
+   "other_income_text": [
+    "4",
+    "7",
+    "12",
+    "3",
+    "1"
+   ],
+   "total_income_text": [
+    "349",
+    "436",
+    "450",
+    "468",
+    "339"
+   ],
+   "total_income_yoy_pct": -2.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1400,
+    1627,
+    1593,
+    1713,
+    1743
+   ],
+   "net_profit_yearly": [
+    85,
+    63,
+    28,
+    34,
+    24
+   ],
+   "operating_profit_yearly": [
+    178,
+    113,
+    83,
+    71,
+    41
+   ],
+   "op_margin_yearly_pct": [
+    12.7,
+    7.0,
+    5.2,
+    4.1,
+    2.3
+   ],
+   "revenue_cagr_4y_pct": 5.6,
+   "ttm_net_profit": 15.43,
+   "pe_ttm": 14.44
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "5 listed companies, worth ₹9.04 lakh Cr; HUL and ITC are almost all of it. Profit fell 11% in Jul–Sep 2026 because of ITC's cigarette tax; without ITC it rose 4%, and HUL's volumes rose 7%.",
+     "text": "Companies 5 5 with full data, 100% of value Total market value ₹9.04 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −10.7% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 38.2× Companies with a profit Median 1-year move −8.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "HUL's volumes recovered strongly; ITC's cigarette profits fell after the new excise duty.",
+     "text": "28 Oct HUL : underlying sales growth i 15%, the highest in 14 quarters; volume growth i 7%. 2 Nov ITC : profit −18.5%; cigarette net revenue −21% after the excise duty i from 1 Feb 2026. 30 Nov IIP consumer non-durables +11.4% in October. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Large companies selling many kinds of everyday goods: soaps, detergents, tea, foods, personal care and, for ITC, cigarettes.",
+     "text": "HUL earns on brands across home and personal care and foods. ITC earns most of its profit on cigarettes and is growing foods, personal care and paperboard. ITC reports gross revenue i including excise, so its revenue rose +43.9% in Jul–Sep 2026 even though cigarette net revenue fell 21%. Who does what Company What it does Hindustan Unilever Surf, Rin, Dove, Lux, Brooke Bond (HUL) ITC Cigarettes, Aashirvaad, Sunfeast, paperboard, agri Hindustan Foods Contract maker of soaps, detergents, food for brands Godavari Biorefineries Sugar and ethanol-based chemicals Rana Sugars Sugar"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "HUL is 57% of the value and ITC 42%.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth HUL Hindustan Unilever ₹5.16 lakh Cr +12.2% ₹2,790 Cr +3.9% ITC ITC ₹3.80 lakh Cr +43.9% ₹4,168 Cr −18.7% Others Hindustan Foods , Godavari Biorefineries , Rana Sugars ₹0.08 lakh Cr +18.6% ₹25 Cr +27.8% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Diversified FMCG 4 5 ₹9.04 lakh Cr +29.6% −10.7% 38.2× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Volumes are recovering: HUL's rose 7% in Jul–Sep 2026 and consumer non-durables output rose 11.4% in October.",
+     "text": "Measure Latest Period What it tells you HUL volume growth i +7% Jul–Sep 2026 Recovery HUL underlying sales growth i 15% Jul–Sep 2026 Highest in 14 quarters IIP consumer non-durables +11.4% Oct 2026 Factory output ITC cigarette net revenue −21% Jul–Sep 2026 After the excise duty Sources: HUL, 28 Oct 2026; ITC, 2 Nov 2026; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Brand owners earn a high gross margin and spend heavily on advertising; operating margin was 19.9% against 27.8% (lower partly because excise inflates ITC's revenue).",
+     "text": "Volume and price. Both drive sales. Gross margin. Palm oil, crude-linked chemicals, tea and wheat costs. Advertising. HUL spent ₹3,138 Cr in Jul–Sep 2026. Taxes. GST on most goods; for cigarettes, 40% GST plus an excise duty i . Distribution. Millions of small shops, plus quick commerce."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% in October and consumer non-durables output rose 11.4%.",
+     "text": "Indicator Latest Period What it means here Doc CPI 6.09% Oct 2026 Household budgets CPI IIP consumer non-durables +11.4% Oct 2026 Output IIP WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read HUL or ITC",
+     "lead": "Read volume growth and gross margin first; for ITC use net revenue, not gross.",
+     "text": "Check What it tells you Volume growth i Real demand Gross margin Input costs Advertising Brand investment Gross revenue i Inflated by excise at ITC Cigarette volumes ITC's main profit Median P/E here is 38.2×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 5 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 18.9% below its high and moved −9.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 2 of 5 11 Dec 2026 Within 10% of 52-week high 0 of 5 11 Dec 2026 Median from 52-week high −18.9% Latest price Median 3-month move −9.1% Weekly closes Value-weighted 3 months +14.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can HUL keep volume growth once the GST cut is in the base, and can ITC's cigarette volumes recover? HUL grew volumes 7%; ITC's cigarette net revenue fell 21%.",
+     "text": "Supporting Pressuring HUL volume +7% GST-cut base from Oct–Dec ITC non-cigarette FMCG fastest in 14 quarters Cigarette tax Non-durables output +11.4% Input costs; WPI 12.29% What would answer it: volumes in Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 5 companies that reported, revenue rose 29.6% and net profit fell 10.7%. Profit grew at 2 of 5; the median company's sales grew 21.9%.",
+     "text": "Companies reported 5 of 5 Jul–Sep 2026 Revenue +29.6% ₹50,957 Cr combined Operating profit −6.6% Margin 19.9% (was 27.8%) Net profit −10.7% ₹7,003 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Hindustan Unilever ₹18,226 Cr +12.2% +9.7% 22.4% ₹2,790 Cr +3.9% ITC ₹30,578 Cr +43.9% −15.7% 18.5% ₹4,168 Cr −18.7% Hindustan Foods ₹1,266 Cr +21.9% – 8.8% ₹45 Cr +27.8% Godavari Biorefineries ₹549 Cr +27.5% – 1.9% ₹−15 Cr Loss Rana Sugars ₹337 Cr −2.3% – 3.2% ₹−4 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 5 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. ITC's revenue includes excise duty collected on cigarettes since 1 Feb 2026, so the industry's revenue growth is overstated; use ITC's net revenue to judge its sales."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Hindustan Unilever is the largest at ₹5.16 lakh Cr, 57% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Hindustan Unilever Surf, Rin, Dove, Lux, Brooke Bond (HUL) 5,16,276 48.8× 21.8% +12.2% −3.5% ITC Cigarettes, Aashirvaad, Sunfeast, paperboard, agri 3,79,988 20.0× 26.4% +43.9% −25.0% Hindustan Foods Contract maker of soaps, detergents, food for brands 6,787 40.7× 13.1% +21.9% +6.1% Godavari Biorefineries Sugar and ethanol-based chemicals 973 38.2× 3.5% +27.5% −18.0% Rana Sugars Sugar 205 12.0× 2.7% −2.3% −8.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 5 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 19.3% (−2.63 pts in a year) and domestic institutions 30.8% (+1.84 pts); promoters hold 35.9%.",
+     "text": "Foreign institutions 19.3% −2.63 pts in a year Domestic institutions 30.8% +1.84 pts in a year Promoters 35.9% +0.00 pts in a year Over the year, cut most at ITC (−4.17 pts); domestic institutions added most at ITC (+2.41 pts). Company Promoter Change Foreign Change Domestic Change Hindustan Unilever 61.90% 0.00 pts 9.26% −1.53 pts 17.13% +1.44 pts ITC – – 33.22% −4.17 pts 49.82% +2.41 pts Hindustan Foods 61.77% +0.46 pts 5.82% +0.03 pts 14.72% +0.31 pts Godavari Biorefineries 63.31% 0.00 pts 0.22% −0.38 pts 9.96% −2.02 pts Rana Sugars 22.64% 0.00 pts 0.00% 0.00 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 5 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Cigarettes carry 40% GST plus an excise duty since 1 Feb 2026; most other goods got GST cuts in September 2025.",
+     "text": "Rule What it does Source GST rate cuts Lower rates on many goods from 22 Sep 2025. GST Council Excise duty on cigarettes i From 1 Feb 2026, on top of 40% GST. Ministry of Finance Tobacco control rules Limit advertising and packaging. Ministry of Health"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower volumes, input costs and more tobacco tax would show first.",
+     "text": "Risk The number that would show it early Volumes slow HUL, ITC FMCG Input costs Gross margins Tobacco tax ITC cigarettes Illicit cigarettes ITC volumes"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 5 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did ITC's profit fall? The excise duty from 1 Feb 2026: cigarette net revenue fell 21% and segment profit 27%. Why did ITC's revenue rise? Its gross revenue includes the excise duty. How are HUL's volumes? Up 7% in Jul–Sep 2026, with underlying sales growth of 15%."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI, IIP for October 2026 Company results for Jul–Sep 2026 (HUL 28 Oct, ITC 2 Nov) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Profit down. −10.7%; +4.2% without ITC. Source: FinLit. HUL volumes. +7%. Source: HUL. Cigarette tax. ITC cigarette net revenue −21%. Source: ITC. Output up. Non-durables +11.4%. Source: MoSPI. Foreign selling. −2.63 pts in a year. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +29.6%, operating profit −6.6%, net profit −10.7% on a year earlier, across 5 companies; operating margin 19.9% against 27.8%.",
+     "text": "Revenue ₹50,957 Cr +29.6% YoY Operating profit ₹9,734 Cr −6.6% YoY Operating margin 19.9% was 27.8% Net profit ₹7,003 Cr −10.7% YoY Profit grew at 2 of 5 Year on year In a loss 2 of 5 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +4.1% and operating profit +6.6%. FinLit quarterly results data. Figures cover 5 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 5 companies side by side. ROE runs from 2.7% to 26.4%, median 13.1%; median P/E 38.2×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Hindustan Unilever 5,16,276 48.8× 10.65× 32.1× 21.8% 23.0% 0.00 23.4% 6.5% −3.5% ITC 3,79,988 20.0× 5.29× 14.2× 26.4% 33.0% 0.00 30.4% 11.1% −25.0% Hindustan Foods 6,787 40.7× 5.31× 18.9× 13.1% 14.2% 0.94 8.6% 25.1% +6.1% Godavari Biorefineries 973 38.2× 1.35× 10.2× 3.5% 7.9% 0.72 6.4% – −18.0% Rana Sugars 205 12.0× 0.32× 5.0× 2.7% 8.1% 0.26 2.3% 7.4% −8.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 5 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹1.62 lakh Cr of annual revenue. ITC sells the most (55%).",
+     "text": "HUL and ITC lead; they compete with Nestlé, Britannia, Dabur, Marico and others in the wider FMCG sector. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr ITC 89,913 55.4% 20,689 23.0% 33.0% 11.1% Hindustan Unilever 64,468 39.7% 10,633 16.5% 23.0% 6.5% Hindustan Foods 4,251 2.6% 149 3.5% 14.2% 25.1% Godavari Biorefineries 1,988 1.2% 4 0.2% 7.9% – Rana Sugars 1,743 1.1% 24 1.4% 8.1% 7.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 5 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 5 companies with a figure hold more cash than debt; median debt is 0.26× equity. Most stretched: Rana Sugars, with net debt 7.0× a year's operating profit.",
+     "text": "Both hold net cash and pay most of their profit as dividends. Company Debt / equity Net debt / EBITDA ROCE ROE Hindustan Unilever 0.00× Net cash 23.0% 21.8% ITC 0.00× 0.1× 33.0% 26.4% Hindustan Foods 0.94× 2.8× 14.2% 13.1% Godavari Biorefineries 0.72× 4.0× 7.9% 3.5% Rana Sugars 0.26× 7.0× 8.1% 2.7% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 5 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "HUL's volumes rose 7% while ITC's cigarette net revenue fell 21%: volumes and taxes drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Volumes Sales HUL +7% GST cuts Prices From 22 Sep 2025 Cigarette tax ITC profit Net revenue −21%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "HUL's volumes rose 7%; ITC's cigarettes fell.",
+     "text": "Company What management said When HUL Underlying sales growth 15%, the highest in 14 quarters; volume growth 7%; profit +4%; advertising ₹3,138 Cr. Results, 28 Oct 2026 ITC Profit −18.5% to ₹4,229 Cr; cigarette net revenue −21% and segment profit −27% after the excise duty; non-cigarette FMCG at its fastest growth in 14 quarters. Results, 2 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 38.2×, median P/B 5.29×, median EV/EBITDA 14.2×. Lowest P/B: Rana Sugars (0.32×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Hindustan Unilever 48.8× 10.65× 32.1× 1.86% ITC 20.0× 5.29× 14.2× 4.78% Hindustan Foods 40.7× 5.31× 18.9× 0.00% Godavari Biorefineries 38.2× 1.35× 10.2× 0.00% Rana Sugars 12.0× 0.32× 5.0× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 19.3% (−2.63 pts in a year) and domestic institutions 30.8% (+1.84 pts); promoters hold 35.9%.",
+     "text": "Over the year, cut most at ITC (−4.17 pts); domestic institutions added most at ITC (+2.41 pts). Company Promoter Change Foreign Change Domestic Change Hindustan Unilever 61.90% 0.00 pts 9.26% −1.53 pts 17.13% +1.44 pts ITC – – 33.22% −4.17 pts 49.82% +2.41 pts Hindustan Foods 61.77% +0.46 pts 5.82% +0.03 pts 14.72% +0.31 pts Godavari Biorefineries 63.31% 0.00 pts 0.22% −0.38 pts 9.96% −2.02 pts Rana Sugars 22.64% 0.00 pts 0.00% 0.00 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "5 companies; Hindustan Unilever holds 57% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Hindustan Unilever 5,16,276 57.1% ₹64,468 Cr ITC 3,79,988 42.0% ₹89,913 Cr Hindustan Foods 6,787 0.8% ₹4,251 Cr Godavari Biorefineries 973 0.1% ₹1,988 Cr Rana Sugars 205 0.0% ₹1,743 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 5 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −9.1%; over a year −8.6%, against −12.5% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Hindustan Unilever +11.5% +14.3% −3.5% −11.4% ITC +6.5% +14.5% −25.0% −25.9% Hindustan Foods −1.5% −9.1% +6.1% −17.5% Godavari Biorefineries −7.5% −16.0% −18.0% −46.2% Rana Sugars +3.1% −17.1% −8.6% −18.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 5 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Hindustan Unilever ₹5,16,276 Cr Surf, Rin, Dove, Lux, Brooke Bond (HUL) Jul–Sep 2026: revenue ₹18,226 Cr ( +12.2% ), operating profit ₹4,089 Cr ( +9.7% ), net profit ₹2,790 Cr ( +3.9% ). P/E 48.8×, ROE 21.8%, debt/equity 0.00, 1 year −3.5% . Open the company report ITC ₹3,79,988 Cr Cigarettes, Aashirvaad, Sunfeast, paperboard, agri Jul–Sep 2026: revenue ₹30,578 Cr ( +43.9% ), operating profit ₹5,645 Cr ( −15.7% ), net profit ₹4,168 Cr ( −18.7% ). P/E 20.0×, ROE 26.4%, debt/equity 0.00, 1 year −25.0% . Open the company report Hindustan Foods ₹6,787 Cr Contract maker of soaps, detergents, food for brands Jul–Sep 2026: revenue ₹1,266 Cr ( +21.9% ), operating profit ₹112 Cr (–), net profit ₹45 Cr ( +27.8% ). P/E 40.7×, ROE 13.1%, debt/equity 0.94, 1 year +6.1% . Open the company report Godavari Biorefineries ₹973 Cr Sugar and ethanol-based chemicals Jul–Sep 2026: revenue ₹549 Cr ( +27.5% ), operating profit ₹10 Cr (–), net profit ₹−15 Cr. P/E 38.2×, ROE 3.5%, debt/equity 0.72, 1 year −18.0% . Open the company report Rana Sugars ₹205 Cr Sugar Jul–Sep 2026: revenue ₹337 Cr ( −2.3% ), operating profit ₹11 Cr (–), net profit ₹−4 Cr. P/E 12.0×, ROE 2.7%, debt/equity 0.26, 1 year −8.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "ITC's cigarette net revenue fell 21% on tax; HUL faces a tougher base from Oct–Dec.",
+     "text": "Risk Most exposed Why Tobacco tax ITC Cigarette volumes Base effect HUL Oct–Dec Input costs Both Gross margin"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "HUL's recovery looks stronger; ITC depends on cigarette volumes.",
+     "text": "Segment Supporting it Weighing on it The number that settles it HUL Volume recovery Base effect Volumes ITC cigarettes Pricing Tax Volumes ITC FMCG Growth Competition Margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, Budget.",
+     "text": "Jan 2027 HUL Oct–Dec results · HUL Volumes. Feb 2027 ITC Oct–Dec results · ITC Cigarettes. Mon 1 Feb 2027 Union Budget · Ministry of Finance Tobacco tax."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did ITC's profit fall? The excise duty from 1 Feb 2026: cigarette net revenue fell 21% and segment profit 27%. Why did ITC's revenue rise? Its gross revenue includes the excise duty. How are HUL's volumes? Up 7% in Jul–Sep 2026, with underlying sales growth of 15%."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Underlying sales growth Sales growth from the existing business, without acquisitions or one-off items. Volume growth Growth in the quantity sold, without price changes. Excise duty on cigarettes A central tax per 1,000 sticks, levied from 1 Feb 2026 on top of 40% GST; it replaced the GST compensation cess. Gross revenue Sales including excise duty. For cigarettes the duty is large, so gross revenue rises with taxes even when sales fall."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 5 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources MoSPI, IIP for October 2026 Company results for Jul–Sep 2026 (HUL 28 Oct, ITC 2 Nov) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

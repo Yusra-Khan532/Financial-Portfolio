@@ -1,0 +1,65 @@
+"""Platform CI's backend shards (scripts/ci_shards.py): every test file runs in exactly one shard, the plan is the same on every run, a new file
+without a measured time still runs, and the committed timings keep the longest shard close to the average."""
+import importlib.util
+import json
+from pathlib import Path
+
+BACKEND = Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location("ci_shards", BACKEND / "scripts" / "ci_shards.py")
+ci_shards = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(ci_shards)
+
+
+def test_every_test_file_runs_in_exactly_one_shard():
+    files = ci_shards.test_files()
+    assert "tests/test_ci_shards.py" in files
+    shards = ci_shards.plan(files, ci_shards.load_timings(), 4)
+    flat = [f for shard in shards for f in shard]
+    assert sorted(flat) == files
+    assert len(flat) == len(set(flat))
+    assert all(shards)
+
+
+def test_the_list_command_gives_the_same_files_as_the_plan(capsys):
+    files = ci_shards.test_files()
+    shards = ci_shards.plan(files, ci_shards.load_timings(), 4)
+    listed = []
+    for i in range(4):
+        assert ci_shards.main(["list", "--shard", str(i)]) == 0
+        listed.append(capsys.readouterr().out.split())
+    assert listed == shards
+
+
+def test_the_plan_is_deterministic_and_packs_longest_first():
+    files = [f"tests/test_{c}.py" for c in "abcdefg"]
+    timings = {"tests/test_a.py": 50, "tests/test_b.py": 40, "tests/test_c.py": 30, "tests/test_d.py": 20, "tests/test_e.py": 10}
+    first = ci_shards.plan(files, timings, 2)
+    assert first == ci_shards.plan(list(reversed(files)), dict(reversed(list(timings.items()))), 2)
+    loads = [sum(timings.get(f, 30) for f in shard) for shard in first]  # f and g are new: they count as the median (30 s)
+    assert max(loads) - min(loads) <= 30
+    assert sorted(f for shard in first for f in shard) == files
+
+
+def test_a_new_file_counts_as_the_median_file():
+    files = ["tests/test_old1.py", "tests/test_old2.py", "tests/test_old3.py", "tests/test_new.py"]
+    timings = {"tests/test_old1.py": 10, "tests/test_old2.py": 20, "tests/test_old3.py": 300}
+    shards = ci_shards.plan(files, timings, 2)
+    assert ["tests/test_old3.py"] in shards
+    assert ["tests/test_new.py", "tests/test_old1.py", "tests/test_old2.py"] in shards
+
+
+def test_the_committed_timings_balance_the_shards():
+    timings = ci_shards.load_timings()
+    files = ci_shards.test_files()
+    assert timings, "tests/ci_timings.json is missing"
+    assert set(timings) <= set(files), "the timings file names a test file that no longer exists: run ci_shards.py merge"
+    loads = [ci_shards.planned_seconds(shard, timings) for shard in ci_shards.plan(files, timings, 4)]
+    assert max(loads) <= 1.05 * sum(loads) / 4
+
+
+def test_merge_keeps_old_times_takes_new_ones_and_drops_removed_files(tmp_path):
+    fresh = tmp_path / "timings-0.json"
+    fresh.write_text(json.dumps({"tests/test_a.py": 12.345}))
+    merged = ci_shards.merge([str(fresh)], ["tests/test_a.py", "tests/test_b.py"],
+                             {"tests/test_a.py": 1.0, "tests/test_b.py": 2.0, "tests/test_gone.py": 3.0})
+    assert merged == {"tests/test_a.py": 12.3, "tests/test_b.py": 2.0}
