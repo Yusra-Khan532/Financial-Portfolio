@@ -30,6 +30,7 @@ import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
 import { KpiCoverage } from "../components/admin/KpiCoverage";   // task #763: industry KPIs from filings
+import { DeepAutoAdmin } from "../components/admin/DeepAutoAdmin";   // task #862: the deep reports the pipeline writes (A3-auto)
 import { AiScorecard } from "../components/admin/AiScorecard";   // task #761: the FinLit AI plan's eight measures
 import { OutsideAiCard } from "../components/admin/OutsideAi";   // task #780 (plan F0): every outside AI call, by feature
 import { LabAccess } from "../components/admin/LabAccess";
@@ -143,7 +144,7 @@ export function Console() {
       {tab === "exposure" && <ExposureAdmin />}
       {tab === "whealth" && <WorldHealthAdmin />}
       {tab === "impact" && <ImpactReviewAdmin />}
-      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><OutsideAiCard /><AnswerCheck /><KpiCoverage /></>}
+      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><OutsideAiCard /><AnswerCheck /><KpiCoverage /><DeepAutoAdmin /></>}
       {tab === "aiq" && <AiQuotasAdmin />}
       {tab === "audit" && <Audit />}
     </div>
