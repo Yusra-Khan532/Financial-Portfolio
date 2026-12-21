@@ -1,0 +1,161 @@
+{
+ "doc_id": "A-I-metals-mining--metals-minerals-trading",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "jssl",
+   "name": "Jindal Stainless Steelway Limited",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Jindal Stainless Limited (100%)",
+   "what": "A wholly owned subsidiary of the listed Jindal Stainless that buys, cuts, slits and sells stainless steel to manufacturers and traders and processes steel on job work for its parent; its results are inside Jindal Stainless's consolidated results.",
+   "aliases": [
+    "Jindal Stainless Steelway",
+    "JSSL"
+   ],
+   "site": null
+  },
+  {
+   "key": "raunaq",
+   "name": "Raunaq Steels Trading Private Limited",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Chennai-based trader of flat and long steel products, an authorised distributor of domestic steelmakers' products, with warehouses in Chennai and Visakhapatnam.",
+   "aliases": [
+    "Raunaq Steels Trading",
+    "RSTPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "jaisai",
+   "name": "Jai Sai Coal Traders Private Limited",
+   "cin": null,
+   "basic_industry": "Trading - Minerals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Gujarat-based coal trader that buys imported coal from large importers in India and sells it to small and medium customers such as brick kilns, rolling mills and pellet makers.",
+   "aliases": [
+    "Jai Sai Coal Traders",
+    "JSCTPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "jssl",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, March 31, 2024 (A))",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3026.09,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,621.20 3,026.09 1,528.28"
+  },
+  {
+   "company": "jssl",
+   "measure": "net_profit",
+   "label": "PAT (Brief Financials, March 31, 2024 (A))",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 81.79,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 75.31 81.79 56.45"
+  },
+  {
+   "company": "jssl",
+   "measure": "capacity",
+   "label": "Installed steel processing capacity",
+   "period": "as of 30 Sep 2024",
+   "period_end": "2024-09-30",
+   "value": 742200,
+   "unit": "tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+   "page": 3,
+   "quote": "The company has installed capacity of 7,42,200 MTPA of steel processing"
+  },
+  {
+   "company": "raunaq",
+   "measure": "revenue",
+   "label": "Operating income (FY2025 provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1235.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+   "page": 1,
+   "quote": "RSTPL’s revenues increased to Rs. 1,235.6 crore in FY2025 from Rs. 575.6 crore in FY2021"
+  },
+  {
+   "company": "raunaq",
+   "measure": "net_profit",
+   "label": "PAT (FY2025 provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 15.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+   "page": 3,
+   "quote": "PAT 19.8 15.0"
+  },
+  {
+   "company": "raunaq",
+   "measure": "sales_volume",
+   "label": "Sales volume",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 202699,
+   "unit": "tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+   "page": 1,
+   "quote": "The sales volumes grew to 202,699 MT in FY2025 from 117,156 MT in FY2021"
+  },
+  {
+   "company": "jaisai",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1266.41,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130302_Jai_Sai_Coal_Traders_Private_Limited.pdf",
+   "page": 2,
+   "quote": "total operating income of Rs. 1266.41 crore as against Rs 1351.68 crore during FY24"
+  },
+  {
+   "company": "jaisai",
+   "measure": "net_profit",
+   "label": "PAT (Brief Financials, March 31, 2025 (A))",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2.76,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130302_Jai_Sai_Coal_Traders_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 2.59 2.76"
+  }
+ ],
+ "totals": []
+}
