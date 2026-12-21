@@ -1,0 +1,292 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--paints",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "jswpaints",
+   "name": "JSW Paints Ltd",
+   "cin": null,
+   "basic_industry": "Paints",
+   "ownership": [
+    "private"
+   ],
+   "parent": "JSW group (Sajjan Jindal Family Trust 79.17%)",
+   "what": "A JSW group paint maker that makes decorative and industrial paints in Maharashtra and Karnataka and, since December 2025, holds about 61% of the listed JSW Dulux.",
+   "aliases": [
+    "JSW Paints",
+    "JSWPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "jswpaints",
+   "measure": "revenue",
+   "label": "Standalone revenue",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2185,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 1,
+   "quote": "JSWPL reported standalone revenues of Rs. 2,185 crore in FY2026, reflecting a modest growth of 1.4% YoY, while consolidated revenues (including JDL) stood at Rs. 3,313 crore"
+  },
+  {
+   "company": "jswpaints",
+   "measure": "revenue_growth",
+   "label": "Standalone revenue growth",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1.4,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 1,
+   "quote": "JSWPL reported standalone revenues of Rs. 2,185 crore in FY2026, reflecting a modest growth of 1.4% YoY"
+  },
+  {
+   "company": "jswpaints",
+   "measure": "total_income",
+   "label": "Consolidated operating income (10 Dec 2025 to 31 Mar 2026, including JSW Dulux)",
+   "period": "10 Dec 2025 to 31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 3312.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 4,
+   "quote": "Consolidated FY2026 Operating income 3,312.9"
+  },
+  {
+   "company": "jswpaints",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax (10 Dec 2025 to 31 Mar 2026, including JSW Dulux)",
+   "period": "10 Dec 2025 to 31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 18.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 4,
+   "quote": "PAT 18.1"
+  },
+  {
+   "company": "jswpaints",
+   "measure": "op_margin",
+   "label": "Operating margin at a combined level",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8.8,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 1,
+   "quote": "compared to operating margin at a combined level of 8.8% in FY2026"
+  },
+  {
+   "company": "jswpaints",
+   "measure": "capacity_decorative",
+   "label": "Installed capacity, decorative paints (Vijayanagar)",
+   "period": "as described on 21 Oct 2026",
+   "period_end": "2026-10-21",
+   "value": 150000,
+   "unit": "kilolitres a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 4,
+   "quote": "The Vijayanagar plant manufactures decorative paints and has an installed capacity of 150,000 KLPA."
+  },
+  {
+   "company": "jswpaints",
+   "measure": "capacity_industrial_vasind",
+   "label": "Installed capacity, industrial paints (Vasind)",
+   "period": "as described on 21 Oct 2026",
+   "period_end": "2026-10-21",
+   "value": 80000,
+   "unit": "kilolitres a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 4,
+   "quote": "The Vasind plant has an installed capacity of 80,000 kilo litres per annum (KLPA) while the Khopoli plant has an installed capacity of 9,600 KLPA."
+  },
+  {
+   "company": "jswpaints",
+   "measure": "capacity_industrial_khopoli",
+   "label": "Installed capacity, industrial paints (Khopoli)",
+   "period": "as described on 21 Oct 2026",
+   "period_end": "2026-10-21",
+   "value": 9600,
+   "unit": "kilolitres a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 4,
+   "quote": "The Vasind plant has an installed capacity of 80,000 kilo litres per annum (KLPA) while the Khopoli plant has an installed capacity of 9,600 KLPA."
+  },
+  {
+   "company": "jswpaints",
+   "measure": "stake_in_listed",
+   "label": "Stake in JSW Dulux",
+   "period": "as described on 21 Oct 2026",
+   "period_end": "2026-10-21",
+   "value": 61.2,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 6,
+   "quote": "JSW Dulux Limited 61.2% Full consolidation"
+  },
+  {
+   "company": "jswpaints",
+   "measure": "acquisition_consideration",
+   "label": "Consideration paid for the JSW Dulux stake (December 2025)",
+   "period": "Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 7600,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 1,
+   "quote": "JSWPL acquired the stake in JDL in December 2025 for a total consideration of ~Rs. 7,600 crore."
+  },
+  {
+   "company": "jswpaints",
+   "measure": "debt",
+   "label": "Non-convertible debentures used for the acquisition",
+   "period": "as described on 21 Oct 2026",
+   "period_end": "2026-10-21",
+   "value": 3300,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 2,
+   "quote": "NCDs of Rs. 3,300 crore resulted in relatively higher leverage, as reflected by Total external debt/OPBIDTA, at above 4 times in FY2027 and FY2028."
+  },
+  {
+   "company": "jswpaints",
+   "measure": "cash",
+   "label": "Unencumbered cash and bank balances",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 573.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146405",
+   "page": 3,
+   "quote": "It had unencumbered cash and bank balances of Rs. 573.7 crore as on March 31, 2026."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "exports_hs3208",
+   "label": "India's exports of paints and varnishes in a non-aqueous medium (HS 3208)",
+   "period": "FY26",
+   "value": 937.15,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_export",
+   "page": null,
+   "quote": "1 3208 PAINT VARNSHS (INCL ENML AND LACQR) BSD ON SYNTIC PLYMR/CHMLY MDFD NATRL PLYMR,DSPRS OR DSLVD NON ACEUS MDUM SLTN IN VO 840.56 0.0227 937.15 0.0240 11.49"
+  },
+  {
+   "measure": "exports_hs3208",
+   "label": "India's exports of paints and varnishes in a non-aqueous medium (HS 3208)",
+   "period": "FY25",
+   "value": 840.56,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_export",
+   "page": null,
+   "quote": "1 3208 PAINT VARNSHS (INCL ENML AND LACQR) BSD ON SYNTIC PLYMR/CHMLY MDFD NATRL PLYMR,DSPRS OR DSLVD NON ACEUS MDUM SLTN IN VO 840.56 0.0227 937.15 0.0240 11.49"
+  },
+  {
+   "measure": "exports_hs3209",
+   "label": "India's exports of paints and varnishes in an aqueous medium (HS 3209)",
+   "period": "FY26",
+   "value": 154.42,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_export",
+   "page": null,
+   "quote": "1 3209 PAINT VARNSHS (INCL ENML AND LACQR) BSD ON SYNTHTC PLYMR/CHMCLY MDFD NATRL POLYMR DSPRS/DSLVD IN AQUEOUS MEDIUM 162.86 0.0044 154.42 0.0040 -5.18"
+  },
+  {
+   "measure": "exports_hs3209",
+   "label": "India's exports of paints and varnishes in an aqueous medium (HS 3209)",
+   "period": "FY25",
+   "value": 162.86,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_export",
+   "page": null,
+   "quote": "1 3209 PAINT VARNSHS (INCL ENML AND LACQR) BSD ON SYNTHTC PLYMR/CHMCLY MDFD NATRL POLYMR DSPRS/DSLVD IN AQUEOUS MEDIUM 162.86 0.0044 154.42 0.0040 -5.18"
+  },
+  {
+   "measure": "imports_hs3208",
+   "label": "India's imports of paints and varnishes in a non-aqueous medium (HS 3208)",
+   "period": "FY26",
+   "value": 2776.14,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_import",
+   "page": null,
+   "quote": "1 3208 PAINT VARNSHS (INCL ENML AND LACQR) BSD ON SYNTIC PLYMR/CHMLY MDFD... 2,526.61 0.0414 2,776.14 0.0405 9.88"
+  },
+  {
+   "measure": "imports_hs3208",
+   "label": "India's imports of paints and varnishes in a non-aqueous medium (HS 3208)",
+   "period": "FY25",
+   "value": 2526.61,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_import",
+   "page": null,
+   "quote": "1 3208 PAINT VARNSHS (INCL ENML AND LACQR) BSD ON SYNTIC PLYMR/CHMLY MDFD... 2,526.61 0.0414 2,776.14 0.0405 9.88"
+  },
+  {
+   "measure": "imports_hs3209",
+   "label": "India's imports of paints and varnishes in an aqueous medium (HS 3209)",
+   "period": "FY26",
+   "value": 810.6,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_import",
+   "page": null,
+   "quote": "1 3209 PAINT VARNSHS (INCL ENML AND LACQR) BSD ON SYNTHTC PLYMR/CHMCLY MD... 659.55 0.0108 810.60 0.0118 22.90"
+  },
+  {
+   "measure": "imports_hs3209",
+   "label": "India's imports of paints and varnishes in an aqueous medium (HS 3209)",
+   "period": "FY25",
+   "value": 659.55,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_import",
+   "page": null,
+   "quote": "1 3209 PAINT VARNSHS (INCL ENML AND LACQR) BSD ON SYNTHTC PLYMR/CHMCLY MD... 659.55 0.0108 810.60 0.0118 22.90"
+  },
+  {
+   "measure": "imports_hs2823",
+   "label": "India's imports of titanium oxides (HS 2823), a white pigment used in paint",
+   "period": "FY26",
+   "value": 562.99,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_import",
+   "page": null,
+   "quote": "1 2823 TITANIUM OXIDES 508.27 0.0083 562.99 0.0082 10.77"
+  },
+  {
+   "measure": "imports_hs2823",
+   "label": "India's imports of titanium oxides (HS 2823), a white pigment used in paint",
+   "period": "FY25",
+   "value": 508.27,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://tradestat.commerce.gov.in/eidb/commodity_wise_import",
+   "page": null,
+   "quote": "1 2823 TITANIUM OXIDES 508.27 0.0083 562.99 0.0082 10.77"
+  }
+ ]
+}
