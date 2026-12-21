@@ -540,7 +540,7 @@ async def summary_analog_stats(conn: Any) -> Dict[str, Any]:
 
 
 # ------------------------------------------------------------------------------------------------ the task (added to tasks.TASKS, after factor-betas)
-T.TASKS[A.TASK] = T.OffloadTask(
+T.register(T.OffloadTask(
     name=A.TASK, title="Analogs and event studies of sectors",
     what="what the 35 FinLit sectors did against the Nifty 500 in the 1, 5 and 20 sessions after past episodes of a sharp move in Brent, the US "
          "10-year yield, the rupee and the broad dollar (N, median, interquartile range, share above), and their cumulative abnormal returns "
@@ -551,4 +551,4 @@ T.TASKS[A.TASK] = T.OffloadTask(
     fallback_text="the 35 sectors' analogs and event studies (no single companies, 100 placebo draws)", part=14, job="impact-stats",
     sla_kind="session", sla_h=16.0, weekday_age=True, needs_store=True,
     when="Sent on weekday nights (Monday to Friday, from 23:00 IST; the sector job has the mornings and the weekend nights) by the impact-stats "
-         "job, after the factor statistics")
+         "job, after the factor statistics"))

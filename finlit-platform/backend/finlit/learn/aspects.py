@@ -1,7 +1,7 @@
 """Task #777 (FinLit AI plan A11, the team's suggestion of 18 Dec 2026: "Try to inbuilt every aspect for each sector, industry, sub industry etc"):
 one aspect map that every deep document, at every level, is built and audited against.
 
-1. ASPECTS: 42 aspects in 9 groups. Each says what it means, where its figures come from (FinLit's data, official data, the companies' own
+1. ASPECTS: 43 aspects in 9 groups. Each says what it means, where its figures come from (FinLit's data, official data, the companies' own
    filings) and the section of the deep report that normally holds it (docs/learn-deep/STANDARD.md).
 2. LEVEL: three aspects that only one level has: how each sector stands (macro), the industries compared (sector), the link up to the parent
    industry (sub-industry); the KPIs from filings belong to industries and sub-industries.
@@ -56,6 +56,9 @@ ASPECTS: Dict[str, Tuple[str, str, str, str, str]] = {
     "share_moves": ("players", "Market-share moves", "who gained or lost share of revenue or value, from FinLit's figures", "results_top, companies", "peer"),
     "deals": ("players", "Deals, mergers, demergers and IPOs", "the dated corporate actions that changed the group", "filings, pack text", "drivers"),
     "ownership": ("players", "Ownership", "promoters, foreign and domestic institutions and funds", "FinLit shareholding data, pack text", "val"),
+    "unlisted": ("players", "Unlisted and foreign-owned players", "the largest unlisted players (private, foreign-owned, government, "
+                 "cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure",
+                 "docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales)", "peer"),
     "insider": ("players", "Insider and SAST trades", "the exchanges' insider-trading and substantial-acquisition disclosures", "exchange disclosures (plan A10)", "watch"),
     # 7. outside forces
     "policy": ("outside", "Policy and regulation", "the dated rules and who they affect", "official sources", "policy"),
@@ -95,6 +98,11 @@ _LENDING = {"capacity": "a lender has no production capacity; its size is its lo
             "energy_labour": "energy and logistics are not material costs for a lender; staff costs are in its operating costs",
             "value_chain": "a lender has no input-to-customer chain; how it earns is under the business model",
             "trade": "lending is not exported or imported; foreign borrowing is under currency and rates"}
+_INSURANCE = {"capacity": "an insurer has no production capacity; its size is its premium and the solvency capital behind it (in the KPIs)",
+              "inputs": "an insurer buys no raw materials; its main costs are claims and commissions, under margins and the KPIs",
+              "energy_labour": "energy and logistics are not material costs for an insurer; staff costs are in its operating expenses",
+              "value_chain": "an insurer's chain is its distribution, under the business model",
+              "trade": "insurance is not exported or imported as goods; reinsurance placed abroad is under the business model"}
 _SERVICES = {"inputs": "a services business buys no raw materials; its main cost is people (under energy, labour and logistics)",
              "capacity": "a services business has no plant capacity; its capacity is its people (headcount and utilisation in the KPIs)"}
 
@@ -106,7 +114,7 @@ FAMILIES: Dict[str, Dict[str, Any]] = {
     "capital_markets": {"industries": ["Capital Markets"], "kpis": ["average daily turnover", "active clients", "assets under management",
                                                                      "market share"], "na": dict(_SERVICES, trade="market services are not traded abroad as goods")},
     "insurance": {"industries": ["Insurance"], "kpis": ["gross written premium", "value of new business", "VNB margin", "persistency",
-                                                         "combined ratio", "solvency ratio"], "na": dict(_LENDING, value_chain="an insurer's chain is its distribution, under the business model")},
+                                                         "combined ratio", "solvency ratio"], "na": _INSURANCE},
     "fintech": {"industries": ["Financial Technology (Fintech)"], "kpis": ["payment volumes", "users", "take rate"], "na": _SERVICES},
     "it_services": {"industries": ["IT - Software", "IT - Services"], "kpis": ["constant-currency growth", "deal wins (TCV)", "headcount",
                                                                                  "attrition", "utilisation", "revenue by geography"], "na": _SERVICES},

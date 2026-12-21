@@ -4,7 +4,8 @@ didn't answer"): no question asked of FinLit AI ends in an error, a blank or "co
 The fallback ladder (docs/ASK-AI.md "Never a dead end"). Each rung is tried only when the one above gave nothing the member can use:
 
   1. engine     the engine the Console's switch chose (ask/engine.py)
-  2. standin    the next engine of the fallback order: after a provider error, a refusal with no text, an empty answer, or a failure after the
+  2. standin    the next engine of the fallback order: after a provider error, a refusal with no text, an empty answer, a reply that is only a
+                working note, a plan or a timeout message (task #866, ask/notes.py), or a failure after the
                 first words (the half answer is cleared and the stand-in writes it whole; never a half answer with an error under it). With no
                 stand-in, a passing fault (busy, connection, timeout, 5xx) is retried once on the same engine after a short pause ("retry").
   3. data       an answer without a model, from FinLit's own data: the B3 answer cards when they are in (`card_hook`), else the figures this
@@ -45,6 +46,7 @@ REASONS = {
     "slow": "time ran out before any word",
     "ran_out": "time ran out; FinLit AI said what it had read",
     "empty": "the model wrote nothing",
+    "working_note": "the reply was only a working note, a plan or a timeout message",
     "unfit": "the summary was not a short stance twice",
     "after_words": "the engine failed after its first words",
     "no_key": "no engine has an API key",
@@ -112,6 +114,23 @@ async def count(redis: Any, reason: str, rung: str, tz: Any = None, checking: bo
             p.hincrby(k, "total", 1)
             p.hincrby(k, f"reason:{reason if reason in REASONS else 'failed'}", 1)
             p.hincrby(k, f"rung:{rung if rung in RUNGS else 'none'}", 1)
+            p.expire(k, KEEP_DAYS * 86400)
+            await p.execute()
+    except Exception:   # nosec B110 - a counter must never break an answer
+        pass
+
+
+async def count_cut(redis: Any, n: int, tz: Any = None, checking: bool = False) -> None:
+    """Task #866: `n` planning or working-note sentences cut from an answer that was otherwise whole, in today's ask:failed:<day> as
+    "notes_cut" (not a failure: the total is not raised). Never breaks an answer."""
+    if checking or redis is None or n <= 0:
+        return
+    try:
+        from .service import IST
+        k = FAILED_KEY.format(day=_today(tz or IST))
+        async with redis.pipeline(transaction=False) as p:
+            p.hincrby(k, "notes_cut", int(n))
+            p.hincrby(k, "notes_cut_answers", 1)
             p.expire(k, KEEP_DAYS * 86400)
             await p.execute()
     except Exception:   # nosec B110 - a counter must never break an answer

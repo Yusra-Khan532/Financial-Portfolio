@@ -46,7 +46,7 @@ export const METRICS: Record<NumKey, Metric> = {
   change_pct: { key: "change_pct", label: "1-day change", short: "1D", unit: "%", better: "higher", say: "How the price moved today.", digits: 1 },
   return_1m: { key: "return_1m", label: "1-month return", short: "1M", unit: "%", better: "higher", say: "Price change over the last month.", digits: 1 },
   return_1y: { key: "return_1y", label: "1-year return", short: "1Y", unit: "%", better: "higher", say: "Price change over the last year.", digits: 1 },
-  pe: { key: "pe", label: "P/E ratio", short: "P/E", unit: "x", better: "lower", say: "Rupees you pay for each rupee of yearly profit.", digits: 1 },
+  pe: { key: "pe", label: "P/E ratio", short: "P/E", unit: "x", better: "lower", say: "Rupees you pay for each rupee of yearly profit: market value over the last four quarters' net profit attributable to shareholders, consolidated where the company reports it.", digits: 1 },
   pb: { key: "pb", label: "P/B ratio", short: "P/B", unit: "x", better: "lower", say: "Price compared with what the books say the company owns.", digits: 2 },
   dividend_yield: { key: "dividend_yield", label: "Dividend yield", short: "Div. yield", unit: "%", better: "higher", say: "Yearly cash dividend for every ₹100 invested.", digits: 2 },
   roe: { key: "roe", label: "Return on equity", short: "ROE", unit: "%", better: "higher", say: "Profit earned on shareholders' money.", digits: 1 },

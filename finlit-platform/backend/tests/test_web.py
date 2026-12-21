@@ -59,3 +59,35 @@ def test_the_server_build_deletes_source_maps():
 
 def test_no_build_means_no_website(tmp_path):
     assert mount_frontend(FastAPI(), tmp_path) is False
+
+
+async def test_build_files_go_out_as_their_brotli_copy_when_the_browser_takes_br(site, tmp_path):
+    """S6 (task #666): frontend/scripts/precompress.mjs writes <file>.br next to each build file; the site sends it, marked br, to a browser that
+    takes br, and the plain file (which Caddy compresses as before) to every other browser and for a file without a copy."""
+    body = b"console.log(1)"
+    (tmp_path / "assets" / "app-abc123.js.br").write_bytes(b"BROTLI-BYTES")      # what is inside does not matter to the server
+    (tmp_path / "assets" / "only-plain-x1.css").write_text("a{}")
+    (tmp_path / "assets" / "stray-zz9.js.br").write_bytes(b"x")                  # a copy without its file is never listed
+    (tmp_path / "robots.txt.br").write_bytes(b"x")
+    app = FastAPI()
+    assert mount_frontend(app, tmp_path)                                           # the copies are listed when the website starts
+    site = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
+    r = await site.get("/assets/app-abc123.js", headers={"accept-encoding": "gzip, deflate, br, zstd"})
+    assert r.status_code == 200 and r.headers["content-encoding"] == "br" and r.headers["content-type"].startswith("text/javascript")
+    assert "immutable" in r.headers["cache-control"] and "accept-encoding" in r.headers["vary"].lower()
+    for no_br in ("gzip, deflate", "", "br;q=0, gzip"):
+        plain = await site.get("/assets/app-abc123.js", headers={"accept-encoding": no_br})
+        assert plain.content == body and "content-encoding" not in plain.headers, no_br
+    assert (await site.get("/assets/stray-zz9.js", headers={"accept-encoding": "br"})).status_code == 404
+    css = await site.get("/assets/only-plain-x1.css", headers={"accept-encoding": "br"})
+    assert css.text == "a{}" and "content-encoding" not in css.headers
+    # only build files: a page and a root file never take a .br copy
+    robots = await site.get("/robots.txt", headers={"accept-encoding": "br"})
+    assert robots.text == "User-agent: *" and "content-encoding" not in robots.headers
+
+
+def test_the_server_build_writes_the_brotli_copies():
+    from pathlib import Path
+    docker = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text()
+    assert "node scripts/precompress.mjs dist/assets" in docker
+    assert docker.index("vite build") < docker.index("precompress.mjs") < docker.index("COPY --from=web /web/dist ./web")

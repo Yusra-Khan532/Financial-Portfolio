@@ -132,6 +132,18 @@ def split_of(companies: List[Dict[str, Any]], industry: str, by: str = "basic_in
             "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included."}
 
 
+MONTHS = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def apart(a: str, b: str, months: int) -> bool:
+    """Are two quarter labels ("Sep 2025", "Sep 2026") exactly `months` apart? False when either cannot be read."""
+    try:
+        (ma, ya), (mb, yb) = (str(a).split()[:2]), (str(b).split()[:2])
+        return (int(yb) * 12 + MONTHS[mb[:3]]) - (int(ya) * 12 + MONTHS[ma[:3]]) == months
+    except Exception:   # noqa: BLE001
+        return False
+
+
 def classify(base: str, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
     """Task #776: NSE's four levels of each company from FinLit's classification table (/api/taxonomy/companies, 200 a call), the table the
     nightly figures read, so the fact file and the night count the same companies."""
@@ -195,6 +207,20 @@ def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional
             "companies": rows, "rule": "Each figure is the company's own, from the document and page given with it; quote it with its period and source."}
 
 
+def unlisted_of(doc_id: str) -> Dict[str, Any]:
+    """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
+    each figure with its period, link, page and exact quote; never a price figure. Without a file, the reason, so the report says it."""
+    from finlit.learn import unlisted
+    data = unlisted.load(doc_id)
+    if not data:
+        return {"status": f"no unlisted file yet (docs/learn-deep/unlisted/{doc_id}.json)", "companies": [], "figures": []}
+    errors = unlisted.validate(data)
+    if errors:
+        raise SystemExit("unlisted file refused: " + "; ".join(errors[:5]))
+    return dict(data, status="ok", rule="Unlisted companies: reported figures only, each with its period and source; never a market value, "
+                                        "P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live.")
+
+
 def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) -> Dict[str, Any]:
     from finlit.learn import figures, groups, measures, tree
     d = tree.by_id().get(doc_id)
@@ -210,7 +236,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     now_rows = {}
     for r in near:
         k = cls.get(r["symbol"]) or {}
-        if groups.member(g, k):
+        if groups.member(g, k) and not r.get("not_trading"):      # task #789: a listing that no longer trades is not a company of the group
             now_rows[r["symbol"]] = dict(r, basic_industry=k.get("basic_industry"))
     as_of = uni.get("as_of")
     if prices_from:        # task #766: the results and measures of today over the prices of the fact file the report was written from
@@ -221,7 +247,17 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     else:
         rows = list(now_rows.values())
     twice = measures.listed_twice(rows)        # task #776: one company under its BSE code and its NSE symbol (same ISIN) counts once
+    if prices_from:     # task #817: the old file's companies are already counted once; its own record of the pairs carries over
+        have = {r["symbol"] for r in rows}
+        for e in (old.get("aggregate") or {}).get("listed_twice") or []:
+            if e.get("kept") in have and e.get("left_out") not in twice:
+                twice[e["left_out"]] = e["kept"]
     rows = [r for r in rows if r["symbol"] not in twice]
+    no_longer = measures.gone(r["symbol"] for r in rows)       # A3 batch 1: a listing left after a merger is not a company of the group
+    if prices_from:     # task #817: the old file's companies were already filtered; its record of the listings left out carries over
+        seen = {e["symbol"] for e in no_longer}
+        no_longer += [e for e in (old.get("aggregate") or {}).get("no_longer_listed") or [] if e.get("symbol") not in seen]
+    rows = [r for r in rows if r["symbol"] not in {e["symbol"] for e in no_longer}]
     rows.sort(key=lambda r: -(r.get("market_cap") or 0))
     cols = ("symbol", "isin", "name", "market_cap", "pe", "pb", "roe", "roce", "dividend_yield", "debt_to_equity", "sales_cagr", "profit_cagr",
             "operating_margin", "return_1y", "ret_3m", "ret_6m", "pct_from_high", "sector")
@@ -237,7 +273,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     fin = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
     for c in companies:
         per, qr = q_rows(fin.get(c["symbol"]) or {})
-        c["ttm_net_profit"] = figures.ttm_rows(qr) if per else None          # continuing operations where material (task #770)
+        ends = (((fin.get(c["symbol"]) or {}).get("quarterly") or {}).get("pl") or {}).get("periodEnds")
+        c["ttm_net_profit"] = figures.ttm_rows(qr, ends) if per else None     # continuing operations where material (task #770); four quarters in a row only (task #789)
         c["ttm_quarters"] = per[-4:] if c["ttm_net_profit"] is not None else None
         c["pe_ttm"] = figures.pe_ttm(c)
         # the stored P/E (the screener's, often the data provider's own on its own date: task #770) beside the report's basis
@@ -254,6 +291,10 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                             for k, v in sorted(twice.items())],
            "companies": grp["companies"], "companies_100cr_plus": grp["companies_100cr_plus"], "total_value_cr": total, "total_value_text": inr(total),
            "top5_share_pct": grp["top5_share_pct"], "top10_share_pct": grp["top10_share_pct"]}
+    if no_longer:
+        agg["no_longer_listed"] = no_longer
+        agg["no_longer_listed_rule"] = ("These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, "
+                                        "median and sum; the method names them with the source.")
     overlap = measures.left_out(c["symbol"] for c in companies)
     if overlap:
         agg.update({"total_value_cr_with_overlap": gross, "total_value_text_with_overlap": inr(gross), "overlap": overlap,
@@ -303,9 +344,14 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                 "net_profit": r1(npf), "other_income": r1(oth), "total_income": r1(tot)}
         if len(rev) == 5:
             item["latest_quarter"] = qp[-1]
-            item["revenue_yoy_pct"] = pct(rev[-1], rev[0])
-            item["revenue_qoq_pct"] = pct(rev[-1], rev[-2])
-            item["net_profit_yoy_pct"] = pct(npf[-1], npf[0]) if len(npf) == 5 else None
+            # task #810 (found by A3 batch 3: Timken's stored quarters skipped Sep 2025, so its "year on year" compared with Jan-Mar 2025):
+            # a growth rate only between quarters exactly a year (or a quarter) apart; otherwise None and the gap named
+            yoy_ok, qoq_ok = apart(qp[0], qp[-1], 12), apart(qp[-2], qp[-1], 3)
+            if not (yoy_ok and qoq_ok):
+                item["quarters_gap"] = "the stored quarters are not consecutive: " + ", ".join(qp)
+            item["revenue_yoy_pct"] = pct(rev[-1], rev[0]) if yoy_ok else None
+            item["revenue_qoq_pct"] = pct(rev[-1], rev[-2]) if qoq_ok else None
+            item["net_profit_yoy_pct"] = pct(npf[-1], npf[0]) if len(npf) == 5 and yoy_ok else None
             is_l = lender_of.get(c["symbol"])
             base_ = tot if (is_l and len(tot) == 5) else rev        # the margin's base is the measures': a bank's is its total income
             item["op_margin_pct"] = [round(100 * o / r, 1) if (o is not None and r) else None for o, r in zip(op, base_)] if len(op) == 5 else None
@@ -313,7 +359,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             item["net_profit_text"] = [inr(x) for x in npf]
             if len(tot) == 5 and all(x is not None for x in tot):
                 item["other_income_text"], item["total_income_text"] = [inr(x) for x in oth], [inr(x) for x in tot]
-                item["total_income_yoy_pct"] = pct(tot[-1], tot[0])
+                item["total_income_yoy_pct"] = pct(tot[-1], tot[0]) if yoy_ok else None
         yp = yper[-5:]
         yrev, ynp = last(yr, "revenue", 5), last(yr, "net_profit", 5)
         item["years"] = yp
@@ -374,7 +420,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                       "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly "
                               "figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."},
             "measures": measures.of_group(c.get("cls_industry") for c in companies) if g["level"] in ("macro", "sector") else measures.of(industry),
-            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
+            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]),
+            "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
 def main() -> None:

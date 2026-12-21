@@ -13,7 +13,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 from .analytics.indicators import ema, rsi
-from . import mailpolicy
+from . import mailpolicy, member_mail
 from .auth.mailer import Mailer
 
 log = logging.getLogger("finlit.alertengine")
@@ -76,7 +76,7 @@ TECH = {"rsi14", "ema50_gap", "ema200_gap", "volume_x", "from_high52", "from_low
 SNAP = {"q_net_profit", "q_revenue", "rev_profit_gap", "promoter_chg", "fii_chg"}
 EVENTS = {"news_keyword", "new_filing", "result_soon", "discover_filing"}
 FIXED_TARGET = {"circuit": {"above": 1.0, "below": -1.0}}   # metric -> op -> the only target it takes (set by the server)
-CHANNELS = ("app", "email", "browser")
+CHANNELS = ("app", "email", "browser", "whatsapp")   # whatsapp: sent by the whatsapp-send job to members who opted in (finlit/whatsapp.py)
 ALERT_LIMITS = {"basic": 3, "silver": 30, "gold": 300}
 RANK = {"basic": 0, "silver": 1, "gold": 2, "platinum": 2, "admin": 2}
 COOLDOWN_HOURS = 1  # a repeating alert never fires twice inside this window
@@ -256,6 +256,9 @@ def email_body(title: str, body: str, link: str) -> Tuple[str, str]:
             f"{title}\n\n{body}\n\nOpen it: {link}\n\nThis is a notification about a rule you set, not investment advice. Manage or switch off alerts at {link.split('/stocks')[0]}/alerts.\n\nFinLit Ventures")
 
 
+ALERT_WHY = "You get this because you set an alert on FinLit with email on."   # the footer line above the unsubscribe link (task #668)
+
+
 async def deliver(conn, mailer: Mailer, site_url: str, user: Dict[str, Any], a: Dict[str, Any], title: str, body: str, link: str) -> None:
     channels = set(a["channels"] or [])
     await conn.execute("INSERT INTO notifications (user_id, alert_id, symbol, kind, title, body, link, push) VALUES ($1, $2, $3, 'alert', $4, $5, $6, $7)",
@@ -264,7 +267,7 @@ async def deliver(conn, mailer: Mailer, site_url: str, user: Dict[str, Any], a: 
     if mailpolicy.ALERT_EMAILS and "email" in channels and prefs.get("alerts") is not False:   # alert emails are off (mailpolicy.py)
         subject, text = email_body(title, body, f"{site_url}{link}")
         try:
-            await mailer.send(user["email"], subject, text)
+            await member_mail.send(conn, mailer, user["email"], subject, text, ALERT_WHY)   # task #668: unsubscribe link and headers
         except Exception:  # mail trouble must not stop the other members' alerts
             log.exception("alert email failed")
 
