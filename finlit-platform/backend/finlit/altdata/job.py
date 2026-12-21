@@ -22,6 +22,7 @@ from .readers import Reading, amfi, cea, gst, upi, vehicles
 log = logging.getLogger("finlit.altdata")
 
 MAX_FILES = 3
+VEH_PAGES = 30             # task #893: FADA's maker-wise tables are on the release's last pages (13 pages in November 2026); the snapshot on page 1
 FAMILY_ORDER = ("gst", "vehicles", "amfi", "upi", "cea")
 FILE_CAP = 8 * 1024 * 1024
 LINKS = Path(__file__).with_name("links.json")
@@ -65,14 +66,17 @@ async def _file(http, url: str) -> bytes:
     return buf.getvalue()
 
 
-async def _read_files(http, family: str, links: Sequence[str], seen: Sequence[str], parse, published_of=None) -> Reading:
-    """Fetches the release files not read yet (newest first, at most MAX_FILES) and keeps the checked points of each."""
+async def _read_files(http, family: str, links: Sequence[str], seen: Sequence[str], parse, published_of=None, pages: int = 4) -> Reading:
+    """Fetches the release files not read yet (newest first, at most MAX_FILES) and keeps the checked points of each. `parse` gives (points,
+    None) or ([], the reason), or (points, None, notes): notes (task #893: a maker table refused, a maker not given) go into the reason
+    without failing the release."""
     todo = [u for u in links if u not in seen][:MAX_FILES]
     r = Reading(family, "ok")
     if not todo:
         r.why = "no new release since the last one read"
         return r
-    reasons = []
+    reasons: List[str] = []
+    notes: List[str] = []
     for u in todo:
         why = await _allowed(http, u)
         if why:
@@ -83,22 +87,27 @@ async def _read_files(http, family: str, links: Sequence[str], seen: Sequence[st
         except Exception as e:
             reasons.append(f"{u}: {e}")
             continue
+        extra = None
         try:
-            pts, bad = parse(pdf_pages(data), u)
+            got = parse(pdf_pages(data, pages), u)
+            pts, bad = got[0], got[1]
+            extra = got[2] if len(got) > 2 else None
         except Exception as e:                     # a file the PDF reader cannot open: recorded, read again never (it is seen)
             pts, bad = [], f"the file could not be read ({type(e).__name__})"
         r.seen.append(u)
         if bad:
             reasons.append(f"{u}: {bad}")
             continue
+        if extra:
+            notes.append(f"{u}: {extra}")
         r.points.extend(pts)
         m = max(p.month for p in pts)
         if r.month is None or m > r.month:
             r.month, r.link = m, u
     if not r.points and reasons:
-        r.state, r.why = "failed", "; ".join(reasons)[:900]
-    elif reasons:
-        r.why = "; ".join(reasons)[:900]
+        r.state, r.why = "failed", "; ".join(reasons + notes)[:900]
+    elif reasons or notes:
+        r.why = "; ".join(reasons + notes)[:900]
     return r
 
 
@@ -152,6 +161,16 @@ async def read_gst(http, seen: Sequence[str], today: Optional[date] = None) -> R
     return r
 
 
+def _unlisted_fada_names() -> List[str]:
+    """Task #893: the FADA names the unlisted register reads (A12b), so the vehicles reader reports only names in no list as new."""
+    try:
+        from ..unlisted import store as unlisted_store
+        return list(unlisted_store.source_names(unlisted_store.load_register(), "fada"))
+    except Exception as exc:                       # a register that cannot be read never stops the job; the names are then all reported
+        log.warning("altdata unlisted register: %s", type(exc).__name__)
+        return []
+
+
 async def read_vehicles(http, seen: Sequence[str]) -> Reading:
     vahan = await _allowed(http, vehicles.VAHAN)
     if vahan is None:
@@ -168,7 +187,9 @@ async def read_vehicles(http, seen: Sequence[str]) -> Reading:
         ans = await http.get(vehicles.LIST, conditional=False)
     except Exception as e:
         return Reading(vehicles.FAMILY, "not_reachable", f"{route1}; route 2 (FADA's list): {e}")
-    r = await _read_files(http, vehicles.FAMILY, vehicles.links_in(ans.text, vehicles.LIST), seen, vehicles.parse)
+    known = _unlisted_fada_names()
+    r = await _read_files(http, vehicles.FAMILY, vehicles.links_in(ans.text, vehicles.LIST), seen,
+                          lambda pages, u: vehicles.read_release(pages, u, known), pages=VEH_PAGES)
     r.detail["route1"] = route1
     r.why = "; ".join(x for x in (r.why, route1) if x)
     return r

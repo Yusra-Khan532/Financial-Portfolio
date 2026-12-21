@@ -53,8 +53,10 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
 # ------------------------------------------------------------------------------------------------------------------------------ build
 def test_a_report_without_its_prose_is_held_and_its_code_filled_part_is_audited_clean():
     got = auto.build(AUTOS, _facts(), {})
-    assert got["status"] == "held" and len(got["held"]) == got["stats"]["slots"]
+    assert got["status"] == "held" and len([k for k in got["held"] if k != "quickview"]) == got["stats"]["slots"]
     assert got["stats"]["untraced"] == 0
+    # the facts-only text is too thin for the Quick view's 8-12 minutes (task #890): held for that too, with the minutes said
+    assert got["stats"]["quick_minutes"] < 8 and "Quick view reads in" in got["held"]["quickview"][0]
     assert not [e for e in got["errors"] if "not in the fact file" in e or "live figure" in e or "P/E" in e]
     assert got["report"]["path"] == "/learn/sectors/automobile-and-auto-components/automobiles" and got["report"]["title"] == "Automobiles"
 
@@ -143,3 +145,26 @@ async def test_the_90_day_guard_queues_a_rewrite_at_75_days_and_flags_any_report
         assert isinstance(body["rewrites"]["sessionReportsLate"], list)
         await _clean(conn)
 
+
+
+def _writerlike(rep, frac):
+    """Prose shaped like the writer's: sentences of fifteen words, `frac` of each slot's most words, one paragraph per slot."""
+    out = {}
+    for slot in rep.slots():
+        n = int(max(slot.words) * frac)
+        out[slot.id] = " ".join(("word " * 14 + "end.").capitalize() for _ in range(n // 15))
+    return out
+
+
+@pytest.mark.parametrize("frac", [0.5, 1.0])
+def test_written_prose_keeps_the_quick_view_within_eight_to_twelve_minutes(frac):
+    """Task #890's rule (tests/test_report_quickview_890.py) for the pipeline's reports: each slot's long paragraph is split at its sentence
+    breaks, so the Quick view's openings stay short; one long paragraph per slot read in about 23 minutes before."""
+    from finlit.learn.autowrite import handles, sections
+    f = _facts()
+    reg = handles.Registry(f)
+    rep = sections.skeleton(f, reg, doc_id=AUTOS)
+    doc, _held = sections.assemble(rep, reg, _writerlike(rep, frac), check=lambda *a: [])
+    assert 8 <= auto.quick_minutes(AUTOS, doc) <= 12
+    paras = [len(re.sub(r"<[^>]+>", " ", p).split()) for s in doc["sections"] for p in re.findall(r"<p>[\s\S]*?</p>", s["body_html"])]
+    assert max(paras) <= 75                      # 70 words plus a handle's figure at most

@@ -1261,6 +1261,9 @@ def build_parser() -> argparse.ArgumentParser:
     gs = sub.add_parser("gov-schemes", help="FinLit AI plan A6 (task #825; finlit/schemes.py): PIB releases linked to the central schemes they name")
     gs.add_argument("--limit", type=int, default=20000)
     sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
+    rom = sub.add_parser("register-own-model", help="FinLit AI plan F7 (task #848; finlit/ai/own_model.py): keep a trained model's manifest and held-out eval; it may serve only the features its eval says go for")
+    rom.add_argument("manifest")
+    rom.add_argument("eval")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
@@ -1497,6 +1500,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_dg.add_argument("action", choices=["check", "release"])
     p_dg.add_argument("sha", nargs="?", default="")
     p_dg.add_argument("--since", type=float, default=None, help="when this move was first pending (seconds since 1970; deploy.sh's jobs_pending_since): the batching clock")
+    p_dg.add_argument("--urgent", action="store_true", help="a commit in this move is marked [jobs-urgent]: the move does not wait for JOBS_MOVE_SPACING_MIN (it still waits for the running long jobs)")
     p_ad = sub.add_parser("audit-data", help="read-only data audit of the whole site: what is missing, stale or the wrong kind of data, per feature; prints a table and writes JSON (docs/DATA-AUDIT.md); not scheduled; exit code 0 always")
     p_ad.add_argument("--only", nargs="+", metavar="FEATURE", help="check only these feature groups: stocks screeners funds etfs indices commodities macro flows news logos dhan jobs keys")
     p_ad.add_argument("--quick", action="store_true", help="smaller samples and no heavy checks (about half the time)")
@@ -1530,7 +1534,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await deploy_gate.release(store)
                 print("released")
                 return 0
-            d = await deploy_gate.check(store, args.sha, pending_since=args.since)
+            d = await deploy_gate.check(store, args.sha, pending_since=args.since, urgent=args.urgent)
             print(("go: " if d.go else "wait: ") + d.reason)
             return 0 if d.go else 3
         finally:
@@ -2620,6 +2624,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             res = await coverage.run(store)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str))
+            return 0
+        if args.cmd == "register-own-model":
+            from .ai import own_model
+            with open(args.manifest, encoding="utf-8") as f:
+                manifest = json.load(f)
+            with open(args.eval, encoding="utf-8") as f:
+                ev = json.load(f)
+            async with store.pool.acquire() as conn:
+                print(json.dumps(await own_model.register(conn, manifest, ev)))
             return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
