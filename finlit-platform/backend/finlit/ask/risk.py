@@ -331,6 +331,26 @@ async def my_weights(gw: Gateway) -> Tuple[List[Dict[str, Any]], List[str]]:
     return [{"symbol": s, "weight": v / total * 100} for s, v in sorted(value.items(), key=lambda x: -x[1])][:MY_MAX_HOLDINGS], notes
 
 
+# Task #867 (the coordinator's conditions for the equal mix, 22 Dec 2026): when the member's own portfolio was weighted equally, the answer itself says
+# so in one line (not only the tool's notes), and gives no "Stance:" line: a reading of an equal mix is not a reading of their portfolio.
+EQUAL_NOTE = "weighted equally"
+EQUAL_LABEL = "Equal weights, not your own amounts: no quantities are saved in your Equity portfolio, so each share counts the same."
+_EQUAL_SAID = re.compile(r"\bequal(?:ly)?[- ]weight|\bweighted equally\b|\bequal weights?\b", re.I)
+_STANCE = re.compile(r"^\s*(?:[-•*]\s+)?(?:\*\*|__)?\s*stance\s*:", re.I)
+
+
+def equal_mix_said(text: str, reads: List[Tuple[str, Dict[str, Any], Any]]) -> str:
+    """The answer of a portfolio_risk read that weighted the member's shares equally: the label after its lead line when it does not say so, and no
+    "Stance:" line. Any other answer is returned as it is. Pure: tested."""
+    if not text or not any(name == "portfolio_risk" and EQUAL_NOTE in str(res or "") for name, _a, res in reads):
+        return text
+    lines = [x for x in text.split("\n") if not _STANCE.match(x)]
+    if not _EQUAL_SAID.search(text):
+        lead = next((i for i, x in enumerate(lines) if x.strip()), 0)
+        lines[lead + 1:lead + 1] = ["", EQUAL_LABEL]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).rstrip()
+
+
 async def portfolio_risk(gw: Gateway, a: Dict[str, Any]) -> Out:
     mine_notes: List[str] = []
     if a.get("use_my_portfolio"):

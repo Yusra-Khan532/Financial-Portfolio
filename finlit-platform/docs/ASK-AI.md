@@ -1119,7 +1119,9 @@ tools) or the Nifty IT vs USD/INR correlation (no rupee series). Two read-only t
 - The member's own portfolio (task #867, the owner's check of 22 Dec 2026: the answer said its risk "cannot be measured yet" and used five
   names): up to 25 shares (`risk.MY_MAX_HOLDINGS`, the largest by value; weights given by hand stay at 12). With no quantities saved, each share
   with a price is weighted equally and the result's notes say so ("not the member's own amounts; each share's beta and volatility are its own");
-  only when no share has a price is the risk said to be unworkable. Tests: `backend/tests/test_ask_563.py`.
+  only when no share has a price is the risk said to be unworkable. The answer itself then says so in one line after its lead line ("Equal weights,
+  not your own amounts: ...", `risk.equal_mix_said` in `ask/api.py`, unless it already says equal weights) and gives no "Stance:" line: a reading
+  of an equal mix is not a reading of the member's portfolio. Tests: `backend/tests/test_ask_563.py`.
 - Every result states its `basis`: lookback (6m, 1y default, 2y, 3y), frequency (daily default, or weekly by each ISO week's last close), the
   first and last dates, the number of returns and the as-of date (the last date every series shares). Share prices: `/api/stocks/{s}/price`
   (NSE closes adjusted for splits and bonuses; three years on daily candles with `grain=daily`). The sums: simple returns on the shared dates,

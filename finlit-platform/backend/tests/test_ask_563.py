@@ -417,3 +417,19 @@ async def test_the_members_own_portfolio_is_measured_on_up_to_25_shares():
     assert any("The 25 largest of the 30 holdings by value" in n for n in out["notes"])
     many = await T.run(synthetic(), "portfolio_risk", {"holdings": [{"symbol": s, "weight": 100 / 13} for s in syms[:13]]})
     assert many["error"] and "At most 12 shares" in many["text"]                          # weights given by hand: the limit is as before
+
+
+def test_an_equal_mix_is_said_in_the_answer_and_gets_no_stance():
+    # task #867 (the coordinator's conditions, 22 Dec 2026): the label in the answer itself, and no "Stance:" line
+    import inspect
+    from finlit.ask import api
+    reads = [("portfolio_risk", {"use_my_portfolio": True}, json.dumps({"notes": ["No quantities are saved in the member's Equity portfolio, so each "
+                                                                                  "of its 5 shares is weighted equally."]}))]
+    text = "Your portfolio's beta is 0.92 against the Nifty 50.\n- TCS has the highest volatility\n\n**Stance: Mixed (moderate risk).**\nIt moves less than the market."
+    out = K.equal_mix_said(text, reads)
+    assert out.split("\n")[2] == K.EQUAL_LABEL and "Stance" not in out and out.endswith("It moves less than the market.")
+    said = "With equal weights, your portfolio's beta is 0.92.\n**Stance: Mixed.**"
+    assert K.equal_mix_said(said, reads) == "With equal weights, your portfolio's beta is 0.92."      # said already: no second label
+    weighted = [("portfolio_risk", {"use_my_portfolio": True}, json.dumps({"notes": ["Weights are the member's saved quantities x the latest price."]}))]
+    assert K.equal_mix_said(text, weighted) == text and K.equal_mix_said(text, []) == text
+    assert "risk.equal_mix_said(result[\"text\"]" in inspect.getsource(api)
