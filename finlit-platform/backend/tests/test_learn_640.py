@@ -506,6 +506,7 @@ def test_slug_drops_brackets_and_stays_fast_on_many_open_brackets():
     assert tree.slug("Residential, Commercial Projects") == "residential-commercial-projects"
     assert tree.slug("Gems, Jewellery And Watches (incl. clocks)") == "gems-jewellery-and-watches"
     assert tree.slug("Aerospace & Defense") == "aerospace-defense"
-    t0 = time.monotonic()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t0 = time.thread_time()
     assert tree.slug("(" * 50000 + "x") == "x"
-    assert time.monotonic() - t0 < 1.0
+    assert time.thread_time() - t0 < 1.0
