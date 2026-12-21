@@ -1,0 +1,2776 @@
+{
+ "doc_id": "A-B-consumer-services--retailing--e-retail-e-commerce",
+ "industry": "Retailing",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T06:01:43+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "E-Retail/ E- Commerce",
+  "column": "basic_industry",
+  "value": "E-Retail/ E- Commerce",
+  "industry": "Retailing",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-consumer-services--retailing--e-retail-e-commerce.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 20,
+  "companies_100cr_plus": 13,
+  "total_value_cr": 738621,
+  "total_value_text": "7,38,621",
+  "top5_share_pct": 96.4,
+  "top10_share_pct": 99.9,
+  "median_pe": 43.4,
+  "median_pb": 4.2,
+  "median_roe": 3.3,
+  "median_roce": 4.8,
+  "median_operating_margin": 2.5,
+  "median_sales_cagr": 28.3,
+  "median_profit_cagr": 48.5,
+  "median_return_1y": 17.4,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 197.7,
+  "with_pe_ttm": 4,
+  "rose_1y": 6,
+  "fell_1y": 5,
+  "with_return_1y": 11,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 7,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 10,
+   "revenue": [
+    26474.5,
+    30542.0,
+    31014.0,
+    34706.6,
+    40127.6
+   ],
+   "net_profit": [
+    -1418.4,
+    -1046.2,
+    -783.3,
+    -670.9,
+    -839.6
+   ],
+   "revenue_text": [
+    "26,474",
+    "30,542",
+    "31,014",
+    "34,707",
+    "40,128"
+   ],
+   "net_profit_text": [
+    "−1,418",
+    "−1,046",
+    "−783",
+    "−671",
+    "−840"
+   ],
+   "revenue_yoy_pct": 51.6,
+   "revenue_qoq_pct": 15.6,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    -2.9,
+    -0.6,
+    -0.2,
+    0.7,
+    0.6
+   ]
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 4
+ },
+ "companies": [
+  {
+   "symbol": "ETERNAL",
+   "isin": "INE758T01015",
+   "name": "ETERNAL Ltd",
+   "market_cap": 389198.65,
+   "pe": 804.8,
+   "pb": 12.66,
+   "roe": 1.58,
+   "roce": 4.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 89.76,
+   "profit_cagr": null,
+   "operating_margin": 1.94,
+   "return_1y": 44.07,
+   "ret_3m": 25.52,
+   "ret_6m": 58.67,
+   "pct_from_high": 2.58,
+   "sector": "E-Retail/ E-Commerce",
+   "market_cap_text": "3,89,199",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": 493.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 789.45,
+   "pe_stored_vs_ttm_pct": 1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 52.7
+  },
+  {
+   "symbol": "MEESHO",
+   "isin": "INE0VDM01015",
+   "name": "Meesho Ltd",
+   "market_cap": 121753.24,
+   "pe": null,
+   "pb": 29.26,
+   "roe": -30.95,
+   "roce": -26.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 28.88,
+   "profit_cagr": null,
+   "operating_margin": -8.09,
+   "return_1y": 17.39,
+   "ret_3m": 20.03,
+   "ret_6m": 51.56,
+   "pct_from_high": 5.55,
+   "sector": "Consumer Services",
+   "market_cap_text": "1,21,753",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": -922.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 16.5
+  },
+  {
+   "symbol": "NYKAA",
+   "isin": "INE388Y01029",
+   "name": "FSN E-Commerce Ventures Ltd",
+   "market_cap": 110275.35,
+   "pe": 339.25,
+   "pb": 66.32,
+   "roe": 19.49,
+   "roce": 29.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.6,
+   "sales_cagr": 27.66,
+   "profit_cagr": 48.45,
+   "operating_margin": 5.62,
+   "return_1y": 57.72,
+   "ret_3m": 15.91,
+   "ret_6m": 29.15,
+   "pct_from_high": 0.54,
+   "sector": "E-Retail/ E-Commerce",
+   "market_cap_text": "1,10,275",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": 322.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 341.93,
+   "pe_stored_vs_ttm_pct": -0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.9
+  },
+  {
+   "symbol": "SWIGGY",
+   "isin": "INE00H001014",
+   "name": "Swiggy Ltd",
+   "market_cap": 58794.68,
+   "pe": null,
+   "pb": 3.47,
+   "roe": -21.08,
+   "roce": -17.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 38.3,
+   "profit_cagr": null,
+   "operating_margin": -12.08,
+   "return_1y": -48.1,
+   "ret_3m": -21.94,
+   "ret_6m": -16.72,
+   "pct_from_high": 49.29,
+   "sector": "Consumer Services",
+   "market_cap_text": "58,795",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": -3578.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.0
+  },
+  {
+   "symbol": "URBANCO",
+   "isin": "INE0CAZ01013",
+   "name": "Urban Company Ltd",
+   "market_cap": 31807.48,
+   "pe": null,
+   "pb": 16.07,
+   "roe": -23.08,
+   "roce": -16.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -16.62,
+   "return_1y": 67.94,
+   "ret_3m": 21.96,
+   "ret_6m": 57.04,
+   "pct_from_high": 0.75,
+   "sector": "Consumer Services",
+   "market_cap_text": "31,807",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": -457.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.3
+  },
+  {
+   "symbol": "CARTRADE",
+   "isin": "INE290S01011",
+   "name": "Cartrade Tech Ltd",
+   "market_cap": 12379.31,
+   "pe": 54.54,
+   "pb": 4.77,
+   "roe": 8.79,
+   "roce": 11.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 25.64,
+   "profit_cagr": null,
+   "operating_margin": 36.63,
+   "return_1y": -5.91,
+   "ret_3m": -17.14,
+   "ret_6m": 7.27,
+   "pct_from_high": 21.74,
+   "sector": "E-Retail/ E-Commerce",
+   "market_cap_text": "12,379",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": 231.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.54,
+   "pe_stored_vs_ttm_pct": 1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "FIRSTCRY",
+   "isin": "INE02RE01045",
+   "name": "Brainbees Solutions Ltd",
+   "market_cap": 8317.43,
+   "pe": null,
+   "pb": 1.73,
+   "roe": -1.99,
+   "roce": 0.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 11.6,
+   "profit_cagr": null,
+   "operating_margin": 1.15,
+   "return_1y": -46.11,
+   "ret_3m": -6.78,
+   "ret_6m": -26.75,
+   "pct_from_high": 48.98,
+   "sector": "E-Retail/ E-Commerce",
+   "market_cap_text": "8,317",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": -96.52,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "RTNINDIA",
+   "isin": "INE834M01019",
+   "name": "RattanIndia Enterprises Ltd",
+   "market_cap": 3195.87,
+   "pe": null,
+   "pb": 4.21,
+   "roe": -36.83,
+   "roce": -10.81,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.59,
+   "sales_cagr": 844.85,
+   "profit_cagr": null,
+   "operating_margin": -3.07,
+   "return_1y": -43.14,
+   "ret_3m": -16.87,
+   "ret_6m": -36.79,
+   "pct_from_high": 46.28,
+   "sector": "E-Retail/ E-Commerce",
+   "market_cap_text": "3,196",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": -280.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "543787",
+   "isin": "INE0OLH01013",
+   "name": "Macfos Ltd",
+   "market_cap": 1243.02,
+   "pe": 43.37,
+   "pb": 12.97,
+   "roe": 29.9,
+   "roce": 44.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 57.09,
+   "profit_cagr": 53.94,
+   "operating_margin": 11.8,
+   "return_1y": 65.26,
+   "ret_3m": 16.82,
+   "ret_6m": 10.61,
+   "pct_from_high": 8.75,
+   "sector": "Consumer Services",
+   "market_cap_text": "1,243",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "ACEVECTOR",
+   "isin": "INE580P01029",
+   "name": "AceVector Ltd",
+   "market_cap": 878.86,
+   "pe": null,
+   "pb": 3.38,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 11.48,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 51.52,
+   "sector": "Consumer Services",
+   "market_cap_text": "879",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ACETEC",
+   "isin": "INE1J6M01010",
+   "name": "Acetech E-Commerce Ltd",
+   "market_cap": 221.43,
+   "pe": 23.65,
+   "pb": 3.17,
+   "roe": 14.71,
+   "roce": 19.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.4,
+   "profit_cagr": 89.11,
+   "operating_margin": 15.32,
+   "return_1y": null,
+   "ret_3m": -10.17,
+   "ret_6m": 9.17,
+   "pct_from_high": 17.59,
+   "sector": "Consumer Services",
+   "market_cap_text": "221",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ISFT",
+   "isin": "INE566K01011",
+   "name": "Intrasoft Technologies Ltd",
+   "market_cap": 215.32,
+   "pe": 15.53,
+   "pb": 0.79,
+   "roe": 5.08,
+   "roce": 5.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": -2.72,
+   "profit_cagr": 9.74,
+   "operating_margin": 3.12,
+   "return_1y": 43.87,
+   "ret_3m": 40.82,
+   "ret_6m": 62.42,
+   "pct_from_high": 2.22,
+   "sector": "E-Retail/ E-Commerce",
+   "market_cap_text": "215",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": 14.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.28,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "WOMANCART",
+   "isin": "INE0Q9601016",
+   "name": "Womancart Ltd",
+   "market_cap": 116.81,
+   "pe": 11.34,
+   "pb": 1.11,
+   "roe": 9.75,
+   "roce": 13.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.42,
+   "sales_cagr": 126.17,
+   "profit_cagr": 12.8,
+   "operating_margin": 11.31,
+   "return_1y": -55.97,
+   "ret_3m": 20.98,
+   "ret_6m": 18.41,
+   "pct_from_high": 57.63,
+   "sector": "Consumer Services",
+   "market_cap_text": "117",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "KLL",
+   "isin": "INE0Q2V01012",
+   "name": "Kaushalya Logistics Ltd",
+   "market_cap": 69.49,
+   "pe": 5.25,
+   "pb": 0.91,
+   "roe": 17.33,
+   "roce": 20.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.06,
+   "sales_cagr": 58.11,
+   "profit_cagr": 20.07,
+   "operating_margin": 1.01,
+   "return_1y": -13.29,
+   "ret_3m": 1.9,
+   "ret_6m": 11.77,
+   "pct_from_high": 34.9,
+   "sector": "Consumer Services",
+   "market_cap_text": "69",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "DIGIDRIVE",
+   "isin": "INE0PSC01024",
+   "name": "Digidrive Distributors Ltd",
+   "market_cap": 63.05,
+   "pe": 5.88,
+   "pb": 0.23,
+   "roe": 4.0,
+   "roce": 5.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -1.57,
+   "profit_cagr": 15.11,
+   "operating_margin": 24.7,
+   "return_1y": -37.61,
+   "ret_3m": -7.0,
+   "ret_6m": -14.05,
+   "pct_from_high": 48.49,
+   "sector": "Consumer Services",
+   "market_cap_text": "63",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": 10.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.0,
+   "pe_stored_vs_ttm_pct": -2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543637",
+   "isin": "INE0N1L01018",
+   "name": "Pace E-commerce Ventures Ltd",
+   "market_cap": 41.2,
+   "pe": 9.64,
+   "pb": 0.51,
+   "roe": 5.31,
+   "roce": 9.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 52.21,
+   "profit_cagr": 82.52,
+   "operating_margin": 6.95,
+   "return_1y": -6.99,
+   "ret_3m": 34.86,
+   "ret_6m": 30.14,
+   "pct_from_high": 19.46,
+   "sector": "Consumer Services",
+   "market_cap_text": "41",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543941",
+   "isin": "INE0NEV01011",
+   "name": "Ahasolar Technologies Ltd",
+   "market_cap": 16.34,
+   "pe": 23.35,
+   "pb": 1.26,
+   "roe": 5.39,
+   "roce": 7.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 46.73,
+   "profit_cagr": 129.13,
+   "operating_margin": 0.96,
+   "return_1y": -33.99,
+   "ret_3m": -14.92,
+   "ret_6m": -21.57,
+   "pct_from_high": 51.77,
+   "sector": "Consumer Services",
+   "market_cap_text": "16",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "541865",
+   "isin": "INE01B501018",
+   "name": "Add-shop E-retail Ltd",
+   "market_cap": 14.95,
+   "pe": 13.1,
+   "pb": 0.13,
+   "roe": 1.02,
+   "roce": 2.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.14,
+   "sales_cagr": 14.58,
+   "profit_cagr": -32.77,
+   "operating_margin": 1.6,
+   "return_1y": -42.08,
+   "ret_3m": -13.31,
+   "ret_6m": -23.17,
+   "pct_from_high": 47.04,
+   "sector": "Consumer Services",
+   "market_cap_text": "15",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": 1.18,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.67,
+   "pe_stored_vs_ttm_pct": 3.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "CBAZAAR",
+   "isin": "INE518X01015",
+   "name": "Net Avenue Technologies Ltd",
+   "market_cap": 12.89,
+   "pe": null,
+   "pb": 2.22,
+   "roe": -2.4,
+   "roce": -2.49,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": -7.49,
+   "profit_cagr": null,
+   "operating_margin": 0.18,
+   "return_1y": 49.43,
+   "ret_3m": null,
+   "ret_6m": 56.63,
+   "pct_from_high": 9.09,
+   "sector": "Consumer Services",
+   "market_cap_text": "13",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543521",
+   "isin": "INE0L3H01014",
+   "name": "Fone4 Communications (India) Ltd",
+   "market_cap": 5.99,
+   "pe": null,
+   "pb": 1.53,
+   "roe": -80.69,
+   "roce": -54.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": 0.61,
+   "profit_cagr": null,
+   "operating_margin": -4.67,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": -47.37,
+   "pct_from_high": 75.41,
+   "sector": "Consumer Services",
+   "market_cap_text": "6",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ETERNAL",
+   "name": "ETERNAL Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    13590.0,
+    16315.0,
+    17292.0,
+    20211.0,
+    24138.0
+   ],
+   "operating_profit": [
+    239.0,
+    368.0,
+    486.0,
+    594.0,
+    752.0
+   ],
+   "net_profit": [
+    65.0,
+    102.0,
+    174.0,
+    92.0,
+    125.0
+   ],
+   "other_income": [
+    352.0,
+    348.0,
+    342.0,
+    375.0,
+    351.0
+   ],
+   "total_income": [
+    13942.0,
+    16663.0,
+    17634.0,
+    20586.0,
+    24489.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 77.6,
+   "revenue_qoq_pct": 19.4,
+   "net_profit_yoy_pct": 92.3,
+   "op_margin_pct": [
+    1.8,
+    2.3,
+    2.8,
+    2.9,
+    3.1
+   ],
+   "revenue_text": [
+    "13,590",
+    "16,315",
+    "17,292",
+    "20,211",
+    "24,138"
+   ],
+   "net_profit_text": [
+    "65",
+    "102",
+    "174",
+    "92",
+    "125"
+   ],
+   "other_income_text": [
+    "352",
+    "348",
+    "342",
+    "375",
+    "351"
+   ],
+   "total_income_text": [
+    "13,942",
+    "16,663",
+    "17,634",
+    "20,586",
+    "24,489"
+   ],
+   "total_income_yoy_pct": 75.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4192,
+    7079,
+    12114,
+    20243,
+    54364
+   ],
+   "net_profit_yearly": [
+    -1209,
+    -971,
+    351,
+    527,
+    366
+   ],
+   "operating_profit_yearly": [
+    -1851,
+    -1210,
+    42,
+    637,
+    1208
+   ],
+   "op_margin_yearly_pct": [
+    -44.1,
+    -17.1,
+    0.3,
+    3.1,
+    2.2
+   ],
+   "revenue_cagr_4y_pct": 89.8,
+   "ttm_net_profit": 493.0,
+   "pe_ttm": 789.45
+  },
+  {
+   "symbol": "MEESHO",
+   "name": "Meesho Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3517.6,
+    3531.2,
+    3712.8,
+    4131.6
+   ],
+   "operating_profit": [
+    -538.9,
+    -254.8,
+    -224.7,
+    -229.2
+   ],
+   "net_profit": [
+    -490.7,
+    -166.3,
+    -132.8,
+    -132.4
+   ],
+   "other_income": [
+    78.8,
+    115.8,
+    113.6,
+    127.4
+   ],
+   "total_income": [
+    3596.4,
+    3647.0,
+    3826.4,
+    4259.0
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5898,
+    7859,
+    9901,
+    12626
+   ],
+   "net_profit_yearly": [
+    -1672,
+    -328,
+    -3942,
+    -1358
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    -1485
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    -11.8
+   ],
+   "ttm_net_profit": -922.31,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NYKAA",
+   "name": "FSN E-Commerce Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2346.0,
+    2873.3,
+    2648.2,
+    2782.0,
+    3006.0
+   ],
+   "operating_profit": [
+    158.9,
+    229.8,
+    222.9,
+    236.1,
+    262.6
+   ],
+   "net_profit": [
+    34.4,
+    63.3,
+    78.4,
+    80.0,
+    100.8
+   ],
+   "other_income": [
+    8.0,
+    6.3,
+    9.2,
+    9.3,
+    9.5
+   ],
+   "total_income": [
+    2354.0,
+    2879.5,
+    2657.3,
+    2791.3,
+    3015.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.1,
+   "revenue_qoq_pct": 8.1,
+   "net_profit_yoy_pct": 192.8,
+   "op_margin_pct": [
+    6.8,
+    8.0,
+    8.4,
+    8.5,
+    8.7
+   ],
+   "revenue_text": [
+    "2,346",
+    "2,873",
+    "2,648",
+    "2,782",
+    "3,006"
+   ],
+   "net_profit_text": [
+    "34",
+    "63",
+    "78",
+    "80",
+    "101"
+   ],
+   "other_income_text": [
+    "8",
+    "6",
+    "9",
+    "9",
+    "10"
+   ],
+   "total_income_text": [
+    "2,354",
+    "2,880",
+    "2,657",
+    "2,791",
+    "3,016"
+   ],
+   "total_income_yoy_pct": 28.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3774,
+    5144,
+    6386,
+    7950,
+    10022
+   ],
+   "net_profit_yearly": [
+    41,
+    19,
+    32,
+    66,
+    199
+   ],
+   "operating_profit_yearly": [
+    163,
+    256,
+    346,
+    474,
+    752
+   ],
+   "op_margin_yearly_pct": [
+    4.3,
+    5.0,
+    5.4,
+    6.0,
+    7.5
+   ],
+   "revenue_cagr_4y_pct": 27.7,
+   "ttm_net_profit": 322.51,
+   "pe_ttm": 341.93
+  },
+  {
+   "symbol": "SWIGGY",
+   "name": "Swiggy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5561.0,
+    6148.0,
+    6383.0,
+    6812.0,
+    7571.0
+   ],
+   "operating_profit": [
+    -798.0,
+    -782.0,
+    -697.0,
+    -650.0,
+    -770.0
+   ],
+   "net_profit": [
+    -1092.0,
+    -1065.0,
+    -800.0,
+    -791.0,
+    -922.0
+   ],
+   "other_income": [
+    59.0,
+    96.0,
+    266.0,
+    211.0,
+    212.0
+   ],
+   "total_income": [
+    5620.0,
+    6244.0,
+    6649.0,
+    7023.0,
+    7783.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 36.1,
+   "revenue_qoq_pct": 11.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -14.3,
+    -12.7,
+    -10.9,
+    -9.5,
+    -10.2
+   ],
+   "revenue_text": [
+    "5,561",
+    "6,148",
+    "6,383",
+    "6,812",
+    "7,571"
+   ],
+   "net_profit_text": [
+    "−1,092",
+    "−1,065",
+    "−800",
+    "−791",
+    "−922"
+   ],
+   "other_income_text": [
+    "59",
+    "96",
+    "266",
+    "211",
+    "212"
+   ],
+   "total_income_text": [
+    "5,620",
+    "6,244",
+    "6,649",
+    "7,023",
+    "7,783"
+   ],
+   "total_income_yoy_pct": 38.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8714,
+    11634,
+    15227,
+    23053
+   ],
+   "net_profit_yearly": [
+    -4179,
+    -2350,
+    -3117,
+    -4154
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    -2786,
+    -3231
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    -18.3,
+    -14.0
+   ],
+   "ttm_net_profit": -3578.0,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "URBANCO",
+   "name": "Urban Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    380.0,
+    382.7,
+    425.6,
+    528.3,
+    537.3
+   ],
+   "operating_profit": [
+    -68.4,
+    -35.3,
+    -114.4,
+    -92.6,
+    -187.6
+   ],
+   "net_profit": [
+    -59.3,
+    -21.3,
+    -161.2,
+    -92.1,
+    -182.5
+   ],
+   "other_income": [
+    32.6,
+    36.1,
+    36.7,
+    37.8,
+    41.2
+   ],
+   "total_income": [
+    412.7,
+    418.8,
+    462.3,
+    566.2,
+    578.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 41.4,
+   "revenue_qoq_pct": 1.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -18.0,
+    -9.2,
+    -26.9,
+    -17.5,
+    -34.9
+   ],
+   "revenue_text": [
+    "380",
+    "383",
+    "426",
+    "528",
+    "537"
+   ],
+   "net_profit_text": [
+    "−59",
+    "−21",
+    "−161",
+    "−92",
+    "−182"
+   ],
+   "other_income_text": [
+    "33",
+    "36",
+    "37",
+    "38",
+    "41"
+   ],
+   "total_income_text": [
+    "413",
+    "419",
+    "462",
+    "566",
+    "578"
+   ],
+   "total_income_yoy_pct": 40.2,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1556
+   ],
+   "net_profit_yearly": [
+    -235
+   ],
+   "operating_profit_yearly": [
+    -223
+   ],
+   "op_margin_yearly_pct": [
+    -14.3
+   ],
+   "ttm_net_profit": -457.02,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CARTRADE",
+   "name": "Cartrade Tech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    193.4,
+    209.7,
+    203.1,
+    201.2,
+    213.1
+   ],
+   "operating_profit": [
+    63.6,
+    78.2,
+    71.7,
+    63.0,
+    76.0
+   ],
+   "net_profit": [
+    59.7,
+    55.9,
+    64.6,
+    51.2,
+    59.5
+   ],
+   "other_income": [
+    28.7,
+    18.7,
+    17.6,
+    28.6,
+    23.1
+   ],
+   "total_income": [
+    222.1,
+    228.4,
+    220.8,
+    229.7,
+    236.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.2,
+   "revenue_qoq_pct": 5.9,
+   "net_profit_yoy_pct": -0.3,
+   "op_margin_pct": [
+    32.9,
+    37.3,
+    35.3,
+    31.3,
+    35.7
+   ],
+   "revenue_text": [
+    "193",
+    "210",
+    "203",
+    "201",
+    "213"
+   ],
+   "net_profit_text": [
+    "60",
+    "56",
+    "65",
+    "51",
+    "59"
+   ],
+   "other_income_text": [
+    "29",
+    "19",
+    "18",
+    "29",
+    "23"
+   ],
+   "total_income_text": [
+    "222",
+    "228",
+    "221",
+    "230",
+    "236"
+   ],
+   "total_income_yoy_pct": 6.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    313,
+    364,
+    490,
+    641,
+    779
+   ],
+   "net_profit_yearly": [
+    -132,
+    34,
+    14,
+    135,
+    223
+   ],
+   "operating_profit_yearly": [
+    -134,
+    33,
+    79,
+    151,
+    257
+   ],
+   "op_margin_yearly_pct": [
+    -42.9,
+    9.1,
+    16.2,
+    23.5,
+    33.0
+   ],
+   "revenue_cagr_4y_pct": 25.6,
+   "ttm_net_profit": 231.2,
+   "pe_ttm": 53.54
+  },
+  {
+   "symbol": "FIRSTCRY",
+   "name": "Brainbees Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2099.1,
+    2423.6,
+    2162.7,
+    2106.2,
+    2395.8
+   ],
+   "operating_profit": [
+    62.1,
+    97.0,
+    70.1,
+    59.7,
+    92.7
+   ],
+   "net_profit": [
+    -35.0,
+    -28.4,
+    -30.3,
+    -31.2,
+    -6.6
+   ],
+   "other_income": [
+    38.2,
+    56.8,
+    40.8,
+    46.9,
+    41.8
+   ],
+   "total_income": [
+    2137.3,
+    2480.5,
+    2203.5,
+    2153.1,
+    2437.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.1,
+   "revenue_qoq_pct": 13.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    3.0,
+    4.0,
+    3.2,
+    2.8,
+    3.9
+   ],
+   "revenue_text": [
+    "2,099",
+    "2,424",
+    "2,163",
+    "2,106",
+    "2,396"
+   ],
+   "net_profit_text": [
+    "−35",
+    "−28",
+    "−30",
+    "−31",
+    "−7"
+   ],
+   "other_income_text": [
+    "38",
+    "57",
+    "41",
+    "47",
+    "42"
+   ],
+   "total_income_text": [
+    "2,137",
+    "2,480",
+    "2,203",
+    "2,153",
+    "2,438"
+   ],
+   "total_income_yoy_pct": 14.0,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7660,
+    8548
+   ],
+   "net_profit_yearly": [
+    -191,
+    -140
+   ],
+   "operating_profit_yearly": [
+    230,
+    262
+   ],
+   "op_margin_yearly_pct": [
+    3.0,
+    3.1
+   ],
+   "ttm_net_profit": -96.52,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RTNINDIA",
+   "name": "RattanIndia Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2123.9,
+    2006.4,
+    1696.6,
+    1870.5,
+    2061.7
+   ],
+   "operating_profit": [
+    -436.3,
+    -155.3,
+    -102.4,
+    40.1,
+    -8.6
+   ],
+   "net_profit": [
+    -396.6,
+    -161.3,
+    -110.3,
+    15.1,
+    -24.4
+   ],
+   "other_income": [
+    3.6,
+    0.9,
+    0.9,
+    0.8,
+    2.5
+   ],
+   "total_income": [
+    2127.5,
+    2007.4,
+    1697.6,
+    1871.3,
+    2064.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.9,
+   "revenue_qoq_pct": 10.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -20.5,
+    -7.7,
+    -6.0,
+    2.1,
+    -0.4
+   ],
+   "revenue_text": [
+    "2,124",
+    "2,006",
+    "1,697",
+    "1,870",
+    "2,062"
+   ],
+   "net_profit_text": [
+    "−397",
+    "−161",
+    "−110",
+    "15",
+    "−24"
+   ],
+   "other_income_text": [
+    "4",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "2,127",
+    "2,007",
+    "1,698",
+    "1,871",
+    "2,064"
+   ],
+   "total_income_yoy_pct": -3.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14,
+    4124,
+    5610,
+    6866,
+    7531
+   ],
+   "net_profit_yearly": [
+    554,
+    -285,
+    426,
+    84,
+    -165
+   ],
+   "operating_profit_yearly": [
+    -9,
+    -216,
+    51,
+    252,
+    -83
+   ],
+   "op_margin_yearly_pct": [
+    -60.9,
+    -5.2,
+    0.9,
+    3.7,
+    -1.1
+   ],
+   "revenue_cagr_4y_pct": 381.7,
+   "ttm_net_profit": -280.85,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543787",
+   "name": "Macfos Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026"
+   ],
+   "revenue": [
+    81.3
+   ],
+   "operating_profit": [
+    8.6
+   ],
+   "net_profit": [
+    5.8
+   ],
+   "other_income": [
+    1.1
+   ],
+   "total_income": [
+    82.5
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    125,
+    255,
+    309
+   ],
+   "net_profit_yearly": [
+    11,
+    18,
+    26
+   ],
+   "operating_profit_yearly": [
+    15,
+    24,
+    36
+   ],
+   "op_margin_yearly_pct": [
+    12.4,
+    9.6,
+    11.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ACEVECTOR",
+   "name": "AceVector Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    134.3,
+    151.2
+   ],
+   "operating_profit": [
+    -22.8,
+    -11.7
+   ],
+   "net_profit": [
+    -28.8,
+    -22.3
+   ],
+   "other_income": [
+    1.8,
+    2.6
+   ],
+   "total_income": [
+    136.1,
+    153.8
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    388,
+    385,
+    407,
+    538
+   ],
+   "net_profit_yearly": [
+    -268,
+    -51,
+    -126,
+    -46
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ACETEC",
+   "name": "Acetech E-Commerce Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    52,
+    60,
+    70,
+    83
+   ],
+   "net_profit_yearly": [
+    2,
+    4,
+    7,
+    10
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    14
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    16.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ISFT",
+   "name": "Intrasoft Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    132.5,
+    136.7,
+    136.1,
+    139.6,
+    143.8
+   ],
+   "operating_profit": [
+    4.0,
+    3.9,
+    4.0,
+    4.9,
+    4.6
+   ],
+   "net_profit": [
+    3.4,
+    2.6,
+    3.1,
+    4.5,
+    3.8
+   ],
+   "other_income": [
+    0.1,
+    0.0,
+    0.2,
+    0.3,
+    0.2
+   ],
+   "total_income": [
+    132.6,
+    136.7,
+    136.3,
+    140.0,
+    143.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.5,
+   "revenue_qoq_pct": 3.0,
+   "net_profit_yoy_pct": 10.6,
+   "op_margin_pct": [
+    3.1,
+    2.9,
+    2.9,
+    3.5,
+    3.2
+   ],
+   "revenue_text": [
+    "133",
+    "137",
+    "136",
+    "140",
+    "144"
+   ],
+   "net_profit_text": [
+    "3",
+    "3",
+    "3",
+    "5",
+    "4"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "133",
+    "137",
+    "136",
+    "140",
+    "144"
+   ],
+   "total_income_yoy_pct": 8.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    422,
+    457,
+    485,
+    507,
+    534
+   ],
+   "net_profit_yearly": [
+    13,
+    8,
+    10,
+    13,
+    13
+   ],
+   "operating_profit_yearly": [
+    13,
+    16,
+    19,
+    18,
+    17
+   ],
+   "op_margin_yearly_pct": [
+    3.0,
+    3.4,
+    4.0,
+    3.5,
+    3.1
+   ],
+   "revenue_cagr_4y_pct": 6.1,
+   "ttm_net_profit": 14.09,
+   "pe_ttm": 15.28
+  },
+  {
+   "symbol": "WOMANCART",
+   "name": "Womancart Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    32.6,
+    68.4
+   ],
+   "operating_profit": [
+    6.5,
+    13.8
+   ],
+   "net_profit": [
+    3.2,
+    6.9
+   ],
+   "other_income": [
+    0.5,
+    1.2
+   ],
+   "total_income": [
+    33.0,
+    69.6
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    59,
+    134
+   ],
+   "net_profit_yearly": [
+    7,
+    8
+   ],
+   "operating_profit_yearly": [
+    10,
+    18
+   ],
+   "op_margin_yearly_pct": [
+    16.8,
+    13.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KLL",
+   "name": "Kaushalya Logistics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2023"
+   ],
+   "revenue": [
+    570.5
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    2.1
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    632,
+    1478,
+    1227,
+    2499
+   ],
+   "net_profit_yearly": [
+    7,
+    9,
+    12,
+    12
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    6,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    0.5,
+    0.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DIGIDRIVE",
+   "name": "Digidrive Distributors Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15.2,
+    11.7,
+    9.7,
+    10.2,
+    13.8
+   ],
+   "operating_profit": [
+    1.1,
+    -0.7,
+    -1.8,
+    0.3,
+    -0.8
+   ],
+   "net_profit": [
+    1.8,
+    5.7,
+    -2.0,
+    0.3,
+    6.5
+   ],
+   "other_income": [
+    0.3,
+    9.4,
+    0.6,
+    0.3,
+    9.6
+   ],
+   "total_income": [
+    15.4,
+    21.2,
+    10.3,
+    10.5,
+    23.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -9.2,
+   "revenue_qoq_pct": 34.4,
+   "net_profit_yoy_pct": 271.4,
+   "op_margin_pct": [
+    6.9,
+    -6.1,
+    -18.9,
+    3.3,
+    -5.9
+   ],
+   "revenue_text": [
+    "15",
+    "12",
+    "10",
+    "10",
+    "14"
+   ],
+   "net_profit_text": [
+    "2",
+    "6",
+    "−2",
+    "0",
+    "6"
+   ],
+   "other_income_text": [
+    "0",
+    "9",
+    "1",
+    "0",
+    "10"
+   ],
+   "total_income_text": [
+    "15",
+    "21",
+    "10",
+    "11",
+    "23"
+   ],
+   "total_income_yoy_pct": 51.0,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    48,
+    50,
+    46
+   ],
+   "net_profit_yearly": [
+    4,
+    8,
+    5
+   ],
+   "operating_profit_yearly": [
+    -1,
+    2,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -2.7,
+    3.9,
+    -3.7
+   ],
+   "ttm_net_profit": 10.5,
+   "pe_ttm": 6.0
+  },
+  {
+   "symbol": "543637",
+   "name": "Pace E-commerce Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2022",
+    "Mar 2023",
+    "Mar 2024"
+   ],
+   "revenue": [
+    9.1,
+    19.3,
+    29.6
+   ],
+   "operating_profit": [
+    0.9,
+    0.4,
+    2.5
+   ],
+   "net_profit": [
+    0.5,
+    0.1,
+    2.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    1.2
+   ],
+   "total_income": [
+    9.1,
+    19.4,
+    30.8
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    28,
+    43,
+    72,
+    100
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "operating_profit_yearly": [
+    1,
+    3,
+    4,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    4.6,
+    7.5,
+    5.9,
+    5.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543941",
+   "name": "Ahasolar Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    43,
+    58,
+    92
+   ],
+   "net_profit_yearly": [
+    0,
+    -1,
+    0
+   ],
+   "operating_profit_yearly": [
+    null,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    -2.5,
+    0.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "541865",
+   "name": "Add-shop E-retail Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    33.4,
+    34.9,
+    57.0,
+    45.6,
+    47.1
+   ],
+   "operating_profit": [
+    0.8,
+    0.8,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "net_profit": [
+    0.2,
+    0.3,
+    0.4,
+    0.3,
+    0.3
+   ],
+   "other_income": [],
+   "total_income": [
+    33.4,
+    34.9,
+    57.0,
+    45.6,
+    47.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 40.9,
+   "revenue_qoq_pct": 3.1,
+   "net_profit_yoy_pct": 26.1,
+   "op_margin_pct": [
+    2.2,
+    2.3,
+    1.7,
+    1.9,
+    2.0
+   ],
+   "revenue_text": [
+    "33",
+    "35",
+    "57",
+    "46",
+    "47"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "33",
+    "35",
+    "57",
+    "46",
+    "47"
+   ],
+   "total_income_yoy_pct": 40.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    160,
+    200,
+    203,
+    155,
+    155
+   ],
+   "net_profit_yearly": [
+    19,
+    19,
+    3,
+    3,
+    1
+   ],
+   "operating_profit_yearly": [
+    25,
+    29,
+    6,
+    6,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    15.6,
+    14.5,
+    2.8,
+    4.1,
+    2.1
+   ],
+   "revenue_cagr_4y_pct": -0.7,
+   "ttm_net_profit": 1.18,
+   "pe_ttm": 12.67
+  },
+  {
+   "symbol": "CBAZAAR",
+   "name": "Net Avenue Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2023"
+   ],
+   "revenue": [
+    7.8
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    0.9
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    27,
+    25
+   ],
+   "net_profit_yearly": [
+    -4,
+    -2
+   ],
+   "operating_profit_yearly": [
+    -5,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    -17.1,
+    -13.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543521",
+   "name": "Fone4 Communications (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    50,
+    100,
+    142,
+    58,
+    51
+   ],
+   "net_profit_yearly": [
+    1,
+    -2,
+    -6,
+    -3,
+    -3
+   ],
+   "operating_profit_yearly": [
+    0,
+    -4,
+    -6,
+    -3,
+    -5
+   ],
+   "op_margin_yearly_pct": [
+    0.6,
+    -3.6,
+    -4.3,
+    -4.6,
+    -8.9
+   ],
+   "revenue_cagr_4y_pct": 0.6,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "20 listed companies, worth ₹7.24 lakh Cr. Revenue rose 61% in Jul–Sep 2026 and profit +79.3%; the median stock trades at 328.4× earnings and is up 44% in a year.",
+     "text": "Companies 20 6 with full data Total market value ₹7.24 lakh Cr Largest 5 hold 98% · 11 Dec 2026 Net profit, Jul–Sep 2026 +79.3% 3 companies, on a year earlier Sector Pulse i Bouncing back after a deep fall Industry, latest reading Median P/E i 328.4× Companies with a profit Median 1-year move +43.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Order values grew 23–79%; Eternal and Nykaa earned profits while Swiggy and Meesho narrowed losses.",
+     "text": "21 Oct Eternal : Blinkit net order value i ₹20,940 Cr (+79%) from 2,751 dark stores; group revenue +78%; profit ₹125 Cr (+92%). 22 Oct Swiggy : revenue +36%; loss ₹922 Cr against ₹1,092 Cr; Instamart's adjusted EBITDA loss ₹895 Cr. 28 Oct Meesho : order value ₹12,911 Cr (+23%); 284 million yearly buyers; loss ₹132 Cr against ₹411 Cr. Nov Nykaa : profit ₹101 Cr (+206%); fashion order value +42%; beauty order value ₹4,454 Cr. 1 Dec UPI processed 24.72 billion payments worth ₹31.13 lakh Cr in November (+21% by number). NPCI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that sell goods and services online: food delivery, quick commerce, marketplaces and home services.",
+     "text": "Eternal (Zomato and Blinkit) and Swiggy (Swiggy and Instamart) deliver food and run quick commerce i . Meesho is a low-price marketplace for smaller towns; Nykaa sells beauty and fashion; Urban Company books home services; CarTrade runs car marketplaces. Revenue is a fraction of order value i , since platforms keep commissions and fees. Who does what Company What it does Eternal Zomato and Blinkit Meesho Low-price marketplace FSN E-Commerce Ventures Beauty and fashion online Swiggy Food delivery and Instamart Urban Company Home services Cartrade Tech Car marketplaces"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 98% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Food and quick commerce Eternal , Swiggy ₹4.52 lakh Cr +65.6% Loss ₹797 Cr +92.3% Marketplaces Meesho , FSN E-Commerce Ventures , Cartrade Tech ₹2.42 lakh Cr +26.8% ₹160 Cr +70.4% Services platforms Urban Company ₹0.30 lakh Cr +41.4% Loss ₹182 Cr Loss Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Platform by platform Company Order value Revenue Profit or loss Reported Eternal Blinkit ₹20,940 Cr, +79% ₹24,138 Cr, +78% ₹125 Cr, +92% 21 Oct Swiggy – ₹7,571 Cr, +36% Loss ₹922 Cr (₹1,092 Cr) 22 Oct Meesho ₹12,911 Cr, +23% ₹4,132 Cr, +34% Loss ₹132 Cr (₹411 Cr) 28 Oct Nykaa Beauty ₹4,454 Cr; fashion ₹1,674 Cr, +42% +28.1% (FinLit) ₹101 Cr, +206% Nov Urban Company – +41.4% (FinLit) Loss ₹182 Cr (FinLit) Nov Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. Brackets: a year earlier."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "UPI payments grew 21% by number in November 2026 to 24.72 billion; Meesho reaches 284 million yearly buyers.",
+     "text": "Measure Latest Period What it tells you UPI payments 24.72 billion (+21%) Nov 2026 Digital spending UPI value ₹31.13 lakh Cr (+18%) Nov 2026 Average payment about ₹1,259 Blinkit order value ₹20,940 Cr (+79%) Jul–Sep 2026 Quick commerce growth Meesho yearly buyers 284 million Jul–Sep 2026 Reach in smaller towns Sources: NPCI (1 Dec 2026); company results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Platforms earn commissions, delivery fees and advertising on order value; dark stores and delivery fleets are the big costs. Operating margin was 0.4% against -1.8%.",
+     "text": "Commission and fees. A share of each order i . Advertising. Brands pay to appear higher; a growing, high-margin line. Quick commerce i . Fast growth, but new dark stores lose money until they fill up. Costs. Delivery, discounts and technology; contribution margin shows whether each order pays its way."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an e-commerce company",
+     "lead": "Read order value growth and contribution margin before profit.",
+     "text": "Check What it tells you Order value i Scale Take rate Revenue as a share of order value Contribution margin Whether each order pays its way; Meesho's was 6% of order value Dark stores Quick-commerce build-out Cash burn Funding needs Median P/E here is 328.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "4 of 6 stocks are above their 50-day average and 4 trade within 10% of their 52-week high; the median stock is 4.6% below its high and moved +8.3% in three months.",
+     "text": "Sector Pulse i Bouncing back after a deep fall Industry reading Above 50-day average i 4 of 6 11 Dec 2026 Within 10% of 52-week high 4 of 6 11 Dec 2026 Median from 52-week high −4.6% Latest price Median 3-month move +8.3% Weekly closes Value-weighted 3 months +17.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can quick commerce turn profitable? Blinkit is EBITDA-positive, Instamart still loses ₹895 Cr a quarter.",
+     "text": "Supporting Pressuring Blinkit adjusted EBITDA ₹184 Cr Instamart loss ₹895 Cr Meesho's loss down 68% Discount competition Nykaa profit tripled Valuations very high (median P/E above 300×) What would answer it: quick-commerce losses and contribution margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 5 companies that reported, revenue rose 60.7% and net profit rose 79.3%. Profit grew at 2 of 5; the median company's sales grew 36.1%.",
+     "text": "Companies reported 5 of 6 Jul–Sep 2026 Revenue +60.7% ₹35,465 Cr combined Operating profit +132.8% Margin 0.4% (was -1.8%) Net profit +79.3% ₹285 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Eternal ₹24,138 Cr +77.6% +214.6% 3.1% ₹125 Cr +92.3% FSN E-Commerce Ventures ₹3,006 Cr +28.1% +65.2% 8.7% ₹101 Cr +192.8% Swiggy ₹7,571 Cr +36.1% +3.5% -10.2% ₹−922 Cr Loss Urban Company ₹537 Cr +41.4% −174.5% -34.9% ₹−182 Cr Loss Cartrade Tech ₹213 Cr +10.2% +19.5% 35.7% ₹59 Cr −0.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 6 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Eternal is the largest at ₹3.92 lakh Cr, 54% of the group's value; the top five hold 98%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Eternal Zomato and Blinkit 3,92,190 796.3× 1.6% +77.6% +43.6% Meesho Low-price marketplace 1,23,234 – -30.9% – – FSN E-Commerce Ventures Beauty and fashion online 1,06,580 328.4× 19.5% +28.1% +48.7% Swiggy Food delivery and Instamart 59,733 – -21.1% +36.1% −51.2% Urban Company Home services 29,545 – -23.1% +41.4% +44.3% Cartrade Tech Car marketplaces 12,445 54.5× 8.8% +10.2% −5.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 6 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 28.9% (−4.81 pts in a year) and domestic institutions 32.2% (+6.00 pts); promoters hold 10.2%.",
+     "text": "Foreign institutions 28.9% −4.81 pts in a year Domestic institutions 32.2% +6.00 pts in a year Promoters 10.2% −0.08 pts in a year Over the year, foreign investors added most at FSN E-Commerce Ventures (+3.11 pts); cut most at Cartrade Tech (−17.31 pts); domestic institutions added most at Swiggy (+18.54 pts). Company Promoter Change Foreign Change Domestic Change Eternal – – 33.01% −6.03 pts 36.22% +6.10 pts Meesho 16.34% – 9.83% – 13.66% – FSN E-Commerce Ventures 52.07% −0.05 pts 15.65% +3.11 pts 22.35% −2.63 pts Swiggy – – 8.86% −3.38 pts 34.49% +18.54 pts Urban Company 19.02% −1.41 pts 52.51% −14.85 pts 15.17% +9.04 pts Cartrade Tech – – 51.20% −17.31 pts 19.40% +9.45 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 5 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Foreign-investment rules shape marketplaces; consumer rules cover dark patterns and refunds.",
+     "text": "Rule What it does Source FDI in e-commerce Foreign-owned platforms may run marketplaces, not hold their own inventory. DPIIT Consumer protection E-commerce rules and guidelines against dark patterns. Department of Consumer Affairs Payments UPI rules and any merchant fee decisions. NPCI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Discount wars, quick-commerce losses and gig-worker rules would show first.",
+     "text": "Risk The number that would show it early Discount wars Contribution margins Quick-commerce losses Instamart EBITDA Gig-worker rules Delivery costs Valuation Share prices against earnings"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 20 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Which platforms are profitable? Eternal (₹125 Cr) and Nykaa (₹101 Cr) in Jul–Sep 2026; Swiggy, Meesho and Urban Company still lost money. How fast is quick commerce growing? Blinkit's order value rose 79% to ₹20,940 Cr. How big is UPI? 24.72 billion payments worth ₹31.13 lakh Cr in November 2026 (NPCI)."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "NPCI : UPI data, November 2026 DPIIT Department of Consumer Affairs Company results for Jul–Sep 2026: Eternal, Swiggy, Meesho, Nykaa FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +60.7%, profit +79.3%. Source: FinLit. Blinkit. Order value +79%. Source: Eternal. Meesho. Loss down 68%. Source: Meesho. UPI. +21% in November. Source: NPCI. Valuation. Median P/E 328.4×; median one-year return +43.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +60.7%, operating profit +132.8%, net profit +79.3% on a year earlier, across 5 companies; operating margin 0.4% against -1.8%.",
+     "text": "Revenue ₹35,465 Cr +60.7% YoY Operating profit ₹133 Cr +132.8% YoY Operating margin 0.4% was -1.8% Net profit ₹285 Cr +79.3% YoY Profit grew at 2 of 5 Year on year In a loss 2 of 5 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +16.1% and operating profit −11.6%. FinLit quarterly results data. Figures cover 6 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 6 companies side by side. ROE runs from -30.9% to 19.5%, median -9.8%; median P/E 328.4×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Eternal 3,92,190 796.3× 12.53× 108.2× 1.6% 4.2% 0.00 2.2% – +43.6% Meesho 1,23,234 – 29.12× – -30.9% -27.0% 0.00 -11.8% – – FSN E-Commerce Ventures 1,06,580 328.4× 64.20× 110.6× 19.5% 29.4% 0.60 7.5% – +48.7% Swiggy 59,733 – 3.14× – -21.1% -17.6% 0.00 -14.0% – −51.2% Urban Company 29,545 – 14.58× – -23.1% -16.2% 0.00 -14.3% – +44.3% Cartrade Tech 12,445 54.5× 4.77× 33.8× 8.8% 11.2% 0.00 33.0% – −5.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 6 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 99% of the group's ₹1.02 lakh Cr of annual revenue, against 98% of its market value. Eternal sells the most (53%).",
+     "text": "Eternal is the largest by value; Swiggy competes in food and quick commerce; Meesho leads low-price marketplaces; Nykaa leads online beauty. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Eternal 54,364 53.1% 366 0.7% 4.2% – Swiggy 23,053 22.5% −4,154 -18.0% -17.6% – Meesho 12,626 12.3% −1,358 -10.8% -27.0% – FSN E-Commerce Ventures 10,022 9.8% 199 2.0% 29.4% – Urban Company 1,556 1.5% −235 -15.1% -16.2% – Cartrade Tech 779 0.8% 223 28.6% 11.2% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 6 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 3 companies with a figure hold more cash than debt; median debt is 0.00× equity. Most stretched: FSN E-Commerce Ventures, with net debt 0.8× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Eternal 0.00× Net cash 4.2% 1.6% Meesho 0.00× – -27.0% -30.9% FSN E-Commerce Ventures 0.60× 0.8× 29.4% 19.5% Swiggy 0.00× – -17.6% -21.1% Urban Company 0.00× – -16.2% -23.1% Cartrade Tech 0.00× Net cash 11.2% 8.8% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 6 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Order values grew 23–79%: quick commerce, smaller-town shoppers and advertising drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Quick commerce Fast-growing orders Blinkit +79% Smaller towns New shoppers Meesho 284 million buyers Advertising High-margin revenue Platforms' ad income Digital payments Easy checkout UPI +21%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Swiggy believes Instamart's losses have peaked; Meesho's contribution margin rose to 6%.",
+     "text": "Company What management said When Swiggy Instamart adjusted EBITDA loss ₹895 Cr, which Swiggy believes has peaked. Results, 22 Oct 2026 Meesho Contribution margin 6.0% of order value against 4.6% in Apr–Jun; 1.13 million sellers. Results, 28 Oct 2026 Eternal Blinkit adjusted EBITDA ₹184 Cr; 2,751 dark stores. Results, 21 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 328.4×, median P/B 13.55×, median EV/EBITDA 108.2×. Lowest P/B: Swiggy (3.14×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Eternal 796.3× 12.53× 108.2× 0.00% Meesho – 29.12× – 0.00% FSN E-Commerce Ventures 328.4× 64.20× 110.6× 0.00% Swiggy – 3.14× – 0.00% Urban Company – 14.58× – 0.00% Cartrade Tech 54.5× 4.77× 33.8× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 28.9% (−4.81 pts in a year) and domestic institutions 32.2% (+6.00 pts); promoters hold 10.2%.",
+     "text": "Over the year, foreign investors added most at FSN E-Commerce Ventures (+3.11 pts); cut most at Cartrade Tech (−17.31 pts); domestic institutions added most at Swiggy (+18.54 pts). Company Promoter Change Foreign Change Domestic Change Eternal – – 33.01% −6.03 pts 36.22% +6.10 pts Meesho 16.34% – 9.83% – 13.66% – FSN E-Commerce Ventures 52.07% −0.05 pts 15.65% +3.11 pts 22.35% −2.63 pts Swiggy – – 8.86% −3.38 pts 34.49% +18.54 pts Urban Company 19.02% −1.41 pts 52.51% −14.85 pts 15.17% +9.04 pts Cartrade Tech – – 51.20% −17.31 pts 19.40% +9.45 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 98% of the group's ₹7.24 lakh Cr; Eternal alone holds 54%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Eternal 3,92,190 54.2% ₹54,364 Cr Meesho 1,23,234 17.0% ₹12,626 Cr FSN E-Commerce Ventures 1,06,580 14.7% ₹10,022 Cr Swiggy 59,733 8.3% ₹23,053 Cr Urban Company 29,545 4.1% ₹1,556 Cr Cartrade Tech 12,445 1.7% ₹779 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 6 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +8.3%; over a year +43.6%, against +34.1% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Eternal +11.9% +26.2% +43.6% −0.9% Meesho +15.1% +27.8% – −4.4% FSN E-Commerce Ventures +4.0% +7.7% +48.7% −3.4% Swiggy +2.5% −30.9% −51.2% −48.7% Urban Company +17.5% +8.9% +44.3% −4.8% Cartrade Tech −2.8% −17.1% −5.9% −21.3% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 6 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Eternal ₹3,92,190 Cr Zomato and Blinkit Jul–Sep 2026: revenue ₹24,138 Cr ( +77.6% ), operating profit ₹752 Cr ( +214.6% ), net profit ₹125 Cr ( +92.3% ). P/E 796.3×, ROE 1.6%, debt/equity 0.00, 1 year +43.6% . Open the company report Meesho ₹1,23,234 Cr Low-price marketplace P/E –, ROE -30.9%, debt/equity 0.00, 1 year –. Open the company report FSN E-Commerce Ventures ₹1,06,580 Cr Beauty and fashion online Jul–Sep 2026: revenue ₹3,006 Cr ( +28.1% ), operating profit ₹263 Cr ( +65.2% ), net profit ₹101 Cr ( +192.8% ). P/E 328.4×, ROE 19.5%, debt/equity 0.60, 1 year +48.7% . Open the company report Swiggy ₹59,733 Cr Food delivery and Instamart Jul–Sep 2026: revenue ₹7,571 Cr ( +36.1% ), operating profit ₹−770 Cr ( +3.5% ), net profit ₹−922 Cr. P/E –, ROE -21.1%, debt/equity 0.00, 1 year −51.2% . Open the company report Urban Company ₹29,545 Cr Home services Jul–Sep 2026: revenue ₹537 Cr ( +41.4% ), operating profit ₹−188 Cr ( −174.5% ), net profit ₹−182 Cr. P/E –, ROE -23.1%, debt/equity 0.00, 1 year +44.3% . Open the company report Cartrade Tech ₹12,445 Cr Car marketplaces Jul–Sep 2026: revenue ₹213 Cr ( +10.2% ), operating profit ₹76 Cr ( +19.5% ), net profit ₹59 Cr ( −0.3% ). P/E 54.5×, ROE 8.8%, debt/equity 0.00, 1 year −5.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Discount wars, quick-commerce losses and gig-worker rules would show first.",
+     "text": "Risk Most exposed Why Discount wars Companies here Contribution margins Quick-commerce losses Companies here Instamart EBITDA Gig-worker rules Companies here Delivery costs Valuation Companies here Share prices against earnings"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Quick commerce and marketplaces look strongest; profits depend on discounting.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Quick commerce Fast order growth Dark-store losses EBITDA per order Food delivery Steady demand Competition Order growth Marketplaces Smaller towns Discounts Contribution margin Beauty and fashion Premium demand Competition Nykaa order value Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: UPI monthly data on 1 Jan 2027; Oct–Dec results by 14 Feb 2027.",
+     "text": "1 Jan 2027 UPI December data · NPCI Digital spending. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Which platforms are profitable? Eternal (₹125 Cr) and Nykaa (₹101 Cr) in Jul–Sep 2026; Swiggy, Meesho and Urban Company still lost money. How fast is quick commerce growing? Blinkit's order value rose 79% to ₹20,940 Cr. How big is UPI? 24.72 billion payments worth ₹31.13 lakh Cr in November 2026 (NPCI)."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Order value Net or gross order value: the value of goods sold through a platform, before its own revenue (commissions and fees) is counted. Quick commerce Groceries and essentials delivered in 10–20 minutes from small local warehouses called dark stores."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 6 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources NPCI : UPI data, November 2026 DPIIT Department of Consumer Affairs Company results for Jul–Sep 2026: Eternal, Swiggy, Meesho, Nykaa FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
