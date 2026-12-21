@@ -181,3 +181,73 @@ async def test_visitor_client_never_holds_back(monkeypatch):
     async with FinEdgeClient(settings()) as client:      # yield_to is unset on the visitor lane's client
         assert await client.get("/quote", {"symbol": "RELIANCE"})
     assert slept == []
+
+
+# ---- the client's own waits can be recorded (FinEdgeClient(sleep=..., clock=...), CI speed of 21 Dec 2026)
+def _throttle_then_ok(n_throttles):
+    """The first `n_throttles` requests answer 429 without Retry-After (the client doubles its pace each time), then the recorded fixtures answer."""
+    inner, seen = fixture_transport(), {"n": 0}
+
+    async def handler(request):
+        seen["n"] += 1
+        if seen["n"] <= n_throttles:
+            return httpx.Response(429, json={"message": "slow down"})
+        return await inner.handle_async_request(request)
+    return httpx.MockTransport(handler)
+
+
+async def _paced_run(client):
+    """Three throttles, then six quotes: the pacing and the retry backoff both wait."""
+    for _ in range(6):
+        assert await client.get("/quote", {"symbol": "RELIANCE"}, retries=3)
+
+
+async def test_without_a_sleep_the_client_waits_with_asyncio_sleep_looked_up_at_each_wait(monkeypatch):
+    """The server's behaviour is unchanged: no `sleep` given means asyncio.sleep, read when the wait happens (so a patch made after import is used,
+    as before) and time.monotonic as the clock."""
+    import asyncio
+    import time
+    from finlit import finedge
+    client = FinEdgeClient(settings(), transport=_throttle_then_ok(3))
+    assert client._sleep is None and client._clock is time.monotonic
+    waits = []
+    real = asyncio.sleep
+
+    async def recorded(s):
+        waits.append(s)
+        await real(0)
+    monkeypatch.setattr("finlit.finedge.asyncio.sleep", recorded)
+    monkeypatch.setattr(finedge, "backoff_delay", lambda attempt, retry_after=None: 0.01)      # small and fixed: the test is about who waits
+    async with client:
+        await _paced_run(client)
+    assert waits and client.throttled == 3
+
+
+async def test_a_recording_sleep_with_its_clock_sees_the_same_waits_as_the_real_sleep(monkeypatch):
+    """The same run twice: once with the real asyncio.sleep and time.monotonic (pace kept tiny so it takes well under a second), once with a recording
+    sleep that moves its own clock. The pacing and the backoff ask for the same waits in the same order, so the totals agree."""
+    import asyncio
+    import time
+    from finlit import finedge
+    monkeypatch.setattr(finedge, "PACE_STEP", 0.02)
+    monkeypatch.setattr(finedge, "backoff_delay", lambda attempt, retry_after=None: 0.01)
+    real_waits = []
+
+    async def real_recorded(s):
+        real_waits.append(s)
+        await asyncio.sleep(s)
+    async with FinEdgeClient(settings(), transport=_throttle_then_ok(3), sleep=real_recorded, clock=time.monotonic) as client:
+        await _paced_run(client)
+        real_throttled = client.throttled
+
+    clock, fake_waits = {"t": 5000.0}, []
+
+    async def fake(s):
+        fake_waits.append(s)
+        clock["t"] += s
+    async with FinEdgeClient(settings(), transport=_throttle_then_ok(3), sleep=fake, clock=lambda: clock["t"]) as client:
+        await _paced_run(client)
+        assert client.throttled == real_throttled == 3
+    assert len(fake_waits) == len(real_waits) and fake_waits
+    assert sum(fake_waits) == pytest.approx(sum(real_waits), abs=0.02)      # the real clock moves a little between waits; nothing else differs
+    assert clock["t"] - 5000.0 == pytest.approx(sum(fake_waits))

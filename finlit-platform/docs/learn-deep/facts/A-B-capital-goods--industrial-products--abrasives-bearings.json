@@ -1,0 +1,1860 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--abrasives-bearings",
+ "industry": "Industrial Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T12:59:18+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Abrasives & Bearings",
+  "column": "basic_industry",
+  "value": "Abrasives & Bearings",
+  "industry": "Industrial Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Abrasives%20%26%20Bearings answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-capital-goods--industrial-products--abrasives-bearings",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "nei",
+    "name": "National Engineering Industries Ltd",
+    "cin": null,
+    "basic_industry": "Abrasives & Bearings",
+    "ownership": [
+     "private"
+    ],
+    "parent": "C. K. Birla group",
+    "what": "A Jaipur maker of ball and roller bearings and railway axle boxes sold under the NBC Bearings brand, selling to automotive makers, the railways, the replacement market and abroad; part of the C. K. Birla group.",
+    "aliases": [
+     "NBC Bearings",
+     "NEIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "delux",
+    "name": "Delux Bearings Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Abrasives & Bearings",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Fersa Group, Spain (majority)",
+    "what": "A Gujarat maker of ball bearings, taper roller bearings and clutch actuators for commercial vehicles, light passenger vehicles and two-wheelers, with plants at Surendranagar and Rajkot.",
+    "aliases": [
+     "DBPL",
+     "Delux Bearings"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "nei",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (₹3,848.44 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3848.44,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 3,980.87 3,848.44"
+   },
+   {
+    "company": "nei",
+    "measure": "revenue_prev",
+    "label": "Total operating income, consolidated (₹3,980.87 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3980.87,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 3,980.87 3,848.44"
+   },
+   {
+    "company": "nei",
+    "measure": "operating_profit",
+    "label": "PBILDT (profit before interest, lease rentals, depreciation and tax), consolidated (₹523.74 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 523.74,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 506.59 523.74"
+   },
+   {
+    "company": "nei",
+    "measure": "operating_margin",
+    "label": "PBILDT margin, consolidated (13.61%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13.61,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "PBILDT margin improved to 13.61% in FY25 (12.73% in FY24)"
+   },
+   {
+    "company": "nei",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (₹364.82 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 364.82,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 224.50 364.82"
+   },
+   {
+    "company": "nei",
+    "measure": "revenue_h1",
+    "label": "Total operating income, standalone, Apr-Sep 2025, unaudited (₹1,794.63 Cr)",
+    "period": "Apr-Sep 2025 (H1FY26)",
+    "period_end": "2025-09-30",
+    "value": 1794.63,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 3,275.33 3,296.80 1794.63"
+   },
+   {
+    "company": "nei",
+    "measure": "capacity",
+    "label": "Installed capacity, ball and roller bearings (201 million pieces a year)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 201,
+    "unit": "million pieces a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "capacity of 201 million pieces per annum"
+   },
+   {
+    "company": "nei",
+    "measure": "export_share",
+    "label": "Exports as a share of total operating income, consolidated (29%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 29,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "Revenue from exports stood at ~29% of the TOI in FY25"
+   },
+   {
+    "company": "nei",
+    "measure": "oem_share",
+    "label": "Sales to original equipment makers as a share of standalone sales (61%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 61,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "~61% sales were to OEMs in FY25 (63% in FY24)"
+   },
+   {
+    "company": "nei",
+    "measure": "ball_bearing_share",
+    "label": "Ball bearings as a share of standalone sales (42%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 42,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, its ~42% of standalone sales were derived"
+   },
+   {
+    "company": "nei",
+    "measure": "top10_customer_share",
+    "label": "Sales to its top 10 customers as a share of standalone sales (29%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 29,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "contributed ~29% of its standalone sales in FY25"
+   },
+   {
+    "company": "nei",
+    "measure": "raw_material_share",
+    "label": "Raw materials as a share of cost of sales (62%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 62,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "The cost of raw materials constitutes the company’s major portion of cost of sales (~62% in FY25)"
+   },
+   {
+    "company": "nei",
+    "measure": "capex_project",
+    "label": "Estimated cost of the new Bagru plant, to be completed over four to five years (₹1,000 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1000,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "estimated to cost ~₹1000 crore, is expected to be completed over four to five years"
+   },
+   {
+    "company": "nei",
+    "measure": "working_capital_days",
+    "label": "Working capital cycle, consolidated (114 days)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 114,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "working capital cycle of 114 days in FY25"
+   },
+   {
+    "company": "nei",
+    "measure": "cash_from_operations",
+    "label": "Cash flow from operations, consolidated (₹318 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 318,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "consolidated cash flow from operations of ₹318 crore in FY25"
+   },
+   {
+    "company": "delux",
+    "measure": "revenue",
+    "label": "Operating income, standalone (₹334.0 Cr)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 334.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145445",
+    "page": 3,
+    "quote": "Operating income 308.7 334.0"
+   },
+   {
+    "company": "delux",
+    "measure": "revenue_prev",
+    "label": "Operating income, standalone (₹308.7 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 308.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145445",
+    "page": 3,
+    "quote": "Operating income 308.7 334.0"
+   },
+   {
+    "company": "delux",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (₹27.9 Cr)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 27.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145445",
+    "page": 3,
+    "quote": "PAT 14.0 27.9"
+   },
+   {
+    "company": "delux",
+    "measure": "operating_margin",
+    "label": "OPBDIT over operating income (15.2%)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 15.2,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145445",
+    "page": 3,
+    "quote": "OPBDIT/OI 10.0% 15.2%"
+   },
+   {
+    "company": "nei",
+    "measure": "export_share_prev",
+    "label": "Exports as a share of total operating income, consolidated (34%)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 34,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "Revenue from exports stood at ~29% of the TOI in FY25 (34%"
+   },
+   {
+    "company": "nei",
+    "measure": "debt_planned",
+    "label": "Debt planned to fund the Bagru plant (₹300 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 300,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "debt of ~₹300 crore"
+   },
+   {
+    "company": "nei",
+    "measure": "capacity_new",
+    "label": "Annual capacity of the new Bagru plant (13 lakh units)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13,
+    "unit": "lakh units a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 3,
+    "quote": "annual capacity of 13 lakh units"
+   },
+   {
+    "company": "nei",
+    "measure": "capacity_axle_boxes",
+    "label": "Installed capacity, axle boxes (50,000 pieces a year)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 50000,
+    "unit": "pieces a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "axle boxes with a total installed capacity of 50,000 pieces per annum"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 8,
+  "companies_100cr_plus": 7,
+  "total_value_cr": 78457,
+  "total_value_text": "78,457",
+  "top5_share_pct": 99.1,
+  "top10_share_pct": 100.0,
+  "median_pe": 58.5,
+  "median_pb": 6.4,
+  "median_roe": 7.5,
+  "median_roce": 11.2,
+  "median_operating_margin": 11.9,
+  "median_sales_cagr": 13.4,
+  "median_profit_cagr": -7.3,
+  "median_return_1y": 10.1,
+  "median_dividend_yield": 0.4,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 56.6,
+  "with_pe_ttm": 6,
+  "rose_1y": 5,
+  "fell_1y": 2,
+  "with_return_1y": 7,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 7,
+  "pe_stored_differs": [
+   {
+    "symbol": "CARBORUNIV",
+    "pe_stored": 141.02,
+    "pe_ttm": 137.88,
+    "differs_pct": 2.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Mar 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    1089.8,
+    779.7,
+    1089.8,
+    943.3,
+    986.0
+   ],
+   "net_profit": [
+    158.3,
+    54.6,
+    158.3,
+    119.7,
+    120.9
+   ],
+   "revenue_text": [
+    "1,090",
+    "780",
+    "1,090",
+    "943",
+    "986"
+   ],
+   "net_profit_text": [
+    "158",
+    "55",
+    "158",
+    "120",
+    "121"
+   ],
+   "revenue_yoy_pct": -9.5,
+   "revenue_qoq_pct": 4.5,
+   "net_profit_yoy_pct": -23.6,
+   "net_profit_qoq_pct": 1.0,
+   "op_margin_pct": [
+    22.2,
+    12.9,
+    22.2,
+    18.8,
+    18.7
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "TIMKEN",
+   "isin": "INE325A01013",
+   "name": "Timken India Ltd",
+   "market_cap": 23019.19,
+   "pe": 50.44,
+   "pb": 7.3,
+   "roe": 14.46,
+   "roce": 18.94,
+   "dividend_yield": 0.08,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 8.78,
+   "profit_cagr": -10.24,
+   "operating_margin": 16.02,
+   "return_1y": 0.8,
+   "ret_3m": -2.68,
+   "ret_6m": -14.93,
+   "pct_from_high": 22.02,
+   "sector": "Abrasives & Bearings",
+   "market_cap_text": "23,019",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Abrasives & Bearings",
+   "ttm_net_profit": 453.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.77,
+   "pe_stored_vs_ttm_pct": -0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 29.3
+  },
+  {
+   "symbol": "CARBORUNIV",
+   "isin": "INE120A01034",
+   "name": "Carborundum Universal Ltd",
+   "market_cap": 20292.64,
+   "pe": 141.02,
+   "pb": 5.26,
+   "roe": 3.73,
+   "roce": 5.91,
+   "dividend_yield": 0.38,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 14.62,
+   "profit_cagr": -7.29,
+   "operating_margin": 8.17,
+   "return_1y": 28.21,
+   "ret_3m": -3.05,
+   "ret_6m": -8.57,
+   "pct_from_high": 22.19,
+   "sector": "Abrasives & Bearings",
+   "market_cap_text": "20,293",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Abrasives & Bearings",
+   "ttm_net_profit": 147.18,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 137.88,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 25.9
+  },
+  {
+   "symbol": "GRINDWELL",
+   "isin": "INE536A01023",
+   "name": "Grindwell Norton Ltd",
+   "market_cap": 19314.0,
+   "pe": 41.74,
+   "pb": 7.41,
+   "roe": 17.76,
+   "roce": 22.7,
+   "dividend_yield": 1.09,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 13.41,
+   "profit_cagr": 11.69,
+   "operating_margin": 18.43,
+   "return_1y": 10.14,
+   "ret_3m": -8.09,
+   "ret_6m": -17.25,
+   "pct_from_high": 29.2,
+   "sector": "Abrasives & Bearings",
+   "market_cap_text": "19,314",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Abrasives & Bearings",
+   "ttm_net_profit": 462.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 41.79,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 24.6
+  },
+  {
+   "symbol": "SKFINDUS",
+   "isin": "INE2J8701016",
+   "name": "SKF India (Industrial) Ltd",
+   "market_cap": 13766.0,
+   "pe": 58.5,
+   "pb": 9.18,
+   "roe": 14.74,
+   "roce": 14.92,
+   "dividend_yield": 1.08,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 369.18,
+   "profit_cagr": 79.43,
+   "operating_margin": 11.93,
+   "return_1y": 14.99,
+   "ret_3m": -7.1,
+   "ret_6m": 11.09,
+   "pct_from_high": 13.27,
+   "sector": "Capital Goods",
+   "market_cap_text": "13,766",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Abrasives & Bearings",
+   "ttm_net_profit": 234.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 58.76,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 17.5
+  },
+  {
+   "symbol": "WENDT",
+   "isin": "INE274C01019",
+   "name": "Wendt (India) Ltd",
+   "market_cap": 1326.9,
+   "pe": 67.64,
+   "pb": 5.05,
+   "roe": 7.47,
+   "roce": 11.16,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.58,
+   "profit_cagr": 2.64,
+   "operating_margin": 10.74,
+   "return_1y": -16.77,
+   "ret_3m": -23.86,
+   "ret_6m": -15.23,
+   "pct_from_high": 27.09,
+   "sector": "Abrasives & Bearings",
+   "market_cap_text": "1,327",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Abrasives & Bearings",
+   "ttm_net_profit": 19.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 67.22,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "526073",
+   "isin": "INE020S01012",
+   "name": "Galaxy Bearings Ltd",
+   "market_cap": 400.68,
+   "pe": 53.87,
+   "pb": 3.45,
+   "roe": 6.4,
+   "roce": 9.91,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 1.5,
+   "profit_cagr": -15.87,
+   "operating_margin": 15.01,
+   "return_1y": 105.38,
+   "ret_3m": 36.36,
+   "ret_6m": 110.48,
+   "pct_from_high": 8.89,
+   "sector": "Capital Goods",
+   "market_cap_text": "401",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Abrasives & Bearings",
+   "ttm_net_profit": 7.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 54.51,
+   "pe_stored_vs_ttm_pct": -1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "SKP",
+   "isin": "INE0KZA01016",
+   "name": "SKP Bearing Industries Ltd",
+   "market_cap": 265.68,
+   "pe": 301.91,
+   "pb": 6.42,
+   "roe": -6.46,
+   "roce": 7.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.88,
+   "sales_cagr": 40.65,
+   "profit_cagr": -71.3,
+   "operating_margin": 5.62,
+   "return_1y": -5.04,
+   "ret_3m": -0.56,
+   "ret_6m": 7.24,
+   "pct_from_high": 24.86,
+   "sector": "Capital Goods",
+   "market_cap_text": "266",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Abrasives & Bearings",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "NIBL",
+   "isin": "INE047O01014",
+   "name": "NRB Industrial Bearings Ltd",
+   "market_cap": 71.82,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -49.28,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 6.04,
+   "profit_cagr": null,
+   "operating_margin": -18.91,
+   "return_1y": 1.22,
+   "ret_3m": -6.17,
+   "ret_6m": -6.08,
+   "pct_from_high": 32.62,
+   "sector": "Abrasives & Bearings",
+   "market_cap_text": "72",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Abrasives & Bearings",
+   "ttm_net_profit": -30.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "TIMKEN",
+   "name": "Timken India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1089.8,
+    779.7,
+    1089.8,
+    943.3,
+    986.0
+   ],
+   "operating_profit": [
+    241.8,
+    100.8,
+    241.8,
+    177.6,
+    184.2
+   ],
+   "net_profit": [
+    158.3,
+    54.6,
+    158.3,
+    119.7,
+    120.9
+   ],
+   "other_income": [
+    0.8,
+    7.2,
+    0.8,
+    10.7,
+    8.6
+   ],
+   "total_income": [
+    1090.6,
+    786.8,
+    1090.6,
+    954.0,
+    994.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Mar 2025, Dec 2025, Mar 2026, Jun 2026, Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": 4.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    22.2,
+    12.9,
+    22.2,
+    18.8,
+    18.7
+   ],
+   "revenue_text": [
+    "1,090",
+    "780",
+    "1,090",
+    "943",
+    "986"
+   ],
+   "net_profit_text": [
+    "158",
+    "55",
+    "158",
+    "120",
+    "121"
+   ],
+   "other_income_text": [
+    "1",
+    "7",
+    "1",
+    "11",
+    "9"
+   ],
+   "total_income_text": [
+    "1,091",
+    "787",
+    "1,091",
+    "954",
+    "995"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3197,
+    3478
+   ],
+   "net_profit_yearly": [
+    462,
+    415
+   ],
+   "operating_profit_yearly": [
+    611,
+    632
+   ],
+   "op_margin_yearly_pct": [
+    19.1,
+    18.2
+   ],
+   "ttm_net_profit": 453.42,
+   "pe_ttm": 50.77
+  },
+  {
+   "symbol": "CARBORUNIV",
+   "name": "Carborundum Universal Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1298.1,
+    1290.9,
+    1398.3,
+    1426.6,
+    1469.0
+   ],
+   "operating_profit": [
+    156.4,
+    157.1,
+    144.2,
+    135.1,
+    184.1
+   ],
+   "net_profit": [
+    74.5,
+    75.9,
+    -17.6,
+    76.4,
+    12.4
+   ],
+   "other_income": [
+    16.9,
+    13.3,
+    22.7,
+    44.7,
+    18.4
+   ],
+   "total_income": [
+    1315.0,
+    1304.2,
+    1421.1,
+    1471.3,
+    1487.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.2,
+   "revenue_qoq_pct": 3.0,
+   "net_profit_yoy_pct": -83.3,
+   "op_margin_pct": [
+    12.0,
+    12.2,
+    10.3,
+    9.5,
+    12.5
+   ],
+   "revenue_text": [
+    "1,298",
+    "1,291",
+    "1,398",
+    "1,427",
+    "1,469"
+   ],
+   "net_profit_text": [
+    "75",
+    "76",
+    "−18",
+    "76",
+    "12"
+   ],
+   "other_income_text": [
+    "17",
+    "13",
+    "23",
+    "45",
+    "18"
+   ],
+   "total_income_text": [
+    "1,315",
+    "1,304",
+    "1,421",
+    "1,471",
+    "1,487"
+   ],
+   "total_income_yoy_pct": 13.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3325,
+    4654,
+    4702,
+    4894,
+    5206
+   ],
+   "net_profit_yearly": [
+    333,
+    414,
+    461,
+    293,
+    195
+   ],
+   "operating_profit_yearly": [
+    537,
+    652,
+    739,
+    712,
+    579
+   ],
+   "op_margin_yearly_pct": [
+    16.1,
+    14.0,
+    15.7,
+    14.5,
+    11.1
+   ],
+   "revenue_cagr_4y_pct": 11.9,
+   "ttm_net_profit": 147.18,
+   "pe_ttm": 137.88
+  },
+  {
+   "symbol": "GRINDWELL",
+   "name": "Grindwell Norton Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    774.7,
+    752.8,
+    842.2,
+    803.3,
+    883.7
+   ],
+   "operating_profit": [
+    140.7,
+    138.9,
+    164.2,
+    157.0,
+    166.4
+   ],
+   "net_profit": [
+    106.9,
+    95.2,
+    118.7,
+    115.5,
+    132.7
+   ],
+   "other_income": [
+    31.0,
+    18.9,
+    21.2,
+    24.6,
+    39.5
+   ],
+   "total_income": [
+    805.7,
+    771.7,
+    863.5,
+    827.9,
+    923.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.1,
+   "revenue_qoq_pct": 10.0,
+   "net_profit_yoy_pct": 24.2,
+   "op_margin_pct": [
+    18.2,
+    18.5,
+    19.5,
+    19.5,
+    18.8
+   ],
+   "revenue_text": [
+    "775",
+    "753",
+    "842",
+    "803",
+    "884"
+   ],
+   "net_profit_text": [
+    "107",
+    "95",
+    "119",
+    "116",
+    "133"
+   ],
+   "other_income_text": [
+    "31",
+    "19",
+    "21",
+    "25",
+    "39"
+   ],
+   "total_income_text": [
+    "806",
+    "772",
+    "863",
+    "828",
+    "923"
+   ],
+   "total_income_yoy_pct": 14.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2013,
+    2541,
+    2687,
+    2812,
+    3073
+   ],
+   "net_profit_yearly": [
+    296,
+    362,
+    384,
+    369,
+    416
+   ],
+   "operating_profit_yearly": [
+    401,
+    500,
+    519,
+    513,
+    574
+   ],
+   "op_margin_yearly_pct": [
+    19.9,
+    19.7,
+    19.3,
+    18.3,
+    18.7
+   ],
+   "revenue_cagr_4y_pct": 11.2,
+   "ttm_net_profit": 462.12,
+   "pe_ttm": 41.79
+  },
+  {
+   "symbol": "SKFINDUS",
+   "name": "SKF India (Industrial) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    861.0,
+    945.7,
+    970.8,
+    1042.9
+   ],
+   "operating_profit": [
+    106.8,
+    81.1,
+    88.2,
+    100.5
+   ],
+   "net_profit": [
+    -50.1,
+    119.0,
+    61.9,
+    103.5
+   ],
+   "other_income": [
+    13.9,
+    17.5,
+    9.6,
+    45.1
+   ],
+   "total_income": [
+    874.9,
+    963.2,
+    980.3,
+    1087.9
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    733,
+    3440
+   ],
+   "net_profit_yearly": [
+    121,
+    218
+   ],
+   "operating_profit_yearly": [
+    null,
+    390
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    11.3
+   ],
+   "ttm_net_profit": 234.28,
+   "pe_ttm": 58.76
+  },
+  {
+   "symbol": "WENDT",
+   "name": "Wendt (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    56.6,
+    60.8,
+    66.8,
+    71.3,
+    72.5
+   ],
+   "operating_profit": [
+    6.7,
+    7.3,
+    10.8,
+    11.0,
+    10.6
+   ],
+   "net_profit": [
+    2.7,
+    3.0,
+    5.1,
+    6.2,
+    5.5
+   ],
+   "other_income": [
+    1.3,
+    1.4,
+    1.2,
+    1.5,
+    0.9
+   ],
+   "total_income": [
+    57.9,
+    62.1,
+    68.0,
+    72.8,
+    73.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.2,
+   "revenue_qoq_pct": 1.7,
+   "net_profit_yoy_pct": 103.3,
+   "op_margin_pct": [
+    11.8,
+    12.0,
+    16.1,
+    15.4,
+    14.6
+   ],
+   "revenue_text": [
+    "57",
+    "61",
+    "67",
+    "71",
+    "73"
+   ],
+   "net_profit_text": [
+    "3",
+    "3",
+    "5",
+    "6",
+    "5"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "58",
+    "62",
+    "68",
+    "73",
+    "73"
+   ],
+   "total_income_yoy_pct": 26.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    179,
+    210,
+    227,
+    234,
+    236
+   ],
+   "net_profit_yearly": [
+    27,
+    40,
+    41,
+    39,
+    15
+   ],
+   "operating_profit_yearly": [
+    42,
+    56,
+    56,
+    53,
+    32
+   ],
+   "op_margin_yearly_pct": [
+    23.3,
+    26.7,
+    24.5,
+    22.5,
+    13.6
+   ],
+   "revenue_cagr_4y_pct": 7.2,
+   "ttm_net_profit": 19.74,
+   "pe_ttm": 67.22
+  },
+  {
+   "symbol": "526073",
+   "name": "Galaxy Bearings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15.1,
+    14.7,
+    20.8,
+    15.9,
+    23.1
+   ],
+   "operating_profit": [
+    -1.4,
+    1.5,
+    4.4,
+    1.8,
+    2.6
+   ],
+   "net_profit": [
+    -2.1,
+    1.8,
+    1.1,
+    3.0,
+    1.5
+   ],
+   "other_income": [
+    -0.0,
+    1.8,
+    -2.2,
+    2.9,
+    0.4
+   ],
+   "total_income": [
+    15.1,
+    16.5,
+    18.7,
+    18.9,
+    23.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 52.9,
+   "revenue_qoq_pct": 44.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -9.5,
+    10.3,
+    21.1,
+    11.3,
+    11.3
+   ],
+   "revenue_text": [
+    "15",
+    "15",
+    "21",
+    "16",
+    "23"
+   ],
+   "net_profit_text": [
+    "−2",
+    "2",
+    "1",
+    "3",
+    "1"
+   ],
+   "other_income_text": [
+    "−0",
+    "2",
+    "−2",
+    "3",
+    "0"
+   ],
+   "total_income_text": [
+    "15",
+    "16",
+    "19",
+    "19",
+    "24"
+   ],
+   "total_income_yoy_pct": 55.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    104,
+    119,
+    127,
+    104,
+    68
+   ],
+   "net_profit_yearly": [
+    13,
+    16,
+    19,
+    14,
+    3
+   ],
+   "operating_profit_yearly": [
+    18,
+    21,
+    21,
+    19,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    17.6,
+    17.7,
+    16.4,
+    18.4,
+    9.5
+   ],
+   "revenue_cagr_4y_pct": -10.3,
+   "ttm_net_profit": 7.35,
+   "pe_ttm": 54.51
+  },
+  {
+   "symbol": "SKP",
+   "name": "SKP Bearing Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Dec 2025",
+    "Jun 2026"
+   ],
+   "revenue": [
+    22.1,
+    24.8,
+    22.1
+   ],
+   "operating_profit": [
+    2.6,
+    1.4,
+    2.5
+   ],
+   "net_profit": [
+    0.4,
+    -1.5,
+    0.0
+   ],
+   "other_income": [
+    0.2,
+    0.4,
+    0.8
+   ],
+   "total_income": [
+    22.4,
+    25.2,
+    22.9
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    52,
+    70,
+    103
+   ],
+   "net_profit_yearly": [
+    11,
+    3,
+    1
+   ],
+   "operating_profit_yearly": [
+    null,
+    11,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    15.7,
+    9.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NIBL",
+   "name": "NRB Industrial Bearings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    17.9,
+    18.6,
+    20.6,
+    18.9,
+    21.4
+   ],
+   "operating_profit": [
+    -2.6,
+    -4.4,
+    -1.9,
+    -1.6,
+    -1.6
+   ],
+   "net_profit": [
+    -6.7,
+    -10.9,
+    -6.7,
+    -6.6,
+    -6.5
+   ],
+   "other_income": [
+    1.2,
+    1.1,
+    1.1,
+    0.9,
+    1.0
+   ],
+   "total_income": [
+    19.1,
+    19.7,
+    21.7,
+    19.8,
+    22.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.9,
+   "revenue_qoq_pct": 13.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -14.7,
+    -23.6,
+    -9.5,
+    -8.5,
+    -7.7
+   ],
+   "revenue_text": [
+    "18",
+    "19",
+    "21",
+    "19",
+    "21"
+   ],
+   "net_profit_text": [
+    "−7",
+    "−11",
+    "−7",
+    "−7",
+    "−6"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "19",
+    "20",
+    "22",
+    "20",
+    "22"
+   ],
+   "total_income_yoy_pct": 17.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    69,
+    81,
+    73,
+    64,
+    76
+   ],
+   "net_profit_yearly": [
+    -10,
+    -13,
+    -26,
+    19,
+    -29
+   ],
+   "operating_profit_yearly": [
+    6,
+    4,
+    -8,
+    -9,
+    -10
+   ],
+   "op_margin_yearly_pct": [
+    8.4,
+    5.0,
+    -11.6,
+    -14.9,
+    -13.5
+   ],
+   "revenue_cagr_4y_pct": 2.2,
+   "ttm_net_profit": -30.72,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "8 listed companies; FinLit covers 3, worth ₹0.63 lakh Cr. Timken India grew revenue 25%, Grindwell Norton 14% and Carborundum 13% in Jul–Sep 2026; Carborundum took a closure charge. The median stock trades at 49.5× earnings and is up 10% in a year.",
+     "text": "Companies 8 4 with full data Total market value ₹76,369 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −21.7% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 53.5× Companies with a profit Median 1-year move +6.3% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Timken's revenue rose 25% and profit 29%, but FinLit shows both falling; Carborundum's profit fell 83% on an ₹80 Cr closure charge.",
+     "text": "29 Oct Timken India : revenue ₹986 Cr against ₹786 Cr (+25.4%); profit ₹121 Cr against ₹94 Cr (+29.2%). Oct Grindwell Norton : revenue ₹884 Cr (+14.1%); profit before tax ₹178 Cr (+24%). 2 Nov Carborundum Universal : revenue ₹1,469 Cr (+13.2%); profit ₹12 Cr (−83%) after an ₹80 Cr exceptional i charge to close a German unit; standalone profit +12.4%. Nov Capital goods output rose 22.5% in October 2026. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of bearings, grinding wheels, abrasives and industrial ceramics used in factories, vehicles, railways and wind turbines.",
+     "text": "Timken India makes tapered roller bearings for railways, trucks and industry. Carborundum Universal (Murugappa group) makes abrasives, industrial ceramics and electrominerals, with plants abroad. Grindwell Norton (Saint-Gobain group) makes abrasives and performance ceramics. SKF India (Industrial), a recent listing, has no Jul–Sep figures in FinLit yet. Factory, vehicle and rail output drive demand. Who does what Company What it does Timken India Tapered roller bearings (Timken group) Carborundum Universal Abrasives, ceramics, electrominerals (Murugappa) Grindwell Norton Abrasives and ceramics (Saint-Gobain) SKF India (Industrial) Industrial bearings (SKF group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "FinLit's year-ago figures for Timken India do not match its own report, so the group table shows Timken shrinking; the second table gives each company's reported figures.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Bearings Timken India ₹0.22 lakh Cr −9.5% ₹121 Cr −23.6% Abrasives and ceramics Carborundum Universal , Grindwell Norton ₹0.40 lakh Cr +13.5% ₹145 Cr −20.0% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company, as reported Company Revenue, Jul–Sep 2026 Profit What drove it Reported Timken India ₹986 Cr, +25.4% ₹121 Cr, +29.2% FinLit shows −9.5% and −23.6% 29 Oct Carborundum Universal ₹1,469 Cr, +13.2% ₹12 Cr, −83% ₹80 Cr exceptional i charge; standalone sales +28% 2 Nov Grindwell Norton ₹884 Cr, +14.1% ₹133 Cr, +24.2% (FinLit) Profit before tax +24% Oct Wendt (India) +28.1% (FinLit) ₹5 Cr, +103.3% (FinLit) Super-abrasives; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. Timken's changes are against its reported Jul–Sep 2025 quarter (₹786 Cr revenue, ₹94 Cr profit). Wendt is outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Capital goods output rose 22.5% in October 2026, and Timken's revenue rose 25% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Capital goods output (IIP) +22.5% Oct 2026 Machinery demand Timken India revenue ₹986 Cr (+25.4%) Jul–Sep 2026 Bearings demand Carborundum standalone sales ₹921 Cr (+28%) Jul–Sep 2026 India demand Grindwell Norton revenue ₹884 Cr (+14.1%) Jul–Sep 2026 Abrasives demand Carborundum closure charge ₹80 Cr Jul–Sep 2026 One-off Sources: MoSPI , IIP October 2026; company results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Bearing and abrasive makers earn on precision and brand; volumes follow factory output, margins follow steel and mineral costs. Operating margin was 14.9% against 14.3%.",
+     "text": "Precision. Engineered bearings and ceramics earn more than standard products. Parent groups. Timken and Grindwell export through their global parents. Replacement. Abrasives are consumed and bought again, which steadies demand. One-offs i . Plant closures abroad can swing reported profit."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a bearing or abrasive company",
+     "lead": "Read volume growth, margins and one-off items first; exceptional charges can hide a healthy quarter.",
+     "text": "Check What it tells you Revenue growth Demand EBITDA margin Pricing and mix Exceptional items i One-offs Export share Parent-group demand Capex New capacity Median P/E here is 53.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 4 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 21.4% below its high and moved −6.8% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 4 11 Dec 2026 Within 10% of 52-week high 0 of 4 11 Dec 2026 Median from 52-week high −21.4% Latest price Median 3-month move −6.8% Weekly closes Value-weighted 3 months −6.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is industrial demand strong enough to lift margins? Capital goods output rose 22.5% in October 2026.",
+     "text": "Supporting Pressuring Capital goods output +22.5% Carborundum's overseas losses Timken +25% Steel and mineral costs Railways and wind demand Competition from imports What would answer it: margins in Oct–Dec, without one-off charges."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue rose 5.6% and net profit fell 21.7%. Profit grew at 1 of 3; the median company's sales grew 13.2%.",
+     "text": "Companies reported 3 of 4 Jul–Sep 2026 Revenue +5.6% ₹3,339 Cr combined Operating profit +18.0% Margin 14.9% (was 14.3%) Net profit −21.7% ₹266 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Timken India ₹986 Cr −9.5% – 18.7% ₹121 Cr −23.6% Carborundum Universal ₹1,469 Cr +13.2% +17.7% 12.5% ₹12 Cr −83.3% Grindwell Norton ₹884 Cr +14.1% +18.3% 18.8% ₹133 Cr +24.2% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit's year-ago figures for Timken India do not match its reported Jul–Sep 2025 quarter (revenue ₹786 Cr, profit ₹94 Cr), so FinLit shows revenue −9.5% and profit −23.6%; Timken reported +25.4% and +29.2%. Without Timken, the others grew revenue 14% and profit fell 20%, mostly on Carborundum's one-off charge."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Timken India is the largest at ₹22,384 Cr, 29% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Timken India Tapered roller bearings (Timken group) 22,384 49.5× 14.5% −9.5% −1.3% Carborundum Universal Abrasives, ceramics, electrominerals (Murugappa) 21,226 132.6× 3.7% +13.2% +20.2% Grindwell Norton Abrasives and ceramics (Saint-Gobain) 19,188 41.2× 17.8% +14.1% +10.1% SKF India (Industrial) Industrial bearings (SKF group) 13,571 57.5× 14.7% – +2.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 7.8% (−0.42 pts in a year) and domestic institutions 26.7% (+0.40 pts); promoters hold 49.1%.",
+     "text": "Foreign institutions 7.8% −0.42 pts in a year Domestic institutions 26.7% +0.40 pts in a year Promoters 49.1% −0.04 pts in a year Over the year, cut most at Grindwell Norton (−1.05 pts); domestic institutions added most at Grindwell Norton (+1.30 pts). Company Promoter Change Foreign Change Domestic Change Timken India 51.05% 0.00 pts 6.90% −0.48 pts 30.74% +1.01 pts Carborundum Universal 38.84% −0.13 pts 11.10% +0.22 pts 28.76% −1.06 pts Grindwell Norton 58.04% 0.00 pts 5.34% −1.05 pts 19.67% +1.30 pts SKF India (Industrial) 52.58% – 7.42% – 26.74% – Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Industrial output, railway orders and import duties shape demand for bearings and abrasives.",
+     "text": "Rule What it does Source Industrial output Monthly IIP. MoSPI Railways Wagon and coach orders. Indian Railways Trade Import duties and anti-dumping. Ministry of Commerce Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak industrial output, input costs and overseas losses would show first.",
+     "text": "Risk The number that would show it early Factory output Volumes Steel and mineral costs Margins Overseas units Profit Imports Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 8 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why does FinLit show Timken shrinking? FinLit compares with a higher year-ago figure and shows −9.5%; Timken reported revenue +25.4% and profit +29.2%. Why did Carborundum Universal's profit fall? It booked an ₹80 Cr exceptional charge to close a German unit; its standalone profit rose 12.4%. What drives demand for bearings? Vehicles, railways, wind turbines and factory machinery."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : IIP, October 2026 Company results for Jul–Sep 2026: Timken India, Carborundum Universal, Grindwell Norton FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Timken. Revenue +25.4% as reported. Source: Timken India. Carborundum. ₹80 Cr closure charge. Source: Carborundum Universal. Output. Capital goods +22.5% in October. Source: MoSPI. Valuation. Median P/E 53.5×; median one-year return +6.3%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +5.6%, operating profit +18.0%, net profit −21.7% on a year earlier, across 3 companies; operating margin 14.9% against 14.3%.",
+     "text": "Revenue ₹3,339 Cr +5.6% YoY Operating profit ₹351 Cr +18.0% YoY Operating margin 14.9% was 14.3% Net profit ₹266 Cr −21.7% YoY Profit grew at 1 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +5.5% and operating profit +20.0%. FinLit quarterly results data. Figures cover 4 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 3.7% to 17.8%, median 14.6%; median P/E 53.5×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Timken India 22,384 49.5× 7.16× 30.2× 14.5% 18.9% 0.00 18.2% – −1.3% Carborundum Universal 21,226 132.6× 4.95× 41.3× 3.7% 5.9% 0.09 11.1% 14.6% +20.2% Grindwell Norton 19,188 41.2× 7.31× 26.2× 17.8% 22.7% 0.02 18.7% 13.4% +10.1% SKF India (Industrial) 13,571 57.5× 9.02× 46.0× 14.7% 14.9% 0.00 11.3% – +2.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹15,198 Cr of annual revenue. Carborundum Universal sells the most (34%).",
+     "text": "Timken, SKF and Schaeffler lead bearings in India alongside NBC (National Engineering) and imports; Carborundum Universal and Grindwell Norton lead abrasives, with Wendt in super-abrasives. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Carborundum Universal 5,206 34.3% 195 3.7% 5.9% 14.6% Timken India 3,478 22.9% 415 11.9% 18.9% – SKF India (Industrial) 3,440 22.6% 218 6.3% 14.9% – Grindwell Norton 3,073 20.2% 416 13.5% 22.7% 13.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "4 of 4 companies with a figure hold more cash than debt; median debt is 0.01× equity.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Timken India 0.00× Net cash 18.9% 14.5% Carborundum Universal 0.09× Net cash 5.9% 3.7% Grindwell Norton 0.02× Net cash 22.7% 17.8% SKF India (Industrial) 0.00× Net cash 14.9% 14.7% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Timken +25%, Grindwell +14%, Carborundum +13%: factories, railways, vehicles and one-offs drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Factories Machinery output Capital goods +22.5% Railways Wagons, coaches Timken bearings Vehicles Trucks, cars Bearings demand One-offs i Overseas closures Carborundum ₹80 Cr"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Carborundum booked an ₹80 Cr charge to close a German unit; Timken's revenue rose 25.4% with no numeric guidance.",
+     "text": "Company What management said When Carborundum Universal Closing a German unit (₹80 Cr charge); standalone sales a record ₹921 Cr. Results, 2 Nov 2026 Timken India Revenue +25.4% and profit +29.2%; no numeric guidance. Results, 29 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 53.5×, median P/B 7.23×, median EV/EBITDA 35.7×. Lowest P/B: Carborundum Universal (4.95×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Timken India 49.5× 7.16× 30.2× 0.08% Carborundum Universal 132.6× 4.95× 41.3× 0.36% Grindwell Norton 41.2× 7.31× 26.2× 1.10% SKF India (Industrial) 57.5× 9.02× 46.0× 1.09% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 7.8% (−0.42 pts in a year) and domestic institutions 26.7% (+0.40 pts); promoters hold 49.1%.",
+     "text": "Over the year, cut most at Grindwell Norton (−1.05 pts); domestic institutions added most at Grindwell Norton (+1.30 pts). Company Promoter Change Foreign Change Domestic Change Timken India 51.05% 0.00 pts 6.90% −0.48 pts 30.74% +1.01 pts Carborundum Universal 38.84% −0.13 pts 11.10% +0.22 pts 28.76% −1.06 pts Grindwell Norton 58.04% 0.00 pts 5.34% −1.05 pts 19.67% +1.30 pts SKF India (Industrial) 52.58% – 7.42% – 26.74% – Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Timken India holds 29% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Timken India 22,384 29.3% ₹3,478 Cr Carborundum Universal 21,226 27.8% ₹5,206 Cr Grindwell Norton 19,188 25.1% ₹3,073 Cr SKF India (Industrial) 13,571 17.8% ₹3,440 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −6.8%; over a year +6.3%, against +8.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Timken India −2.9% −3.9% −1.3% −24.2% Carborundum Universal −1.9% −6.9% +20.2% −18.6% Grindwell Norton −11.1% −8.1% +10.1% −29.7% SKF India (Industrial) +15.2% −6.7% +2.5% −14.5% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Timken India ₹22,384 Cr Tapered roller bearings (Timken group) Jul–Sep 2026: revenue ₹986 Cr ( −9.5% ), operating profit ₹184 Cr (–), net profit ₹121 Cr ( −23.6% ). P/E 49.5×, ROE 14.5%, debt/equity 0.00, 1 year −1.3% . Open the company report Carborundum Universal ₹21,226 Cr Abrasives, ceramics, electrominerals (Murugappa) Jul–Sep 2026: revenue ₹1,469 Cr ( +13.2% ), operating profit ₹184 Cr ( +17.7% ), net profit ₹12 Cr ( −83.3% ). P/E 132.6×, ROE 3.7%, debt/equity 0.09, 1 year +20.2% . Open the company report Grindwell Norton ₹19,188 Cr Abrasives and ceramics (Saint-Gobain) Jul–Sep 2026: revenue ₹884 Cr ( +14.1% ), operating profit ₹166 Cr ( +18.3% ), net profit ₹133 Cr ( +24.2% ). P/E 41.2×, ROE 17.8%, debt/equity 0.02, 1 year +10.1% . Open the company report SKF India (Industrial) ₹13,571 Cr Industrial bearings (SKF group) P/E 57.5×, ROE 14.7%, debt/equity 0.00, 1 year +2.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weak industrial output, input costs and overseas losses would show first.",
+     "text": "Risk Most exposed Why Factory output Companies here Volumes Steel and mineral costs Companies here Margins Overseas units Companies here Profit Imports Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Industrial demand is strong; margins and one-offs decide profit.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Bearings Railways, trucks Imports Volumes Abrasives Factory output Input costs Margins Ceramics Exports Overseas units Profit Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: November IIP around 28 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 28 Dec 2026 IIP for November · MoSPI Factory output. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why does FinLit show Timken shrinking? FinLit compares with a higher year-ago figure and shows −9.5%; Timken reported revenue +25.4% and profit +29.2%. Why did Carborundum Universal's profit fall? It booked an ₹80 Cr exceptional charge to close a German unit; its standalone profit rose 12.4%. What drives demand for bearings? Vehicles, railways, wind turbines and factory machinery."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Exceptional item A one-off gain or charge, such as closing a plant, shown separately so it can be left out when judging the business."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : IIP, October 2026 Company results for Jul–Sep 2026: Timken India, Carborundum Universal, Grindwell Norton FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

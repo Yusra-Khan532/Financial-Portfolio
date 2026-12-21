@@ -3,6 +3,7 @@ event types the later parts tag against. Tables (migration 180): `entities`, `en
 nothing matched, `unresolved_mentions`.
 
 Where the rows come from (nothing is typed twice):
+  * unlisted companies (task #806): `unlisted_company`, one entity `unl:<key>` each (kind company; never `co:`), its names of two words or more;
   * listed companies: `companies` (name, NSE and BSE codes), the ISIN from the exchange's listing (`dhan_instruments`; `company_classification`
     only where the exchange gives none; a code whose check digit fails is never used) and the NSE sector: one entity `co:<symbol>` each, with
     aliases cut from the name (legal suffix off, "(India)" off, a single word only when it is not an everyday word);
@@ -247,11 +248,12 @@ _TRAIL_INDIA = re.compile(r"\s*(\((india|i)\)|\bindia)\s*$", re.I)
 _LEAD_THE = re.compile(r"^the\s+", re.I)
 
 
-def company_aliases(symbol: str, name: str, nse_code: Optional[str], generic: frozenset) -> List[Alias]:
+def company_aliases(symbol: str, name: str, nse_code: Optional[str], generic: frozenset, eid: Optional[str] = None) -> List[Alias]:
     """The aliases a company's own name gives. Never a lone everyday word, never a name cut to end in "of" or "and"; a name of only everyday words
     matches only as written and with company words around it ("Indian Bank"), or as written when it is three words or more ("Bank of India") or
-    one of its two words is a group name ("Tata Steel", entity_data.GROUP_WORDS)."""
-    eid = f"co:{symbol}"
+    one of its two words is a group name ("Tata Steel", entity_data.GROUP_WORDS). `eid` is the entity's id when it is not co:<symbol> (an
+    unlisted company, unl:<key>, task #806)."""
+    eid = eid or f"co:{symbol}"
     out: List[Alias] = []
     full = (name or "").strip()
     if not full:
@@ -392,11 +394,14 @@ def _index_entities() -> Tuple[Dict[str, Dict[str, Any]], List[Alias]]:
 
 
 def build(companies: Iterable[Dict[str, Any]] = (), isins: Optional[Dict[str, str]] = None, sectors: Optional[Dict[str, str]] = None,
-          renames: Iterable[Dict[str, Any]] = (), symbol_changes: Iterable[Dict[str, Any]] = ()) -> Built:
+          renames: Iterable[Dict[str, Any]] = (), symbol_changes: Iterable[Dict[str, Any]] = (), unlisted: Iterable[Dict[str, Any]] = ()) -> Built:
     """Every entity and alias, from the curated file and the given tables (pure: the tests build the same dictionary from the recorded company list).
 
     companies: rows with symbol, name, nse_code, bse_code; isins: symbol -> ISIN; sectors: symbol -> NSE industry code; renames: NSE name changes
-    (symbol, old, new, date); symbol_changes: NSE symbol changes (old, new, date)."""
+    (symbol, old, new, date); symbol_changes: NSE symbol changes (old, new, date); unlisted: FinLit's unlisted companies (key, name, cin;
+    unlisted_company, task #806), one entity `unl:<key>` each, kind company, never `co:` (so nothing treats one as a stock). Only names of two words
+    or more are their aliases, never a lone word ("Toyota" stays the world's Toyota, not Toyota Kirloskar), and a name a listed company already
+    gives is not taken; the curated file's aliases win over them (_dedupe)."""
     isins, sectors = isins or {}, sectors or {}
     ents: Dict[str, Dict[str, Any]] = {}
     aliases: List[Alias] = []
@@ -424,6 +429,17 @@ def build(companies: Iterable[Dict[str, Any]] = (), isins: Optional[Dict[str, st
             codes["parent"] = parents[0]
         ents[eid] = {"id": eid, "kind": "company", "name": r.get("name") or sym, "country": "IN", "codes": codes, "drivers": [], "wiki": None, "source": "companies"}
         aliases += company_aliases(sym, r.get("name") or "", r.get("nse_code"), generic)
+    listed_names = {norm(core(r.get("name") or "")) for r in rows}
+    for r in unlisted:
+        key, name = str(r.get("key") or ""), str(r.get("name") or "")
+        if not key or not name or norm(core(name)) in listed_names:
+            continue
+        eid = f"unl:{key}"
+        plain = re.sub(r"\s+(private|pvt\.?)(?=\s+(limited|ltd)\b)", "", name, flags=re.I)      # "Kia India Private Limited" is written "Kia India"
+        codes = {k: v for k, v in (("unlisted", key), ("cin", r.get("cin"))) if v}
+        ents[eid] = {"id": eid, "kind": "company", "name": name, "country": "IN", "codes": codes, "drivers": [], "wiki": None, "source": "companies"}
+        made = company_aliases(key, plain, None, generic, eid=eid) + (company_aliases(key, name, None, generic, eid=eid) if plain != name else [])
+        aliases += [a for a in made if len(a.norm.split()) >= 2 and a.norm not in listed_names]
     for table in (D.PSU_ABBREVIATIONS, D.INDIAN_SHORT_NAMES):
         for sym, specs in table.items():
             if f"co:{sym}" in ents:
@@ -634,6 +650,9 @@ async def load_tables(pool) -> Dict[str, Any]:
         cls = await conn.fetch("SELECT symbol, isin, industry FROM company_classification")
         dhan = await conn.fetch("SELECT c.symbol, n.isin FROM dhan_instruments n JOIN companies c ON c.nse_code = n.symbol "
                                 "WHERE n.exch = 'NSE' AND n.isin LIKE 'IN%' ORDER BY c.symbol, (n.series = 'EQ') DESC, n.security_id")
+        unlisted = []
+        if await conn.fetchval("SELECT to_regclass('unlisted_company') IS NOT NULL"):     # task #806: FinLit's unlisted companies
+            unlisted = [dict(r) for r in await conn.fetch("SELECT key, name, cin FROM unlisted_company WHERE status = 'unlisted'")]
         renames = await conn.fetchval("SELECT value FROM world_meta WHERE key = 'nse_name_changes'")
         symchanges = await conn.fetchval("SELECT value FROM world_meta WHERE key = 'nse_symbol_changes'")
     from .. import taxonomy
@@ -644,21 +663,21 @@ async def load_tables(pool) -> Dict[str, Any]:
         if hit:
             sectors[r["symbol"]] = hit["industry_code"]
     isins = pick_isins(dhan, cls)
-    return {"companies": companies, "isins": isins, "sectors": sectors,
+    return {"companies": companies, "isins": isins, "sectors": sectors, "unlisted": unlisted,
             "renames": jsonx.loads(renames) if renames else [], "symbol_changes": jsonx.loads(symchanges) if symchanges else []}
 
 
 async def refresh(pool) -> Dict[str, Any]:
     """Rebuild every entity and alias that comes from tables and the curated file (the world-entities job). Database only."""
     t = await load_tables(pool)
-    built = build(t["companies"], t["isins"], t["sectors"], t["renames"], t["symbol_changes"])
+    built = build(t["companies"], t["isins"], t["sectors"], t["renames"], t["symbol_changes"], t.get("unlisted") or ())
     async with pool.acquire() as conn:
         async with conn.transaction():
             await _write_taxonomy(conn)
             counts = await _write(conn, built, SYSTEM_SOURCES, kinds=D.KINDS)
             await conn.execute("INSERT INTO world_meta (key, value, updated_at) VALUES ('refreshed_at', now()::text, now()) "
                                "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()")
-    return {"companies": len(t["companies"]), **counts}
+    return {"companies": len(t["companies"]), "unlisted": len(t.get("unlisted") or ()), **counts}
 
 
 async def store_changes(pool, renames: List[Dict[str, Any]], symbol_changes: List[Dict[str, Any]]) -> None:
