@@ -176,6 +176,13 @@ OVERLAP: List[Dict[str, str]] = [
      "source": "Indian Oil's Integrated Annual Report 2025-26, 'Our group business portfolio' ('CHENNAI PETROLEUM CORPORATION LTD. (CPCL) "
                "Subsidiary (51.89% Holding)'): https://iocl.com/uploads/Integrated-Annual-Report-2025-26/corporate-overview/our-group-business-portfolio.html "
                "(read 20 Dec 2026)"},
+    {"leave_out": "AEGISVOPAK", "inside": "AEGISLOG",
+     "why": "Aegis Vopak Terminals is controlled and consolidated by Aegis Logistics (44.71% after its June 2025 listing, management "
+            "control kept): Aegis Logistics' consolidated results and its market value include Aegis Vopak's.",
+     "source": "Aegis Logistics' Annual Report 2024-25, Directors' Report ('the shareholding of the Company in Aegis Vopak Terminals Limited "
+               "has been diluted from 50.10% to 44.71% ... The Company will continue to have management control over AVTL and further the "
+               "accounts of the AVTL will continue to be consolidated with the Company'): "
+               "https://aegisindia.com/wp-content/uploads/2025/07/Aegis-AR-2024-25_C2C_Final.pdf (read 21 Dec 2026)"},
     {"leave_out": "INDUSTOWER", "inside": "BHARTIARTL",
      "why": "Indus Towers is a subsidiary of Bharti Airtel (its promoter holds 51.26%): Airtel's consolidated results and its market value "
             "include Indus Towers'.",
