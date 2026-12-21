@@ -912,6 +912,19 @@ async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move)."""
+    from . import kpicards as KC
+    if not KC.asks_kpi(question):
+        return None
+    try:
+        names, symbols = await C.load(gw)
+        return passes_guard(await KC.kpi_card(conn, question, names, symbols))
+    except Exception as e:       # the registry tables missing on an older database: the ladder goes on
+        log.warning("ask cards: the KPI card was not read (%s)", type(e).__name__)
+        return None
+
+
 def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[str]) -> Optional[str]:
     """The measure a definition is about, when FinLit shows it for the page's company ("what is ROE?" asked on TCS's page). Pure: tested."""
     if card.get("kind") != "define" or not page_symbol:
@@ -928,7 +941,7 @@ def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[
 
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
-    figures (India's economy, the company's report), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
+    figures (India's economy, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
     if not enabled() or not question or len(question) > 300:
         return None
     key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
@@ -947,7 +960,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = await live_card(gw, question)
     if card is None:
         async with store.pool.acquire() as conn:
-            card = await library_card(conn, question, levels)
+            card = await kpi_card(gw, conn, question)
+            if card is None:
+                card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
         try:
             await store.redis.set(key, json.dumps(card), ex=LIVE_SECONDS)
