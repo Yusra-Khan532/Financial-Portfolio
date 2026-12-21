@@ -148,25 +148,25 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 142 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee` | Tea & Coffee | sub | 27 | 1,33,177 |  |
 | 143 | odd | `A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals` | Pesticides & Agrochemicals | sub | 34 | 1,32,736 || deep |
 | 144 | even | `A-B-capital-goods--industrial-products--plastic-products-industrial` | Plastic Products - Industrial | sub | 75 | 1,29,286 |  |
-| 145 | odd | `A-B-capital-goods--industrial-products--other-industrial-products` | Other Industrial Products | sub | 56 | 1,26,610 |  |
+| 145 | odd | `A-B-capital-goods--industrial-products--other-industrial-products` | Other Industrial Products | sub | 56 | 1,26,610 || deep |
 | 146 | even | `A-I-media-entertainment-publication--entertainment` | Entertainment | industry | 88 | 1,21,934 |  |
-| 147 | odd | `A-B-services--commercial-services-supplies--diversified-commercial-services` | Diversified Commercial Services | sub | 169 | 1,19,459 |  |
+| 147 | odd | `A-B-services--commercial-services-supplies--diversified-commercial-services` | Diversified Commercial Services | sub | 169 | 1,19,459 || deep |
 | 148 | even | `A-B-capital-goods--industrial-manufacturing--ship-building-allied-services` | Ship Building & Allied Services | sub | 5 | 1,15,756 |  |
-| 149 | odd | `A-B-information-technology--it-software--software-products` | Software Products | sub | 53 | 1,12,460 |  |
+| 149 | odd | `A-B-information-technology--it-software--software-products` | Software Products | sub | 53 | 1,12,460 || deep |
 | 150 | even | `A-B-financial-services--banks--other-bank` | Other Bank | sub | 9 | 1,04,843 |  |
-| 151 | odd | `A-B-textiles--textiles-apparels--garments-apparels` | Garments & Apparels | sub | 66 | 1,03,243 |  |
+| 151 | odd | `A-B-textiles--textiles-apparels--garments-apparels` | Garments & Apparels | sub | 66 | 1,03,243 || deep |
 | 152 | even | `A-B-metals-mining--diversified-metals--diversified-metals` | Diversified Metals | sub | 5 | 1,02,254 |  |
-| 153 | odd | `A-I-metals-mining--diversified-metals` | Diversified Metals | industry | 5 | 1,02,254 |  |
+| 153 | odd | `A-I-metals-mining--diversified-metals` | Diversified Metals | industry | 5 | 1,02,254 || deep |
 | 154 | even | `A-B-consumer-services--retailing--internet-catalogue-retail` | Internet & Catalogue Retail | sub | 10 | 1,00,190 |  |
-| 155 | odd | `A-B-services--transport-infrastructure--airport-airport-services` | Airport & Airport services | sub | 2 | 99,156 |  |
+| 155 | odd | `A-B-services--transport-infrastructure--airport-airport-services` | Airport & Airport services | sub | 2 | 99,156 || deep |
 | 156 | even | `A-I-diversified--diversified` | Diversified | industry | 19 | 97,567 |  |
-| 157 | odd | `A-M-diversified` | Diversified | macro | 19 | 97,567 |  |
+| 157 | odd | `A-M-diversified` | Diversified | macro | 19 | 97,567 || deep |
 | 158 | even | `A-S-diversified` | Diversified | sector | 19 | 97,567 |  |
-| 159 | odd | `A-B-consumer-services--leisure-services--tour-travel-related-services` | Tour, Travel Related Services | sub | 23 | 90,541 |  |
+| 159 | odd | `A-B-consumer-services--leisure-services--tour-travel-related-services` | Tour, Travel Related Services | sub | 23 | 90,541 || deep |
 | 160 | even | `A-B-diversified--diversified--diversified` | Diversified | sub | 16 | 89,698 |  |
-| 161 | odd | `A-B-healthcare--healthcare-services--healthcare-service-provider` | Healthcare Service Provider | sub | 38 | 87,504 |  |
+| 161 | odd | `A-B-healthcare--healthcare-services--healthcare-service-provider` | Healthcare Service Provider | sub | 38 | 87,504 || deep |
 | 162 | even | `A-B-consumer-services--leisure-services--restaurants` | Restaurants | sub | 16 | 85,677 |  |
-| 163 | odd | `A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries` | Depositories, Clearing Houses and Other Intermediaries | sub | 4 | 80,459 |  |
+| 163 | odd | `A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries` | Depositories, Clearing Houses and Other Intermediaries | sub | 4 | 80,459 || deep |
 | 164 | even | `A-B-fast-moving-consumer-goods--food-products--dairy-products` | Dairy Products | sub | 17 | 79,107 |  |
 | 165 | odd | `A-B-capital-goods--industrial-products--abrasives-bearings` | Abrasives & Bearings | sub | 8 | 78,601 |  |
 | 166 | even | `A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories` | Telecom - Equipment & Accessories | sub | 17 | 74,276 |  |

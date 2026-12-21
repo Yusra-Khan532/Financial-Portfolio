@@ -1,0 +1,549 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries",
+ "path": "/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries",
+ "title": "Depositories, Clearing Houses and Other Intermediaries",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's two listed depositories, CDSL and NSDL, and its two listed fund registrars, CAMS and KFintech, earn their fees, what the Jul–Sep 2026 results showed, and the unlisted clearing corporations beside them.",
+ "as_of": "2026-12-20",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries.json",
+ "type": "full",
+ "questions": [
+  "How many demat accounts does India have, and how do CDSL and NSDL split them?",
+  "Why did NSDL's profit rise only 10.7% when its revenue rose 36.5% in Jul–Sep 2026?",
+  "Which clearing corporations are not listed, and how large is CCIL?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "4 listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">80,890</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; their Jul–Sep 2026 revenue rose 25.0% to ₹1,757 Cr and net profit 15.0% to ₹528 Cr, and CDSL is <span class=\"lv\" data-lv=\"c:CDSL:share_of_value_pct:1\">36.6</span>% of the value.",
+   "body_html": "<div class=\"kd-box\"><ul>\n<li><b>Four listed companies.</b> FinLit counts 4 listed companies in the Depositories, Clearing Houses and Other Intermediaries sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">80,890</span> Cr together on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/CDSL\">Central Depository Services (India)</a> (CDSL) is <span class=\"lv\" data-lv=\"c:CDSL:share_of_value_pct:1\">36.6</span>% of that value, <a class=\"kd-lk2\" href=\"/stocks/CAMS\">Computer Age Management Services</a> (CAMS) <span class=\"lv\" data-lv=\"c:CAMS:share_of_value_pct:1\">22.9</span>%, <a class=\"kd-lk2\" href=\"/stocks/KFINTECH\">Kfin Technologies</a> (KFintech) <span class=\"lv\" data-lv=\"c:KFINTECH:share_of_value_pct:1\">21.3</span>% and <a class=\"kd-lk2\" href=\"/stocks/544467\">National Securities Depository</a> (NSDL) <span class=\"lv\" data-lv=\"c:544467:share_of_value_pct:1\">19.2</span>%.</li>\n<li><b>Revenue up a quarter.</b> The four earned revenue from operations of ₹1,757 Cr in Jul–Sep 2026, up 25.0% on a year earlier and 12.5% on Apr–Jun 2026. Their net profit attributable to shareholders was ₹528 Cr, up 15.0%, and profit grew at all 4.</li>\n<li><b>Margins thinner than a year ago.</b> Their combined operating margin was 41.1% in Jul–Sep 2026 against 43.3% a year earlier, after falling to 34.8% in Apr–Jun 2026; NSDL's margin was 26.1% against 32.0%.</li>\n<li><b>More investors.</b> India's demat accounts across NSDL and CDSL reached 22.5 crore at 31 Mar 2026, 18.8 crore of them opened since April 2020 (SEBI); the team's data puts them at about 24.4 crore at end-October 2026, and CDSL added 75 lakh accounts in Jul–Sep 2026.</li>\n<li><b>Fund assets.</b> Mutual fund assets, the base on which the registrars CAMS and KFintech earn, reached ₹88.89 lakh crore in November 2026, while equity fund net inflows fell 79% on the month to ₹6,929 Cr (AMFI).</li>\n<li><b>Shares fell over the year.</b> All <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> stocks fell over the year to <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−5.8</span>% and NSDL <span class=\"lv\" data-lv=\"w:c:544467:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:544467:return_1y:1\">26.0</span>%. The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>× across the 4.</li>\n<li><b>The largest unlisted clearing house.</b> The Clearing Corporation of India (CCIL), owned 67.2% by commercial banks, reported a standalone net profit of ₹841 Cr on net operating income of ₹1,426 Cr in FY25 (ICRA rating rationale, 30 Mar 2026).</li>\n</ul></div>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 281
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "4 listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">80,890</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>: CDSL <span class=\"lv\" data-lv=\"c:CDSL:share_of_value_pct:1\">36.6</span>%, CAMS <span class=\"lv\" data-lv=\"c:CAMS:share_of_value_pct:1\">22.9</span>%, KFintech <span class=\"lv\" data-lv=\"c:KFINTECH:share_of_value_pct:1\">21.3</span>% and NSDL <span class=\"lv\" data-lv=\"c:544467:share_of_value_pct:1\">19.2</span>%; they hold all 22.5 crore demat accounts or keep fund records.",
+   "body_html": "<p>This sub-industry is the record-keeping layer of India's securities markets. A <b>depository</b> holds shares, bonds and fund units in electronic form, in the investor's demat account, and moves them when they are bought, sold, pledged or inherited. A <b>clearing corporation</b> stands between the buyer and the seller of every exchange trade, works out what each side owes and guarantees that the trade settles. A <b>registrar and transfer agent</b> (RTA) keeps the register of who owns each mutual fund's units or a company's shares, processes purchases, redemptions and dividend payments, and handles investor service requests. Their customers are investors, through the brokers and banks that act as depository participants; the companies and governments whose securities they hold; the fund houses whose investor records they keep; and the exchanges whose trades they settle.</p>\n<p>FinLit's classification places four listed companies in this sub-industry. <a class=\"kd-lk2\" href=\"/stocks/CDSL\">Central Depository Services (India)</a> and <a class=\"kd-lk2\" href=\"/stocks/544467\">National Securities Depository</a> are India's only two depositories. The team's analyst text records that CDSL holds about four in five of India's demat accounts and earns from issuers, transactions, IPOs and KYC (know-your-customer records); NSDL, the older depository, holds most of the value kept in demat form. <a class=\"kd-lk2\" href=\"/stocks/CAMS\">Computer Age Management Services</a> and <a class=\"kd-lk2\" href=\"/stocks/KFINTECH\">Kfin Technologies</a> are registrar and transfer agents for mutual funds, paid on the assets they service, and also serve companies, pension funds and alternative funds. The clearing corporations themselves are not listed: SEBI's annual report for 2025-26 describes the four primary ones as wholly owned subsidiaries of their parent exchanges, and CCIL is owned by banks and financial institutions, so they appear in this report as unlisted players.</p>\n<p>The value chain runs from the investor, who opens a demat account through a depository participant (a broker or a bank) and buys through a stockbroker; to the exchange that matches the order; to the clearing corporation that nets and guarantees it; to the depository that moves the securities from seller to buyer; and, for a mutual fund, to the registrar that records the new units and pays out redemptions. Each step charges a small fee. The depositories also earn from the issuers whose securities they hold, and the registrars from the fund houses and companies that appoint them.</p>\n<p><b>The link to its industry.</b> This sub-industry, with its 4 listed companies in FinLit's data of 20 Dec 2026, is one of the basic industries NSE groups in the Capital Markets industry, alongside the exchanges, the brokers, the fund houses and others; FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/capital-markets\">Capital Markets industry report</a> compares them. This report does not repeat that comparison: it goes into the four listed companies' own measures, the official counts of depositories, participants and registrars, and the unlisted clearing corporations beside them.</p>\n<p><b>Size and concentration.</b> FinLit counts 4 listed companies in this sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">80,890</span> Cr together on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. CDSL is worth ₹<span class=\"lv\" data-lv=\"c:CDSL:market_cap:0g\">29,601</span> Cr, <span class=\"lv\" data-lv=\"c:CDSL:share_of_value_pct:1\">36.6</span>% of the total; CAMS ₹<span class=\"lv\" data-lv=\"c:CAMS:market_cap:0g\">18,507</span> Cr, <span class=\"lv\" data-lv=\"c:CAMS:share_of_value_pct:1\">22.9</span>%; KFintech ₹<span class=\"lv\" data-lv=\"c:KFINTECH:market_cap:0g\">17,265</span> Cr, <span class=\"lv\" data-lv=\"c:KFINTECH:share_of_value_pct:1\">21.3</span>%; and NSDL ₹<span class=\"lv\" data-lv=\"c:544467:market_cap:0g\">15,517</span> Cr, <span class=\"lv\" data-lv=\"c:544467:share_of_value_pct:1\">19.2</span>%. The five largest therefore hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value, a figure that only says there are four companies. Even so, the largest is just over a third of the total. All 4 are worth ₹100 Cr or more, the group FinLit's medians and counts cover.</p>\n<p><b>Parts and their weights.</b> A sub-industry is FinLit's lowest level, so there is no further split by label: NSE places all 4 companies in FinLit's data of 20 Dec 2026 in one basic industry. By what they do, two are depositories (CDSL at <span class=\"lv\" data-lv=\"c:CDSL:share_of_value_pct:1\">36.6</span>% and NSDL at <span class=\"lv\" data-lv=\"c:544467:share_of_value_pct:1\">19.2</span>% of the value) and two are fund and issuer registrars (CAMS at <span class=\"lv\" data-lv=\"c:CAMS:share_of_value_pct:1\">22.9</span>% and KFintech at <span class=\"lv\" data-lv=\"c:KFINTECH:share_of_value_pct:1\">21.3</span>%).</p>\n<p><b>By product.</b> The revenue FinLit holds splits the same way. In Jul–Sep 2026, depository services brought in revenue from operations of ₹394.5 Cr at CDSL and ₹545.9 Cr at NSDL, and fund and issuer registry services ₹414.5 Cr at CAMS and ₹401.8 Cr at KFintech. Within clearing, CCIL's business volume in Apr–Sep 2025 was 40% forex, 32% government securities and 28% triparty repo, its rating rationale shows; FinLit holds no split of the listed companies' revenue by fee type.</p>\n<p><b>Listed and unlisted.</b> SEBI's annual report for 2025-26 shows how the market's plumbing is counted. Both depositories are listed: at 31 Mar 2026 NSDL held 444 lakh investor accounts and CDSL 1,801 lakh, together 22.5 crore demat accounts belonging to 12.2 crore unique investors. SEBI counted 80 registered RTAs at 31 Mar 2026, up from 77 a year earlier; two of them, CAMS and KFintech, are the listed companies here, and the rest are not in FinLit's listed data. It counted 887 depository participants, 294 at NSDL and 585 at CDSL, and 6 KYC registration agencies. The clearing corporations SEBI names, NSE Clearing (NCL), Indian Clearing Corporation (ICCL), MCX Clearing (MCXCCL) and National Commodity Clearing (NCCL), are wholly owned subsidiaries of their parent exchanges; AMC Repo Clearing Limited (ARCL), set up in April 2021 with capital from fund houses, was recognised by SEBI as a limited purpose clearing corporation in January 2022; and CCIL, which clears government securities and forex under the RBI, is unlisted too. The counts, values and medians in this report are of the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies only; the unlisted players have their own table under \"Scale and peers\" and their own snapshots.</p>\n<p><b>Organised against unorganised.</b> Every depository, depository participant, clearing corporation and registrar must be registered with SEBI or authorised by the RBI, so there is no unorganised part of this business to measure. What can be measured is how much runs through listed companies: all 22.5 crore demat accounts at 31 Mar 2026 sat with the two listed depositories, while all but 2 of the 80 registered RTAs, and every clearing corporation, are unlisted.</p>\n<p><b>The operating environment.</b> The year to the latest quarter brought record investor sign-ups and growing fund assets but slower flows at the end. CDSL said demat accounts and custody value reached new highs; equity fund net inflows fell 79% to ₹6,929 Cr in November 2026. The economy around it was growing: the official index of industrial production showed capital goods output up 22.5% in Oct 2026, while consumer price inflation was 6.09% and wholesale price inflation 12.29% that month, as the team's analyst text records from MoSPI and the Office of the Economic Adviser.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">4</td><td class=\"kd-r\">20 Dec 2026</td><td>CDSL, CAMS, KFintech and NSDL</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">80,890</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">20 Dec 2026</span></td><td>The 4 listed companies only</td></tr><tr><td>CDSL's share of that value</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CDSL:share_of_value_pct:1\">36.6</span>%</td><td class=\"kd-r\">20 Dec 2026</td><td>The largest of the four</td></tr><tr><td>Demat accounts, NSDL and CDSL</td><td class=\"kd-r\">22.5 crore</td><td class=\"kd-r\">31 Mar 2026</td><td>All investor accounts at both depositories (SEBI)</td></tr><tr><td>Unique demat account holders</td><td class=\"kd-r\">12.2 crore</td><td class=\"kd-r\">31 Mar 2026</td><td>Investors counted once (SEBI)</td></tr><tr><td>Value of listed equity in demat form</td><td class=\"kd-r\">₹412 trillion</td><td class=\"kd-r\">31 Mar 2026</td><td>What the depositories hold, down from ₹413 trillion (SEBI)</td></tr><tr><td>Registered RTAs</td><td class=\"kd-r\">80</td><td class=\"kd-r\">31 Mar 2026</td><td>Two of them listed here (SEBI)</td></tr><tr><td>Depository participants</td><td class=\"kd-r\">887</td><td class=\"kd-r\">31 Mar 2026</td><td>The brokers and banks that open demat accounts (SEBI)</td></tr><tr><td>Mutual fund assets</td><td class=\"kd-r\">₹88.89 lakh crore</td><td>Nov 2026</td><td>The base of the registrars' fees (AMFI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 1052
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's demat accounts reached 22.5 crore at 31 Mar 2026 (SEBI) and about 24.4 crore by October 2026; mutual fund assets were ₹88.89 lakh crore in November 2026, though equity inflows fell 79% that month.",
+   "body_html": "<p>Demand for this sub-industry comes from four places, and each can be measured with an official or company figure.</p>\n<p><b>Investors opening accounts.</b> Every investor who buys shares needs a demat account at one of the two depositories. SEBI's annual report for 2025-26 counts 22.5 crore demat accounts across NSDL and CDSL at 31 Mar 2026, with 18.8 crore of them opened since April 2020, and 12.2 crore unique account holders, up from 3.3 crore over the same period. CDSL's investor accounts rose to 1,801 lakh at 31 Mar 2026 from 1,530 lakh a year earlier, and NSDL's to 444 lakh from 395 lakh. The rise continued after March: the team's analyst text records about 19.6 crore accounts at CDSL and 4.77 crore at NSDL in October 2026, about 24.4 crore in all, and CDSL added 75 lakh accounts in Jul–Sep 2026 alone. Accounts bring KYC work and charges on each demat transaction, by the team's text.</p>\n<p><b>Companies and bond issuers.</b> A listed company pays the depositories an annual fee for each of its securities they hold. At 31 Mar 2026, 6,668 listed companies had signed up for demat at NSDL and 7,006 at CDSL, SEBI reports. New listings add to this base and, during an IPO, to KYC and transaction work: the team's analyst text links CDSL's Jul–Sep 2026 profit growth to record demat additions and IPOs. The value held is large but moved little in 2025-26: listed equity in demat form was ₹412 trillion at 31 Mar 2026 against ₹413 trillion a year earlier, a fall of 0.4 per cent. NSDL held ₹3,47,78,796 Cr of it and CDSL ₹63,93,060 Cr, so NSDL holds more value though CDSL holds more accounts.</p>\n<p><b>Mutual funds.</b> The registrars earn mostly from the fund houses that appoint them, on the assets they service. AMFI's figures put mutual fund assets at ₹88.89 lakh crore in November 2026. Flows matter too, because each purchase, redemption and systematic investment is a transaction the registrar processes: equity fund net inflows fell 79% on the month to ₹6,929 Cr in November 2026. The team's analyst text also notes that the registrars' fee rate falls as a fund's assets grow, so assets can rise faster than fees.</p>\n<p><b>Trading and settlement.</b> The clearing corporations earn on the trades they clear and settle. SEBI's figures show equity derivatives settlement through ICCL and NCL of ₹7,29,617 Cr in 2025-26, down from ₹7,68,225 Cr in 2024-25, a fall of 5 per cent; corporate bonds settled through the clearing corporations rose 27.9 per cent to ₹21.2 trillion from ₹16.6 trillion. These flows reach the listed companies here only indirectly: the clearing corporations are unlisted, and the depositories earn when settled securities move between demat accounts.</p>\n<p><b>Market size and growth.</b> No official body publishes the size of this business in rupees, so it is read from its own counts and from the companies' revenue. The four listed companies' revenue from operations was ₹1,757 Cr in Jul–Sep 2026, against ₹1,405 Cr a year earlier, a rise of 25.0%. The base they serve grew faster than the value in it in 2025-26: demat accounts and listed companies signed up rose, while the value of listed equity in demat form fell 0.4 per cent. FinLit holds no official count of the assets each registrar services or of their shares of the fund industry's assets, so the registrars' market shares are not given.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand measures, dated</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Earlier</th><th>Source</th></tr></thead><tbody><tr><td>Demat accounts, NSDL and CDSL</td><td class=\"kd-r\">22.5 crore</td><td class=\"kd-r\">31 Mar 2026</td><td class=\"kd-r\">18.8 crore opened since April 2020</td><td>SEBI</td></tr><tr><td>Investor accounts at CDSL</td><td class=\"kd-r\">1,801 lakh</td><td class=\"kd-r\">31 Mar 2026</td><td class=\"kd-r\">1,530 lakh (31 Mar 2025)</td><td>SEBI</td></tr><tr><td>Investor accounts at NSDL</td><td class=\"kd-r\">444 lakh</td><td class=\"kd-r\">31 Mar 2026</td><td class=\"kd-r\">395 lakh (31 Mar 2025)</td><td>SEBI</td></tr><tr><td>Demat accounts, both depositories</td><td>About 24.4 crore</td><td>Oct 2026</td><td>–</td><td>Team's text, from CDSL and NSDL</td></tr><tr><td>CDSL accounts added</td><td class=\"kd-r\">75 lakh</td><td>Jul–Sep 2026</td><td>–</td><td>CDSL results</td></tr><tr><td>Listed companies signed up, NSDL / CDSL</td><td class=\"kd-r\">6,668 / 7,006</td><td class=\"kd-r\">31 Mar 2026</td><td>–</td><td>SEBI</td></tr><tr><td>Listed equity in demat form</td><td class=\"kd-r\">₹412 trillion</td><td class=\"kd-r\">31 Mar 2026</td><td class=\"kd-r\">₹413 trillion</td><td>SEBI</td></tr><tr><td>Mutual fund assets</td><td class=\"kd-r\">₹88.89 lakh crore</td><td>Nov 2026</td><td>–</td><td>AMFI</td></tr><tr><td>Equity fund net inflows</td><td class=\"kd-r\">₹6,929 Cr (<span class=\"kd-dn\">−79%</span>)</td><td>Nov 2026</td><td>on the month</td><td>AMFI</td></tr><tr><td>Equity derivatives settled, ICCL and NCL</td><td class=\"kd-r\">₹7,29,617 Cr</td><td class=\"kd-r\">2025-26</td><td class=\"kd-r\">₹7,68,225 Cr</td><td>SEBI</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 563
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "CDSL turned ₹394.5 Cr of Jul–Sep 2026 revenue into ₹228.5 Cr of operating profit, a 57.9% margin, and ₹173.8 Cr of net profit attributable to shareholders.",
+   "body_html": "<p>Everyone in this sub-industry earns small, regulated fees on very large numbers of accounts, transactions and assets. The costs are mostly people and technology, and they do not rise one for one with volumes, which is why operating margins are high: the four companies' combined operating margin was 41.1% in Jul–Sep 2026.</p>\n<p><b>Depositories.</b> CDSL and NSDL earn annual fees from the listed companies whose securities they hold, charges on each demat transaction, and fees from IPOs and KYC records, which rise with new listings and new investors. The team's analyst text lists issuers, transactions, IPOs and KYC as CDSL's sources. Most of these fees are set by SEBI or agreed with it, so a depository grows mainly through more accounts, more issuers and more activity, not through price rises.</p>\n<p><b>Fund registrars.</b> CAMS and KFintech earn a fee from each fund house on the assets they service. Because the fee rate steps down as a fund's assets grow, their revenue rises more slowly than the assets they look after; they add other work for growth: the team's text names pension funds, alternative funds, companies and overseas clients. The team's analyst text names non-fund businesses at CAMS and international services at KFintech.</p>\n<p><b>Clearing corporations.</b> A clearing corporation earns fees on the trades it settles and interest on the funds it holds: CCIL's rating rationale notes that its fee income moves with settlement volumes and is capped, and that its interest income moves with interest rates.</p>\n<p><b>A worked example: CDSL, Jul–Sep 2026.</b> CDSL earned revenue from operations of ₹394.5 Cr in the quarter, 23.7% more than a year earlier. After its operating costs it kept an operating profit (EBITDA) of ₹228.5 Cr, an operating margin of 57.9% against 55.7% a year earlier. It also earned ₹22.8 Cr of other income, mostly from investing its cash, which brought its total income to ₹417.3 Cr. After depreciation and tax, its net profit attributable to shareholders was ₹173.8 Cr, up 24.0%.</p>\n<p><b>A second example: CAMS, the same quarter.</b> CAMS earned revenue of ₹414.5 Cr, up 10.0%, and an operating profit of ₹190.4 Cr, a margin of 45.9% against 44.5% a year earlier. With other income of ₹13.7 Cr, its total income was ₹428.2 Cr, and its net profit attributable to shareholders ₹131.5 Cr, up 14.4%. The two examples show the difference in model: CDSL's revenue moves with market activity (it rose 34.7% on the quarter before), while CAMS's moves with fund assets (up 4.9% on the quarter).</p>\n<p><b>Where other income matters.</b> All four hold cash and investments and no debt, and the interest on them is a real part of profit. In Jul–Sep 2026 other income was ₹36.7 Cr at NSDL, ₹22.8 Cr at CDSL, ₹13.7 Cr at CAMS and ₹8.2 Cr at KFintech. At CDSL it swung from ₹5.5 Cr in Jan–Mar 2026 to ₹47.7 Cr in Apr–Jun 2026; FinLit's data does not say why.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th>Revenue</th><th>Operating profit</th><th>Operating margin</th><th>Other income</th><th>Total income</th><th>Net profit</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CDSL\">Central Depository Services (India)</a></td><td class=\"kd-r\">394.5</td><td class=\"kd-r\">228.5</td><td class=\"kd-r\">57.9%</td><td class=\"kd-r\">22.8</td><td class=\"kd-r\">417.3</td><td class=\"kd-r\">173.8</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CAMS\">Computer Age Management Services</a></td><td class=\"kd-r\">414.5</td><td class=\"kd-r\">190.4</td><td class=\"kd-r\">45.9%</td><td class=\"kd-r\">13.7</td><td class=\"kd-r\">428.2</td><td class=\"kd-r\">131.5</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KFINTECH\">Kfin Technologies</a></td><td class=\"kd-r\">401.8</td><td class=\"kd-r\">161.0</td><td class=\"kd-r\">40.1%</td><td class=\"kd-r\">8.2</td><td class=\"kd-r\">410.0</td><td class=\"kd-r\">100.3</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544467\">National Securities Depository</a></td><td class=\"kd-r\">545.9</td><td class=\"kd-r\">142.3</td><td class=\"kd-r\">26.1%</td><td class=\"kd-r\">36.7</td><td class=\"kd-r\">582.6</td><td class=\"kd-r\">122.2</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 480
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Revenue of the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies rose 25.0% to ₹1,757 Cr in Jul–Sep 2026 and net profit attributable to shareholders 15.0% to ₹528 Cr; profit grew at all 4, and the operating margin was 41.1% against 43.3%.",
+   "body_html": "<p>The four listed companies all have five quarters of results in FinLit's data, so the quarter's sums cover the whole sub-industry. In Jul–Sep 2026 they earned revenue from operations of ₹1,757 Cr, 25.0% more than the ₹1,405 Cr of Jul–Sep 2025 and 12.5% more than the ₹1,561 Cr of Apr–Jun 2026. Their net profit attributable to shareholders was ₹528 Cr, up 15.0% on a year earlier and 26.0% on the quarter before. Profit grew slower than revenue because the combined operating margin was 41.1%, against 43.3% a year earlier. No company here is a bank, so revenue is revenue from operations; other income is not in it.</p>\n<p><b>Who grew and who fell.</b> Profit grew at 4 of <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies year on year and none was in a loss. Revenue growth ran from 10.0% at CAMS to 36.5% at NSDL. NSDL's revenue rose 36.5% to ₹545.9 Cr, but its operating margin fell to 26.1% from 32.0%, so its net profit rose only 10.7% to ₹122.2 Cr. KFintech's revenue rose 29.9% to ₹401.8 Cr while its net profit rose 7.5% to ₹100.3 Cr, as its margin fell to 40.1% from 43.9%. CDSL grew revenue 23.7% and profit 24.0%, the only one whose profit grew as fast as its revenue, as its margin widened to 57.9%. CAMS grew revenue 10.0% and profit 14.4%.</p>\n<p><b>What explains the spread.</b> The companies' own results and the team's analyst text give the reasons they reported. CDSL added 75 lakh demat accounts in the quarter, reaching 19.34 crore at end-September, and the team's text records record IPO activity. CAMS's revenue followed the mutual fund assets it services and its non-fund businesses; KFintech's covered fund, issuer and international services. Neither registrar's nor NSDL's narrower margin is explained in FinLit's data, and this report does not guess a cause.</p>\n<p><b>On the quarter before.</b> Against Apr–Jun 2026, revenue rose 12.5% and profit 26.0%. CDSL's revenue jumped 34.7% on the quarter, from ₹292.8 Cr to ₹394.5 Cr, after two weaker quarters; KFintech's rose 12.7%, NSDL's 5.7% and CAMS's 4.9%.</p>\n<p><b>Seasonality.</b> Five quarters are too few to call a seasonal pattern, and the swings here follow market activity more than the calendar. In this run, the combined operating margin was lowest in Apr–Jun 2026 at 34.8% and Jan–Mar 2026 at 36.4%, and CDSL's revenue was lowest in Jan–Mar 2026 at ₹262.9 Cr, when its net profit was ₹80.2 Cr; CAMS's revenue, tied to fund assets, moved between ₹376.7 Cr and ₹414.5 Cr across the five quarters.</p>\n<p><b>Management's own words.</b> CDSL's results call of November 2026 put its demat accounts at 19.34 crore at end-September, with a share of about 80%, and said accounts and custody value reached new highs. None of CDSL, CAMS and KFintech gave numeric guidance, the team's analyst text records. FinLit reports what the companies said and makes no forecast.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The latest quarter, Jul–Sep 2026</caption><thead><tr><th>Company</th><th>Revenue ₹ Cr</th><th>Revenue YoY</th><th>Net profit ₹ Cr</th><th>Profit YoY</th><th>Operating margin</th><th>Margin a year earlier</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CDSL\">Central Depository Services (India)</a></td><td class=\"kd-r\">394.5</td><td class=\"kd-r\"><span class=\"kd-up\">+23.7%</span></td><td class=\"kd-r\">173.8</td><td class=\"kd-r\"><span class=\"kd-up\">+24.0%</span></td><td class=\"kd-r\">57.9%</td><td class=\"kd-r\">55.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CAMS\">Computer Age Management Services</a></td><td class=\"kd-r\">414.5</td><td class=\"kd-r\"><span class=\"kd-up\">+10.0%</span></td><td class=\"kd-r\">131.5</td><td class=\"kd-r\"><span class=\"kd-up\">+14.4%</span></td><td class=\"kd-r\">45.9%</td><td class=\"kd-r\">44.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KFINTECH\">Kfin Technologies</a></td><td class=\"kd-r\">401.8</td><td class=\"kd-r\"><span class=\"kd-up\">+29.9%</span></td><td class=\"kd-r\">100.3</td><td class=\"kd-r\"><span class=\"kd-up\">+7.5%</span></td><td class=\"kd-r\">40.1%</td><td class=\"kd-r\">43.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544467\">National Securities Depository</a></td><td class=\"kd-r\">545.9</td><td class=\"kd-r\"><span class=\"kd-up\">+36.5%</span></td><td class=\"kd-r\">122.2</td><td class=\"kd-r\"><span class=\"kd-up\">+10.7%</span></td><td class=\"kd-r\">26.1%</td><td class=\"kd-r\">32.0%</td></tr><tr><td><b>Total, 4 companies</b></td><td><b>1,756.7</b></td><td class=\"kd-r\"><span class=\"kd-up\">+25.0%</span></td><td><b>527.8</b></td><td class=\"kd-r\"><span class=\"kd-up\">+15.0%</span></td><td class=\"kd-r\">41.1%</td><td class=\"kd-r\">43.3%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 470
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "CDSL is worth ₹<span class=\"lv\" data-lv=\"c:CDSL:market_cap:0g\">29,601</span> Cr and CAMS ₹<span class=\"lv\" data-lv=\"c:CAMS:market_cap:0g\">18,507</span> Cr; across the 4 companies with four quarters of profit, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>× (<span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>), and CAMS earns the highest ROE at 35.5%.",
+   "body_html": "<p>The peer table shows all 4 listed companies on FinLit's measures, with prices of 20 Dec 2026. P/E is the market value over the last four quarters' profit attributable to shareholders; across the 4 companies worth ₹100 Cr or more with four quarters of profit, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>×.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 4 listed companies side by side (prices of 20 Dec 2026)</caption><thead><tr><th>Company</th><th>Value ₹ Cr</th><th>P/E</th><th>P/B</th><th>ROE</th><th>ROCE</th><th>Operating margin</th><th>Sales growth (5-yr)</th><th>1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CDSL\">Central Depository Services (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CDSL:market_cap:0g\">29,601</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CDSL:pe_ttm:1\">58.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CDSL:pb:1\">14.9</span>×</td><td class=\"kd-r\">25.5%</td><td class=\"kd-r\">32.5%</td><td class=\"kd-r\">49.6%</td><td class=\"kd-r\">27.2%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:CDSL:return_1y:1s\">−4.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CAMS\">Computer Age Management Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CAMS:market_cap:0g\">18,507</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CAMS:pe_ttm:1\">36.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CAMS:pb:1\">12.8</span>×</td><td class=\"kd-r\">35.5%</td><td class=\"kd-r\">44.4%</td><td class=\"kd-r\">41.5%</td><td class=\"kd-r\">16.5%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:CAMS:return_1y:1s\">−1.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KFINTECH\">Kfin Technologies</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KFINTECH:market_cap:0g\">17,265</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KFINTECH:pe_ttm:1\">49.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KFINTECH:pb:1\">10.6</span>×</td><td class=\"kd-r\">21.5%</td><td class=\"kd-r\">19.3%</td><td class=\"kd-r\">32.8%</td><td class=\"kd-r\">21.8%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:KFINTECH:return_1y:1s\">−6.6</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544467\">National Securities Depository</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544467:market_cap:0g\">15,517</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544467:pe_ttm:1\">38.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544467:pb:1\">6.2</span>×</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\">21.4%</td><td class=\"kd-r\">31.1%</td><td>–</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:544467:return_1y:1s\">−26.0</span>%</span></td></tr></tbody></table></div>\n<p><b>What it shows.</b> The four are close in size: the largest, CDSL, is worth less than twice the smallest, NSDL (prices of 20 Dec 2026). CAMS earns the highest returns on its capital, with a return on equity (ROE) of 35.5% and ROCE of 44.4%; NSDL the lowest, at 16.0% and 21.4%. CDSL has the widest trailing-year operating margin, 49.6%, and the fastest five-year sales growth, 27.2% a year. FinLit holds only one full year of NSDL's results, so it has no five-year growth figure. The ratios are FinLit's trailing-year figures as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; the operating margin here is the trailing year's, while the quarter section gives Jul–Sep 2026's.</p>\n<p><b>The leaders by revenue.</b> By revenue in FY26, NSDL was the largest at ₹1,530 Cr, ahead of CAMS at ₹1,516 Cr, KFintech at ₹1,301 Cr and CDSL at ₹1,145 Cr. By net profit attributable to shareholders in FY26, CAMS led with ₹476 Cr, then CDSL with ₹456 Cr, NSDL with ₹380 Cr and KFintech with ₹344 Cr. So the most valuable company, CDSL, had the smallest revenue of the four in FY26, while its margins were the widest.</p>\n<p><b>Market-share moves.</b> Among the depositories, CDSL holds about 80% of demat accounts by the team's text; SEBI's counts show CDSL's accounts rising to 1,801 lakh at 31 Mar 2026 from 1,530 lakh and NSDL's to 444 lakh from 395 lakh, while NSDL keeps the larger value in custody, ₹3,47,78,796 Cr against CDSL's ₹63,93,060 Cr. Within the sub-industry's revenue, NSDL (36.5%) and KFintech (29.9%) grew faster than the four together (25.0%) in Jul–Sep 2026, so their share of the group's revenue rose, and CAMS (10.0%) and CDSL (23.7%) grew slower, so theirs fell. Among the registrars, the team's text says CAMS and KFintech share most mutual fund mandates and compete for pension and alternative fund work; FinLit holds no official count of each one's share of fund assets.</p>\n<h3>Unlisted players</h3>\n<p>The clearing corporations are the largest players here without a share price. NCDEX's clearing corporation and the exchanges' own clearing arms report figures through their parents or through SEBI; CCIL publishes its figures through its rating rationale. Their figures are reported figures with their period and source; none has a market value, P/E or return, and none is added to the listed companies' sums.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Major unlisted players: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th>Revenue</th><th>Net profit</th><th>Size measure</th><th>Period and source</th></tr></thead><tbody><tr><td>The Clearing Corporation of India (CCIL)</td><td>Banks 67.2%, institutions and others</td><td class=\"kd-r\">₹1,426 Cr net operating income</td><td class=\"kd-r\">₹841 Cr</td><td>Net worth ₹6,825 Cr (30 Sep 2025); default fund ₹16,060 Cr</td><td>FY25, standalone; ICRA rationale, 30 Mar 2026</td></tr><tr><td>CCIL, first half</td><td>–</td><td class=\"kd-r\">₹868 Cr net operating income</td><td class=\"kd-r\">₹518 Cr</td><td>–</td><td>Apr–Sep 2025, provisional; same rationale</td></tr><tr><td>Indian Clearing Corporation (ICCL)</td><td>BSE, 100%</td><td class=\"kd-r\">₹42,464 lakh turnover</td><td class=\"kd-r\">₹16,979 lakh</td><td>Total assets ₹5,67,395 lakh; Core SGF ₹1,23,264 lakh</td><td>FY26; BSE annual report 2025-26</td></tr><tr><td>NSE Clearing (NCL)</td><td>National Stock Exchange of India</td><td>–</td><td>–</td><td class=\"kd-r\">1,054 cash and 643 equity derivatives clearing members</td><td class=\"kd-r\">31 Mar 2026; SEBI annual report 2025-26</td></tr><tr><td>MCX Clearing (MCXCCL)</td><td>MCX</td><td>–</td><td>–</td><td class=\"kd-r\">226 commodity clearing members</td><td class=\"kd-r\">31 Mar 2026; SEBI</td></tr><tr><td>National Commodity Clearing (NCCL)</td><td>NCDEX</td><td>–</td><td>–</td><td class=\"kd-r\">107 commodity clearing members</td><td class=\"kd-r\">31 Mar 2026; SEBI</td></tr></tbody></table></div>\n<p>CCIL is the largest by reported profit: its FY25 standalone net profit of ₹841 Cr is above any listed company's FY26 figure here, though the periods differ by a year. ICCL, BSE's clearing corporation, reported FY26 turnover of ₹42,464 lakh and profit after tax of ₹16,979 lakh in BSE's annual report. NSE Clearing has the most clearing members in equity derivatives, 643 against ICCL's 214, and ICCL the most in the cash segment, 1,237 against NCL's 1,054. FinLit could not read NSE Clearing's or MCX Clearing's own financial statements, so only SEBI's member counts are given for them. The registrars that are not listed, all but 2 of SEBI's 80, include no player whose figures FinLit could source from an allowed filing, so none is named.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 558
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies' combined operating margin was 41.1% in Jul–Sep 2026 against 43.3% a year earlier; CDSL widened to 57.9% from 55.7%, while NSDL narrowed to 26.1% from 32.0%.",
+   "body_html": "<p>Margins in this sub-industry are high, but they differ widely between the four, and over five years the leader's has come down while the registrars' have held.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters of operating margin and net profit</caption><thead><tr><th>Company</th><th>Jul–Sep 2025</th><th>Oct–Dec 2025</th><th>Jan–Mar 2026</th><th>Apr–Jun 2026</th><th>Jul–Sep 2026</th></tr></thead><tbody><tr><td>CDSL, operating margin</td><td class=\"kd-r\">55.7%</td><td class=\"kd-r\">52.9%</td><td class=\"kd-r\">44.4%</td><td class=\"kd-r\">47.1%</td><td class=\"kd-r\">57.9%</td></tr><tr><td>CDSL, net profit ₹ Cr</td><td class=\"kd-r\">140.2</td><td class=\"kd-r\">133.3</td><td class=\"kd-r\">80.2</td><td class=\"kd-r\">117.5</td><td class=\"kd-r\">173.8</td></tr><tr><td>CAMS, operating margin</td><td class=\"kd-r\">44.5%</td><td class=\"kd-r\">45.9%</td><td class=\"kd-r\">46.3%</td><td class=\"kd-r\">46.3%</td><td class=\"kd-r\">45.9%</td></tr><tr><td>CAMS, net profit ₹ Cr</td><td class=\"kd-r\">114.9</td><td class=\"kd-r\">125.5</td><td class=\"kd-r\">126.4</td><td class=\"kd-r\">128.0</td><td class=\"kd-r\">131.5</td></tr><tr><td>KFintech, operating margin</td><td class=\"kd-r\">43.9%</td><td class=\"kd-r\">40.9%</td><td class=\"kd-r\">37.0%</td><td class=\"kd-r\">34.2%</td><td class=\"kd-r\">40.1%</td></tr><tr><td>KFintech, net profit ₹ Cr</td><td class=\"kd-r\">93.3</td><td class=\"kd-r\">92.0</td><td class=\"kd-r\">81.2</td><td class=\"kd-r\">75.2</td><td class=\"kd-r\">100.3</td></tr><tr><td>NSDL, operating margin</td><td class=\"kd-r\">32.0%</td><td class=\"kd-r\">29.9%</td><td class=\"kd-r\">22.7%</td><td class=\"kd-r\">19.5%</td><td class=\"kd-r\">26.1%</td></tr><tr><td>NSDL, net profit ₹ Cr</td><td class=\"kd-r\">110.4</td><td class=\"kd-r\">89.7</td><td class=\"kd-r\">90.1</td><td class=\"kd-r\">98.2</td><td class=\"kd-r\">122.2</td></tr><tr><td>All 4, operating margin</td><td class=\"kd-r\">43.3%</td><td class=\"kd-r\">42.0%</td><td class=\"kd-r\">36.4%</td><td class=\"kd-r\">34.8%</td><td class=\"kd-r\">41.1%</td></tr></tbody></table></div>\n<p><b>Five quarters.</b> CDSL's operating margin was 55.7% in Jul–Sep 2025, fell to 44.4% in Jan–Mar 2026 and recovered to 57.9% in Jul–Sep 2026, with its net profit moving from ₹140.2 Cr to ₹80.2 Cr and back up to ₹173.8 Cr. CAMS was the steadiest: its margin stayed between 44.5% and 46.3% and its net profit rose every quarter, from ₹114.9 Cr to ₹131.5 Cr. KFintech's margin fell from 43.9% to 34.2% in Apr–Jun 2026 before recovering to 40.1%. NSDL's fell from 32.0% to 19.5% before reaching 26.1%; its revenue rose in each of the last three quarters while its margin moved the other way until Jul–Sep 2026. Who widened: CDSL (57.9% against 55.7% a year earlier) and CAMS (45.9% against 44.5%). Who narrowed: KFintech and NSDL. FinLit's data does not give the reasons for the narrower margins, and none is guessed here.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin over five years</caption><thead><tr><th>Company</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th></tr></thead><tbody><tr><td>CDSL</td><td class=\"kd-r\">66.5%</td><td class=\"kd-r\">58.3%</td><td class=\"kd-r\">60.3%</td><td class=\"kd-r\">57.7%</td><td class=\"kd-r\">51.2%</td></tr><tr><td>CAMS</td><td class=\"kd-r\">46.6%</td><td class=\"kd-r\">43.3%</td><td class=\"kd-r\">44.4%</td><td class=\"kd-r\">45.9%</td><td class=\"kd-r\">45.1%</td></tr><tr><td>KFintech</td><td>–</td><td class=\"kd-r\">41.4%</td><td class=\"kd-r\">43.8%</td><td class=\"kd-r\">43.9%</td><td class=\"kd-r\">40.7%</td></tr><tr><td>NSDL</td><td>–</td><td>–</td><td>–</td><td>–</td><td class=\"kd-r\">28.4%</td></tr></tbody></table></div>\n<p><b>Margins over five years.</b> CDSL's operating margin was 66.5% in FY22 and 51.2% in FY26; over those years its revenue rose from ₹551 Cr to ₹1,145 Cr, 20.0% a year, while its net profit rose from ₹311 Cr to ₹456 Cr. CAMS's margin stayed between 43.3% and 46.6%, with revenue rising from ₹910 Cr to ₹1,516 Cr (13.6% a year) and net profit from ₹287 Cr to ₹476 Cr. KFintech's margin ran from 41.4% in FY23 to 43.9% in FY25 and 40.7% in FY26, with revenue rising from ₹720 Cr to ₹1,301 Cr. FinLit holds one full year for NSDL: in FY26 it earned revenue of ₹1,530 Cr, operating profit of ₹434 Cr (a margin of 28.4%) and net profit of ₹380 Cr.</p>\n<p><b>Pricing power.</b> The record is mixed and comes only from the figures. The registrars' margins held within about three points across five years in which mutual fund assets grew, even though, as the team's text notes, their fee rate falls as assets grow; volume made up for the lower rate. CDSL's margin narrowed by about 15 points from FY22 to FY26 while its revenue doubled, so its costs grew faster than its fees; its fees are largely set under SEBI's rules rather than by the company. NSDL's margin of 28.4% in FY26 is the lowest of the four.</p>\n<p><b>Entry barriers.</b> What keeps new players out is regulation and capital more than brand. There are only two depositories, and SEBI's rules for clearing corporations require each to keep a minimum net worth of ₹100 crore at all times, under the 2018 Securities Contracts (Regulation) (Stock Exchanges and Clearing Corporations) Regulations, as BSE's annual report for 2025-26 records for ICCL. A clearing corporation must also hold a settlement guarantee fund: ICCL's Core Settlement Guarantee Fund was ₹1,23,264 lakh at 31 Mar 2026 and CCIL's default fund ₹16,060 Cr at 30 Sep 2025. Registration itself takes time: in 2025-26 SEBI's median time to process an RTA application was 48 working days, the longest of any intermediary, and 7 RTA applications were pending at 31 Mar 2026. For CCIL, ICRA notes there are no explicit regulatory barriers to a new entrant, but that the need for multiple regulatory approvals and its proprietary dealing systems limit competition. Scale also counts: the two listed registrars serve most fund houses, by the team's text, though 80 RTAs are registered in all.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 566
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies carry no debt (debt to equity 0.0) and earn a median ROE of 23.5%; CDSL held 1,801 lakh investor accounts and NSDL 444 lakh at 31 Mar 2026 (SEBI).",
+   "body_html": "<p>This is a sub-industry without borrowing. FinLit's data shows a debt-to-equity ratio of 0.0 for all <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies (the median is 0.0), and the unlisted CCIL's gearing was 0.0 in its rating rationale. The balance sheets hold cash, investments and, at the clearing corporations, the margins and guarantee funds that back settlement. The measure that matters is the return on that capital.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns (FinLit data, <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>)</caption><thead><tr><th>Company</th><th>Debt to equity</th><th>ROE</th><th>ROCE</th><th>P/B</th><th>Net profit, last four quarters ₹ Cr</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CDSL\">Central Depository Services (India)</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">25.5%</td><td class=\"kd-r\">32.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CDSL:pb:1\">14.9</span>×</td><td class=\"kd-r\">505</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CAMS\">Computer Age Management Services</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">35.5%</td><td class=\"kd-r\">44.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CAMS:pb:1\">12.8</span>×</td><td class=\"kd-r\">511</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KFINTECH\">Kfin Technologies</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">21.5%</td><td class=\"kd-r\">19.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KFINTECH:pb:1\">10.6</span>×</td><td class=\"kd-r\">349</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544467\">National Securities Depository</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\">21.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544467:pb:1\">6.2</span>×</td><td class=\"kd-r\">400</td></tr></tbody></table></div>\n<p><b>Debt and quality.</b> None of the four borrows, so none carries interest risk on its own balance sheet. The median ROE across the 4 is 23.5% and the median ROCE 27.0%. CAMS earns the most on its capital (ROE 35.5%), NSDL the least (16.0%). High returns with no debt come from the model: these businesses need servers, software and staff, not plants, so profit can be large against the capital used. Their profit over the last four quarters was ₹511 Cr at CAMS, ₹505 Cr at CDSL, ₹400 Cr at NSDL and ₹349 Cr at KFintech.</p>\n<p><b>Cash conversion and capital spending.</b> FinLit's data holds no cash-flow statements for these companies, so how much of their profit turns into cash, and how much they spend on technology and data centres, is not shown; the method says when it comes.</p>\n<p><b>The sub-industry's own measures.</b> The capital markets family's measures are average daily turnover, active clients, assets under management and market share; for depositories and registrars the nearest are accounts, assets serviced and share of accounts. FinLit holds: investor accounts of 1,801 lakh at CDSL and 444 lakh at NSDL at 31 Mar 2026 (SEBI), about 19.6 crore and 4.77 crore in October 2026 (the team's text), CDSL's share of about 80% of accounts, 75 lakh accounts added at CDSL in Jul–Sep 2026, and the value held in demat form, ₹3,47,78,796 Cr at NSDL and ₹63,93,060 Cr at CDSL. For the registrars, the base is the mutual fund industry's ₹88.89 lakh crore of assets in November 2026; FinLit does not hold the assets each one services.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Depository measures (SEBI, 31 Mar 2026)</caption><thead><tr><th>Measure</th><th>NSDL</th><th>CDSL</th></tr></thead><tbody><tr><td>Investor accounts (lakh)</td><td class=\"kd-r\">444</td><td class=\"kd-r\">1,801</td></tr><tr><td>Investor accounts a year earlier (lakh)</td><td class=\"kd-r\">395</td><td class=\"kd-r\">1,530</td></tr><tr><td>Listed companies signed up for demat</td><td class=\"kd-r\">6,668</td><td class=\"kd-r\">7,006</td></tr><tr><td>Value of listed equity in demat form (₹ Cr)</td><td class=\"kd-r\">3,47,78,796</td><td class=\"kd-r\">63,93,060</td></tr><tr><td>Registered depository participants</td><td class=\"kd-r\">294</td><td class=\"kd-r\">585</td></tr></tbody></table></div>\n<p>The table shows the depositories' two different shapes: CDSL has about four times as many accounts as NSDL, while NSDL holds more than five times the value. Each depository's revenue draws on both, and FinLit's file does not split their revenue by accounts and value, so revenue per account is not worked out here.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 380
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Demat accounts reached 22.5 crore at 31 Mar 2026, 18.8 crore opened since April 2020 (SEBI); fund assets of ₹88.89 lakh crore, SEBI's push to demat and new technology drove the sub-industry.",
+   "body_html": "<p>Four forces drove this sub-industry over the last year: the flood of new investors, fund assets, regulation and technology. Each is shown with its evidence.</p>\n<h3>New investors and new listings</h3>\n<p>The number of demat accounts across NSDL and CDSL reached 22.5 crore at 31 Mar 2026, with 18.8 crore of them opened since April 2020, and unique account holders more than tripled to 12.2 crore from 3.3 crore over the same period, SEBI reports. The rise went on into 2026-27: about 24.4 crore accounts by October 2026 by the team's text, with 75 lakh added at CDSL in Jul–Sep 2026 alone. New listings matter as much: 7,006 listed companies had signed up for demat at CDSL and 6,668 at NSDL at 31 Mar 2026, and the team's text links CDSL's Jul–Sep 2026 profit growth of 24% to record demat additions and IPOs. Each account and listing adds a recurring fee.</p>\n<h3>Mutual fund assets and flows</h3>\n<p>Mutual fund assets reached ₹88.89 lakh crore in November 2026 (AMFI), the base of the registrars' fees. CAMS's revenue rose in four of the last five quarters, to ₹414.5 Cr in Jul–Sep 2026, and its net profit in every one, to ₹131.5 Cr; KFintech's revenue rose 29.9% on a year earlier to ₹401.8 Cr. Flows can turn quickly, though: equity fund net inflows fell 79% on the month to ₹6,929 Cr in November 2026. The team's text frames the question for the next quarter as whether fees keep growing if flows slow, and names demat additions and assets serviced in Oct–Dec as the answer.</p>\n<h3>Regulation that widens the plumbing</h3>\n<p>SEBI keeps pushing more of the market into demat form, which adds work for the depositories and registrars. Under the revised LODR rules, an RTA or listed company now credits securities directly into the investor's demat account instead of issuing a letter of confirmation, cutting demat credit from about 150 days to about 30, SEBI's annual report for 2025-26 records. Listed companies must issue securities only in demat form after splits, consolidations and schemes of arrangement, and a one-year window from 5 Feb 2026 to 4 Feb 2027 lets holders of old physical certificates bought before 1 April 2019 transfer them. A new SEBI rulebook for RTAs, the Registrar to an Issue and Share Transfer Agent Regulations, 2025, adds a net-worth requirement and revises fees.</p>\n<h3>Technology and new services</h3>\n<p>These are technology businesses: their costs are software, data centres and staff, and their products are digital records. The depositories keep KYC records and feed the unified app that SEBI's 2025-26 report describes, giving investors one view of their securities across stock brokers and depository participants, launched on 20 Feb 2025 and upgraded since. The registrars also serve pension funds, alternative funds, companies and overseas clients, which the team's text names as the growth beyond mutual funds. The clearing corporations run real-time risk systems: CCIL's rating rationale credits its risk management and technology for the fact that it has never used its default fund, ₹16,060 Cr at 30 Sep 2025.</p>\n<p><b>Cycles, as history.</b> This is a cyclical business, because its fees follow market activity. In FY23, when CDSL's revenue barely moved, from ₹551 Cr to ₹555 Cr, its net profit fell to ₹276 Cr from ₹311 Cr and its operating margin to 58.3% from 66.5%; CAMS's net profit was flat at ₹285 Cr against ₹287 Cr. In FY24 activity returned and CDSL's revenue rose to ₹812 Cr and its profit to ₹419 Cr. In FY26 CDSL's profit fell again, to ₹456 Cr from ₹527 Cr, while CAMS's held at ₹476 Cr against ₹470 Cr. The registrars, paid on assets, have swung less than the depository, paid on activity.</p>\n<p><b>Deals and corporate actions.</b> BSE's board approved renaming its clearing corporation, ICCL, which earned turnover of ₹42,464 lakh in FY26, as BSE Clearing Limited in January 2026, subject to approvals, BSE's annual report for 2025-26 records; BSE also holds 15% of CDSL as an associate. CCIL's bank lines rated by ICRA were raised to ₹45,000 Cr from ₹25,000 Cr on 30 Mar 2026. NSDL has only one full year (FY26) in FinLit's results, and FinLit's file holds no dated record of its listing.</p>\n<p><b>The world.</b> The world reaches this sub-industry mainly through foreign investors and through CCIL's forex business. CCIL's forex segment was 40% of its business volume in Apr–Sep 2025, and an MoU signed by the RBI and the European Securities and Markets Authority in January 2026 lets it reapply for recognition as a third-country central counterparty, after ESMA withdrew that recognition from 30 April 2023. KFintech earns from international clients, by the team's text, though FinLit does not hold the size of that business.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 777
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "SEBI's new RTA regulations of 2025 add a net-worth rule and revise fees for 80 registered RTAs, and direct demat credit cuts the wait from about 150 days to about 30 (SEBI, 2025-26).",
+   "body_html": "<p>SEBI regulates the depositories, the clearing corporations of the stock and commodity exchanges, the depository participants and the registrars, including the fees they may charge; the RBI regulates CCIL. Most of the rules that matter set what these companies must do and what they may earn.</p>\n<p><b>Registrars.</b> The SEBI (Registrar to an Issue and Share Transfer Agent) Regulations, 2025 replaced the earlier rules with activity-based regulation, one definition of an RTA, a net-worth requirement, a revised fee structure and an institutional mechanism for RTAs, SEBI's annual report for 2025-26 records. A master circular for RTAs dated 6 Feb 2026 replaced all circulars issued until 30 January 2026. These affect CAMS and KFintech directly, and every other registered RTA.</p>\n<p><b>Demat-only rules.</b> Under amendments to the LODR regulations, the RTA or company credits securities directly into the investor's demat account instead of issuing a letter of confirmation, bringing demat credit down from about 150 days to about 30. Listed companies must issue securities only in demat form after corporate actions such as splits and schemes of arrangement. A special window from 5 Feb 2026 to 4 Feb 2027, opened by a circular dated 30 Jan 2026, lets holders of physical certificates bought before 1 April 2019 lodge them for transfer. Each step moves more holdings into the depositories and adds service work for the registrars.</p>\n<p><b>Clearing corporations.</b> A recognised clearing corporation must keep a minimum net worth of ₹100 crore at all times under the 2018 Stock Exchanges and Clearing Corporations Regulations, and maintain a Core Settlement Guarantee Fund for each segment; ICCL's stood at ₹1,23,264 lakh at 31 Mar 2026. SEBI issued ICCL a show-cause notice for alleged non-compliance with its circular on interoperability among clearing corporations, and its order of 15 May 2025 disposed of the matter without a monetary penalty. A common contract note with one volume-weighted price across exchanges became mandatory from 27 June 2025.</p>\n<p><b>Investor tools.</b> A unified app giving investors one view of their securities across brokers and depository participants was launched on 20 Feb 2025 and upgraded in 2025-26, and SEBI revised the investor charter for RTAs to reflect its SCORES 2.0 complaints system and online dispute resolution.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>SEBI (Registrar to an Issue and Share Transfer Agent) Regulations, 2025: net worth, fees, activity-based rules</td><td class=\"kd-r\">2025</td><td>CAMS, KFintech and the other RTAs</td></tr><tr><td>Master circular for RTAs</td><td class=\"kd-r\">6 Feb 2026</td><td>All 80 registered RTAs</td></tr><tr><td>Direct demat credit instead of a letter of confirmation (LODR Reg. 39)</td><td class=\"kd-r\">2025-26</td><td>RTAs, listed companies, depositories; about 150 days down to about 30</td></tr><tr><td>Special window for physical share transfers</td><td class=\"kd-r\">5 Feb 2026 to 4 Feb 2027</td><td>Holders of certificates bought before 1 Apr 2019; RTAs</td></tr><tr><td>Minimum net worth of ₹100 crore for clearing corporations (SECC Regulations)</td><td class=\"kd-r\">2018</td><td>NCL, ICCL, MCXCCL, NCCL</td></tr><tr><td>Common contract note across exchanges</td><td class=\"kd-r\">27 Jun 2025</td><td>Brokers, clearing corporations</td></tr><tr><td>Unified app across depositories</td><td class=\"kd-r\">20 Feb 2025</td><td>CDSL, NSDL, depository participants</td></tr><tr><td>RBI–ESMA MoU letting CCIL reapply as a third-country central counterparty</td><td>Jan 2026</td><td>CCIL</td></tr></tbody></table></div>\n<p><b>What the companies have said about the new RTA rules.</b> FinLit does not yet hold what CAMS, KFintech, CDSL or NSDL have said the SEBI (RTA) Regulations, 2025 or the demat-only rules mean for their revenue or costs, so this report gives the rules and not their effect on each company.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 414
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>× across the 4 companies worth ₹100 Cr or more with four quarters of profit, and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">11.7</span>× (<span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>); all <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> stocks fell over the year.",
+   "body_html": "<p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>× across the 4 companies worth ₹100 Cr or more with four quarters of profit, and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">11.7</span>× across the same 4 (prices of 20 Dec 2026). P/E is the market value over the last four quarters' profit attributable to shareholders.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation beside growth and returns (prices of 20 Dec 2026)</caption><thead><tr><th>Company</th><th>P/E</th><th>P/B</th><th>Dividend yield</th><th>ROE</th><th>Profit growth (5-yr)</th><th>Sales growth (5-yr)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/CDSL\">Central Depository Services (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CDSL:pe_ttm:1\">58.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CDSL:pb:1\">14.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CDSL:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\">25.5%</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\">27.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CAMS\">Computer Age Management Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CAMS:pe_ttm:1\">36.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CAMS:pb:1\">12.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CAMS:dividend_yield:1\">1.8</span>%</td><td class=\"kd-r\">35.5%</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\">16.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KFINTECH\">Kfin Technologies</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KFINTECH:pe_ttm:1\">49.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KFINTECH:pb:1\">10.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KFINTECH:dividend_yield:1\">1.2</span>%</td><td class=\"kd-r\">21.5%</td><td class=\"kd-r\">20.6%</td><td class=\"kd-r\">21.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544467\">National Securities Depository</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544467:pe_ttm:1\">38.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544467:pb:1\">6.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544467:dividend_yield:1\">0.5</span>%</td><td class=\"kd-r\">16.0%</td><td>–</td><td>–</td></tr></tbody></table></div>\n<p><b>Against growth and returns.</b> CDSL trades at <span class=\"lv\" data-lv=\"c:CDSL:pe_ttm:1\">58.6</span> times its last four quarters' earnings, against the median of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>×, beside five-year profit growth of 17.9% a year and an ROE of 25.5%. CAMS trades at <span class=\"lv\" data-lv=\"c:CAMS:pe_ttm:1\">36.2</span>× with the highest ROE, 35.5%, and a dividend yield of <span class=\"lv\" data-lv=\"c:CAMS:dividend_yield:1\">1.8</span>%. KFintech trades at <span class=\"lv\" data-lv=\"c:KFINTECH:pe_ttm:1\">49.5</span>× beside the fastest five-year profit growth of the three with a five-year record, 20.6% a year. NSDL trades at <span class=\"lv\" data-lv=\"c:544467:pe_ttm:1\">38.8</span>× and at <span class=\"lv\" data-lv=\"c:544467:pb:1\">6.2</span> times its book value, against a median P/B of <span class=\"lv\" data-lv=\"a:median_pb:1\">11.7</span>×; FinLit has no five-year growth figure for it. The median dividend yield is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.9</span>% across the 4. FinLit holds no history of these companies' own past P/E, so the comparison is with each other and with their growth, not with their past.</p>\n<p><b>Index and breadth.</b> All <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> stocks fell over the year to <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, and none rose; the median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−5.8</span>%. NSDL fell 26.0%, KFintech 6.6%, CDSL 4.9% and CAMS 1.0% (prices of 20 Dec 2026). Over three months the picture differs: CDSL rose 1.9%, CAMS 5.2% and KFintech 7.4%, while NSDL fell 2.4% (prices of 20 Dec 2026). NSDL is 28.5% below its 52-week high, CDSL 7.1% (prices of 20 Dec 2026).</p>\n<p><b>Ownership.</b> FinLit's shareholding data at 30 Sep 2026, in the team's text, covers CDSL, CAMS and KFintech. Weighted by value across those 3, foreign institutions owned 22.1% (down 3.12 points in a year), domestic institutions 24.1% (up 5.29 points) and promoters 10.5% (down 2.33 points). CAMS has no promoter, and foreign institutions own 45.58% of it. CDSL's promoter holds 15.00%; BSE's annual report for 2025-26 shows BSE holding 15% of CDSL as an associate. KFintech's promoter holding fell 8.83 points to 14.06% over the year. For the depositories, SEBI's annual report gives the ownership at 31 Mar 2026: at NSDL, banks held 30.4% against 59.3% a year earlier, individuals 28.0% against 3.8% and foreign holders 15.1% against 0.0; at CDSL, individuals held 54.1% and foreign holders 13.8%, unchanged on the year.</p>\n<p><b>Fund flows.</b> Over the year to 30 Sep 2026, domestic institutions added most at KFintech, raising their holding 12.75 points to 37.55%, and at CDSL, up 3.59 points to 17.77%; foreign institutions cut most at KFintech, by 5.47 points to 20.07%, and at CDSL, by 2.88 points to 8.66%. Equity fund net inflows into all mutual funds were ₹6,929 Cr in November 2026, 79% less than the month before (AMFI).</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns the three (30 Sep 2026; change in a year)</caption><thead><tr><th>Company</th><th>Promoter</th><th>Change</th><th>Foreign institutions</th><th>Change</th><th>Domestic institutions</th><th>Change</th></tr></thead><tbody><tr><td>CDSL</td><td class=\"kd-r\">15.00%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">8.66%</td><td class=\"kd-r\"><span class=\"kd-dn\">−2.88 pts</span></td><td class=\"kd-r\">17.77%</td><td class=\"kd-r\"><span class=\"kd-up\">+3.59 pts</span></td></tr><tr><td>CAMS</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">45.58%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.32 pts</span></td><td class=\"kd-r\">21.79%</td><td class=\"kd-r\"><span class=\"kd-up\">+1.03 pts</span></td></tr><tr><td>KFintech</td><td class=\"kd-r\">14.06%</td><td class=\"kd-r\"><span class=\"kd-dn\">−8.83 pts</span></td><td class=\"kd-r\">20.07%</td><td class=\"kd-r\"><span class=\"kd-dn\">−5.47 pts</span></td><td class=\"kd-r\">37.55%</td><td class=\"kd-r\"><span class=\"kd-up\">+12.75 pts</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 439
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A slowdown in activity, SEBI fee rules, rising costs, interest rates and competition are the risks the data shows; NSDL's margin fell to 19.5% in Apr–Jun 2026 and equity fund inflows fell 79% in November 2026.",
+   "body_html": "<p>Five risks stand out in the figures. With costs largely fixed, margins fall quickly when activity does, and the regulator sets much of the price.</p>\n<h3>A slowdown in market activity</h3>\n<p>Fees follow accounts, transactions and IPOs, so a quieter market shows first in revenue. In FY23 CDSL's revenue barely moved, from ₹551 Cr to ₹555 Cr, and its net profit fell to ₹276 Cr from ₹311 Cr; in Jan–Mar 2026 its quarterly net profit fell to ₹80.2 Cr. Equity fund net inflows fell 79% in November 2026. Most exposed: CDSL, whose revenue swung between ₹262.9 Cr and ₹394.5 Cr across five quarters, and NSDL.</p>\n<h3>SEBI fee rules</h3>\n<p>Much of what these companies charge is set or approved by SEBI, and the new RTA regulations of 2025 revise the registrars' fee structure. A cut in depository transaction charges or registrar fees would reach revenue directly. Most exposed: CAMS and KFintech, whose fees on fund assets already fall as assets grow, and the depositories, whose transaction charges are regulated. FinLit does not hold the companies' own estimates of any fee change, so none is given.</p>\n<h3>Narrower margins as costs grow</h3>\n<p>NSDL's operating margin fell from 32.0% in Jul–Sep 2025 to 19.5% in Apr–Jun 2026 before recovering to 26.1%, and KFintech's from 43.9% to 34.2% before 40.1%. CDSL's yearly margin fell from 66.5% in FY22 to 51.2% in FY26. Technology and staff costs come ahead of the revenue they serve. Most exposed: NSDL, with the lowest margin of the four, and KFintech.</p>\n<h3>Interest rates and other income</h3>\n<p>All four hold cash and earn interest on it: other income was ₹36.7 Cr at NSDL and ₹22.8 Cr at CDSL in Jul–Sep 2026, and at CDSL it was ₹47.7 Cr in Apr–Jun 2026. Lower interest rates would reduce that line. CCIL's rating rationale says its interest income is linked to system rates. The rupee matters less: of the listed companies, only KFintech names international business in the team's text, and FinLit does not hold its size.</p>\n<h3>Competition, outages and concentration of clients</h3>\n<p>CDSL competes with NSDL for accounts, and CAMS and KFintech share most mutual fund mandates, so losing a large fund house would show in the loser's revenue. As market infrastructure they answer to SEBI for their systems and compliance: SEBI issued ICCL a show-cause notice on interoperability, disposed of on 15 May 2025 without a penalty. Most exposed: the two registrars, which share most fund mandates between them, and NSDL, whose ROE of 16.0% is the lowest of the four.</p>\n<p><b>Sustainability disclosures.</b> FinLit does not yet hold the companies' business responsibility and sustainability reports (BRSR), so no emissions, energy, staff or data-security measures are given for the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies here; the method says when they come.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 453
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "AMFI's December 2026 data around 9 Jan 2027, the Oct–Dec results by 14 Feb 2027 and the Union Budget on 1 Feb 2027 will show whether fees kept growing after November's 79% fall in equity inflows.",
+   "body_html": "<p>The figures that will show where the sub-industry is heading are monthly and quarterly, and their dates are known. None of them is a forecast.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch, and when</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>AMFI monthly data for December 2026</td><td>Fund assets and flows: the registrars' fee base, after November's 79% fall in equity inflows</td><td>Around 9 Jan 2027</td></tr><tr><td>CDSL and NSDL monthly account statistics</td><td>New investors, after 75 lakh added at CDSL in Jul–Sep 2026</td><td>Monthly</td></tr><tr><td>Oct–Dec 2026 results of the 4 companies</td><td>Whether revenue keeps rising faster than costs; NSDL's and KFintech's margins</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Taxes on trading and investing, which move activity</td><td class=\"kd-r\">1 Feb 2027</td></tr><tr><td>End of SEBI's window for physical share transfers</td><td>Work for the registrars and more holdings in demat form</td><td class=\"kd-r\">4 Feb 2027</td></tr><tr><td>SEBI annual report for 2026-27</td><td>Official counts of demat accounts, RTAs, participants and clearing members</td><td>After the year to 31 Mar 2027</td></tr></tbody></table></div>\n<p>The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether the four companies' combined revenue keeps growing from the ₹1,757 Cr of Jul–Sep 2026, and whether their combined operating margin of 41.1% widens back towards the 43.3% of a year earlier. AMFI's December data, around 9 Jan 2027, will show whether November's fall in equity fund inflows to ₹6,929 Cr was a one-month move. The depositories' monthly statistics will show whether accounts keep rising from about 24.4 crore in October 2026. The team's text names demat additions and assets serviced in Oct–Dec as the figures that answer the quarter's question. SEBI's next annual report will update the official counts behind this report: 22.5 crore demat accounts, 80 registered RTAs and 887 depository participants at 31 Mar 2026. Each of these is a dated release; FinLit reads them as they come and adds no estimate of its own.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 174
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "CDSL, worth ₹29,601 Cr (prices of 20 Dec 2026), leads the 4 listed companies; NSDL's Jul–Sep 2026 revenue grew 36.5% and CDSL's profit 24.0%, and CCIL is the largest unlisted player, with FY25 net profit of ₹841 Cr.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies are profiled in order of market value, followed by the largest unlisted players. Market values and ratios are FinLit data of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; results are Jul–Sep 2026 against a year earlier.</p>\n<h3>1. Central Depository Services (India) (CDSL)</h3>\n<p>CDSL is one of India's two depositories and, by the team's text, holds about four in five demat accounts: 19.34 crore at end-September 2026 by its own results call, after 75 lakh were added in the quarter, and 1,801 lakh at 31 Mar 2026 by SEBI's count. It earns from issuers, transactions, IPOs and KYC. In Jul–Sep 2026 its revenue rose 23.7% to ₹394.5 Cr, its operating profit 28.6% to ₹228.5 Cr and its net profit attributable to shareholders 24.0% to ₹173.8 Cr, with an operating margin of 57.9%. It is worth ₹<span class=\"lv\" data-lv=\"c:CDSL:market_cap:0g\">29,601</span> Cr and trades at <span class=\"lv\" data-lv=\"c:CDSL:pe_ttm:1\">58.6</span>× earnings and <span class=\"lv\" data-lv=\"c:CDSL:pb:1\">14.9</span>× book, with an ROE of 25.5% and no debt. BSE holds 15% of it. What stands out: the widest margins in the sub-industry, and the largest swings, from ₹80.2 Cr of profit in Jan–Mar 2026 to ₹173.8 Cr two quarters later. <a class=\"kd-lk2\" href=\"/stocks/CDSL\">Open the company report</a></p>\n<h3>2. Computer Age Management Services (CAMS)</h3>\n<p>CAMS is a registrar and transfer agent for mutual funds: it keeps investor records for fund houses, processes their purchases and redemptions, and is paid on the assets it services; it also has non-fund businesses. In Jul–Sep 2026 its revenue rose 10.0% to ₹414.5 Cr, its operating profit 13.6% to ₹190.4 Cr and its net profit 14.4% to ₹131.5 Cr, with a margin of 45.9%. It is worth ₹18,507 Cr and trades at 36.2× earnings, with the highest ROE here, 35.5%, and a dividend yield of 1.8% (prices of 20 Dec 2026). It has no promoter; foreign institutions own 45.58%. What stands out: the steadiest results of the four, with net profit rising in each of the last five quarters, and the largest FY26 net profit, ₹476 Cr. <a class=\"kd-lk2\" href=\"/stocks/CAMS\">Open the company report</a></p>\n<h3>3. Kfin Technologies (KFintech)</h3>\n<p>KFintech is a registrar for mutual funds and companies, and serves fund, issuer and international clients, by the team's text. In Jul–Sep 2026 its revenue rose 29.9% to ₹401.8 Cr, the second-fastest growth here, and its operating profit 18.7% to ₹161.0 Cr, but its net profit rose only 7.5% to ₹100.3 Cr as its operating margin fell to 40.1% from 43.9%. It is worth ₹<span class=\"lv\" data-lv=\"c:KFINTECH:market_cap:0g\">17,265</span> Cr and trades at <span class=\"lv\" data-lv=\"c:KFINTECH:pe_ttm:1\">49.5</span>× earnings and <span class=\"lv\" data-lv=\"c:KFINTECH:pb:1\">10.6</span>× book, with an ROE of 21.5% and no debt. Over the year to 30 Sep 2026 its promoter holding fell 8.83 points to 14.06% while domestic institutions raised theirs 12.75 points to 37.55%. What stands out: fast revenue growth with a margin that dipped to 34.2% in Apr–Jun 2026. <a class=\"kd-lk2\" href=\"/stocks/KFINTECH\">Open the company report</a></p>\n<h3>4. National Securities Depository (NSDL)</h3>\n<p>NSDL is India's other depository and, by the team's text, holds most of the value kept in demat form: ₹3,47,78,796 Cr of listed equity at 31 Mar 2026, against CDSL's ₹63,93,060 Cr, in 444 lakh investor accounts (SEBI), and 4.77 crore accounts in October 2026. In Jul–Sep 2026 its revenue rose 36.5% to ₹545.9 Cr, the largest of the four, but its operating margin fell to 26.1% from 32.0%, and its net profit rose 10.7% to ₹122.2 Cr. In FY26 its revenue was ₹1,530 Cr and its net profit ₹380 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:544467:market_cap:0g\">15,517</span> Cr and trades at <span class=\"lv\" data-lv=\"c:544467:pe_ttm:1\">38.8</span>× earnings and <span class=\"lv\" data-lv=\"c:544467:pb:1\">6.2</span>× book, with an ROE of 16.0%. What stands out: the largest revenue and the thinnest margin, and a share price <span class=\"lv\" data-lv=\"c:544467:return_1y:1\">26.0</span>% <span class=\"lv\" data-lv=\"w:c:544467:return_1y:higher/lower\">lower</span> than a year ago. FinLit holds only FY26 as a full year of its results. <a class=\"kd-lk2\" href=\"/stocks/544467\">Open the company report</a></p>\n<p><b>Mid-size and new listings.</b> With only 4 listed companies, all worth ₹15,517 Cr or more (prices of 20 Dec 2026), there is no mid-size tier: every company is profiled above, and there are no companies beyond the top 15. NSDL is the newest to FinLit's results data, with one full year, FY26.</p>\n<h3>The Clearing Corporation of India (unlisted)</h3>\n<p>CCIL was set up at the initiative of the RBI in 2001 and is the only agency the RBI authorises to clear and settle secondary-market trades in government securities and forex forwards, and its own triparty repo product. Commercial banks held 67.2% of it in December 2025, financial institutions 10.0% and primary dealers, NBFCs and insurers 22.8%. In FY25 it reported a standalone net profit of ₹841 Cr on net operating income of ₹1,426 Cr, against ₹773 Cr and ₹1,273 Cr in FY24; in Apr–Sep 2025, ₹518 Cr on ₹868 Cr (provisional). Its net worth was ₹6,825 Cr and its default fund ₹16,060 Cr at 30 Sep 2025, with gearing of 0.0. ICRA reaffirmed its AAA rating on 30 Mar 2026. It has no share price. Source: <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/142018\">ICRA rating rationale, 30 Mar 2026</a></p>\n<h3>Indian Clearing Corporation (unlisted)</h3>\n<p>ICCL is BSE's wholly owned clearing corporation, which clears and settles trades on BSE and guarantees them through its Core Settlement Guarantee Fund, ₹1,23,264 lakh at 31 Mar 2026. In FY26 it reported turnover of ₹42,464 lakh and profit after tax of ₹16,979 lakh, with total assets of ₹5,67,395 lakh, BSE's annual report for 2025-26 shows. It had 1,237 clearing members in the cash segment and 214 in equity derivatives at 31 Mar 2026 (SEBI). BSE's board approved renaming it BSE Clearing Limited in January 2026, subject to approvals. Its figures are inside BSE's results, which FinLit reports in the Exchange and Data Platform sub-industry. Source: <a class=\"kd-lk2\" href=\"https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf\">BSE annual report 2025-26, Form AOC-1</a></p>\n<h3>NSE Clearing, MCX Clearing and National Commodity Clearing (unlisted)</h3>\n<p>NSE Clearing (NCL) clears and settles trades on the National Stock Exchange of India; at 31 Mar 2026 it had 1,054 clearing members in the cash segment, 643 in equity derivatives and 126 in commodity derivatives. MCX Clearing (MCXCCL), MCX's clearing corporation, had 226 commodity clearing members, and National Commodity Clearing (NCCL), NCDEX's, had 107. Together with ICCL, NCL settled ₹7,29,617 Cr of equity derivatives in 2025-26. FinLit could not read their own financial statements, so only SEBI's counts are given; their results are inside their parent exchanges'. Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf\">SEBI annual report 2025-26, chapter 4</a></p>\n",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1027
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies' Jul–Sep 2026 profit rose 15.0% to ₹528 Cr; India had 22.5 crore demat accounts at 31 Mar 2026, and the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>× (<span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>).",
+   "body_html": "<details><summary>How did depositories and registrars do in Jul–Sep 2026?</summary><p>The <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies' revenue rose 25.0% to ₹1,757 Cr and their net profit attributable to shareholders 15.0% to ₹528 Cr. Profit grew at all 4: CDSL by 24.0%, CAMS by 14.4%, NSDL by 10.7% and KFintech by 7.5%.</p></details>\n<details><summary>How many demat accounts does India have, and who holds them?</summary><p>SEBI counted 22.5 crore demat accounts across NSDL and CDSL at 31 Mar 2026, belonging to 12.2 crore unique investors; the team's data puts the total at about 24.4 crore in October 2026, about 19.6 crore at CDSL and 4.77 crore at NSDL. CDSL holds more accounts, about 80%, while NSDL holds more value, ₹3,47,78,796 Cr of listed equity at 31 Mar 2026.</p></details>\n<details><summary>What is the difference between a stock exchange, a broker, a depository and a registrar?</summary><p>The exchange matches buy and sell orders, and its clearing corporation guarantees and settles them; the broker places the investor's order. The depository, CDSL or NSDL, holds the shares in the investor's demat account, of which India had 22.5 crore at 31 Mar 2026. A registrar such as CAMS or KFintech keeps the record of who owns a mutual fund's units or a company's shares; SEBI counted 80 registrars at 31 Mar 2026.</p></details>\n<details><summary>How do CAMS and KFintech earn money?</summary><p>They are paid by fund houses on the mutual fund assets they service, ₹88.89 lakh crore across the industry in November 2026, at a fee rate that falls as assets grow, and they add pension, alternative fund and overseas work. In Jul–Sep 2026 CAMS earned revenue of ₹414.5 Cr and KFintech ₹401.8 Cr.</p></details>\n<details><summary>Which clearing corporations are not listed, and how big are they?</summary><p>All of them. CCIL, owned 67.2% by banks, reported a standalone net profit of ₹841 Cr in FY25; BSE's ICCL reported profit after tax of ₹16,979 lakh in FY26; NSE Clearing, MCX Clearing and National Commodity Clearing sit inside their exchanges, with 1,054, 226 and 107 clearing members in their main segments at 31 Mar 2026.</p></details>\n<details><summary>What do these stocks trade at?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">44.1</span>× across the 4 companies with four quarters of profit, from 36.2× at CAMS to 58.6× at CDSL (prices of 20 Dec 2026). All <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> fell over the year; the median move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−5.8</span>%.</p></details>\n<details><summary>Who owns these companies?</summary><p>Weighted by value across CDSL, CAMS and KFintech, foreign institutions owned 22.1% at 30 Sep 2026 (down 3.12 points in a year) and domestic institutions 24.1% (up 5.29 points). CAMS has no promoter; BSE holds 15% of CDSL.</p></details>\n",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 425
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms, from depository to settlement guarantee fund, explained in plain English.",
+   "body_html": "<dl><dt>Depository</dt><dd>An institution that holds securities in electronic form and moves them between investors' accounts; India has two, NSDL and CDSL.</dd>\n<dt>Demat account</dt><dd>An investor's electronic account at a depository, opened through a depository participant, that holds shares, bonds and fund units.</dd>\n<dt>Depository participant (DP)</dt><dd>A broker or bank registered with a depository to open and service demat accounts for investors.</dd>\n<dt>Registrar and transfer agent (RTA)</dt><dd>A firm that keeps the register of who owns a mutual fund's units or a company's shares and processes purchases, redemptions, transfers and payouts.</dd>\n<dt>Clearing corporation</dt><dd>The body that stands between buyer and seller of every exchange trade, nets what each owes and guarantees settlement.</dd>\n<dt>Settlement guarantee fund (SGF)</dt><dd>A fund a clearing corporation keeps to complete trades if a member defaults; CCIL calls its own a default fund.</dd>\n<dt>KYC registration agency (KRA)</dt><dd>An agency that keeps investors' know-your-customer records so they need not repeat them with every intermediary.</dd>\n<dt>Assets serviced</dt><dd>The mutual fund assets whose investor records a registrar keeps; its main fee base.</dd>\n<dt>Operating margin</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd>\n<dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests; the basis earnings per share is quoted on.</dd>\n<dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd>\n<dt>Rating rationale</dt><dd>A credit rating agency's published reasons for a rating, with the company's reported figures; a source for unlisted companies.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 238
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data read on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span> with results to Jul–Sep 2026; official counts from SEBI's annual report for 2025-26; unlisted players' figures from ICRA's rationale and BSE's annual report.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 4 listed companies FinLit's classification table (NSE Indices, July 2023) places in the Depositories, Clearing Houses and Other Intermediaries sub-industry of the Capital Markets industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26 (FY23 to FY26 for KFintech, FY26 only for NSDL). Medians and rose/fell counts cover the 4 companies worth ₹100 Cr or more, each median over those with the figure.</li>\n<li><b>Revenue</b> is revenue from operations; other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company in this sub-industry is a bank, so no revenue here is interest earned.</li>\n<li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. A company's own release may give another figure (standalone, or before minorities).</li>\n<li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the 4 companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). The screener's own stored P/E is not used.</li>\n<li>Quarter sums cover all <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies, each with five quarters of results. No company here is inside another listed company's results on FinLit's overlap list, so nothing is left out of the sums and no company is listed twice. BSE, which holds 15% of CDSL as an associate, is in the Exchange and Data Platform sub-industry, not this one.</li>\n<li>Growth figures for operating profit (CDSL 28.6%, CAMS 13.6%, KFintech 18.7%), CDSL's account figures and management's words, the business descriptions, the shareholding of CDSL, CAMS and KFintech, mutual fund and inflow figures and the economy figures are from the team's Quick view and Full report of 11 Dec 2026; that pack did not cover NSDL's shareholding.</li>\n<li>Official counts of demat accounts, depository participants, RTAs, KRAs and clearing members, depository holdings and settlement values are from SEBI's annual report for 2025-26 (chapter 4), each with its date; they cover all players, listed and unlisted.</li>\n<li><b>Unlisted players</b>: CCIL's figures are from its published credit rating rationale (ICRA, a SEBI-registered rating agency, 30 Mar 2026); ICCL's from BSE's annual report for 2025-26 (Form AOC-1 and the notes); the other clearing corporations' member counts from SEBI. Each figure has its period, quote and page in FinLit's checked file. They are reported figures, never estimates; none has a share price, so no market value, P/E or return is given, and none is added to the listed-only sums, shares and medians. ICCL's figures are in ₹ lakh, as BSE's report gives them. FinLit could not read NSE Clearing's or CCIL's own financial statements (their hosts did not answer or refused automated reads), found no allowed address for MCX Clearing's or National Commodity Clearing's own accounts, and found no allowed filing with the figures of the unlisted registrars, so those are left out rather than read another way. The parent exchange of each clearing corporation and the depositories' ownership are from SEBI's annual report for 2025-26, its tables of clearing corporations and of the depositories' ownership.</li>\n<li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li>\n<li>For the industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/capital-markets\">Capital Markets industry report</a>.</li>\n<li>FinLit describes; it makes no forecast and no recommendation.</li></ul>\n<h3>Sources</h3><ol class=\"kd-src\">\n<li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf\">SEBI annual report 2025-26, chapter 4 (secondary market)</a>: depository statistics at 31 Mar 2026, intermediaries and clearing members at 31 Mar 2026, settlement in 2025-26, RTA and LODR rules, ownership of the depositories (page read 20 Dec 2026)</li>\n<li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/142018\">ICRA rating rationale on The Clearing Corporation of India</a>, 30 Mar 2026</li>\n<li><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf\">BSE annual report 2025-26</a> (dated 7 May 2026 for the accounts): ICCL's figures, Core SGF and the SECC net-worth rule</li>\n<li><a class=\"kd-lk2\" href=\"https://www.amfiindia.com\">AMFI</a>: mutual fund assets and flows, November 2026 (released 10 Dec 2026)</li>\n<li><a class=\"kd-lk2\" href=\"https://www.cdslindia.com\">CDSL</a> and <a class=\"kd-lk2\" href=\"https://nsdl.co.in\">NSDL</a>: monthly account statistics, October 2026</li>\n<li><a class=\"kd-lk2\" href=\"https://www.mospi.gov.in\">MoSPI</a>: index of industrial production and consumer price index, October 2026</li>\n<li>Company results for Jul–Sep 2026 (CDSL 31 Oct, CAMS and KFin Technologies Oct 2026; CDSL's results call Nov 2026) on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>, Oct–Nov 2026</li>\n<li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026</li></ol>\n<h4>Not covered here, and why</h4><ul><li><b>Exports and imports</b>: market services are not traded abroad as goods</li><li><b>Raw materials and input costs</b>: a services business buys no raw materials; its main cost is people (under energy, labour and logistics)</li><li><b>Capacity and its use</b>: a services business has no plant capacity; its capacity is its people (headcount and utilisation in the KPIs)</li><li><b>Energy, labour and logistics</b>: FinLit's file does not split these companies' costs into staff, technology and other expenses; the expense lines come with the operating figures from filings (task #763).</li><li><b>Unit economics</b>: FinLit holds no revenue per demat account, per transaction or per crore of assets serviced from the companies' filings; the capital markets operating figures from filings (task #763) do not cover depositories and registrars yet.</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow statements for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings (plan A2).</li><li><b>Capital spending</b>: Spending on technology and data centres comes from cash-flow statements in filings, which FinLit's data does not hold yet; it waits for the operating figures from filings (task #763).</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: No central government scheme in FinLit's sources is aimed at depositories, clearing houses or registrars; the SEBI and RBI rules that shape them are under policy.</li><li><b>Taxes and duties</b>: FinLit's file holds no official figure on the GST and other levies on depository, clearing and registry fees; it waits for GST Council, CBIC and Budget data.</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' business responsibility and sustainability reports (SEBI BRSR); their disclosures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; energy, emissions, staff and data-security figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry (task #887) is not built yet, so a per-company table of accounts, assets serviced and market share for five quarters cannot be shown; the account and value figures FinLit holds are in the text.</li><li><b>Regulatory transition per company</b>: FinLit does not yet hold what CAMS, KFintech, CDSL or NSDL have said the SEBI (RTA) Regulations, 2025 and the demat-only rules mean for them; such company statements come with the filings (plan A2), so the rules are given under policy without their effect on each company.</li><li><b>Named mid-size companies</b>: The sub-industry has only <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies, all with full snapshots; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1213
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Revenue up a quarter."
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "This sub-industry is the record-keeping layer of India's securities markets"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the investor"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "By what they do, two are depositories"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "all 22.5 crore demat accounts at 31 Mar 2026 sat with the two listed depositories"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest therefore hold"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "depository services brought in revenue from operations of ₹394.5 Cr at CDSL"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is one of the basic industries NSE groups in the Capital Markets industry"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "6,668 listed companies had signed up for demat at NSDL"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The four listed companies' revenue from operations was ₹1,757 Cr in Jul–Sep 2026"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "A worked example: CDSL, Jul–Sep 2026."
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In Jul–Sep 2026 they earned revenue from operations of ₹1,757 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at 4 of 4 companies year on year"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the combined operating margin was lowest in Apr–Jun 2026 at 34.8%"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "CDSL's results call of November 2026 put its demat accounts at 19.34 crore"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "By revenue in FY26, NSDL was the largest at ₹1,530 Cr"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so their share of the group's revenue rose"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "its FY25 standalone net profit of ₹841 Cr is above any listed company's FY26 figure"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "CDSL's operating margin was 55.7% in Jul–Sep 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "CDSL's operating margin was 66.5% in FY22 and 51.2% in FY26"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "CDSL's margin narrowed by about 15 points from FY22 to FY26"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "require each to keep a minimum net worth of ₹100 crore at all times"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "FinLit's data shows a debt-to-equity ratio of 0.0 for all 4 listed companies"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "investor accounts of 1,801 lakh at CDSL and 444 lakh at NSDL"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "its net profit fell to ₹276 Cr from ₹311 Cr"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "as BSE Clearing Limited in January 2026"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "CCIL's forex segment was 40% of its business volume in Apr–Sep 2025"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "These are technology businesses"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "A master circular for RTAs dated 6 Feb 2026"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "CDSL trades at 58.6 times its last four quarters' earnings"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "All 4 stocks fell over the year to 20 Dec 2026"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions owned 22.1% (down 3.12 points in a year)"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "domestic institutions added most at KFintech"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "other income was ₹36.7 Cr at NSDL"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "In FY23 CDSL's revenue barely moved, from ₹551 Cr to ₹555 Cr"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results, due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "With only 4 listed companies, all worth ₹15,517 Cr or more"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's file does not split these companies' costs into staff, technology and other expenses; the expense lines come with the operating figures from filings (task #763)."
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit holds no revenue per demat account, per transaction or per crore of assets serviced from the companies' filings; the capital markets operating figures from filings (task #763) do not cover depositories and registrars yet."
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings (plan A2)."
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "Spending on technology and data centres comes from cash-flow statements in filings, which FinLit's data does not hold yet; it waits for the operating figures from filings (task #763)."
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "schemes": {
+   "status": "not_applicable",
+   "reason": "No central government scheme in FinLit's sources is aimed at depositories, clearing houses or registrars; the SEBI and RBI rules that shape them are under policy."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure on the GST and other levies on depository, clearing and registry fees; it waits for GST Council, CBIC and Budget data."
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' business responsibility and sustainability reports (SEBI BRSR); their disclosures wait for that data."
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; energy, emissions, staff and data-security figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry (task #887) is not built yet, so a per-company table of accounts, assets serviced and market share for five quarters cannot be shown; the account and value figures FinLit holds are in the text."
+  },
+  "reg_transition": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold what CAMS, KFintech, CDSL or NSDL have said the SEBI (RTA) Regulations, 2025 and the demat-only rules mean for them; such company statements come with the filings (plan A2), so the rules are given under policy without their effect on each company."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 4 listed companies, all with full snapshots; there are no companies beyond the top 15 to name."
+  }
+ }
+}

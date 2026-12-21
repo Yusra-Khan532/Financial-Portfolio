@@ -1,0 +1,562 @@
+{
+ "doc_id": "A-B-services--transport-infrastructure--airport-airport-services",
+ "path": "/learn/sectors/services/transport-infrastructure/airport-airport-services",
+ "title": "Airport & Airport services",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's two listed airport companies and the large unlisted airport owners earn from airlines, passengers and shops: GMR Airports' 99.7% of the value, the Jul–Sep 2026 results, tariffs, traffic and debt.",
+ "as_of": "2026-12-20",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-services--transport-infrastructure--airport-airport-services.json",
+ "type": "full",
+ "questions": [
+  "Why did GMR Airports' revenue rise 11.6% in Jul–Sep 2026 when its passengers grew only 0.6%?",
+  "Who sets airport charges in India, and what did the new tariffs do to Delhi's revenue?",
+  "Which large airport companies are not listed, and how big are they?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Airport companies build and run the places where aircraft, passengers and cargo meet the ground"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the government, which awards the concessions"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the 2 listed companies in FinLit's data of 20 Dec 2026 are one airport operator worth"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "AAI owns and maintains 133 airports in the country"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "So the five largest, which here means both, hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "international traffic grew 23.9%, domestic only 3.3%"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "carried by domestic airlines: 132.96 lakh in October 2026"
+  },
+  "trade": {
+   "status": "not_applicable",
+   "reason": "Airport services are used in India and are not exported or imported as goods; international passengers, the nearest thing to trade, are under end markets."
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "revenue was lowest in Jul–Sep 2025"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "its operating margin fell from 45.7% in FY22 to 25.8% in FY23"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Delhi's airport can handle 100 million passengers a year"
+  },
+  "inputs": {
+   "status": "not_applicable",
+   "reason": "An airport buys no raw materials to turn into a product; its main costs are concession fees, interest, staff and operations, covered under energy, labour and logistics."
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "annual fees of ₹1,727 Cr (largely paid for its concessions)"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its aeronautical revenue rose to ₹3,011 Cr in FY26 from ₹1,153 Cr in FY25"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "GMR Airports' revenue from operations was ₹4,095 Cr"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Hyderabad's yield for 2026–31 is ₹426 per passenger"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "GMR Airports' yearly operating margin was 45.7% in FY22"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements or receivable days for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings."
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "AAI plans ₹9,000-10,000 Cr in FY2026-FY2027"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "had total debt of 5.8 times its operating profit before depreciation"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they earned revenue of ₹4,126 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "GMR Airports' operating margin was 39.4% in Jul–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at 0 of the 2 companies year on year and fell at 1"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "it said it expected traffic growth of 3% to 4% in FY27"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "The peer table shows the 2 listed companies in FinLit's data of 20 Dec 2026 in order of market value"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "the smaller company, Dreamfolks Services (₹303 Cr), is snapshot 2"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "GMR Airports' share of the two companies' revenue rose over the year"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "which raised ₹3,240 Cr in a rights issue in June 2025"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "GMR Airports' promoters held 67.48%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "AAI's operating income of ₹19,473 Cr in FY25"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "AERA issued Delhi's fourth control period order"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "AAI's capital spending plan of ₹9,000-10,000 Cr for FY2026-FY2027 includes reviving non-operational airports under the scheme"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure on the GST and other levies that apply to airport charges and services; it waits for GST Council, CBIC and Budget data."
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Bengaluru's grew 20% in FY26 as international traffic rose 23.9%"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "hedged at ₹66.85 per dollar"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "GMR Airports trades at"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "and the median moved"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions 22.94% (+5.86 points)"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "a hydrant refuelling system and integrated fuel farms"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "GMR Airports is the most exposed listed company"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The transport family's measures are passenger volumes, fleet and yield"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Airport &amp; Airport services is one of the basic industries NSE uses"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "aeronautical revenue was ₹3,011 Cr and non-aeronautical revenue ₹3,607 Cr in FY26"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "AERA approved ₹6,263 Cr of capital spending at Mumbai"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of passengers, yield and capacity for five quarters cannot be shown; the passenger and yield figures FinLit holds are in the text."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Revenue up, traffic flat."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 2 listed companies, both with full snapshots; there are no companies beyond the top 15 to name."
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Two listed airport companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,00,517</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; GMR Airports is <span class=\"lv\" data-lv=\"c:GMRAIRPORT:share_of_value_pct:1\">99.7</span>% of that, and its Jul–Sep 2026 revenue rose 11.6% to ₹4,095 Cr while its passengers grew 0.6%.",
+   "body_html": "<ul><li><b>One company is nearly all the value.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies in the Airport &amp; Airport services sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,00,517</span> Cr together on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a> is worth ₹<span class=\"lv\" data-lv=\"c:GMRAIRPORT:market_cap:0g\">1,00,213</span> Cr, <span class=\"lv\" data-lv=\"c:GMRAIRPORT:share_of_value_pct:1\">99.7</span>% of the total, and <a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Dreamfolks Services</a> ₹<span class=\"lv\" data-lv=\"c:DREAMFOLKS:market_cap:0\">303</span> Cr.</li><li><b>Revenue up, traffic flat.</b> GMR Airports' revenue from operations rose 11.6% to ₹4,095 Cr in Jul–Sep 2026, while the 28.0 million passengers at its airports were only 0.6% more than a year earlier (its results of 28 Oct 2026).</li><li><b>Losses in the quarter at both.</b> On FinLit's figures, net profit attributable to shareholders was a loss of ₹15 Cr at GMR Airports and a loss of ₹11 Cr at Dreamfolks in Jul–Sep 2026; GMR's own release reported a consolidated profit of ₹65 Cr, against ₹35 Cr a year earlier.</li><li><b>Air travel slowed.</b> Domestic airlines carried 132.96 lakh passengers in October 2026, 5.2% fewer than a year earlier (DGCA).</li><li><b>Regulated charges reset.</b> New aeronautical tariffs took effect at Hyderabad on 1 Sep 2026 for 2026–31, with a yield of ₹426 per passenger set by AERA; Delhi's aeronautical revenue rose to ₹3,011 Cr in FY26 from ₹1,153 Cr in FY25 after its own new tariffs.</li><li><b>The largest players have no share price.</b> The Airports Authority of India earned operating income of ₹19,473 Cr in FY25 and owns and maintains 133 airports; Adani Airport Holdings' seven airports handled 94.44 million passengers in FY25.</li><li><b>Shares fell.</b> Both listed stocks fell over the year to <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>: GMR Airports by <span class=\"lv\" data-lv=\"c:GMRAIRPORT:return_1y:2\">6.65</span>% and Dreamfolks by <span class=\"lv\" data-lv=\"c:DREAMFOLKS:return_1y:2\">47.77</span>%; GMR trades at <span class=\"lv\" data-lv=\"c:GMRAIRPORT:pe_ttm:1\">200.3</span> times its last four quarters' earnings.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 271
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Two listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,00,517</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, and GMR Airports is <span class=\"lv\" data-lv=\"c:GMRAIRPORT:share_of_value_pct:1\">99.7</span>% of that; the government's Airports Authority of India owns and maintains 133 airports.",
+   "body_html": "<p>Airport companies build and run the places where aircraft, passengers and cargo meet the ground. They own or lease the runway, the terminal, the aprons where aircraft park and the land around them, and they charge in two ways. Airlines and passengers pay regulated charges for landing, parking and using the terminal; shops, restaurants, duty-free sellers, car parks, cargo handlers, hotels and offices pay rents and revenue shares for the space. The customers are therefore airlines, the passengers they carry, cargo owners and the businesses that want to sell to travellers. Around the airport operators sit service companies that sell to travellers and card issuers rather than run an airport.</p><p>The value chain runs from the government, which awards the concessions through the Ministry of Civil Aviation, to the airport operator that builds and runs the terminal, to the airlines that bring the passengers, and on to the concessionaires (retail, food, duty-free, ground handling and cargo) who pay the operator. The Airports Authority of India (AAI), a government organisation, sits at both ends: it owns and runs most airports itself, provides air traffic management over all Indian airspace, and holds minority stakes in the large private airports of Delhi, Mumbai and Bengaluru. The economic regulator, AERA, sets the aeronautical charges at the major airports for five years at a time.</p><p><b>Where this sub-industry sits.</b> Airport &amp; Airport services is one of the basic industries NSE uses inside the Transport Infrastructure industry, beside ports and roads, and holds 2 of its listed companies in FinLit's data of 20 Dec 2026. The <a class=\"kd-lk2\" href=\"/learn/sectors/services/transport-infrastructure\">Transport Infrastructure industry report</a> covers the industry as a whole; this report goes deeper into airports: their traffic, tariffs, money and debt, and each listed and large unlisted airport company, and does not repeat that report.</p><p><b>Shape.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,00,517</span> Cr together on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, and both are worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a>, which runs the Delhi, Hyderabad and Goa (Mopa) airports, is building the new Bhogapuram airport at Visakhapatnam and holds stakes abroad, is worth ₹<span class=\"lv\" data-lv=\"c:GMRAIRPORT:market_cap:0g\">1,00,213</span> Cr, <span class=\"lv\" data-lv=\"c:GMRAIRPORT:share_of_value_pct:1\">99.7</span>% of the total. <a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Dreamfolks Services</a> is worth ₹<span class=\"lv\" data-lv=\"c:DREAMFOLKS:market_cap:0\">303</span> Cr, <span class=\"lv\" data-lv=\"c:DREAMFOLKS:share_of_value_pct:1\">0.3</span>%. So the five largest, which here means both, hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value. Every median and count in this report is across these <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies, each median over those with the figure, and every sum leaves no company out: neither sits inside the other's results on FinLit's overlap list.</p><p><b>Parts and their weights.</b> NSE places both companies in one basic industry, so there is no official split below this sub-industry: the 2 listed companies in FinLit's data of 20 Dec 2026 are one airport operator worth ₹1,00,213 Cr and one smaller airport-services company worth ₹303 Cr on FinLit's figures. The useful split is by owner, and most of it is unlisted: the government's AAI, the Adani group's airports, the Fairfax-controlled Bengaluru airport and the Kerala government-backed Kochi airport report through rating rationales and annual reports, not share prices (see \"Scale and peers\").</p><p><b>Organised and listed shares.</b> All commercial flying in India uses licensed airports, so the useful line is between listed and unlisted owners. AAI owns and maintains 133 airports in the country, its rating agency said in December 2025. GMR Airports, the only listed operator, handled 29% of India's passengers in Jul–Sep 2026 by its own count, and Delhi alone 20%. Adani Airport Holdings' seven airports handled 94.44 million passengers in FY25; Bengaluru 44.5 million in FY26; Kochi 1,11,95,965 in FY25.</p><p><b>Product split: aeronautical against non-aeronautical.</b> An airport's revenue has two parts. At Delhi, inside GMR Airports' results, aeronautical revenue was ₹3,011 Cr and non-aeronautical revenue ₹3,607 Cr in FY26, against ₹1,153 Cr and ₹3,301 Cr in FY25, after the new tariffs (ICRA). At Mumbai non-aeronautical revenue was ₹2,820 Cr in FY25, and its share of the total has stayed about 60% over four years (CareEdge). The team's notes put non-aero at about half of GMR Airports' income.</p><p><b>Operating environment.</b> The year to December 2026 brought slower air travel, new tariffs and two new airports near the largest cities. Domestic passengers fell 5.2% in October 2026; Navi Mumbai International Airport opened on 25 Dec 2025 with a phase-I capacity of 20 million passengers a year, and Noida International Airport, about 72 km from Delhi's airport, opened in June 2026 with 12 million. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.2</span>%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">2</td><td>20 Dec 2026</td><td>FinLit's classification table, NSE basic industry Airport &amp; Airport services</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,00,517</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">20 Dec 2026</span></td><td>listed companies only; GMR Airports is <span class=\"lv\" data-lv=\"c:GMRAIRPORT:share_of_value_pct:1\">99.7</span>%</td></tr><tr><td>Domestic air passengers</td><td class=\"kd-r\">132.96 lakh</td><td>Oct 2026</td><td>−5.2% on October 2025 (DGCA)</td></tr><tr><td>GMR Airports' passengers</td><td class=\"kd-r\">28.0 million</td><td>Jul–Sep 2026</td><td>+0.6%; 29% of India's passengers</td></tr><tr><td>Hyderabad yield per passenger</td><td class=\"kd-r\">₹426</td><td>2026–31</td><td>set by AERA, in force from 1 Sep 2026</td></tr><tr><td>Airports owned by AAI</td><td class=\"kd-r\">133</td><td>Dec 2025</td><td>the government's airport operator (ICRA)</td></tr><tr><td>Two companies' revenue</td><td class=\"kd-r\">₹4,126 Cr</td><td>Jul–Sep 2026</td><td>+6.5% on Jul–Sep 2025 (FinLit)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 747
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Domestic airlines carried 132.96 lakh passengers in October 2026, 5.2% fewer than a year earlier, and GMR Airports' traffic grew 0.6% in Jul–Sep 2026; Delhi can handle 100 million passengers a year.",
+   "body_html": "<p>Demand for airports is the number of people and the tonnes of cargo that fly. Airlines decide where to put their aircraft, so an airport's traffic follows airline capacity as much as the wish to travel. The official measure is DGCA's monthly count of passengers carried by domestic airlines: 132.96 lakh in October 2026, 5.2% fewer than a year earlier, by the figures it released on 30 Nov 2026. That fall is the backdrop to the quarter's results.</p><p><b>Segments: domestic and international.</b> Passengers split into domestic and international, and the two moved differently. At Bengaluru, passengers grew 6.2% to 44.5 million in FY26: international traffic grew 23.9%, domestic only 3.3%, held back by aircraft availability, its rating agency said. At Mumbai, 55.1 million passengers in FY25 were 4.3% more than in FY24, and 41.3 million in the nine months to December 2025 against 40.90 million a year earlier. At Delhi, passengers fell to 78.7 million in FY26 from 79.3 million in FY25, then grew 6.1% to 26.4 million in Apr–Jul 2026. International travellers spend more per head at the shops, Bengaluru's rating agency noted, so the mix matters as much as the count.</p><p><b>Where the listed company stands.</b> GMR Airports' airports handled 28.0 million passengers in Jul–Sep 2026, against 27.8 million a year earlier, a rise of 0.6%. That was 29% of India's passengers, with Delhi alone 20%. For the full year to March 2027 the company guided traffic growth of 3% to 4%, with Oct–Mar about 10% above Apr–Sep, at its results call in October 2026; that is the company's statement, not FinLit's forecast.</p><p><b>The size of the market.</b> No ministry table in FinLit's file gives India's total airport revenue, so the market's size is read from traffic and from the operators' own accounts. The unlisted owners are large: AAI's operating income was ₹19,473 Cr in FY25, Adani Airport Holdings' consolidated revenue from operations ₹7,727 Cr, Mumbai's operating income ₹4,517 Cr and Bengaluru's ₹3,994.5 Cr; GMR Airports' revenue was ₹14,807 Cr in FY26. These figures overlap (Mumbai is inside Adani Airport Holdings, and the private airports pay AAI a share of revenue), so they are never added together.</p><p><b>Capacity and its use.</b> Capacity is counted in passengers a year. Delhi's airport can handle 100 million passengers a year after its Phase 3A expansion of March 2024, and handled 78.7 million in FY26. Mumbai can handle 55 million and handled 55.1 million in FY25, so it is full; Navi Mumbai, 74% owned by Mumbai's operator, opened with 20 million. Bengaluru's Terminal-2 raised its capacity to 51.5 million from 26.5 million, against 44.5 million passengers in FY26. These are the operators' own figures through their rating agencies, at different dates; FinLit does not work out a utilisation rate from them.</p><p><b>Cargo.</b> Adani Airport Holdings' seven airports handled 1,088,668 tonnes of cargo in FY25, by its annual report. FinLit's file holds no cargo figure for GMR Airports.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Traffic and capacity at the largest airports</caption><thead><tr><th>Airport (operator)</th><th class=\"kd-r\">Passengers</th><th>Period</th><th class=\"kd-r\">Capacity a year</th><th>Source</th></tr></thead><tbody><tr><td>Delhi (DIAL, inside GMR Airports)</td><td class=\"kd-r\">78.7 million</td><td>FY26</td><td class=\"kd-r\">100 million</td><td>ICRA, 18 Sep 2026</td></tr><tr><td>Mumbai (MIAL, Adani group)</td><td class=\"kd-r\">55.1 million</td><td>FY25</td><td class=\"kd-r\">55 million</td><td>CareEdge, 19 Feb 2026</td></tr><tr><td>Bengaluru (BIAL, Fairfax)</td><td class=\"kd-r\">44.5 million</td><td>FY26</td><td class=\"kd-r\">51.5 million</td><td>ICRA, 28 May 2026</td></tr><tr><td>Seven Adani airports, together</td><td class=\"kd-r\">94.44 million</td><td>FY25</td><td class=\"kd-r\">–</td><td>AAHL annual report 2024-25</td></tr><tr><td>Kochi (CIAL)</td><td class=\"kd-r\">1,11,95,965</td><td>FY25</td><td class=\"kd-r\">–</td><td>CIAL annual report 2024-25</td></tr><tr><td>GMR Airports' airports</td><td class=\"kd-r\">28.0 million</td><td>Jul–Sep 2026</td><td class=\"kd-r\">–</td><td>GMR results, 28 Oct 2026</td></tr><tr><td>All domestic airlines</td><td class=\"kd-r\">132.96 lakh</td><td>Oct 2026</td><td class=\"kd-r\">–</td><td>DGCA, 30 Nov 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 485
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GMR Airports turned ₹4,095 Cr of Jul–Sep 2026 revenue into ₹1,476 Cr of operating profit, a 36.0% margin, but a loss attributable to shareholders of ₹15 Cr after interest and depreciation.",
+   "body_html": "<p>An airport is a large fixed asset that earns a fee on every passenger and aircraft that uses it and a rent on every shop that sells to them. Building a terminal or a runway costs thousands of crores up front and is paid for largely with borrowing; once built, the cost of one more passenger is small. So revenue follows traffic and tariffs, most costs stay put, and interest and depreciation take a large share of operating profit.</p><p><b>Aeronautical revenue.</b> Airlines pay landing and parking charges and passengers pay user charges in their tickets. At the major airports AERA sets these for a five-year control period so that the operator earns an allowed return on the money it has invested in aeronautical assets; it expresses the result as a yield per passenger. Hyderabad's yield for 2026–31 is ₹426 per passenger; Mumbai's rose from ₹284 in FY25 to ₹329 in FY26 after its new order. If traffic falls short, the shortfall is trued up in the next period, so traffic risk is spread over time.</p><p><b>Non-aeronautical revenue.</b> Duty-free, retail, food, car parks, advertising, cargo and ground handling, plus land leased for hotels and offices. Operators set these prices themselves, and income grows with passengers and with what each passenger spends. Mumbai's non-aero revenue grew 15.7% to ₹2,820 Cr in FY25; Bengaluru's grew 20% in FY26.</p><p><b>Concession fees.</b> The private airports pay AAI part of their revenue for the concession. Adani Airport Holdings' consolidated accounts show annual fees of ₹1,727 Cr in FY25, against revenue from operations of ₹7,727 Cr. AAI in turn earns those revenue shares and the fees for air navigation it provides at every airport.</p><p><b>A worked example: GMR Airports in Jul–Sep 2026.</b> GMR Airports' revenue from operations was ₹4,095 Cr. Its operating costs left an operating profit (EBITDA) of ₹1,476 Cr, a 36.0% margin, before interest, depreciation and tax. It also earned ₹93 Cr of other income, such as interest on cash, so its total income was ₹4,188 Cr. After interest on its borrowings, depreciation of its terminals, tax and the share of its airports' profit that belongs to minority holders, its net profit attributable to shareholders was a loss of ₹15 Cr. The company's own release reported EBITDA of about ₹1,569 Cr and a consolidated profit of ₹65 Cr; FinLit's data does not say why the two sets of figures differ, and this report uses FinLit's basis throughout.</p><p><b>Unit economics.</b> GMR Airports earned revenue of ₹4,095 Cr on 28.0 million passengers in the quarter; the regulated part of what each passenger brings is set by yields such as Hyderabad's ₹426. Kochi shows the model at a smaller, low-debt airport: total income of ₹1,142.17 Cr in FY25 turned into an operating profit of ₹822.07 Cr and a profit after tax of ₹489.85 Cr on 1,11,95,965 passengers, by its annual report.</p><p><b>Airport services.</b> Dreamfolks Services earns its revenue from services to travellers; FinLit's fact file and the filings read for this report do not describe its business in more detail. Its figures show a much thinner model: revenue of ₹1,292 Cr in FY25 earned an operating profit of ₹89 Cr, a 6.9% margin, and its margin was negative in each of the last four quarters.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit attributable to shareholders</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a></td><td class=\"kd-r\">4,095</td><td class=\"kd-r\">1,476</td><td class=\"kd-r\">36.0%</td><td class=\"kd-r\">93</td><td class=\"kd-r\">4,188</td><td class=\"kd-r\"><span class=\"kd-dn\">−15</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Dreamfolks Services</a></td><td class=\"kd-r\">31</td><td class=\"kd-r\"><span class=\"kd-dn\">−12</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−39.2%</span></td><td class=\"kd-r\">3</td><td class=\"kd-r\">34</td><td class=\"kd-r\"><span class=\"kd-dn\">−11</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Aeronautical and non-aeronautical revenue at two large airports (₹ Cr)</caption><thead><tr><th>Airport</th><th class=\"kd-r\">Aeronautical</th><th class=\"kd-r\">Non-aeronautical</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Delhi (DIAL)</td><td class=\"kd-r\">3,011</td><td class=\"kd-r\">3,607</td><td>FY26</td><td>ICRA, 18 Sep 2026</td></tr><tr><td>Delhi (DIAL)</td><td class=\"kd-r\">1,153</td><td class=\"kd-r\">3,301</td><td>FY25</td><td>ICRA, 18 Sep 2026</td></tr><tr><td>Mumbai (MIAL)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">2,820</td><td>FY25</td><td>CareEdge, 19 Feb 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 537
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies earned revenue of ₹4,126 Cr in Jul–Sep 2026, up 6.5%, and a loss attributable to shareholders of ₹25 Cr; GMR Airports' revenue rose 11.6% while Dreamfolks' fell 84.9%.",
+   "body_html": "<p>Both listed companies have five quarters of results in FinLit's data, so the quarter's sums cover the whole sub-industry. Together they earned revenue of ₹4,126 Cr in Jul–Sep 2026, 6.5% more than in Jul–Sep 2025 and 3.1% more than in Apr–Jun 2026. Their combined operating margin was 35.5%, against 37.6% a year earlier and 35.6% in the quarter before. Their net profit attributable to shareholders was a loss of ₹25 Cr, against a loss of ₹26 Cr a year earlier and a profit of ₹77 Cr in Apr–Jun 2026.</p><p><b>Who grew and who fell.</b> Revenue rose at one company and fell at the other. GMR Airports' revenue rose 11.6% to ₹4,095 Cr; Dreamfolks' fell 84.9% to ₹31 Cr. Profit grew at 0 of the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies year on year and fell at 1; both were in a loss in the quarter. GMR's loss of ₹15 Cr was smaller than its loss of ₹37 Cr a year earlier, but both quarters are losses, so FinLit counts no growth; Dreamfolks went from a profit of ₹11 Cr to a loss of ₹11 Cr, a fall of 193.7%.</p><p><b>What explains the spread.</b> GMR Airports carries the sum: it was ₹4,095 Cr of the ₹4,126 Cr of revenue. Its revenue rose faster than its traffic because charges per passenger and non-aero income rose (the team's notes); its operating profit rose only 2.0%, so its margin narrowed to 36.0% from 39.4%. Dreamfolks' revenue had already fallen from ₹206 Cr in Jul–Sep 2025 to ₹53 Cr in Oct–Dec 2025; FinLit's data and the filings read for this report do not say why, so this report gives no cause.</p><p><b>What management said.</b> GMR Airports' results of 28 Oct 2026 reported revenue of ₹4,095 Cr (+11.6%), EBITDA of about ₹1,569 Cr, flat on a year earlier, a consolidated profit of ₹65 Cr against ₹35 Cr, and 28.0 million passengers (+0.6%). At its results call in October 2026 it said it expected traffic growth of 3% to 4% in FY27, with Oct–Mar traffic about 10% above Apr–Sep. Those are the company's words; FinLit makes no forecast.</p><p><b>Seasonality.</b> The five quarters show a pattern in GMR Airports' figures: revenue was lowest in Jul–Sep 2025, at ₹3,670 Cr, and its operating margin highest in Oct–Dec 2025, at 42.6%. The company's own guidance that Oct–Mar traffic runs about 10% above Apr–Sep says the same about traffic. Five quarters are a short record, so this is history, not a rule.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter in numbers: both listed companies (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit attributable to shareholders</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">3,876</td><td class=\"kd-r\"><span class=\"kd-dn\">−26</span></td><td class=\"kd-r\">37.6%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">4,048</td><td class=\"kd-r\">114</td><td class=\"kd-r\">41.7%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">3,991</td><td class=\"kd-r\">288</td><td class=\"kd-r\">35.7%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">4,003</td><td class=\"kd-r\">77</td><td class=\"kd-r\">35.6%</td></tr><tr><td><b>Jul–Sep 2026</b></td><td class=\"kd-r\"><b>4,126</b></td><td class=\"kd-r\"><span class=\"kd-dn\"><b>−25</b></span></td><td class=\"kd-r\"><b>35.5%</b></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue and profit by company, Jul–Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a></td><td class=\"kd-r\">4,095</td><td class=\"kd-r\"><span class=\"kd-up\">+11.6%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+3.3%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−15</span></td><td class=\"kd-r\">Loss both years</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Dreamfolks Services</a></td><td class=\"kd-r\">31</td><td class=\"kd-r\"><span class=\"kd-dn\">−84.9%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−20.4%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−11</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−193.7%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 407
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GMR Airports is worth ₹<span class=\"lv\" data-lv=\"c:GMRAIRPORT:market_cap:0g\">1,00,213</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:GMRAIRPORT:share_of_value_pct:1\">99.7</span>% of the sub-industry; the unlisted Airports Authority of India earned operating income of ₹19,473 Cr in FY25, more than GMR's ₹14,807 Cr in FY26.",
+   "body_html": "<p>The peer table shows the 2 listed companies in FinLit's data of 20 Dec 2026 in order of market value. <a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a> is worth ₹<span class=\"lv\" data-lv=\"c:GMRAIRPORT:market_cap:0g\">1,00,213</span> Cr and trades at <span class=\"lv\" data-lv=\"c:GMRAIRPORT:pe_ttm:1\">200.3</span> times its last four quarters' earnings: its profit attributable to shareholders over those four quarters was ₹500.3 Cr, small against its value. FinLit holds no ROE, P/B or debt-to-equity figure for it; its return on capital employed (ROCE) is 9.31% and its sales grew 18.91% a year on average over five years. <a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Dreamfolks Services</a> is worth ₹<span class=\"lv\" data-lv=\"c:DREAMFOLKS:market_cap:0\">303</span> Cr, trades at <span class=\"lv\" data-lv=\"c:DREAMFOLKS:pb:2\">1.05</span> times its book value and has no P/E, because it lost ₹45.93 Cr over the last four quarters; its ROE is −15.83% and its sales shrank 5.12% a year over five years.</p><p><b>Share of revenue.</b> GMR Airports' share of the two companies' revenue rose over the year: it was ₹3,670 Cr of ₹3,876 Cr in Jul–Sep 2025 and ₹4,095 Cr of ₹4,126 Cr in Jul–Sep 2026, as its own revenue grew and Dreamfolks' fell. In FY26 GMR earned ₹14,807 Cr and Dreamfolks ₹661 Cr, down from ₹1,292 Cr in FY25.</p><p><b>The unlisted players are larger than most of the listed sub-industry.</b> Most of India's airports are run by owners without a share price. The second table lists the largest with their reported figures, each from its rating rationale or annual report, with its period. AAI's operating income of ₹19,473 Cr in FY25 is larger than GMR Airports' revenue of ₹14,807 Cr in FY26, and its profit after tax was ₹7,233 Cr; part of that income is revenue share paid by the private airports, including GMR's. Adani Airport Holdings, a subsidiary of the listed Adani Enterprises that sits outside this sub-industry, reported consolidated revenue of ₹7,727 Cr and a profit of ₹772 Cr in FY25 (₹804 Cr attributable to its shareholders). Mumbai's airport, inside Adani Airport Holdings, earned operating income of ₹4,517 Cr and lost ₹37 Cr; Bengaluru's earned ₹3,994.5 Cr and a profit of ₹584 Cr; Kochi's total income was ₹1,142.17 Cr and its profit ₹489.85 Cr. Delhi's airport company is shown for scale but is inside GMR Airports' results, so it is never added to them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table: the listed companies (prices of 20 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a></td><td class=\"kd-r\">1,00,213</td><td class=\"kd-r\">99.7%</td><td class=\"kd-r\">200.3×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">9.31%</td><td class=\"kd-r\">28.11%</td><td class=\"kd-r\">18.91%</td><td class=\"kd-r\"><span class=\"kd-dn\">−6.65%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Dreamfolks Services</a></td><td class=\"kd-r\">303</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">1.05×</td><td class=\"kd-r\"><span class=\"kd-dn\">−15.83%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−17.53%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−28.61%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−5.12%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−47.77%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted players: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Revenue or operating income ₹ Cr</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th class=\"kd-r\">Passengers</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Airports Authority of India</td><td>Government of India</td><td class=\"kd-r\">19,473</td><td class=\"kd-r\">7,233</td><td class=\"kd-r\">–</td><td>FY25</td><td>ICRA, 22 Dec 2025</td></tr><tr><td>Adani Airport Holdings (consolidated)</td><td>Adani Enterprises</td><td class=\"kd-r\">7,727</td><td class=\"kd-r\">772</td><td class=\"kd-r\">94.44 million</td><td>FY25</td><td>Annual report 2024-25</td></tr><tr><td>Mumbai International Airport (inside Adani Airport Holdings)</td><td>Adani group 74%, AAI 26%</td><td class=\"kd-r\">4,517</td><td class=\"kd-r\"><span class=\"kd-dn\">−37</span></td><td class=\"kd-r\">55.1 million</td><td>FY25</td><td>CareEdge, 19 Feb 2026</td></tr><tr><td>Bangalore International Airport (consolidated)</td><td>Fairfax 74%, AAI 13%, KSIIDC 13%</td><td class=\"kd-r\">3,994.5</td><td class=\"kd-r\">584</td><td class=\"kd-r\">41.9 million</td><td>FY25</td><td>ICRA, 28 May 2026</td></tr><tr><td>Cochin International Airport (standalone)</td><td>Government of Kerala 33.38%</td><td class=\"kd-r\">1,142.17</td><td class=\"kd-r\">489.85</td><td class=\"kd-r\">1,11,95,965</td><td>FY25</td><td>Annual report 2024-25</td></tr><tr><td>Delhi International Airport (inside GMR Airports)</td><td>GMR Airports 74%, AAI 26%</td><td class=\"kd-r\">7,568</td><td class=\"kd-r\">476.9</td><td class=\"kd-r\">78.7 million</td><td>FY26</td><td>ICRA, 18 Sep 2026</td></tr></tbody></table></div><p><small>Revenue is each source's own line: operating income in the rating rationales, revenue from operations for Adani Airport Holdings, total income for Kochi (its Directors' Report). Unlisted companies have no share price, so no market value, P/E or return; they are left out of every listed-only sum, share and median.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 410
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GMR Airports' operating margin narrowed to 36.0% in Jul–Sep 2026 from 39.4% a year earlier; over five years it ran from 25.8% (FY23) to 45.7% (FY22), with a profit only in FY26.",
+   "body_html": "<p>GMR Airports' operating margin was 39.4% in Jul–Sep 2025, rose to 42.6% in Oct–Dec 2025, and then held between 36.0% and 36.7% for three quarters. Its operating profit was ₹1,447 Cr a year earlier and ₹1,476 Cr in Jul–Sep 2026, so it grew 2.0% while revenue grew 11.6%. Its net profit attributable to shareholders went from a loss of ₹37 Cr in Jul–Sep 2025 to profits of ₹122 Cr, ₹302 Cr and ₹91 Cr, and back to a loss of ₹15 Cr. Dreamfolks' margin went from 5.8% in Jul–Sep 2025 to −26.5%, −41.6%, −53.3% and −39.2%.</p><p><b>Margins over five years.</b> GMR Airports' yearly operating margin was 45.7% in FY22, fell to 25.8% in FY23, and rose to 33.9% in FY24, 36.2% in FY25 and 38.9% in FY26. Its operating profit grew from ₹2,103 Cr to ₹5,757 Cr over those years. Net profit attributable to shareholders was a loss in four of the five years (−₹1,023 Cr in FY22, −₹179 Cr, −₹559 Cr and −₹393 Cr) and a profit of ₹175 Cr in FY26, a net margin of 1.2%. Dreamfolks' operating margin narrowed every year, from 12.8% in FY23 to 8.3%, 6.9% and 0.4% in FY26, while its net profit fell from ₹73 Cr to ₹12 Cr.</p><p><b>Pricing power.</b> Airports do not set their main charges: AERA does, for five years at a time, on the money invested and an allowed return. The record shows what that means. When Delhi's new tariffs took effect from 16 Apr 2025, its aeronautical revenue rose to ₹3,011 Cr in FY26 from ₹1,153 Cr in FY25, and its operating margin to 37.0%, while its passengers fell; Mumbai's yield per passenger rose to ₹329 from ₹284. Non-aero prices are the operators' own, and Mumbai's non-aero revenue per passenger grew in each of FY24 and FY25. Dreamfolks, with no regulated tariff, saw its margin turn negative.</p><p><b>Energy, labour and other costs.</b> FinLit's file does not split the listed companies' costs. Adani Airport Holdings' consolidated accounts for FY25 show the cost structure of a large operator: annual fees of ₹1,727 Cr (largely paid for its concessions), finance costs of ₹2,352 Cr, operating expenses of ₹688 Cr and employee benefits of ₹495 Cr, against revenue from operations of ₹7,727 Cr. Finance costs are the largest of these lines, above the concession fees, and staff costs the smallest.</p><p><b>Entry barriers.</b> A new airport needs a government concession, land near a city and thousands of crores of capital. The concessions run for decades: Mumbai's runs to 2036 and can be extended by another thirty years; Bengaluru's was extended to May 2068. The capital is large: AERA approved ₹6,263 Cr of capital spending at Mumbai for its fourth control period and about ₹4,200 Cr at Delhi, and AAI plans ₹9,000-10,000 Cr over FY2026-FY2027. A second airport can enter a city, as Navi Mumbai (20 million a year, December 2025) and Noida (12 million, June 2026) did, but only under its own government concession.</p><p><b>Raw materials.</b> An airport buys no raw materials to turn into a product; see the method for why this aspect does not apply.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters: operating margin and net profit attributable to shareholders</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">GMR op. margin</th><th class=\"kd-r\">GMR net profit ₹ Cr</th><th class=\"kd-r\">Dreamfolks op. margin</th><th class=\"kd-r\">Dreamfolks net profit ₹ Cr</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">39.4%</td><td class=\"kd-r\"><span class=\"kd-dn\">−37</span></td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\">11</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">42.6%</td><td class=\"kd-r\">122</td><td class=\"kd-r\"><span class=\"kd-dn\">−26.5%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−8</span></td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">36.7%</td><td class=\"kd-r\">302</td><td class=\"kd-r\"><span class=\"kd-dn\">−41.6%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−14</span></td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">36.5%</td><td class=\"kd-r\">91</td><td class=\"kd-r\"><span class=\"kd-dn\">−53.3%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−14</span></td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">36.0%</td><td class=\"kd-r\"><span class=\"kd-dn\">−15</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−39.2%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−11</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>GMR Airports over five years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit attributable to shareholders</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">4,601</td><td class=\"kd-r\">2,103</td><td class=\"kd-r\">45.7%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1,023</span></td></tr><tr><td>FY23</td><td class=\"kd-r\">6,693</td><td class=\"kd-r\">1,724</td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\"><span class=\"kd-dn\">−179</span></td></tr><tr><td>FY24</td><td class=\"kd-r\">8,755</td><td class=\"kd-r\">2,966</td><td class=\"kd-r\">33.9%</td><td class=\"kd-r\"><span class=\"kd-dn\">−559</span></td></tr><tr><td>FY25</td><td class=\"kd-r\">10,414</td><td class=\"kd-r\">3,766</td><td class=\"kd-r\">36.2%</td><td class=\"kd-r\"><span class=\"kd-dn\">−393</span></td></tr><tr><td>FY26</td><td class=\"kd-r\">14,807</td><td class=\"kd-r\">5,757</td><td class=\"kd-r\">38.9%</td><td class=\"kd-r\">175</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 514
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Delhi's airport company owed 5.8 times its operating profit in FY26 and Mumbai's gearing was 14.42 times in FY25, while AAI's debt was 0.2 times; GMR Airports' ROCE is 9.31%.",
+   "body_html": "<p>Airports are built on borrowed money, so the balance sheet is where the risk sits. FinLit holds no debt-to-equity figure for GMR Airports; its return on capital employed is 9.31%, and the team's notes say interest takes a large share of its profit. Dreamfolks carries almost no debt, 0.02 times its equity, but its ROCE is −17.53%. The median debt-to-equity across the companies with the figure, here Dreamfolks alone, is 0.0.</p><p><b>Leverage at the airport companies.</b> The rating rationales show how much the airport companies owe against what they earn. Delhi's airport company, inside GMR Airports, had total debt of 5.8 times its operating profit before depreciation (OPBDIT) in FY26, down from 10.7 times in FY25 as its new tariffs lifted earnings. Bengaluru's was 4.1 times in FY25. Mumbai's overall gearing was 14.42 times in FY25. AAI, by contrast, had debt of 0.2 times its OPBDIT and free cash of more than ₹7,700 Cr at 30 Nov 2025.</p><p><b>Capital spending.</b> FinLit's file holds no cash-flow lines for the listed companies, but the operators' plans are on record. AERA approved about ₹4,200 Cr of capital spending at Delhi for its fourth control period and ₹6,263 Cr at Mumbai; AAI plans ₹9,000-10,000 Cr in FY2026-FY2027 for new airports, expansions and reviving unused ones. Mumbai's operator completed a rights issue of ₹3,240 Cr in June 2025 to fund part of it. Regulated tariffs return that spending over time, which is why capital spending and tariffs move together.</p><p><b>Cash conversion.</b> FinLit's file holds no cash-flow statements or receivable days for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings.</p><p><b>The sub-industry's own measures.</b> The transport family's measures are passenger volumes, fleet and yield; for airports they are passengers (28.0 million at GMR's airports in Jul–Sep 2026), yield per passenger (₹426 at Hyderabad for 2026–31, ₹329 at Mumbai in FY26) and capacity (100 million passengers a year at Delhi). FinLit's KPI registry does not yet hold them for every company and quarter, so the table below gives what the filings and rationales read for this report show.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt, returns and the sub-industry's measures</caption><thead><tr><th>Company</th><th>Debt measure</th><th class=\"kd-r\">Value</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a></td><td>ROCE</td><td class=\"kd-r\">9.31%</td><td>trailing year</td><td>FinLit</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Dreamfolks Services</a></td><td>Debt to equity</td><td class=\"kd-r\">0.02</td><td>trailing year</td><td>FinLit</td></tr><tr><td>Delhi International Airport (in GMR)</td><td>Total debt / OPBDIT</td><td class=\"kd-r\">5.8×</td><td>FY26</td><td>ICRA, 18 Sep 2026</td></tr><tr><td>Bangalore International Airport</td><td>Total debt / OPBDIT</td><td class=\"kd-r\">4.1×</td><td>FY25</td><td>ICRA, 28 May 2026</td></tr><tr><td>Mumbai International Airport</td><td>Overall gearing</td><td class=\"kd-r\">14.42×</td><td>FY25</td><td>CareEdge, 19 Feb 2026</td></tr><tr><td>Airports Authority of India</td><td>Total debt / OPBDIT</td><td class=\"kd-r\">0.2×</td><td>FY25</td><td>ICRA, 22 Dec 2025</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating measures from filings and rationales</caption><thead><tr><th>Company</th><th class=\"kd-r\">Passengers</th><th>Yield per passenger</th><th>Capacity a year</th><th>Period</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a></td><td class=\"kd-r\">28.0 million</td><td>₹426 (Hyderabad, 2026–31)</td><td>100 million (Delhi)</td><td>Jul–Sep 2026</td></tr><tr><td>Mumbai International Airport</td><td class=\"kd-r\">55.1 million</td><td>₹329 (FY26)</td><td>55 million</td><td>FY25</td></tr><tr><td>Bangalore International Airport</td><td class=\"kd-r\">44.5 million</td><td>–</td><td>51.5 million</td><td>FY26</td></tr><tr><td>Kochi (CIAL)</td><td class=\"kd-r\">1,11,95,965</td><td>–</td><td>–</td><td>FY25</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 354
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GMR Airports' revenue rose 11.6% in Jul–Sep 2026 on 0.6% more passengers: tariff resets, non-aero spending and new capacity, more than traffic, have driven the sub-industry's revenue.",
+   "body_html": "<p>Four things drive airport companies: traffic, tariffs, non-aero spending and new capacity. Each has its evidence in the figures and statements on this page; none is a forecast.</p><h3>Traffic and the airlines</h3><p>Passengers are the base of both kinds of income, and they follow airline capacity. Domestic airlines carried 132.96 lakh passengers in October 2026, 5.2% fewer than a year earlier, and GMR Airports' airports grew traffic only 0.6% in Jul–Sep 2026. The rating agencies point to the airlines: Bengaluru's domestic growth of 3.3% in FY26 was held back by aircraft availability under new pilot duty rules and extra maintenance checks after the Air India incident, and Delhi's passengers fell to 78.7 million in FY26 on geopolitical issues and airline disruptions. Traffic then grew 6.1% at Delhi in Apr–Jul 2026, before October's fall.</p><h3>Tariffs and the regulator</h3><p>Every five years AERA resets each major airport's charges. The resets have moved revenue more than traffic. Delhi's aeronautical revenue rose to ₹3,011 Cr in FY26 from ₹1,153 Cr after its order took effect on 16 Apr 2025; Mumbai's yield rose to ₹329 per passenger from ₹284 after its order of 7 May 2025; Hyderabad's new tariffs, with a yield of ₹426, took effect on 1 Sep 2026. On 20 Sep 2026 TDSAT, the appeals tribunal, ruled in Delhi Airport's favour on its appeal against AERA's 2024–29 order, GMR told the exchanges. GMR Airports' revenue grew 11.6% on 0.6% more passengers in Jul–Sep 2026, which the team's notes put down to higher tariffs and non-aero income.</p><h3>Non-aero spending and the world outside</h3><p>Non-aero income grows with what each passenger spends, and international passengers spend most. Mumbai's non-aero revenue grew 15.7% in FY25 and has been about 60% of its revenue for four years; Bengaluru's grew 20% in FY26 as international traffic rose 23.9%. That makes the world outside India matter: Bengaluru's rating agency warned in May 2026 of West Asia disruptions on Gulf routes, and Delhi's named high aviation fuel prices as a risk. On the technology side, Adani Airport Holdings describes a hydrant refuelling system and integrated fuel farms that let new oil marketers supply aircraft, and digital services to passengers before they reach the airport.</p><h3>New airports, deals and the cycle</h3><p>Capacity arrives in large steps. Navi Mumbai opened on 25 Dec 2025 with 20 million passengers a year and is 74% held by Mumbai's operator, which raised ₹3,240 Cr in a rights issue in June 2025; Noida opened in June 2026 with 12 million, about 72 km from Delhi's airport. Groupe ADP holds 28.9% of GMR Airports. The cycle shows in GMR's yearly record: its operating margin fell from 45.7% in FY22 to 25.8% in FY23 and recovered to 38.9% by FY26, and it made a loss attributable to shareholders in every year from FY22 to FY25 before a profit of ₹175 Cr in FY26. New airports cost money before they earn it: the team's notes list start-up losses at new airports among the pressures on GMR's profit.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 498
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "AERA sets airport charges for five years: Delhi's new tariffs took effect on 16 Apr 2025 and Hyderabad's on 1 Sep 2026, and TDSAT ruled for Delhi on its appeal on 20 Sep 2026.",
+   "body_html": "<p>Airports are among the most regulated businesses in India. The Ministry of Civil Aviation awards concessions and sets airport policy; AAI came into being on 1 Apr 1995 under the AAI Act of 1994 and runs most airports and all air traffic management; AERA sets the aeronautical charges at the major airports; TDSAT hears appeals against AERA's orders; and DGCA publishes the monthly traffic figures.</p><p><b>Tariff orders.</b> The orders that matter now are dated. AERA issued Delhi's fourth control period order (Apr 2024 to Mar 2029) on 28 Mar 2025, effective from 16 Apr 2025; Mumbai's on 7 May 2025, implemented from June 2025; and Hyderabad's new tariffs for 2026–31 took effect on 1 Sep 2026 with a yield of ₹426 per passenger. On 20 Sep 2026 TDSAT ruled in Delhi Airport's favour on its appeal against the 2024–29 order. Under Mumbai's state support agreement, its operator may levy the higher of a base airport charge plus 10% or the charge set for its target revenue, a floor on its tariffs, CareEdge noted.</p><p><b>Concessions.</b> Mumbai's operating agreement with AAI was signed on 4 Apr 2006 for thirty years, to 2036 and extendable by thirty more; Bengaluru's concession was extended in 2021 to May 2068; Delhi's is a thirty-year concession that can be extended by another thirty. AAI holds 26% of the Delhi and Mumbai airport companies and 13% of Bengaluru's.</p><p><b>Schemes.</b> The Regional Connectivity Scheme (RCS, also called UDAN) revives unused airports and supports flights to small towns. AAI's capital spending plan of ₹9,000-10,000 Cr for FY2026-FY2027 includes reviving non-operational airports under the scheme, its rating agency said on 22 Dec 2025, and warned that such airports earn little for many years.</p><p><b>Taxes.</b> FinLit's file holds no official figure on the GST or other levies on airport charges; see the method.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>AAI comes into being under the AAI Act, 1994</td><td>1 Apr 1995</td><td>AAI; every airport's air navigation</td></tr><tr><td>Mumbai operating agreement with AAI (thirty years)</td><td>4 Apr 2006</td><td>Mumbai International Airport, Adani group</td></tr><tr><td>Bengaluru concession extended to May 2068</td><td>2021</td><td>Bangalore International Airport</td></tr><tr><td>AERA order for Delhi, fourth control period</td><td>28 Mar 2025 (effective 16 Apr 2025)</td><td>Delhi International Airport, GMR Airports</td></tr><tr><td>AERA order for Mumbai, fourth control period</td><td>7 May 2025 (from June 2025)</td><td>Mumbai International Airport</td></tr><tr><td>AERA tariffs for Hyderabad, 2026–31 (yield ₹426)</td><td>1 Sep 2026</td><td>GMR Airports</td></tr><tr><td>TDSAT ruling on Delhi's appeal against the 2024–29 order</td><td>20 Sep 2026</td><td>GMR Airports</td></tr><tr><td>RCS revival in AAI's capital plan (₹9,000-10,000 Cr)</td><td>22 Dec 2025</td><td>AAI, regional airports</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 301
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GMR Airports trades at <span class=\"lv\" data-lv=\"c:GMRAIRPORT:pe_ttm:1\">200.3</span> times its last four quarters' earnings of ₹500.3 Cr; both listed stocks fell over the year to <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, and the median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.2</span>%.",
+   "body_html": "<p>With only two listed companies, every median here is a median of one or two. GMR Airports trades at <span class=\"lv\" data-lv=\"c:GMRAIRPORT:pe_ttm:1\">200.3</span> times its last four quarters' earnings, and it is the only company here with four quarters of results and a profit, so the median P/E across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">1</span> company worth ₹100 Cr or more with a profit is also <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">200.3</span>×. The multiple is high because that profit, ₹500.3 Cr, is small against the company's value; its profit attributable to shareholders was a loss in four of the last five years. Dreamfolks has no P/E because it lost money over the last four quarters; it trades at <span class=\"lv\" data-lv=\"c:DREAMFOLKS:pb:2\">1.05</span> times its book value, which is also the median P/B of <span class=\"lv\" data-lv=\"a:median_pb:1\">1.1</span>× across the one company with the figure.</p><p><b>Against growth and returns.</b> GMR Airports' sales grew 18.91% a year on average over five years and its revenue 33.9% a year from FY22 to FY26, while its ROCE is 9.31%. The team's notes of 10 Dec 2026 put its EV/EBITDA, which compares the value of the whole business, debt included, with its operating profit, at 22.9×. Neither company paid a dividend: the median dividend yield is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%. This report describes the multiples and their basis; it makes no judgement on them.</p><p><b>Index and breadth.</b> Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell over the year to <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.2</span>%. GMR Airports <span class=\"lv\" data-lv=\"w:c:GMRAIRPORT:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:GMRAIRPORT:return_1y:2\">6.65</span>% and is <span class=\"lv\" data-lv=\"c:GMRAIRPORT:pct_from_high:1\">18.7</span>% below its 52-week high; it moved <span class=\"lv\" data-lv=\"c:GMRAIRPORT:ret_3m:1s\">−5.4</span>% over three months and <span class=\"lv\" data-lv=\"c:GMRAIRPORT:ret_6m:1s\">−15.1</span>% over six. Dreamfolks <span class=\"lv\" data-lv=\"w:c:DREAMFOLKS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:DREAMFOLKS:return_1y:2\">47.77</span>% and is <span class=\"lv\" data-lv=\"c:DREAMFOLKS:pct_from_high:1\">50.8</span>% below its high, with <span class=\"lv\" data-lv=\"c:DREAMFOLKS:ret_3m:1s\">−12.1</span>% over three months and <span class=\"lv\" data-lv=\"c:DREAMFOLKS:ret_6m:1s\">−20.7</span>% over six.</p><p><b>Ownership and flows.</b> At 30 Sep 2026 GMR Airports' promoters held 67.48% (+1.24 points on a year earlier), foreign institutions 22.94% (+5.86 points) and domestic institutions 4.80% (−0.01 points), by FinLit's shareholding data. Foreign institutions added most over the year. Groupe ADP holds 28.9% of GMR Airports, its rating agency noted. FinLit's file holds no shareholding pattern for Dreamfolks.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 20 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">GMR Airports</a></td><td class=\"kd-r\">200.3×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">0.0%</td><td class=\"kd-r\"><span class=\"kd-dn\">−5.44%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−6.65%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−18.69%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Dreamfolks Services</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">1.05×</td><td class=\"kd-r\">0.0%</td><td class=\"kd-r\"><span class=\"kd-dn\">−12.08%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−47.77%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−50.8%</span></td></tr><tr><td><b>Median, 2 companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"><b>200.3×</b></td><td class=\"kd-r\"><b>1.1×</b></td><td class=\"kd-r\"><b>0.0%</b></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><b>−27.2%</b></td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns GMR Airports, 30 Sep 2026</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Change on 30 Sep 2025</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">67.48%</td><td class=\"kd-r\"><span class=\"kd-up\">+1.24 pts</span></td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">22.94%</td><td class=\"kd-r\"><span class=\"kd-up\">+5.86 pts</span></td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">4.80%</td><td class=\"kd-r\"><span class=\"kd-dn\">−0.01 pts</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 347
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Domestic passengers fell 5.2% in October 2026 and Delhi's airport company owed 5.8 times its operating profit in FY26: traffic, tariffs, debt, the rupee and new airports would show first, most at GMR Airports.",
+   "body_html": "<p>Five risks would show first in the figures. Each names who is most exposed per the data on this page.</p><h3>Traffic and airline capacity</h3><p>Domestic passengers fell 5.2% in October 2026. Fewer passengers mean less non-aero income at once; the regulated aero shortfall is trued up only in the next control period. GMR Airports is the most exposed listed company: its airports handle 29% of India's passengers and grew 0.6% in Jul–Sep 2026. Dreamfolks, whose revenue fell 84.9% in the same quarter, is the most exposed to a fall in its own business. The number that would show it: DGCA's monthly traffic.</p><h3>Tariff orders and appeals</h3><p>Aero revenue depends on AERA's five-year orders and the appeals against them. Delhi's aero revenue rose to ₹3,011 Cr in FY26 from ₹1,153 Cr under its new order, and Hyderabad's yield of ₹426 runs from 1 Sep 2026; a smaller allowance at the next reset, or a reversal on appeal, would cut revenue directly. GMR Airports, whose Delhi and Hyderabad airports both run on new orders, is most exposed; TDSAT's ruling of 20 Sep 2026 went in Delhi's favour.</p><h3>Debt and interest rates</h3><p>Airport companies borrow heavily. Delhi's debt was 5.8 times its operating profit before depreciation in FY26, Bengaluru's 4.1 times in FY25 and Mumbai's gearing 14.42 times. Interest takes a large share of GMR's profit (the team's notes), and its profit attributable to shareholders was a loss of ₹15 Cr in Jul–Sep 2026. GMR Airports is the most exposed listed company; Dreamfolks, with debt of 0.02 times equity, is the least.</p><h3>The rupee and foreign debt</h3><p>Several airports borrow in dollars. Delhi had bonds of USD 522.6 million due in October 2026, hedged at ₹66.85 per dollar, and USD 500 million due in June 2029; Mumbai had USD 800 million of debt at 30 Sep 2025, its forex risk hedged by a one-year swap. A weaker rupee raises the rupee cost of unhedged debt. GMR Airports, through Delhi, is the listed company exposed; the rating agencies say the bonds were hedged when they wrote.</p><h3>New airports and competition</h3><p>New airports cost money before they earn it, and they take traffic from old ones. Navi Mumbai (20 million a year) opened in December 2025 next to Mumbai, and Noida (12 million) in June 2026, about 72 km from Delhi; ICRA expects the effect on Delhi to be gradual. GMR Airports, building Bhogapuram and running Goa's Mopa airport, carries start-up losses (the team's notes).</p><p><b>Sustainability disclosures.</b> FinLit does not yet hold the companies' business responsibility and sustainability reports; see the method for this and for the ESG operating measures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 435
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "DGCA's November traffic in late December 2026, the Oct–Dec results by 14 Feb 2027 and the Union Budget on 1 Feb 2027 will show whether October's 5.2% traffic fall continues.",
+   "body_html": "<p>The numbers and dates below will show where the sub-industry is heading. None is a forecast; each is a release FinLit will read when it comes.</p><p><b>Traffic.</b> DGCA's November traffic figures are due in late December 2026: the question is whether the 5.2% fall of October continues. GMR Airports' own monthly traffic and its Oct–Dec results will show whether its guidance of 3% to 4% traffic growth for FY27, with Oct–Mar about 10% above Apr–Sep, is being met.</p><p><b>Results.</b> The Oct–Dec 2026 results are due by 14 Feb 2027. For GMR Airports, the first full quarter of Hyderabad's new tariffs will show in revenue and EBITDA; for Dreamfolks, whether revenue stops falling from ₹31 Cr.</p><p><b>Policy and money.</b> The Union Budget on 1 Feb 2027 sets spending and taxes; AERA's further orders and any appeal after TDSAT's ruling of 20 Sep 2026 set charges. Inflation, 6.09% on the CPI and 12.29% on the WPI in October 2026, moves operating costs and interest rates.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>DGCA monthly air traffic (November 2026)</td><td>passengers drive both aero and non-aero income</td><td>Late Dec 2026</td></tr><tr><td>Oct–Dec 2026 results</td><td>revenue, margins and the first full quarter of Hyderabad's tariffs</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>taxes, spending and airport schemes</td><td>1 Feb 2027</td></tr><tr><td>AERA orders and TDSAT appeals</td><td>regulated charges for five years</td><td>As issued</td></tr><tr><td>CPI and WPI inflation (6.09% and 12.29% in October 2026)</td><td>costs and interest rates</td><td>Monthly</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 163
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GMR Airports, worth ₹1,00,213 Cr (prices of 20 Dec 2026), lost ₹15 Cr attributable to shareholders in Jul–Sep 2026; among unlisted players, AAI earned ₹19,473 Cr of operating income in FY25.",
+   "body_html": "<p>Both listed companies by market value on 20 Dec 2026, in order (prices of 20 Dec 2026), then the largest unlisted players. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025 unless stated; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. Every listed company has a snapshot, so there is no table of the next largest; the smaller company, Dreamfolks Services (₹303 Cr), is snapshot 2. FinLit's file holds no listing dates, so new listings are not marked out. The unlisted players follow, each with its own source; they have no share price, so no market value, P/E or return is given for them. Two of them, Mumbai's and Delhi's airport companies, are inside larger groups' results (Adani Airport Holdings and GMR Airports) and are shown for scale only, never added to their parents. Together the eight snapshots cover the operators of India's busiest airports by the passenger counts on this page.</p><h3>1. GMR Airports</h3><p>Runs the Delhi, Hyderabad and Goa (Mopa) airports, is building Bhogapuram at Visakhapatnam and holds stakes abroad; worth ₹<span class=\"lv\" data-lv=\"c:GMRAIRPORT:market_cap:0g\">1,00,213</span> Cr, <span class=\"lv\" data-lv=\"c:GMRAIRPORT:share_of_value_pct:1\">99.7</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹4,095 Cr (+11.6%), operating profit ₹1,476 Cr (+2.0%) at a 36.0% margin, and net profit attributable to shareholders a loss of ₹15 Cr (the company reported a consolidated profit of ₹65 Cr); traffic was 28.0 million passengers (+0.6%). FY26 revenue was ₹14,807 Cr, with a first yearly profit in five years of ₹175 Cr. Its P/E is <span class=\"lv\" data-lv=\"c:GMRAIRPORT:pe_ttm:1\">200.3</span>×, its ROCE 9.31%; the stock <span class=\"lv\" data-lv=\"w:c:GMRAIRPORT:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:GMRAIRPORT:return_1y:2\">6.65</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/GMRAIRPORT\">Open the GMR Airports company report</a>.</p><h3>2. Dreamfolks Services</h3><p>An airport-services company; FinLit's fact file and the filings read for this report do not describe its business further, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:DREAMFOLKS:market_cap:0\">303</span> Cr, <span class=\"lv\" data-lv=\"c:DREAMFOLKS:share_of_value_pct:1\">0.3</span>% of the sub-industry. Revenue fell 84.9% to ₹31 Cr in Jul–Sep 2026 and 20.4% on the quarter before; it lost ₹12 Cr at the operating level and ₹11 Cr attributable to shareholders, against a profit of ₹11 Cr a year earlier. Its yearly revenue rose from ₹773 Cr in FY23 to ₹1,292 Cr in FY25, then fell to ₹661 Cr in FY26. It trades at <span class=\"lv\" data-lv=\"c:DREAMFOLKS:pb:2\">1.05</span> times book, with an ROE of −15.83% and debt of 0.02 times equity; the stock <span class=\"lv\" data-lv=\"w:c:DREAMFOLKS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:DREAMFOLKS:return_1y:2\">47.77</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/DREAMFOLKS\">Open the Dreamfolks Services company report</a>.</p><h3>3. Airports Authority of India (unlisted)</h3><p>The government organisation that creates, upgrades and manages civil aviation infrastructure on the ground and in the air. It owns and maintains 133 airports and provides air traffic management over all Indian airspace, collecting navigation charges even at the private airports. Its standalone operating income grew to ₹19,473 Cr in FY25 from ₹14,963 Cr, with a 58.8% operating margin helped by one-time income of ₹2,232 Cr from the private airports, and its profit after tax was ₹7,233 Cr. It plans capital spending of ₹9,000-10,000 Cr in FY2026-FY2027. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/139794\">Read the ICRA rating rationale of 22 Dec 2025</a>.</p><h3>4. Adani Airport Holdings (unlisted)</h3><p>The Adani group's airport company, a subsidiary of the listed Adani Enterprises, which sits outside this sub-industry. Through its subsidiaries it runs seven airports: Mumbai, Ahmedabad, Lucknow, Guwahati, Jaipur, Thiruvananthapuram and Mangaluru. They handled 94.44 million passengers in FY25, up from 88.56 million, and 1,088,668 tonnes of cargo. Its consolidated revenue from operations was ₹7,727 Cr in FY25 against ₹6,329 Cr, and it made a profit of ₹772 Cr (₹804 Cr attributable to its shareholders) after a loss of ₹227 Cr the year before; finance costs were ₹2,352 Cr. <a class=\"kd-lk2\" href=\"https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf\">Read its annual report 2024-25 (accounts dated 29 Apr 2025)</a>.</p><h3>5. Mumbai International Airport (unlisted)</h3><p>Runs Chhatrapati Shivaji Maharaj International Airport, India's second-largest, and holds 74% of Navi Mumbai's new airport, which opened on 25 Dec 2025; the Adani group holds 74% of it and AAI 26%, and its results are inside Adani Airport Holdings'. It handled 55.1 million passengers in FY25 (+4.3%), against a capacity of 55 million. Operating income was ₹4,517 Cr and it lost ₹37 Cr after tax, against a loss of ₹608 Cr the year before; non-aero revenue was ₹2,820 Cr, about 60% of the total. Its yield rose to ₹329 per passenger in FY26. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf\">Read the CareEdge rating rationale of 19 Feb 2026</a>.</p><h3>6. Bangalore International Airport (unlisted)</h3><p>Runs Kempegowda International Airport, the largest in South India, built at Devanahalli and open since May 2008; Fairfax companies hold 74%, AAI 13% and the Karnataka government's KSIIDC 13%. Passengers grew 6.2% to 44.5 million in FY26, with international traffic up 23.9%; Terminal-2 raised capacity to 51.5 million a year. Its consolidated operating income was ₹3,994.5 Cr in FY25, its operating margin 68.1% and its profit after tax ₹584 Cr, after a loss of ₹56.8 Cr the year before; its scale of operations reached about ₹4,239 Cr in FY26. Its concession runs to May 2068. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/143328\">Read the ICRA rating rationale of 28 May 2026</a>.</p><h3>7. Cochin International Airport (unlisted)</h3><p>Owns and runs Kochi's airport; the Government of Kerala is its largest shareholder with 33.38%. It handled 1,11,95,965 passengers in FY25, 6.33% more than a year earlier, by its annual report. On its standalone accounts, total income was ₹1,142.17 Cr, operating profit ₹822.07 Cr and profit after tax ₹489.85 Cr, against ₹412.58 Cr in FY24; with interest of a few tens of crores, it keeps far more of its operating profit than the large debt-funded airports. <a class=\"kd-lk2\" href=\"https://cial.aero/ckeditor/upload/CIAL-Annual-Report-2024-25.pdf\">Read its 31st annual report 2024-25 (annual general meeting of 27 Sep 2025)</a>.</p><h3>8. Delhi International Airport (inside GMR Airports)</h3><p>Runs Indira Gandhi International Airport, the busiest in India, under a thirty-year concession; GMR Airports holds 74% and AAI 26%, so its figures are already inside GMR Airports' results and are shown here only for scale. It handled 78.7 million passengers in FY26 against a capacity of 100 million. Its operating income was ₹7,568 Cr and its profit after tax ₹476.9 Cr, after a loss of ₹976.2 Cr in FY25, as aero revenue rose to ₹3,011 Cr under its new tariffs. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/145648\">Read the ICRA rating rationale of 18 Sep 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1014
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report: GMR Airports' revenue rose 11.6% in Jul–Sep 2026 and domestic passengers fell 5.2% in October 2026.",
+   "body_html": "<details><summary>How did GMR Airports do in Jul–Sep 2026?</summary><p>Revenue rose 11.6% to ₹4,095 Cr and operating profit 2.0% to ₹1,476 Cr, a 36.0% margin, on 28.0 million passengers (+0.6%). Net profit attributable to shareholders was a loss of ₹15 Cr on FinLit's figures; the company reported a consolidated profit of ₹65 Cr against ₹35 Cr, and FinLit's data does not say why the two differ.</p></details><details><summary>Who sets airport charges, and what changed recently?</summary><p>AERA, for five years at a time, so that the operator earns an allowed return on its investment. Delhi's new tariffs took effect on 16 Apr 2025 and its aero revenue rose to ₹3,011 Cr in FY26 from ₹1,153 Cr; Hyderabad's took effect on 1 Sep 2026 with a yield of ₹426 per passenger.</p></details><details><summary>How busy are India's airports right now?</summary><p>Domestic airlines carried 132.96 lakh passengers in October 2026, 5.2% fewer than a year earlier (DGCA). Delhi handled 78.7 million passengers in FY26, Mumbai 55.1 million in FY25 and Bengaluru 44.5 million in FY26.</p></details><details><summary>Which large airport companies are not listed?</summary><p>The Airports Authority of India (operating income ₹19,473 Cr in FY25), Adani Airport Holdings (revenue ₹7,727 Cr, seven airports), Bangalore International Airport (₹3,994.5 Cr) and Cochin International Airport (₹1,142.17 Cr total income). Their figures come from rating rationales and annual reports; they have no share price.</p></details><details><summary>How are the listed airport stocks valued, and how have they done?</summary><p>GMR Airports trades at <span class=\"lv\" data-lv=\"c:GMRAIRPORT:pe_ttm:1\">200.3</span> times its last four quarters' earnings and Dreamfolks at <span class=\"lv\" data-lv=\"c:DREAMFOLKS:pb:2\">1.05</span> times book. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.2</span>%.</p></details><details><summary>How much debt do airport companies carry?</summary><p>A lot, because terminals are built with borrowing. Delhi's airport company owed 5.8 times its operating profit before depreciation in FY26 and Mumbai's gearing was 14.42 times in FY25, while AAI's debt was 0.2 times its operating profit.</p></details><details><summary>Who owns GMR Airports?</summary><p>At 30 Sep 2026 promoters held 67.48%, foreign institutions 22.94% (+5.86 points in a year) and domestic institutions 4.80%; Groupe ADP holds 28.9%, its rating agency noted.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 343
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms, from aeronautical revenue and yield per passenger to true-up and concession, explained in plain English.",
+   "body_html": "<dl><dt>Aeronautical revenue (aero)</dt><dd>Charges paid by airlines and passengers for landing, parking and using the terminal; AERA sets them at the major airports.</dd><dt>Non-aeronautical revenue (non-aero)</dt><dd>Money from shops, duty-free, food, car parks, advertising, cargo, ground handling and land; operators set these prices themselves.</dd><dt>AERA</dt><dd>The Airports Economic Regulatory Authority, which sets aeronautical charges at the major airports for five-year control periods.</dd><dt>Control period</dt><dd>The five-year span an AERA tariff order covers; Delhi's fourth runs from Apr 2024 to Mar 2029.</dd><dt>Yield per passenger (YPP)</dt><dd>The aeronautical revenue AERA allows an airport per passenger, the single number its tariff order comes down to.</dd><dt>True-up</dt><dd>The correction in the next control period for revenue an airport earned above or below what its order allowed.</dd><dt>Concession</dt><dd>A contract that lets a company build and run an airport for a fixed term in return for fees or a revenue share to the owner.</dd><dt>TDSAT</dt><dd>The tribunal that hears appeals against AERA's orders.</dd><dt>Passengers per annum (mppa)</dt><dd>Million passengers a year, the unit of an airport's capacity.</dd><dt>OPBDIT</dt><dd>Operating profit before depreciation, interest and tax, as rating agencies calculate it; close to EBITDA.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after the share belonging to minority holders of subsidiaries; the profit earnings per share is quoted on.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 237
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span> with results to Jul–Sep 2026; traffic from DGCA; unlisted airports from ICRA and CareEdge rating rationales and their own annual reports.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 2 listed companies in FinLit's data of 20 Dec 2026 FinLit's classification table (NSE Indices, July 2023) places in the Airport &amp; Airport services sub-industry of the Transport Infrastructure industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the 2 companies worth ₹100 Cr or more, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. A company's own release may give another figure: GMR Airports' results of 28 Oct 2026 reported a consolidated profit of ₹65 Cr for Jul–Sep 2026, where FinLit's figure attributable to shareholders is a loss of ₹15 Cr; FinLit's data does not say why they differ.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the 1 company worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). A dash means FinLit holds no figure or the company lost money over the four quarters.</li><li>Quarter sums cover both listed companies, which have five quarters of results in FinLit's data. Neither company is inside the other's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for both companies).</li><li>GMR Airports' traffic, its share of India's passengers, its EBITDA and profit as reported, its guidance, the Hyderabad yield, the TDSAT ruling, DGCA's October traffic and the CPI, WPI and IIP figures are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named; they cite DGCA's release of 30 Nov 2026, AERA's Hyderabad order and GMR's results of 28 Oct 2026.</li><li><b>Unlisted players</b>: figures from their published credit rating rationales (ICRA and CareEdge, SEBI-registered rating agencies) and their own annual reports, each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; they have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share and median. Delhi International Airport is inside GMR Airports' results and Mumbai International Airport inside Adani Airport Holdings'; neither is ever added to its parent. Revenue lines differ by source (operating income, revenue from operations, total income) and are named where used.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the Transport Infrastructure industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/services/transport-infrastructure\">Transport Infrastructure industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/139794\">ICRA rating rationale on the Airports Authority of India</a>, 22 Dec 2025</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/143328\">ICRA rating rationale on Bangalore International Airport</a>, 28 May 2026</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/145648\">ICRA rating rationale on Delhi International Airport</a>, 18 Sep 2026</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf\">CareEdge rating rationale on Mumbai International Airport</a>, 19 Feb 2026</li><li><a class=\"kd-lk2\" href=\"https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf\">Adani Airport Holdings, Integrated Annual Report 2024-25</a>, accounts dated 29 Apr 2025</li><li><a class=\"kd-lk2\" href=\"https://cial.aero/ckeditor/upload/CIAL-Annual-Report-2024-25.pdf\">Cochin International Airport, 31st Annual Report 2024-25</a>, annual general meeting of 27 Sep 2025</li><li>GMR Airports' results for Jul–Sep 2026 (28 Oct 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename\">DGCA</a>: domestic air traffic, October 2026 (released 30 Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://aera.gov.in\">AERA</a>: Hyderabad tariff order for 2026–31, in force from 1 Sep 2026; TDSAT ruling of 20 Sep 2026 as GMR told the exchanges</li><li>MoSPI (CPI, IIP) and the Office of the Economic Adviser (WPI), October 2026, through the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Exports and imports</b>: Airport services are used in India and are not exported or imported as goods; international passengers, the nearest thing to trade, are under end markets.</li><li><b>Raw materials and input costs</b>: An airport buys no raw materials to turn into a product; its main costs are concession fees, interest, staff and operations, covered under energy, labour and logistics.</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow statements or receivable days for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Taxes and duties</b>: FinLit's file holds no official figure on the GST and other levies that apply to airport charges and services; it waits for GST Council, CBIC and Budget data.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of passengers, yield and capacity for five quarters cannot be shown; the passenger and yield figures FinLit holds are in the text.</li><li><b>Named mid-size companies</b>: The sub-industry has only <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, both with full snapshots; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 997
+  }
+ ]
+}

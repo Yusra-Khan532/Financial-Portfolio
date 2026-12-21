@@ -246,6 +246,12 @@ GONE: List[Dict[str, str]] = [
             "reads, so the amalgamation itself is not quoted here.",
      "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): "
                "https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"},
+    {"symbol": "IEL", "into": "IBULLSLTD",
+     "why": "Indiabulls Enterprises has not traded since 27 Oct 2025, its last close in FinLit's prices (no stored results); the exchange's notice "
+            "of its amalgamation (record date 28 Oct 2025) sits on the exchange archive, which refuses automated reads, so the amalgamation "
+            "itself is not quoted here.",
+     "source": "FinLit's own price store: /api/stocks/IEL, dataQuality.priceAsOf 2025-10-27 (read 20 Dec 2026): "
+               "https://finlitventures.com/api/stocks/IEL; found by A3 batch 8 (task #865)"},
 ]
 
 
