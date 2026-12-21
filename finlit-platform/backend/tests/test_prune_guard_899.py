@@ -57,3 +57,13 @@ async def test_prune_keeps_each_guarded_company_by_its_reason_and_still_drops_a_
             await conn.execute("DELETE FROM scores WHERE symbol LIKE 'ZZPG%'")
             await conn.execute("DELETE FROM company_classification WHERE symbol LIKE 'ZZPG%'")
             await conn.execute("DELETE FROM companies WHERE symbol LIKE 'ZZPG%'")
+
+
+def test_prunes_keep_is_its_own_setting_2500_by_default_and_never_below_the_ingest_set():
+    """The server had INGEST_LIMIT=500, so prune kept 500 and 484 of the top 2,500 had no stored report."""
+    from finlit.worker import PRUNE_KEEP_DEFAULT, prune_keep
+    assert PRUNE_KEEP_DEFAULT == 2500
+    assert prune_keep({"INGEST_LIMIT": "500"}) == 2500                     # the live server: the ingest set stays 500, prune keeps 2,500
+    assert prune_keep({"PRUNE_KEEP": "3000", "INGEST_LIMIT": "500"}) == 3000
+    assert prune_keep({"PRUNE_KEEP": "300", "INGEST_LIMIT": "500"}) == 500   # never below the nightly ingest's set
+    assert prune_keep({}) == 2500 and prune_keep({"PRUNE_KEEP": "x"}) == 2500

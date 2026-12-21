@@ -366,6 +366,22 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
             m["value"] = cap
 
 
+PRUNE_KEEP_DEFAULT = 2500
+
+
+def prune_keep(env) -> int:
+    """How many top-ranked companies prune always keeps (for #899, 21 Dec 2026). It was INGEST_LIMIT (500 on the server): every company beyond the
+    500 that nobody opened lately lost its stored report, 484 of the top 2,500 had none, and the nightly ingest and the on-demand lane rebuilt them
+    only for prune to drop them again. Prune's own setting PRUNE_KEEP, else PRUNE_KEEP_DEFAULT, never below INGEST_LIMIT (the nightly ingest's set,
+    which stays as it is). Pure: tested."""
+    def num(name: str) -> int:
+        try:
+            return int(env.get(name) or 0)
+        except (TypeError, ValueError):
+            return 0
+    return max(num("PRUNE_KEEP") or PRUNE_KEEP_DEFAULT, num("INGEST_LIMIT"))
+
+
 async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[List[Tuple[str, str]]] = None, dhan_client=None,
                          budget_s: Optional[float] = None) -> int:
     """Patch the live quote into each summary without re-fetching fundamentals.
@@ -1169,7 +1185,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sa.add_argument("--max-minutes", type=float, default=90.0, help="stop starting new batches after this long")
     p_sa.add_argument("--parallel", type=int, default=2)
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
-    p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: INGEST_LIMIT, else 500)")
+    p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: PRUNE_KEEP, else 2500, never below INGEST_LIMIT)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
@@ -2902,7 +2918,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             elif args.cmd == "prune":
                 from .jobs.reasons import PARTIAL_EXIT
                 from .mf import record_run as prune_record
-                keep = args.keep or int(os.getenv("INGEST_LIMIT") or 0) or 500
+                keep = args.keep or prune_keep(os.environ)
                 try:
                     res = await store.prune(keep)
                 except Exception as exc:
