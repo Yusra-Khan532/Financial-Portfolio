@@ -121,15 +121,19 @@ def joined_section(stored: Optional[dict], hist: dict, emas: dict, label: str, g
 
 def _fill_warmup(section: dict, old: dict, grain: str) -> dict:
     """An average the candles cannot give yet (fewer candles than its window before that day) takes the stored value of the same day (daily)
-    or the same ISO week (weekly); one the candles give always wins."""
+    or the same ISO week (weekly); one the candles give always wins. Never on or after a one-day break in the closes (task #812 follow-up): the
+    line restarts there (indicators.ema_segments) and a stored value would carry the average across the break again."""
     series = section["series"]
     key_of = (lambda t: t) if grain == "daily" else _week
+    cs = series.get("c") or []
+    cut = max([i for i in range(1, len(cs)) if cs[i - 1] and cs[i] and not (0.5 < cs[i] / cs[i - 1] < 2.0)], default=None)
+    stop = series["t"][cut] if cut is not None else None
     for name in EMA_NAMES:
         vals = series.get(name) or []
         if not vals or all(v is not None for v in vals) or name not in old:
             continue
         stored = {key_of(t): v for t, v in zip(old["t"], old[name]) if v is not None}
-        series[name] = [v if v is not None else stored.get(key_of(t)) for t, v in zip(series["t"], vals)]
+        series[name] = [v if v is not None or (stop and t >= stop) else stored.get(key_of(t)) for t, v in zip(series["t"], vals)]
     return section
 
 
@@ -138,7 +142,7 @@ def build(stored: Dict[str, dict], rows: Dict[str, Any], meta: dict) -> Dict[str
     Raises AdjustmentGap when the stored chart and the candles cannot be joined."""
     hist = history_from(rows)
     source = rows.get("exch")
-    technical = indicators.technical_snapshot(hist["c"])
+    technical = indicators.technical_snapshot(hist["c"], hist["t"])
     emas = ema_lines(hist)
     out: Dict[str, Optional[dict]] = {}
     for label in DAILY_RANGES:
@@ -199,7 +203,7 @@ async def daily_3y(store, symbol: str, statement: str, weekly: Tuple[bytes, str]
         stored = jsonx.loads(weekly[0])
         wt = (stored.get("series") or {}).get("t") or []
         if daily_3y_covers(hist["t"], wt[0] if wt else None):
-            section = chart_section(hist, ema_lines(hist), "3Y", "daily", stored.get("meta") or {}, indicators.technical_snapshot(hist["c"]), rows[-1]["exch"])
+            section = chart_section(hist, ema_lines(hist), "3Y", "daily", stored.get("meta") or {}, indicators.technical_snapshot(hist["c"], hist["t"]), rows[-1]["exch"])
             body = jsonx.dumps(section)
     try:
         await store.redis.set(key, body if body is not None else DAILY_3Y_NONE, ex=DAILY_3Y_TTL)
@@ -238,7 +242,7 @@ async def from_candles(store, symbol: str, statement: str, label: str, daily: bo
                              "l": [r["low"] for r in rows], "c": [r["close"] for r in rows], "v": [r["volume"] for r in rows]})
         grain = "daily" if daily and label == "3Y" else PRICE_RANGES[label][1]
         meta = {"symbol": symbol.upper(), "statement": statement, "fromCandles": True}
-        section = chart_section(hist, ema_lines(hist), label, grain, meta, indicators.technical_snapshot(hist["c"]), rows[-1]["exch"])
+        section = chart_section(hist, ema_lines(hist), label, grain, meta, indicators.technical_snapshot(hist["c"], hist["t"]), rows[-1]["exch"])
         if label == "3Y" and grain == "weekly":
             wt = section["series"]["t"]
             section["dailyAvailable"] = daily_3y_covers(hist["t"], wt[0] if wt else None)

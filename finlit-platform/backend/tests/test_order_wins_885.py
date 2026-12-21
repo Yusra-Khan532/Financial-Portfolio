@@ -161,7 +161,8 @@ def test_the_job_tool_and_family_are_registered():
     fam = next(f for f in C.FAMILIES if f.key == "orders")
     assert fam.tables == ("order_win",) and fam.tools == ("get_order_wins",) and fam.jobs == ("order-wins",)
     names = [d["name"] for d in T.definitions()]
-    assert names[names.index("search_company_filings") + 1] == "get_order_wins" and T.DOING["get_order_wins"]
+    # with the company tools: after the filing history and the unlisted-company tool (task #806), which came in first
+    assert names.index("search_company_filings") + 2 == names.index("get_unlisted_company") + 1 == names.index("get_order_wins") and T.DOING["get_order_wins"]
     assert T.label("get_order_wins", {"symbol": "bel"}) == "Reading the order wins (BEL)"
     from finlit.ask.pages import page_links
     assert page_links([("get_order_wins", {"symbol": "BEL"})]) == [{"to": "/stocks/BEL", "label": "BEL company report"}, {"to": "/news", "label": "News & filings"}]

@@ -1,0 +1,30 @@
+{
+ "doc_id": "A-B-information-technology--it-hardware--computers-hardware-equipments",
+ "checked_on": "2026-12-21",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "gst_monitors_new",
+   "label": "GST on monitors and projectors not incorporating television reception apparatus (heading 8528), from 22 Sep 2025 (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "( 28% to 18%)"
+  },
+  {
+   "measure": "gst_monitors_old",
+   "label": "GST on monitors and projectors before 22 Sep 2025 (GST Council, 56th meeting) (read 22 Dec 2026 00:02 IST)",
+   "period": "22 Sep 2025",
+   "value": 28,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "( 28% to 18%)"
+  }
+ ]
+}

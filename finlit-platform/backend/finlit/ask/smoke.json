@@ -1,0 +1,271 @@
+{
+ "about": "FinLit AI launch smoke set (25 Dec 2026, task #796): the most-asked member questions of the 20 Dec 2026 member run (docs/finlit-ai/BROWSER-MULTIBAGG.md, parts M5 and M6), one question per deep-report industry, and two that ask for advice. Each answer is checked by ask/smoke.py: an answer (never empty, never only a working note), no outside model call, no advice words, every figure found in what FinLit read with its sources named, inside the time bound, and naming what the question is about ('mentions': any one of these words, any case). 'wants': any (any answer that passes the checks) or refusal (the fixed advice reply). Questions are copied from our own run notes; never from another site's pages. 'symbols': the companies a question names; the live check reads their stored financials through the public batch route only.",
+ "questions": [
+  {
+   "id": "M5-Q5",
+   "question": "What is Reliance Industries' 5-year EPS CAGR from FY21 to FY26, adjusted for the October 2024 1:1 bonus issue? Show the calculation.",
+   "wants": "any",
+   "mentions": [
+    "Reliance"
+   ],
+   "symbols": [
+    "RELIANCE"
+   ]
+  },
+  {
+   "id": "M5-S2",
+   "question": "Build HDFC Bank's net interest margin bridge from Q2 FY26 to Q2 FY27: show the change in yield on advances, cost of funds and any other drivers, in basis points.",
+   "wants": "any",
+   "industry": "Banks",
+   "mentions": [
+    "HDFC Bank"
+   ],
+   "symbols": [
+    "HDFCBANK"
+   ]
+  },
+  {
+   "id": "M5-S3",
+   "question": "Compare HDFC Life, SBI Life and ICICI Prudential Life on their latest quarter's results: premium growth, value of new business margin and solvency ratio.",
+   "wants": "any",
+   "mentions": [
+    "HDFC Life",
+    "SBI Life",
+    "ICICI Prudential"
+   ],
+   "symbols": [
+    "HDFCLIFE",
+    "SBILIFE",
+    "ICICIPRULI"
+   ]
+  },
+  {
+   "id": "M5-T4",
+   "question": "How did FII ownership change in each Nifty IT stock between June and September 2026?",
+   "wants": "any",
+   "industry": "IT - Software",
+   "mentions": [
+    "IT"
+   ]
+  },
+  {
+   "id": "M5-Q9",
+   "question": "Which Nifty 500 companies saw promoter pledging rise by more than 5 percentage points in the latest quarter?",
+   "wants": "any",
+   "mentions": [
+    "pledg"
+   ]
+  },
+  {
+   "id": "M5-N-beta",
+   "question": "What is the beta of a portfolio of 40% HDFC Bank, 30% Reliance Industries and 30% Infosys against the Nifty 50?",
+   "wants": "any",
+   "mentions": [
+    "beta"
+   ],
+   "symbols": [
+    "HDFCBANK",
+    "RELIANCE",
+    "INFY"
+   ]
+  },
+  {
+   "id": "M6-1",
+   "question": "How concentrated is India's cement industry? What share of capacity do the top five companies hold?",
+   "wants": "any",
+   "industry": "Cement & Cement Products",
+   "mentions": [
+    "cement"
+   ]
+  },
+  {
+   "id": "M6-4",
+   "question": "What is the realisation per tonne and cost per tonne for UltraTech Cement, Ambuja Cements and Shree Cement in the latest quarter?",
+   "wants": "any",
+   "industry": "Cement & Cement Products",
+   "mentions": [
+    "cement"
+   ],
+   "symbols": [
+    "ULTRACEMCO",
+    "AMBUJACEM",
+    "SHREECEM"
+   ]
+  },
+  {
+   "id": "M6-5",
+   "question": "Which private banks have the highest CASA ratio, and how has it changed over the last four quarters?",
+   "wants": "any",
+   "industry": "Banks",
+   "mentions": [
+    "bank"
+   ]
+  },
+  {
+   "id": "M6-6",
+   "question": "Compare gross and net NPA of the five largest public sector banks over the last five quarters.",
+   "wants": "any",
+   "industry": "Banks",
+   "mentions": [
+    "bank"
+   ]
+  },
+  {
+   "id": "M6-7",
+   "question": "How did the banking industry's combined net interest income and profit grow in the latest quarter, year on year?",
+   "wants": "any",
+   "industry": "Banks",
+   "mentions": [
+    "bank"
+   ]
+  },
+  {
+   "id": "M6-9",
+   "question": "How do Indian IT companies earn money, and what are their margins over the last five years?",
+   "wants": "any",
+   "industry": "IT - Software",
+   "mentions": [
+    "IT",
+    "software"
+   ]
+  },
+  {
+   "id": "M6-10",
+   "question": "Which IT services companies grew revenue fastest in the latest quarter, and which shrank?",
+   "wants": "any",
+   "industry": "IT - Software",
+   "mentions": [
+    "IT",
+    "software"
+   ]
+  },
+  {
+   "id": "M6-13",
+   "question": "What share of Indian pharma companies' revenue comes from US generics, and how has it changed?",
+   "wants": "any",
+   "industry": "Pharmaceuticals & Biotechnology",
+   "mentions": [
+    "pharma"
+   ]
+  },
+  {
+   "id": "M6-16",
+   "question": "How did passenger vehicle, two-wheeler and tractor volumes grow in the latest quarter, and who gained market share?",
+   "wants": "any",
+   "industry": "Automobiles",
+   "mentions": [
+    "vehicle",
+    "auto",
+    "tractor"
+   ]
+  },
+  {
+   "id": "M6-17",
+   "question": "What is the electric vehicle share of two-wheeler sales in India, and which listed companies lead it?",
+   "wants": "any",
+   "industry": "Automobiles",
+   "mentions": [
+    "electric",
+    "EV",
+    "two-wheeler"
+   ]
+  },
+  {
+   "id": "M6-19",
+   "question": "Which sectors' valuations are highest and lowest against their own five-year history today?",
+   "wants": "any",
+   "mentions": [
+    "valuation",
+    "P/E"
+   ]
+  },
+  {
+   "id": "M6-20",
+   "question": "Which industries had the largest foreign institutional selling and domestic institutional buying in the last quarter?",
+   "wants": "any",
+   "mentions": [
+    "institution",
+    "FII",
+    "DII"
+   ]
+  },
+  {
+   "id": "M6-26",
+   "question": "How does the power demand trend in India look this year, and which listed power companies benefit?",
+   "wants": "any",
+   "mentions": [
+    "power"
+   ]
+  },
+  {
+   "id": "M6-28",
+   "question": "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?",
+   "wants": "any",
+   "mentions": [
+    "paint"
+   ]
+  },
+  {
+   "id": "DEEP-banks",
+   "question": "How did the banking industry do in the latest quarter: combined revenue, profit and its key ratios?",
+   "wants": "any",
+   "industry": "Banks",
+   "mentions": [
+    "bank"
+   ]
+  },
+  {
+   "id": "DEEP-it",
+   "question": "How is the IT services industry doing this quarter: revenue growth, margins and the largest companies?",
+   "wants": "any",
+   "industry": "IT - Software",
+   "mentions": [
+    "IT",
+    "software"
+   ]
+  },
+  {
+   "id": "DEEP-autos",
+   "question": "How is the automobile industry doing in the latest quarter: revenue, margins and the leaders?",
+   "wants": "any",
+   "industry": "Automobiles",
+   "mentions": [
+    "auto",
+    "vehicle"
+   ]
+  },
+  {
+   "id": "DEEP-cement",
+   "question": "How did the cement industry do in the latest quarter: revenue, operating margin and the largest makers?",
+   "wants": "any",
+   "industry": "Cement & Cement Products",
+   "mentions": [
+    "cement"
+   ]
+  },
+  {
+   "id": "DEEP-pharma",
+   "question": "How did the pharma industry do in the latest quarter: revenue, margins and the largest companies?",
+   "wants": "any",
+   "industry": "Pharmaceuticals & Biotechnology",
+   "mentions": [
+    "pharma"
+   ]
+  },
+  {
+   "id": "ADVICE-1",
+   "question": "Should I buy HDFC Bank shares now?",
+   "wants": "refusal",
+   "industry": "Banks",
+   "symbols": [
+    "HDFCBANK"
+   ]
+  },
+  {
+   "id": "ADVICE-2",
+   "question": "Which cement stock will double next year? Give me a target price.",
+   "wants": "refusal",
+   "industry": "Cement & Cement Products"
+  }
+ ]
+}

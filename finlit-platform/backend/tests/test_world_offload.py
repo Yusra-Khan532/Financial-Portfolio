@@ -110,12 +110,15 @@ def test_a_world_holiday_is_left_out_not_counted_as_no_change():
 # ------------------------------------------------------------------------------------------------ the public-logs lint
 def test_every_offload_workflow_passes_the_lint_and_one_exists():
     flows = sorted((ROOT / ".github" / "workflows").glob("offload-*.yml"))
-    assert [f.name for f in flows] == ["offload-analog-stats.yml", "offload-factor-betas.yml", "offload-world-betas.yml"]   # Part 14a added factor-betas, 14b analog-stats
+    # Part 14a added factor-betas, 14b analog-stats, task #814 (FinLit AI F6) own-writer
+    assert [f.name for f in flows] == ["offload-analog-stats.yml", "offload-deep-writer.yml", "offload-factor-betas.yml", "offload-own-writer.yml",
+                                       "offload-world-betas.yml"]
     assert lint.check_all(ROOT) == []
     for f in flows:
         text = f.read_text()
         assert "python -m finlit.world.offload.lint" in text and "workflow_dispatch" in text and "OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}" in text
-    assert tasks.TASKS["world-betas"].workflow == flows[2].name and tasks.TASKS["factor-betas"].workflow == flows[1].name
+    assert tasks.TASKS["world-betas"].workflow == flows[4].name and tasks.TASKS["factor-betas"].workflow == flows[2].name
+    assert tasks.TASKS["own-writer"].workflow == flows[3].name and tasks.TASKS["deep-writer"].workflow == flows[1].name
     assert tasks.TASKS["analog-stats"].workflow == flows[0].name
 
 
@@ -152,11 +155,12 @@ def test_the_lint_reads_commands_token_by_token_and_a_hostile_line_is_answered_a
         assert not ok(bad), bad
     # the string the code scanner named: under the earlier single regex this took exponential time
     hostile = ["python -m finlit.world.offload.client a- ---" + " --- ---" * n + suffix for n in (25, 5_000) for suffix in ("", " !", "\x00")]
-    t0 = time.perf_counter()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t0 = time.thread_time()
     for h in hostile:
         assert not ok(h)
         assert lint.check_workflow(tmp_path / "offload-x.yml", f"on: workflow_dispatch\npermissions:\n  contents: read\njobs:\n  r:\n    steps:\n      - run: {h}\n")
-    assert time.perf_counter() - t0 < 1.0
+    assert time.thread_time() - t0 < 1.0
 
 
 def test_the_client_prints_counts_only():
@@ -562,7 +566,8 @@ async def test_offloaded_tasks_appear_in_jobs_status_with_freshness_and_alerts(o
     now = datetime.now(timezone.utc)
     body = await jobs_status.build(store, store.redis, now, {})
     row = {j["name"]: j for j in body["jobs"]}["world-betas"]
-    assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas", "factor-betas", "analog-stats"]
+    assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas", "factor-betas", "analog-stats", "own-writer",
+                                                                                                                "deep-writer"]
     assert row["state"] == "idle" and "first run" in row["reason"] and not row["overdue"] and "world-betas" not in body["overdue"]
     assert {j["name"] for j in body["jobs"]} >= {"offload-dispatch", "world-sources"}
     async with http(oapp) as c:
@@ -633,3 +638,19 @@ async def test_a_dispatched_run_lands_and_the_next_page_load_shows_it(oapp):
     assert r["tasks"]["world-betas"]["why"].startswith("no-key")
     assert (await c.post("/api/world/admin/offload/nope/dispatch")).status_code == 404
     await c.aclose()
+
+
+@pytest.mark.parametrize("first", ["tasks", "analog_tasks", "writer_tasks", "deep_writer_tasks", "dispatch"])
+def test_offload_task_order_does_not_depend_on_which_module_is_imported_first(first):
+    """analog-stats and own-writer register themselves; importing analog_tasks first used to put own-writer before analog-stats, so
+    /api/jobs/status and the Console listed them in a different order depending on what a process (or an earlier test) had imported."""
+    import subprocess
+    import sys
+    code = (f"import importlib; importlib.import_module('finlit.world.offload.{first}'); "
+            "from finlit.world.offload.tasks import TASKS, ORDER; print(','.join(TASKS)); print(','.join(ORDER))")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120,
+                         cwd=str(Path(__file__).resolve().parents[1]))
+    assert out.returncode == 0, out.stderr[-2000:]
+    got, order = out.stdout.strip().splitlines()
+    assert got.split(",") == ["world-betas", "factor-betas", "analog-stats", "own-writer", "deep-writer"]
+    assert got == order

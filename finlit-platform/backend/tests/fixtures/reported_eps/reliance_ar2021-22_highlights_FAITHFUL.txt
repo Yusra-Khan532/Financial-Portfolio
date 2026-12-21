@@ -1,0 +1,13 @@
+FAITHFUL FIXTURE (task #896), NOT A COPY OF THE PAGE: laid out as the 10-Year Financial Highlights (Consolidated) page of Reliance Industries'
+Integrated Annual Report 2021-22 (https://www.ril.com/ar2021-22/10-year-financial-highlights.html). The EPS figures (FY2021-22 92.0, FY2020-21 76.4,
+FY2019-20 63.1) are the page's as cited in task #896; the profit and share capital rows are FinLit's reconstruction for the check, to be compared
+with the page; only three of the ten years are laid out. ril.com refused FinLit's polite request on 21 Dec 2026, so the page was not fetched.
+Reliance Industries Limited
+10-Year Financial Highlights (Consolidated)
+(₹ in crore, except per share data)
+Particulars 2021-22 2020-21 2019-20
+Revenue from Operations 7,92,756 5,39,238 6,59,205
+Net Profit (attributable to owners) 60,705 49,128 39,354
+Equity Share Capital 6,765 6,445 6,339
+Earnings per share (₹) 92.0 76.4 63.1
+Equity shares of face value of ₹ 10 each.

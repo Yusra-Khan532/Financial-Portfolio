@@ -645,6 +645,11 @@ async def write_one(store, provider, pacer, fetcher, c: dict, report: dict, toda
     result = parse_json(text or "")
     outcome = evaluate(row, result, parts, read, pages, name, symbol, td, points_only)
     outcome["parts"] = list(parts)
+    from ..ai import pairs     # task #782 (plan F1): the first reply kept as a training pair, with the checks' verdict (the repair pass is not)
+    ok = result is not None and not outcome["problems"] and not outcome["checks"]["failed"]
+    pairs.keep("company-brief", getattr(provider, "model", ""), prompt, text or "", "passed" if ok else "failed",
+               {"citations": outcome["checks"].get("citations"), "failed": len(outcome["checks"]["failed"]), "problems": len(outcome["problems"])},
+               {"symbol": symbol, "parts": list(parts), "docs": [d.get("key") for d in read], "promptVersion": C.PROMPT_VERSION, "asOf": td})
     if result is not None and outcome["checks"]["failed"]:
         # one repair pass: tell the writer exactly which citations were wrong
         bad = "; ".join(f"{f['path']}: {f['doc']} page {f['page']} lacks {f['missing']}" + (f" (found on page {f['found_on']})" if f["found_on"] else "") for f in outcome["checks"]["failed"][:12])

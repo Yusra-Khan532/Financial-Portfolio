@@ -20,7 +20,9 @@ Pure functions, no model and no reading: a few milliseconds and well under 1 MB 
 from __future__ import annotations
 
 import bisect
+import hashlib
 import json
+from urllib.parse import quote
 import logging
 import math
 import re
@@ -34,7 +36,10 @@ FLAG = "ask_figure_check_hold"
 COUNT_KEY = "ask:figcheck:{day}"
 MAX_ITEMS = 40                 # figures listed under an answer (all are counted)
 MAX_SOURCE_CHARS = 2_000_000   # the reads looked at, at most (an answer reads far less)
-_flag = {"on": False, "at": 0.0}
+_flag = {"on": False, "at": 0.0, "read": False}
+# Said at the end of an answer when the switch is on (or cannot be read) and the check itself could not run: the member is told the figures
+# were not checked, never shown them as if they had been (fail closed, before launch).
+NOT_CHECKED = "FinLit could not check this answer's figures against the data it read this time."
 
 MONTHS = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
 # a number as written: Indian or Western grouping, or plain; with its unit around it
@@ -45,6 +50,11 @@ FIGURE = re.compile(
     r"(?P<post>\s?(?:%|per\s?cent\b|percent\b|x\b|times\b|bps\b|basis points\b|lakh crore\b|lakh cr\b|l\s?cr\b|crore\b|cr\b|lakh\b|lac\b|"
     r"bn\b|billion\b|mn\b|million\b|tn\b|trillion\b|k\b))?", re.I)
 SOURCE_NUM = re.compile(r"(?<![\w.])-?(?:" + _NUM + r")(?:[eE][-+]?\d+)?")
+# a date or a clock time in a read ("2026-12-21", "2026-12-21T16:37:51.204+00:00", "15:59:02+05:30", "09:15"): never a figure's source. A read
+# stamps the time it was made, so without this an answer's "37.5%" was "found" in a stamp whose seconds read 37.5 (test_ask_figcheck_762 failed
+# about once in a few hundred runs, in whichever CI shard the clock fell that way). Each part is a fixed run of digits, so the text is read once.
+SOURCE_TIME = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?(?:Z|[+-]\d{2}:?\d{2})?(?!\d)"
+                         r"|(?<![\d.:])\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?(?![\d:])")
 YEAR = re.compile(r"(19|20)\d\d")
 DATE_AFTER = re.compile(r"^\s?(?:" + MONTHS + r")\b", re.I)
 DATE_BEFORE = re.compile(r"\b(?:" + MONTHS + r")\.?\s?$", re.I)   # a month, never "Margin" or "Market"
@@ -156,10 +166,54 @@ def scale_key(unit: str, money: bool) -> str:
     return key or ("money" if money else "")
 
 
+DOC_READS = ("search_documents", "read_company_document", "search_company_filings")
+
+
+def doc_pages(res: Any) -> List[Dict[str, Any]]:
+    """Task #840 (plan D7): the filing pages inside a document read's result, each {link, page, document, filed, text}, so a figure is traced to
+    its page and not only to the read. Any dict with a page number and its text counts; its link, document and date come from it or from the
+    nearest dict above it that has them. Pure: tested."""
+    try:
+        data = json.loads(res) if isinstance(res, str) else res
+    except (TypeError, ValueError):
+        return []
+    out: List[Dict[str, Any]] = []
+
+    def walk(x: Any, ctx: Dict[str, Any]) -> None:
+        if isinstance(x, dict):
+            here = {**ctx, **{k: x[k] for k in ("link", "document", "filed") if isinstance(x.get(k), str)}}
+            if isinstance(x.get("page"), int) and isinstance(x.get("text"), str) and here.get("link"):
+                out.append({"link": here["link"], "page": x["page"], "document": here.get("document") or "",
+                            "filed": here.get("filed") or "", "text": x["text"]})
+                return
+            for v in x.values():
+                walk(v, here)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, ctx)
+    walk(data, {})
+    return out
+
+
+def filing_id(link: str) -> str:
+    """The short id of a kept filing (the first 16 hex of its link's md5), as GET /api/filings/page and the /filing page read it. Pure: tested."""
+    return hashlib.md5((link or "").encode("utf-8")).hexdigest()[:16]  # nosec B324 - an id, not a secret
+
+
 class Sources:
-    """The numbers an answer read, with the read each came from, sorted once per scale for quick look-ups."""
+    """The numbers an answer read, with the read each came from, sorted once per scale for quick look-ups. A filing read is split into one read per
+    page (task #840, plan D7), so a figure found in it carries its document, date and page."""
 
     def __init__(self, reads: Sequence[Tuple[str, Dict[str, Any], Any]]):
+        expanded: List[Tuple[str, Dict[str, Any], Any]] = []
+        for name, args, res in reads:
+            pages = doc_pages(res) if name in DOC_READS else []
+            if pages:
+                expanded += [(name, {**(args or {}), "_link": p["link"], "_page": p["page"], "_doc": p["document"], "_filed": p["filed"]}, p["text"])
+                             for p in pages]
+            else:
+                expanded.append((name, args, res))
+        reads = expanded
         self.reads: List[Tuple[str, Dict[str, Any]]] = []
         vals: List[Tuple[float, int]] = []
         seen = 0
@@ -170,7 +224,7 @@ class Sources:
             txt = txt[: MAX_SOURCE_CHARS - seen]
             seen += len(txt)
             self.reads.append((name, args or {}))
-            for m in SOURCE_NUM.finditer(txt):
+            for m in SOURCE_NUM.finditer(SOURCE_TIME.sub(" ", txt)):
                 try:
                     v = abs(float(m.group(0).replace(",", "")))
                 except ValueError:
@@ -224,10 +278,16 @@ def check(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]], link_of=N
             found += 1
             name, args = src.reads[who]
             page = None
-            try:
-                page = link_of(name, args) if link_of else None
-            except Exception:
-                page = None
+            if args.get("_link"):            # task #840 (D7): the filing page itself, the figure to highlight in the address
+                from ..report_format import date_in
+                day = date_in(str(args.get("_filed") or "")[:10]) if args.get("_filed") else ""
+                label = ", ".join(x for x in (str(args.get("_doc") or "Filing"), day) if x) + f", p.{args['_page']}"
+                page = {"label": label[:80], "to": f"/filing/{filing_id(args['_link'])}/{int(args['_page'])}?f={quote(f['text'][:40], safe='')}"[:199]}
+            else:
+                try:
+                    page = link_of(name, args) if link_of else None
+                except Exception:
+                    page = None
             it["source"] = page or {"label": source_label(name, args)}
         elif not f["lead"] and not f["table"]:
             missing_lines.append(f["line"])
@@ -276,20 +336,26 @@ def summary_line(result: Dict[str, Any]) -> str:
 
 
 async def hold_on(pool) -> bool:
-    """The switch, read at most once a minute; off when it cannot be read."""
+    """The switch, read at most once a minute. Fails closed: when it cannot be read (a loaded server, a database error) the last value read is
+    kept, and if it was never read it counts as on, so a failed read never lets unchecked points through; it is tried again within 5 seconds."""
     if time.monotonic() - _flag["at"] < 60:
         return bool(_flag["on"])
     try:
         async with pool.acquire() as conn:
             _flag["on"] = bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FLAG))
+        _flag["read"] = True
+        _flag["at"] = time.monotonic()
     except Exception:
-        _flag["on"] = False
-    _flag["at"] = time.monotonic()
+        log.warning("ask: the figure check switch could not be read; %s", "the last value is kept" if _flag["read"] else "it counts as on")
+        if not _flag["read"]:
+            _flag["on"] = True
+        _flag["at"] = time.monotonic() - 55
     return bool(_flag["on"])
 
 
 def reset() -> None:
     _flag["at"] = 0.0
+    _flag["read"] = False
 
 
 async def count(redis, result: Dict[str, Any], cut_points: int, tz) -> None:

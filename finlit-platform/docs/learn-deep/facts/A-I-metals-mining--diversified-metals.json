@@ -1,0 +1,1130 @@
+{
+ "doc_id": "A-I-metals-mining--diversified-metals",
+ "industry": "Diversified Metals",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T14:44:34+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Diversified Metals",
+  "column": "industry",
+  "value": "Diversified Metals",
+  "industry": null,
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-metals-mining--diversified-metals",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "cmrg",
+    "name": "CMR Green Technologies Ltd",
+    "cin": null,
+    "basic_industry": "Diversified Metals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A privately held metal recycler that makes aluminium and zinc die-casting alloys and supplies molten aluminium to car makers, and also segregates and sells stainless steel, brass, copper and zinc scrap, from 12 plants including four in joint ventures with Toyota Tsusho Corporation and Nikkei MC Aluminium.",
+    "aliases": [
+     "CMR Green Technologies",
+     "CMR group",
+     "Century Metal Recycling"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "cmrg",
+    "measure": "revenue",
+    "label": "Revenue (group, combined)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 5869,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "Revenue Rs crore 5869 5010"
+   },
+   {
+    "company": "cmrg",
+    "measure": "revenue",
+    "label": "Revenue (group, combined)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 5010,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "Revenue Rs crore 5869 5010"
+   },
+   {
+    "company": "cmrg",
+    "measure": "net_profit",
+    "label": "Profit after tax (group, combined)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 105,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 105 357"
+   },
+   {
+    "company": "cmrg",
+    "measure": "net_profit",
+    "label": "Profit after tax (group, combined)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 357,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 105 357"
+   },
+   {
+    "company": "cmrg",
+    "measure": "revenue",
+    "label": "Revenue, about (group, as the rationale words it)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 5960,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "Revenue remained flattish at around Rs 5,960 crore in fiscal 2024, despite a 6-7% increase in volumes"
+   },
+   {
+    "company": "cmrg",
+    "measure": "capacity",
+    "label": "Alloy capacity, tonnes a year (over)",
+    "period": "as of 7 Aug 2024",
+    "period_end": "2024-08-07",
+    "value": 450000,
+    "unit": "tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "With capacity of over 450,000 tonne per annum (expected to increase to ~500,000 tonne per annum by end of fiscal 2025) spread across 12 plants"
+   },
+   {
+    "company": "cmrg",
+    "measure": "plants",
+    "label": "Manufacturing plants",
+    "period": "as of 7 Aug 2024",
+    "period_end": "2024-08-07",
+    "value": 12,
+    "unit": "plants",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "The group is operating through 12 manufacturing plants, including four plants under two JVs"
+   },
+   {
+    "company": "cmrg",
+    "measure": "aluminium_share_of_revenue",
+    "label": "Aluminium's share of revenue, upper end (%)",
+    "period": "as of 7 Aug 2024",
+    "period_end": "2024-08-07",
+    "value": 85,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "Though the share of aluminium in total revenue is close to 80-85%, product diversity is improving with steel, copper and other materials accounting fo r about 15-20% now"
+   },
+   {
+    "company": "cmrg",
+    "measure": "operating_margin",
+    "label": "Operating (EBITDA) margin, about (group, as the rationale words it)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3.5,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+    "page": null,
+    "quote": "Operating (Ebitda; earnings before interest tax depreciation and amortisation) margin reduced to around 3.5% in fiscal 2024"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 5,
+  "total_value_cr": 103998,
+  "total_value_text": "1,03,998",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 20.2,
+  "median_pb": 7.1,
+  "median_roe": 13.0,
+  "median_roce": 27.5,
+  "median_operating_margin": 6.8,
+  "median_sales_cagr": 32.2,
+  "median_profit_cagr": 20.4,
+  "median_return_1y": -11.8,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.5,
+  "median_pe_ttm": 16.7,
+  "with_pe_ttm": 4,
+  "rose_1y": 2,
+  "fell_1y": 2,
+  "with_return_1y": 4,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 5,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    42622.1,
+    26924.1,
+    28649.2,
+    27864.4,
+    30401.5
+   ],
+   "net_profit": [
+    1931.1,
+    5872.9,
+    6801.5,
+    5578.4,
+    3760.8
+   ],
+   "revenue_text": [
+    "42,622",
+    "26,924",
+    "28,649",
+    "27,864",
+    "30,402"
+   ],
+   "net_profit_text": [
+    "1,931",
+    "5,873",
+    "6,802",
+    "5,578",
+    "3,761"
+   ],
+   "revenue_yoy_pct": -28.7,
+   "revenue_qoq_pct": 9.1,
+   "net_profit_yoy_pct": 94.7,
+   "net_profit_qoq_pct": -32.6,
+   "op_margin_pct": [
+    27.2,
+    26.5,
+    27.0,
+    31.1,
+    33.2
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "VEDL",
+   "isin": "INE205A01025",
+   "name": "Vedanta Ltd",
+   "market_cap": 90114.89,
+   "pe": 9.32,
+   "pb": 7.06,
+   "roe": 9.62,
+   "roce": 51.73,
+   "dividend_yield": 6.94,
+   "debt_to_equity": 2.37,
+   "sales_cagr": -2.02,
+   "profit_cagr": 8.43,
+   "operating_margin": 29.37,
+   "return_1y": 6.46,
+   "ret_3m": -13.77,
+   "ret_6m": -24.59,
+   "pct_from_high": 36.11,
+   "sector": "Diversified Metals",
+   "market_cap_text": "90,115",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Diversified Metals",
+   "nse_industry": "Diversified Metals",
+   "basic_industry": "Diversified Metals",
+   "ttm_net_profit": 9670.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.32,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 86.7
+  },
+  {
+   "symbol": "JAINREC",
+   "isin": "INE0YD401026",
+   "name": "Jain Resource Recycling Ltd",
+   "market_cap": 9614.09,
+   "pe": 27.15,
+   "pb": 5.58,
+   "roe": 20.57,
+   "roce": 32.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.63,
+   "sales_cagr": 45.35,
+   "profit_cagr": 55.83,
+   "operating_margin": 4.81,
+   "return_1y": -30.08,
+   "ret_3m": 1.43,
+   "ret_6m": -24.5,
+   "pct_from_high": 53.09,
+   "sector": "Metals & Mining",
+   "market_cap_text": "9,614",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Diversified Metals",
+   "nse_industry": "Diversified Metals",
+   "basic_industry": "Diversified Metals",
+   "ttm_net_profit": 354.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.14,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.2
+  },
+  {
+   "symbol": "POCL",
+   "isin": "INE063E01061",
+   "name": "Pondy Oxides & Chemicals Ltd",
+   "market_cap": 2601.47,
+   "pe": 20.25,
+   "pb": 3.26,
+   "roe": 16.08,
+   "roce": 22.64,
+   "dividend_yield": 2.05,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 26.08,
+   "profit_cagr": 20.37,
+   "operating_margin": 5.42,
+   "return_1y": -33.59,
+   "ret_3m": -27.47,
+   "ret_6m": -35.55,
+   "pct_from_high": 47.32,
+   "sector": "Diversified Metals",
+   "market_cap_text": "2,601",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Diversified Metals",
+   "nse_industry": "Diversified Metals",
+   "basic_industry": "Diversified Metals",
+   "ttm_net_profit": 128.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.26,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "ARDEE",
+   "isin": "INE0XNF01022",
+   "name": "Ardee Industries Ltd",
+   "market_cap": 1188.31,
+   "pe": 13.1,
+   "pb": 8.06,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 41.58,
+   "profit_cagr": 114.59,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -23.21,
+   "ret_6m": null,
+   "pct_from_high": 48.78,
+   "sector": "Metals & Mining",
+   "market_cap_text": "1,188",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Diversified Metals",
+   "nse_industry": "Diversified Metals",
+   "basic_industry": "Diversified Metals",
+   "ttm_net_profit": 90.73,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.1,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "INNOMET",
+   "isin": "INE0S1D01010",
+   "name": "Innomet Advanced Materials Ltd",
+   "market_cap": 479.5,
+   "pe": 305.41,
+   "pb": 11.18,
+   "roe": 9.84,
+   "roce": 14.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 32.2,
+   "profit_cagr": -21.29,
+   "operating_margin": 8.18,
+   "return_1y": 258.54,
+   "ret_3m": 27.38,
+   "ret_6m": 204.81,
+   "pct_from_high": 16.27,
+   "sector": "Metals & Mining",
+   "market_cap_text": "480",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Diversified Metals",
+   "nse_industry": "Diversified Metals",
+   "basic_industry": "Diversified Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "VEDL",
+   "name": "Vedanta Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    39868.0,
+    23369.0,
+    24609.0,
+    24205.0,
+    26356.0
+   ],
+   "operating_profit": [
+    11397.0,
+    6866.0,
+    7559.0,
+    8501.0,
+    9915.0
+   ],
+   "net_profit": [
+    1798.0,
+    5710.0,
+    6698.0,
+    5473.0,
+    3650.0
+   ],
+   "other_income": [
+    596.0,
+    492.0,
+    418.0,
+    542.0,
+    510.0
+   ],
+   "total_income": [
+    40464.0,
+    23861.0,
+    25027.0,
+    24747.0,
+    26866.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -33.9,
+   "revenue_qoq_pct": 8.9,
+   "net_profit_yoy_pct": 103.0,
+   "op_margin_pct": [
+    28.6,
+    29.4,
+    30.7,
+    35.1,
+    37.6
+   ],
+   "revenue_text": [
+    "39,868",
+    "23,369",
+    "24,609",
+    "24,205",
+    "26,356"
+   ],
+   "net_profit_text": [
+    "1,798",
+    "5,710",
+    "6,698",
+    "5,473",
+    "3,650"
+   ],
+   "other_income_text": [
+    "596",
+    "492",
+    "418",
+    "542",
+    "510"
+   ],
+   "total_income_text": [
+    "40,464",
+    "23,861",
+    "25,027",
+    "24,747",
+    "26,866"
+   ],
+   "total_income_yoy_pct": -33.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    132732,
+    147308,
+    143727,
+    152968,
+    78437
+   ],
+   "net_profit_yearly": [
+    18802,
+    10574,
+    4239,
+    14988,
+    17391
+   ],
+   "operating_profit_yearly": [
+    44824,
+    34422,
+    35198,
+    42343,
+    23184
+   ],
+   "op_margin_yearly_pct": [
+    33.8,
+    23.4,
+    24.5,
+    27.7,
+    29.6
+   ],
+   "revenue_cagr_4y_pct": -12.3,
+   "ttm_net_profit": 9670.0,
+   "pe_ttm": 9.32
+  },
+  {
+   "symbol": "JAINREC",
+   "name": "Jain Resource Recycling Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2113.7,
+    2775.2,
+    3105.0,
+    2724.5,
+    3337.0
+   ],
+   "operating_profit": [
+    160.0,
+    198.9,
+    110.0,
+    109.5,
+    138.8
+   ],
+   "net_profit": [
+    99.2,
+    127.6,
+    66.0,
+    69.5,
+    91.1
+   ],
+   "other_income": [
+    6.1,
+    5.4,
+    9.7,
+    9.1,
+    12.9
+   ],
+   "total_income": [
+    2119.8,
+    2780.6,
+    3114.7,
+    2733.6,
+    3349.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 57.9,
+   "revenue_qoq_pct": 22.5,
+   "net_profit_yoy_pct": -8.2,
+   "op_margin_pct": [
+    7.6,
+    7.2,
+    3.5,
+    4.0,
+    4.2
+   ],
+   "revenue_text": [
+    "2,114",
+    "2,775",
+    "3,105",
+    "2,724",
+    "3,337"
+   ],
+   "net_profit_text": [
+    "99",
+    "128",
+    "66",
+    "69",
+    "91"
+   ],
+   "other_income_text": [
+    "6",
+    "5",
+    "10",
+    "9",
+    "13"
+   ],
+   "total_income_text": [
+    "2,120",
+    "2,781",
+    "3,115",
+    "2,734",
+    "3,350"
+   ],
+   "total_income_yoy_pct": 58.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3108,
+    4485,
+    6465,
+    9543
+   ],
+   "net_profit_yearly": [
+    92,
+    164,
+    223,
+    347
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    559
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    5.9
+   ],
+   "ttm_net_profit": 354.2,
+   "pe_ttm": 27.14
+  },
+  {
+   "symbol": "POCL",
+   "name": "Pondy Oxides & Chemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    640.4,
+    779.9,
+    935.2,
+    934.9,
+    708.5
+   ],
+   "operating_profit": [
+    53.6,
+    56.9,
+    59.2,
+    55.8,
+    31.9
+   ],
+   "net_profit": [
+    33.9,
+    35.3,
+    37.5,
+    35.9,
+    19.7
+   ],
+   "other_income": [
+    1.1,
+    1.1,
+    2.0,
+    0.4,
+    1.3
+   ],
+   "total_income": [
+    641.5,
+    781.0,
+    937.3,
+    935.3,
+    709.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.6,
+   "revenue_qoq_pct": -24.2,
+   "net_profit_yoy_pct": -41.8,
+   "op_margin_pct": [
+    8.4,
+    7.3,
+    6.3,
+    6.0,
+    4.5
+   ],
+   "revenue_text": [
+    "640",
+    "780",
+    "935",
+    "935",
+    "708"
+   ],
+   "net_profit_text": [
+    "34",
+    "35",
+    "38",
+    "36",
+    "20"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "641",
+    "781",
+    "937",
+    "935",
+    "710"
+   ],
+   "total_income_yoy_pct": 10.7,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1476,
+    1541,
+    2057,
+    2958
+   ],
+   "net_profit_yearly": [
+    76,
+    32,
+    58,
+    132
+   ],
+   "operating_profit_yearly": [
+    77,
+    70,
+    105,
+    211
+   ],
+   "op_margin_yearly_pct": [
+    5.2,
+    4.6,
+    5.1,
+    7.1
+   ],
+   "ttm_net_profit": 128.43,
+   "pe_ttm": 20.26
+  },
+  {
+   "symbol": "ARDEE",
+   "name": "Ardee Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    243.6,
+    354.3,
+    339.0,
+    325.8
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    29.0,
+    23.7,
+    19.9,
+    18.1
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    412,
+    463,
+    744,
+    1169
+   ],
+   "net_profit_yearly": [
+    9,
+    9,
+    33,
+    85
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 90.73,
+   "pe_ttm": 13.1
+  },
+  {
+   "symbol": "INNOMET",
+   "name": "Innomet Advanced Materials Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    23,
+    25,
+    33,
+    54
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    5,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    15.6,
+    10.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "5 listed companies, worth ₹1.05 lakh Cr; Vedanta is almost all of it. Its revenue fell 34% in Jul–Sep 2026 because the demerger i moved aluminium and other businesses out, while profit rose +103.0% on zinc and silver through Hindustan Zinc.",
+     "text": "Companies 5 4 with full data, 100% of value Total market value ₹1.05 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +94.7% 3 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 17.0× Companies with a profit Median 1-year move −25.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Vedanta reported its first full post-demerger quarter; Hindustan Zinc, which it controls, earned a record.",
+     "text": "1 May Vedanta's demerger i took effect; its year-ago figures include businesses it no longer owns. 19 Oct Hindustan Zinc , Vedanta's main subsidiary: profit +142% to a record ₹6,412 Cr. Jul–Sep Vedanta revenue −33.9%, profit +103.0% (FinLit)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that mine or recycle several metals. After the demerger, Vedanta mainly holds Hindustan Zinc and the businesses that stayed with it.",
+     "text": "Vedanta's earnings now come largely from zinc, lead and silver through Hindustan Zinc, so they follow world zinc and silver prices. Recyclers such as Jain Resource and Pondy Oxides earn on lead, copper and aluminium scrap. Who does what Company What it does Vedanta Holds Hindustan Zinc and businesses left after the demerger Jain Resource Recycling Metal recycling (Jain Resource) Pondy Oxides & Chemicals Lead and copper recycling (Pondy Oxides)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Vedanta Vedanta ₹0.91 lakh Cr −33.9% ₹3,650 Cr +103.0% Recyclers Jain Resource Recycling , Pondy Oxides & Chemicals ₹0.12 lakh Cr +46.9% ₹111 Cr −16.8% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Diversified Metals 5 4 ₹1.05 lakh Cr −28.7% +94.7% 17.0× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Hindustan Zinc's silver sales rose 141% and its profit 142% in Jul–Sep 2026.",
+     "text": "Measure Latest Period What it tells you Hindustan Zinc profit ₹6,412 Cr +142% Jul–Sep 2026 Vedanta's main earner Hindustan Zinc silver sales +141% Jul–Sep 2026 Silver prices WPI 12.29% Oct 2026 Metal prices at home Sources: Hindustan Zinc, 19 Oct 2026; Office of the Economic Adviser."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Vedanta earns mostly through Hindustan Zinc; recyclers earn a spread on scrap. Operating margin was 37.6% against 28.6%.",
+     "text": "Zinc and silver prices. World markets. Dividends from subsidiaries. Fund Vedanta's debt. Recycling spreads. Scrap against metal prices."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read Vedanta",
+     "lead": "Read Hindustan Zinc's results and Vedanta's debt; year-ago figures are not comparable after the demerger.",
+     "text": "Check What it tells you Hindustan Zinc earnings Main source of profit Net debt Holding-company debt Dividends Cash from subsidiaries Demerger i Comparability Median P/E here is 17.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 4 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 47.3% below its high and moved −17.2% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 0 of 4 11 Dec 2026 Within 10% of 52-week high 0 of 4 11 Dec 2026 Median from 52-week high −47.3% Latest price Median 3-month move −17.2% Weekly closes Value-weighted 3 months −10.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can Vedanta cut debt with zinc and silver at highs? Hindustan Zinc's profit rose 142%.",
+     "text": "Supporting Pressuring Record Hindustan Zinc profit Holding-company debt Silver prices Price cycles Simpler structure Year-ago figures not comparable What would answer it: Vedanta's net debt and dividends in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue fell 28.7% and net profit rose 94.7%. Profit grew at 1 of 3; the median company's sales grew 10.6%.",
+     "text": "Companies reported 3 of 4 Jul–Sep 2026 Revenue −28.7% ₹30,401 Cr combined Operating profit −13.0% Margin 37.6% (was 28.6%) Net profit +94.7% ₹3,761 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Vedanta ₹26,356 Cr −33.9% −13.0% 37.6% ₹3,650 Cr +103.0% Jain Resource Recycling ₹3,337 Cr +57.9% – 4.2% ₹91 Cr −8.2% Pondy Oxides & Chemicals ₹708 Cr +10.6% – 4.5% ₹20 Cr −41.8% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. Vedanta's Jul–Sep 2025 figures include the aluminium, power, oil and gas, and iron and steel businesses demerged from 1 May 2026, so its revenue and profit changes are not like-for-like."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Vedanta is the largest at ₹91,288 Cr, 87% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Vedanta Holds Hindustan Zinc and businesses left after the demerger 91,288 9.4× 9.6% −33.9% +22.8% Jain Resource Recycling Metal recycling (Jain Resource) 9,702 27.4× 20.6% +57.9% −25.9% Pondy Oxides & Chemicals Lead and copper recycling (Pondy Oxides) 2,600 20.6× 16.1% +10.6% −32.0% Ardee Industries None 1,222 13.5× – – – Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 14.1% (+3.65 pts in a year) and domestic institutions 10.6% (−4.53 pts); promoters hold 56.0%.",
+     "text": "Foreign institutions 14.1% +3.65 pts in a year Domestic institutions 10.6% −4.53 pts in a year Promoters 56.0% −1.54 pts in a year Over the year, foreign investors added most at Vedanta (+4.70 pts); cut most at Jain Resource Recycling (−5.64 pts); domestic institutions added most at Jain Resource Recycling (+3.17 pts). Company Promoter Change Foreign Change Domestic Change Vedanta 54.72% −1.66 pts 15.78% +4.70 pts 10.69% −5.55 pts Jain Resource Recycling 73.59% 0.00 pts 0.78% −5.64 pts 9.60% +3.17 pts Pondy Oxides & Chemicals 36.39% −2.95 pts 3.18% +1.43 pts 9.61% +2.59 pts Ardee Industries 67.62% – 0.67% – 5.24% – Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Royalties set mining costs; scrap-import and battery-waste rules set recyclers' supply.",
+     "text": "Rule What it does Source Mineral royalties Costs per tonne. Ministry of Mines Scrap import rules Recyclers' supply. DGFT Battery waste rules Lead recycling. Ministry of Environment"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Hindustan Zinc's profit rose 142% on prices; a fall in zinc and silver prices, and Vedanta's debt, are the risks.",
+     "text": "Risk The number that would show it early Zinc and silver prices Profit Debt Vedanta Scrap supply Recyclers"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 5 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Why did Vedanta's revenue fall? The demerger moved aluminium, power, oil and gas, and iron and steel out from 1 May 2026. Where does Vedanta earn now? Mostly through Hindustan Zinc: zinc, lead and silver."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Mines Hindustan Zinc results, 19 Oct 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue −28.7%, profit +94.7%. Source: FinLit. Demerger. From 1 May 2026. Source: Vedanta. Zinc. Hindustan Zinc +142%. Source: Hindustan Zinc. Valuation. Median P/E 17.0×; median one-year return −25.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue −28.7%, operating profit −13.0%, net profit +94.7% on a year earlier, across 3 companies; operating margin 37.6% against 28.6%.",
+     "text": "Revenue ₹30,401 Cr −28.7% YoY Operating profit ₹9,915 Cr −13.0% YoY Operating margin 37.6% was 28.6% Net profit ₹3,761 Cr +94.7% YoY Profit grew at 1 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +8.9% and operating profit +16.6%. FinLit quarterly results data. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 9.6% to 20.6%, median 16.1%; median P/E 17.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Vedanta 91,288 9.4× 7.43× 3.4× 9.6% 51.7% 2.37 29.6% -2.0% +22.8% Jain Resource Recycling 9,702 27.4× 5.64× 18.4× 20.6% 32.4% 0.63 5.9% – −25.9% Pondy Oxides & Chemicals 2,600 20.6× 3.31× 13.2× 16.1% 22.6% 0.00 7.1% – −32.0% Ardee Industries 1,222 13.5× 8.30× – – – – – – – FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹92,107 Cr of annual revenue. Vedanta sells the most (85%).",
+     "text": "Vedanta, through Hindustan Zinc, is India's only large zinc producer; recyclers compete with each other for scrap. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Vedanta 78,437 85.2% 4,775 6.1% 51.7% -2.0% Jain Resource Recycling 9,543 10.4% 347 3.6% 32.4% – Pondy Oxides & Chemicals 2,958 3.2% 132 4.5% 22.6% – Ardee Industries 1,169 1.3% 85 7.2% – – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 3 companies with a figure hold more cash than debt; median debt is 0.63× equity. Most stretched: Jain Resource Recycling, with net debt 2.1× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Vedanta 2.37× 1.1× 51.7% 9.6% Jain Resource Recycling 0.63× 2.1× 32.4% 20.6% Pondy Oxides & Chemicals 0.00× 0.7× 22.6% 16.1% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Hindustan Zinc's profit rose 142%: zinc and silver prices drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Zinc and silver Profit Record Debt Vedanta Holding company Scrap Recyclers Supply"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Hindustan Zinc earned a record ₹6,412 Cr.",
+     "text": "Company What management said When Hindustan Zinc Revenue ₹15,093 Cr (+77%); profit ₹6,412 Cr (+142%); silver sales +141%. Results, 19 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 17.0×, median P/B 6.54×, median EV/EBITDA 13.2×. Lowest P/B: Pondy Oxides & Chemicals (3.31×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Vedanta 9.4× 7.43× 3.4× 6.85% Jain Resource Recycling 27.4× 5.64× 18.4× 0.00% Pondy Oxides & Chemicals 20.6× 3.31× 13.2× 2.06% Ardee Industries 13.5× 8.30× – 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 14.1% (+3.65 pts in a year) and domestic institutions 10.6% (−4.53 pts); promoters hold 56.0%.",
+     "text": "Over the year, foreign investors added most at Vedanta (+4.70 pts); cut most at Jain Resource Recycling (−5.64 pts); domestic institutions added most at Jain Resource Recycling (+3.17 pts). Company Promoter Change Foreign Change Domestic Change Vedanta 54.72% −1.66 pts 15.78% +4.70 pts 10.69% −5.55 pts Jain Resource Recycling 73.59% 0.00 pts 0.78% −5.64 pts 9.60% +3.17 pts Pondy Oxides & Chemicals 36.39% −2.95 pts 3.18% +1.43 pts 9.61% +2.59 pts Ardee Industries 67.62% – 0.67% – 5.24% – Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Vedanta holds 87% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Vedanta 91,288 87.1% ₹78,437 Cr Jain Resource Recycling 9,702 9.3% ₹9,543 Cr Pondy Oxides & Chemicals 2,600 2.5% ₹2,958 Cr Ardee Industries 1,222 1.2% ₹1,169 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −17.2%; over a year −25.9%, against +16.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Vedanta −8.1% −10.5% +22.8% −35.3% Jain Resource Recycling −2.4% −1.9% −25.9% −52.7% Pondy Oxides & Chemicals −12.2% −23.9% −32.0% −47.4% Ardee Industries −17.5% −24.3% – −47.3% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Vedanta ₹91,288 Cr Holds Hindustan Zinc and businesses left after the demerger Jul–Sep 2026: revenue ₹26,356 Cr ( −33.9% ), operating profit ₹9,915 Cr ( −13.0% ), net profit ₹3,650 Cr ( +103.0% ). P/E 9.4×, ROE 9.6%, debt/equity 2.37, 1 year +22.8% . Open the company report Jain Resource Recycling ₹9,702 Cr Metal recycling (Jain Resource) Jul–Sep 2026: revenue ₹3,337 Cr ( +57.9% ), operating profit ₹139 Cr (–), net profit ₹91 Cr ( −8.2% ). P/E 27.4×, ROE 20.6%, debt/equity 0.63, 1 year −25.9% . Open the company report Pondy Oxides & Chemicals ₹2,600 Cr Lead and copper recycling (Pondy Oxides) Jul–Sep 2026: revenue ₹708 Cr ( +10.6% ), operating profit ₹32 Cr (–), net profit ₹20 Cr ( −41.8% ). P/E 20.6×, ROE 16.1%, debt/equity 0.00, 1 year −32.0% . Open the company report Ardee Industries ₹1,222 Cr . P/E 13.5×, ROE –, debt/equity –, 1 year –. Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Hindustan Zinc's profit rose 142% on prices; a fall in zinc and silver prices, and Vedanta's debt, are the risks.",
+     "text": "Risk Most exposed Why Zinc and silver prices Companies here Profit Debt Companies here Vedanta Scrap supply Companies here Recyclers"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Zinc and silver prices, which lifted Hindustan Zinc's profit 142%, decide the next quarters.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Vedanta Zinc, silver Debt Net debt Recyclers Scrap Spreads Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Why did Vedanta's revenue fall? The demerger moved aluminium, power, oil and gas, and iron and steel out from 1 May 2026. Where does Vedanta earn now? Mostly through Hindustan Zinc: zinc, lead and silver."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Demerger Splitting a company into several listed companies; Vedanta's aluminium, power, oil and gas, and iron and steel businesses became separate companies from 1 May 2026."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources Ministry of Mines Hindustan Zinc results, 19 Oct 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

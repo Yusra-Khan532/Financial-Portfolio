@@ -134,6 +134,64 @@ Limits of the free routes, and how the plan holds up if one closes:
 - **AWS free credits**: Track F needs no bigger server. If the credits cover a larger instance, the live question vector and the re-ranker get
   more room; nothing in this plan waits for it.
 
+## B6: the decision with numbers, free routes only (18 Dec 2026, task #818)
+PLAN.md B6 asked: once the share still needing a model is known, compare a hosted fallback with our own open model on free machines, with
+numbers, no budget. What is measured and what is not is said on each line.
+
+**1. The share of questions that needs written prose** (the team's 596-question bank by intent; an estimate from the bank's own labels, because
+B3's answer cards are not built yet; B3's measured share replaces it when it lands):
+
+| Intent | Questions | Share | Needs a model? |
+|---|---|---|---|
+| FACT (219), CMP (51), DEF (48), CALC (38), SCR (11) | 367 | 61.6% | no, when FinLit holds the figure: an answer card, a template or a computation (B3, E1); a FACT question on data FinLit does not hold (a global outlook) gets "what FinLit has" (B7) |
+| EXP (168), HOW (22), NEWS (20), OUT (14) | 224 | 37.6% | yes for the prose: quoted sentences first (F5), then a writer |
+| ADV (5) | 5 | 0.8% | no: the fixed rule (describe, never advise) |
+
+So at most about 38% of questions need a writer, and fewer once F5's quoted answers are measured.
+
+**2. Our own writer, measured (F6, task #814)**: the cost is nil. GitHub Actions minutes are free for this public repository; one night takes
+about 25 minutes (a 2-minute build the first night, then about 7 s an answer for at most 150 answers), with a 4.3 GB runner peak and no model
+memory on our server. On 30 test packs, the subject check sent 3 to the model and 2 answers were kept, both correct when read by hand. Without
+that check, 3 of 7 answers kept by the sentence checks were wrong. A 1.7B model is therefore a safe batch writer only on packs that hold the
+question's subject. It is not yet a writer for live answers or for broad EXP questions.
+
+**3. The free routes and their limits**:
+
+| Route | What it gives free | Limit | Source | Fits |
+|---|---|---|---|---|
+| GitHub Actions (offload contract) | 4 cores, 16 GB, 6 hours a job, no minute cap for a public repository | acceptable use: work for the project's own software; never the only route | measured here (F6) | the nightly batch writer (ours) |
+| Kaggle notebook (offload contract) | CPU sessions; about 30 GPU hours a week | 12-hour sessions; the internet switch on | NO-API "Zero budget" (sourced earlier) | the second batch route; F7 training |
+| Oracle Always Free VM | reported 2 cores, 12 GB since June 2026 | free tiers change | reported | a third batch route |
+| Cloudflare Workers AI, free plan | **10,000 Neurons a day** (all models together), reset 00:00 UTC; on the free plan a request past it fails, never billed | Cloudflare's pricing page, read 18 Dec 2026 | official | see the next table |
+| Groq, free plan | reported **10 requests a minute, 100 a day per model, 200,000 tokens a day** since about 14 Dec 2026 (about 1,000 a day in Oct-Nov) | third-party pages disagree; not confirmed on Groq's own page | reported, unverified | spare capacity only |
+
+Workers AI per answer, using F6's measured size (about 800 prompt tokens and 150 written tokens) and Cloudflare's own Neuron rates. Only
+Apache-2.0 or MIT models count (the rule); Llama models are left out for their licence:
+
+| Model (Workers AI) | Licence | Neurons an answer | Answers a day free |
+|---|---|---|---|
+| `@cf/qwen/qwen3-30b-a3b-fp8` | Apache-2.0 | 3.7 + 4.6 = 8.3 | about 1,200 |
+| `@cf/mistralai/mistral-small-3.1-24b-instruct` | Apache-2.0 | 25.5 + 7.6 = 33 | about 300 |
+| `@cf/openai/gpt-oss-120b` | Apache-2.0 | 25.5 + 10.2 = 36 | about 280 |
+
+A hosted free model is still an **outside AI call** (F2 counts it as outside, and its feature mode governs it). Only a pack of public FinLit
+data may go to one, never a member's data, exactly as for the offload runners.
+
+**4. The decision**:
+- **Live answers**: no model runs at request time on our server. The order is: answer cards (B3), quoted sentences (F5), the own writer's
+  precomputed answers once its 14-day gate passes (F6), the outside model only while its mode is on, then "what FinLit has" (B7).
+- **Batch writing**: our own writer on GitHub Actions first (nil cost, ours, measured), Kaggle second, the Always Free VM third.
+- **Workers AI's Qwen3 30B-A3B** is the one hosted free route worth building next. It is free, Apache-2.0, 17 times the size of our 1.7B, and
+  its roughly 1,200 answers a day cover the nightly 150 eight times over. Build it as a comparison writer on the same packs, under the same
+  checks, scored against our own and against outside mode. It is used only where it scores higher, and only while hosted-free is allowed.
+  Not built in this step.
+- **Groq**: not load-bearing (the limits are small, recently cut and unconfirmed); spare capacity only.
+- **A paid hosted fallback (Haiku)**: not chosen for any new work (no budget). It stays only where today's keys already run, until F8.
+- **Distillation (F7)**: on Kaggle's free GPU, from F1's checked pairs. Start once F1 holds at least 2,000 checked pairs, so a fine-tune has
+  enough to learn from. Moved to it only when it scores at least equal to outside mode.
+- **What changes this decision**: B3's measured share; the share kept on F6's first live nights (below 30% of the packs sent means the
+  Workers AI comparison comes first); a free tier's limits changing (each route has its own row on `/api/jobs/status` once built).
+
 ## The steps (each its own task and pull request; see PLAN.md for order)
 - **F0. Measure every outside call**: one ledger row for every call (feature, provider, model, tokens, cost, seconds), including Gemini, filing
   articles and KPIs, which are not in `ai_cost_log` today; a Console table "Outside AI by feature" (calls, cost a day, a week, a month) and the
@@ -159,6 +217,44 @@ Limits of the free routes, and how the plan holds up if one closes:
   Always Free VM as the other routes; see "Zero budget"), for batch writing first (summaries, "What changed" prose, filing articles,
   results-season rewrites (C3)) and the nightly precomputed answers, audited like every document; then a rung in the answer ladder (B7) before
   any outside model.
+  **Built (task #814, 18 Dec 2026, the groundwork; migration 297):** the offloaded task `own-writer` (`world/offload/writer.py` on the runner,
+  `world/offload/writer_tasks.py` and `ask/ownwriter.py` on the server, workflow `.github/workflows/offload-own-writer.yml`, the Kaggle route
+  `runners/kaggle_notebook.py` with `OFFLOAD_TASK=own-writer`, the job `own-writer`). What it does each night:
+  1. **Questions**: the most-asked (each question asked is labelled with its nearest bank question and only that bank id is counted, Redis
+     `ask:bankhits:<day>`: never the member or their words), then B8's head-to-head set, then the bank's widest-asked; at most 150; never a
+     question the bank refuses or one asking for advice.
+  2. **Packs**: each question read through the site's own routes **as the Free plan sees FinLit** (no member's data, no paid plan's figures,
+     so an answer can later be shown to anyone) with every outside AI host refused: the companies named (cards) and FinLit Learn's pieces, the
+     same reads as the ladder's data rung. Only the lines go to the runner; the reads stay on the server for the figure check.
+  3. **The subject check** (`writer.coverage`): a pack goes to the model only when its facts hold at least 75% of the question's own words.
+  4. **Writing**: Qwen3 1.7B (Apache-2.0; the Qwen team's own GGUF, Q8_0, pinned revision and SHA-256; the official repository has no 4-bit
+     file and a third party's quantisation is not used), llama-cpp-python (MIT) on the free machine's CPU, temperature 0.2, seeded,
+     thinking off. Downloaded by the free machine, never by our server.
+  5. **Checks, on the runner and again on the server**: every figure traced to the pack (B4 figure check), the site's advice check, a stricter
+     judgement check (no "undervalued", "reasonably valued", "good buy"...), the direction check ("rose from A to B" must have B above A),
+     the grounding check (every sentence that states something takes at least 60% of its content words from the facts) and "says nothing"
+     (only "the facts do not..."). Kept or dropped with the reason (table `own_answers`).
+  6. **Score and gate**: the drill scores the kept answers with the bank's own code checks against outside mode's newest answers
+     (`own_writer_scores`); nothing is shown to a member until 14 days in a row at least equal (`ownwriter.live_ready`). Serving the kept
+     answers as a ladder rung: built (task #814 part 2, below), behind that gate.
+
+  **Built (task #814 part 2, 20 Dec 2026): the rung.** `ladder.no_model` serves our own writer's kept answer as rung `own` (after the B3
+  cards, before the figures list; `ownwriter.answer_for`), only once the gate is open, only for the answer's own question (word for word once
+  case, spaces and punctuation are set aside: a small model's answer about another company or period never reads as this one's), only an
+  answer kept within 36 hours, and only when it passes the advice check again; `done.engine` is `finlit-own`. The gate and the answers are
+  read at most every 10 minutes per process; any failure falls through to the data rung. No migration, no new storage. Until the gate opens
+  nothing changes for any member. Next: the rung before the outside model when its mode is outside (now it answers when the engine is off,
+  has no key or fails), once the first live weeks show the kept share. Tests: `backend/tests/test_own_writer_rung_814.py`.
+
+  **Measured, 18 Dec 2026** (this container: 4 cores, like GitHub's public runners; the test store, which holds one company's full data and
+  FinLit Learn): the runner build 2 min 9 s the first night (the pip cache keeps it after); model download 1.83 GB in 24 s; **12 to 16 tokens
+  a second, about 7 s an answer**, so 150 answers take about 18 minutes (limit 200); peak memory 4.3 GB on the runner (16 GB on Actions).
+  Packs: 150 read in 5.9 s, peak 218 MB on our server, 46 KB compressed export. **Quality, read by hand on 30 packs**: without the subject
+  check the sentence checks kept 7, and 3 of those were wrong (crypto "taxed at slab rates", invented Nifty 50 fund-ownership and pledging
+  claims); with it 3 packs went to the model and 2 answers were kept, both correct. So a small model is safe here only on packs that hold
+  the question's subject, and the share it can answer depends on the packs: re-measure on the first live night (the live store has every
+  company and every Learn document). What it showed: a 1.7B model reverses directions and moves facts onto the wrong subject; figure checks
+  alone do not catch either.
 - **F7. Our own model, trained on our checked text**: the F6 model fine-tuned on F1's pairs (on Kaggle's free GPU hours, or Colab's free GPU;
   no paid GPU), scored on the question bank, the head-to-head and the figure check; a feature moves to it only when it scores at least
   equal to outside mode. This is B6's distillation, with the data F1 kept.

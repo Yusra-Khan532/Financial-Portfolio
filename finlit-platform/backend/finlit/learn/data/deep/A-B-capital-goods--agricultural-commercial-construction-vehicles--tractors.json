@@ -1,0 +1,563 @@
+{
+ "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors",
+ "path": "/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles/tractors",
+ "title": "Tractors",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "India's listed tractor makers: the Jul–Sep 2026 results, FY26 and November 2026 registrations by maker, and the unlisted rivals TAFE, Sonalika's International Tractors, John Deere India and CNH India.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors.json",
+ "type": "full",
+ "questions": [
+  "Why did tractor makers' profit fall 20.2% in Jul–Sep 2026 when revenue rose 14.6%?",
+  "Why were tractor registrations down 39.68% in November 2026?",
+  "Who are India's largest unlisted tractor makers?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed tractor makers are worth ₹30,025 Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; in Jul–Sep 2026 the three with results grew revenue 14.6% but their net profit fell 20.2% to ₹278 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span><span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies worth ₹30,025 Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a> alone is 88.9% of that value. Source: FinLit data.</span></li><li><b>Quarter.</b> <span>The three companies with quarterly results took in ₹3,680 Cr of revenue in Jul–Sep 2026, 14.6% more than a year earlier; their net profit attributable to shareholders fell 20.2% to ₹278 Cr. Source: FinLit results data.</span></li><li><b>Margins.</b> <span>Their combined operating margin was 9.1% in Jul–Sep 2026 against 12.9% a year earlier; Escorts Kubota said its farm machinery margin fell to 7.8% from 12.8% on higher commodity costs (results of 2 Nov 2026).</span></li><li><b>A record year.</b> <span>India registered 10,50,077 tractors in FY26, 18.95% more than in FY25 and the first year above 10 lakh. Source: FADA, April 2026.</span></li><li><b>A weak November.</b> <span>78,226 tractors were registered in Nov 2026, 39.68% fewer than the record 1,29,675 of Nov 2025; April to November 2026 was still up 6.75% at 7,16,622. Source: FADA, 7 Dec 2026.</span></li><li><b>Unlisted giants.</b> <span>Unlisted TAFE reported net sales of ₹12,632 Cr in FY25 and International Tractors (Sonalika) consolidated operating income of ₹10,021.8 Cr; Escorts Kubota's FY26 revenue was ₹11,540 Cr. Sources: CRISIL, ICRA, FinLit.</span></li><li><b>Prices.</b> <span><span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> of the 3 companies worth ₹100 Cr or more rose over the year; the median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−40.1</span>% and the median P/E <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">21.0</span>× across the 3 with four quarters of profit. Source: FinLit data.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 228
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies worth ₹30,025 Cr make tractors, power tillers and farm machines; Escorts Kubota is 88.9% of that value, while the two largest tractor sellers, Mahindra and the unlisted makers, sit outside this list (prices of 21 Dec 2026).",
+   "body_html": "<p>Tractor makers build farm tractors and implements and sell them mostly to farmers through dealers, often on loans, in the team's words; their volumes follow crops, rural incomes and farm loans. Tractors are grouped by engine power: most Indian farms buy models of 31–50 hp, while bigger farms and haulage use 50 hp and above. Beyond the farm, CRISIL's rationale for TAFE of 9 Feb 2026 notes that farmers use the popular 41–50 HP tractors for haulage, construction and sand mining as well. Makers also earn on spare parts, and some build construction equipment or sell abroad.</p><p><b>The value chain.</b> Steel and components come from suppliers or, at International Tractors, largely from its own plant (ICRA notes its high degree of backward integration); the makers send their tractors to dealers, who sell them to farmers. Some makers own their financier: John Deere Financial India, ICRA's rationale of 30 Jun 2025 says, is the captive financier for the farm equipment John Deere India makes and sells, and International Tractors supports its own finance arm, Autotrac Finance. The dealers' body FADA counts every tractor registered with India's transport offices; its figures, gathered with the Ministry of Road Transport and Highways from 1,469 of 1,470 offices in November 2026, are the closest monthly measure of what farmers actually took home.</p><p><b>The listed companies.</b> FinLit's classification places <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies in this sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">30,025</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies sit in the one basic industry, Tractors, so the sub-industry has no further split. <a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a>, majority owned by Japan's Kubota, makes Farmtrac, Powertrac and Kubota tractors across horsepower bands and construction equipment; it is worth ₹<span class=\"lv\" data-lv=\"c:ESCORTS:market_cap:0g\">26,691</span> Cr, or <span class=\"lv\" data-lv=\"c:ESCORTS:share_of_value_pct:1\">88.9</span>% of the total. <a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">VST Tillers Tractors</a>, which makes small tractors and power tillers, is worth ₹<span class=\"lv\" data-lv=\"c:VSTTILLERS:market_cap:0g\">2,770</span> Cr, or <span class=\"lv\" data-lv=\"c:VSTTILLERS:share_of_value_pct:1\">9.2</span>%. <a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Indo Farm Equipment</a> (₹<span class=\"lv\" data-lv=\"c:INDOFARM:market_cap:0g\">532</span> Cr) and <a class=\"kd-lk2\" href=\"/stocks/GURUNANAK\">Gurunanak Agriculture India</a> (₹<span class=\"lv\" data-lv=\"c:GURUNANAK:market_cap:0g\">32</span> Cr) make up the rest. The largest five, and so the largest ten, are all of them: <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value. Concentration by value is therefore extreme: Escorts Kubota is nearly nine-tenths of the listed sub-industry, as the market values of 21 Dec 2026 stand (prices of 21 Dec 2026).</p><p><b>Where it sits in its industry.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed tractor makers worth ₹30,025 Cr are one of the four parts of the <a href=\"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles\">Agricultural, Commercial &amp; Construction Vehicles industry report</a>, beside truck and bus makers (the <a href=\"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles/commercial-vehicles\">Commercial Vehicles report</a>), construction-vehicle makers and dealers. The industry report compares the four parts; this report goes into the tractor makers' own volumes, margins and rivals, and does not repeat it.</p><p><b>The market is bigger than the listed list.</b> The listed sub-industry holds only one large tractor seller. FADA's maker-wise table for FY26 shows that the largest seller, Mahindra &amp; Mahindra, which FinLit lists under Passenger Cars &amp; Utility Vehicles, had 23.81% of registrations with its Mahindra tractors and 18.76% with its Swaraj division. Unlisted International Tractors, the Sonalika group's company, had 12.76%, unlisted TAFE 11.27% and Escorts Kubota 10.90%. Foreign-owned John Deere India had 7.63% and CNH Industrial (India) 4.49%; Eicher Tractors, which FADA lists as a brand on its own line, had 6.21%. The table adds up to all 10,50,077 tractors.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Tractors registered by maker, FY26 and Nov 2026 (FADA)</caption><thead><tr><th>Maker</th><th>Listing</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">Share FY26</th><th class=\"kd-r\">Nov 2026</th><th class=\"kd-r\">Share Nov 2026</th></tr></thead><tbody><tr><td>Mahindra &amp; Mahindra (Mahindra tractors)</td><td>Listed, outside this sub-industry</td><td class=\"kd-r\">2,49,973</td><td class=\"kd-r\">23.81%</td><td class=\"kd-r\">18,340</td><td class=\"kd-r\">23.44%</td></tr><tr><td>Mahindra &amp; Mahindra (Swaraj division)</td><td>Listed, outside this sub-industry</td><td class=\"kd-r\">1,96,975</td><td class=\"kd-r\">18.76%</td><td class=\"kd-r\">14,289</td><td class=\"kd-r\">18.27%</td></tr><tr><td>International Tractors (Sonalika)</td><td>Unlisted</td><td class=\"kd-r\">1,34,030</td><td class=\"kd-r\">12.76%</td><td class=\"kd-r\">10,511</td><td class=\"kd-r\">13.44%</td></tr><tr><td>TAFE</td><td>Unlisted</td><td class=\"kd-r\">1,18,326</td><td class=\"kd-r\">11.27%</td><td class=\"kd-r\">9,410</td><td class=\"kd-r\">12.03%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a> (agri machinery)</td><td>Listed, in this sub-industry</td><td class=\"kd-r\">1,14,468</td><td class=\"kd-r\">10.90%</td><td class=\"kd-r\">8,539</td><td class=\"kd-r\">10.92%</td></tr><tr><td>John Deere India</td><td>Unlisted, foreign-owned</td><td class=\"kd-r\">80,086</td><td class=\"kd-r\">7.63%</td><td class=\"kd-r\">6,265</td><td class=\"kd-r\">8.01%</td></tr><tr><td>Eicher Tractors</td><td>Brand listed on its own line</td><td class=\"kd-r\">65,215</td><td class=\"kd-r\">6.21%</td><td class=\"kd-r\">4,751</td><td class=\"kd-r\">6.07%</td></tr><tr><td>CNH Industrial (India)</td><td>Unlisted, foreign-owned</td><td class=\"kd-r\">47,122</td><td class=\"kd-r\">4.49%</td><td class=\"kd-r\">3,526</td><td class=\"kd-r\">4.51%</td></tr><tr><td>Others (each under 1%)</td><td>Includes the three smaller listed makers</td><td class=\"kd-r\">43,882</td><td class=\"kd-r\">4.18%</td><td class=\"kd-r\">2,595</td><td class=\"kd-r\">3.32%</td></tr><tr><td><b>Total</b></td><td></td><td class=\"kd-r\"><b>10,50,077</b></td><td class=\"kd-r\"><b>100%</b></td><td class=\"kd-r\"><b>78,226</b></td><td class=\"kd-r\"><b>100%</b></td></tr></tbody></table></div><p><b>Organised and unorganised.</b> Tractors must be registered, so FADA's counts cover the whole market that reaches a transport office. FADA names every maker with 1% of registrations or more and groups the rest as others: 4.18% of FY26 registrations and 3.32% in Nov 2026. <a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">VST Tillers Tractors</a>, <a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Indo Farm Equipment</a> and <a class=\"kd-lk2\" href=\"/stocks/GURUNANAK\">Gurunanak Agriculture India</a> do not appear by name in either table. No regulator or industry body publishes an official count of all tractor makers, so FinLit gives no count of listed and unlisted makers together.</p><p><b>What is sold.</b> CRISIL's rationale for TAFE reports that the 41–50 HP band rose from less than 50% of the industry's volume in fiscal 2020 to 66% in the nine months to December 2025, after the TREM-IV emission norms of January 2023 made tractors above 50 HP about 15–20% dearer. At Escorts Kubota, the one listed maker that reports volumes in FinLit's sources, Jul–Sep 2026 brought 34,017 tractors and 1,764 construction machines. FinLit holds no official split of the market's rupee sales by horsepower band or by product.</p><p><b>The operating environment.</b> Late 2026 is a turn after a record year. FY26 registrations rose 18.95% on an excellent monsoon and strong rabi sowing, in FADA's words; April to November 2026 was still 6.75% up, but November fell 39.68% against a record November 2025, and FADA reported rabi sowing about 9% behind the previous year. Costs rose at the same time: wholesale prices were 12.29% higher in October 2026 than a year earlier, and the Reserve Bank raised the repo rate to 6.00% in early December 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators for tractor makers</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">What it means here</th></tr></thead><tbody><tr><td>Tractors registered, FY26</td><td class=\"kd-r\">10,50,077</td><td class=\"kd-r\">Apr 2025–Mar 2026</td><td class=\"kd-r\">the market's size: up 18.95%, a first year above 10 lakh</td></tr><tr><td>Tractors registered, Apr–Nov 2026</td><td class=\"kd-r\">7,16,622</td><td class=\"kd-r\">FY27 to date</td><td class=\"kd-r\">6.75% more than the same months of FY26</td></tr><tr><td>Tractors registered, Nov 2026</td><td class=\"kd-r\">78,226</td><td class=\"kd-r\">Nov 2026</td><td class=\"kd-r\">39.68% below the record Nov 2025</td></tr><tr><td>Kharif foodgrain output, first estimate</td><td class=\"kd-r\">167.14 million t</td><td class=\"kd-r\">2026-27</td><td class=\"kd-r\">farm incomes: 9.77 million t above the five-year average</td></tr><tr><td>Foodgrain output, final</td><td class=\"kd-r\">378.54 million t</td><td class=\"kd-r\">2025-26</td><td class=\"kd-r\">a record harvest behind the FY26 tractor year</td></tr><tr><td>Wholesale price inflation (WPI)</td><td class=\"kd-r\">12.29%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">steel and other input costs</td></tr><tr><td>Consumer price inflation (CPI)</td><td class=\"kd-r\">6.09%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">household budgets</td></tr><tr><td>Repo rate</td><td class=\"kd-r\">6.00%</td><td class=\"kd-r\">early Dec 2026</td><td class=\"kd-r\">the cost of tractor loans</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 803
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India registered 10,50,077 tractors in FY26, up 18.95%; April to November 2026 added 7,16,622, up 6.75%, but November alone fell 39.68% to 78,226 against a record base.",
+   "body_html": "<p><b>The size of the market.</b> FADA's registration counts are the official-source measure of the tractor market's size in units. In FY26 India registered 10,50,077 tractors, 18.95% more than the 8,82,825 of FY25, the first year above 10 lakh. FADA called tractors the year's standout performer and tied the rise to an excellent monsoon, strong rabi sowing and improving farm economics. Registrations rose 18.17% at rural transport offices and 22.37% at urban ones. FinLit holds no official figure for the market's rupee value, so the size is given in tractors.</p><p><b>The current year so far.</b> From April to November 2026, 7,16,622 tractors were registered, 6.75% more than the 6,71,318 of the same months a year earlier. The pace slowed through the autumn: 79,285 tractors in October and 78,226 in November, which was 39.68% below November 2025's 1,29,675. FADA describes November 2025 as a record base. Registrations fell 36.76% at rural offices and 49.52% at urban ones. FADA's November release also reports rabi sowing about 9% behind the previous year and localised rural stress in drought-hit pockets. The festival calendar differed too: Diwali fell on 8 Nov in 2026 against 20 Oct in 2025, FADA notes, though for tractors November still fell.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Tractor registrations, all India (FADA)</caption><thead><tr><th>Period</th><th class=\"kd-r\">Tractors</th><th class=\"kd-r\">Change on a year earlier</th><th class=\"kd-r\">Rural offices</th><th class=\"kd-r\">Urban offices</th></tr></thead><tbody><tr><td>FY25</td><td class=\"kd-r\">8,82,825</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>FY26</td><td class=\"kd-r\">10,50,077</td><td class=\"kd-r\"><span class=\"kd-up\">+18.95%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+18.17%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+22.37%</span></td></tr><tr><td>Mar 2026</td><td class=\"kd-r\">82,080</td><td class=\"kd-r\"><span class=\"kd-up\">+10.87%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>Apr–Nov 2026</td><td class=\"kd-r\">7,16,622</td><td class=\"kd-r\"><span class=\"kd-up\">+6.75%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>Oct 2026</td><td class=\"kd-r\">79,285</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>Nov 2026</td><td class=\"kd-r\">78,226</td><td class=\"kd-r\"><span class=\"kd-dn\">−39.68%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−36.76%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−49.52%</span></td></tr></tbody></table></div><p><b>Where demand comes from.</b> Farmers are the end market, and the harvest sets their means. The Ministry of Agriculture's first estimate puts the 2026-27 kharif foodgrain crop at 167.14 million tonnes, 9.77 million tonnes above the five-year average despite El Niño and a delayed monsoon, after a record 378.54 million tonnes of foodgrain in 2025-26. Beyond farming, CRISIL's TAFE rationale names haulage, construction and sand mining as uses of 41–50 HP tractors, and the shift to that band, 66% of volume in the nine months to December 2025, is the clearest segment trend in the sources.</p><p><b>What the listed makers saw.</b> Escorts Kubota sold 34,017 tractors in Jul–Sep 2026, 0.4% more than a year earlier, and 70,879 in April to September, 10% more. Its construction equipment sales rose 53.9% to 1,764 machines in the quarter. The other listed makers do not report volumes in FinLit's sources.</p><p><b>Exports and imports.</b> FinLit holds no official export or import series for tractors (the commerce ministry's trade data are not in this report's sources). The rating rationales give the makers' own export figures: ICRA reports that International Tractors is India's leading tractor exporter, with a 30% share of the industry's exports in FY25, when its exports fell about 11% to 30,000 tractors; 80% of its FY25 volume was sold in India. CRISIL reports that exports were 8% of TAFE's tractor volume in FY25. Escorts Kubota's own figures for exports are not in FinLit's data.</p><p><b>Capacity.</b> No official count of the industry's capacity exists. ICRA reports that International Tractors' plant at Hoshiarpur can build 3,00,000 tractors a year on three shifts, and that it plans a second plant of around 1 lakh tractors a year, aimed at exports, with spending of ₹800–1,000 Cr mainly over FY27 to FY29. FinLit holds no capacity or utilisation figures for the listed makers.</p><p><b>Fuel.</b> Diesel tractors were 99.98% of registrations in Nov 2026 and electric ones 0.02%, FADA's fuel table shows.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 522
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A tractor maker earns a margin on each tractor and on spares: in Jul–Sep 2026 Escorts Kubota turned ₹3,243 Cr of revenue into ₹288 Cr of operating profit, an 8.9% margin, and ₹250 Cr of net profit.",
+   "body_html": "<p><b>The model.</b> A tractor maker earns a margin on every tractor it sells to its dealers and on spare parts. Volumes follow crops, rural incomes and farm loans across the horsepower bands; and in the team's analyst-written report of 11 Dec 2026 price rises lag commodity costs, so margins narrow when steel and other inputs climb and widen when they ease. Exports add volume when India is weak, and at Escorts Kubota construction equipment is a second business. The operating margin, operating profit as a share of revenue, is the first line where those costs show.</p><p><b>A worked example: Escorts Kubota, Jul–Sep 2026.</b> Escorts Kubota's revenue from operations was ₹3,243 Cr, 16.2% more than the ₹2,792 Cr of Jul–Sep 2025. After the cost of materials, staff and other operating expenses, operating profit (EBITDA, before interest, depreciation, other income and tax) was ₹288 Cr, down 19.9%, so the operating margin fell to 8.9% from 12.9%. Other income, income outside the main business such as interest and gains, added ₹123 Cr against ₹134 Cr a year earlier, giving total income of ₹3,367 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹250 Cr, 21.4% less than the ₹318 Cr of a year earlier. The company's own release gives profit from continuing businesses of ₹250 Cr against ₹318 Cr, down 21.3%, and names higher commodity costs, lower other income and higher overheads; its farm machinery margin (EBIT) fell to 7.8% from 12.8%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Escorts Kubota, Jul–Sep 2025 against Jul–Sep 2026 (₹ Cr unless stated)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">2,792</td><td class=\"kd-r\">3,243</td><td class=\"kd-r\"><span class=\"kd-up\">+16.2%</span></td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">360</td><td class=\"kd-r\">288</td><td class=\"kd-r\"><span class=\"kd-dn\">−19.9%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\"><span class=\"kd-dn\">down</span></td></tr><tr><td>Other income</td><td class=\"kd-r\">134</td><td class=\"kd-r\">123</td><td class=\"kd-r\"><span class=\"kd-dn\">lower</span></td></tr><tr><td>Total income</td><td class=\"kd-r\">2,926</td><td class=\"kd-r\">3,367</td><td class=\"kd-r\"><span class=\"kd-up\">+15.1%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">318</td><td class=\"kd-r\">250</td><td class=\"kd-r\"><span class=\"kd-dn\">−21.4%</span></td></tr></tbody></table></div><p><b>Other income matters here.</b> Escorts Kubota's other income was ₹208 Cr in Apr–Jun 2026, more than half its ₹354.5 Cr of operating profit in that quarter, and ₹123 Cr in Jul–Sep. Because it sits below operating profit, a swing in it moves net profit without moving the margin. VST Tillers shows the same effect in the other direction: its other income was a negative ₹31 Cr in Jan–Mar 2026, and its net profit that quarter was ₹5 Cr on revenue of ₹328 Cr, against ₹48 Cr in Apr–Jun 2026 when other income was ₹28 Cr.</p><p><b>The smaller listed makers.</b> In Jul–Sep 2026 VST Tillers turned revenue of ₹322 Cr into operating profit of ₹35 Cr, a 10.9% margin, and net profit of ₹22 Cr. Indo Farm Equipment turned ₹115 Cr into ₹13 Cr of operating profit, an 11.7% margin, and ₹5 Cr of net profit. Gurunanak Agriculture India reports only yearly results in FinLit's data: revenue of ₹42 Cr and net profit of ₹6 Cr in FY26, with a 22.6% operating margin.</p><p><b>How the unlisted leaders compare.</b> The rating rationales show different margins at the two largest unlisted makers. International Tractors' operating profit before depreciation, interest and tax was 18.8% of its consolidated operating income in FY25 (19.8% in FY24), and ICRA reports a margin of 16–21% in each of the last five years, which it puts down to a high degree of backward integration, lower labour costs, competitive sourcing, a single plant and a higher share of exports. TAFE's operating profitability was 9.6% in FY25, down from 10.5%, and 10.1% in the first half of FY26, CRISIL reports; its profit after tax was 13.1% of net sales in FY25. These are each agency's own measures and periods, not the same basis as FinLit's figures for the listed makers.</p><p><b>Per tractor.</b> FinLit holds no revenue or profit per tractor from the makers' filings, and the report does not divide one document's rupees by another's volumes, so unit economics are left out (see the method).</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 576
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Across the 3 listed tractor makers with quarterly results, Jul–Sep 2026 revenue was ₹3,680 Cr, up 14.6% on a year earlier and 1.3% on Apr–Jun; net profit attributable to shareholders fell 20.2% to ₹278 Cr.",
+   "body_html": "<p><b>The sums.</b> Three of the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies, Escorts Kubota, VST Tillers Tractors and Indo Farm Equipment, have five quarters of results in FinLit's data; Gurunanak Agriculture India files yearly results only and is not in the quarterly sums. In Jul–Sep 2026 the three companies' combined revenue from operations was ₹3,680 Cr, 14.6% more than the ₹3,211 Cr of Jul–Sep 2025 and 1.3% more than the ₹3,631 Cr of Apr–Jun 2026. Their combined net profit attributable to shareholders was ₹278 Cr, 20.2% less than the ₹348 Cr of a year earlier and 36.8% less than the ₹440 Cr of Apr–Jun 2026. The combined operating margin fell to 9.1%, from 12.9% a year earlier and 11.3% in Apr–Jun.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 3 listed tractor makers with quarterly results, five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">3,211</td><td class=\"kd-r\">348</td><td class=\"kd-r\">12.9%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">3,701</td><td class=\"kd-r\">394</td><td class=\"kd-r\">13.2%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">3,431</td><td class=\"kd-r\">334</td><td class=\"kd-r\">13.0%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">3,631</td><td class=\"kd-r\">440</td><td class=\"kd-r\">11.3%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">3,680</td><td class=\"kd-r\">278</td><td class=\"kd-r\">9.1%</td></tr></tbody></table></div><p><b>Who grew and who fell.</b> Revenue rose at all three companies. Profit grew at 1 and fell at 2, and none was in a loss. Indo Farm Equipment was the one whose profit grew, by 8.4% to ₹5 Cr, on revenue up 10.3%. Escorts Kubota's profit fell 21.4% on revenue up 16.2%, and VST Tillers' fell 10.3% on revenue up only 2.1%. Margins narrowed at every one of them: from 12.9% to 8.9% at Escorts Kubota, from 13.0% to 10.9% at VST Tillers and from 12.3% to 11.7% at Indo Farm Equipment. Because Escorts Kubota is ₹3,243 Cr of the ₹3,680 Cr, the sums move mostly with it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 by company, against Jul–Sep 2025</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Op. margin a year earlier</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a></td><td class=\"kd-r\">3,243</td><td class=\"kd-r\"><span class=\"kd-up\">+16.2%</span></td><td class=\"kd-r\">250</td><td class=\"kd-r\"><span class=\"kd-dn\">−21.4%</span></td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">12.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">VST Tillers Tractors</a></td><td class=\"kd-r\">322</td><td class=\"kd-r\"><span class=\"kd-up\">+2.1%</span></td><td class=\"kd-r\">22</td><td class=\"kd-r\"><span class=\"kd-dn\">−10.3%</span></td><td class=\"kd-r\">10.9%</td><td class=\"kd-r\">13.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Indo Farm Equipment</a></td><td class=\"kd-r\">115</td><td class=\"kd-r\"><span class=\"kd-up\">+10.3%</span></td><td class=\"kd-r\">5</td><td class=\"kd-r\"><span class=\"kd-up\">+8.4%</span></td><td class=\"kd-r\">11.7%</td><td class=\"kd-r\">12.3%</td></tr></tbody></table></div><p><b>What explains the spread.</b> The companies' own words are limited to Escorts Kubota. In its results of 2 Nov 2026 it put the fall in margin down to higher commodity costs, lower other income and higher overheads, and gave no numeric guidance. Its tractor volume rose only 0.4% to 34,017 while revenue rose 16.2% and its construction equipment volume 53.9%; the sources do not split the revenue growth between price, mix and its other businesses. FinLit's sources hold no statement from VST Tillers, Indo Farm Equipment or Gurunanak Agriculture India about the quarter, so the report does not offer a reason for their figures.</p><p><b>Seasonality.</b> Five quarters are too few to call a season, and the record year of FY26 lies across them. In this window, combined revenue was highest in Oct–Dec 2025, at ₹3,701 Cr with a 13.2% margin, and lowest in Jul–Sep 2025, at ₹3,211 Cr. Escorts Kubota's revenue followed the same order: ₹3,280 Cr in Oct–Dec 2025 against ₹2,792 Cr in Jul–Sep 2025. FADA's monthly counts show the same kind of swing in registrations, with 82,080 in March 2026 and 78,226 in November 2026.</p><p><b>Against the market.</b> Escorts Kubota's 0.4% tractor growth in Jul–Sep 2026 compares with FADA's 6.75% rise in registrations for April to November 2026; the two count different things (the maker's sales against registrations by buyers) over different months, so they are not a measure of market share.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 459
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Escorts Kubota is worth ₹26,691 Cr at 20.3 times earnings; the largest unlisted maker by sales, TAFE, reported FY25 net sales of ₹12,632 Cr, and International Tractors had 13.44% of November 2026 registrations (prices of 21 Dec 2026).",
+   "body_html": "<p><b>The listed peers.</b> All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed tractor makers are in the table, by market value on 21 Dec 2026 (prices of 21 Dec 2026). Escorts Kubota is almost ten times the size of VST Tillers Tractors, the second largest (prices of 21 Dec 2026). Escorts Kubota earns an ROE (return on equity, profit over shareholders' funds) of 11.0% and an ROCE (return on capital employed, debt included) of 13.5%, the highest of the three larger companies, with a 13.5% operating margin on FinLit's trailing figures. VST Tillers' sales grew fastest over five years, 13.2% a year on average, against 10.5% at Escorts Kubota and 5.8% at Indo Farm Equipment. Indo Farm Equipment shows the lowest returns, an ROE of 4.5% and an ROCE of 8.4%. Gurunanak Agriculture India, the smallest, shows a 20.3% operating margin and an ROCE of 15.7%, but it has no quarterly results in FinLit's data and so no P/E on the report's basis.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed tractor makers, 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth 5 yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:market_cap:0g\">26,691</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:pe_ttm:1\">20.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:pb:2\">2.25</span>×</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\">13.5%</td><td class=\"kd-r\">13.5%</td><td class=\"kd-r\">10.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:return_1y:1s\">−31.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">VST Tillers Tractors</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:market_cap:0g\">2,770</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:pe_ttm:1\">26.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:pb:2\">2.43</span>×</td><td class=\"kd-r\">9.3%</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">13.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:return_1y:1s\">−42.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Indo Farm Equipment</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:market_cap:0g\">532</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:pe_ttm:1\">21.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:pb:2\">0.94</span>×</td><td class=\"kd-r\">4.5%</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:return_1y:1s\">−40.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GURUNANAK\">Gurunanak Agriculture India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GURUNANAK:market_cap:0g\">32</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GURUNANAK:pb:2\">0.91</span>×</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">15.7%</td><td class=\"kd-r\">20.3%</td><td class=\"kd-r\">2.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GURUNANAK:return_1y:1s\">−27.2</span>%</td></tr></tbody></table></div><p>The medians across the 3 companies worth ₹100 Cr or more are an ROE of 9.3%, an ROCE of 11.8%, an operating margin of 11.2% and five-year sales growth of 10.5% a year.</p><p><b>The unlisted makers.</b> TAFE's sales are larger than any listed tractor company's, and International Tractors' are close to Escorts Kubota's. CRISIL's rationale of 9 Feb 2026 reports TAFE group net sales of ₹12,632 Cr in FY25 and profit after tax of ₹1,655 Cr; ICRA's rationale of 28 Nov 2025 reports International Tractors' consolidated operating income of ₹10,021.8 Cr in FY25 and profit after tax of ₹1,780.9 Cr. For comparison, Escorts Kubota's revenue in FinLit's data was ₹10,244 Cr in FY25 and ₹11,540 Cr in FY26. John Deere India and CNH Industrial (India) publish no rating rationale with revenue in FinLit's sources, so only their registrations are shown. None of them has a share price, so none has a market value or P/E.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted tractor makers (₹ Cr; registrations FY26)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Profit after tax</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Tractors registered</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>Tractors and Farm Equipment (TAFE)</td><td class=\"kd-r\">12,632 (FY25)</td><td class=\"kd-r\">1,655 (FY25)</td><td class=\"kd-r\">9.6% (FY25)</td><td class=\"kd-r\">1,18,326</td><td class=\"kd-r\">11.27%</td><td class=\"kd-r\">CRISIL, 9 Feb 2026; FADA</td></tr><tr><td>International Tractors (Sonalika)</td><td class=\"kd-r\">10,021.8 (FY25)</td><td class=\"kd-r\">1,780.9 (FY25)</td><td class=\"kd-r\">18.8% (FY25)</td><td class=\"kd-r\">1,34,030</td><td class=\"kd-r\">12.76%</td><td class=\"kd-r\">ICRA, 28 Nov 2025; FADA</td></tr><tr><td>John Deere India</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">80,086</td><td class=\"kd-r\">7.63%</td><td class=\"kd-r\">FADA</td></tr><tr><td>CNH Industrial (India)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">47,122</td><td class=\"kd-r\">4.49%</td><td class=\"kd-r\">FADA</td></tr></tbody></table></div><p><b>Market-share moves.</b> FADA's maker-wise registrations are the one official-source base for market shares. Between FY25 and FY26 Escorts Kubota gained the most, from 9.93% to 10.90%, and CNH Industrial (India) rose from 4.05% to 4.49%; International Tractors slipped from 13.04% to 12.76% and Eicher Tractors from 6.48% to 6.21%, while Mahindra's two lines and TAFE held within a few hundredths of a point. In November 2026 the order moved again: TAFE rose to 12.03% from 10.53% a year earlier and International Tractors to 13.44% from 12.41%, while Escorts Kubota slipped to 10.92% from 11.20%. The rating agencies' own share figures use other bases: ICRA puts International Tractors' domestic share at 13.2% in FY25, and CRISIL puts the TAFE-TMTL combine (TAFE with its subsidiary TAFE Motors and Tractors) at 18% in the nine months to December 2025; FADA lists TAFE and Eicher Tractors on separate lines.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shares of tractors registered (FADA)</caption><thead><tr><th>Maker</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">Nov 2025</th><th class=\"kd-r\">Nov 2026</th></tr></thead><tbody><tr><td>Mahindra &amp; Mahindra (Mahindra tractors)</td><td class=\"kd-r\">23.57%</td><td class=\"kd-r\">23.81%</td><td class=\"kd-r\">24.65%</td><td class=\"kd-r\">23.44%</td></tr><tr><td>Mahindra &amp; Mahindra (Swaraj division)</td><td class=\"kd-r\">18.75%</td><td class=\"kd-r\">18.76%</td><td class=\"kd-r\">17.91%</td><td class=\"kd-r\">18.27%</td></tr><tr><td>International Tractors</td><td class=\"kd-r\">13.04%</td><td class=\"kd-r\">12.76%</td><td class=\"kd-r\">12.41%</td><td class=\"kd-r\">13.44%</td></tr><tr><td>TAFE</td><td class=\"kd-r\">11.24%</td><td class=\"kd-r\">11.27%</td><td class=\"kd-r\">10.53%</td><td class=\"kd-r\">12.03%</td></tr><tr><td>Escorts Kubota</td><td class=\"kd-r\">9.93%</td><td class=\"kd-r\">10.90%</td><td class=\"kd-r\">11.20%</td><td class=\"kd-r\">10.92%</td></tr><tr><td>John Deere India</td><td class=\"kd-r\">7.64%</td><td class=\"kd-r\">7.63%</td><td class=\"kd-r\">7.35%</td><td class=\"kd-r\">8.01%</td></tr><tr><td>Eicher Tractors</td><td class=\"kd-r\">6.48%</td><td class=\"kd-r\">6.21%</td><td class=\"kd-r\">5.58%</td><td class=\"kd-r\">6.07%</td></tr><tr><td>CNH Industrial (India)</td><td class=\"kd-r\">4.05%</td><td class=\"kd-r\">4.49%</td><td class=\"kd-r\">4.54%</td><td class=\"kd-r\">4.51%</td></tr><tr><td>Others</td><td class=\"kd-r\">5.30%</td><td class=\"kd-r\">4.18%</td><td class=\"kd-r\">5.84%</td><td class=\"kd-r\">3.32%</td></tr></tbody></table></div><p>Among the listed three, Escorts Kubota's revenue grew 16.2% in Jul–Sep 2026, faster than Indo Farm Equipment's 10.3% and VST Tillers' 2.1%, so its share of the three's combined revenue rose.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 488
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Operating margins narrowed at all three listed makers over five quarters: Escorts Kubota's from 12.9% in Jul–Sep 2025 to 8.9%, VST Tillers' from 13.0% to 10.9% and Indo Farm Equipment's from 12.3% to 11.7%.",
+   "body_html": "<p><b>Five quarters.</b> Escorts Kubota's operating margin held between 12.8% and 13.3% from Jul–Sep 2025 to Jan–Mar 2026, then fell to 11.1% in Apr–Jun 2026 and 8.9% in Jul–Sep 2026, while its operating profit dropped from ₹435 Cr in Oct–Dec 2025 to ₹288 Cr. VST Tillers' margin peaked at 14.3% in Jan–Mar 2026 and fell to 10.9%; Indo Farm Equipment's peaked at 13.9% in the same quarter and eased to 11.7%. Net profit did not follow margins quarter by quarter, because other income moved: Escorts Kubota's profit was highest, ₹386 Cr, in Apr–Jun 2026, when other income was ₹208 Cr, though its margin had already fallen.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter, and net profit (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Net profit Jul–Sep 2025</th><th class=\"kd-r\">Net profit Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a></td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">13.3%</td><td class=\"kd-r\">12.8%</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">318</td><td class=\"kd-r\">250</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">VST Tillers Tractors</a></td><td class=\"kd-r\">13.0%</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">14.3%</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">10.9%</td><td class=\"kd-r\">25</td><td class=\"kd-r\">22</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Indo Farm Equipment</a></td><td class=\"kd-r\">12.3%</td><td class=\"kd-r\">12.8%</td><td class=\"kd-r\">13.9%</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">11.7%</td><td class=\"kd-r\">5</td><td class=\"kd-r\">5</td></tr></tbody></table></div><p><b>Five years.</b> Escorts Kubota's yearly operating margin went from 13.1% in FY22 to 9.2% in FY23, back to 13.2% in FY24, 11.4% in FY25 and 13.0% in FY26, while its revenue grew from ₹7,238 Cr to ₹11,540 Cr, 12.4% a year over the four years. VST Tillers' margin moved from 12.8% in FY24 to 11.2% in FY25 and 13.4% in FY26. FinLit holds operating figures for Indo Farm Equipment only from FY25 (15.0%, then 13.2% in FY26) and for Gurunanak Agriculture India only for FY26 (22.6%). Net profit attributable to shareholders at Escorts Kubota was ₹736 Cr in FY22, ₹637 Cr in FY23, ₹1,049 Cr in FY24, ₹1,265 Cr in FY25 and ₹2,394 Cr in FY26 in FinLit's yearly data; the team's report of 11 Dec 2026 gives ₹1,366 Cr for FY26. The two FY26 figures disagree and FinLit's data do not say why; Escorts Kubota sold its railway business in 2025.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly operating margin</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a></td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">13.2%</td><td class=\"kd-r\">11.4%</td><td class=\"kd-r\">13.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">VST Tillers Tractors</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">12.8%</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">13.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Indo Farm Equipment</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">15.0%</td><td class=\"kd-r\">13.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GURUNANAK\">Gurunanak Agriculture India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">22.6%</td></tr></tbody></table></div><p><b>Inputs.</b> Steel and other commodities are the main input costs. The official wholesale price index was 12.29% higher in October 2026 than a year earlier, and Escorts Kubota named higher commodity costs among the reasons its farm machinery margin fell to 7.8% from 12.8% in Jul–Sep 2026. FinLit holds no official steel price series in this report's sources, so the costs are shown through the margins and the wholesale index.</p><p><b>Pricing power.</b> In the team's report of 11 Dec 2026, price rises lag commodity costs. When Escorts Kubota's margin fell to 9.2% in FY23 it recovered to 13.2% in FY24, a year later; within FY27 so far, its margin fell in two straight quarters while revenue still grew 16.2% in Jul–Sep 2026. CRISIL describes the sector as price sensitive in its TAFE rationale, and TAFE's operating profitability moved within 9.6% to 10.5% across FY24 and FY25. International Tractors kept an operating margin of 16–21% across five years, the widest band of steadiness in the sources.</p><p><b>Energy, labour and logistics.</b> FinLit's results data do not split the makers' costs into staff, power and freight, so these costs are not shown (see the method). ICRA names lower labour costs and a single plant among the reasons for International Tractors' higher margin.</p><p><b>Entry barriers.</b> The sources show five things a new maker would have to match. Distribution: TAFE sells through over 1,600 dealers in India, CRISIL reports. Scale: International Tractors' plant builds up to 3,00,000 tractors a year, and its planned 1 lakh-tractor second plant is to cost ₹800–1,000 Cr. Brands and technology partners: Escorts Kubota is majority owned by Kubota, and Japan's Yanmar holds 30.36% of International Tractors. Rules: the TREM-IV emission norms of January 2023 added about 15–20% to the price of tractors above 50 HP, a cost every maker must meet. Finance: John Deere India and International Tractors each back their own lender for buyers.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 572
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The listed tractor makers carry almost no debt: the median debt to equity across the 3 companies worth ₹100 Cr or more is 0.0, and Indo Farm Equipment's 0.27 is the highest of the 4.",
+   "body_html": "<p><b>Debt.</b> Escorts Kubota and VST Tillers Tractors show debt to equity of 0.00 in FinLit's data, and the median across the 3 companies worth ₹100 Cr or more is 0.0. Indo Farm Equipment, at 0.27 times equity, and Gurunanak Agriculture India, at 0.25, are the only listed makers with borrowings of note. The unlisted leaders are just as free of debt: CRISIL describes TAFE's balance sheet as debt-free, with a liquid surplus of about ₹7,600 Cr and a net worth of about ₹15,800 Cr at 30 Sep 2025, besides its 16.3% stake in AGCO Corporation of the United States. ICRA reports International Tractors' total debt at about ₹300 Cr at 31 Mar 2025, all lease obligations, against cash and liquid investments of ₹7,700–7,800 Cr at 30 Sep 2025.</p><p><b>Returns on capital.</b> Escorts Kubota's ROCE of 13.5% and ROE of 11.0% are the highest of the three larger listed makers; Indo Farm Equipment's ROCE of 8.4% and ROE of 4.5% the lowest. Escorts Kubota also pays the highest dividend yield, 2.14% (prices of 21 Dec 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns, listed makers</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">13.5%</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\">2.14%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">VST Tillers Tractors</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">9.3%</td><td class=\"kd-r\">0.79%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Indo Farm Equipment</a></td><td class=\"kd-r\">0.27</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">4.5%</td><td class=\"kd-r\">0.00%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GURUNANAK\">Gurunanak Agriculture India</a></td><td class=\"kd-r\">0.25</td><td class=\"kd-r\">15.7%</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">0.00%</td></tr></tbody></table></div><p><b>Capital spending.</b> FinLit's fact file holds no cash-flow statements for the listed makers, so their spending on plants is not shown. The one dated plan in this report's sources is International Tractors': ICRA reports capex plans of ₹800–1,000 Cr, mainly over FY27 to FY29, for a second plant of around 1 lakh tractors a year aimed at exports, and a research centre in Uttar Pradesh, to be met from cash accruals.</p><p><b>Working capital.</b> No cash-flow or receivable figures are held for these makers, so how much of their profit turns into cash is left out (see the method). ICRA notes that International Tractors' cash flow from operations has more than covered its capital spending over the years.</p><p><b>The sub-industry's own measures.</b> The autos family is judged by volumes by segment, average selling price, electric share and exports: Escorts Kubota sold 34,017 tractors and 1,764 construction machines in Jul–Sep 2026, International Tractors exported 30,000 tractors in FY25 and electric tractors were 0.02% of registrations in November 2026. The table gathers every such figure in this report's sources, each with its document: Escorts Kubota's sales and registrations, the unlisted makers' exports, and FADA's electric share. FinLit holds no average selling price for any maker. The Industry KPI registry, which will hold five quarters of these measures for every listed company, is not yet built for this family.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating figures (KPIs) from filings and FADA</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">Figure</th><th class=\"kd-r\">Period</th><th class=\"kd-r\">Change or note</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>Escorts Kubota</td><td>Tractors sold</td><td class=\"kd-r\">34,017</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">+0.4%</td><td class=\"kd-r\">Results, 2 Nov 2026</td></tr><tr><td>Escorts Kubota</td><td>Tractors sold</td><td class=\"kd-r\">70,879</td><td class=\"kd-r\">Apr–Sep 2026</td><td class=\"kd-r\">+10%</td><td class=\"kd-r\">Results, 2 Nov 2026</td></tr><tr><td>Escorts Kubota</td><td>Construction equipment sold</td><td class=\"kd-r\">1,764</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">+53.9%</td><td class=\"kd-r\">Results, 2 Nov 2026</td></tr><tr><td>Escorts Kubota</td><td>Farm machinery margin (EBIT)</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">from 12.8%</td><td class=\"kd-r\">Results, 2 Nov 2026</td></tr><tr><td>Escorts Kubota</td><td>Tractors registered</td><td class=\"kd-r\">1,14,468</td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">from 87,631</td><td class=\"kd-r\">FADA</td></tr><tr><td>Escorts Kubota</td><td>Tractors registered</td><td class=\"kd-r\">8,539</td><td class=\"kd-r\">Nov 2026</td><td class=\"kd-r\">10.92% share</td><td class=\"kd-r\">FADA</td></tr><tr><td>International Tractors</td><td>Tractors exported</td><td class=\"kd-r\">30,000</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">about −11%</td><td class=\"kd-r\">ICRA, 28 Nov 2025</td></tr><tr><td>International Tractors</td><td>Share of India's tractor exports</td><td class=\"kd-r\">30%</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">–</td><td class=\"kd-r\">ICRA, 28 Nov 2025</td></tr><tr><td>TAFE</td><td>Exports' share of its volume</td><td class=\"kd-r\">8%</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">–</td><td class=\"kd-r\">CRISIL, 9 Feb 2026</td></tr><tr><td>All makers</td><td>Electric share of tractors registered</td><td class=\"kd-r\">0.02%</td><td class=\"kd-r\">Nov 2026</td><td class=\"kd-r\">–</td><td class=\"kd-r\">FADA</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 400
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Crops and farm credit, the shift to 41–50 HP tractors that took 66% of volume, exports and foreign partners, and deals worth ₹2,300 Cr at TAFE drive the sub-industry after a record 10,50,077 registrations in FY26.",
+   "body_html": "<p>Four forces behind the tractor makers' volumes and margins appear in the sources. Each is described with its evidence; none is a forecast.</p><h3>Crops, monsoon and farm credit: a cyclical business</h3><p>Tractor demand follows the harvest. FY26's 10,50,077 registrations, up 18.95%, came after a monsoon FADA calls excellent and a record 378.54 million tonnes of foodgrain in 2025-26. The cycle also runs the other way. In FY23 Escorts Kubota's net profit fell to ₹637 Cr from ₹736 Cr and its operating margin to 9.2% from 13.1%, before recovering to ₹1,049 Cr and 13.2% in FY24; CRISIL reports that TAFE's volume grew only 1% in FY25 amid an erratic monsoon. In late 2026 the signs are mixed: a kharif crop 9.77 million tonnes above the five-year average, but rabi sowing about 9% behind and November registrations down 39.68%.</p><h3>The 41–50 HP shift, emission rules and the tax cut</h3><p>What farmers buy is changing. The 41–50 HP band rose from less than half of the industry's volume in fiscal 2020 to 66% in the nine months to December 2025, CRISIL reports, after the TREM-IV emission norms of January 2023 made tractors above 50 HP about 15–20% dearer. The reduction in GST on tractors from 22 Sep 2025, which CRISIL names among the reasons for FY26 demand, made 41–50 HP models cost about the same as a 51 HP one, in its words. Engines remain diesel: electric tractors were 0.02% of registrations in November 2026. ICRA notes International Tractors' collaboration with Yanmar and its planned research centre in Uttar Pradesh.</p><h3>Exports and foreign owners</h3><p>Foreign companies own or hold stakes in several of the makers. Escorts Kubota is majority owned by Japan's Kubota; Yanmar holds 30.36% of International Tractors; John Deere India belongs to Deere &amp; Company of the United States and CNH Industrial (India) to the CNH group; and TAFE holds 16.3% of AGCO Corporation of the United States. Exports give volume when India is weak, but they have been soft. International Tractors, with 30% of India's tractor exports in FY25, saw its exports fall about 11% to 30,000 tractors that year, which ICRA ties to higher tariffs and uncertainty in its markets; CRISIL reports TAFE's exports at 8% of its volume in FY25 and slowing in Turkey and Mexico.</p><h3>Deals, and a second business in construction equipment</h3><p>Three dated deals reshaped the group. Escorts Kubota sold its railway business in 2025. TAFE bought back the 20.7% of its shares held by AGCO for $260 million, about ₹2,300 Cr, in September 2025, after settling a dispute that lets it use the Massey Ferguson brand in India, Nepal and Bhutan, CRISIL reports. International Tractors bought 50% of Burder Industries of Australia for ₹58 Cr in FY25. Escorts Kubota's construction equipment sales rose 53.9% to 1,764 machines in Jul–Sep 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 466
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The TREM-IV emission norms of January 2023, the reduction in GST on tractors from 22 Sep 2025 and the Reserve Bank's rise in the repo rate to 6.00% in early December 2026 are the rules that moved tractor demand and costs.",
+   "body_html": "<p><b>Emission rules.</b> Tractor engines must meet the Tractor Emission Norms (TREM). TREM-IV, applied to tractors above 50 HP from January 2023, made those tractors about 15–20% dearer, CRISIL's TAFE rationale reports, and pushed buyers towards the 41–50 HP band. On the next stage, TREM V, CRISIL wrote on 9 Feb 2026 that the government may delay it because of the cost, and replace it with a milder version; it treats this as something to watch, not a decided rule.</p><p><b>Taxes.</b> GST on tractors was reduced from 22 Sep 2025, which CRISIL names among the reasons for FY26's demand. The official rate notice could not be read for this report, so the rates themselves are not given here; the industry report quotes them.</p><p><b>Farm policy and credit.</b> Crop estimates, minimum support prices and farm credit shape tractor demand, in the team's report; the Ministry of Agriculture's first estimate for 2026-27, of 26 Nov 2026, puts kharif foodgrain at 167.14 million tonnes. Tractors are often bought on loans, and the repo rate rose by 50 basis points to 6.00% in early December 2026, FADA reports, making vehicle loans dearer.</p><p><b>Government schemes.</b> ICRA and CRISIL mention the government's support for rural development and farm mechanisation, but no scheme page with dated amounts was readable for this report, so no scheme or outlay is given (see the method).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that touch tractor makers</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>TREM-IV emission norms for tractors above 50 HP</td><td>January 2023</td><td>all makers; made those tractors about 15–20% dearer (CRISIL)</td></tr><tr><td>GST on tractors reduced</td><td>22 Sep 2025</td><td>all makers and buyers; named by CRISIL among the drivers of FY26 demand</td></tr><tr><td>TREM V emission norms</td><td>under review (CRISIL, 9 Feb 2026)</td><td>all makers; CRISIL writes that the government may delay them</td></tr><tr><td>Crop estimates and minimum support prices</td><td>first estimate for 2026-27, 26 Nov 2026</td><td>farm incomes: kharif foodgrain 167.14 million tonnes</td></tr><tr><td>Repo rate raised by 50 basis points to 6.00%</td><td>early Dec 2026</td><td>buyers who borrow, and the makers' finance arms</td></tr><tr><td>Farm credit</td><td>ongoing</td><td>agricultural lending by banks, under the Reserve Bank's rules</td></tr><tr><td>Vehicle registration data</td><td>monthly</td><td>FADA collects the counts with the Ministry of Road Transport and Highways</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 224
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E across the 3 listed tractor makers with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">21.0</span>×; <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> of the 3 worth ₹100 Cr or more rose over the year, with a median move of <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−40.1</span>%.",
+   "body_html": "<p><b>Earnings multiples.</b> The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">21.0</span>× across the 3 companies with four quarters of profit in FinLit's data. Escorts Kubota trades at <span class=\"lv\" data-lv=\"c:ESCORTS:pe_ttm:1\">20.3</span> times its last four quarters' profit attributable to shareholders. VST Tillers trades at <span class=\"lv\" data-lv=\"c:VSTTILLERS:pe_ttm:1\">26.1</span> times its profit. Indo Farm Equipment trades at <span class=\"lv\" data-lv=\"c:INDOFARM:pe_ttm:1\">21.0</span> times its profit. The highest of the three multiples, VST Tillers', sits with the fastest five-year sales growth (13.2% a year) but also with profit that shrank 7.0% a year over five years (prices of 21 Dec 2026). Gurunanak Agriculture India has no P/E on this basis because FinLit holds no quarterly results for it.</p><p><b>Book multiples and yields.</b> The median P/B (market value over shareholders' funds) across the 3 is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.2</span>×; Indo Farm Equipment and Gurunanak Agriculture India trade below their book value, Escorts Kubota and VST Tillers at a little over twice it (prices of 21 Dec 2026). The median dividend yield is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.8</span>%. Escorts Kubota's is the highest, at 2.14% (prices of 21 Dec 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and price moves, 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">Below 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Escorts Kubota</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:pe_ttm:1\">20.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:pb:2\">2.25</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:dividend_yield:2\">2.14</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:ret_6m:1s\">−8.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:return_1y:1s\">−31.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESCORTS:pct_from_high:1\">40.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">VST Tillers Tractors</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:pe_ttm:1\">26.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:pb:2\">2.43</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:dividend_yield:2\">0.79</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:ret_6m:1s\">−29.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:return_1y:1s\">−42.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VSTTILLERS:pct_from_high:1\">49.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Indo Farm Equipment</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:pe_ttm:1\">21.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:pb:2\">0.94</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:ret_6m:1s\">−21.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:return_1y:1s\">−40.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDOFARM:pct_from_high:1\">50.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GURUNANAK\">Gurunanak Agriculture India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GURUNANAK:pb:2\">0.91</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GURUNANAK:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GURUNANAK:ret_6m:1s\">−32.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GURUNANAK:return_1y:1s\">−27.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GURUNANAK:pct_from_high:1\">45.2</span>%</td></tr></tbody></table></div><p><b>Breadth and returns.</b> Of the 3 companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> rose over the year and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell, and the median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−40.1</span>%. VST Tillers fell the most, 42.9%, and Escorts Kubota the least among the three, 31.2% (prices of 21 Dec 2026). Every company trades 40% or more below its 52-week high, from 40.3% at Escorts Kubota to 50.6% at Indo Farm Equipment (prices of 21 Dec 2026). The fall in prices came alongside the narrowing margins and the November slump in registrations described above; the data do not tie the moves to any one cause.</p><p><b>Against their history.</b> FinLit's file holds no past P/E series for these companies, so the multiples are compared with their own growth and returns rather than with earlier years. Escorts Kubota's profit grew 22.4% a year over five years on FinLit's ratio basis, Indo Farm Equipment's 16.6% and VST Tillers' shrank 7.0%.</p><p><b>Ownership and flows.</b> At 30 Sep 2026 Escorts Kubota's promoters, the Kubota group, held 68.04%, unchanged from a year earlier. Foreign institutions held 7.08%, 1.81 points more than a year earlier, and domestic institutions 10.00%, 1.80 points less. FinLit's shareholding figures for the three smaller makers are not in this report's sources. Among the unlisted makers, ICRA reports that the Mittal family holds 69.6% of International Tractors and Yanmar 30.36%, and CRISIL that the Amalgamations group's holding company owns 99.99% of TAFE.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 404
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A weak rabi crop with sowing about 9% behind, commodity costs that cut Escorts Kubota's farm margin to 7.8%, dearer loans at a 6.00% repo rate, competition and small-company risk are the main exposures.",
+   "body_html": "<p>Five risks follow from the figures in this report. Each names the companies most exposed according to the data; none is a forecast.</p><h3>The harvest and the rabi season</h3><p>Tractor sales rise and fall with crops. November 2026 registrations fell 39.68%, rural ones 36.76%, and FADA reports rabi sowing about 9% behind the previous year with stress in drought-hit pockets. All three makers with quarterly results depend on the domestic farm market; CRISIL reports that TAFE draws about 94% of its tractor volume from India. Escorts Kubota is the most exposed by size, with 34,017 tractors in Jul–Sep 2026; its construction equipment sales rose 53.9%.</p><h3>Commodity costs</h3><p>Steel and other commodities are the main input costs, and in the team's report of 11 Dec 2026 price rises lag commodity costs. Wholesale prices were 12.29% higher in October 2026 than a year earlier. Escorts Kubota's farm machinery margin fell to 7.8% from 12.8% on higher commodity costs, and its operating margin to 8.9%. VST Tillers is also exposed, with its margin down to 10.9% from 13.0%. Indo Farm Equipment's margin held best, at 11.7% against 12.3%.</p><h3>Dearer loans</h3><p>Tractors are often bought on loans, in the team's words. The Reserve Bank raised the repo rate by 50 basis points to 6.00% in early December 2026, FADA reports, making vehicle loans dearer just as vehicle makers announced price rises for January; only 40.09% of dealers across vehicle types expected growth in December. The listed makers carry almost no debt themselves (median debt to equity 0.0), so they carry little interest cost of their own; Indo Farm Equipment, at 0.27 times equity, has the most debt. FinLit holds no figures on the makers' exposure to the rupee.</p><h3>Competition and market share</h3><p>Escorts Kubota competes with Mahindra, TAFE, Sonalika, John Deere and New Holland. Mahindra's two tractor lines together lead with 23.81% and 18.76% of FY26 registrations, and the unlisted makers are large and cash-rich: TAFE holds a liquid surplus of about ₹7,600 Cr and International Tractors ₹7,700–7,800 Cr of cash and liquid investments. Escorts Kubota's share slipped to 10.92% in Nov 2026 from 11.20% a year earlier, after it gained in FY26. The three smaller listed makers do not appear by name in FADA's tables, which group makers under 1% as others.</p><h3>Small size, thin data and emission rules</h3><p>Three of the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies are small: Indo Farm Equipment is worth ₹<span class=\"lv\" data-lv=\"c:INDOFARM:market_cap:0g\">532</span> Cr and Gurunanak Agriculture India ₹<span class=\"lv\" data-lv=\"c:GURUNANAK:market_cap:0g\">32</span> Cr, and FinLit holds no quarterly results for Gurunanak, so its latest figures are a year old. A new emission stage applies to every maker: TREM-IV added about 15–20% to the price of tractors above 50 HP in January 2023, and CRISIL reports that TREM V may be delayed or softened. On sustainability disclosure, FinLit does not yet hold the companies' BRSR reports, so their emissions are not shown.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 477
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "FADA's December registrations in early January 2027, the Union Budget on 1 Feb 2027, Oct–Dec results by 14 Feb 2027 and the second crop estimates in Feb–Mar 2027 will show where tractor demand and margins stand.",
+   "body_html": "<p>These are the numbers and dates that will show where the tractor makers stand. None of them is a forecast.</p><p>FADA's December 2026 registrations, due in early January 2027, will show whether November's 39.68% fall was the record base or a turn in demand, and whether Escorts Kubota holds its 10.92% share. Escorts Kubota's monthly sales releases give its own volumes before its results. The Oct–Dec 2026 results, due by 14 Feb 2027, include November, when Diwali fell this year (8 Nov, FADA), and will show whether the combined operating margin recovers from 9.1%. The Union Budget on 1 Feb 2027 sets taxes and spending. The Ministry of Agriculture's second advance estimates in February and March 2027 will show the rabi crop after sowing ran about 9% behind. The monthly wholesale price index tracks input costs after October's 12.29%, and the Reserve Bank's meetings set the repo rate after its rise to 6.00%. For the unlisted side, new rationales from CRISIL and ICRA would give TAFE's and International Tractors' FY26 revenue and profit.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th><th>Source</th></tr></thead><tbody><tr><td>FADA's December 2026 registrations</td><td>whether the November fall of 39.68% carries on; maker-wise shares</td><td>early Jan 2027</td><td>FADA</td></tr><tr><td>Escorts Kubota's monthly tractor sales</td><td>volumes after 34,017 in Jul–Sep 2026</td><td>start of each month</td><td>NSE filings</td></tr><tr><td>Oct–Dec 2026 results</td><td>whether margins recover from 9.1% combined</td><td>by 14 Feb 2027</td><td>NSE and BSE filings</td></tr><tr><td>Union Budget</td><td>taxes, farm credit and rural spending</td><td>1 Feb 2027</td><td>Ministry of Finance</td></tr><tr><td>Second advance crop estimates</td><td>the rabi harvest after sowing ran about 9% behind</td><td>Feb–Mar 2027</td><td>Ministry of Agriculture</td></tr><tr><td>Wholesale prices (WPI)</td><td>input costs after 12.29% in Oct 2026</td><td>monthly</td><td>Office of the Economic Adviser</td></tr><tr><td>Reserve Bank policy</td><td>the cost of tractor loans after the rise to 6.00%</td><td>each policy meeting</td><td>RBI</td></tr><tr><td>Rating rationales of the unlisted makers</td><td>TAFE's and International Tractors' FY26 figures</td><td>as published</td><td>CRISIL, ICRA</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 173
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Escorts Kubota is the largest of the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed tractor makers, worth ₹26,691 Cr (prices of 21 Dec 2026); TAFE, the largest unlisted maker by sales, reported FY25 net sales of ₹12,632 Cr.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed tractor makers by market value on 21 Dec 2026, in order (prices of 21 Dec 2026), then the four largest unlisted makers. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025 unless stated; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. The sub-industry has fewer than 15 listed companies, so every one has its own snapshot; FinLit's file holds no listing dates, so new listings are not marked out.</p><h3>1. Escorts Kubota</h3><p>Majority owned by Japan's Kubota, it makes Farmtrac, Powertrac and Kubota tractors across horsepower bands and construction equipment such as cranes, loaders and compactors; it sold its railway business in 2025. Worth ₹<span class=\"lv\" data-lv=\"c:ESCORTS:market_cap:0g\">26,691</span> Cr, <span class=\"lv\" data-lv=\"c:ESCORTS:share_of_value_pct:1\">88.9</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹3,243 Cr (+16.2%), operating profit ₹288 Cr at an 8.9% margin and net profit attributable to shareholders ₹250 Cr (−21.4%); it sold 34,017 tractors (+0.4%) and 1,764 construction machines (+53.9%). Its FY26 revenue was ₹11,540 Cr at a 13.0% operating margin, and it had 10.90% of FY26 tractor registrations. It trades at <span class=\"lv\" data-lv=\"c:ESCORTS:pe_ttm:1\">20.3</span> times earnings and <span class=\"lv\" data-lv=\"c:ESCORTS:pb:2\">2.25</span> times book, with an ROE of 11.0% and no debt; the stock <span class=\"lv\" data-lv=\"w:c:ESCORTS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ESCORTS:return_1y:1\">31.2</span>% over the year. Promoters hold 68.04%. <a class=\"kd-lk2\" href=\"/stocks/ESCORTS\">Open the Escorts Kubota company report</a>.</p><h3>2. VST Tillers Tractors</h3><p>A maker of small tractors and power tillers; worth ₹<span class=\"lv\" data-lv=\"c:VSTTILLERS:market_cap:0g\">2,770</span> Cr, <span class=\"lv\" data-lv=\"c:VSTTILLERS:share_of_value_pct:1\">9.2</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹322 Cr (+2.1%), operating profit ₹35 Cr at a 10.9% margin against 13.0%, and net profit ₹22 Cr (−10.3%). Its other income swings widely: a negative ₹31 Cr in Jan–Mar 2026 left that quarter's profit at ₹5 Cr. FY26 revenue was ₹1,240 Cr, up from ₹995 Cr, at a 13.4% margin, with net profit of ₹105 Cr. Its sales grew 13.2% a year over five years, the fastest here, while profit shrank 7.0% a year. It trades at <span class=\"lv\" data-lv=\"c:VSTTILLERS:pe_ttm:1\">26.1</span> times earnings and <span class=\"lv\" data-lv=\"c:VSTTILLERS:pb:2\">2.43</span> times book, with an ROE of 9.3% and no debt; the stock <span class=\"lv\" data-lv=\"w:c:VSTTILLERS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:VSTTILLERS:return_1y:1\">42.9</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/VSTTILLERS\">Open the VST Tillers Tractors company report</a>.</p><h3>3. Indo Farm Equipment</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:INDOFARM:market_cap:0g\">532</span> Cr, <span class=\"lv\" data-lv=\"c:INDOFARM:share_of_value_pct:1\">1.8</span>% of the sub-industry; FinLit's sources do not describe its products beyond its classification as a tractor maker. In Jul–Sep 2026 revenue was ₹115 Cr (+10.3%), operating profit ₹13 Cr at an 11.7% margin against 12.3%, and net profit ₹5 Cr (+8.4%), the only listed maker whose profit grew in the quarter. Its revenue was highest in Jan–Mar 2026 at ₹134 Cr. FY26 revenue was ₹440 Cr against ₹387 Cr in FY25, with net profit of ₹25 Cr and a 13.2% operating margin. It trades at <span class=\"lv\" data-lv=\"c:INDOFARM:pe_ttm:1\">21.0</span> times earnings and <span class=\"lv\" data-lv=\"c:INDOFARM:pb:2\">0.94</span> times book, with an ROE of 4.5% and debt of 0.27 times equity, the highest here; the stock <span class=\"lv\" data-lv=\"w:c:INDOFARM:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:INDOFARM:return_1y:1\">40.1</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/INDOFARM\">Open the Indo Farm Equipment company report</a>.</p><h3>4. Gurunanak Agriculture India</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:GURUNANAK:market_cap:0g\">32</span> Cr, <span class=\"lv\" data-lv=\"c:GURUNANAK:share_of_value_pct:1\">0.1</span>% of the sub-industry. It was the smallest company here by value (prices of 21 Dec 2026). FinLit's sources do not describe its products. FinLit holds only its yearly results: revenue of ₹39 Cr in FY23, ₹44 Cr in FY24 and FY25 and ₹42 Cr in FY26, with net profit rising from ₹1 Cr to ₹6 Cr and an operating margin of 22.6% in FY26. Its ROCE is 15.7% and ROE 10.1%, with debt of 0.25 times equity. With no quarterly results it has no P/E on the report's basis; it trades at <span class=\"lv\" data-lv=\"c:GURUNANAK:pb:2\">0.91</span> times book, and the stock <span class=\"lv\" data-lv=\"w:c:GURUNANAK:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:GURUNANAK:return_1y:1\">27.2</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/GURUNANAK\">Open the Gurunanak Agriculture India company report</a>.</p><h3>Outside this list: Mahindra &amp; Mahindra</h3><p>India's largest tractor seller is listed but sits outside this sub-industry: FinLit classifies Mahindra &amp; Mahindra under Passenger Cars &amp; Utility Vehicles, so its figures are in that report. In FADA's FY26 table its Mahindra tractors had 2,49,973 registrations (23.81%) and its Swaraj division 1,96,975 (18.76%).</p><h3>Unlisted: Tractors and Farm Equipment (TAFE)</h3><p>The Chennai-based Amalgamations group's tractor maker, with plants at Madurai and Doddaballapur; it sells Massey Ferguson tractors in India, Nepal and Bhutan and is the second-largest maker with its subsidiary TAFE Motors and Tractors, at 18% of the market in the nine months to December 2025, CRISIL reports. Group net sales were ₹12,632 Cr in FY25 against ₹12,285 Cr, and profit after tax ₹1,655 Cr against ₹1,827 Cr; tractors are about 90% of revenue. It is debt-free, with a liquid surplus of about ₹7,600 Cr at 30 Sep 2025, over 1,600 dealers, and in September 2025 bought back AGCO's 20.7% stake for about ₹2,300 Cr. FADA counted 1,18,326 of its tractors in FY26. Source: <a href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html\">CRISIL rating rationale, 9 Feb 2026</a>.</p><h3>Unlisted: International Tractors (Sonalika)</h3><p>The Sonalika group's tractor maker, owned 69.6% by the Mittal family and 30.36% by Yanmar, sells 20–120 HP tractors under the Sonalika, Solis and Yanmar brands from one plant at Hoshiarpur with capacity of 3,00,000 tractors a year. ICRA reports consolidated operating income of ₹10,021.8 Cr in FY25 (₹9,485.4 Cr in FY24), profit after tax of ₹1,780.9 Cr and an operating margin of 18.8%. It had a 13.2% domestic share and 30% of India's tractor exports in FY25, cash and liquid investments of ₹7,700–7,800 Cr at 30 Sep 2025, and plans ₹800–1,000 Cr of spending on a second plant. FADA counted 1,34,030 of its tractors in FY26 (12.76%). Source: <a href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/139360\">ICRA rating rationale, 28 Nov 2025</a>.</p><h3>Unlisted: John Deere India</h3><p>The Indian company of the United States' Deere &amp; Company, which makes and sells John Deere farm equipment, including tractors, in India; its subsidiary John Deere Financial India lends to its buyers, ICRA reports. FADA counted 80,086 of its tractors in FY26, 7.63% of the market, and 6,265 in November 2026, 8.01%. FinLit found no published rating rationale or annual report with its revenue, so no rupee figure is given. Source: <a href=\"https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf\">FADA, FY26 retail data</a>.</p><h3>Unlisted: CNH Industrial (India)</h3><p>Part of the CNH group, which FADA lists as a tractor maker. FADA counted 47,122 of its tractors in FY26, 4.49% of the market and up from 4.05% in FY25, and 3,526 in November 2026, 4.51%. FinLit found no published rating rationale with its revenue, so no rupee figure is given. Source: <a href=\"https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf\">FADA, FY26 retail data</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1035
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "8 short answers, each with a figure and its period from this report.",
+   "body_html": "<details><summary>Why did tractor makers' profit fall in Jul–Sep 2026 when revenue rose?</summary><p>Margins narrowed. The 3 listed makers with results grew revenue 14.6% to ₹3,680 Cr, but their combined operating margin fell to 9.1% from 12.9% and net profit attributable to shareholders fell 20.2% to ₹278 Cr. Escorts Kubota named higher commodity costs, lower other income and higher overheads; its farm machinery margin fell to 7.8% from 12.8%.</p></details><details><summary>Why were tractor registrations down so much in November 2026?</summary><p>November 2025 was a record month. FADA counted 78,226 tractors in Nov 2026, 39.68% fewer than 1,29,675 a year earlier; it also reports rabi sowing about 9% behind. April to November 2026 was still up 6.75% at 7,16,622.</p></details><details><summary>How big is India's tractor market?</summary><p>India registered 10,50,077 tractors in FY26, 18.95% more than in FY25 and the first year above 10 lakh, according to FADA. FinLit holds no official rupee value for the market.</p></details><details><summary>Is Mahindra in this sub-industry?</summary><p>No. FinLit lists Mahindra &amp; Mahindra under Passenger Cars &amp; Utility Vehicles, though it is the largest tractor seller: its Mahindra tractors had 23.81% of FY26 registrations and its Swaraj division 18.76%.</p></details><details><summary>Which are the largest unlisted tractor makers?</summary><p>TAFE reported FY25 net sales of ₹12,632 Cr (CRISIL) and International Tractors, the Sonalika maker, consolidated operating income of ₹10,021.8 Cr (ICRA). John Deere India had 7.63% and CNH Industrial (India) 4.49% of FY26 registrations.</p></details><details><summary>How concentrated is the listed sub-industry?</summary><p>Very. Escorts Kubota is <span class=\"lv\" data-lv=\"c:ESCORTS:share_of_value_pct:1\">88.9</span>% of the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed makers' ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">30,025</span> Cr of value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the other three together are the rest.</p></details><details><summary>What do tractor stocks trade at, and how did they move?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">21.0</span>× across the 3 companies with four quarters of profit. <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> of the 3 companies worth ₹100 Cr or more rose over the year, with a median move of <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−40.1</span>%.</p></details><details><summary>Do tractor makers carry much debt?</summary><p>Hardly any. The median debt to equity across the 3 listed companies worth ₹100 Cr or more is 0.0; Indo Farm Equipment's 0.27 is the highest. CRISIL calls TAFE debt-free, and International Tractors' debt of about ₹300 Cr is all leases.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 359
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Plain definitions of the 12 terms this report uses.",
+   "body_html": "<dl><dt>Horsepower (HP) band</dt><dd>Tractors are grouped by engine power; most Indian farms buy 31–50 HP models, while bigger farms and haulage use 50 HP and above.</dd><dt>Registrations (retail)</dt><dd>Tractors registered with India's transport offices in a month, as FADA counts them: the closest measure of sales to farmers, as against makers' dispatches to dealers.</dd><dt>TREM</dt><dd>Tractor Emission Norms: the engine emission standards for tractors; TREM-IV applies to tractors above 50 HP from January 2023.</dd><dt>Kharif and rabi</dt><dd>India's two main crop seasons: kharif is sown with the monsoon and harvested in autumn; rabi is sown in winter and harvested in spring.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>EBIT margin</dt><dd>Profit after depreciation but before interest and tax, as a share of revenue; the basis of Escorts Kubota's farm machinery margin.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest on cash and gains on investments; not part of revenue or operating profit.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests; the basis earnings per share is quoted on.</dd><dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>P/B</dt><dd>Market value divided by shareholders' funds (book value).</dd><dt>ROCE</dt><dd>Return on capital employed: operating profit over all the capital a company uses, debt included.</dd><dt>Rating rationale</dt><dd>A credit rating agency's published reasons for a rating, with the company's reported figures; a source for unlisted companies.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 239
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data read on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; registrations from FADA's FY26 and November 2026 releases; unlisted makers' figures from ICRA and CRISIL rating rationales.",
+   "body_html": "<p><b>What the figures cover.</b> The sub-industry is the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies FinLit's classification table places in Tractors, a basic industry of Agricultural, Commercial &amp; Construction Vehicles (NSE Indices' classification, July 2023): 4 companies in FinLit's data of 21 Dec 2026. Market values, ratios (P/B, ROE, ROCE, debt to equity, operating margin, dividend yield, five-year growth) and price moves are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Medians and the counts of stocks that rose or fell cover the 3 companies worth ₹100 Cr or more, each over those with the figure. No company here is inside another's results, and no listing has stopped trading, so nothing is left out of the sums. Mahindra &amp; Mahindra, the largest tractor seller, is classified by FinLit under Passenger Cars &amp; Utility Vehicles and is not in this report's sums.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), worked out by FinLit the same way for every company. FinLit's stored results hold four quarters for 3 companies, so the median P/E of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">21.0</span>× is over those 3; Gurunanak Agriculture India has no quarterly results and so no P/E here. The screener's own P/E can differ where it is the data provider's figure of an earlier date.</p><p><b>Results.</b> Quarterly and yearly results are FinLit results data, consolidated where the company reports consolidated figures. Revenue is revenue from operations; other income is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA). <b>Net profit</b> is the consolidated net profit attributable to shareholders, after minority interests: the basis EPS is quoted on. A company's own release can give a different figure, quoted here only with its basis. The quarterly sums cover the 3 companies with a five-quarter series (Escorts Kubota, VST Tillers Tractors and Indo Farm Equipment). Quarter labels name the quarter's months: Jul–Sep 2026 is the quarter to 30 Sep 2026.</p><p><b>Figures from FinLit's report of 11 Dec 2026.</b> Escorts Kubota's volumes, farm machinery margin and statements of 2 Nov 2026, its shareholding at 30 Sep 2026, its FY26 profit of ₹1,366 Cr, the crop estimates, CPI, WPI and the descriptions of Escorts Kubota and VST Tillers come from FinLit's analyst-written report of that date, which uses market values of 11 Dec 2026.</p><h4>Sources</h4><ul><li>Registrations, maker-wise shares, fuel shares, the dealer survey, the repo rate and rabi sowing: <a href=\"https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf\">FADA, November 2026 vehicle retail data</a> (7 Dec 2026), gathered from 1,469 of 1,470 transport offices with the Ministry of Road Transport and Highways.</li><li>FY26 registrations and maker-wise shares: <a href=\"https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf\">FADA, FY 2026 and March 2026 vehicle retail data</a> (April 2026; collated on 2 Apr 2026).</li><li>International Tractors: <a href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/139360\">ICRA rating rationale, 28 Nov 2025</a> (FY25 figures).</li><li>TAFE, the 41–50 HP shift, TREM-IV and the GST reduction: <a href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html\">CRISIL rating rationale for Tractors and Farm Equipment, 9 Feb 2026</a> (FY25 figures).</li><li>John Deere India's captive financier: <a href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/136114\">ICRA rating rationale for John Deere Financial India, 30 Jun 2025</a>.</li><li>Crop estimates: Ministry of Agriculture, first advance estimates for 2026-27 (26 Nov 2026), as quoted in FinLit's report of 11 Dec 2026; prices: MoSPI and the Office of the Economic Adviser (October 2026).</li><li>Company results and statements: filings on <a href=\"https://www.nseindia.com/\">NSE</a> (Escorts Kubota, 2 Nov 2026).</li></ul><p><b>Unlisted makers.</b> The four unlisted makers and their figures come from FinLit's checked, source-cited file of unlisted players (checked on 21 Dec 2026): registrations from FADA, and revenue, profit and other figures from the published rationales of SEBI-registered rating agencies. They are reported figures with their period, never estimates and never live; listed-only sums, shares of value and medians leave them out. Each agency's margin is on its own basis. John Deere India and CNH Industrial (India) have no rationale or annual report with revenue in FinLit's sources, so only their registrations are shown. The official GST notice on the PIB site refused FinLit's reader on 21 Dec 2026, so the GST rates are not given.</p><p>FinLit describes the sub-industry and makes no forecast and no recommendation.</p><h4>Not covered here, and why</h4><ul><li><b>Energy, labour and logistics</b>: FinLit's results data do not split the tractor makers' costs into staff, power and freight, so the costs other than materials that move margins cannot be shown; the cost lines come with the companies' filings (plan A2)</li><li><b>Unit economics</b>: FinLit holds no per-tractor figures (average selling price, revenue or operating profit per tractor) from the makers' filings, and the report works out none itself from two different documents; they come with the filings KPIs (plan A2)</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow statements or receivable and inventory days for these makers, so how much profit turned into cash cannot be shown; the cash-flow lines come with the companies' filings (plan A2)</li><li><b>Government schemes</b>: FinLit holds no readable official page with the dated outlays of the central schemes for farm mechanisation in this report's sources (the PIB site refused FinLit's reader on 21 Dec 2026), so no scheme or amount is given; the ministries' scheme pages come with a later source pass</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures for these makers; they come with plan A10</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures, so no emissions, energy, water or safety figures are given; they come with the companies' filings (plan A2)</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet for the autos family, and the fact file's kpis say there is no KPI list for this industry yet, so FinLit holds no five-quarter KPI rows per company; the operating figures it does hold are in the balance sheet section</li><li><b>Named mid-size companies</b>: The sub-industry has 4 listed companies in FinLit's data of 21 Dec 2026, fewer than the 15 this aspect looks beyond, so no company comes after the top 15; every listed company has its own snapshot</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1013
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "took in ₹3,680 Cr of revenue in Jul–Sep 2026"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "sell them mostly to farmers through dealers"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the makers send their tractors to dealers"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "All 4 listed companies sit in the one basic industry, Tractors"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "groups the rest as others: 4.18% of FY26 registrations"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The largest five, and so the largest ten, are all of them"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The 4 listed tractor makers worth ₹30,025 Cr are one of the four parts"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the 41–50 HP band rose from less than 50% of the industry's volume"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Registrations fell 36.76% at rural offices"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "In FY26 India registered 10,50,077 tractors"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "with a 30% share of the industry's exports in FY25"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "can build 3,00,000 tractors a year on three shifts"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "operating profit (EBITDA, before interest, depreciation, other income and tax) was ₹288 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the three companies' combined revenue from operations was ₹3,680 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at 1 and fell at 2"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In its results of 2 Nov 2026 it put the fall in margin down to higher commodity costs"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "combined revenue was highest in Oct–Dec 2025"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Escorts Kubota earns an ROE (return on equity, profit over shareholders' funds) of 11.0%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Escorts Kubota gained the most, from 9.93% to 10.90%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "reports TAFE group net sales of ₹12,632 Cr in FY25"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Escorts Kubota's operating margin held between 12.8% and 13.3%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Escorts Kubota's yearly operating margin went from 13.1% in FY22"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The official wholesale price index was 12.29% higher in October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "When Escorts Kubota's margin fell to 9.2% in FY23 it recovered to 13.2% in FY24"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "TAFE sells through over 1,600 dealers in India"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "the median across the 3 companies worth ₹100 Cr or more is 0.0"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "ICRA reports capex plans of ₹800–1,000 Cr"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The autos family is judged by volumes by segment"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "In FY23 Escorts Kubota's net profit fell to ₹637 Cr from ₹736 Cr"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "electric tractors were 0.02% of registrations in November 2026"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "TAFE holds 16.3% of AGCO"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "TAFE bought back the 20.7% of its shares held by AGCO"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "applied to tractors above 50 HP from January 2023"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "GST on tractors was reduced from 22 Sep 2025"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "across the 3 companies with four quarters of profit in FinLit's data"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "rose over the year and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Escorts Kubota's promoters, the Kubota group, held 68.04%"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign institutions held 7.08%, 1.81 points more than a year earlier"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "raised the repo rate by 50 basis points to 6.00%"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Escorts Kubota's farm machinery margin fell to 7.8% from 12.8% on higher commodity costs"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "TREM-IV added about 15–20% to the price of tractors above 50 HP"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "the only listed maker whose profit grew in the quarter"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due in early January 2027"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data do not split the tractor makers' costs into staff, power and freight, so the costs other than materials that move margins cannot be shown; the cost lines come with the companies' filings (plan A2)"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit holds no per-tractor figures (average selling price, revenue or operating profit per tractor) from the makers' filings, and the report works out none itself from two different documents; they come with the filings KPIs (plan A2)"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements or receivable and inventory days for these makers, so how much profit turned into cash cannot be shown; the cash-flow lines come with the companies' filings (plan A2)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit holds no readable official page with the dated outlays of the central schemes for farm mechanisation in this report's sources (the PIB site refused FinLit's reader on 21 Dec 2026), so no scheme or amount is given; the ministries' scheme pages come with a later source pass"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures for these makers; they come with plan A10"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures, so no emissions, energy, water or safety figures are given; they come with the companies' filings (plan A2)"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet for the autos family, and the fact file's kpis say there is no KPI list for this industry yet, so FinLit holds no five-quarter KPI rows per company; the operating figures it does hold are in the balance sheet section"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 4 listed companies in FinLit's data of 21 Dec 2026, fewer than the 15 this aspect looks beyond, so no company comes after the top 15; every listed company has its own snapshot"
+  }
+ }
+}

@@ -67,8 +67,21 @@ def test_the_scan_never_loads_a_lazily_named_module():
 def test_a_snapshot_is_quick_and_carries_the_process_figures():
     snap = W.snapshot()
     assert {"t", "upMin", "rssMb", "pyBlocksK", "scanMs", "top", "objects", "censusMs"} <= set(snap)
-    assert snap["scanMs"] < 2000 and isinstance(snap["top"], list)
+    assert isinstance(snap["top"], list)
     json.dumps(snap)
+    # The speed is measured in a fresh process that has loaded the website (finlit.api), as the live web process has, with a large holder added
+    # (a 1,000,000-entry module dict, about 450 MB), not in this test process: a CI shard's process carries threads the earlier test files left
+    # running, and scanMs is wall-clock time (21 Dec 2026: 6.3 s after the shards were regrouped). Measured: the scan samples sizes and takes about
+    # 10 ms with that holder; a scan that walked it in full would take about 4.3 s and fail the same 2 s limit.
+    code = ("import json, finlit.api, finlit.webmem as W\n"
+            "finlit.api._ci_load = {f'k{i}': [i, str(i), {'v': i}] for i in range(1_000_000)}\n"
+            "s = W.snapshot()\n"
+            "assert any(t['name'] == 'finlit.api._ci_load' for t in s['top']), s['top']\n"
+            "print(json.dumps({'scanMs': s['scanMs'], 'censusMs': s['censusMs'], 'top': len(s['top'])}))")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120, cwd=str(Path(__file__).resolve().parents[1]),
+                         env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1])})
+    fresh = json.loads(out.stdout.strip().splitlines()[-1])
+    assert fresh["scanMs"] < 2000, fresh
 
 
 class KeyedRedis:

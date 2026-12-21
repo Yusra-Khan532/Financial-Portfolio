@@ -133,6 +133,11 @@ class LoopWatch:
 
     def _watch(self) -> None:
         while not self._stop.wait(self.beat):
+            # A watch whose loop has ended (its beat task finished or the loop closed without stop(): a test's app whose shutdown did not run) stops:
+            # with no beat its lag only grows, and it reported that as a stall with whatever stack the thread ran next (21 Dec 2026: a second
+            # "event loop blocked for 2.9 s" in test_looplag631 on #2042, from an app of an earlier test). On the server the loop lives until shutdown.
+            if (self._task is not None and self._task.done()) or (self.loop is not None and self.loop.is_closed()):
+                return
             last = self.last
             lag = time.monotonic() - last
             held = self._held
