@@ -164,6 +164,8 @@ SECTIONS = {   # name -> (route, what it is)
     "forecast": ("/api/outlook/{s}", "FinLit's profit and revenue forecasting for the company (Platinum)"),
     "macro_outlook": ("/api/stocks/{s}/macro-outlook", "how the economy's signals bear on the company's sector"),
     "trading_facts": ("/api/stocks/{s}/trading", "F&O lot size, margin trading eligibility, circuit limits, surveillance"),
+    "promises": ("/api/stocks/{s}/promises", "what management said in its calls (guidance, margins), each quoted with its page and date, beside what the company "
+                 "reported next: in line, above, below, not reported yet or not measured (task #839)"),
 }
 
 
