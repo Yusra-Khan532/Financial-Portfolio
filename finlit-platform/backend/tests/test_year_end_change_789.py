@@ -39,3 +39,13 @@ def test_the_results_table_and_the_ratio_history_name_the_same_year_alike():
     assert ratios._fy({"header": "Sep 2025"}, 9, m) == "FY25" and ratios._fy({"header": "Mar 2026"}, 9, m) == "FY26"
     assert ratios._fy({"header": "Sep 2025"}, 9) == "FY26"                                 # without the map: the old name
     assert ratios._fy({"header": "Dec 2025"}, 3, {"2026-03": "FY26"}) is None              # an interim row of a March company is still dropped
+
+
+def test_june_and_december_year_ends_that_moved_to_march_have_one_label_per_year():
+    """Found by the odd A3 session (18 Dec 2026), measured on the live financials: Gillette India and P&G Hygiene ended their year in June until
+    June 2024 and then in March (FY25 twice: June 2024 and March 2025); Nestle India ended in December until December 2023 (FY24 twice)."""
+    unique_years = statements.unique_years
+    gillette = [date(2022, 6, 30), date(2023, 6, 30), date(2024, 6, 30), date(2025, 3, 31), date(2026, 3, 31)]
+    assert unique_years(["FY23", "FY24", "FY25", "FY25", "FY26"], gillette) == ["FY22", "FY23", "FY24", "FY25", "FY26"]
+    nestle = [date(2023, 12, 31), date(2024, 3, 31), date(2025, 3, 31), date(2026, 3, 31)]
+    assert unique_years(["FY24", "FY24", "FY25", "FY26"], nestle) == ["FY23", "FY24", "FY25", "FY26"]

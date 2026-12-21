@@ -177,6 +177,70 @@ async def _refresh_history(store) -> None:
         _history["task"] = None
 
 
+# ------------------------------------------------------------------------------------------------ the IPO records the crawler page reads (task #757)
+# The crawler page of one IPO (/ipo/<id>, finlit/web.py) read its record with two statements per page, kept ten minutes in one process. A crawler opens
+# each of about 2,200 IPO pages once, so every page was a database round trip; on 13-14 Dec and 18 Dec 2026, while rolling deploys loaded the server,
+# those statements passed the 10 s web limit and Google counted 21 IPO pages as server errors (503 after 25-55 s). Now one copy of every IPO's public
+# record (the same two statements, run once for all issues) is kept in this process and read from memory. Older than RECORDS_TTL_S it is rebuilt in the
+# background while the current copy keeps answering; a failed rebuild keeps the copy. An id not in the copy (a brand-new issue, or a made-up number)
+# is looked up on its own, as before. Public data only (the IPO table); nothing per visitor. About 2,200 rows.
+RECORDS_TTL_S = 600                     # the same freshness as the per-page copy it replaces (ten minutes); the IPO data jobs run every 30 minutes
+MORE_SQL = ("SELECT detail -> 'people' AS people, detail -> 'objects' AS objects, detail -> 'company' AS company, detail -> 'documents' AS documents "
+            "FROM ipo_gmp WHERE ig_id = $1")
+MORE_ALL_SQL = ("SELECT ig_id, detail -> 'people' AS people, detail -> 'objects' AS objects, detail -> 'company' AS company, detail -> 'documents' AS documents "
+                "FROM ipo_gmp")
+_records: Dict[str, Any] = {"t": 0.0, "rows": None, "more": None, "task": None, "lock": None}
+
+
+def page_record(r: Dict[str, Any], more: Optional[Dict[str, Any]], today: date) -> Dict[str, Any]:
+    """The record the crawler page of one IPO renders: the IPO report's row plus the offer document's details (task #665, part 8)."""
+    rec = row(dict(r), today)
+    m = dict(more) if more else {}
+    rec["more"] = {"issue": _j(r["issue"]) or {}, "timetable": _j(r["tt"]) or {}, **{k: _j(m.get(k)) for k in ("people", "objects", "company", "documents")}}
+    return rec
+
+
+async def _build_records(store) -> tuple:
+    async with store.pool.acquire() as conn:
+        rows = {x["ig_id"]: dict(x) for x in await conn.fetch(ROWS_SQL, None)}
+        more = {x["ig_id"]: dict(x) for x in await conn.fetch(MORE_ALL_SQL)}
+    return rows, more
+
+
+async def _refresh_records(store) -> None:
+    try:
+        rows, more = await _build_records(store)
+        _records.update(t=time.monotonic(), rows=rows, more=more)
+    except Exception:
+        log.warning("IPO records for the crawler pages not rebuilt; the previous copy is kept", exc_info=True)
+    finally:
+        _records["task"] = None
+
+
+async def crawler_record(store, ig_id: int) -> Optional[Dict[str, Any]]:
+    """One IPO's record for its crawler page, None when there is no such IPO. Read from the copy of every IPO's record (built once, then rebuilt in the
+    background); an id the copy does not hold is looked up on its own, so a new issue has its page before the next rebuild."""
+    if _records["rows"] is None:
+        if _records["lock"] is None:
+            _records["lock"] = asyncio.Lock()
+        async with _records["lock"]:            # many crawler requests at once after a restart: one build
+            if _records["rows"] is None:
+                try:
+                    rows, more = await _build_records(store)
+                    _records.update(t=time.monotonic(), rows=rows, more=more)
+                except Exception:
+                    log.warning("IPO records for the crawler pages not built; this page is looked up on its own", exc_info=True)
+    elif time.monotonic() - _records["t"] >= RECORDS_TTL_S and not _records.get("task"):
+        _records["task"] = asyncio.create_task(_refresh_records(store))
+    rows = _records["rows"]
+    if rows is not None and ig_id in rows:
+        return page_record(rows[ig_id], (_records["more"] or {}).get(ig_id), _today())
+    async with store.pool.acquire() as conn:
+        r = await conn.fetchrow(ROWS_SQL, ig_id)
+        more = await conn.fetchrow(MORE_SQL, ig_id) if r else None
+    return page_record(dict(r), dict(more) if more else None, _today()) if r else None
+
+
 @router.get("/api/ipos/history")
 async def history(request: Request) -> Response:
     """Public. Every IPO on record as a light row, newest first. Sent from the copy in memory: once it is older than five minutes, it is rebuilt in the

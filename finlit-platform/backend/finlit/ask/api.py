@@ -10,6 +10,8 @@ Silver and Gold members only (Basic keeps the instant listed questions); each pl
     text    {"text"}                                         pieces of the answer as they are written
     replace {"text"}                                         the answer so far is replaced (withdrawn as advice-like; "" clears a tool round's lead-in)
     ping    {}                                               a keep-alive after 10 s of quiet, while FinLit data is read or the model thinks
+    charts  {"charts": [{"id", "kind", "title", "unit", "x", "series": [{"name", "values"}], "source", "asOf", "link", "note"?}]}   task #779 (D17):
+                                                             before done, at most two, drawn only from what the answer's tools returned
     action  {"id", "kind", "title", "text", "confirm", "note", ...}   task #775 (D16): an action the member confirms with a button (watchlist,
                                                              alert, saved screen); the panel runs it through the site's own routes
     clarify {"question", "kind"?, "options": [{"label", "ask"}], "skip"}   task #775: a clarifying question, answered in one tap
@@ -48,10 +50,15 @@ from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
 from .gateway import MemberGateway
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
+from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
+from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
+from ..learn import tree as learn_tree
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
+from . import notes     # task #866 (FinLit AI B7): never a working note or planning text as an answer
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
+from . import cards                # task #767 (plan B3): answer cards without a model
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude, ChatGPT or Perplexity (Console > FinLit AI > Engine)
 from . import depth                # the owner, 7 Dec 2026: answering levels (brief, standard, deep), no 200-word cap
@@ -60,9 +67,11 @@ from . import guard, qbank         # task #538: the team's question bank (the no
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
 from . import advice               # task #621, pack 07: advice questions get a fixed reply, before the model
+from . import charts as answer_charts   # task #779 (D17): charts from the figures the answer's tools returned
 from . import facts as member_facts   # task #781 (D18): the facts FinLit AI keeps about the member, in their own words
 from . import actions, clarify     # task #775 (D16): actions from chat (confirmed by the member) and a clarifying question when ambiguous
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
+TOOL_TITLES = {n: t.title for n, t in tools.BY_NAME.items() if getattr(t, "title", None)}   # task #867: written instead of a tool's internal name
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
@@ -306,6 +315,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     no_key = not any_key(st)      # task #771: no engine has a key: answered from FinLit's own data without a model (it used to be a 503)
     store = request.app.state.store
     kind = body.kind
+    # Task #794 (F2): the feature's AI mode. Local or off (or ai_outside off) answers like no key: FinLit's own data, no outside model; the
+    # network guard (finlit/ai_modes.py) refuses any outside AI host for it anyway.
+    from .. import ai_modes
+    await ai_modes.load(store.pool)
+    feature = "prism_summary" if kind == "summary" else "ask"
+    ai_modes.set_feature(feature)
+    local = not ai_modes.outside(feature)
     month, cap = quota.month_of(), quota.allowance(ctx, kind)
     question = service.summary_question(body.symbol or "") if kind == "summary" else body.question.strip()
     is_admin = sees_all(ctx) or getattr(ctx, "role", None) == "admin"
@@ -340,6 +356,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # turned every question into a 429. It stays safe: the month's allowance (Postgres, taken atomically) still caps each member's written answers,
     # a member whose allowance cannot be written either is answered without a model (no model cost), and the site-wide limits still apply.
     await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60, fail_open=True)
+    if no_key and kind == "summary":
+        # FinLit AI plan F3 (docs/finlit-ai/NO-API.md row 2): with no model key at all, the Prism summary is written from the card by rules
+        # (ask/prism_local.py: the same stance, checked by the same rule); not taken from the month's summaries. No card: the answer from FinLit's
+        # own data below (task #771, never a dead end).
+        local = await local_summary(request, st, store, ctx, body.symbol or "", cap, month)
+        if local is not None:
+            return local
     # Global Desk Part 20 (D121): the desk's tools are offered only while the desk is open to this member (administrators always)
     world_open = kind == "question" and await world_desk_open(request)
     if kind == "question" and guard.find(question):
@@ -389,13 +412,6 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                              "usage": {}, "rule": rule, "bank": qbank.classify(question).as_dict()}} if checking else {})})
         return StreamingResponse(refused(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
-    # Task #771: no engine key, or the Free plan: the answer from FinLit's own data, without a model, not counted (the guard and the advice reply
-    # above still come first).
-    if no_key or cap <= 0:
-        n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
-        return data_answer(request, st, ctx, body, question, kind, cap, n_f, month, "no_key" if no_key else "free_plan",
-                           ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0)
-
     # Task #349 PR 3: "since you last asked". A member with a question kept between 1 hour and 30 days ago: the question's subject is worked out
     # now, and the newest earlier answer on it is looked for. Anyone else is answered exactly as before (nothing more is read).
     started = time.monotonic()
@@ -411,6 +427,29 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("text", {"text": whatsnew.NOTHING_KEPT})
             yield sse("done", {"disclaimer": service.disclaimer_for("mine"), "sources": [], "pages": whatsnew.NOTHING_PAGES})
         return StreamingResponse(nothing(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    # Task #767 (docs/finlit-ai/PLAN.md B3): an answer card without a model. A first question the Glossary, the Learn docs or the company report
+    # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
+    # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
+    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history and not checking \
+        and body.depth != "deep" else None
+    if cd is not None:
+        n_c = await quota.used(store.pool, ctx.user_id, month, kind)
+        await served(store, "computed", checking, card=1, card_ms=int((time.monotonic() - started) * 1000))
+
+        async def card_answer() -> AsyncIterator[bytes]:
+            subj = cd.get("subject")
+            yield sse("meta", {**quota.status(cap, n_c, month), "cached": False, **({"subject": subj} if subj else {})})
+            yield sse("text", {"text": cd["text"]})
+            yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
+                               "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
+                               "card": cd["kind"], "level": "brief", "counted": False})
+        return StreamingResponse(card_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    # Task #771: no engine key, local mode (#1818, ai_modes) or the Free plan: the answer from FinLit's own data, without a model, not counted (the
+    # guard and the advice reply above still come first). Task #767: after the answer card, so a question a card answers gets the card first, with no key or on the Free plan too.
+    if no_key or local or cap <= 0:
+        n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
+        return data_answer(request, st, ctx, body, question, kind, cap, n_f, month, "free_plan" if cap <= 0 else "local_mode" if local else "no_key",
+                           ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
     since_on = bool(early and early.get("prev"))
     # Task #349 PR 4: how the member is linked to the companies the question is about (their shares, funds, ETFs, watchlists, alerts). Only for a
@@ -448,6 +487,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             subj = cached.get("subject") if isinstance(cached.get("subject"), dict) else subject
             yield sse("meta", {**quota.status(cap, n, month), "cached": True, **({"subject": subj} if subj else {})})
             yield sse("text", {"text": cached["text"]})
+            if isinstance(cached.get("charts"), list) and cached["charts"]:      # task #779: the same charts, from the same figures
+                yield sse("charts", {"charts": cached["charts"]})
             if isinstance(cached.get("screen"), dict) and cached["screen"].get("state"):     # task #775: the screen offer, made afresh for this member
                 try:
                     yield sse("action", await actions.screen_action(store.pool, ctx.user_id, cached["screen"]))
@@ -588,7 +629,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             log.exception("ask: the growth rewrite failed; the checked figure is added under the first answer")
             r2 = {"text": "", "stop": "failed"}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
-        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+        if r2.get("stop") != "end_turn" or engines.no_answer(r2):     # task #866: a rewrite that is only a working note keeps the first answer
             fixed = text + growth.correction(wrong)
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage}
@@ -640,7 +681,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             r2 = {"text": "", "stop": "failed"}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
         extra = [("read_company_document", {"symbol": sym, "document": k}) for k in sorted(kinds_hit)]
-        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+        if r2.get("stop") != "end_turn" or engines.no_answer(r2):     # task #866: a rewrite that is only a working note keeps the first answer
             fixed = text + disclosed.pointer(hits)
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage, "calls": list(result.get("calls") or []) + extra}
@@ -755,6 +796,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             for wn_, wa_ in wreads:
                 asked.append((wn_, wa_))
                 await emit("status", {"text": tools.label(wn_, wa_)})
+            # Task #868: a question about one industry with a deep report that asks its combined figures, a peer table or a KPI reads that industry's
+            # Learn doc first (its Full report's parts and its KPI table), with a note to use it before the web.
+            own = ownreports.preread(question, ownreports.slugs_of(learn_tree.by_slug()), want) if kind == "question" and wn is None else None
+            if own and not (here and here[0] == "learn_docs"):
+                asked.append(own[0])
+                await emit("status", {"text": "Reading FinLit's own industry report"})
             res = await within([tools.run(gw, n, a) for n, a in asked], until) if asked else []
             reads = [(r, x) for r, x in zip(asked, res) if x is not None]          # a read not finished in time is left out
             if len(reads) < len(asked):
@@ -762,6 +809,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             note = routing.note(kinds) + ("\n" + service.stance_note(question) if kind == "question" and service.stance_note(question) else "")   # task #270
             if pnote:                         # task #614: the page the member is on, and the FinLit pages the question points to
                 note = (note + "\n" if note else "") + pnote
+            if own:                           # task #868: FinLit's own report first
+                note = (note + "\n" if note else "") + own[1]
             wnote = world_ai.note(question, body.page) if world_open else ""
             if wnote:                         # Part 20: the desk's tools, its citations and its wording, after the cached prefix
                 note = (note + "\n" if note else "") + wnote
@@ -775,6 +824,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if kind == "question" and wn is None and shape_kind != "greeting":
                 prior = next((t.content for t in reversed(body.history) if t.role == "user"), "") if body.history and len(question.split()) < 8 else ""
                 label = qbank.classify(f"{prior} {question}".strip() if prior else question)
+                if not checking:     # task #814 (F6): the most-asked questions: the nearest bank question's id counted, never the member or their words
+                    await ownwriter.count_hit(store.redis, label, datetime.now(service.IST).date())
                 if prior:
                     label.refusal = qbank.refusal_of(question)          # a refusal is read from the new words only
                 note = (note + "\n" if note else "") + qbank.note(label, kinds, question, level=level or "standard")
@@ -880,7 +931,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = engines.no_answer(result) or "empty"
                 log.warning("ask: %s for %s ended with no text (stop=%s, output tokens=%s)", kind, body.symbol, result.get("stop"),
                             (result.get("usage") or {}).get("output"))
-        if err is not None or why in ("unfit", "declined", "slow", "empty"):
+            elif engines.no_answer(result) == "working_note":
+                # Task #866: every engine's reply was only a working note, a plan or a timeout message: a dead end, so FinLit's own data answers
+                why = "working_note"
+                log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
+                            len((result.get("text") or "").split()))
+        if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
@@ -921,9 +977,18 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         level = done_.get("level")
         if result["text"]:                   # task #610: web sources as tidy links (no brackets around them, no tracking parameters), for every answer
             linked = shape.plain_words(shape.clean_links(result["text"]))     # task #628: no "supplied excerpts", one "Sources:" line
+            linked = shape.tool_names(linked, TOOL_TITLES)                     # task #867: a tool's title, never its internal name
+            linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
+        if result["text"]:                   # task #866: a plan or a timeout note left in a full answer is cut ("One last web search ...")
+            cleaned, cut_n = notes.cut(result["text"])
+            if cut_n and cleaned:
+                log.info("ask: %d planning or working-note sentences cut from an answer", cut_n)
+                result["text"] = cleaned
+                yield sse("replace", {"text": cleaned})
+                await ladder.count_cut(store.redis, cut_n, checking=checking)
         # Global Desk Part 20 (D121): an answer that read the desk passes the desk's wording checker (profile "desk") or is withheld; one that
         # passes carries D5's fixed label "AI-assisted · not reviewed" (the done event's `label`).
         world_read = world_open and world_ai.used(result["tools"])
@@ -979,7 +1044,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         snap = memory.after_answer(store.pool, ctx, kind=kind, question=question, result=result, named=done_["named"], page=done_["page"],
                                    kinds=done_["kinds"], messages=done_["messages"], cards=done_["cards"], figures=done_.get("wnFigures"))
         # Task #349 PR 5: the figures this answer read, with their dates, for the panel to send back with a follow-up.
-        figs = followup.summary(memory.tool_results_of(done_["messages"], done_["cards"])) if kind == "question" else ""
+        reads_ = memory.tool_results_of(done_["messages"], done_["cards"]) if kind == "question" else []
+        figs = followup.summary(reads_) if kind == "question" else ""
+        # Task #779 (D17): charts drawn from the figures this answer's own tools returned (never the model's words), each with its source and date
+        drawn = answer_charts.build(reads_, question) if result["text"] and result["stop"] not in ("withdrawn", "withheld") else []
+        if drawn:
+            yield sse("charts", {"charts": drawn})
         # Task #775 (D16): an answer that ran a screen offers to save it, from the filters its own screen_stocks call used (never the model's words)
         scr = actions.screen_from_calls(result.get("calls")) if kind == "question" and result["text"] and result["stop"] not in ("withdrawn", "withheld") else None
         if scr:
@@ -990,6 +1060,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on and not facts_on:
             try:
                 await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, "level": level, **({"figures": figs} if figs else {}),
+                                                       **({"charts": drawn} if drawn else {}),
                                                        **({"screen": scr} if scr else {}),
                                                        **({"label": world_label} if world_label else {}),
                                                        **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
@@ -1143,6 +1214,52 @@ async def swot_lookup(app, ctx: Ctx, question: str, history: List[Any]) -> Optio
     except Exception:
         log.warning("ask: the portfolio summary could not be read", exc_info=True)
         return None
+
+
+async def local_summary(request: Request, st, store, ctx: Ctx, symbol: str, cap: int, month) -> Optional[StreamingResponse]:
+    """The FinLit Prism summary without a model (plan F3): the card read as this member, the stance by rules (prism_local.summary). None when the
+    card could not be read or gives no summary (the caller then answers from FinLit's own data, task #771)."""
+    from . import prism_local
+    gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                       cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                       origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                       view_as=request.headers.get(VIEW_AS_HEADER))
+    try:
+        card = await asyncio.wait_for(tools._prism(gw, symbol), 15)
+    except Exception:
+        card = None
+    text = prism_local.summary(card)
+    if not text:
+        return None
+    n = await quota.used(store.pool, ctx.user_id, month, "summary")
+    await served(store, "computed", False)
+
+    async def out() -> AsyncIterator[bytes]:
+        yield sse("meta", {**quota.status(cap, n, month), "cached": False, "subject": {"kind": "company", "id": symbol}})
+        yield sse("text", {"text": text})
+        yield sse("done", {"disclaimer": service.disclaimer_for("company"), "sources": ["get_finlit_prism"], "pages": [{"to": f"/prism/{symbol}", "label": f"FinLit Prism report: {symbol}"}],
+                           "engine": prism_local.ENGINE, "label": prism_local.LABEL, "counted": False})
+    return StreamingResponse(out(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, question: str) -> Optional[Dict[str, Any]]:
+    """Task #767: the answer card for this question (ask/cards.py), read as this member (their plan's Learn tier and their view of the company
+    routes), within cards.LOOKUP_SECONDS; None means the written answer runs as before. Never breaks an answer."""
+    if not cards.enabled():
+        return None
+    from ..learn.access import doc_plan
+    from ..learn.search import access_levels
+    gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                       cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                       origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                       view_as=request.headers.get(VIEW_AS_HEADER))
+    try:
+        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol), cards.LOOKUP_SECONDS)
+    except asyncio.TimeoutError:
+        log.info("ask: no answer card within %ss; the written answer runs", cards.LOOKUP_SECONDS)
+    except Exception:
+        log.warning("ask: the answer card failed; the written answer runs", exc_info=True)
+    return None
 
 
 async def whatsnew_lookup(store, ctx: Ctx, question: str) -> Optional[Dict[str, Any]]:

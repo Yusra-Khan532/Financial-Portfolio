@@ -28,6 +28,15 @@ def pg(f):
 TODAY = datetime.now(service.IST).date()
 
 
+@pytest.fixture(autouse=True)
+def _india_today():
+    """India's date read when each test starts (task #864): a constant fixed when the module loads is a day behind once the run crosses
+    00:00 IST, while the code under test reads the date at run time ("since 13 Dec" against the prompt's 21 Dec on #1890)."""
+    global TODAY
+    TODAY = datetime.now(service.IST).date()
+    yield
+
+
 def d(n: int) -> date:
     return TODAY - timedelta(days=n)
 

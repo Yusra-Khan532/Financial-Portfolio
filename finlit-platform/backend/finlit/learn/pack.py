@@ -25,7 +25,12 @@ DEEP = DATA / "deep"
 
 @lru_cache(maxsize=None)
 def deep_ids() -> Tuple[str, ...]:
-    return tuple(sorted(p.stem for p in DEEP.glob("*.json"))) if DEEP.is_dir() else ()
+    return tuple(sorted(_deep_files()))
+
+
+def _deep_files() -> Dict[str, Path]:
+    """Each deep report's id and its file, from the folder's own listing: a doc id from a request only picks a listed file, never builds a path."""
+    return {p.stem: p for p in DEEP.glob("*.json")} if DEEP.is_dir() else {}
 
 
 @lru_cache(maxsize=1)
@@ -58,8 +63,16 @@ def has(doc_id: str, view: str = "quick") -> bool:
 @lru_cache(maxsize=64)
 def doc(doc_id: str, view: str = "quick") -> Optional[Dict[str, Any]]:
     """The pack's doc for one view (a deep report in place of its Full report, task #754), or None when the pack has no such file."""
-    if view == "full" and doc_id in deep_ids():
-        return json.loads((DEEP / f"{doc_id}.json").read_text(encoding="utf-8"))
+    path = _deep_files().get(doc_id) if view == "full" else None
+    if path is not None:
+        return json.loads(path.read_text(encoding="utf-8"))
+    body = _index().get((doc_id, view))
+    return json.loads(body) if body is not None else None
+
+
+def team_doc(doc_id: str, view: str = "quick") -> Optional[Dict[str, Any]]:
+    """Task #777: the team's own analyst-written doc of the pack, never a deep report in its place (the fact builder reads this, so a deep
+    report's fact file never holds the report's own text: a figure is traced to the team's text and FinLit's data, not to itself)."""
     body = _index().get((doc_id, view))
     return json.loads(body) if body is not None else None
 

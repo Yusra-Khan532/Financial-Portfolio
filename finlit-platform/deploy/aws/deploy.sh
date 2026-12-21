@@ -505,6 +505,9 @@ cmd_deploy() {
   # cannot start never stops the deploy: the site is already up at this point.
   dc up -d --no-deps gatus || echo "note: the uptime checker (gatus) did not start; the site is not affected" >&2
   if grep -qE '^COMPOSE_PROFILES=.*kuma' "$ENV_FILE" 2>/dev/null; then dc up -d --no-deps uptime-kuma || echo "note: uptime-kuma did not start" >&2; fi
+  # WhatsApp alerts (docs/WHATSAPP.md): the WAHA gateway only when the env file has COMPOSE_PROFILES=...whatsapp. Never stops the deploy; when it is
+  # already running with the same image and settings, compose leaves it (and the linked WhatsApp session) untouched.
+  if grep -qE '^COMPOSE_PROFILES=.*whatsapp' "$ENV_FILE" 2>/dev/null; then dc up -d --no-deps waha || echo "note: the WhatsApp gateway (waha) did not start; alerts stay in the bell and e-mail" >&2; fi
   echo "$commit" > "$STATE/current_commit"
   front_door || info "WARNING: the front door did not answer on this server (see above); the website container itself answers"
   edge_warm || true

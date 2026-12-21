@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import fixture from "../../public/demo/stress-page.json";
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
-const st = vi.hoisted(() => ({ gold: true, silver: true, status: 200, body: null as unknown, hang: false, draw: false, picks: [] as { symbol: string; name: string }[], peerStatus: 200, hits: [] as string[][], plan: "", covered: null as string[] | null, bodyStatus: "" }));
+const st = vi.hoisted(() => ({ gold: true, silver: true, status: 200, body: null as unknown, hang: false, draw: false, picks: [] as { symbol: string; name: string }[], peerStatus: 200, hits: [] as string[][], plan: "", covered: null as string[] | null, bodyStatus: "", peerGate: null as Promise<void> | null }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (t: string) => (t === "gold" ? st.gold : st.silver), upgrade: vi.fn(), toast: vi.fn() }), TIER: { gold: { n: "Gold" }, silver: { n: "Silver" } } }));
 vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null, usePlanLocked: () => false }));
 vi.mock("../components/OutlookPicker", () => ({ OutlookPicker: ({ picks, recents }: { picks?: { symbol: string }[] | null; recents?: boolean }) => <ul aria-label="picker" data-recents={String(recents)}>{(picks ?? []).map((p) => <li key={p.symbol}>{p.symbol}</li>)}</ul> }));
@@ -20,7 +20,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
   if (path.endsWith("/covered")) { if (!st.covered) throw new ApiError(500, {}); return { symbols: st.covered }; }
   if (st.status !== 200) throw new ApiError(st.status, { detail: st.body, ...(st.bodyStatus ? { status: st.bodyStatus } : {}) } as never);
   if (path.endsWith("/quick-picks")) return { picks: st.picks };
-  if (path.endsWith("/peer")) return { peer: null, peers: [] };
+  if (path.endsWith("/peer")) { if (st.peerGate) await st.peerGate; return { peer: null, peers: [] }; }
   const other = path.match(/\/api\/stress\/([^/]+)\/page/)?.[1];
   if (other && other !== "ASIANPAINT") {   // a second company: its own name, and its history rows in another order (they must be matched by episode)
     if (st.peerStatus !== 200) throw new ApiError(st.peerStatus, { detail: "being built" } as never);
@@ -32,7 +32,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
 }) }));
 import { StressLabIndexPage, StressLabPage } from "./StressLab";
 
-afterEach(() => { cleanup(); st.hang = false; st.draw = false; st.status = 200; st.peerStatus = 200; st.hits = []; st.covered = null; st.bodyStatus = ""; location.hash = ""; });
+afterEach(() => { cleanup(); st.hang = false; st.draw = false; st.status = 200; st.peerStatus = 200; st.hits = []; st.covered = null; st.bodyStatus = ""; st.peerGate = null; location.hash = ""; });
 const Loc = () => <output data-testid="loc">{useLocation().search}</output>;
 const openAt = (url: string) => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[url]}><Routes><Route path="/research/stress-lab/:symbol" element={<><StressLabPage /><Loc /></>} /></Routes></MemoryRouter></QueryClientProvider>);
 const shadow = () => document.querySelector(".sl-host")?.shadowRoot ?? null;
@@ -151,15 +151,44 @@ describe("Stress Lab page", () => {
     st.hits = [["HDFCBANK", "HDFC Bank Ltd", "", "", "HDFCBANK"], ["IDFCFIRSTB", "IDFC First Bank Ltd", "", "", "IDFCFIRSTB"], ["PIDILITIND", "Pidilite Industries Ltd", "", "", "PIDILITIND"]];
     openAt("/research/stress-lab/ASIANPAINT");
     await waitFor(() => expect(shadow()?.getElementById("peerbox")).toBeTruthy());
-    const input = shadow()!.querySelector<HTMLInputElement>("#peerbox input[type=search]")!;
     // until the list of covered companies has arrived the box offers everything: keep typing until it has filtered.
-    // 5 s is only a ceiling: the default 1 s ran out on a loaded CI runner before the list arrived (task #691, 13 Dec 2026).
+    // The input is read afresh on every try (task #851, 20 Dec 2026): the page redraws the whole lab soon after the box first appears (the
+    // default /peer answer turns its status from loading to none), and an input taken once was then a detached copy that never filtered, so
+    // on a loaded CI runner the test typed into it until its own 5 s limit. The wait stays under that limit so a real failure shows its assertion.
     await waitFor(() => {
+      const input = shadow()!.querySelector<HTMLInputElement>("#peerbox input[type=search]")!;
       input.value = "bank"; input.dispatchEvent(new Event("input", { bubbles: true }));
       expect(shadow()!.querySelector("#peerbox [data-go=PIDILITIND]")).toBeTruthy();
       expect(shadow()!.querySelector("#peerbox [data-go=HDFCBANK]")).toBeNull();
       expect(shadow()!.querySelector("#peerbox [data-go=IDFCFIRSTB]")).toBeNull();
-    }, { timeout: 5000 });
+    }, { timeout: 4000 });
+  });
+  it("what the member typed in the Compare box, and the cursor, stay when the lab is drawn again as the second company's status arrives (task #851)", async () => {
+    location.hash = "#compare"; st.covered = ["PIDILITIND"];
+    st.hits = [["PIDILITIND", "Pidilite Industries Ltd", "", "", "PIDILITIND"]];
+    let release = () => {}; st.peerGate = new Promise<void>((r) => { release = r; });
+    openAt("/research/stress-lab/ASIANPAINT");
+    await waitFor(() => expect(shadow()?.querySelector("#peerbox input[type=search]")).toBeTruthy());
+    const first = shadow()!.querySelector<HTMLInputElement>("#peerbox input[type=search]")!;
+    first.focus(); first.value = "pidi"; first.dispatchEvent(new Event("input", { bubbles: true }));
+    release();                                                    // /peer answers: no peer, so the whole lab is drawn again
+    await waitFor(() => expect(shadow()?.getElementById("peerbox")?.textContent).toMatch(/No peer of this company is covered by Stress Lab yet/));
+    const now = shadow()!.querySelector<HTMLInputElement>("#peerbox input[type=search]")!;
+    expect(now).not.toBe(first);                                  // a new box ...
+    expect(now.value).toBe("pidi");                               // ... with the member's words in it
+    expect(shadow()!.activeElement).toBe(now);                    // and the cursor still in it
+    await waitFor(() => expect(shadow()!.querySelector("#peerbox [data-go=PIDILITIND]")).toBeTruthy());
+  });
+  it("words typed on one company's page are not carried to the next company's page (task #851)", async () => {
+    st.hits = [["PEERX", "Peer X Ltd", "", "", "PEERX"]];
+    openAt("/research/stress-lab/ASIANPAINT");
+    await waitFor(() => expect(shadow()?.getElementById("head")?.textContent).toMatch(/Asian Paints/));
+    const input = shadow()!.querySelector<HTMLInputElement>('[data-find="company"] .find input')!;
+    input.focus(); input.value = "peer"; input.dispatchEvent(new Event("input", { bubbles: true }));
+    await waitFor(() => expect(shadow()!.querySelector('[data-find="company"] [data-go=PEERX]')).toBeTruthy());
+    shadow()!.querySelector<HTMLElement>('[data-find="company"] [data-go=PEERX]')!.click();
+    await waitFor(() => expect(shadow()?.getElementById("head")?.textContent).toMatch(/Peer X/));
+    shadow()!.querySelectorAll<HTMLInputElement>("[data-find] .find input").forEach((i) => expect(i.value).toBe(""));
   });
   it("a symbol that is not a company says so, with one way on (A6)", async () => {
     st.status = 404; st.bodyStatus = "unknown_symbol"; st.body = "We could not find a listed company with that symbol."; open();

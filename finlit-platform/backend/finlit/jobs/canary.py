@@ -1,5 +1,12 @@
-"""The daily canary: re-fetch a few reference companies from the provider and compare with what we hold. It catches WRONG data (a bad quote, a stale
-close, a figure that differs from the provider's), which no freshness date can. Confirmed mismatches go to /api/jobs/status (`canary`) and to the admin alert.
+"""The daily canary: compare what FinLit holds for a few reference companies with the exchange's own close. It catches WRONG data (a bad quote, a stale
+close, a market value that does not fit the price), which no freshness date can. Confirmed mismatches go to /api/jobs/status (`canary`) and to the admin alert.
+
+Task #837 (18 Dec 2026): until then it re-fetched the same companies from FinEdge, the provider FinLit's figures came from, so it compared FinEdge with
+FinEdge and could not catch a wrong feed; from 20 Dec 2026 (FinEdge's end) it would have read ok: null. The reference is now independent and stored:
+the exchange's own close in `daily_candles` (NSE/BSE bhavcopy or Dhan candles, loaded by the candles job), and for the market value that close times
+the diluted share count of the latest annual accounts. No provider call is made for the comparison. The latest quarter's figures are compared by the
+nightly L9 data checks (finlit/datachecks.py, against Upstox), not here. jobs/cli.py keeps one FinEdge call only while FinEdge has a key, to step
+the data-source safety net back when FinEdge answers again; its result is reported apart and never decides `ok`.
 
 What is compared, and how a false alarm is avoided (each rule exists because a real one happened: FISCHER, a thin low-priced stock, 24.79 ours vs 24.58 the
 provider's, 0.85% apart, raised "data differs from the provider" although nothing was wrong - two feeds, taken at different moments, on a stock that trades
@@ -30,8 +37,11 @@ TICKS_FLOOR = 2               # a price may differ by this many ticks before it 
 SAME_MOMENT_MIN = 30          # minutes: two closed-market prices taken further apart than this are not the same moment
 SESSION_END = dtime(15, 30)       # NSE equity session close (IST)
 CONFIRM_WITHIN_H = 48         # a mismatch seen on the previous run counts as "the second time" only when that run was this recent
-TOL_CLOSED = {"price": 0.005, "close": 0.005, "marketCap": 0.05, "revenue": 0.005, "netProfit": 0.005}
-TOL_OPEN = {"price": 0.03, "close": 0.005, "marketCap": 0.08, "revenue": 0.005, "netProfit": 0.005}
+# marketCap: the reference is the exchange close times the annual accounts' diluted shares (task #837), and share counts move with buybacks, ESOPs and
+# issues between two annual reports, so 10% (the same as the L9 data checks); it was 5% / 8% against the provider's own market value.
+TOL_CLOSED = {"price": 0.005, "close": 0.005, "marketCap": 0.10, "revenue": 0.005, "netProfit": 0.005}
+TOL_OPEN = {"price": 0.03, "close": 0.005, "marketCap": 0.10, "revenue": 0.005, "netProfit": 0.005}
+REFERENCE = "the exchange's"   # how a message names the reference side (task #837)
 
 
 def tolerances(now: datetime) -> Dict[str, float]:
@@ -55,19 +65,20 @@ def _dt(x: Any) -> Optional[datetime]:
         return None
 
 
-def which_side(ours_at: Any, provider_at: Any) -> Tuple[str, str]:
+def which_side(ours_at: Any, provider_at: Any, ref: str = "the provider's") -> Tuple[str, str]:
     """(side, sentence): the figure taken later is probably right. Unknown when a time is missing or they are the same moment."""
     a, b = _dt(ours_at), _dt(provider_at)
-    when = f"ours taken {fmt_ist(a) or 'at an unknown time'}, the provider's {fmt_ist(b) or 'at an unknown time'}"
+    when = f"ours taken {fmt_ist(a) or 'at an unknown time'}, {ref} {fmt_ist(b) or 'at an unknown time'}"
     if a is None or b is None:
         return "unknown", f"{when}; cannot tell which is newer, check both sources"
     if abs((a - b).total_seconds()) <= 60:
         return "unknown", f"{when}: the same moment, so one feed is wrong; check the exchange price"
-    return ("ours", f"{when}: ours is newer, so it is probably right and the provider's feed is behind") if a > b \
-        else ("provider", f"{when}: the provider's is newer, so it is probably right and ours is stale")
+    return ("ours", f"{when}: ours is newer, so it is probably right and {ref} feed is behind") if a > b \
+        else ("provider", f"{when}: {ref} is newer, so it is probably right and ours is stale")
 
 
-def compare(symbol: str, field: str, ours: Optional[float], theirs: Optional[float], tol: float, ours_at: Any = None, provider_at: Any = None) -> Optional[Dict[str, Any]]:
+def compare(symbol: str, field: str, ours: Optional[float], theirs: Optional[float], tol: float, ours_at: Any = None, provider_at: Any = None,
+            ref: str = "the provider's") -> Optional[Dict[str, Any]]:
     """None when they agree (or either side is not there: absence is a freshness question, not a value mismatch). The tolerance for a price is never
     tighter than TICKS_FLOOR exchange ticks."""
     if ours is None or theirs is None or theirs == 0:
@@ -77,11 +88,11 @@ def compare(symbol: str, field: str, ours: Optional[float], theirs: Optional[flo
     diff = abs(float(ours) / float(theirs) - 1)
     if diff <= tol:
         return None
-    side, sentence = which_side(ours_at, provider_at)
+    side, sentence = which_side(ours_at, provider_at, ref)
     m = {"symbol": symbol, "field": field, "ours": float(ours), "provider": float(theirs), "diffPercent": round(diff * 100, 2), "tolerancePercent": round(tol * 100, 2),
          "probablyRight": side, "ourAt": _dt(ours_at).isoformat(timespec="seconds") if _dt(ours_at) else None,
          "providerAt": _dt(provider_at).isoformat(timespec="seconds") if _dt(provider_at) else None}
-    m["message"] = f"{symbol} {field}: ours {float(ours):g} vs the provider's {float(theirs):g}, {m['diffPercent']}% apart (allowed {m['tolerancePercent']}%); {sentence}"
+    m["message"] = f"{symbol} {field}: ours {float(ours):g} vs {ref} {float(theirs):g}, {m['diffPercent']}% apart (allowed {m['tolerancePercent']}%); {sentence}"
     return m
 
 
@@ -107,7 +118,8 @@ def close_not_comparable(stored: Dict[str, Any], provider_at: Any) -> Optional[s
     return None
 
 
-def compare_company(symbol: str, stored: Dict[str, Any], fresh: Dict[str, Any], tol: Dict[str, float], skipped: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+def compare_company(symbol: str, stored: Dict[str, Any], fresh: Dict[str, Any], tol: Dict[str, float], skipped: Optional[List[str]] = None,
+                    ref: str = "the provider's") -> List[Dict[str, Any]]:
     ours_at, prov_at = stored.get("priceAt"), fresh.get("asOf")
     a, b = _dt(ours_at), _dt(prov_at)
     out: List[Optional[Dict[str, Any]]] = []
@@ -115,18 +127,18 @@ def compare_company(symbol: str, stored: Dict[str, Any], fresh: Dict[str, Any], 
         # not the same moment: the provider's quote is from earlier in the session than ours (or the reverse). That is a stale feed, which the freshness
         # check reports; it says nothing about whether the value is right, so it is not compared.
         if skipped is not None:
-            skipped.append(f"{symbol} price not compared: ours was taken {fmt_ist(a)}, the provider's {fmt_ist(b)}")
+            skipped.append(f"{symbol} price not compared: ours was taken {fmt_ist(a)}, {ref} {fmt_ist(b)}")
     else:
-        out.append(compare(symbol, "price", stored.get("price"), fresh.get("price"), tol["price"], ours_at, prov_at))
-        out.append(compare(symbol, "marketCap", stored.get("marketCap"), fresh.get("marketCapCr"), tol["marketCap"], ours_at, prov_at))
+        out.append(compare(symbol, "price", stored.get("price"), fresh.get("price"), tol["price"], ours_at, prov_at, ref))
+        out.append(compare(symbol, "marketCap", stored.get("marketCap"), fresh.get("marketCapCr"), tol["marketCap"], ours_at, prov_at, ref))
     why_not = close_not_comparable(stored, prov_at)
     if why_not is None:
-        out.append(compare(symbol, "lastClose", stored.get("close"), fresh.get("price"), tol["close"], stored.get("closeAt"), prov_at))
+        out.append(compare(symbol, "lastClose", stored.get("close"), fresh.get("price"), tol["close"], stored.get("closeAt"), prov_at, ref))
     elif skipped is not None and stored.get("close") is not None:
         skipped.append(f"{symbol} last close not comparable: {why_not}")   # reported, never 'watching' and never an alert: two different sessions can differ by any amount
     q, fq = stored.get("quarter") or {}, fresh.get("quarter") or {}
-    out += [compare(symbol, "quarterRevenue", q.get("revenue"), fq.get("revenue"), tol["revenue"], stored.get("quarterAt"), datetime.now(timezone.utc)),
-            compare(symbol, "quarterNetProfit", q.get("netProfit"), fq.get("netProfit"), tol["netProfit"], stored.get("quarterAt"), datetime.now(timezone.utc))]
+    out += [compare(symbol, "quarterRevenue", q.get("revenue"), fq.get("revenue"), tol["revenue"], stored.get("quarterAt"), datetime.now(timezone.utc), ref),
+            compare(symbol, "quarterNetProfit", q.get("netProfit"), fq.get("netProfit"), tol["netProfit"], stored.get("quarterAt"), datetime.now(timezone.utc), ref)]
     return [m for m in out if m]
 
 
@@ -155,6 +167,7 @@ def summarise(checked: List[str], mismatches: List[Dict[str, Any]], errors: List
     ok: Optional[bool] = None if (errors and not checked) else not mismatches
     out = {"checkedAt": now.isoformat(timespec="seconds"), "ok": ok, "checked": checked, "mismatches": mismatches, "errors": errors[:10],
            "tolerancesPercent": {k: round(v * 100, 2) for k, v in tolerances(now).items()},
+           "reference": "the exchange's own close (daily_candles); market value: that close times the annual accounts' diluted shares",
            "rules": f"large companies only; a price may differ by at least {TICKS_FLOOR} ticks; an alert needs the same mismatch on two runs in a row"}
     if watching:
         out["watching"] = watching
@@ -179,21 +192,46 @@ async def stored_view(conn: Any, symbol: str, now: datetime) -> Dict[str, Any]:
     q = await conn.fetchrow("SELECT price, market_cap, traded_at FROM listing_quotes WHERE symbol = $1", symbol)
     c = await conn.fetchrow("SELECT close, day FROM price_daily WHERE symbol = $1 ORDER BY day DESC LIMIT 1", symbol)
     stored_at = await conn.fetchval("SELECT max(generated_at) FROM snapshots WHERE symbol = $1", symbol)   # price_daily is written with the snapshot, so this bounds when the bar was stored
-    ql = await conn.fetchrow("SELECT revenue, net_profit, period_end, checked_at FROM quarter_light WHERE symbol = $1 AND filled ORDER BY period_end DESC NULLS LAST LIMIT 1", symbol)
     return {"price": float(q["price"]) if q and q["price"] is not None else None, "marketCap": float(q["market_cap"]) if q and q["market_cap"] is not None else None,
             "priceAt": q["traded_at"] if q else None,
             "close": float(c["close"]) if c is not None else None, "marketOpen": market_open(now),
             "closeDay": c["day"] if c is not None else None,      # the session our last daily bar is of
             "closeAt": stored_at,                                  # when that bar was stored (the report's snapshot time); None when unknown
             "closeIsLatest": bool(c is not None and c["day"] == expected_session(now) and not market_open(now)),
-            "quarter": {"revenue": ql["revenue"], "netProfit": ql["net_profit"], "periodEnd": ql["period_end"]} if ql else None,
-            "quarterAt": ql["checked_at"] if ql else None}
+            "quarter": None, "quarterAt": None}                   # the latest quarter is compared by the L9 data checks (datachecks.py), not here
 
 
-async def run(store: Any, client: Any, now: datetime, previous: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """`previous` is the last stored canary result: a mismatch must repeat from it to be confirmed (see the module text)."""
-    from .. import results_light
-    from ..normalize import market
+def shares_cr(financials: Any) -> Optional[float]:
+    """The diluted share count (crore) of the latest annual accounts that state one, from the stored financials section."""
+    import json
+    try:
+        body = json.loads(financials) if isinstance(financials, str) else (financials or {})
+    except (TypeError, ValueError):
+        return None
+    for v in reversed((((body.get("yearly") or {}).get("pl") or {}).get("rows") or {}).get("diluted_shares_cr") or []):
+        try:
+            if v is not None and float(v) > 0:
+                return float(v)
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
+async def reference_view(conn: Any, symbol: str) -> Optional[Dict[str, Any]]:
+    """The exchange's own latest close for `symbol` (daily_candles), dated at that session's close, and the market value it implies with the annual
+    accounts' share count; None when the exchange's candles hold no close for it."""
+    c = await conn.fetchrow("SELECT day, close, exch FROM daily_candles WHERE symbol = $1 ORDER BY day DESC LIMIT 1", symbol)
+    if c is None or c["close"] is None:
+        return None
+    fin = await conn.fetchval("SELECT body FROM snapshots WHERE symbol = $1 AND section = 'financials' ORDER BY (statement = 'consolidated') DESC LIMIT 1", symbol)
+    sh = shares_cr(fin)
+    close = float(c["close"])
+    return {"price": close, "marketCapCr": round(close * sh, 2) if sh else None, "asOf": datetime.combine(c["day"], SESSION_END, IST).isoformat(),
+            "exch": c["exch"]}
+
+
+async def run(store: Any, now: datetime, previous: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """`previous` is the last stored canary result: a mismatch must repeat from it to be confirmed (see the module text). Reads the database only."""
     found: List[Dict[str, Any]] = []
     skipped: List[str] = []
     errors: List[str] = []
@@ -201,25 +239,15 @@ async def run(store: Any, client: Any, now: datetime, previous: Optional[Dict[st
     tol = tolerances(now)
     async with store.pool.acquire() as conn:
         symbols = await pick_symbols(conn, ist(now).date())
-        views = {s: await stored_view(conn, s, now) for s in symbols}
-    for s in symbols:
-        try:
-            fresh = market.quote(await client.get("/quote", {"symbol": s}, timeout=10), s)
-            if not fresh.get("price"):
-                errors.append(f"{s}: the provider sent no price")
-                continue
-            stored = views[s]
-            q = stored.get("quarter")
-            if q and q.get("periodEnd"):
-                try:
-                    got = await results_light.fetch_quarter(client, s, q["periodEnd"])
-                    m = (got.get("figures") or {}).get("m") or {}
-                    fresh["quarter"] = {"revenue": m.get("q_revenue"), "netProfit": m.get("q_net_profit")}
-                except Exception as exc:
-                    errors.append(f"{s}: quarter not read ({type(exc).__name__})")
-            found += compare_company(s, stored, fresh, tol, skipped)
-            checked.append(s)
-        except Exception as exc:
-            errors.append(f"{s}: {type(exc).__name__}")
+        for s in symbols:
+            try:
+                ref = await reference_view(conn, s)
+                if ref is None:
+                    errors.append(f"{s}: the exchange's candles hold no close for it")
+                    continue
+                found += compare_company(s, await stored_view(conn, s, now), ref, tol, skipped, REFERENCE)
+                checked.append(s)
+            except Exception as exc:
+                errors.append(f"{s}: {type(exc).__name__}")
     confirmed, watching = confirm(found, previous, now)
     return summarise(checked, confirmed, errors, now, watching, skipped)

@@ -15,6 +15,131 @@ A deep report replaces an industry's Full report (`?view=full`) in place: same a
    - the live figure check: every mark can be filled, and filled with the fact file's figures it reads exactly as written.
 5. **Review:** the team reads the pilot reports before the roll-out.
 
+## Levels: macro sector, sector, industry, sub-industry (task #776, plan A3)
+The 227 docs A3 makes deep are every Learn doc with a Full report: 12 macro sectors, 22 sectors, 57 industries and 136 sub-industries (NSE's basic industries). The order they are written in, and which A3 session writes each, is `A3-RANKING.md` (made by `scripts/deep_report_rank.py`).
+- **Which companies:** one rule, `finlit/learn/groups.py`, read by the fact builder, the nightly live figures and the ranking: the companies FinLit's classification table (`company_classification`, NSE Indices July 2023) places in the doc's group (macro sector, sector, industry, or industry and basic industry). A sub-industry report never reads its parent industry's figures. The fact file's `group` names the level; call the group by its word ("the sub-industry", "the macro sector").
+- **The split** (`aggregate.split`) is by the first level down that holds two or more labels: a macro sector by sector (Financial Services, a single sector, by industry), a sector by industry, an industry by sub-industry; a sub-industry has none. Its rows add up to the total, "Not classified" included.
+- **Banks beside other companies** (Financial Services): each result item marked `lender` is a bank, whose revenue is its interest earned and whose operating margin is over total income; the quarter's sums add each company's own first line (`measures` says so) and the method says what a bank's revenue is (the audit checks it).
+- **KPIs from filings** are per industry (task #763): industry and sub-industry reports carry the ones of their companies; macro sector and sector reports point to their industries' reports.
+- **Twins:** a macro sector and a sector, or a sector and an industry, can hold the same companies (Financial Services, Healthcare, Energy and Oil, Gas & Consumable Fuels, Information Technology, Telecommunication, FMCG, Power, Services, Realty, Construction). The wider report leads with the economy-wide picture and splits by the levels below; the narrower one goes into its businesses' operating detail. Neither copies the other's text.
+
+## Every aspect at every level (task #777, plan A11, the team's suggestion of 18 Dec 2026)
+"Try to inbuilt every aspect for each sector, industry, sub industry etc." One aspect map, `finlit/learn/aspects.py`, that every deep document is built and audited against: 43 aspects in 9 groups, three level-only aspects, and the 57 NSE industries in 30 families.
+
+**How a report accounts for them:** a top-level `aspects` object, one entry per applicable aspect:
+- `{"status": "covered", "section": "<section key>", "evidence": "<a phrase copied from that section>"}` — the phrase must be in the section's text and the sentence holding it must carry a figure (except `business`, `value_chain`, `technology`, which may be words only);
+- `{"status": "no_data", "reason": "<why: which source FinLit does not hold yet, and the plan step that brings it>"}`;
+- `{"status": "not_applicable", "reason": "<why this aspect does not apply here>"}` (the family's not-applicable aspects are already left out and need no entry).
+**The reasons are in the report itself** (plan B7, never a dead end): the method section ends with a list headed "Not covered here, and why" (`<h4>` and `<ul>`), one `<li>` per aspect that is no_data or not_applicable, and per not-applicable aspect of the family: `<b>` the aspect's title `</b>`, then its reason word for word, so a reader and FinLit AI can give the reason. The audit checks it.
+The audit (`scripts/deep_report_audit.py`) fails a report with an applicable aspect missing, a covered aspect whose evidence is not in its section, or a no-data / not-applicable entry without a reason (20 characters or more). Never silently missing; never filled from outside FinLit's data, official data and filings; never a forecast (cycles are history; "what to watch" is indicators and dates). The audit's stats line gives the coverage; the FinLit AI scorecard (Console > FinLit AI, measure 6) shows each deep document's coverage and its gaps.
+
+### By level: four templates over the same 17 sections
+| Level | What the report is | Aspects only this level has | Where the weight goes |
+|---|---|---|---|
+| Macro sector | the whole economy's view: how the macro sector sits in the market and the economy, and how each of its sectors stands | `sector_standing` | overview, demand (official economy-wide data), the split by sector, policy, flows; company detail brief (the sector and industry reports carry it) |
+| Sector | its industries compared on every aspect: where value, growth, margins and risks sit inside the sector, and rotation between them | `industry_compare` | the split by industry in overview, quarter, profit, val and risk; each industry's leaders |
+| Industry | today's standard plus every aspect, with the family's KPIs | `kpis` | as the pilot reports, with the missing aspects added in their usual sections |
+| Sub-industry | deepest on its own KPIs and players; links up to its industry report and never repeats it | `kpis`, `links_up` | money, bs (KPIs), peer and cos (every company of the sub-industry), a link to the industry report in overview |
+
+Twins (a macro sector and a sector, or a sector and an industry, with the same companies) follow the "Levels" section above: the wider report keeps the wider view.
+
+### The aspects
+| Group | id | Aspect | What it means | Figures from | Usually in |
+|---|---|---|---|---|---|
+| Shape | `business` | What the businesses do | the products and services, who the customers are | pack text, filings | overview |
+| Shape | `value_chain` | Value chain | from input to customer: who supplies, who makes, who sells | pack text, filings | overview |
+| Shape | `sub_split` | Parts and their weights | the group split by the next level down, counts and values adding up | aggregate.split | overview |
+| Shape | `organised` | Organised against unorganised | the listed and organised share of the market, where official data says it | official data, pack text | overview |
+| Shape | `concentration` | Concentration and market shares | top-5 and top-10 shares of value, the leaders' shares | aggregate | overview |
+| Demand | `end_markets` | End markets and segments | where demand comes from, by segment | official data, pack text | demand |
+| Demand | `market_size` | Market size and growth | the market's size and growth from official data, dated | official data | demand |
+| Demand | `trade` | Exports and imports | what is sold abroad and bought from abroad, from official trade data | official trade data | demand |
+| Demand | `seasonality` | Seasonality | the quarters that are usually strong or weak, from FinLit's quarterly results | results_top | quarter |
+| Demand | `cycles` | Cyclicality and past cycles | how revenue and margins moved in past up- and down-turns: history only | results_top yearly, pack text | drivers |
+| Supply and costs | `capacity` | Capacity and its use | installed capacity and utilisation, from filings or official data | filings, official data | demand |
+| Supply and costs | `inputs` | Raw materials and input costs | the main inputs and their official price series | official price series (WPI, ministries) | profit |
+| Supply and costs | `energy_labour` | Energy, labour and logistics | the other costs that move margins | filings, official data | profit |
+| Supply and costs | `pricing_power` | Pricing power | who sets prices and how margins held when costs moved: history only | results_top, pack text | profit |
+| Money | `model` | Business model | how the companies earn, with a worked example from one company's quarter | results_top | money |
+| Money | `unit_economics` | Unit economics | revenue and profit per unit (tonne, vehicle, customer, employee) where filings give it | kpis, filings | money |
+| Money | `margins_5y` | Margins over five years | operating and net margins across the last five years | results_top yearly | profit |
+| Money | `working_capital` | Working capital and cash conversion | how much cash the profit turns into | filings (cash flow) | bs |
+| Money | `capex` | Capital spending | what the companies spend on new capacity | filings (cash flow), kpis | bs |
+| Money | `debt` | Debt and balance sheet | debt to equity, net debt, and for lenders deposits, loans and bad loans | companies, kpis | bs |
+| The latest results | `quarter` | The latest quarter | the quarter's sums and growth, with their group named | aggregate.quarter_sums | quarter |
+| The latest results | `five_quarters` | Five quarters | the leaders' last five quarters | results_top | profit |
+| The latest results | `spread` | Who grew and who fell | how many grew and fell, and the companies at each end | aggregate | quarter |
+| The latest results | `mgmt_words` | Management's own words | what the companies said, quoted with document and date | filings, pack text | quarter |
+| Players | `leaders` | The leaders | the largest companies side by side | companies | peer |
+| Players | `mid_new` | Mid-size and new listings | the next largest and the recently listed | companies | cos |
+| Players | `share_moves` | Market-share moves | who gained or lost share of revenue or value, from FinLit's figures | results_top, companies | peer |
+| Players | `deals` | Deals, mergers, demergers and IPOs | the dated corporate actions that changed the group | filings, pack text | drivers |
+| Players | `ownership` | Ownership | promoters, foreign and domestic institutions and funds | FinLit shareholding data, pack text | val |
+| Players | `unlisted` | Unlisted and foreign-owned players | the largest unlisted players (private, foreign-owned, government, cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure | docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales) | peer |
+| Players | `insider` | Insider and SAST trades | the exchanges' insider-trading and substantial-acquisition disclosures | exchange disclosures (plan A10) | watch |
+| Outside forces | `policy` | Policy and regulation | the dated rules and who they affect | official sources | policy |
+| Outside forces | `schemes` | Government schemes | the central schemes that touch the group (PLI and others), from official pages | PIB, ministries, Budget | policy |
+| Outside forces | `taxes` | Taxes and duties | GST, customs and other duties that apply | GST council, CBIC, Budget | policy |
+| Outside forces | `world` | The world | global prices, demand and peers that move the group | official data, pack text | drivers |
+| Outside forces | `currency_rates` | Currency and interest rates | the rupee and rates, and who is exposed | RBI, FBIL | risk |
+| Valuation and market | `val_history` | Valuation against history and peers | P/E, P/B and returns, medians named, never a call | companies, aggregate | val |
+| Valuation and market | `index_breadth` | Index and breadth | how many rose and fell over the year, the group's returns | aggregate | val |
+| Valuation and market | `flows` | Fund flows | foreign and domestic flows into the group | NSDL, AMFI, pack text | val |
+| What is changing | `technology` | Technology and disruption | the changes in how the businesses work, from filings and official data | filings, pack text | drivers |
+| What is changing | `esg` | Sustainability and ESG disclosures | what the companies disclose (BRSR) and the rules that apply | SEBI BRSR, filings | risk |
+| What is changing | `risks` | Risks and who is most exposed | each risk with the companies most exposed per the data | all | risk |
+| What is changing | `watch` | What to watch next | the indicators and dates ahead: never a forecast | official calendars | watch |
+| One level only (macro) | `sector_standing` | How each sector stands | every sector of the macro sector compared: value, growth, margins, P/E | aggregate.split | overview |
+| One level only (sector) | `industry_compare` | The industries compared | where value, growth, margins and risks sit inside the sector | aggregate.split | overview |
+| One level only (industry) | `kpis` | The industry's own measures | the family's KPIs from the companies' filings, each with its document | kpis (task #763) | bs |
+| One level only (sub) | `kpis` | The sub-industry's own measures | the family's KPIs from the companies' filings, each with its document | kpis (task #763) | bs |
+| One level only (sub) | `links_up` | The link to its industry | where the sub-industry sits in its industry, linking the industry report, never repeating it | groups, the parent's split | overview |
+
+### The families
+| Family | NSE industries | KPIs from filings | Not applicable (reason in `finlit/learn/aspects.py`) |
+|---|---|---|---|
+| banks | Banks | deposits, advances, CASA ratio, gross NPA, net NPA, net interest margin, provision coverage, credit cost, capital adequacy | capacity, inputs, energy_labour, value_chain, trade |
+| nbfc | Finance | assets under management, disbursements, gross stage 3, net interest margin, cost of funds, capital adequacy | capacity, inputs, energy_labour, value_chain, trade |
+| capital_markets | Capital Markets | average daily turnover, active clients, assets under management, market share | inputs, capacity, trade |
+| insurance | Insurance | gross written premium, value of new business, VNB margin, persistency, combined ratio, solvency ratio | capacity, inputs, energy_labour, value_chain, trade |
+| fintech | Financial Technology (Fintech) | payment volumes, users, take rate | inputs, capacity |
+| it_services | IT - Software, IT - Services | constant-currency growth, deal wins (TCV), headcount, attrition, utilisation, revenue by geography | inputs, capacity |
+| it_hardware | IT - Hardware | volumes, order book | - |
+| pharma | Pharmaceuticals & Biotechnology | US revenue, India revenue, R&D spend, ANDA filings and approvals | - |
+| healthcare_services | Healthcare Services | beds, occupancy, ARPOB, tests or patients served | trade |
+| medtech | Healthcare Equipment & Supplies | volumes, export share | - |
+| autos | Automobiles, Agricultural, Commercial & Construction Vehicles | volumes by segment, average selling price, EV share, exports | - |
+| auto_parts | Auto Components | revenue by customer segment, export share, content per vehicle | - |
+| capital_goods | Aerospace & Defense, Electrical Equipment, Industrial Manufacturing, Industrial Products | order inflow, order book, book-to-bill, execution | - |
+| chemicals | Chemicals & Petrochemicals, Fertilizers & Agrochemicals | volumes, realisation, capacity utilisation, subsidy receivables | - |
+| construction | Construction | order book, order inflow, execution | - |
+| building_materials | Cement & Cement Products, Other Construction Materials | volume, capacity, EBITDA per tonne, realisation per tonne | trade |
+| consumer_durables | Consumer Durables | volumes, channel mix, PLI production | - |
+| consumer_services | Retailing, Leisure Services, Other Consumer Services | stores or rooms, same-store growth, revenue per square foot or room, occupancy | trade |
+| fmcg | Diversified FMCG, Food Products, Personal Products, Household Products, Beverages, Cigarettes & Tobacco Products, Agricultural Food & other Products | volume growth, rural and urban growth, gross margin, advertising spend | - |
+| metals | Ferrous Metals, Non - Ferrous Metals, Diversified Metals, Minerals & Mining, Metals & Minerals Trading | production, sales volume, EBITDA per tonne, realisation | - |
+| oil_gas | Oil, Gas, Petroleum Products, Consumable Fuels | throughput, gross refining margin, marketing margin, production, volumes | - |
+| power | Power, Other Utilities | capacity (MW), generation, plant load factor, receivables days | - |
+| realty | Realty | pre-sales, collections, area sold, net debt | trade |
+| transport | Transport Infrastructure, Transport Services | cargo or passenger volumes, fleet, yield | - |
+| business_services | Commercial Services & Supplies, Engineering Services, Public Services | order book, headcount | inputs, capacity |
+| telecom | Telecom - Services, Telecom - Equipment & Accessories | subscribers, ARPU, data use per user, tower tenancy | - |
+| media | Media, Entertainment, Printing & Publication | advertising revenue, subscription revenue, screens | - |
+| textiles | Textiles & Apparels | volumes, export share, cotton cost | - |
+| paper | Paper, Forest & Jute Products | volumes, realisation, pulp and wood cost | - |
+| diversified | Diversified | revenue by business | - |
+
+## Unlisted companies too (task #792, plan A12a; the owner, 18 Dec 2026)
+"In the deep documents there should be also unlisted companies, not only listed companies." Every deep document, at every level, covers its group's unlisted players beside the listed ones: private and foreign-owned companies, government-owned ones, cooperatives, subsidiaries of listed groups and IPO candidates.
+- **Where their figures come from:** a checked, source-cited file per doc, `docs/learn-deep/unlisted/<doc_id>.json` (shape in `finlit/learn/unlisted.py`, the A12b pipeline's seed shape: one row per figure with value, unit, period, source kind, link, page and the exact quote). The fact builder copies it into the fact file (`unlisted`); the number check traces each figure to it. Free sources only: the company's results where it files them for listed debt (BSE, NSE), its offer document (SEBI), regulators' company-wise tables (RBI, IRDAI, AMFI, TRAI, PNGRB, PPAC, CEA), industry bodies' maker-wise figures (SIAM, FADA, ACMA, Pharmexcil, NASSCOM), MCA's free master data, its own annual report on its own site, and the SEBI-registered rating agencies' published rationales (`checks.REGULATED_DISCLOSURE`, allowed for an unlisted company's figures only). Never an unlisted-share dealer, a paid database, a news estimate or another research site.
+- **Signs as the source writes them (task #817, 18 Dec 2026):** a value carries its sign, and its quote must show the same number with the same sign: a minus sign (`-696`), accounts' brackets (`(59,051.92)` is -59051.92), "a loss of 53", or "a decrease of 4.32" all read as negative; a sign that differs is refused. A loss is a negative profit under the profit measure (`net_profit` -53), never a loss-named measure (`net_loss` is refused). A source table whose brackets hold shares, not negatives (the RBI's "(36.9)" share of the total), says so with `"brackets": "share"` on that row, and one whose brackets hold a second figure (the Ministry of Ports' "(13.54)" million TEUs beside the tonnes) with `"brackets": "figure"`.
+- **In the report:**
+  - *The industry today:* the shape counts listed and unlisted players where an official total exists (a regulator's or industry body's count), with its date and source.
+  - *Scale and peers:* a table of the major unlisted players (revenue, profit, size measures such as deposits, premium, volumes or capacity; market share only on the official industry total from the regulator or industry body), each figure with its period and source.
+  - *Company snapshots:* the largest unlisted players get their own `<h3>` after the listed ones, each ending with a link to its source (never to `/stocks/`).
+  - The A11 aspect `unlisted` ("Unlisted and foreign-owned players") is covered, or says "no data yet" with the reason when the file does not exist yet, or "none of note" when the industry has no unlisted player of size.
+- **Rules:** an unlisted company never gets a market value, P/E, P/B or return (it has no price), and its figures are never live marks (they change only when its source publishes again). Its figures are reported figures with their period, never estimated. Listed-only sums, shares of value and medians stay listed-only and say so ("the 41 listed banks"). The audit (`unlisted_rules`) refuses a figure without its source, quote or allowed host, an unlisted company linked to a stock page or given a live figure, and the aspect covered without the file.
+
 ## Sections (in this order; `key` · title · access · least words of prose, tables not counted)
 | # | key | Title | Access | Prose | What it holds |
 |---|---|---|---|---|---|
@@ -62,11 +187,11 @@ Whole report: at least 5,000 words of prose (about 5,500-7,000 is the aim) and a
 Every mistake the team found came from a figure whose basis the fact file did not name, or a sum nobody checked. Each now has its source fixed and an audit rule (`scripts/deep_report_audit.py`, "Bases and sums") that fails the report if it comes back:
 - **Name each measure with the fact file's `measures` words.** A bank's "revenue" is its **interest earned**; fees, commissions and treasury income are in **other income**; **total income** is both (HDFC Bank, Jul–Sep 2026: interest earned ₹95,132 Cr, total income ₹1,29,359 Cr). Never "revenue (interest plus other income)". A bank's operating profit is before provisions and tax and includes other income, so its operating margin is over total income. The method says what revenue is.
 - **Net profit is "attributable to shareholders"** (consolidated, after minority interests; the basis EPS is quoted on). Say so in the method and at the report's first profit figure. A company's own release may give another figure (standalone, or before minorities); quote it only with its basis.
-- **One P/E basis:** the market value over the last four quarters' profit attributable to shareholders (`pe_ttm`, marked `c:SYMBOL:pe_ttm:1`; the median `a:median_pe_ttm:1` over `with_pe_ttm` companies). The method names it. The screener's stored P/E (`pe`) can be the data provider's own, of its own date (task #770), so a deep report never quotes it or marks it. The median counts only companies with four quarters of results in FinLit's stored data: name the count.
+- **One P/E basis:** the market value over the last four quarters' profit attributable to shareholders, from continuing operations where a quarter had a material discontinued gain or loss (task #770) (`pe_ttm`, marked `c:SYMBOL:pe_ttm:1`; the median `a:median_pe_ttm:1` over `with_pe_ttm` companies). The method names it. The screener's stored P/E (`pe`) can be the data provider's own, of its own date (task #770), so a deep report never quotes it or marks it. The median counts only companies with four quarters of results in FinLit's stored data: name the count.
 - **A split adds up.** Splitting the industry (private, public, other banks) uses `aggregate.split`, all its rows, "Not classified" included; a table's count column and a paragraph's "N listed" figures add up to the total.
 - **Nothing counted twice.** Where `aggregate.overlap` names a company inside another's results (Grasim Industries holds UltraTech Cement), every sum, share, top-5/top-10 and quarter total leaves it out (the nightly figures do the same, from the one list `finlit/learn/measures.py`); the method names it. The `_with_overlap` figures are never quoted as the industry's.
-- **One date.** The page's date is the date of the figures it shows (the night's, else the written date); every "(prices of …)" and date mark is the fact file's date.
-- **Charts and length (decided in task #766):** no charts yet (a chart is its own feature, with its own data and accessibility checks; proposed as its own task); length stays 5,500–7,000 words of prose (the pilot reports run 7,000–7,200 words of prose, 8,600–9,300 with tables), because the page already offers "Answers only · 2 min" and the Quick view for a short read.
+- **One date.** The page's date is the date of the figures it shows (the night's, else the written date); the night's figures are dated by the day their prices traded, never by the day the scores were last worked out (a weekend run keeps Friday's date: task #869, `learn/figures.figures_day`); every "(prices of …)" and date mark is the fact file's date.
+- **Charts and length (decided in task #766):** no charts yet (a chart is its own feature, with its own data and accessibility checks; proposed as its own task); length stays 5,500–7,000 words of prose (the pilot reports run 7,000–7,200 words of prose, 8,600–9,300 with tables), because the page already offers "Answers only · 2 min" and the Quick view for a short read. **Since tasks #777 and #792 (18 Dec 2026)** every report also accounts for every aspect and its unlisted players, and its method lists what is not covered and why; that adds 1,500–3,000 words, so a deep report now runs about 8,000–10,500 words of prose (measured on the 5 pilots and A3 batch 1). The minimum stays 5,000; nothing is padded to reach a length, and the page's "Answers only" and Quick view keep the short read.
 
 ### Deeper than the comparison's list (task #766, the owner's addition of 18 Dec 2026)
 The team listed ten things another site's reports carry that FinLit's did not. FinLit never copies or extracts another site's text or figures; each item is a rule filled only from FinLit's own data, official data and the companies' filings, or it waits for that data. Status as of task #766:
@@ -89,4 +214,15 @@ The figures that move with share prices are not fixed text: each is marked, and 
 - **What is not marked:** results (revenue, profit, margins, growth), balance sheets, official data and policy figures. They change when results or official data change, which is a rewrite of the words.
 - **Marks:** `<span class="lv" data-lv="c:HDFCBANK:pe_ttm:1">16.8</span>` (a company: symbol, field, format), `<span class="lv" data-lv="a:median_pe_ttm:1">9.4</span>` (the industry), `<span class="lv" data-lv="w:c:HDFCBANK:return_1y:rose/fell">fell</span>` (a word), `<span class="lv" data-lv="d">17 Dec 2026</span>` (the date). Format: the decimals, then `g` for Indian grouping (13,48,510), `s` for a written sign (+9.4 / −10.8), `l` for lakh crore. The text inside is the figure as written; a figure the night does not hold keeps it, and its tooltip says "As written on <date>".
 - **Ranking sentences stay as written, with their date:** a sentence whose meaning depends on the order of the figures ("the highest", "runs from … to …", "the largest by value is …", "below book") would be wrong the day the order changed, so its figures are not marked and it says the day they are of: "(prices of 17 Dec 2026)". The converter does this; check its list.
+- **A live median is never also fixed text** (task #869, the owner's run of 20 Dec 2026: the Pharma report showed 42.1× and 34.3× for the same 43 companies). Where a group median is marked anywhere in a report, every other copy of it for the same day is marked too. A sentence that keeps a ranking as written and also quotes the median is split in two: the ranking stays dated "(prices of …)", the median is marked. A median of another group (named with its count) or of another source and day (named with its date) is allowed. The audit (`frozen_twins`) refuses a fixed copy.
+- **No missing figure** (task #869): a word that needs a number followed straight by punctuation ("to .", "by ,") fails the audit (`missing_figures`).
 - **Counts must agree with the sentence:** a mark on "24 of 40 rose" is only placed when the count is the fact file's own `rose_1y` / `with_return_1y`.
+
+
+## Study aids on the page (task #795, FinLit AI plan D12, 18 Dec 2026)
+Every Learn doc page adds three aids, read from the doc itself in the browser (`frontend/src/learn/analyst.ts`, `Analyst.tsx`): "The terms in this
+report" (from section 16's `<dl>`), "Explain this table" on every table and "Check what you read" (questions from the doc's tables and terms).
+What this asks of a report: section 16 defines 8-12 terms as a `<dl>` (`<dt>` the term, with its short form in brackets where the text uses one:
+"Net interest margin (NIM)", so a column headed "NIM %" is explained by it); a table's first column names the rows (company, group, quarter) and
+each other column holds one measure in one unit; a total, median or "All ..." row is in bold or starts with All, Total, Median, Industry or
+Overall, so it is never taken for the highest or lowest row; every table has a `<caption>`.

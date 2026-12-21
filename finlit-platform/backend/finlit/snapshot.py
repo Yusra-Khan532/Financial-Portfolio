@@ -163,8 +163,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
                                      provider={**provider_val, "market_cap": market_cap}, provider_periods=provider_periods, fallback_notes=notes_for)
     _fill_profitability(ratio_view, pl, bs, lender)
     _adjust_for_discontinued(ratio_view, pl, pl_q, bs, market_cap)
+    _pe_basis(ratio_view, pl_q, statement)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
+    ratio_view.pop("_pe_loss", None)
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
@@ -223,7 +225,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         entry = ratio_view["latest"].get(key)
         if entry:
             key_metrics.append({"key": key, "value": entry["value"], "unit": entry.get("unit"),
-                                "label": entry.get("label"), "period": entry.get("period")})
+                                "label": entry.get("label"), "period": entry.get("period"), **({"basis": entry["basis"]} if entry.get("basis") else {})})
 
     if pl_rows and not (pl.get("rows") or {}).get("revenue"):   # the provider has results but none of the lines we know for sales: say so, so the mapping can be added
         quality["notes"] = [*quality.get("notes", []), "Sales could not be read from this company's results format."]
@@ -296,8 +298,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
 
 # Ratios that mean nothing for a lender (a bank or NBFC): its "debt" is its raw material, it has no gross margin or working capital,
-# and its operating cash flow moves with deposits and loans. They are neither shown nor scored for lenders.
-NOT_FOR_LENDERS = ("gross_margin", "ebitda_margin", "ebit_margin", "current_ratio", "quick_ratio", "asset_turnover", "debt_to_equity", "lt_debt_to_equity",
+# and its operating cash flow moves with deposits and loans. They are neither shown nor scored for lenders. Task #789: the provider's operating
+# margin is before interest for an NBFC (97% at Power Finance Corporation); a lender's operating margin is FinLit's own (opm, from its results,
+# after interest).
+NOT_FOR_LENDERS = ("operating_margin", "gross_margin", "ebitda_margin", "ebit_margin", "current_ratio", "quick_ratio", "asset_turnover", "debt_to_equity", "lt_debt_to_equity",
                    "debt_to_assets", "interest_coverage", "debt_to_fcf", "debtor_days", "inventory_days", "payable_days", "cash_conversion_cycle",
                    "cfo_to_pat", "fcf_to_pat", "ev_ebitda", "pfcf", "liabilities_to_assets")
 # With zero or negative equity these ratios flip sign or explode and say the opposite of the truth.
@@ -570,6 +574,29 @@ def fallback_periods(values: Dict[str, Optional[float]], pl: dict, pl_q: dict, b
     return out
 
 
+def _pe_basis(ratio_view: dict, pl_q: dict, statement: str) -> None:
+    """Task #874: every P/E says its basis beside it. FinLit's own (rule fallback or override): "<Consolidated|Standalone>, last 4 quarters,
+    attributable profit" (continuing operations where the override took a one-off out). A four-quarter loss means no P/E at all, never the
+    provider's figure of another date; the provider's figure is kept only where FinLit holds no four quarters, and says so."""
+    latest = ratio_view.get("latest") or {}
+    e = latest.get("pe")
+    ttm, _, _ = _ttm(pl_q, "net_profit")
+    if ttm is not None and ttm <= 0:
+        ratio_view["_pe_loss"] = ttm                    # read by _valuation_blanks: the blank says why
+        if e is not None and e.get("rule") == ratios.RULE_PROVIDER:
+            latest.pop("pe", None)                      # a loss over the last four quarters: no P/E, never the provider's of another date
+        return
+    if e is None:
+        return
+    word = "Consolidated" if statement == "consolidated" else "Standalone"
+    if e.get("rule") == ratios.RULE_PROVIDER:
+        e["basis"] = f"Data provider's figure, {e.get('period') or 'latest'}"
+    elif e.get("period") == "TTM":
+        e["basis"] = f"{word}, last 4 quarters, attributable profit" + (", continuing operations" if "continuing operations" in (e.get("note") or "") else "")
+    else:
+        e["basis"] = f"{word}, latest full year's profit"
+
+
 def _fallback_valuation(market_cap: Optional[float], pl: dict, pl_q: dict, bs: dict, cf: dict, supplied: set):
     """Our own P/E, P/B, P/S and P/FCF, ONLY for the ratios FinEdge did not send (its file holds 0 or nothing). Returns (values, plain-words notes).
     A loss, or no equity, gives no ratio at all (never a negative one)."""
@@ -580,11 +607,18 @@ def _fallback_valuation(market_cap: Optional[float], pl: dict, pl_q: dict, bs: d
 
     def money(v):
         return f"Rs {v:,.0f} Cr"
-    if "pe" not in supplied:
-        profit, label, how = _ttm(pl_q, "net_profit")
-        if profit is None:
-            profit = statements.latest(pl, "net_profit")
-            how = f"the latest full year ({(pl.get('periods') or ['?'])[-1]})"
+    ttm_profit, _, _ = _ttm(pl_q, "net_profit")
+    if ttm_profit is not None:
+        # task #874 (the owner's run of 20 Dec 2026: HDFC Bank's 16.85x matched neither filed basis): one P/E basis everywhere, FinLit's own, the
+        # one its deep reports and screener use: market value over the last four quarters' net profit attributable to shareholders; FinEdge's
+        # P/E of its own date is no longer shown beside it
+        if ttm_profit > 0:
+            values["pe"] = round(market_cap / ttm_profit, 2)
+            notes["pe"] = (f"FinLit's P/E: market cap {money(market_cap)} divided by the last four quarters' net profit attributable to shareholders "
+                           f"({money(ttm_profit)}), the same basis as FinLit's industry reports and screener.")
+    elif "pe" not in supplied:
+        profit = statements.latest(pl, "net_profit")
+        how = f"the latest full year ({(pl.get('periods') or ['?'])[-1]})"
         if profit and profit > 0:
             values["pe"] = round(market_cap / profit, 2)
             notes["pe"] = f"FinEdge sent no P/E; worked out by FinLit as market cap {money(market_cap)} divided by net profit of {how} ({money(profit)})."
@@ -625,6 +659,9 @@ def _valuation_blanks(ratio_view: dict, provider_val: dict, market_cap: Optional
             out[key] = "FinEdge sent no market cap for this company (neither in its live quote nor its profile)."
         elif not market_cap:
             out[key] = f"{label} needs the market cap, which FinEdge did not send."
+        elif key == "pe" and ratio_view.get("_pe_loss") is not None:
+            out[key] = (f"No P/E: the last four quarters' net profit attributable to shareholders is a loss (Rs {ratio_view['_pe_loss']:,.0f} Cr), "
+                        "so earnings give no multiple.")
         elif key in ("pe", "ps", "pfcf", "pb", "ev_ebitda"):
             out[key] = f"FinEdge sent no {label} and it cannot be worked out: the profit, equity, sales, free cash flow or EBITDA it needs is zero, negative or missing."
         else:

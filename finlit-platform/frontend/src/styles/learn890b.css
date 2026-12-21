@@ -1,0 +1,13 @@
+/* Task #890 (FinLit AI A14, step b): the Key highlights box of a deep report (learn/Highlights.tsx). Scoped lkh- classes; the site's tokens, so it
+   follows light and dark. Two columns on a desktop, one on a phone. */
+.lkh { margin: 12px 0 16px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.lkh .lkh-h { margin: 0 0 10px; font: 600 var(--fs-16) var(--sans); color: var(--text); }
+.lkh-on { font-weight: 500; font-size: var(--fs-12); color: var(--muted); }
+.lkh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 16px; margin: 0; }
+.lkh-item { display: grid; gap: 2px; padding: 8px 10px; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--s2) 60%, transparent); min-width: 0; }
+.lkh-item dt { font: 500 var(--fs-12) var(--sans); color: var(--muted); }
+.lkh-item dd { margin: 0; }
+.lkh-v { font: 600 var(--fs-18) var(--sans); color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lkh-p { font-size: var(--fs-12); color: var(--muted); }
+.lkh-src { margin: 10px 0 0; font-size: var(--fs-12); color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .lkh-grid { grid-template-columns: 1fr; } }

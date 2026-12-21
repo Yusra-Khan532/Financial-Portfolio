@@ -24,12 +24,13 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
+from pydantic import BaseModel, Field
 
 from .. import jsonx
 from .. import macro as macro_mod
 from .. import flows as flows_mod
 from .. import p2a_flags
-from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx
+from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx, user_ctx
 from ..auth.service import current
 from . import access, chunker, content, figures, live, loader, pack, tree
 from . import search as piece_search
@@ -354,7 +355,7 @@ def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
-async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool = True) -> Optional[Dict[str, Any]]:
+async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool = True, app: Any = None) -> Optional[Dict[str, Any]]:
     doc = await stored_doc(conn, d["doc_id"], view)
     if not doc:
         return None
@@ -362,6 +363,9 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     last = await _last_visit(conn, ctx.user_id, d["doc_id"])
     out = access.payload(doc, plan, last.date().isoformat() if last else None, ai=access.ai_on(ctx), admin=access.is_admin(ctx))
     src = Sources(conn)
+    if d["doc_id"] in pack.deep_ids():      # task #890 (A14, step d): what changed since the report's last version, from the section versions
+        from . import whatchanged
+        out["changed"] = await whatchanged.for_doc(conn, d["doc_id"], view, out["sections"])
     dates: List[str] = []
     for s in out["sections"]:
         kind = s.pop("live", None)
@@ -376,10 +380,23 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
             s["lead"] = access.signin_lead(doc) if (kind == "for_you" and not ctx.user_id) else live.lead_for(kind, data, d)
         if kind not in ("changes", "hub_feed", "calendar"):         # event days, not data dates
             dates += live.as_of_dates({"x": data} if data else {})
+    # task #845 (plan C4): "Since you last read": the sections rewritten or added and the What changed lines published since this member's last read
+    from . import tellme
+    since = await tellme.since(conn, ctx.user_id, d["doc_id"], view, {x["key"]: x["title"] for x in out["sections"]})
+    from . import highlights        # task #890 (A14, step b): the Key highlights box, built by code from the night's figures and facts
+    out["highlights"] = await highlights.for_doc(conn, d)
     if record and ctx.user_id:
         await conn.execute("""INSERT INTO doc_visit (member_id, doc_id, last_seen) VALUES ($1, $2, now())
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
+        await tellme.record_read(conn, ctx.user_id, d["doc_id"], view)
     following = bool(ctx.user_id and await conn.fetchval("SELECT 1 FROM doc_follow WHERE member_id = $1 AND doc_id = $2", ctx.user_id, d["doc_id"]))
+    if view == "full":      # task #890 (A14, step a): a deep report's charts, from the figures FinLit keeps for it, on the sections open to this reader
+        from . import charts
+        try:
+            charts.attach(out["sections"], await charts.for_doc(conn, app, d))
+        except Exception:   # the report is served without its charts rather than not at all
+            import logging
+            logging.getLogger(__name__).exception("report charts: %s not built", d["doc_id"])
     out.update({
         "view": view, "to": _published(d), "slug": d["slug"], "level": d["level"], "family": d["family"], "has_full": bool(d.get("full_report")),
         # rework point 5: one data date, the hub's and every sector-family doc's; an economy, index or tool-guide doc's figures are the pack's, dated by
@@ -388,7 +405,7 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
         "refresh": d.get("refresh") or ("Nightly (Sector Pulse); text reviewed twice a year" if d["family"] == "A" else None),
         "group": content.GROUP_OF.get(d["doc_id"]) or d.get("group"),
         "reading": reading(out["sections"]), "questions": questions(doc, d) if out["ai_on"] else [], "related": related(d),
-        "breadcrumb": breadcrumb(d), "signed_in": bool(ctx.user_id), "following": following, "disclaimer": DISCLAIMER,
+        "breadcrumb": breadcrumb(d), "signed_in": bool(ctx.user_id), "following": following, "disclaimer": DISCLAIMER, "since": since,
     })
     return out
 
@@ -405,7 +422,7 @@ async def get_doc(request: Request, path: str = "", view: str = "quick"):
         return _json({"redirect": d["canonical"]})
     view = "full" if view == "full" and d.get("full_report") else "quick"
     async with request.app.state.store.pool.acquire() as conn:
-        out = await doc_payload(conn, d, view, ctx)
+        out = await doc_payload(conn, d, view, ctx, app=request.app)
     if out is None:
         raise fail(404, "not_found", "There is no doc at this address yet.")
     return _json(out)
@@ -913,3 +930,100 @@ async def admin_held(request: Request, ctx: Ctx = Depends(admin_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
         out = await held_sections(conn)
     return _json(out, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #802 (plan C1)
+@admin.get("/facts")
+async def admin_facts(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every doc's nightly facts as kept: when they were worked out, and the docs whose written figures moved (what moved, and since when), the
+    newest first: the list the rewrite step (C3) starts from."""
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT doc_id, level, grp, as_of, digest, moved, moved_at, made_at FROM doc_facts ORDER BY moved_at DESC NULLS LAST, doc_id")
+    out = [{"docId": r["doc_id"], "level": r["level"], "group": r["grp"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
+            "madeAt": r["made_at"].isoformat(), "movedAt": r["moved_at"].isoformat() if r["moved_at"] else None,
+            "moved": jsonx.loads(r["moved"]) if isinstance(r["moved"], (str, bytes)) else r["moved"]} for r in rows]
+    return _json({"docs": len(out), "moved": sum(1 for x in out if x["movedAt"]), "items": out}, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #838 (plan C3)
+class RewriteIn(BaseModel):
+    doc_id: str = Field(pattern=r"^A-[ISBM]-[a-z0-9\-]{3,160}$")
+    view: str = Field(default="full", pattern=r"^(quick|full)$")
+    section_key: str = Field(pattern=r"^[a-z0-9_\-]{1,40}$")
+    lead: str = Field(default="", max_length=600)
+    body_html: str = Field(min_length=1, max_length=60000)
+    written_by: str = Field(min_length=1, max_length=120)
+    facts_digest: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+
+@admin.get("/rewrites/queue")
+async def admin_rewrite_queue(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """The Full reports flagged by the nightly facts and the sections still to rewrite (plan C3)."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        items = await rewrites.queue(conn)
+    return _json({"docs": len(items), "sections": sum(len(x["sections"]) for x in items), "items": items}, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites/brief/{doc_id}")
+async def admin_rewrite_brief(request: Request, doc_id: str, ctx: Ctx = Depends(admin_ctx)):
+    """What a writer needs to rewrite one doc's flagged sections: what moved, tonight's facts, the sections' text and the rules."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await rewrites.brief(conn, doc_id)
+    if not b:
+        raise fail(404, "not_found", "No Full report with nightly facts by that id.")
+    return _json(b, headers={"Cache-Control": "no-store"})
+
+
+@admin.post("/rewrites")
+async def admin_rewrite_submit(request: Request, body: RewriteIn, ctx: Ctx = Depends(admin_ctx)):
+    """One rewritten section: audited, then published (laid over at the next learn-docs run) or held with its reasons, never shown."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        out = await rewrites.submit(conn, body.doc_id, body.section_key, body.lead, body.body_html, body.written_by, body.view, body.facts_digest)
+    return _json(out, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites")
+async def admin_rewrites(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every rewrite kept, newest first: published, held (with its reasons) and superseded."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await rewrites.listing(conn)
+    return _json({"items": rows, "held": sum(1 for r in rows if r["status"] == "held")}, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #845 (plan C4)
+class WatchIn(BaseModel):
+    kind: str = Field(pattern=r"^(company|topic)$")
+    value: str = Field(min_length=1, max_length=60)
+
+
+@router.get("/watch")
+async def my_watches(request: Request, ctx: Ctx = Depends(user_ctx)):
+    """The member's "tell me when": the documents they follow, and the companies and topics they watch in Learn's updates."""
+    from . import tellme
+    async with request.app.state.store.pool.acquire() as conn:
+        items = await tellme.watches(conn, ctx.user_id)
+        docs = [{"docId": r["doc_id"], "name": r["name"], "to": r["canonical_slug"] or r["slug"]} for r in await conn.fetch(
+            "SELECT f.doc_id, d.name, d.slug, d.canonical_slug FROM doc_follow f JOIN doc d USING (doc_id) WHERE f.member_id = $1 ORDER BY f.created_at",
+            ctx.user_id)]
+    return _json({"watches": items, "docs": docs, "max": tellme.MAX_WATCHES}, headers={"Cache-Control": "no-store"})
+
+
+@router.put("/watch")
+async def add_watch(request: Request, body: WatchIn, ctx: Ctx = Depends(secure_ctx)):
+    from . import tellme
+    async with request.app.state.store.pool.acquire() as conn:
+        w, why = await tellme.add_watch(conn, ctx.user_id, body.kind, body.value)
+    if not w:
+        raise fail(400, "watch_refused", why or "That could not be added.")
+    return _json({"watch": w}, headers={"Cache-Control": "no-store"})
+
+
+@router.delete("/watch/{watch_id}")
+async def remove_watch(request: Request, watch_id: int, ctx: Ctx = Depends(secure_ctx)):
+    async with request.app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM learn_watch WHERE id = $1 AND member_id = $2", watch_id, ctx.user_id)
+    return _json({"removed": True}, headers={"Cache-Control": "no-store"})

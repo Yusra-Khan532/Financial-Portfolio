@@ -9,8 +9,9 @@ the guard and advice replies that never used a model. Asked as the first adminis
 cached, nothing kept in the question memory, nothing counted in ask:failed), five a minute (under the endpoint's six).
 
 Recorded in Redis `ask:drill:last` and `ask:drill:<day>` (120 days): how many were asked, how many got a useful answer (FinLit's figures or
-pieces, or the guard / advice reply), how many got only "what FinLit has", how many ended without an answer (target 0), by rung; the seconds and
-the process's peak memory. Never a question's or an answer's text. Shown on the scorecard's "Unanswered" row (ask/scorecard.py).
+pieces, or the guard / advice reply), how many got only "what FinLit has", how many ended without an answer (target 0), by rung; how many
+answers still held a working note or planning text (task #866, ask/notes.py, target 0; one that is only a note counts as no answer); the seconds
+and the process's peak memory. Never a question's or an answer's text. Shown on the scorecard's "Unanswered" row (ask/scorecard.py).
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ import logging
 import resource
 import time
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 
@@ -49,9 +50,11 @@ def sample(day_number: int, n: int = SAMPLE) -> List[Dict[str, Any]]:
 
 
 def rung_of(got: Dict[str, Any]) -> str:
-    """The rung one drill answer came from: data / have (the ladder), guard / refusal (fixed replies), none (no answer). Pure: tested."""
+    """The rung one drill answer came from: data / have (the ladder), guard / refusal (fixed replies), none (no answer). Pure: tested.
+    Task #866: an answer that is only a working note, a plan or a timeout message is no answer ("none")."""
+    from . import notes
     done = got.get("done")
-    if not isinstance(done, dict) or not str(got.get("text") or "").strip():
+    if not isinstance(done, dict) or not str(got.get("text") or "").strip() or notes.only_note(str(got.get("text") or "")):
         return "none"
     if done.get("fallback") in ("data", "have"):
         return str(done["fallback"])
@@ -61,15 +64,73 @@ def rung_of(got: Dict[str, Any]) -> str:
     return "computed"            # served without a model by another path (the portfolio summary, "what's new" with nothing kept)
 
 
-def summarise(rungs: List[str], seconds: float, peak_mb: float, day: str) -> Dict[str, Any]:
-    """The record of one drill. Pure: tested."""
+def summarise(rungs: List[str], seconds: float, peak_mb: float, day: str, noted: int = 0) -> Dict[str, Any]:
+    """The record of one drill. `noted` (task #866): answers that still held a working note or planning text (target 0). Pure: tested."""
     by: Dict[str, int] = {}
     for r in rungs:
         by[r] = by.get(r, 0) + 1
     useful = sum(v for k, v in by.items() if k in USEFUL)
     asked = len(rungs)
     return {"day": day, "asked": asked, "useful": useful, "usefulPct": round(useful * 100 / asked, 1) if asked else None,
-            "answered": asked - by.get("none", 0), "byRung": by, "seconds": round(seconds, 1), "peakMb": round(peak_mb, 1)}
+            "answered": asked - by.get("none", 0), "byRung": by, "workingNotes": int(noted), "seconds": round(seconds, 1), "peakMb": round(peak_mb, 1)}
+
+
+def local_scores(rows: List[Dict[str, Any]], texts: List[str]) -> Dict[str, float]:
+    """Task #794 (F2): each drill answer scored by the question bank's own code checks (ask/bankcheck.fixed: no model), by question id. Pure."""
+    from . import bankcheck
+    out: Dict[str, float] = {}
+    for r, t in zip(rows, texts):
+        try:
+            out[str(r["id"])] = float(bankcheck.fixed(t, None if t.strip() else "no answer", r)["score"])
+        except Exception:
+            log.warning("%s: %s could not be scored", JOB, r.get("id"), exc_info=True)
+    return out
+
+
+async def outside_scores(pool: Any, ids: List[str]) -> Tuple[Dict[str, float], Optional[int]]:
+    """The newest outside-mode answer of each question, as the Answer check scored it with the same code checks (ask_check_answers of bank runs:
+    checks.fixed.score), and the newest run it came from. Nothing is asked of a model here."""
+    if not ids:
+        return {}, None
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(
+            "SELECT DISTINCT ON (a.qid) a.qid, (a.checks->'fixed'->>'score')::float AS score, a.run_id FROM ask_check_answers a "
+            "JOIN ask_check_runs r ON r.id = a.run_id WHERE r.qset = 'bank' AND a.qid = ANY($1::text[]) AND a.checks->'fixed'->>'score' IS NOT NULL "
+            "AND coalesce(a.checks->>'engine', '') NOT IN ('finlit-data', 'guard', 'refusal') ORDER BY a.qid, a.run_id DESC", ids)
+    return {r["qid"]: float(r["score"]) for r in rows}, (max(int(r["run_id"]) for r in rows) if rows else None)
+
+
+def correctness(local: Dict[str, float], outside: Dict[str, float], run: Optional[int]) -> Dict[str, Any]:
+    """Local (no model) against outside mode on the questions both answered, by the same code checks; the plan's rule: within 5 points before a
+    feature switches (docs/finlit-ai/NO-API.md "Measures"). Pure: tested."""
+    both = [q for q in local if q in outside]
+    out: Dict[str, Any] = {"localAll": round(sum(local.values()) / len(local), 1) if local else None, "overlap": len(both), "outsideRun": run}
+    if both:
+        lo, ou = sum(local[q] for q in both) / len(both), sum(outside[q] for q in both) / len(both)
+        out.update(local=round(lo, 1), outside=round(ou, 1), gap=round(ou - lo, 1), within5=ou - lo <= 5.0)
+    return out
+
+
+async def own_writer_score(store: Any, today: Any) -> Dict[str, Any]:
+    """Task #814 (F6): every kept answer of our own writer (written in the last 72 hours) scored by the bank's own code checks, as the drill
+    scores its no-model answers, against outside mode's newest answers to the same questions; recorded in own_writer_scores (the live gate,
+    ask/ownwriter.live_ready, reads it). The head-to-head set's own prompts (H2H-...) are not bank questions and are not scored here."""
+    from . import ownwriter, qbank
+    answers = await ownwriter.kept(store.pool)
+    by_id = {str(r["id"]): r for r in (qbank.bank().get("questions") or []) if isinstance(r, dict) and r.get("id")}
+    keys = [k for k in answers if k in by_id]
+    mine = local_scores([by_id[k] for k in keys], [answers[k] for k in keys])
+    theirs, run_id = await outside_scores(store.pool, list(mine))
+    rec = correctness(mine, theirs, run_id)
+    rec["answers"] = len(mine)
+    async with store.pool.acquire() as conn:
+        last = await conn.fetchval("SELECT run_id FROM own_answers WHERE writer = 'model' ORDER BY written_at DESC LIMIT 1")
+        counts = await conn.fetch("SELECT status, count(*) AS n FROM own_answers WHERE run_id = $1 GROUP BY 1", last) if last else []
+    n = {r["status"]: int(r["n"]) for r in counts}
+    if mine:
+        await ownwriter.record_score(store.pool, today, rec, n.get("kept", 0), n.get("dropped", 0))
+    rec.update(kept=n.get("kept", 0), dropped=n.get("dropped", 0), live=await ownwriter.live_ready(store.pool, today))
+    return rec
 
 
 def peak_mb() -> float:
@@ -115,6 +176,12 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
     if ctx is None:
         return {"status": "failed", "reason": "no active administrator account to ask as"}
     off = engines_off(settings)
+    from .. import ai_modes        # task #794 (F2): ai_outside off in this process too: the network guard refuses every outside AI host
+    ai_modes.install()
+    saved_modes = dict(ai_modes._state)
+    ai_modes.force_local()
+    refused_before = sum(ai_modes.blocked.values())
+    texts: List[str] = []
     app = irisjob.private_app(off, store, ctx)
     rows = sample(today.toordinal(), n)
     rungs: List[str] = []
@@ -141,11 +208,25 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
                     got = {"text": "", "done": None}
                 break
             rungs.append(rung_of(got))
+            texts.append(str(got.get("text") or "") if isinstance(got.get("done"), dict) else "")
             if (i + 1) % 10 == 0:
                 print(f"{JOB}: {i + 1} of {len(rows)} asked", flush=True)
             if i + 1 < len(rows):
                 await asyncio.sleep(max(0.0, gap - (time.monotonic() - t0)))
-    rec = summarise(rungs, time.monotonic() - started, peak_mb(), today.isoformat())
+    ai_modes._state.update(saved_modes)           # this process's modes as they were (the job's process ends here anyway)
+    from . import notes
+    rec = summarise(rungs, time.monotonic() - started, peak_mb(), today.isoformat(), noted=sum(1 for t in texts if t and notes.found(t)))
+    rec["outsideCallsRefused"] = sum(ai_modes.blocked.values()) - refused_before     # a no-model rung that tried an outside host (target 0)
+    try:
+        mine = local_scores(rows[:len(texts)], texts)
+        theirs, run_id = await outside_scores(store.pool, list(mine))
+        rec["correct"] = correctness(mine, theirs, run_id)
+    except Exception:
+        log.warning("%s: correctness could not be compared", JOB, exc_info=True)
+    try:
+        rec["ownWriter"] = await own_writer_score(store, today)
+    except Exception:
+        log.warning("%s: the own writer's answers could not be scored", JOB, exc_info=True)
     body = json.dumps(rec)
     try:
         async with store.redis.pipeline(transaction=False) as p:

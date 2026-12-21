@@ -20,7 +20,7 @@ export type Quote = {
   upperCircuit?: number | null; lowerCircuit?: number | null;   // the day's price band, only in a quote from Dhan (worker.refresh_quotes)
 };
 export type Note = { key: string; title: string; text: string; value: number | null };
-export type KeyMetric = { key: string; value: number; unit: string | null; label: string; period: string };
+export type KeyMetric = { key: string; value: number; unit: string | null; label: string; period: string; basis?: string };   // basis: task #874, the P/E's basis in words
 export type Return = { period: string; price: number | null; dividend: number | null; total: number | null; annualised: number | null; withheld?: string };   // withheld: why the figure is not shown (it failed a data check)
 export type QualityIssue = { key: string; severity: "critical" | "warning"; message: string; value?: number };
 export type DataQuality = {
@@ -40,7 +40,7 @@ export type Summary = {
   thesis?: string | null; strengths: Note[]; watchouts: Note[]; keyMetrics: KeyMetric[]; returns: Return[]; dataQuality: DataQuality;
 };
 export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table } };
-export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null };
+export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null; note?: string; basis?: string };
 export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: (string | { k: string; t: string })[] };   // task #509: a line may lead with a bold label (k)
 export type PillarInput = { key: string; label: string; value: number | null; score: number | null; thresholds: number[]; lowerIsBetter: boolean };
 export type Ratios = {
@@ -223,10 +223,48 @@ export const pollDelayMs = (attempt: number): number => (attempt < POLL_FAST_TRI
 export const shouldRetry = (count: number, err: ApiError): boolean => (err.status === 202 ? count < POLL_MAX_TRIES : err.status === 429 ? count < 8 : err.status === 503 && (err.body.status === "build_failed" || err.body.status === "build_rejected") ? false : err.status >= 500 && count < 2);
 export const retryDelayMs = (count: number, err: ApiError): number => (err.status === 202 ? pollDelayMs(count) : err.status === 429 ? Math.min(30, err.body.retryAfter || 10) * 1000 : 1500);
 
+/** S6 (task #666): the report sections a company page asks for together go in one call, GET /api/batch/stocks/{symbol}/sections?names=a,b,c
+ *  (backend/finlit/section_batch.py), each part answered exactly as its own address answers it. The company page asked for six of them one by one
+ *  (13 calls in its first view came from here and its neighbours; Google's renderer failed 17 side calls on /stocks/TCS on 18 Dec 2026). Two
+ *  groups, so an answer that is the same for everyone stays one that may be kept and shared: the public sections, and those that follow the
+ *  reader's plan (backend finlit/auth/entitlements.py varies_by_plan, and peers, which carries plan-dependent scores). A part that is not a plain
+ *  200 (a report being built, a 404, a busy server), a batch that fails, or a section asked alone, goes by its own address as before. */
+export const BATCHED_SECTIONS = ["financials", "ownership", "events", "ratios", "segments", "peers"] as const;
+export const PLAN_SECTIONS = new Set<string>(["ratios", "segments", "peers"]);
+type BatchWait = { name: string; resolve: (v: unknown) => void; reject: (e: unknown) => void };
+const batchQueue = new Map<string, BatchWait[]>();
+function sectionByItself(symbol: string, name: string, basis: Basis): Promise<unknown> {
+  return apiGet(`/api/stocks/${encodeURIComponent(symbol)}${withBasis(`/${name}`, basis)}`);
+}
+async function flushSections(key: string, symbol: string, basis: Basis): Promise<void> {
+  const waits = batchQueue.get(key) ?? [];
+  batchQueue.delete(key);
+  const alone = (w: BatchWait) => { sectionByItself(symbol, w.name, basis).then(w.resolve, w.reject); };
+  if (waits.length < 2) { waits.forEach(alone); return; }
+  const names = [...new Set(waits.map((w) => w.name))].sort().join(",");   // sorted: the same set is the same address
+  let parts: Record<string, { status: number; body: unknown }> | undefined;
+  try {
+    parts = (await apiGet<{ sections: Record<string, { status: number; body: unknown }> }>(withBasis(`/api/batch/stocks/${encodeURIComponent(symbol)}/sections?names=${names}`, basis))).sections;
+  } catch {
+    waits.forEach(alone);
+    return;
+  }
+  for (const w of waits) { const p = parts?.[w.name]; if (p && p.status === 200) w.resolve(p.body); else alone(w); }
+}
+export function batchedSection<T>(symbol: string, name: string, basis: Basis): Promise<T> {
+  const key = `${symbol}|${basis}|${PLAN_SECTIONS.has(name) ? "plan" : "open"}`;
+  return new Promise<T>((resolve, reject) => {
+    let waits = batchQueue.get(key);
+    if (!waits) { waits = []; batchQueue.set(key, waits); setTimeout(() => { void flushSections(key, symbol, basis); }, 0); }   // everything asked in this moment
+    waits.push({ name, resolve: resolve as (v: unknown) => void, reject });
+  });
+}
+const batchable = (path: string) => (BATCHED_SECTIONS as readonly string[]).includes(path.slice(1));
+
 function sectionQuery<T>(symbol: string, path: string, extra?: Partial<UseQueryOptions<T, ApiError>>, basis: Basis = "consolidated") {
   return {
     queryKey: ["stock", symbol, path, basis],
-    queryFn: () => apiGet<T>(`/api/stocks/${encodeURIComponent(symbol)}${withBasis(path, basis)}`),
+    queryFn: () => (batchable(path) ? batchedSection<T>(symbol, path.slice(1), basis) : apiGet<T>(`/api/stocks/${encodeURIComponent(symbol)}${withBasis(path, basis)}`)),
     staleTime: SECTION_STALE,
     // A stock that has never been opened is prepared on demand: the first request itself waits (server side) for its key numbers, so most open at once.
     // Past that wait the answer is 202 and the page keeps asking, 1 s then 2 s, for about 45 s (the server counts only the first request).
