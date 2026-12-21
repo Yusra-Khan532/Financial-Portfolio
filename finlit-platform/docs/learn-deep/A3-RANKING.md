@@ -273,7 +273,7 @@ deep report for one of them also gives the doc its Full report.
 | 255 | auto | `A-B-power--power--power-trading` | Power Trading | sub | 1 | 3,964 |  |
 | 256 | auto | `A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling` | Offshore Support Solution Drilling | sub | 5 | 3,934 |  |
 | 257 | auto | `A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity` | Road Assets–Toll, Annuity, Hybrid- Annuity | sub | 7 | 3,093 |  |
-| 258 | auto | `A-B-chemicals--chemicals-petrochemicals--trading-chemicals` | Trading - Chemicals | sub | 14 | 3,088 |  |
+| 258 | auto | `A-B-chemicals--chemicals-petrochemicals--trading-chemicals` | Trading - Chemicals | sub | 14 | 3,088 | deep |
 | 259 | auto | `A-B-automobile-and-auto-components--automobiles--auto-dealer` | Auto Dealer | sub | 7 | 3,071 |  |
 | 260 | auto | `A-B-financial-services--capital-markets--other-capital-market-related-services` | Other Capital Market related Services | sub | 5 | 2,700 |  |
 | 261 | auto | `A-B-fast-moving-consumer-goods--food-products--seafood` | Seafood | sub | 10 | 2,694 |  |
