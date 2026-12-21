@@ -40,7 +40,7 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
     q = queue.queue()
     assert q and all(not queue.session_holds(r) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
     assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
-    assert all((r["queue"] == "odd" and r["rank"] > 143) or (r["queue"] == "even" and r["rank"] > 56) or r["queue"] == "auto" for r in q)
+    assert all((r["queue"] == "odd" and r["rank"] > 143) or (r["queue"] == "even" and r["rank"] > 78) or r["queue"] == "auto" for r in q)
     assert [r for r in q if r["queue"] == "auto"] and all(r["rank"] >= 228 for r in q if r["queue"] == "auto")    # A3-extra, after the 227
     first = q[0]["doc_id"]
     assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
@@ -125,7 +125,7 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     r = await a.get("/api/admin/learn/deep-auto")
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
-    assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 56}
+    assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 78}
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 
