@@ -57,9 +57,9 @@ def test_the_committed_timings_balance_the_shards():
     assert max(loads) <= 1.05 * sum(loads) / 4
 
 
-def test_merge_keeps_old_times_takes_new_ones_and_drops_removed_files(tmp_path):
+def test_merge_averages_with_the_kept_time_keeps_unmeasured_ones_and_drops_removed_files(tmp_path):
     fresh = tmp_path / "timings-0.json"
-    fresh.write_text(json.dumps({"tests/test_a.py": 12.345}))
-    merged = ci_shards.merge([str(fresh)], ["tests/test_a.py", "tests/test_b.py"],
-                             {"tests/test_a.py": 1.0, "tests/test_b.py": 2.0, "tests/test_gone.py": 3.0})
-    assert merged == {"tests/test_a.py": 12.3, "tests/test_b.py": 2.0}
+    fresh.write_text(json.dumps({"tests/test_a.py": 12.0, "tests/test_new.py": 7.04}))
+    merged = ci_shards.merge([str(fresh)], ["tests/test_a.py", "tests/test_b.py", "tests/test_new.py"],
+                             {"tests/test_a.py": 2.0, "tests/test_b.py": 2.0, "tests/test_gone.py": 3.0})
+    assert merged == {"tests/test_a.py": 7.0, "tests/test_b.py": 2.0, "tests/test_new.py": 7.0}
