@@ -224,6 +224,13 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   hold a sentence that ranks or compares companies on it (highest, among, peers, ahead of, median ...), sets it against another company's
   figure of the same KPI, or names more than one company (`deep_writer.own_basis`). Reading it against the company's own past stays allowed.
   Until #1962 merges, the registry carries no flag and every KPI reads as comparable.
+- **Standard 2 (task #871, UPGRADE-PLAN L2; 21 Dec 2026).** The pipeline writes to standard 2 (`sections.STANDARD`, the report's `standard`):
+  of the eight aspects of the 20 Dec member run, Key highlights is covered by the opening box of facts, the per-company KPI table by the
+  registry's table when a company has filed (else owed with the reason), named mid-size companies by the next-largest table in Company
+  snapshots; product split, entry barriers, ESG measures, the regulatory transition and the rate-linked book (where they apply) are owed in
+  the method with their reasons until the fact file carries their data. Measured on the 85 fact files: no new audit error; highlights
+  covered in 85, named mid-size in 61 (24 have no company beyond the snapshots), the KPI table in 2 (the others' registry rows are not
+  filed yet).
 - **Redirected sub-industries (A14 and the coordinator, 21 Dec 2026).** A single-child sub-industry whose page redirects to its industry
   (tree `canonical`) is never queued, and a report for one is held on the server (`queue.redirected`): it would sit unseen behind the
   redirect, so the pipeline writes the industry's report instead, from industry-level facts. Seven such subs left the queue (164 docs; 95 once every even rank went to the hand writers).
