@@ -267,7 +267,7 @@ deep report for one of them also gives the doc its Full report.
 | 249 | auto | `A-B-consumer-durables--consumer-durables--leather-and-leather-products` | Leather And Leather Products | sub | 11 | 6,746 |  |
 | 250 | auto | `A-B-oil-gas-consumable-fuels--oil--oil-equipment-services` | Oil Equipment & Services | sub | 8 | 6,242 |  |
 | 251 | auto | `A-B-metals-mining--ferrous-metals--pig-iron` | Pig Iron | sub | 1 | 6,132 |  |
-| 252 | auto | `A-B-media-entertainment-publication--media--print-media` | Print Media | sub | 7 | 5,946 |  |
+| 252 | auto | `A-B-media-entertainment-publication--media--print-media` | Print Media | sub | 7 | 5,946 | deep |
 | 253 | auto | `A-B-services--commercial-services-supplies--consulting-services` | Consulting Services | sub | 35 | 5,400 |  |
 | 254 | auto | `A-B-media-entertainment-publication--media--advertising-media-agencies` | Advertising & Media Agencies | sub | 28 | 4,638 |  |
 | 255 | auto | `A-B-power--power--power-trading` | Power Trading | sub | 1 | 3,964 | deep |
