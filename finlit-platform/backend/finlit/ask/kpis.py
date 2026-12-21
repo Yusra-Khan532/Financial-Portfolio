@@ -44,7 +44,8 @@ from . import articles as A
 
 log = logging.getLogger("finlit.ask.kpis")
 
-PROMPT_VERSION = "kpi-3"   # kpi-2 (task #887): CET1, RoA and RoE added to the bank measures; kpi-3: the other ten industries
+PROMPT_VERSION = "kpi-2"   # kpi-2 (task #887): CET1, RoA and RoE added to the bank measures. The ten industries added later need no new
+#                           version: their documents were never read, so they wait anyway, and a bump would re-read every document already read
 MODEL_DEFAULT = "claude-haiku-5-5"   # DOC_KPI_MODEL changes it
 DOC_CHARS = 90_000                   # the pages handed to the reader (about 24,000 tokens): the KPI pages of a presentation fit well within it
 MAX_TOKENS = 6000
