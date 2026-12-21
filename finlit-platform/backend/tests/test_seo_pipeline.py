@@ -103,7 +103,8 @@ def test_the_share_picture_is_the_logo_packs_lockup_under_a_new_name_and_every_h
     """S1: the share picture is made from the pack's lockup (make-share-images.py) under a name the 28 Nov picture never had, so WhatsApp, LinkedIn and
     X fetch it afresh; the site shell (index.html) names the same picture; the publisher logos are the pack's lockup PNG."""
     from PIL import Image
-    assert seo.OG_IMAGE == "/brand/finlit-share-1200x630.png" and seo.PUBLISHER_LOGO == "/brand/finlit-lockup-light@1x.png"
+    # task #900: the new logo, under a new name again (finlit-share-900-...) so share previews fetch it afresh
+    assert seo.OG_IMAGE == "/brand/finlit-share-900-1200x630.png" and seo.PUBLISHER_LOGO == "/brand/finlit-lockup-light@1x.png"
     with Image.open(PUBLIC_DIR / seo.OG_IMAGE.lstrip("/")) as im:
         assert im.size == (1200, 630)
     shell = (PUBLIC_DIR.parent / "index.html").read_text()

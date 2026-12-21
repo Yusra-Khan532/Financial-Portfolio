@@ -326,10 +326,6 @@ async def has_work(store, settings=None) -> bool:
     return any(r["dataset"] not in done for r in shadow)
 
 
-# the companies of a slice: the first byte of md5 of the company key ($4 slices, $5 this night's), the same split every night
-SLICE_SQL = "get_byte(decode(md5(k), 'hex'), 0) % $4 = $5"
-
-
 async def _note_slice(conn, night: date, ds: str) -> None:
     """Keeps, once per night and dataset, which slice it compares and how many companies that slice and the whole dataset hold (the Console's label)."""
     from .flows import get_meta, set_meta
@@ -398,7 +394,7 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
                         "SELECT DISTINCT ON (k) k, id FROM (SELECT coalesce(r.symbol, '~' || r.req_key) AS k, r.id, r.req_key, r.fetched_at FROM finedge_raw r "
                         "WHERE r.http_status = 200 AND (r.rows IS NULL OR r.rows > 0) AND r.path LIKE ANY($1::text[]) "
                         "AND NOT EXISTS (SELECT 1 FROM finedge_plan p WHERE p.req_key = r.req_key AND p.volatile)) x "
-                        "WHERE k > $2 AND " + SLICE_SQL + " ORDER BY k, md5(req_key || $3), fetched_at DESC LIMIT 100",
+                        "WHERE k > $2 AND get_byte(decode(md5(k), 'hex'), 0) % $4 = $5 ORDER BY k, md5(req_key || $3), fetched_at DESC LIMIT 100",
                         _prefixes(ds), after, night.isoformat(), SLICES, slice_of(night))
                     bodies = {r["id"]: r for r in await conn.fetch("SELECT id, req_key, path, params, symbol, body_gz FROM finedge_raw WHERE id = ANY($1::bigint[])",
                                                                     [p["id"] for p in picks])}

@@ -141,11 +141,13 @@ fairly free. So the job can be done there to update the documents, deep reports.
   its rhythm plus 3 hours goes first) applies to it; it yields to the memory gate like every job and never starves or slows another.
 - **Heavy first runs** (the first embedding of many docs, a backfill) run only on a Sunday between 21:30 and 23:00 IST with no long job
   running, in batches that resume.
-- **Measured before it ships:** `/api/jobs/status` (memoryGate, jobs, supervisor) is read across Sunday 21 Dec 2026: the jobs container's free
-  memory hour by hour and which other jobs run on Sundays (the weekly ones, the backups). The job's weight and batch size are set from those
-  numbers, recorded here and on task #862. Measured below.
+- **Measured before it ships:** `/api/jobs/status` (memoryGate, jobs, supervisor) is read hour by hour: the jobs container's free memory and
+  which other jobs run (the weekly ones, the backups). The job's weight and batch size are set from those numbers, recorded here and on task
+  #862. Measured below on Monday 21 Dec 2026; a Saturday night and a Sunday are still to be read.
 
-### Sunday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 10:03 IST, 14 reads)
+### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 12:33 IST, 19 reads)
+Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 Dec 2026 is a Monday, a market day (the market opens at
+09:15 IST). The readings are unchanged; what they say about Sunday is withdrawn below.
 | IST | Free memory (MB) | Swap used (MB) | Load (1 min) | Gate's idle free (MB) | Job running |
 |---|---|---|---|---|---|
 | 03:31 | 235 | 1185 | 2.32 | 350 | discovery |
@@ -162,18 +164,25 @@ fairly free. So the job can be done there to update the documents, deep reports.
 | 09:03 | 229 | 1128 | 0.37 | not shown | doc-articles |
 | 09:33 | 274 | 1615 | 4.74 | 170 | news-sentiment |
 | 10:03 | 339 | 943 | 0.44 | not shown | none |
+| 10:33 | 285 | 1059 | 1.69 | 168 | technicals |
+| 11:03 | 526 | 1315 | 2.60 | 426 | none |
+| 11:33 | 391 | 1461 | 0.77 | 426 | stress |
+| 12:03 | 417 | 1402 | 0.99 | 426 | world-alerts |
+| 12:33 | 188 | 1129 | 0.85 | 426 | ingest |
 
-- Free memory 162 to 369 MB (median 274); the host's own recent samples went as low as 86 MB (04:01). Swap in use 0.9 to 1.6 GB all morning.
-  The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 170 MB by 09:33.
-- Sunday is not idle: the morning ran discovery, technicals, data-shadow, portfolios, filing-day, ai-h2h-check, doc-articles and
-  news-sentiment, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03).
-- Not measured: Saturday night 23:00 to 01:00 IST (the job's own window; reads started at 03:31) and Sunday after 10:03 IST. Reads continue
-  through Sunday and are added here and on task #862.
+- Free memory 162 to 526 MB (median 274); the host's own recent samples went as low as 86 MB (04:01) and 156 MB (12:33). Swap in use 0.9 to
+  1.6 GB all morning. The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 168 MB by 10:33, then read 426
+  MB from 11:03.
+- A weekday morning is busy: discovery, technicals, data-shadow, portfolios, filing-day, ai-h2h-check, doc-articles, news-sentiment,
+  stress, world-alerts and ingest, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
+  Sunday; the earlier line "Sunday is not idle" is withdrawn.
+- Not measured: a Saturday night 23:00 to 01:00 IST (the job's own window) and a Sunday. The next ones are Saturday 26 and Sunday 27 Dec
+  2026; they are read the same way and added here and on task #862 before the job's weight is changed.
 - **What this sets.** The server never writes prose (the runner does), so the job's server part is one GitHub call on Saturday night and, when
   the results come back, the checks one report at a time (0.3 s and 75 MB a report, measured 20 Dec), under the lowest free memory seen (162
-  MB at a 30-minute read). The job's weight stays 150 MB (two reports' checks with room) and the batch at most 12 reports a week; reports are
+  MB at a 30-minute read, on a weekday morning, which is busier than a Sunday is expected to be). The job's weight stays 150 MB (two reports' checks with room) and the batch at most 12 reports a week; reports are
   checked one by one inside the results write, never side by side. The heavy first runs (embedding many published reports) stay in the
-  Sunday 21:30 to 23:00 IST gap, in batches that resume, because the morning shows other jobs and only short gaps.
+  Sunday 21:30 to 23:00 IST gap, in batches that resume, until a Sunday is measured.
 
 ## c2: the weekly offload task (task #862, built 20 Dec 2026)
 - `world/offload/deep_writer_tasks.py`: the offload task `deep-writer` (export, validate, write, summary). The export names the week's docs
