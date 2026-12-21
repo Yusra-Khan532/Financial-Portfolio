@@ -300,6 +300,39 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
     return lines, used
 
 
+# The launch smoke set (25 Dec 2026, ask/smoke.py): with no model, the data rung showed the nearest facts even when none of them is about the
+# measure asked (promoter pledging, a portfolio's beta, valuations against their history), so the reply read as an answer on another subject.
+# The measures members ask for by name; when the question names one and no line shown carries it, the reply says so first, plainly.
+SUBJECTS: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)) for label, p in (
+    ("promoter pledging", r"\bpledg\w*"),
+    ("beta", r"\bbetas?\b"),
+    ("correlation", r"\bcorrelat\w*"),
+    ("valuations against their own history", r"\bvaluations?\b[^.?]*\bhistor\w*|\bhistor\w*\b[^.?]*\bvaluations?\b"),
+    ("guidance against results", r"\bguidance\b"),
+    ("expected credit loss stages", r"\bstage [123]\b|\becl\b|\bexpected credit loss\w*"),
+    ("EPS growth", r"\beps\b|\bearnings per share\b"),
+    ("net interest margin", r"\bnims?\b|\bnet interest margins?\b"),
+    ("CASA ratio", r"\bcasa\b"),
+    ("market share", r"\bmarket shares?\b"),
+    ("value of new business margin", r"\bvnb\b|\bvalue of new business\b"),
+    ("solvency ratio", r"\bsolvency\b"),
+    ("realisation per tonne", r"\breali[sz]ations?\b|\bper tonne\b"),
+    ("electric vehicle share", r"\belectric vehicles?\b|\bev share\b|\bev penetration\b"),
+))
+UNHELD = "FinLit's data read for this holds nothing on {what}; the nearest facts it has follow."
+
+
+def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
+    """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
+    Pure: tested."""
+    body = "\n".join(lines)
+    missing = [label for label, rx in SUBJECTS if rx.search(question or "") and not rx.search(body)]
+    if not missing:
+        return None
+    what = missing[0] if len(missing) == 1 else ", ".join(missing[:-1]) + " or " + missing[-1]
+    return UNHELD.format(what=what)
+
+
 def describe_only(lines: List[str]) -> List[str]:
     """Every line passes the same advice check as a written answer (service.reads_like_advice); a line that does not is left out."""
     from .service import reads_like_advice
@@ -405,7 +438,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             links = P.page_links(used) if used else []
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
-            return {"rung": "data", "text": "\n".join([intro, ""] + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
+            gap = unheld(question, lines)
+            head = [intro, "", gap, ""] if gap else [intro, ""]
+            return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     text, links = have_text(question, who)

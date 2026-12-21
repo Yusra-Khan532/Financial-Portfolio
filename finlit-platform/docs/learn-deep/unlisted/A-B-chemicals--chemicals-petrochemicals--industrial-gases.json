@@ -1,0 +1,290 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--industrial-gases",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "inoxap",
+   "name": "INOX Air Products Private Limited",
+   "cin": null,
+   "basic_industry": "Industrial Gases",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "The Jain family and Air Products & Chemicals Inc., USA (50% since 1999)",
+   "what": "Makes and supplies industrial, electronic and specialty gases from plants across India, through on-site plants, pipelines and liquid gases by tanker; established in 1963 in Pune as Industrial Oxygen Company.",
+   "aliases": [
+    "INOX Air Products",
+    "INOXAP",
+    "Inox Air Products"
+   ],
+   "site": "inoxairproducts.com"
+  },
+  {
+   "key": "goyal",
+   "name": "Goyal MG Gases Private Limited",
+   "cin": null,
+   "basic_industry": "Industrial Gases",
+   "ownership": [
+    "private"
+   ],
+   "parent": "The Goyal group",
+   "what": "Makes and processes industrial gases; the flagship company of the Goyal group, which also owns wind power assets.",
+   "aliases": [
+    "Goyal MG Gases",
+    "GMGGPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "inoxap",
+   "measure": "total_income",
+   "label": "Total income, as the company's Sustainability Report 2024-25 states (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3003,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 11,
+   "quote": "Total income climbed to ₹3,003 Cr, supported by healthy improvements in both EBITDA and PBT."
+  },
+  {
+   "company": "inoxap",
+   "measure": "capacity_liquid",
+   "label": "Liquid manufacturing capacity (more than, tonnes per day), Sustainability Report 2024-25 (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25 report",
+   "period_end": "2025-03-31",
+   "value": 6000,
+   "unit": "tonnes per day",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 11,
+   "quote": ">6,000 TPD+ Liquid Manufacturing Capacity"
+  },
+  {
+   "company": "inoxap",
+   "measure": "capacity_liquid_factsheet",
+   "label": "Manufacturing capacity of liquid gases (more than, tonnes per day), company fact sheet (read 21 Dec 2026 18:49 IST)",
+   "period": "Fact sheet, Apr 2026",
+   "period_end": "2026-04-30",
+   "value": 4700,
+   "unit": "tonnes per day",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/INOX-Air-Products-Fact-Sheet.pdf",
+   "page": 1,
+   "quote": "a manufacturing capacity of 4700+ TPD of liquid gases"
+  },
+  {
+   "company": "inoxap",
+   "measure": "locations",
+   "label": "Operating locations (more than), in 17 states (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25 report",
+   "period_end": "2025-03-31",
+   "value": 54,
+   "unit": "locations",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 11,
+   "quote": "54+ 20+ Rated (CRISIL- An S&P Global Company) Net Debt Free Operating Locations In 17 States"
+  },
+  {
+   "company": "inoxap",
+   "measure": "employees",
+   "label": "Employees (more than) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25 report",
+   "period_end": "2025-03-31",
+   "value": 1700,
+   "unit": "people",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 11,
+   "quote": "1,700+ Employees 1,800+ Customers"
+  },
+  {
+   "company": "inoxap",
+   "measure": "customers",
+   "label": "Customers (more than) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25 report",
+   "period_end": "2025-03-31",
+   "value": 1800,
+   "unit": "customers",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 11,
+   "quote": "1,700+ Employees 1,800+ Customers"
+  },
+  {
+   "company": "inoxap",
+   "measure": "gross_fixed_assets",
+   "label": "Gross investment in fixed assets (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25 report",
+   "period_end": "2025-03-31",
+   "value": 8300,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 11,
+   "quote": "₹8,300 Cr Gross Investment in Fixed Assets"
+  },
+  {
+   "company": "inoxap",
+   "measure": "renewable_mw",
+   "label": "Wind-solar hybrid capacity, current (MW) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25 report",
+   "period_end": "2025-03-31",
+   "value": 127,
+   "unit": "MW",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 3,
+   "quote": "current 127 MW to 220 MW by July 2026"
+  },
+  {
+   "company": "inoxap",
+   "measure": "renewable_mw_target",
+   "label": "Wind-solar hybrid capacity planned by July 2026 (MW) (read 21 Dec 2026 18:49 IST)",
+   "period": "Jul 2026",
+   "period_end": "2026-07-31",
+   "value": 220,
+   "unit": "MW",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 3,
+   "quote": "current 127 MW to 220 MW by July 2026"
+  },
+  {
+   "company": "inoxap",
+   "measure": "bokaro_investment",
+   "label": "Investment in the air separation unit at SAIL's Bokaro plant (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25 report",
+   "period_end": "2025-03-31",
+   "value": 750,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 14,
+   "quote": "substantial investment of INR 750 Cr"
+  },
+  {
+   "company": "inoxap",
+   "measure": "bokaro_tpd",
+   "label": "Output of the Bokaro air separation unit (tonnes per day of industrial gases) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25 report",
+   "period_end": "2025-03-31",
+   "value": 2150,
+   "unit": "tonnes per day",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 14,
+   "quote": "The ASU delivers an outstanding 2,150 tons per day of industrial gases"
+  },
+  {
+   "company": "inoxap",
+   "measure": "power_renewable_gj",
+   "label": "Electricity from renewable sources (gigajoules) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 682775.86,
+   "unit": "gigajoules",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 27,
+   "quote": "FY’25 (in Giga Joules) FY’24 (in Giga Joules) 6,82,775.86 2,60,207.96 30,03,689.95 30,41,623.48"
+  },
+  {
+   "company": "inoxap",
+   "measure": "power_renewable_gj_fy24",
+   "label": "Electricity from renewable sources, a year earlier (gigajoules) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 260207.96,
+   "unit": "gigajoules",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 27,
+   "quote": "FY’25 (in Giga Joules) FY’24 (in Giga Joules) 6,82,775.86 2,60,207.96 30,03,689.95 30,41,623.48"
+  },
+  {
+   "company": "inoxap",
+   "measure": "power_nonrenewable_gj",
+   "label": "Electricity from non-renewable sources (gigajoules) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3003689.95,
+   "unit": "gigajoules",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 27,
+   "quote": "FY’25 (in Giga Joules) FY’24 (in Giga Joules) 6,82,775.86 2,60,207.96 30,03,689.95 30,41,623.48"
+  },
+  {
+   "company": "inoxap",
+   "measure": "scope12_emissions",
+   "label": "Scope 1 and Scope 2 emissions (tonnes of CO2 equivalent) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 608822.16,
+   "unit": "tCO2e",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 26,
+   "quote": "Total Scope 1 + Scope 2 Emissions Particular FY'25 FY'24 6,08,822.16 6,06,511.37"
+  },
+  {
+   "company": "inoxap",
+   "measure": "scope12_emissions_fy24",
+   "label": "Scope 1 and Scope 2 emissions, a year earlier (tonnes of CO2 equivalent) (read 21 Dec 2026 18:49 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 606511.37,
+   "unit": "tCO2e",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+   "page": 26,
+   "quote": "Total Scope 1 + Scope 2 Emissions Particular FY'25 FY'24 6,08,822.16 6,06,511.37"
+  },
+  {
+   "company": "inoxap",
+   "measure": "air_products_stake",
+   "label": "Air Products & Chemicals Inc.'s stake, acquired in 1999 (read 21 Dec 2026 18:49 IST)",
+   "period": "1999",
+   "period_end": "1999-12-31",
+   "value": 50,
+   "unit": "per cent",
+   "source_kind": "annual_report",
+   "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/INOX-Air-Products-Fact-Sheet.pdf",
+   "page": 1,
+   "quote": "In 1999, Air Products & Chemicals Inc., USA acquired a 50% stake in the Company"
+  },
+  {
+   "company": "goyal",
+   "measure": "group_revenue_share",
+   "label": "Share of the Goyal group's consolidated revenue (about) (read 21 Dec 2026 18:27 IST)",
+   "period": "May 2023",
+   "period_end": "2023-05-30",
+   "value": 80,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=120234",
+   "page": 1,
+   "quote": "accounts for ~80% of the consolidated revenues and maintains over Rs. 100 crore in cash & liquid investments"
+  },
+  {
+   "company": "goyal",
+   "measure": "cash",
+   "label": "Cash and liquid investments (more than) (read 21 Dec 2026 18:27 IST)",
+   "period": "May 2023",
+   "period_end": "2023-05-30",
+   "value": 100,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=120234",
+   "page": 1,
+   "quote": "accounts for ~80% of the consolidated revenues and maintains over Rs. 100 crore in cash & liquid investments"
+  }
+ ],
+ "totals": []
+}

@@ -142,7 +142,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     fallback_val, fallback_notes = _fallback_valuation(market_cap, pl, pl_q, bs, cf, {k for k, v in provider_val.items() if v is not None})
     computed.update({k: v for k, v in fallback_val.items() if v is not None})
     dividends_fy = events.dividends_by_fiscal_year(actions)
-    fy = (pl.get("periods") or [None])[-1]
+    # task #907: "the latest year" is the newest year that is not blanked as a copy of an earlier one (FY26 equal to FY25 -> FY25), so a margin
+    # worked out from FY25's figures is never labelled FY26
+    fy = statements.last_filled_period(pl) or (pl.get("periods") or [None])[-1]
     computed["dividend_payout"] = _payout(dividends_fy, pl, fy)
     years = computed.get("sales_cagr_years")
     derived_periods = {
@@ -194,7 +196,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "statement": statement,
         "isBank": lender,
         "priceAsOf": history["t"][-1] if history["t"] else None,
-        "fundamentalsAsOf": (pl.get("periods") or [None])[-1],
+        "fundamentalsAsOf": fy,
+        # task #907: periods shown blank because their figures equal an earlier period's (normalize/duplicates.py): each with its reason
+        "duplicatePeriods": [{"table": t, **b} for t, tbl in (("yearly pl", pl), ("yearly bs", bs), ("yearly cf", cf), ("quarterly pl", pl_q))
+                             for b in tbl.get("blanked") or []],
         # Cross-checks of the statements against their own components (empty when everything ties out), see normalize/statements.py
         "plReconcile": statements.reconcile(pl_rows),
         "epsSignRepaired": pl.get("epsSignRepaired") or [],
