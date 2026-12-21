@@ -138,4 +138,54 @@ describe("Console > Data source", () => {
     fireEvent.click(screen.getByRole("button", { name: "Download PDFs" }));
     await waitFor(() => expect(sent.at(-1)).toEqual({ path: "/api/admin/data-source/reports", body: { symbol: "INFY", statement: "both" } }));
   });
+
+  // Task #899: a dataset's own switch asks first when the dataset is not ready (the owner's browser check, 21 Dec 2026).
+  const withAnnouncements = (): DataSourceState => {
+    const st = base();
+    st.datasets.push(ds("announcements", "Announcements"));
+    st.readiness.push({ dataset: "announcements", label: "Announcements", cleanNights: 0, needed: 4, ready: false, lastNight: null, matchRate: null, compared: 0, failed: 0, liveMatchRate: null });
+    return st;
+  };
+  const press = async (group: string, label: string) => {
+    const g = await screen.findByRole("group", { name: `${group} mode` });
+    fireEvent.click([...g.querySelectorAll("button")].find((b) => b.textContent === label)!);
+  };
+  it("asks before a not-ready dataset goes to FinLit Data, naming it and its readiness; Cancel changes nothing", async () => {
+    STATE = withAnnouncements(); open();
+    await press("Announcements", "FinLit Data");
+    const dlg = screen.getByRole("alertdialog");
+    expect(dlg.textContent).toContain("Announcements is not ready: 0 of 4 clean nights. Switch it to FinLit Data anyway?");
+    expect(dlg.getAttribute("aria-modal")).toBe("true");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Cancel" }));      // the safe choice has the focus
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    await new Promise((res) => setTimeout(res, 20));
+    expect(sent).toHaveLength(0);
+    await press("Announcements", "Frozen");                                                    // Frozen asks too; Escape cancels
+    expect(screen.getByRole("alertdialog").textContent).toContain("Announcements is not ready: 0 of 4 clean nights. Switch it to Frozen anyway?");
+    fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    await new Promise((res) => setTimeout(res, 20));
+    expect(sent).toHaveLength(0);
+  });
+  it("Switch anyway sends one switch, marked as confirmed", async () => {
+    STATE = withAnnouncements(); open();
+    await press("Dividends", "FinLit Data");
+    expect(screen.getByRole("alertdialog").textContent).toContain("Dividends is not ready: 1 of 4 clean nights. Switch it to FinLit Data anyway?");
+    fireEvent.click(screen.getByRole("button", { name: "Switch anyway" }));
+    await waitFor(() => expect(sent).toEqual([{ path: "/api/admin/data-source/mode", body: { dataset: "dividends", mode: "platform", confirmNotReady: true } }]));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
+  it("a ready dataset, or a switch to Shadow or FinEdge, goes through with no question", async () => {
+    STATE = withAnnouncements(); open();
+    await press("Company profile", "FinLit Data");
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    await waitFor(() => expect(sent).toEqual([{ path: "/api/admin/data-source/mode", body: { dataset: "profile", mode: "platform" } }]));
+    await press("Announcements", "Shadow");
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    await waitFor(() => expect(sent[1]).toEqual({ path: "/api/admin/data-source/mode", body: { dataset: "announcements", mode: "shadow" } }));
+    await press("Dividends", "FinEdge");
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    await waitFor(() => expect(sent[2]).toEqual({ path: "/api/admin/data-source/mode", body: { dataset: "dividends", mode: "finedge" } }));
+  });
 });

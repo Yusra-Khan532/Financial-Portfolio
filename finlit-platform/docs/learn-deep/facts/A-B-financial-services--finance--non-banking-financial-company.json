@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-B-financial-services--finance--non-banking-financial-company",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "hinduja_leyland",
@@ -505,7 +505,7 @@
     "value": 5354,
     "unit": "₹ crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143501",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
     "page": 3,
     "quote": "Total income 4,904 5,354"
    },
@@ -518,7 +518,7 @@
     "value": 1063,
     "unit": "₹ crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143501",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
     "page": 3,
     "quote": "Profit/[(loss) after tax] 1,000 1,063"
    },
@@ -531,7 +531,7 @@
     "value": 52999,
     "unit": "₹ crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143501",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
     "page": 3,
     "quote": "Total assets 48,123 52,999"
    },
@@ -544,7 +544,7 @@
     "value": 2.5,
     "unit": "%",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143501",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
     "page": 3,
     "quote": "Gross stage 3 2.7% 2.5%"
    },
@@ -557,7 +557,7 @@
     "value": 23.6,
     "unit": "%",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143501",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
     "page": 2,
     "quote": "its capital adequacy ratio stood at 23.6% (Tier I of 23.1%) as on March 31, 2026"
    },

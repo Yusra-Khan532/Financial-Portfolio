@@ -49,11 +49,23 @@ ALONE_NEAR_MB = 50
 ALONE_STEADY_S = 180.0
 ALONE_STEADY_MB = 30
 IDLE_WINDOW_S = 6 * 3600.0
+# 21 Dec 2026 (for #881, the coordinator): the idle readings above lived only in the supervisor's memory, so every restart of the jobs container
+# (23:00, 00:54 and 02:20 UTC that night) wiped them; for a while after each one the most seen free was a few minutes' worth, and 200 MB jobs
+# (world-classify, 210 MB) counted as "runs alone" and held everything behind them. They are kept in Redis now (IDLE_KEY, a server-wide reading,
+# nothing personal, expiring with the window) and read back at the first decision after a start; without Redis the supervisor starts empty, as before.
+IDLE_KEY = "jobs:idle-free"
 # 20 Dec 2026 (the coordinator, from the live /api/jobs/status): on the 2 GB host nearly every job runs alone, and the world jobs, always past
 # their promise, took every run-alone turn: own-embed, doc-kpis, learning-loop, learn-tell-me and connection-map had never been attempted since
 # they merged, and quotes had not run since 18 Dec. A due job that has waited longer than its own rhythm plus STARVE_GRACE_H (since its last
 # attempt, or since it was first seen when it never ran) is starved, and gets the next turn before the late jobs, the longest wait first.
 STARVE_GRACE_H = 3.0
+# 20 Dec 2026 (task #899, the coordinator, from the live /api/jobs/status): data-shadow (audit, no time promise, resumable) had not completed since
+# 17 Dec. A job with no time promise gives way to every other: it waits behind each run-alone turn (only light jobs go in the gap), steps aside
+# for a late job waiting for memory, and once running it is stopped for the next run-alone job (yields_to_move). On the 2 GB host a run-alone
+# world job is nearly always waiting, so it never had a turn. Jobs never stop: one that has not completed for NO_PROMISE_DUE_H (since its last
+# success, or since it was first seen) takes the run-alone turn itself and is not asked to give way to a run-alone or late job until it has
+# run. A deploy's drain still stops it (it is resumable and continues after the move).
+NO_PROMISE_DUE_H = 48.0
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -164,6 +176,7 @@ class Supervisor:
         self.weights_at: Optional[datetime] = None
         self._weights_mono = -1e18
         self._idle_free: List[tuple] = []           # (time, free MB) read while no job of ours was running: the most this container can give
+        self._idle_loaded = False                   # IDLE_KEY read back once after a start (#881)
         self._alone_since: Dict[str, float] = {}
         # 18 Dec 2026 (the owner, through the coordinator: light jobs starved for hours behind run-alone jobs counting down for memory): each job's
         # recent good run time (resources.runtime_s, read with the weights), and the light jobs started in such a wait (_between_ok)
@@ -302,7 +315,8 @@ class Supervisor:
             for name in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]:
                 if name != job.name and self.jobs[name].group == job.group:
                     return f"waiting for {name} (one {job.group} job at a time)"
-        late = self._late_memory_wait(plan, now) if yields_to_move(job) else None
+        overdue = self.no_promise_overdue(job, plan.states.get(job.name), now) is not None      # task #899: it has given way for days
+        late = self._late_memory_wait(plan, now) if yields_to_move(job) and not overdue else None
         if late:
             # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
             # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
@@ -322,7 +336,8 @@ class Supervisor:
             # takes the run-alone turn itself, so it is looked at first and starts as soon as the memory frees (or its wait ends). Only the order
             # changes; no job is skipped or weakened, and from the raise's end it falls back by itself (priority_at).
             raised = job.cls == "light" and job.priority_at(now) != job.priority
-            if (most is None or need <= most) and not raised:
+            # Task #899: a job with no time promise that has not completed for NO_PROMISE_DUE_H takes the run-alone turn the same way.
+            if (most is None or need <= most) and not raised and not overdue:
                 self._alone_since.pop(job.name, None)
                 return f"waiting for memory: {int(avail)} MB free, needs about {need} MB"
             # more than this container has had free with no job running: it can never fit beside another job, so it runs alone (never skipped)
@@ -373,6 +388,19 @@ class Supervisor:
             return None
         waited = (now - since).total_seconds() / 3600
         return waited if waited > cls.period_min(job) / 60 + STARVE_GRACE_H else None
+
+    @staticmethod
+    def no_promise_overdue(job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
+        """Hours since a job that gives way (yields_to_move: no time promise, resumable, long) last completed, when that is more than
+        NO_PROMISE_DUE_H (since it was first seen, when it never completed); None otherwise. Counted from the last success, so a run that was
+        stopped does not reset it. Pure: tested."""
+        if st is None or not yields_to_move(job):
+            return None
+        since = st.last_success_at or st.first_seen_at
+        if since is None:
+            return None
+        waited = (now - since).total_seconds() / 3600
+        return waited if waited > NO_PROMISE_DUE_H else None
 
     @staticmethod
     def _in_deadline_hours(job: Job, now: datetime) -> bool:
@@ -467,7 +495,8 @@ class Supervisor:
         else:
             plan.yield_for = alone.name
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
-        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) for r in live):
+        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) 
+                               and not self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) for r in live):
             return []
         return live
 
@@ -486,11 +515,14 @@ class Supervisor:
                            and (n in self.running or verdicts[n].due)), None)
         await self.refresh_weights(now)
         snap = self.resources.snapshot()
+        await self._load_idle(now)
         if not self.running:
             self._idle_free.append((now.timestamp(), int(snap.free_mb)))
         else:
             self._last_busy = now.timestamp()          # the last tick a job of ours ran (ALONE_STEADY_S counts from it)
         self._idle_free = [(t, f) for t, f in self._idle_free if t > now.timestamp() - IDLE_WINDOW_S][-500:]
+        if not self.running:
+            await self._save_idle()
         # 11 Dec 2026: the free memory read now does not yet include what a job that started a minute ago will still take: a bulk job loads for
         # a while before it reaches its weight, and a second heavy job started into that gap pushed the container over its limit (SIGKILL). Every
         # running job's weight not yet reached (weight minus its peak so far) is kept free for it, so two heavy jobs never collide.
@@ -531,6 +563,12 @@ class Supervisor:
         # raise lasts: it counts as starved with the longest wait, so no starved job outranks it
         starved.update({n: float("inf") for n, j in self.jobs.items() if j.cls == "light" and verdicts[n].due and n not in self.running
                         and j.priority_at(now) != j.priority})
+        # task #899: a job with no time promise that has not completed for NO_PROMISE_DUE_H counts as starved from its last success, so a stopped
+        # run does not send it to the back
+        for n, j in self.jobs.items():
+            w = self.no_promise_overdue(j, states.get(n), now) if verdicts[n].due and n not in self.running and n not in yields else None
+            if w is not None and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites):
+                starved[n] = max(starved.get(n, 0.0), w)
         plan.starved = sorted(starved, key=lambda n: -starved[n])
         for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
@@ -546,6 +584,28 @@ class Supervisor:
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         self._between = {n for n in self._between if n in self.running} | set(plan.between)
         return plan
+
+    async def _load_idle(self, now: datetime) -> None:
+        """Once after a start: the idle readings of the last IDLE_WINDOW_S kept in Redis (IDLE_KEY), before this run's own. Any failure (no Redis,
+        an unreadable value) leaves the list as it is: the supervisor then learns the memory again from nothing, as before (#881)."""
+        if self._idle_loaded:
+            return
+        self._idle_loaded = True
+        try:
+            kept = await self.signals.get_json(IDLE_KEY) or []
+            since = now.timestamp() - IDLE_WINDOW_S
+            old = [(float(t), int(f)) for t, f in kept if since < float(t) <= now.timestamp()]
+        except Exception:                       # nosec B110 - a missing or odd value only means starting empty, as before
+            log.info("jobs: the idle memory readings were not read back from Redis; starting empty", exc_info=True)
+            return
+        if old:
+            self._idle_free = sorted(old + self._idle_free)[-500:]
+
+    async def _save_idle(self) -> None:
+        try:
+            await self.signals.set_json(IDLE_KEY, [[round(t, 1), f] for t, f in self._idle_free], ttl=int(IDLE_WINDOW_S))
+        except Exception:                       # nosec B110 - kept for the next start only; the supervisor carries on without it
+            log.info("jobs: the idle memory readings were not kept in Redis", exc_info=True)
 
     def _memory_steady(self, now: datetime) -> bool:
         """True when no job of ours has run for ALONE_STEADY_S and the free memory read in that time (at least three readings) moved by no more than
@@ -575,6 +635,18 @@ class Supervisor:
         if self.weight_mb(job) > free_mb - reserved["mb"]:
             return f" (this job needs about {self.weight_mb(job)} MB, {max(0, int(free_mb - reserved['mb']))} MB free)"
         return ""
+
+    def alone_names(self) -> List[str]:
+        """The jobs that run alone now (for the deploy gate, #881): a running job heavier than the most this container has had free with no job running,
+        and the job whose run-alone wait has begun (it starts within ALONE_SETTLE_S). Empty before the first idle reading."""
+        most = self.idle_max_mb()
+        if most is None:
+            return []
+        names = [r.job.name for r in self.running.values() if self.weight_mb(r.job) > most]
+        claim = self._alone_claim
+        if claim and claim not in self.running and claim in self._alone_since and claim not in names:
+            names.append(claim)
+        return sorted(names)
 
     def outstanding_mb(self) -> int:
         """Memory the running jobs are still expected to take: for each, its effective weight minus the peak it has reached so far (never below 0)."""
@@ -982,7 +1054,8 @@ class Supervisor:
             await self.signals.heartbeat(now, {"pid": __import__("os").getpid(), "ticks": self.ticks, "running": sorted(self.running), "startedAt": self.started_at.timestamp(),
                                                "dbOk": self.db_ok, "lastError": self.last_error, "version": _version(),
                                                "runningSince": {n: r.started.timestamp() for n, r in self.running.items()},
-                                               "capacityMb": _capacity_mb()})   # this container's memory limit: the status page judges "can never start here" by it
+                                               "capacityMb": _capacity_mb(),   # this container's memory limit: the status page judges "can never start here" by it
+                                               "alone": self.alone_names()})   # for #881: the deploy gate waits for these as for a long job
         except Exception:   # nosec B110 - the heartbeat is best effort; the loop goes on
             pass
         if self.every_cycle is not None and (self._cycle_task is None or self._cycle_task.done()):

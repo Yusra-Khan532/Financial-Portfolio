@@ -134,16 +134,16 @@ def _model() -> Tuple[_Index, List[Dict[str, Any]], List[str]]:
 # ------------------------------------------------------------------------------------------------ rules on top of the neighbours
 # Each: a pattern that, when it matches, adds weight to a bucket (strong words only; the neighbours do the rest).
 _BUCKET_CUES: List[Tuple[str, re.Pattern]] = [(c, re.compile(p, re.I)) for c, p in [
-    ("DEA", r"\b(ipos?|listing gains?|grey market|gmp|buy-?backs?|open offer|merger|acquisition|demerger|rights issue|qip|delisting|takeover)\b"),
-    ("CBK", r"\b(repo rate|reverse repo|rate cut|rate hike|monetary policy|mpc|fomc|fed(?:eral reserve)?|ecb|bank of japan|boj|central bank|crr|slr|policy rate)\b"),
+    ("DEA", r"\b(ipos?|listing gains?|grey market|gmp|buy-?backs?|open offer|mergers?|demergers?|acquisition|demerger|rights issue|qip|delisting|takeover)\b"),
+    ("CBK", r"\b(interest rates? (?:affect|hit|move|change|matter)|repo rate|reverse repo|rate cut|rate hike|monetary policy|mpc|fomc|fed(?:eral reserve)?|ecb|bank of japan|boj|central bank|crr|slr|policy rate)\b"),
     ("MFD", r"\b(mutual funds?|sips?|nav|flexi ?cap|small ?cap fund|large ?cap fund|elss|fund house|amc|expense ratio|direct plan|regular plan|stp|swp)\b"),
     ("ETF", r"\b(etfs?|index funds?|tracking error|tracking difference|ishares|vanguard|nasdaq 100 fund|fund of funds?)\b"),
     ("BND", r"\b(bonds?|yields?|g-?secs?|gilts?|treasur(?:y|ies)|credit spread|duration|coupon|debentures?|ncds?|sdls?|t-?bills?)\b"),
     ("CUR", r"\b(rupee|dollar|usd ?/? ?inr|inr|forex|fx|exchange rate|currency|yen|yuan|euro|reserves|hedg\w*)\b"),
-    ("CMD", r"\b(gold|silver|crude|brent|oil|natural gas|copper|aluminium|steel prices?|commodit\w+|opec|wheat|sugar|metals?)\b"),
+    ("CMD", r"\b(global (?:commodity )?prices|gold|silver|crude|brent|oil|natural gas|copper|aluminium|steel prices?|commodit\w+|opec|wheat|sugar|metals?)\b"),
     ("XIM", r"\b(exports?|imports?|tariffs?|trade deficit|trade balance|current account|hs code|supply chains?|wto|fta|anti-?dumping|duty)\b"),
-    ("ECO", r"\b(gdp|inflation|cpi|wpi|iip|pmi|unemployment|jobs|payrolls|industrial output|recession|core sector|retail sales)\b"),
-    ("FIS", r"\b(budget|fiscal deficit|government debt|gst collections?|tax revenue|disinvestment|government spending|capex by the government|fiscal)\b"),
+    ("ECO", r"\b(how big is (?:this|the) market|market size|(?:the |this )?market (?:is )?growing|organi[sz]ed (?:share|sector|players?)|how much of (?:this|the) market|gdp|inflation|cpi|wpi|iip|pmi|unemployment|jobs|payrolls|industrial output|recession|core sector|retail sales)\b"),
+    ("FIS", r"\b(pli|production[- ]linked|government schemes?|gst rates?|import dut(?:y|ies)|budget|fiscal deficit|government debt|gst collections?|tax revenue|disinvestment|government spending|capex by the government|fiscal)\b"),
     ("TRD", r"\b(rsi|macd|moving average|support|resistance|option chain|options?|futures|f&o|open interest|put-?call|pcr|iv|implied volatility|intraday|swing|candlestick|expiry|vix|chart)\b"),
     ("EST", r"\b(consensus|estimates?|target prices?|price targets?|analyst ratings?|upgrades?|downgrades?|earnings surprise|beat estimates|missed estimates|guidance)\b"),
     ("PEQ", r"\b(private equity|buyouts?|lbo|dry powder|lps?\b|gps?\b|irr of funds?|carried interest|secondaries)\b"),
@@ -151,17 +151,36 @@ _BUCKET_CUES: List[Tuple[str, re.Pattern]] = [(c, re.compile(p, re.I)) for c, p 
     ("ALT", r"\b(reits?|invits?|crypto\w*|bitcoin|ethereum|pms|aifs?|hedge funds?|real estate|gold bonds?|sgbs?)\b"),
     ("BNK", r"\b(npas?|gnpa|nnpa|nbfcs?|casa|credit growth|deposit growth|bank(?:ing)? sector|net interest margin|nim|provision coverage|unsecured loans?)\b"),
     ("PFT", r"\b(tax(?:es|ation)?|income tax|capital gains?|ltcg|stcg|ppf|epf|nps|retire\w*|insurance|term plan|health cover|emergency fund|home loan|emi|80c|old regime|new regime|itr)\b"),
-    ("REG", r"\b(sebi|regulat\w+|circular|compliance|disclosure rules?|insider trading|listing obligations?|lodr|kyc|nominee|scores)\b"),
-    ("ESG", r"\b(esg|green bonds?|carbon|climate|sustainab\w+|brsr|net zero|emissions?)\b"),
+    ("REG", r"\b(rules? (?:affect|apply to|govern) (?:this|the) (?:industry|sector)|licen[cs]es? (?:or|and|to)|sebi|regulat\w+|circular|compliance|disclosure rules?|insider trading|listing obligations?|lodr|kyc|nominee|scores)\b"),
+    ("ESG", r"\b(green power|renewable power|esg|green bonds?|carbon|climate|sustainab\w+|brsr|net zero|emissions?)\b"),
     ("PRT", r"\b(asset allocation|allocat\w+|diversif\w+|rebalanc\w+|portfolio risk|sharpe|sortino|drawdown|correlation|beta of my portfolio|concentration)\b"),
     ("EDU", r"\b(formula|calculate|calculation|calculated|define|definition|what does .{1,20} mean|meaning of|cagr|xirr|compound interest|time value|cfa|nism|exam|"
             r"difference between (?:revenue|ebitda|profit|p/?e|nominal|real|simple|stock|equity|debt)|when is each useful|how (?:is|are) .{1,40} calculated)\b"),
     ("NEW", r"\b(just now|news|announced|headlines?|why is the market|why did the market|what happened|overnight|what moved)\b"),
-    ("MKT", r"\b(nifty|sensex|market breadth|advance-?decline|index level|broader market|midcaps?|smallcaps?|market cap to gdp|sector rotation)\b"),
+    ("MKT", r"\b(stocks? in (?:this|the) (?:industry|sector) (?:rose|fell|gained|lost)|(?:industry|sector)(?:'s)? returns?|returned over|which sectors? (?:grew|rose|did|led)|each sector|sectors? in this group|nifty|sensex|market breadth|advance-?decline|index level|broader market|midcaps?|smallcaps?|market cap to gdp|sector rotation)\b"),
     ("MAC", r"\b(global growth|world economy|imf|world bank|oecd|global outlook|soft landing|hard landing|risk-?on|risk-?off|cross-?asset)\b"),
     ("CTY", r"\b(?:(?:china|taiwan|korea|south korea|japan|europe|euro area|eurozone|germany|brazil|indonesia|vietnam|mexico|the us|us)(?:'s)? (?:economy|market|stocks|growth|property|banks|exports? economy)|chinese economy|japanese economy|emerging markets? (?:like|such as))\b"),
     ("COM", r"\b(revenue split|segment|management|promoter|auditor|annual report|earnings call|concall|quarterly results|its results|the company|the stock|this stock|market share|order book|capex plans?)\b"),
 ]]
+# Task #897: an industry asked about as a whole ("this industry", "the sector's", "these companies"). The bank is written about one company
+# ("the company") or one fund, so such a question had no close neighbour, and the rare word "industry" sent it to MFD-27 ("How big is the
+# Indian mutual fund industry"): 19 of the 110 industry questions of the Learn aspects (learn/aspect_meta.py) went to Mutual funds. The framing
+# words are left out of the neighbour search, and an industry or peer-group question gets a vote for Company-specific equity (the bucket of
+# financials, valuation and peers) that a topic word still outweighs. Not when the question is about funds, insurers or NBFCs.
+_INDUSTRY_FRAME = re.compile(r"\b(?:this|the|that|an?|its|their|each|every|whole|entire)\s+(?:[a-z]+\s+)?(?:sub[- ]?)?(?:industry|industries|sector)(?:'s)?\b"
+                             r"|\bthis (?:market|group)\b|\b(?:industry|sector)(?:'s|-wide| wide)\b|\bthese companies\b", re.I)
+_INDUSTRY_PEERS = re.compile(r"\b(?:which (?:companies|company|firms?|players?|mid-size companies|\w+ company)|the leaders|(?:biggest|largest|smaller|"
+                             r"mid-size) companies|after the top \d+|grew fastest|fell most|expanding fastest|the most debt|unlisted players|"
+                             r"these companies|companies (?:in|here)|unit economics|pricing power|value chain|receivables)\b", re.I)
+_NOT_INDUSTRY = re.compile(r"\b(?:mutual funds?|funds?|etfs?|amcs?|fund house|insurance|insurers?|nbfcs?|portfolio)\b", re.I)
+
+
+def industry_frame(question: str) -> bool:
+    """Task #897: the question is about an industry, a sector or its group of companies (not one company, not funds). Pure: tested."""
+    q = question or ""
+    return bool(_INDUSTRY_FRAME.search(q) or _INDUSTRY_PEERS.search(q)) and not _NOT_INDUSTRY.search(q)
+
+
 # Intent: what the wording asks for. Checked in this order; the first that matches is a strong vote (the neighbours vote too).
 _INTENT_CUES: List[Tuple[str, float, re.Pattern]] = [(c, w, re.compile(p, re.I)) for c, w, p in [
     ("ADV", 1.4, r"\b(should i|shall i|is it (?:a )?(?:good|right|safe) (?:time|idea|stock|buy|to)|worth (?:buying|investing)|which (?:stock|share|fund|etf) (?:to|should|is best)|"
@@ -381,7 +400,8 @@ def classify(question: str, k: int = 7, exclude: Optional[str] = None, models: O
     (leave-one-out measurement); `models`: intent and data-code models trained without some questions (cross-validation)."""
     q = (question or "").strip()
     index, qs, codes = _model()
-    sims = index.sims(q)
+    frame = industry_frame(q)                                  # task #897
+    sims = index.sims((re.sub(r"\s+", " ", _INDUSTRY_FRAME.sub(" ", q)).strip() or q) if frame else q)
     nq = len(qs)
     ranked = sorted((i for i in range(nq) if qs[i]["id"] != exclude), key=lambda i: -sims[i])[:k]
     bscore: Dict[str, float] = defaultdict(float)
@@ -398,6 +418,8 @@ def classify(question: str, k: int = 7, exclude: Optional[str] = None, models: O
     for code, p in _BUCKET_CUES:
         if p.search(q):
             bscore[code] += cue_w
+    if frame:                                       # task #897: the industry as a whole is read like its companies; a topic word still wins
+        bscore["COM"] += (0.3 if any(p.search(q) for c, p in _BUCKET_CUES if c != "COM") else 0.8) * cue_w
     company = [kind for kind, p in _ENTITY_PATTERNS if kind in ("in_company", "global_company") and p.search(q)]
     if company:
         bscore["COM"] += cue_w                          # a named company: the PDF's own example, "How will US tariffs hit TSMC?", is COM first

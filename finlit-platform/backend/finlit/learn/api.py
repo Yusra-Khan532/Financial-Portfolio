@@ -32,7 +32,7 @@ from .. import flows as flows_mod
 from .. import p2a_flags
 from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx, user_ctx
 from ..auth.service import current
-from . import access, chunker, content, figures, live, loader, pack, tree
+from . import access, chunker, content, figures, live, loader, pack, quickview, tree
 from . import search as piece_search
 
 router = APIRouter(prefix="/api/learn")
@@ -108,6 +108,24 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
     if not rows:
         return None
     built = content.head(doc_id, view)
+    # task #890 (A14, step e): a deep report's Quick view is composed from its Full report's own sections (one text, one data date), keeping the
+    # Quick view's live blocks; see learn/quickview.py
+    one = view == "quick" and doc_id in pack.deep_ids()
+    full_rows = await conn.fetch("SELECT * FROM doc_section WHERE doc_id = $1 AND view = 'full' AND is_current ORDER BY section_no", doc_id) if one else []
+    if one and full_rows:
+        built = dict(built, as_of=content.head(doc_id, "full").get("as_of") or built.get("as_of"))
+    secs = _secs(rows)
+    if one and full_rows:
+        d = tree.by_id().get(doc_id) or {}
+        to = _published(d) if d else None
+        secs = quickview.compose(_secs(full_rows), secs, f"{to}?view=full" if to else None)
+    out = {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
+           "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
+           "as_of": built.get("as_of"), "questions": built.get("questions") or []}
+    return await _filled(conn, doc_id, out, built)
+
+
+def _secs(rows) -> List[Dict[str, Any]]:
     secs = []
     for r in rows:
         s = {"key": r["section_key"], "title": r["title"], "short": r["short_title"], "access": r["access"], "lead": r["answer_line"],
@@ -120,9 +138,10 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
         if r["held"]:
             s["held"] = True
         secs.append(s)
-    out = {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
-           "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
-           "as_of": built.get("as_of"), "questions": built.get("questions") or []}
+    return secs
+
+
+async def _filled(conn, doc_id: str, out: Dict[str, Any], built: Dict[str, Any]) -> Dict[str, Any]:
     if figures.has_marks(out):      # task #764 (plan A5): a deep report's price-moved figures from the night's figures (the ones FinLit AI read)
         figs = await figures.read(conn, doc_id)
         figures.fill_doc(out, figs, built.get("as_of"))
@@ -363,6 +382,10 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     last = await _last_visit(conn, ctx.user_id, d["doc_id"])
     out = access.payload(doc, plan, last.date().isoformat() if last else None, ai=access.ai_on(ctx), admin=access.is_admin(ctx))
     src = Sources(conn)
+    if d["doc_id"] in pack.deep_ids():      # task #890 (A14, step d): what changed since the report's last version, from the section versions
+        from . import whatchanged
+        # step e: a deep report's Quick view carries the Full report's text (learn/quickview.py), so both views list the Full report's revisions
+        out["changed"] = await whatchanged.for_doc(conn, d["doc_id"], "full", out["sections"])
     dates: List[str] = []
     for s in out["sections"]:
         kind = s.pop("live", None)
@@ -380,6 +403,8 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     # task #845 (plan C4): "Since you last read": the sections rewritten or added and the What changed lines published since this member's last read
     from . import tellme
     since = await tellme.since(conn, ctx.user_id, d["doc_id"], view, {x["key"]: x["title"] for x in out["sections"]})
+    from . import highlights        # task #890 (A14, step b): the Key highlights box, built by code from the night's figures and facts
+    out["highlights"] = await highlights.for_doc(conn, d)
     if record and ctx.user_id:
         await conn.execute("""INSERT INTO doc_visit (member_id, doc_id, last_seen) VALUES ($1, $2, now())
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
@@ -938,6 +963,55 @@ async def admin_facts(request: Request, ctx: Ctx = Depends(admin_ctx)):
             "madeAt": r["made_at"].isoformat(), "movedAt": r["moved_at"].isoformat() if r["moved_at"] else None,
             "moved": jsonx.loads(r["moved"]) if isinstance(r["moved"], (str, bytes)) else r["moved"]} for r in rows]
     return _json({"docs": len(out), "moved": sum(1 for x in out if x["movedAt"]), "items": out}, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #838 (plan C3)
+class RewriteIn(BaseModel):
+    doc_id: str = Field(pattern=r"^A-[ISBM]-[a-z0-9\-]{3,160}$")
+    view: str = Field(default="full", pattern=r"^(quick|full)$")
+    section_key: str = Field(pattern=r"^[a-z0-9_\-]{1,40}$")
+    lead: str = Field(default="", max_length=600)
+    body_html: str = Field(min_length=1, max_length=60000)
+    written_by: str = Field(min_length=1, max_length=120)
+    facts_digest: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+
+@admin.get("/rewrites/queue")
+async def admin_rewrite_queue(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """The Full reports flagged by the nightly facts and the sections still to rewrite (plan C3)."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        items = await rewrites.queue(conn)
+    return _json({"docs": len(items), "sections": sum(len(x["sections"]) for x in items), "items": items}, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites/brief/{doc_id}")
+async def admin_rewrite_brief(request: Request, doc_id: str, ctx: Ctx = Depends(admin_ctx)):
+    """What a writer needs to rewrite one doc's flagged sections: what moved, tonight's facts, the sections' text and the rules."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await rewrites.brief(conn, doc_id)
+    if not b:
+        raise fail(404, "not_found", "No Full report with nightly facts by that id.")
+    return _json(b, headers={"Cache-Control": "no-store"})
+
+
+@admin.post("/rewrites")
+async def admin_rewrite_submit(request: Request, body: RewriteIn, ctx: Ctx = Depends(admin_ctx)):
+    """One rewritten section: audited, then published (laid over at the next learn-docs run) or held with its reasons, never shown."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        out = await rewrites.submit(conn, body.doc_id, body.section_key, body.lead, body.body_html, body.written_by, body.view, body.facts_digest)
+    return _json(out, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites")
+async def admin_rewrites(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every rewrite kept, newest first: published, held (with its reasons) and superseded."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await rewrites.listing(conn)
+    return _json({"items": rows, "held": sum(1 for r in rows if r["status"] == "held")}, headers={"Cache-Control": "no-store"})
 
 
 # ------------------------------------------------------------------------------------------------------------------------ task #845 (plan C4)
