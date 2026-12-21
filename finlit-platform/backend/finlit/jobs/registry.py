@@ -637,6 +637,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             probe="learn-docs", min_gap_min=30, windows=(W("MORNING", 20),), sla=Sla("hours", 30), catchup=True, max_attempts=5,
             what="FinLit Learn's docs written again after each Sector Pulse build (task #640): the pre-publish checks, FinLit AI's chunks and the "
                  "data date of every section that reads FinLit's data, so the hub and every doc show the same nightly data date (finlit/learn/loader.py)"),
+        # A14 (21 Dec 2026, launch 25 Dec): the deep reports' key highlights, quarter lines and charts read doc_facts, which learn-docs works out in
+        # a 240-second share of its 10 minutes (learn/nightfacts.py BUDGET_S), the rest "the next night": 3 of 89 reports had highlights, and about
+        # 227 reports are due by launch, the last merged on 24 Dec. This job, right after learn-docs (its prerequisite), works out every report whose
+        # facts are older than the docs' last write, the oldest first, 20 minutes a run, and runs again while any is left (probe), so one night
+        # covers all of them. learn-docs keeps its own limit and step; database only, the same process as learn-docs (its weight).
+        Job("learn-facts", ("refresh-learn-facts", "--max-minutes", "20"), cls="light", priority=55, max_runtime_min=25, weight_mb=150, stall_min=10,
+            prerequisites=("learn-docs",), probe="learn-facts", min_gap_min=5, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5,
+            what="The deep reports' facts (A14; learn/nightfacts.py): every Learn doc with a Full report whose facts are older than the docs' last "
+                 "nightly write worked out from FinLit's database (results of its largest companies, the quarter's sums on two bases, the split), "
+                 "the oldest first, 20 minutes a run and again while any is left, so the key highlights, quarter lines and charts are filled every night"),
         # task #845 (FinLit AI C4): "tell me when", after each learn-docs run: database only, a cursor over doc_change, one bell item a member; measured below.
         Job("learn-tell-me", ("learn-tell-me",), cls="light", priority=56, max_runtime_min=10, weight_mb=150, stall_min=8, prerequisites=("learn-docs",),
             windows=(W("MORNING", 20),), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
