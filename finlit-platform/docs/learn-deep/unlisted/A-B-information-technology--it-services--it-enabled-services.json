@@ -1,0 +1,274 @@
+{
+ "doc_id": "A-B-information-technology--it-services--it-enabled-services",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "agshealth",
+   "name": "AGS Health Ltd",
+   "cin": "U72200TN2010PLC078062",
+   "basic_industry": "IT Enabled Services",
+   "ownership": [
+    "ipo_candidate",
+    "foreign_owned"
+   ],
+   "parent": "BCP Asia II Topco VIII Pte. Ltd. (its promoter, a Singapore company)",
+   "what": "A Chennai-based company that runs revenue cycle management (medical billing, coding and collections) for US hospitals, health systems and physician groups; it has filed for an initial public offering with SEBI.",
+   "aliases": [
+    "AGS Health"
+   ],
+   "site": "agshealth.com"
+  },
+  {
+   "key": "247india",
+   "name": "24/7 Customer Pvt Ltd",
+   "cin": null,
+   "basic_industry": "IT Enabled Services",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "[24]7.ai Inc., USA (wholly owned subsidiary)",
+   "what": "The Indian arm of the US customer-engagement company [24]7.ai, giving call, chat and email support to its parent's clients from Bengaluru, Hyderabad and Shillong.",
+   "aliases": [
+    "24/7 Customer",
+    "24/7 India"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "agshealth",
+   "measure": "revenue",
+   "label": "Revenue from operations (consolidated, restated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 20414.2,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 6,
+   "quote": "Revenue from operations                                         20,414.20                  11,948.91                  9,889.66"
+  },
+  {
+   "company": "agshealth",
+   "measure": "revenue",
+   "label": "Revenue from operations (standalone, restated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 11948.91,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 6,
+   "quote": "Revenue from operations                                         20,414.20                  11,948.91                  9,889.66"
+  },
+  {
+   "company": "agshealth",
+   "measure": "revenue_proforma",
+   "label": "Proforma revenue from operations (with the business acquired in FY26)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 21643.62,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 6,
+   "quote": "Proforma Revenue from operations                              21,643.62                  17,799.37                 13,782.06"
+  },
+  {
+   "company": "agshealth",
+   "measure": "revenue_proforma",
+   "label": "Proforma revenue from operations (with the business acquired in FY26)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 17799.37,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 6,
+   "quote": "Proforma Revenue from operations                              21,643.62                  17,799.37                 13,782.06"
+  },
+  {
+   "company": "agshealth",
+   "measure": "ebitda",
+   "label": "EBITDA (consolidated, restated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7801.72,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 6,
+   "quote": "EBITDA                                                            7,801.72                  3,183.70                  2,130.17"
+  },
+  {
+   "company": "agshealth",
+   "measure": "ebitda_margin",
+   "label": "EBITDA margin (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 38.22,
+   "unit": "%",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 8,
+   "quote": "EBITDA margin                                                  4         in %            38.22%     26.64%      21.54%  36.05% 35.34% 29.66%"
+  },
+  {
+   "company": "agshealth",
+   "measure": "net_profit",
+   "label": "Restated profit for the year (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2069.46,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 6,
+   "quote": "Restated profit for the year                                      2,069.46                  1,429.31                  1,156.44"
+  },
+  {
+   "company": "agshealth",
+   "measure": "net_profit_proforma",
+   "label": "Proforma profit/(loss) for the year after tax",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -1410.4,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 6,
+   "quote": "Proforma profit/ (loss) for the year after tax                (1,410.40)                  (275.99)                  (345.52)"
+  },
+  {
+   "company": "agshealth",
+   "measure": "total_borrowings",
+   "label": "Total borrowings (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 42388.1,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 6,
+   "quote": "Total borrowings                                                42,388.10                          -                         -"
+  },
+  {
+   "company": "agshealth",
+   "measure": "customers",
+   "label": "Number of customers",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 149,
+   "unit": "customers",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 8,
+   "quote": "Number of customers                                1                   in numbers              149              2            2          149          142          144"
+  },
+  {
+   "company": "agshealth",
+   "measure": "headcount",
+   "label": "Global workforce",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 15895,
+   "unit": "people",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 8,
+   "quote": "Global workforce                                   2                   in numbers           15,895       14,199        12,413       15,895       14,778        12,647"
+  },
+  {
+   "company": "agshealth",
+   "measure": "attrition",
+   "label": "Employee voluntary attrition rate",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 23.27,
+   "unit": "%",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 8,
+   "quote": "Employee voluntary attrition rate (%)             2                      in %             23.27%       23.98%        33.60%       23.28%       24.01%        33.51%"
+  },
+  {
+   "company": "agshealth",
+   "measure": "top5_customers_share",
+   "label": "Revenue from the top 5 customers (proforma)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 40.46,
+   "unit": "%",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf",
+   "page": 4,
+   "quote": "On a proforma basis, our top 5 customers represented 41.49% of our revenue from operations in Fiscal 2024, 40.67% in Fiscal 2025, and 40.46% in Fiscal 2026."
+  },
+  {
+   "company": "247india",
+   "measure": "revenue",
+   "label": "Operating income (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 591.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+   "page": 3,
+   "quote": "24/7 India – Standalone FY2024 FY2025 Operating income 616.7 591.9"
+  },
+  {
+   "company": "247india",
+   "measure": "revenue",
+   "label": "Operating income (standalone)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 616.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+   "page": 3,
+   "quote": "24/7 India – Standalone FY2024 FY2025 Operating income 616.7 591.9"
+  },
+  {
+   "company": "247india",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 162.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+   "page": 3,
+   "quote": "PAT 183.8 162.7"
+  },
+  {
+   "company": "247india",
+   "measure": "op_margin",
+   "label": "Operating profit before depreciation, interest and tax over operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 20.0,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+   "page": 3,
+   "quote": "OPBDIT/OI 22.0% 20.0%"
+  },
+  {
+   "company": "247india",
+   "measure": "headcount",
+   "label": "Employees (approximate)",
+   "period": "FY26 (rationale of 18 Mar 2026)",
+   "period_end": "2026-03-18",
+   "value": 5000,
+   "unit": "people",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640",
+   "page": 3,
+   "quote": "The company provides its entire services to 24/7 USA from Bengaluru, Hyderabad and Shillong with an aggregate employee strength of around 5000+ personnel."
+  }
+ ]
+}

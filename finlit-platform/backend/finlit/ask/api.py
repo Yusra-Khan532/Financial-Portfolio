@@ -49,6 +49,7 @@ from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
 from .gateway import MemberGateway
+from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
@@ -71,6 +72,7 @@ from . import charts as answer_charts   # task #779 (D17): charts from the figur
 from . import facts as member_facts   # task #781 (D18): the facts FinLit AI keeps about the member, in their own words
 from . import actions, clarify     # task #775 (D16): actions from chat (confirmed by the member) and a clarifying question when ambiguous
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
+TOOL_TITLES = {n: t.title for n, t in tools.BY_NAME.items() if getattr(t, "title", None)}   # task #867: written instead of a tool's internal name
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
@@ -295,6 +297,19 @@ async def advice_log(pool, question: str, rule: str, plan: Optional[str], symbol
         log.warning("ask: the advice refusal was not logged (%s)", type(e).__name__)
 
 
+@router.get("/trace/{tid}")
+async def trace_replay(request: Request, tid: str, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
+    """Task #840 part 2 (D7): an answer replayed on the data it read (administrators only; ask/replay.py)."""
+    from . import replay
+    if not re.fullmatch(r"[0-9a-f]{16}", tid or ""):
+        raise fail(400, "invalid", "Not a trace id.")
+    async with request.app.state.store.pool.acquire() as conn:
+        got = await replay.replay(conn, tid)
+    if got is None:
+        raise fail(404, "not_found", "No kept answer with this id (answers are kept 30 days, and only while the switch is on).")
+    return JSONResponse(got, headers=NO_STORE)
+
+
 @router.get("/advice-refusals")
 async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
     """Task #621 (an upgrade to pack 07): for administrators, the advice questions answered with the fixed reply in the last `days` (1 to 90):
@@ -410,6 +425,23 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                **({"check": {"style": "v2" if v2 else "v1", "engine": "refusal", "model": None, "kind": None, "stop": "refusal",
                                              "usage": {}, "rule": rule, "bank": qbank.classify(question).as_dict()}} if checking else {})})
         return StreamingResponse(refused(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+    # 21 Dec 2026 (B3, the launch, Iris EST-03 / EST-17): FinLit keeps no analysts' estimates. A question about them (coverage, the range or the
+    # consensus of estimates, how it moved) gets the fixed, honest reply at once, without the model (ask/nodata.py): not counted, not cached.
+    if kind == "question" and nodata.asks_estimates(question):
+        n_e = await used_safe(store.pool, ctx.user_id, month, kind)
+        sym = await advice_company(request, st, ctx, question, body.symbol)
+        nd = nodata.reply_for(sym)
+        await served(store, "refusal", checking)
+
+        async def no_estimates() -> AsyncIterator[bytes]:
+            yield sse("meta", {**quota.status(cap, n_e, month), "cached": False})
+            yield sse("text", {"text": nd["text"]})
+            yield sse("done", {"disclaimer": service.disclaimer_for("company" if sym else None), "sources": [], "pages": nd["pages"], "engine": "fixed",
+                               "note": nd["note"], "fixed": nd["fixed"], "counted": False,
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": "fixed", "model": None, "kind": None, "stop": "fixed",
+                                             "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
+        return StreamingResponse(no_estimates(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
     # Task #349 PR 3: "since you last asked". A member with a question kept between 1 hour and 30 days ago: the question's subject is worked out
     # now, and the newest earlier answer on it is looked for. Anyone else is answered exactly as before (nothing more is read).
@@ -810,6 +842,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 note = (note + "\n" if note else "") + pnote
             if own:                           # task #868: FinLit's own report first
                 note = (note + "\n" if note else "") + own[1]
+            dnote = companies.demerger_note(question) if kind == "question" else ""
+            if dnote:                         # task #867: a name that is two listed companies since a demerger (Tata Motors)
+                note = (note + "\n" if note else "") + dnote
             wnote = world_ai.note(question, body.page) if world_open else ""
             if wnote:                         # Part 20: the desk's tools, its citations and its wording, after the cached prefix
                 note = (note + "\n" if note else "") + wnote
@@ -951,8 +986,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             state["delivered"] = True
             yield sse("replace", {"text": fb["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(fb["tools"])), "pages": fb["pages"],
-                               "engine": "finlit-data", "fallback": rung, "reason": why or "failed", "counted": False,
-                               **({"check": {"style": "v2" if v2 else "v1", "engine": "finlit-data", "model": None, "kind": None, "stop": "fallback",
+                               "engine": ladder.engine_of(rung), "fallback": rung, "reason": why or "failed", "counted": False,
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": ladder.engine_of(rung), "model": None, "kind": None, "stop": "fallback",
                                              "usage": {}, "fallback": rung, "reason": why}} if checking else {})})
             return
         await gw.aclose()
@@ -976,6 +1011,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         level = done_.get("level")
         if result["text"]:                   # task #610: web sources as tidy links (no brackets around them, no tracking parameters), for every answer
             linked = shape.plain_words(shape.clean_links(result["text"]))     # task #628: no "supplied excerpts", one "Sources:" line
+            linked = shape.tool_names(linked, TOOL_TITLES)                     # task #867: a tool's title, never its internal name
+            linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
@@ -1020,6 +1057,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         fc = await figure_check(store, result, done_, checking)
         if fc and fc.get("replaced"):
             yield sse("replace", {"text": result["text"]})
+        # Task #840 part 2 (D7): with the Console switch "ask_trace" on, what this answer read is kept so it can be replayed on the same data
+        trace = None
+        if not checking and result.get("text") and kind == "question":
+            from . import replay
+            trace = await replay.keep(store, question, result["text"], memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or []),
+                                      result.get("engine") or eng, result.get("model"), fc)
         if checking:                         # a test question: the text and its measures, nothing kept, nothing counted
             state["delivered"] = True
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(result["tools"])), "pages": [],
@@ -1070,7 +1113,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                            "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {}),
                            **({"fallback": rung, "reason": why} if rung else {}), **({"facts": True} if facts_added else {}),
                            **({"label": world_label} if world_label else {}),
-                           **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {})})
+                           **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
+                           **({"trace": trace} if trace else {})})
 
     state = {"delivered": False, "returned": False}
 
@@ -1148,7 +1192,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         await served(store, "fallback", checking)
         yield sse("text", {"text": (note + "\n\n" if note else "") + fb["text"]})
         yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
-                           "pages": fb["pages"], "engine": "finlit-data", "fallback": fb["rung"], "reason": reason, "counted": False,
+                           "pages": fb["pages"], "engine": ladder.engine_of(fb["rung"]), "fallback": fb["rung"], "reason": reason, "counted": False,
                            **({"upgrade": True} if upgrade else {})})
     return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 

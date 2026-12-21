@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-S-services",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "aai",
@@ -399,7 +399,7 @@
     "value": 43050.4,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
     "page": 4,
     "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
    },
@@ -412,7 +412,7 @@
     "value": 484.6,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
     "page": 4,
     "quote": "PAT 515.1 484.6"
    },
@@ -425,7 +425,7 @@
     "value": 1.8,
     "unit": "per cent",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
     "page": 2,
     "quote": "operating margins declined to 1.8% in FY2025 from 2.0% in FY2024 (3.1% in FY2023)"
    },
@@ -488,10 +488,10 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 600,
-  "companies_100cr_plus": 216,
-  "total_value_cr": 1310656,
-  "total_value_text": "13,10,656",
+  "companies": 599,
+  "companies_100cr_plus": 215,
+  "total_value_cr": 1310282,
+  "total_value_text": "13,10,282",
   "top5_share_pct": 64.6,
   "top10_share_pct": 73.6,
   "no_longer_listed": [
@@ -500,11 +500,17 @@
     "into": "ALLCARGO",
     "why": "Allcargo Gati merged into Allcargo Logistics (effective 1 Nov 2025); Allcargo Logistics' results include its business since.",
     "source": "Allcargo Logistics' outcome of the board meeting of 3 Nov 2026 (results for Jul-Sep 2026), page 8, note 8: 'AGL merged into the Company with effect from November 01, 2025': https://www.allcargologistics.com/cms/quarterly-earning-reports/November2026/gbu01AvhwxonYncMEaG5.pdf; found by A3 batch 5 (task #824)"
+   },
+   {
+    "symbol": "IEL",
+    "into": "IBULLSLTD",
+    "why": "Indiabulls Enterprises has not traded since 27 Oct 2025, its last close in FinLit's prices (no stored results); the exchange's notice of its amalgamation (record date 28 Oct 2025) sits on the exchange archive, which refuses automated reads, so the amalgamation itself is not quoted here.",
+    "source": "FinLit's own price store: /api/stocks/IEL, dataQuality.priceAsOf 2025-10-27 (read 20 Dec 2026): https://finlitventures.com/api/stocks/IEL; found by A3 batch 8 (task #865)"
    }
   ],
   "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
-  "total_value_cr_with_overlap": 1311328,
-  "total_value_text_with_overlap": "13,11,328",
+  "total_value_cr_with_overlap": 1310954,
+  "total_value_text_with_overlap": "13,10,954",
   "overlap": [
    {
     "leave_out": "SADBHAV",
@@ -524,17 +530,17 @@
   "median_pb": 2.4,
   "median_roe": 11.3,
   "median_roce": 12.6,
-  "median_operating_margin": 9.0,
-  "median_sales_cagr": 17.3,
+  "median_operating_margin": 9.1,
+  "median_sales_cagr": 17.5,
   "median_profit_cagr": 22.0,
-  "median_return_1y": -5.4,
+  "median_return_1y": -6.0,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
   "median_pe_ttm": 26.1,
   "with_pe_ttm": 35,
-  "rose_1y": 80,
+  "rose_1y": 79,
   "fell_1y": 102,
-  "with_return_1y": 182,
+  "with_return_1y": 181,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
   "with_pe": 182,
   "pe_stored_differs": [
@@ -619,7 +625,7 @@
   ],
   "split": {
    "by": "NSE's industry (FinLit's classification table)",
-   "total": 600,
+   "total": 599,
    "rows": [
     {
      "label": "Transport Infrastructure",
@@ -658,7 +664,7 @@
      "companies": 121,
      "value_cr": 433072,
      "value_text": "4,33,072",
-     "share_of_value_pct": 33.0,
+     "share_of_value_pct": 33.1,
      "median_pe_ttm": 30.2,
      "with_pe_ttm": 14,
      "symbols": [
@@ -790,9 +796,9 @@
     },
     {
      "label": "Commercial Services & Supplies",
-     "companies": 459,
-     "value_cr": 255412,
-     "value_text": "2,55,412",
+     "companies": 458,
+     "value_cr": 255038,
+     "value_text": "2,55,038",
      "share_of_value_pct": 19.5,
      "median_pe_ttm": 24.9,
      "with_pe_ttm": 11,
@@ -857,7 +863,6 @@
       "OSWALAGRO",
       "KAPSTON",
       "MAJESAUT",
-      "IEL",
       "WATRANA",
       "DEVX",
       "TARACHAND",
@@ -5182,39 +5187,6 @@
    "ret_3m": -2.56,
    "ret_6m": 6.47,
    "pct_from_high": 28.2,
-   "sector": "Services",
-   "market_cap_text": "374",
-   "cls_macro": "Services",
-   "cls_sector": "Services",
-   "nse_sector": "Services",
-   "cls_industry": "Commercial Services & Supplies",
-   "nse_industry": "Commercial Services & Supplies",
-   "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
-  },
-  {
-   "symbol": "IEL",
-   "isin": null,
-   "name": "Indiabulls Enterprises Ltd",
-   "market_cap": 373.87,
-   "pe": null,
-   "pb": null,
-   "roe": null,
-   "roce": 113.32,
-   "dividend_yield": 0.0,
-   "debt_to_equity": null,
-   "sales_cagr": -18.19,
-   "profit_cagr": null,
-   "operating_margin": -227.95,
-   "return_1y": 53.44,
-   "ret_3m": 8.41,
-   "ret_6m": 14.71,
-   "pct_from_high": 25.33,
    "sector": "Services",
    "market_cap_text": "374",
    "cls_macro": "Services",

@@ -1,6 +1,8 @@
 """Task #844 (FinLit AI plan B2, better pieces): each risk and each driver of FinLit Learn its own piece, read with its industry and its column names;
 a section's Quick view and Full report count as one section in the search's spread; the Learn measure shared by scripts/learn_piece_eval.py and the
 weekly retrieval test (ask/passages.evaluate)."""
+import re
+
 import pytest
 
 from finlit.ask import passages as DP
@@ -52,7 +54,7 @@ def test_the_library_gains_one_piece_per_risk_and_driver_row_and_loses_no_word()
     # fixed total: the total moves whenever a report is rewritten (measured 18 Dec 2026: 12,931 -> 15,041; 20 Dec: 14,117 -> 16,114, 692 tables).
     from collections import Counter
     keep = chunker.ITEM_SECTIONS
-    split = gain = 0
+    split = gain = by_heading = 0
     for doc_id, view in content.every_view():
         d = loader.checked(content.stored(doc_id, view))[0]
         after = Counter(p["section_key"] for p in chunker.pieces(d, "d"))
@@ -63,13 +65,22 @@ def test_the_library_gains_one_piece_per_risk_and_driver_row_and_loses_no_word()
             chunker.ITEM_SECTIONS = keep
         assert sum(after.values()) - sum(before.values()) == sum(after[k] - before[k] for k in keep), (doc_id, view)   # no other section moves
         for s in d["sections"]:
-            if s["key"] not in keep or after[s["key"]] == before[s["key"]]:
+            if s["key"] not in keep:
+                continue
+            if after[s["key"]] == before[s["key"]]:
+                # a deep report writes each risk or driver as an <h3> and its text: one piece per heading (and its intro, if any)
+                heads = len(re.findall(r"<h3\b", s.get("body_html") or "", re.I))
+                if heads >= 2:
+                    assert after[s["key"]] >= heads, (doc_id, view, s["key"], heads, after[s["key"]])
+                    by_heading += 1
                 continue
             got = chunker.item_rows(s.get("body_html") or "")
             assert got and after[s["key"]] == len(got[2]), (doc_id, view, s["key"])                 # one piece per row, no more, no fewer
             split += 1
             gain += after[s["key"]] - before[s["key"]]
-    assert split >= 600 and gain > split, (split, gain)
+    # every risk and driver its own piece, by table row (pack pages) or by heading (deep reports, which replace a pack page's full view: so the
+    # count by rows falls as deep reports are written, and the count by headings rises; measured 20 Dec 2026: main 692 by rows + 50 by headings, A3 batch 8 576 + 168)
+    assert split + by_heading >= 600 and gain > split, (split, by_heading, gain)
 
 
 def test_a_sections_quick_view_and_full_report_count_as_one_in_the_spread():
@@ -97,3 +108,40 @@ async def test_the_weekly_retrieval_test_measures_the_learn_pieces_too(store):  
     assert r["keywords"]["byKind"]["item"].split("/")[1] == str(evaluate.ITEM_SAMPLE)
     res = await DP.evaluate(store, "", "", n=2)
     assert "learn" in res and res["learn"]["keywords"]["answered"] > 0                        # beside the filings' modes, every week
+
+
+def test_a_deep_reports_risk_under_its_own_heading_is_its_own_piece_however_short():
+    # task #844 for deep reports: each risk an <h3> and its text; a one-line risk is not joined to the next one
+    body = ("<p>" + "Risks for the industry, with the companies most exposed. " * 6 + "</p>"
+            "<h3>Input costs</h3><p>" + "Rubber and crude move margins at the makers with the thinnest margins. " * 8 + "</p>"
+            "<h3>The rupee</h3><p>Exporters gain.</p>"
+            "<h3>Debt</h3><p>" + "Two companies carry most of the group's borrowing and its interest cost. " * 8 + "</p>")
+    doc = {"doc_id": "x", "title": "Tyres", "sections": [{"key": "risk", "title": "Risks", "access": "free", "lead": "", "body_html": body}]}
+    got = [p["heading"] for p in chunker.pieces(doc, "d")]
+    assert got[-3:] == ["Input costs", "The rupee", "Debt"], got
+    other = dict(doc, sections=[dict(doc["sections"][0], key="policy")])                    # elsewhere a one-line part still joins its neighbour
+    assert [p["heading"] for p in chunker.pieces(other, "d")][-2:] == ["Input costs", "The rupee"]   # "Debt" joined to the short part before it
+
+
+def test_a_deep_reports_headed_item_says_its_industry_and_section_as_a_row_does():
+    body = ("<p>" + "Risks for the industry, with the companies most exposed. " * 6 + "</p>"
+            "<h3>Input costs</h3><p>" + "Rubber and crude move margins at the makers with the thinnest margins. " * 8 + "</p>"
+            "<h3>The rupee</h3><p>Exporters gain.</p>")
+    doc = {"doc_id": "x", "title": "Tyres", "sections": [{"key": "risk", "title": "Risks", "access": "free", "lead": "", "body_html": body}]}
+    got = {p["heading"]: p["text"] for p in chunker.pieces(doc, "d")}
+    assert got["The rupee"].startswith("Tyres, Risks: The rupee.") and "Exporters gain." in got["The rupee"]
+    assert not got["Risks"].startswith("Tyres, Risks:")                                       # the section's intro is not an item
+
+
+def test_an_item_with_no_text_of_its_own_is_never_a_weekly_question(monkeypatch):
+    # B7's note: a heading followed only by a table of companies or nothing would give no answer cells, and answered() would read "gold"
+    from finlit.learn import content, tree
+    body = ("<p>Intro to the risks of the industry, written out at some length for the reader.</p>"
+            "<h3>Listed risk</h3><ul><li>Imports from China</li><li>Tata Steel most exposed</li></ul>"
+            "<h3>Empty risk</h3><table><tr><th>Company</th></tr><tr><td>X</td></tr></table>")
+    doc = {"doc_id": "zz", "title": "Steel", "sections": [{"key": "risk", "title": "Risks", "access": "free", "lead": "", "body_html": body}]}
+    monkeypatch.setattr(tree, "phase1", lambda: [{"doc_id": "zz"}])
+    monkeypatch.setattr(content, "stored", lambda doc_id, view: doc)
+    qs = evaluate.item_questions()
+    assert [q["q"] for q in qs] == ["What is the risk from listed risk for Steel, and who is most exposed?"]
+    assert qs[0]["cells"] == ["imports from china", "tata steel most exposed"]

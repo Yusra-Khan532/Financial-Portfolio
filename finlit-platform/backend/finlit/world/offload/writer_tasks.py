@@ -33,6 +33,10 @@ async def export_own_writer(conn: Any, limit: Optional[int] = None, meta: Option
               "asOf": r["as_of"].isoformat()} for r in rows]
     body = {"task": W.TASK, "asOf": as_of.isoformat() if as_of else None, "mode": "facts" if limit is not None else "model",
             "promptVersion": W.PROMPT_VERSION, "packs": packs, "symbols": len(packs), **(meta or {})}
+    if not packs:
+        # nothing to write (the server's own-writer job has not read tonight's packs yet, or none passed the subject check): the runner reports
+        # the run as skipped, never an empty "ok" that would read as tonight's results and make the real run skip itself (client.run)
+        body["nothing"] = "no packs to write"
     return gzip.compress(json.dumps(body, ensure_ascii=False).encode(), compresslevel=6, mtime=0), {"symbols": len(packs), "days": 1}
 
 
@@ -51,7 +55,8 @@ def validate_own_writer(p: Dict[str, Any], inputs_n: Optional[int]) -> Tuple[lis
         raise Rejected("scope does not match the model")
     if scope == "full" and (model != W.MODEL_ID or p.get("promptVersion") != W.PROMPT_VERSION):
         raise Rejected("results from another model or prompt version than the one pinned in writer.py")
-    if inputs_n is not None and int(p.get("packs") or -1) != int(inputs_n):
+    packs_n = p.get("packs")
+    if inputs_n is not None and (isinstance(packs_n, bool) or not isinstance(packs_n, int) or packs_n != int(inputs_n)):
         raise Rejected("the packs answered are not the packs exported to this run")
     out, seen = [], set()
     for i, r in enumerate(rows):
@@ -171,7 +176,7 @@ async def summary_own_writer(conn: Any) -> Dict[str, Any]:
 
 
 # ------------------------------------------------------------------------------------------------ the task (added to tasks.TASKS)
-T.TASKS[W.TASK] = T.OffloadTask(
+T.register(T.OffloadTask(
     name=W.TASK, title="FinLit AI's own writer (precomputed answers)",
     what="short answers to the most-asked questions and the head-to-head set, written by a small open model (Qwen3 1.7B, Apache-2.0) on the free "
          "machine's CPU from FinLit's own data packs only, each checked again on the server (every figure traced, advice, judgement, "
@@ -181,4 +186,4 @@ T.TASKS[W.TASK] = T.OffloadTask(
     compute=W.compute, deadline_min=240, fresh_h=30.0, stale_h=54.0, fallback_limit=0,
     fallback_text="the facts-only version of each pack (no model; never counted as the own writer's answers)", part=24, job="own-writer",
     min_coverage=0.0,
-    when="Sent in the NIGHT window (from 23:00 IST) by the own-writer job, after it reads tonight's packs")
+    when="Sent in the NIGHT window (from 23:00 IST) by the own-writer job, after it reads tonight's packs"))
