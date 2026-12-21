@@ -237,7 +237,9 @@ async def _app(store, **overrides):
 
 async def test_the_first_request_waits_for_the_key_numbers_and_returns_the_page(ingested):
     """No 'preparing' page at all when the key numbers arrive inside the wait: the same request answers with the report."""
-    app, tr = await _app(ingested, ondemand_wait_seconds=8.0)
+    # The wait is far longer than the work (about 1-2 s here), so an answer that came only at the end of the wait (60 s) is told apart from one that
+    # came when the key numbers arrived by a margin no loaded runner reaches (before: took < 4.0 against an 8 s wait; 4.45 s on PR #1983's runner).
+    app, tr = await _app(ingested, ondemand_wait_seconds=60.0)
     c = client_with(SlowTransport(0.05))
     async def the_worker():                                  # the always-on drain loop, started by the enqueue's flag
         for _ in range(100):
@@ -251,7 +253,7 @@ async def test_the_first_request_waits_for_the_key_numbers_and_returns_the_page(
         took = time.perf_counter() - t0
         await task
     assert r.status_code == 200 and r.json()["meta"]["symbol"] == "TCS" and r.json()["quote"]["price"]
-    assert took < 4.0
+    assert took < 30.0, took                                 # answered when the numbers arrived, long before the 60 s wait ran out
 
 
 async def test_a_block_still_loading_says_so_instead_of_queueing_the_company_again(ingested):
