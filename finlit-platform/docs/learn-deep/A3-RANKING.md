@@ -223,7 +223,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 217 | odd | `A-I-construction-materials--other-construction-materials` | Other Construction Materials | industry | 26 | 13,777 | deep |
 | 218 | even | `A-I-media-entertainment-publication--media` | Media | industry | 44 | 13,507 |  |
 | 219 | odd | `A-B-construction-materials--other-construction-materials--other-construction-materials` | Other Construction Materials | sub | 25 | 12,899 |  |
-| 220 | even | `A-B-telecommunication--telecom-services--other-telecom-services` | Other Telecom Services | sub | 9 | 12,732 |  |
+| 220 | even | `A-B-telecommunication--telecom-services--other-telecom-services` | Other Telecom Services | sub | 9 | 12,732 | deep |
 | 221 | odd | `A-B-metals-mining--ferrous-metals--ferro-silica-manganese` | Ferro & Silica Manganese | sub | 13 | 9,224 | deep |
 | 222 | even | `A-B-consumer-services--leisure-services--amusement-parks-other-recreation` | Amusement Parks/ Other Recreation | sub | 9 | 8,143 |  |
 | 223 | odd | `A-B-consumer-durables--consumer-durables--sanitary-ware` | Sanitary Ware | sub | 3 | 8,009 | deep |
