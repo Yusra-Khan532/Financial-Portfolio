@@ -74,6 +74,18 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch
     assert queue.why_not(rows[143]["doc_id"]) == "rank 143 (odd) is held by an A3 session"
 
 
+def test_data_even_holds_the_auto_ranks_246_to_263_and_the_pipeline_skips_them(monkeypatch):
+    # 21 Dec 2026, 22:05 UTC (the coordinator): ranks 246-263 of the A3-extra queue are hand-written by data-even; the Queue column stays "auto"
+    autos = {r["rank"]: r for r in queue.ranking() if r["queue"] == "auto"}
+    held = [autos[k] for k in range(246, 264)]
+    assert len(held) == 18 and all(queue.holder(r) == "data-even" for r in held)
+    _not_yet_deep(monkeypatch, *(r["doc_id"] for r in held), autos[245]["doc_id"], autos[264]["doc_id"])
+    q = {r["doc_id"] for r in queue.queue()}
+    assert not q & {r["doc_id"] for r in held}
+    assert queue.why_not(autos[246]["doc_id"]) == "rank 246 (auto) is held by data-even"
+    assert queue.holder(autos[245]) is None and queue.holder(autos[264]) is None
+    assert autos[245]["doc_id"] in q and autos[264]["doc_id"] in q
+
 # ------------------------------------------------------------------------------------------------------------------------------ build
 def test_a_report_without_its_prose_is_held_and_its_code_filled_part_is_audited_clean():
     got = auto.build(AUTOS, _facts(), {})
@@ -150,7 +162,7 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
     assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 226}
-    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219])]
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219]), ("data-even", 246, 263, [])]
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 

@@ -238,7 +238,7 @@ Why: the 227 above are the family-A Learn docs that have a Full report. FinLit's
 and 2 industries) with a Quick view only, so no deep report was ever planned for them; the public comparison of 20 Dec 2026 showed reports on 37 of
 them elsewhere (Coal, Packaging, Railway Wagons, Waste Management, Power Trading, Pharmacy Retail and others). They are ranked here the same way (the
 companies `learn/groups.py` places in each, market values from /api/screener/universe of 2026-12-20, made by `backend/scripts/deep_report_rank.py`
-with `rank(..., extra=True)`), as ranks 228 and up. Queue `auto`: the pipeline's (A3-auto, `docs/finlit-ai/A3-AUTO.md`), never an A3 session's. A
+with `rank(..., extra=True)`), as ranks 228 and up. Queue `auto`: the pipeline's (A3-auto, `docs/finlit-ai/A3-AUTO.md`), never an A3 session's. Except ranks 246-263: hand-written by data-even (21 Dec 2026, 22:05 UTC, the coordinator; `finlit/learn/autowrite/queue.py` SESSION_HOLDS), so the pipeline skips them; their Queue column stays `auto`. A
 deep report for one of them also gives the doc its Full report.
 
 | Rank | Queue | Doc | Name | Level | Companies | Value (₹ Cr) | Status |
