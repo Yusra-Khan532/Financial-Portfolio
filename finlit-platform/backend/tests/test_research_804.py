@@ -154,3 +154,16 @@ def test_an_industry_with_no_measures_says_so_plainly():
     t = R.industry_table({"measures": [{"label": "CASA ratio", "companies": [{"symbol": "HDFCBANK", "latest": {"value": 38.2, "unit": "%", "period": "Q2 FY27", "source": "filing",
                                                                                              "document": {"kind": "Investor presentation", "filed": "2026-10-20", "page": 12}}}]}]})
     assert t[1:] == ["| Company | CASA ratio |", "|---|---|", "| HDFCBANK | 38.2% (Q2 FY27) [Investor presentation, 2026-10-20, p.12] |"]
+
+
+def test_a_filing_source_is_a_link_to_its_page_and_anything_else_stays_plain():
+    assert R.cited("Investor presentation, 2026-10-20, p.12", "https://nsearchives.nseindia.com/corporate/HDFCBANK_IP.pdf", 12) == \
+        "[Investor presentation, 2026-10-20, p.12](https://nsearchives.nseindia.com/corporate/HDFCBANK_IP.pdf#page=12)"
+    assert R.cited("x", "http://example.com/a.pdf", 3) == "[x]" and R.cited("x", None) == "[x]" and R.cited("x", "https://a.in/b c") == "[x]"
+    assert R.cited("x", "https://a.in/b.pdf#page=2", 5) == "[x](https://a.in/b.pdf#page=2)"
+    v = {"value": 38.2, "unit": "%", "period": "Q2 FY27", "source": "filing",
+         "document": {"kind": "Investor presentation", "filed": "2026-10-20", "page": 12, "link": "https://nsearchives.nseindia.com/c/IP.pdf"}}
+    assert R.shown(v).endswith("[Investor presentation, 2026-10-20, p.12](https://nsearchives.nseindia.com/c/IP.pdf#page=12)")
+    lines = R.article_lines([{"document": "Call transcript", "filed": "2026-11-21", "link": "https://nsearchives.nseindia.com/c.pdf",
+                              "sections": {"Demand": [{"point": "Volumes rose 8%.", "page": 4}]}}])
+    assert lines[1] == "- Demand: Volumes rose 8%. [Call transcript, 2026-11-21, p.4](https://nsearchives.nseindia.com/c.pdf#page=4)"
