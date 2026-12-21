@@ -36,29 +36,29 @@
     "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
    }
   ],
-  "companies": 307,
-  "companies_100cr_plus": 181,
-  "total_value_cr": 3103587,
-  "total_value_text": "31,03,587",
-  "top5_share_pct": 68.0,
-  "top10_share_pct": 82.6,
-  "median_pe": 20.9,
+  "companies": 306,
+  "companies_100cr_plus": 180,
+  "total_value_cr": 3100102,
+  "total_value_text": "31,00,102",
+  "top5_share_pct": 68.1,
+  "top10_share_pct": 82.7,
+  "median_pe": 21.2,
   "median_pb": 3.1,
   "median_roe": 13.4,
-  "median_roce": 15.1,
-  "median_operating_margin": 14.7,
+  "median_roce": 15.0,
+  "median_operating_margin": 14.6,
   "median_sales_cagr": 23.3,
-  "median_profit_cagr": 21.0,
-  "median_return_1y": -17.2,
+  "median_profit_cagr": 21.1,
+  "median_return_1y": -16.7,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
-  "median_pe_ttm": 27.0,
-  "with_pe_ttm": 62,
+  "median_pe_ttm": 28.0,
+  "with_pe_ttm": 61,
   "rose_1y": 52,
-  "fell_1y": 102,
-  "with_return_1y": 154,
+  "fell_1y": 101,
+  "with_return_1y": 153,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 162,
+  "with_pe": 161,
   "pe_stored_differs": [
    {
     "symbol": "WIPRO",
@@ -189,14 +189,14 @@
   ],
   "split": {
    "by": "NSE's industry (FinLit's classification table)",
-   "total": 307,
+   "total": 306,
    "rows": [
     {
      "label": "IT - Software",
      "companies": 162,
      "value_cr": 2783409,
      "value_text": "27,83,409",
-     "share_of_value_pct": 89.7,
+     "share_of_value_pct": 89.8,
      "median_pe_ttm": 21.3,
      "with_pe_ttm": 42,
      "symbols": [
@@ -367,12 +367,12 @@
     },
     {
      "label": "IT - Services",
-     "companies": 117,
-     "value_cr": 298193,
-     "value_text": "2,98,193",
-     "share_of_value_pct": 9.6,
+     "companies": 116,
+     "value_cr": 294708,
+     "value_text": "2,94,708",
+     "share_of_value_pct": 9.5,
      "median_pe_ttm": 40.8,
-     "with_pe_ttm": 18,
+     "with_pe_ttm": 17,
      "symbols": [
       "LTTS",
       "TATATECH",
@@ -387,7 +387,6 @@
       "E2E",
       "EMUDHRA",
       "DATAMATICS",
-      "CIGNITITEC",
       "SASKEN",
       "BLSE",
       "RSYSTEMS",
@@ -589,7 +588,16 @@
   },
   "quarter_profit_grew": 17,
   "quarter_profit_fell": 5,
-  "quarter_in_loss": 0
+  "quarter_in_loss": 0,
+  "no_longer_listed": [
+   {
+    "symbol": "CIGNITITEC",
+    "into": "",
+    "why": "Cigniti Technologies has not traded since 14 May 2026, its last close (₹1,258.9) in FinLit's prices; its stored results stop at Oct-Dec 2025. The cause is not quoted here (the exchange archive refuses automated reads), so no merger is named.",
+    "source": "FinLit's own price store: /api/stocks/CIGNITITEC/price-1Y, priceAsOf 2026-05-14 (read 21 Dec 2026): https://finlitventures.com/api/stocks/CIGNITITEC; found by A3-odd-2"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
  },
  "companies": [
   {
@@ -1274,7 +1282,7 @@
    "pe_ttm": 19.63,
    "pe_stored_vs_ttm_pct": 4.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.6
+   "share_of_value_pct": 0.7
   },
   {
    "symbol": "BBOX",
@@ -2218,44 +2226,6 @@
    ],
    "pe_ttm": 59.95,
    "pe_stored_vs_ttm_pct": -0.9,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
-  },
-  {
-   "symbol": "CIGNITITEC",
-   "isin": null,
-   "name": "Cigniti Technologies Ltd",
-   "market_cap": 3484.97,
-   "pe": 11.45,
-   "pb": 3.06,
-   "roe": 26.76,
-   "roce": 50.32,
-   "dividend_yield": 0.0,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 18.23,
-   "profit_cagr": 10.48,
-   "operating_margin": 25.75,
-   "return_1y": -19.96,
-   "ret_3m": -5.95,
-   "ret_6m": -27.77,
-   "pct_from_high": 34.09,
-   "sector": "IT Enabled Services",
-   "market_cap_text": "3,485",
-   "cls_macro": "Information Technology",
-   "cls_sector": "Information Technology",
-   "nse_sector": "Information Technology",
-   "cls_industry": "IT - Services",
-   "nse_industry": "IT - Services",
-   "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 301.95,
-   "ttm_quarters": [
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025"
-   ],
-   "pe_ttm": 11.54,
-   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },

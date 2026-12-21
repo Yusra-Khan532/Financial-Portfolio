@@ -646,10 +646,10 @@
   ],
   "companies": 337,
   "companies_100cr_plus": 225,
-  "total_value_cr": 1432013,
-  "total_value_text": "14,32,013",
-  "top5_share_pct": 38.0,
-  "top10_share_pct": 54.7,
+  "total_value_cr": 1429305,
+  "total_value_text": "14,29,305",
+  "top5_share_pct": 38.1,
+  "top10_share_pct": 54.8,
   "median_pe": 20.6,
   "median_pb": 2.2,
   "median_roe": 11.4,
@@ -744,7 +744,7 @@
      "companies": 273,
      "value_cr": 1112995,
      "value_text": "11,12,995",
-     "share_of_value_pct": 77.7,
+     "share_of_value_pct": 77.9,
      "median_pe_ttm": 25.5,
      "with_pe_ttm": 34,
      "symbols": [
@@ -1027,9 +1027,9 @@
     {
      "label": "Fertilizers & Agrochemicals",
      "companies": 63,
-     "value_cr": 311439,
-     "value_text": "3,11,439",
-     "share_of_value_pct": 21.7,
+     "value_cr": 308731,
+     "value_text": "3,08,731",
+     "share_of_value_pct": 21.6,
      "median_pe_ttm": 23.0,
      "with_pe_ttm": 10,
      "symbols": [
@@ -1097,7 +1097,9 @@
       "506543",
       "506580"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "NACLIND"
+     ]
     },
     {
      "label": "Not classified",
@@ -1176,7 +1178,18 @@
     "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"
    }
   ],
-  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "total_value_cr_with_overlap": 1432013,
+  "total_value_text_with_overlap": "14,32,013",
+  "overlap": [
+   {
+    "leave_out": "NACLIND",
+    "inside": "COROMANDEL",
+    "why": "NACL Industries is a subsidiary of Coromandel International (53.08% since 8 Aug 2025): Coromandel's consolidated results and its market value include NACL's.",
+    "source": "Crisil Ratings' rationale on NACL Industries of 7 Nov 2025 ('NACL became subsidary of Coromandel International Limited (CIL) post CIL acquiring 53.08% stake in NACL On August 8, 2025'): https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NACLIndustriesLimited_November%2007_%202025_RR_382593.html (read 21 Dec 2026); found by A3-odd-2"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total."
  },
  "companies": [
   {
@@ -1215,7 +1228,7 @@
    "pe_ttm": 79.4,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 12.5
+   "share_of_value_pct": 12.6
   },
   {
    "symbol": "PIDILITIND",
@@ -1633,7 +1646,7 @@
    "pe_ttm": 20.89,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.5
+   "share_of_value_pct": 1.6
   },
   {
    "symbol": "PIIND",
@@ -3705,7 +3718,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": null
   },
   {
    "symbol": "ROSSARI",

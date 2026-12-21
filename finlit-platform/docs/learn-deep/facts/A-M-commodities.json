@@ -48,10 +48,10 @@
   ],
   "companies": 574,
   "companies_100cr_plus": 371,
-  "total_value_cr": 4090146,
-  "total_value_text": "40,90,146",
+  "total_value_cr": 4087438,
+  "total_value_text": "40,87,438",
   "top5_share_pct": 34.5,
-  "top10_share_pct": 51.3,
+  "top10_share_pct": 51.4,
   "total_value_cr_with_overlap": 4559746,
   "total_value_text_with_overlap": "45,59,746",
   "overlap": [
@@ -78,6 +78,12 @@
     "inside": "VEDL",
     "why": "Hindustan Zinc is a subsidiary of Vedanta (Vedanta Limited, its promoter, holds 60.71%): Vedanta's consolidated results and its market value include Hindustan Zinc's.",
     "source": "FinLit shareholding data (promoter 60.71%, Sep 2026); Hindustan Zinc's shareholding pattern at 30 Sep 2025 names VEDANTA LIMITED as its promoter (2,61,28,48,419 shares): https://www.hzlindia.com/uploads/Shareholding_Pattern_september_2025_7694b280c2.pdf (read 20 Dec 2026); asked for by the A3 even session (A12b), checked by the odd session"
+   },
+   {
+    "leave_out": "NACLIND",
+    "inside": "COROMANDEL",
+    "why": "NACL Industries is a subsidiary of Coromandel International (53.08% since 8 Aug 2025): Coromandel's consolidated results and its market value include NACL's.",
+    "source": "Crisil Ratings' rationale on NACL Industries of 7 Nov 2025 ('NACL became subsidary of Coromandel International Limited (CIL) post CIL acquiring 53.08% stake in NACL On August 8, 2025'): https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NACLIndustriesLimited_November%2007_%202025_RR_382593.html (read 21 Dec 2026); found by A3-odd-2"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
@@ -253,7 +259,7 @@
      "companies": 103,
      "value_cr": 1944137,
      "value_text": "19,44,137",
-     "share_of_value_pct": 47.5,
+     "share_of_value_pct": 47.6,
      "median_pe_ttm": 17.0,
      "with_pe_ttm": 23,
      "symbols": [
@@ -368,8 +374,8 @@
     {
      "label": "Chemicals",
      "companies": 337,
-     "value_cr": 1432013,
-     "value_text": "14,32,013",
+     "value_cr": 1429305,
+     "value_text": "14,29,305",
      "share_of_value_pct": 35.0,
      "median_pe_ttm": 23.5,
      "with_pe_ttm": 45,
@@ -712,7 +718,9 @@
       "506580",
       "VITAL"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "NACLIND"
+     ]
     },
     {
      "label": "Construction Materials",
@@ -2321,7 +2329,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.5
   },
   {
    "symbol": "SUDEEPPHRM",
@@ -5321,7 +5329,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": null
   },
   {
    "symbol": "RAMCOIND",
