@@ -121,7 +121,7 @@ def test_repo_decision_history_is_consistent():
     for d in ds:
         assert round(prev + d.change_bp / 100, 2) == d.rate, d
         prev = d.rate
-    assert ds[-1].rate == 5.5 and ds[-1].date == D(2026, 10, 7) and len({d.date for d in ds}) == len(ds)
+    assert ds[-1].rate == 6.0 and ds[-1].date == D(2026, 12, 4) and len({d.date for d in ds}) == len(ds)   # task #867: the 4 Dec 2026 rise (MPC resolution, 2 to 4 Dec)
 
 
 def test_target_watch_follows_the_framework_rule():

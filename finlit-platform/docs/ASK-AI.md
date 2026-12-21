@@ -648,6 +648,20 @@ The model, the system prompt and the tool list are unchanged (the founder's choi
 - Tests: `backend/tests/test_ask_349_fixes.py`, `test_ask_whatsnew.py`, `test_ask_sectors.py`, `test_ask_holdings.py`;
   `frontend/src/components/AskFixes349.test.tsx`, `askMemory349.test.tsx`.
 
+## One date per event (task #867 point 6, 20 Dec 2026)
+
+An answer dated the RBI's rate rise 5 Dec 2026; the Banks report dated it 4 Dec 2026. The MPC's resolution (2 to 4 Dec 2026,
+rbi.org.in press release 64116) dates it 4 Dec. FinLit's India economy data held 5 Dec: the nightly job records a new repo rate on the day it
+first sees it on rbi.org.in (`macro_meta` `repo_live`), the day after an evening announcement. Now:
+
+- `backend/finlit/data/repo_decisions.json` records the 4 Dec 2026 rise (to 6.00%, +50 bp) with the RBI's date and link.
+- `macro.with_live`: a detected change of the same rate up to 7 days after a recorded decision is that decision, so the recorded one (the RBI's
+  date) replaces it on the India economy page (`/api/macro`: the repo card's last decision, the decision list, the repo series) and so in FinLit
+  AI. A change not yet recorded is still shown, dated the day it was first seen. Decisions dated after the run's day are not used.
+- The instructions: one date per event, from one source: a decision, result or policy move is dated as its own official statement dates it,
+  and given that one date everywhere in the answer.
+- Tests: `backend/tests/test_macro_one_date_867.py`.
+
 ## Two engines: Claude and ChatGPT (the founder, 3 Dec 2026)
 
 The founder asked for a Console button to try ChatGPT (Luna) beside Claude. **Console > FinLit AI > engine** (`components/admin/AskEngine.tsx`,
