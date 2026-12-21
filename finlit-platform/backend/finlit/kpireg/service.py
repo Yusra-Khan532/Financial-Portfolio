@@ -450,3 +450,25 @@ async def registry_company(request: Request, symbol: str) -> Response:
     async with request.app.state.store.pool.acquire() as conn:
         body = await company_table(conn, sym)
     return _resp(body)
+
+
+@router.get("/readers/sample")
+async def registry_reader_sample(request: Request, reason: str = "no column dates", reader: str = BR.READER, n: int = 1) -> Response:
+    """For fixing a rule reader (task #887): up to three filings a reader read where a value was dropped for `reason` ("no column dates",
+    "car: 0 figures for 5 columns"...), each with its link and, from the page holding a ratio label, that page's text and the head of the page
+    before it. The exchanges' own public filing text, as FinLit stores it; no other data."""
+    n = max(1, min(int(n), 3))
+    labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS}.get(reader)
+    if labels is None:
+        return _resp({"detail": "unknown reader", "readers": [r for _, r, _ in READERS]}, 400)
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT r.link, r.symbol, r.checks, d.filed, d.pages FROM kpi_rule_reads r JOIN document_pages d ON d.link = r.link "
+                                "WHERE r.reader = $1 AND r.checks ? $2 ORDER BY d.filed DESC NULLS LAST LIMIT $3", reader, reason[:120], n)
+    out = []
+    for r in rows:
+        pages = r["pages"] if isinstance(r["pages"], list) else json.loads(r["pages"] or "[]")
+        hit = next((i for i, t in enumerate(pages) if any(p.search(str(t or "")) for _, p, _, _ in labels)), None)
+        out.append({"symbol": r["symbol"], "link": r["link"], "filed": r["filed"], "checks": r["checks"] if isinstance(r["checks"], dict) else json.loads(r["checks"]),
+                    "page": (hit + 1) if hit is not None else None, "pageText": str(pages[hit])[:6000] if hit is not None else None,
+                    "pageBeforeHead": str(pages[hit - 1])[:2500] if hit else None, "pages": len(pages)})
+    return _resp({"reader": reader, "reason": reason, "samples": out})
