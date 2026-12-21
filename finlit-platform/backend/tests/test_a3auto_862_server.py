@@ -208,3 +208,14 @@ def test_a_sub_industry_whose_page_redirects_to_its_industry_is_never_queued_or_
     assert "redirects to its industry" in queue.why_not(sub)
     assert queue.redirected(sub) == tree.by_id()[sub]["canonical"]
     assert queue.redirected(AUTOS) is None
+
+
+def test_the_ranking_marks_every_redirected_sub_as_covered_by_its_industry():
+    # the coordinator, 21 Dec 2026: the blank rows of the top 227 were all redirect subs; marked so nobody takes them for unwritten
+    md = (ROOT / "docs" / "learn-deep" / "A3-RANKING.md").read_text(encoding="utf-8")
+    status = {ln.split("`")[1]: ln.rstrip().rstrip("|").rsplit("|", 1)[1].strip() for ln in md.splitlines() if ln.startswith("| ") and "`" in ln}
+    top = [r for r in queue.ranking() if r["queue"] in ("odd", "even")]
+    for r in top:
+        if queue.redirected(r["doc_id"]) and r["status"] != "deep":
+            assert status[r["doc_id"]] == "redirect", r
+    assert all(status[r["doc_id"]] != "redirect" for r in top if not queue.redirected(r["doc_id"]))    # and only those
