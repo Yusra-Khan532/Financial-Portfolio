@@ -137,7 +137,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 131 | odd | `A-B-chemicals--fertilizers-agrochemicals--fertilizers` | Fertilizers | sub | 28 | 1,82,260 || deep |
 | 132 | even | `A-B-consumer-durables--consumer-durables--consumer-electronics` | Consumer Electronics | sub | 24 | 1,67,534 |  |
 | 133 | odd | `A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier` | LPG/CNG/PNG/LN G Supplier | sub | 9 | 1,65,847 || deep |
-| 134 | even | `A-B-chemicals--chemicals-petrochemicals--commodity-chemicals` | Commodity Chemicals | sub | 73 | 1,64,898 |  |
+| 134 | even | `A-B-chemicals--chemicals-petrochemicals--commodity-chemicals` | Commodity Chemicals | sub | 73 | 1,64,898 | deep |
 | 135 | odd | `A-B-automobile-and-auto-components--auto-components--tyres-rubber-products` | Tyres & Rubber Products | sub | 19 | 1,61,133 || deep |
 | 136 | even | `A-B-power--power--power-distribution` | Power Distribution | sub | 2 | 1,60,627 | deep |
 | 137 | odd | `A-B-services--transport-services--logistics-solution-provider` | Logistics Solution Provider | sub | 87 | 1,53,026 || deep |
