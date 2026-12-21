@@ -154,8 +154,11 @@ async def test_a_band_never_outlives_the_quote_it_came_with(ingested):  # noqa: 
     from finlit.finedge import FinEdgeClient
     await put(ingested, ("NSE", "2885", "RELIANCE", "EQ", "N", None, None, False, None))
     await set_quote(ingested, price=1400.0, previousClose=1400.0)
+    # the band's quote is timed just before the fallback's recorded quote (29 Sep 2026): the fallback guard of #899 writes a fallback price only when
+    # it is not older than the price held, and this test is about the band leaving with its quote when a newer one replaces it
+    raw = {**RAW, "last_trade_time": "28/09/2026 15:29:58"}
     async with FinEdgeClient(make_settings()) as fe:
-        assert await worker.refresh_quotes(fe, ingested, dhan_client=FakeDhan({("NSE_EQ", "2885"): RAW})) == 1
+        assert await worker.refresh_quotes(fe, ingested, dhan_client=FakeDhan({("NSE_EQ", "2885"): raw})) == 1
         q = (await summary(ingested))["quote"]
         assert (q["price"], q["upperCircuit"], q["lowerCircuit"]) == (1420.5, 1540, 1260)
         assert await worker.refresh_quotes(fe, ingested, dhan_client=FakeDhan(fail=True)) == 1     # FinEdge's quote has no band

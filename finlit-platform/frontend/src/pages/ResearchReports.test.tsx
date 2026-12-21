@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ResearchReports, auditLine, symbolsOf } from "./ResearchReports";
 
 const api = vi.hoisted(() => ({ sent: [] as unknown[][], fail: false }));
-const REPORT = { id: 7, title: "Reliance Industries Ltd: research report", kind: "company", text: "1. Overview\n- P/E: 41.36x (TTM)\n- Revenue: ₹1,92,113 Cr (Q2 FY27)\n\n2. Quarterly results\n| Period | Q2 FY27 |\n|---|---|\n| Revenue (₹ Cr) | 1,92,113 |", sources: ["get_company_card"], missing: [],
+const REPORT = { id: 7, title: "Reliance Industries Ltd: research report", kind: "company", text: "1. Overview\n- P/E: 41.36x (TTM)\n- Revenue: ₹1,92,113 Cr (Q2 FY27) [Results filing, 2026-10-17, p.3](https://nsearchives.nseindia.com/corporate/RIL_Q2.pdf#page=3)\n\n2. Quarterly results\n| Period | Q2 FY27 |\n|---|---|\n| Revenue (₹ Cr) | 1,92,113 |", sources: ["get_company_card"], missing: [],
   audit: { figures: 1, found: 1, cut: 0, advice: 0 }, disclaimer: "Information only, not investment advice.", builtWith: "FinLit's data, no outside model" };
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()),
   apiGet: async (p: string) => (p === "/api/research" ? { reports: [{ id: 7, title: REPORT.title, builtAt: "2026-12-18T09:00:00" }] } : REPORT),
@@ -36,6 +36,8 @@ describe("research reports (task #804)", () => {
     expect(art.textContent).toContain("Overview");
     expect(art.textContent).toContain("Quarterly results");
     expect(art.querySelector("table")).toBeTruthy();
+    const src = art.querySelector('a[href="https://nsearchives.nseindia.com/corporate/RIL_Q2.pdf#page=3"]');
+    expect(src).toBeTruthy();                                    // P4: a figure's filing source opens at its page
     expect(screen.getByText(/not investment advice/)).toBeTruthy();
     api.fail = true;
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Build the report" })); });

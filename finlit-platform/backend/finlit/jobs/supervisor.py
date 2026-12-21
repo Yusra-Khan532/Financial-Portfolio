@@ -59,6 +59,8 @@ IDLE_KEY = "jobs:idle-free"
 # they merged, and quotes had not run since 18 Dec. A due job that has waited longer than its own rhythm plus STARVE_GRACE_H (since its last
 # attempt, or since it was first seen when it never ran) is starved, and gets the next turn before the late jobs, the longest wait first.
 STARVE_GRACE_H = 3.0
+# for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
+STARVED_WAIT_S = 3600
 # 20 Dec 2026 (task #899, the coordinator, from the live /api/jobs/status): data-shadow (audit, no time promise, resumable) had not completed since
 # 17 Dec. A job with no time promise gives way to every other: it waits behind each run-alone turn (only light jobs go in the gap), steps aside
 # for a late job waiting for memory, and once running it is stopped for the next run-alone job (yields_to_move). On the 2 GB host a run-alone
@@ -353,6 +355,12 @@ class Supervisor:
             # after its settle whatever was free. A job whose promise runs in active hours (results, results-light, calendars, market-mood: what
             # members see through the day) and is past it takes the run-alone turn itself, as a raised job does.
             raised = raised or (job.sla.kind == "active" and job.name in plan.late_due)
+            # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
+            # turn put it ahead of the late jobs), but lighter than the most the container had free with nothing running, so on its turn it waited
+            # for 120 MB to be free at that moment, which never came while the server's free memory less JOBS_HOST_RESERVE_MB stayed near 0. A starved
+            # job that has been due for STARVED_WAIT_S or more takes the run-alone turn itself when it does not fit, as a raised one does: one job at
+            # a time, after the settle, nothing beside it. A job that has only just become due still waits for its memory as before (#1948).
+            raised = raised or (job.name in plan.starved and now.timestamp() - self._due_since.get(job.name, now.timestamp()) >= STARVED_WAIT_S)
             # Task #899: a job with no time promise that has not completed for NO_PROMISE_DUE_H takes the run-alone turn the same way.
             if (most is None or need <= most) and not raised and not overdue:
                 self._alone_since.pop(job.name, None)
