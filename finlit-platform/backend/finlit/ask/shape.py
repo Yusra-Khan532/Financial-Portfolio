@@ -8,7 +8,7 @@ point. The Answer check (ask/check.py) scores answers with it, and every answer'
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Sequence
 
 _FILLER = re.compile(r"^\s*(sure|certainly|of course|great question|here(?:'s| is| are)|based on (?:the|my|what)|let me|i(?:'ll| will) (?:look|check|answer)|"
                      r"according to (?:the )?(?:data|tools?)|okay|alright)\b[^\n]{0,120}?[:.!]?\s*$", re.I)
@@ -155,6 +155,55 @@ def one_sources(text: str) -> str:
 # Task #867 (the owner's member run of 20 Dec 2026): an answer named its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal
 # name of the tool it called. tool_names() writes each tool's own title instead ("Portfolio risk"), with or without code marks around it, wherever
 # the model wrote the name; a word that is not a tool's name is never touched. Every answer goes through it, whichever engine wrote it.
+# Task #867 (the owner's check of 22 Dec 2026): a watchlist answer cited every name as "... FinLit watchlists, date not given". A note that a date is
+# not given, said on two names or more, is said on none: the list is the member's own, today, and the note told them nothing. Said once, it stays.
+_NO_DATE_WORDS = r"(?:as[- ]of date|the date|date|dated)\s+(?:not given|not stated|not known|unknown|not available|n/?a)\b"
+_NO_DATE = re.compile(r"\s*[(\[]\s*" + _NO_DATE_WORDS + r"\s*[)\]]" + r"|(?:\s*,\s*|\s+[—–-]\s+)" + _NO_DATE_WORDS, re.I)
+
+
+def one_date_note(text: str) -> str:
+    """A repeated "date not given" note dropped from every place it was written; one alone is kept. Pure: tested."""
+    hits = list(_NO_DATE.finditer(text or ""))
+    if len(hits) < 2:
+        return text
+    out = _NO_DATE.sub("", text)
+    return re.sub(r"\(\s*\)|\[\s*\]", "", out)
+
+
+# The same check: the portfolio-risk answer said "Your portfolio's risk cannot be measured yet" and still ended "Stance: Mixed". A stance describes
+# what the figures above show, so an answer that says its measure could not be made gives none: its "Stance:" line is dropped (the plain summary
+# line under it stays).
+_UNMEASURED = re.compile(r"\b(?:cannot|can ?not|can'?t|could not|couldn'?t|unable to)\s+(?:yet\s+|now\s+|currently\s+)?(?:be\s+)?(?:measured|measure"
+                         r"|worked out|work (?:it )?out|calculated|calculate|assessed|assess)\b|\bnot possible to (?:measure|work out|calculate|assess)\b", re.I)
+_STANCE_LINE = re.compile(r"^\s*(?:[-•*]\s+)?(?:\*\*|__)?\s*stance\s*:", re.I)
+
+
+def no_stance_unmeasured(text: str) -> str:
+    """The "Stance:" line dropped from an answer that says its measure could not be made. Pure: tested."""
+    if not _UNMEASURED.search(text or ""):
+        return text
+    lines = text.split("\n")
+    kept = [x for x in lines if not _STANCE_LINE.match(x)]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).rstrip() if len(kept) != len(lines) else text
+
+
+# The same check: that answer read the member's portfolio and FinLit's risk figures and named no source. An answer about the member's own data
+# (it read one of their own lists: get_my_* or portfolio_risk) with no "Sources:" line ends with one naming its FinLit reads by their titles
+# ("Sources: FinLit: My equity portfolio, Portfolio risk"); the web search is never named here. Other answers carry FinLit's page links as before.
+OWN_DATA = re.compile(r"^(?:get_my_\w+|portfolio_risk)$")
+_HAS_SOURCES = re.compile(r"^\s*(?:[-•*]\s+)?(?:\*\*|__)?\s*sources?\s*(?:\*\*|__)?\s*:", re.I | re.M)
+
+
+def sources_line(text: str, tools_read: Sequence[str], titles: Dict[str, str]) -> str:
+    """One "Sources:" line naming the FinLit reads of an answer about the member's own data that has none. Pure: tested."""
+    if not (text or "").strip() or _HAS_SOURCES.search(text) or not any(OWN_DATA.match(t) for t in tools_read):
+        return text
+    names = list(dict.fromkeys(titles[t] for t in tools_read if t in titles))
+    if not names:
+        return text
+    return text.rstrip() + "\n\nSources: FinLit: " + ", ".join(names)
+
+
 def tool_names(text: str, titles: Dict[str, str]) -> str:
     names = sorted((n for n in titles if "_" in n), key=len, reverse=True)       # only snake_case names: never an everyday word
     if not text or not names:
