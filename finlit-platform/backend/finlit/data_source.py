@@ -33,6 +33,20 @@ DIFFS_PER_NIGHT = 200                   # worst differences kept per night, data
 NIGHT_HOURS = (0, 7)                    # the nightly comparison runs 00:00-07:00 IST
 NIGHT_PACE_S = 0.2                      # between platform requests at night
 META_CURSOR = "data-source:shadow-cursor"
+META_SLICES = "data-source:shadow-slices"   # per night and dataset: which slice it compared and how many companies it held
+# for #899 (21 Dec 2026, the owner's Console reading: most datasets last compared a whole night on 16-17 Dec): a night counted only when every
+# company's stored answer was compared, datasets one after another, 45 minutes a run, 00:00-07:00 IST only, so the large per-company datasets
+# (peers, price ratios, profile, ratios, segments, shareholding, statements) never finished a night. The coordinator's decision: each night compares
+# one of SLICES disjoint slices of the companies (by the first byte of md5 of the company, the same every night), rotating from SLICE_FROM, so
+# SLICES nights in a row together cover every company FinLit holds; each night is shown as "slice k of n, N companies", never as a full comparison.
+SLICES = int(os.getenv("DATA_SOURCE_SLICES", "4"))
+SLICE_FROM = date(2026, 12, 21)             # the night of 21/22 Dec compares slice 1
+
+
+def slice_of(night: date, n: int = 0) -> int:
+    """The slice (0-based) a night compares: rotating from SLICE_FROM. Pure: tested."""
+    n = n or SLICES
+    return (night - SLICE_FROM).days % n
 
 
 def night_of(now: Optional[datetime] = None) -> date:
@@ -250,6 +264,11 @@ async def readiness(conn, nights: int = 14) -> List[Dict[str, Any]]:
         d["live_compared"], d["live_matched"] = (lv["compared"], lv["matched"]) if lv else (0, 0)
         by.setdefault(r["dataset"], []).append(d)
     tonight = night_of()
+    try:
+        from .flows import get_meta
+        slices = await get_meta(conn, META_SLICES) or {}
+    except Exception:
+        slices = {}
     out = []
     for ds, label in dp.DATASETS:
         hist = by.get(ds, [])
@@ -271,8 +290,10 @@ async def readiness(conn, nights: int = 14) -> List[Dict[str, Any]]:
                     "lastNight": last["night"].isoformat() if last else None, "matchRate": rate, "compared": last["compared"] if last else 0,
                     "failed": last["failed"] if last else 0,
                     "liveMatchRate": round(float(lv["matched"]) * 100.0 / float(lv["compared"]), 2) if lv and lv["compared"] else None,
+                    "lastSlice": slice_label((slices.get(last["night"].isoformat()) or {}).get(ds)) if last else None,
                     "nights": [{"night": h["night"].isoformat(), "compared": h["compared"], "matched": h["matched"], "failed": h["failed"],
-                                "done": h["done"], "clean": _clean(h)} for h in hist[:7]]})
+                                "done": h["done"], "clean": _clean(h), "slice": slice_label((slices.get(h["night"].isoformat()) or {}).get(ds))}
+                               for h in hist[:7]]})
     return out
 
 
@@ -305,6 +326,36 @@ async def has_work(store, settings=None) -> bool:
     return any(r["dataset"] not in done for r in shadow)
 
 
+# the companies of a slice: the first byte of md5 of the company key ($4 slices, $5 this night's), the same split every night
+SLICE_SQL = "get_byte(decode(md5(k), 'hex'), 0) % $4 = $5"
+
+
+async def _note_slice(conn, night: date, ds: str) -> None:
+    """Keeps, once per night and dataset, which slice it compares and how many companies that slice and the whole dataset hold (the Console's label)."""
+    from .flows import get_meta, set_meta
+    meta = await get_meta(conn, META_SLICES) or {}
+    key = night.isoformat()
+    if ds in (meta.get(key) or {}):
+        return
+    base = ("SELECT count(DISTINCT coalesce(r.symbol, '~' || r.req_key)) FROM finedge_raw r WHERE r.http_status = 200 AND (r.rows IS NULL OR r.rows > 0) "
+            "AND r.path LIKE ANY($1::text[]) AND NOT EXISTS (SELECT 1 FROM finedge_plan p WHERE p.req_key = r.req_key AND p.volatile)")
+    total = await conn.fetchval(base, _prefixes(ds))
+    mine = await conn.fetchval("SELECT count(*) FROM (SELECT DISTINCT coalesce(r.symbol, '~' || r.req_key) AS k FROM finedge_raw r WHERE r.http_status = 200 "
+                               "AND (r.rows IS NULL OR r.rows > 0) AND r.path LIKE ANY($1::text[]) AND NOT EXISTS (SELECT 1 FROM finedge_plan p WHERE "
+                               "p.req_key = r.req_key AND p.volatile)) x WHERE get_byte(decode(md5(k), 'hex'), 0) % $2 = $3", _prefixes(ds), SLICES, slice_of(night))
+    meta.setdefault(key, {})[ds] = {"slice": slice_of(night) + 1, "of": SLICES, "companies": int(mine or 0), "total": int(total or 0)}
+    for old in sorted(meta)[:-14]:               # two weeks of nights are enough for the Console
+        meta.pop(old, None)
+    await set_meta(conn, META_SLICES, meta)
+
+
+def slice_label(info: Optional[Dict[str, Any]]) -> Optional[str]:
+    """"slice 2 of 4, 1,450 companies" for the Console (never a full comparison). Pure: tested."""
+    if not info:
+        return None
+    return f"slice {info['slice']} of {info['of']}, {info['companies']:,} companies"
+
+
 def _prefixes(ds: str) -> List[str]:
     return [p + "%" for p, d in dp.ROUTES if d == ds]
 
@@ -334,6 +385,8 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
                 continue
             after = cursor["after"].get(ds, "")
             per = stats["datasets"].setdefault(ds, {"compared": 0, "mismatched": 0, "missing": 0})
+            async with store.pool.acquire() as conn:
+                await _note_slice(conn, night, ds)
             while True:
                 if clock() >= deadline:
                     status = "time"
@@ -345,7 +398,8 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
                         "SELECT DISTINCT ON (k) k, id FROM (SELECT coalesce(r.symbol, '~' || r.req_key) AS k, r.id, r.req_key, r.fetched_at FROM finedge_raw r "
                         "WHERE r.http_status = 200 AND (r.rows IS NULL OR r.rows > 0) AND r.path LIKE ANY($1::text[]) "
                         "AND NOT EXISTS (SELECT 1 FROM finedge_plan p WHERE p.req_key = r.req_key AND p.volatile)) x "
-                        "WHERE k > $2 ORDER BY k, md5(req_key || $3), fetched_at DESC LIMIT 100", _prefixes(ds), after, night.isoformat())
+                        "WHERE k > $2 AND " + SLICE_SQL + " ORDER BY k, md5(req_key || $3), fetched_at DESC LIMIT 100",
+                        _prefixes(ds), after, night.isoformat(), SLICES, slice_of(night))
                     bodies = {r["id"]: r for r in await conn.fetch("SELECT id, req_key, path, params, symbol, body_gz FROM finedge_raw WHERE id = ANY($1::bigint[])",
                                                                     [p["id"] for p in picks])}
                     batch = [bodies[p["id"]] for p in picks if p["id"] in bodies]      # in the database's own order, the cursor's
