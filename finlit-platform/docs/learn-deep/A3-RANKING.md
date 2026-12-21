@@ -263,7 +263,7 @@ deep report for one of them also gives the doc its Full report.
 | 245 | auto | `A-B-financial-services--capital-markets--ratings` | Ratings | sub | 2 | 9,310 |  |
 | 246 | auto | `A-B-capital-goods--industrial-products--glass-industrial` | Glass - Industrial | sub | 6 | 7,906 | deep |
 | 247 | auto | `A-B-textiles--textiles-apparels--trading-textile-products` | Trading - Textile Products | sub | 10 | 7,343 | deep |
-| 248 | auto | `A-B-consumer-services--other-consumer-services--other-consumer-services` | Other Consumer Services | sub | 12 | 6,795 |  |
+| 248 | auto | `A-B-consumer-services--other-consumer-services--other-consumer-services` | Other Consumer Services | sub | 12 | 6,795 | deep |
 | 249 | auto | `A-B-consumer-durables--consumer-durables--leather-and-leather-products` | Leather And Leather Products | sub | 11 | 6,746 | deep |
 | 250 | auto | `A-B-oil-gas-consumable-fuels--oil--oil-equipment-services` | Oil Equipment & Services | sub | 8 | 6,242 | deep |
 | 251 | auto | `A-B-metals-mining--ferrous-metals--pig-iron` | Pig Iron | sub | 1 | 6,132 | deep |
