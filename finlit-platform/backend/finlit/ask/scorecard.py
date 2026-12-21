@@ -174,17 +174,37 @@ def pagehit_row(run: Optional[Dict[str, Any]]) -> Dict[str, Any]:
                str(run.get("at") or "")[:10] or None, src, {"best": best, "within6Pct": w, "modes": modes})
 
 
-def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any]) -> Dict[str, Any]:
-    """Measure 4: pub is ask/irisjob.py public(); baseline the 6 Dec counts of iris_h2h.json. Pure: tested."""
+def member_run_lines(runs: Sequence[Dict[str, Any]]) -> List[str]:
+    """Task #873: the owner's member runs after 6 Dec (iris_h2h.json 'runs'), one line each, as graded on the day. Pure: tested."""
+    out = []
+    for r in runs or []:
+        if r.get("date") == "2026-12-06":
+            continue                                          # the 6 Dec run is the baseline's own lines
+        fin, oth = r.get("finlit") or {}, r.get("iris") or {}
+        if "pass" in fin:
+            out.append(f"Member run {r['date']} ({r.get('set')}): FinLit {fin.get('pass')} pass, {fin.get('partial')} partial, {fin.get('fail')} fail; "
+                       f"the other AI {oth.get('pass')}, {oth.get('partial')}, {oth.get('fail')}.")
+        else:
+            keys = [k for k in ("answered", "figures", "sourced", "current") if k in fin]
+            out.append(f"Member run {r['date']} ({r.get('set')}), YES of {r.get('prompts')} on " + ", ".join(keys) + ": FinLit "
+                       + " / ".join(str(fin[k]) for k in keys) + "; the other AI " + " / ".join(str(oth.get(k)) for k in keys) + ".")
+    return out
+
+
+def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any], runs: Sequence[Dict[str, Any]] = ()) -> Dict[str, Any]:
+    """Measure 4: pub is ask/irisjob.py public(); baseline the 6 Dec counts of iris_h2h.json; runs its member runs since (task #873). Pure: tested."""
     src = "The head-to-head set (task #566), FinLit's answers judged against each prompt's pass rule"
     other = baseline.get("iris") or {}
     total = int(baseline.get("prompts") or 26)
     if not pub or not pub.get("run"):
-        return row("h2h", "not_measured", "No head-to-head run yet", [f"The other AI on {baseline.get('date')}: {other.get('pass')} passes of {total}."], None, src)
+        return row("h2h", "not_measured", "No head-to-head run yet",
+                   [f"The other AI on {baseline.get('date')}: {other.get('pass')} passes of {total}."] + member_run_lines(runs), None, src)
     now = (pub.get("totals") or {}).get("now") or {}
     bank = (pub.get("totals") or {}).get("bank") or {}
-    # B8 (task #799): the run also asks the question bank's prompts; the head-to-head counts only the Iris prompts
-    asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0))
+    m6 = (pub.get("totals") or {}).get("m6") or {}
+    # B8 (task #799): the run also asks the question bank's prompts; the head-to-head counts only the 6 Dec Iris prompts (task #873: and not the
+    # 20 Dec industry prompts, counted on their own line)
+    asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0) - int(m6.get("n") or 0))
     in_set = int((pub.get("set") or {}).get("prompts") or 0)
     lines = [f"FinLit now: {now.get('pass', 0)} pass, {now.get('partial', 0)} partial, {now.get('fail', 0)} fail of the {asked} prompts asked "
              f"(run {pub['run']['id']}, {str(pub['run'].get('finishedAt') or '')[:10]}).",
@@ -197,6 +217,11 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any]) -> Dict[str
         bn = bank.get("now") or {}
         lines.append(f"With them, {bank['n']} question-bank prompts (no Iris answer; same pass rule): {bn.get('pass', 0)} pass, "
                      f"{bn.get('partial', 0)} partial, {bn.get('fail', 0)} fail.")
+    if m6.get("n"):
+        mn, mb = m6.get("now") or {}, m6.get("baseline") or {}
+        lines.append(f"The 20 Dec industry prompts (task #873), {m6['n']} asked: {mn.get('pass', 0)} pass, {mn.get('partial', 0)} partial, "
+                     f"{mn.get('fail', 0)} fail (FinLit on 20 Dec: {mb.get('pass', 0)}, {mb.get('partial', 0)}, {mb.get('fail', 0)}).")
+    lines += member_run_lines(runs)
     passes = int(now.get("pass") or 0)
     if in_set >= total and asked >= total:
         status = "met" if passes > int(other.get("pass") or 0) else "short"
@@ -495,7 +520,10 @@ async def _coverage(conn) -> Tuple[int, int, int, Optional[int], Optional[int]]:
     pieces = None
     if await conn.fetchval("SELECT to_regclass('ai_piece') IS NOT NULL"):
         pieces = await conn.fetchval("SELECT count(DISTINCT s) FROM ai_piece, unnest(symbols) AS s")
-    return deep, int(full), 0, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
+    docs = 0
+    if await conn.fetchval("SELECT to_regclass('company_docs') IS NOT NULL"):     # task #807 (A4): one document per listed company
+        docs = int(await conn.fetchval("SELECT count(*) FROM company_docs") or 0)
+    return deep, int(full), docs, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
 
 
 async def _costs(conn, today: date) -> Tuple[int, float, List[float], List[float]]:
@@ -550,7 +578,7 @@ async def build(app) -> Dict[str, Any]:
 
     async def m_h2h() -> Dict[str, Any]:
         from . import irischeck, irisjob
-        return h2h_row(await irisjob.public(store.pool), irischeck.data()["baseline"])
+        return h2h_row(await irisjob.public(store.pool), irischeck.data()["baseline"], irischeck.data().get("runs") or [])
 
     async def m_fresh() -> Dict[str, Any]:
         async with store.pool.acquire() as conn:
