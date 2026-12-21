@@ -219,7 +219,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 213 | odd | `A-B-consumer-durables--consumer-durables--houseware` | Houseware | sub | 11 | 18,647 |  |
 | 214 | even | `A-B-fast-moving-consumer-goods--household-products--stationary` | Stationary | sub | 9 | 18,481 | deep |
 | 215 | odd | `A-B-consumer-durables--consumer-durables--plastic-products-consumer` | Plastic Products - Consumer | sub | 14 | 16,253 |  |
-| 216 | even | `A-B-media-entertainment-publication--entertainment--digital-entertainment` | Digital Entertainment | sub | 4 | 15,615 |  |
+| 216 | even | `A-B-media-entertainment-publication--entertainment--digital-entertainment` | Digital Entertainment | sub | 4 | 15,615 | deep |
 | 217 | odd | `A-I-construction-materials--other-construction-materials` | Other Construction Materials | industry | 26 | 13,777 |  |
 | 218 | even | `A-I-media-entertainment-publication--media` | Media | industry | 44 | 13,507 | deep |
 | 219 | odd | `A-B-construction-materials--other-construction-materials--other-construction-materials` | Other Construction Materials | sub | 25 | 12,899 |  |

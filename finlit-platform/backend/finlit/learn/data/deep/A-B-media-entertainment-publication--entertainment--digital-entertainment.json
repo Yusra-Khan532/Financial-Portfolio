@@ -1,0 +1,557 @@
+{
+ "standard": 2,
+ "doc_id": "A-B-media-entertainment-publication--entertainment--digital-entertainment",
+ "path": "/learn/sectors/media-entertainment-publication/entertainment/digital-entertainment",
+ "title": "Digital Entertainment",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "India's four listed digital entertainment companies, Nazara Technologies and three smaller game, content and digital-services firms, and the unlisted players beside them, from Playsimple Games and JioHotstar to Nazara's own studios: the Jul–Sep 2026 results, five years of margins and every company side by side.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-media-entertainment-publication--entertainment--digital-entertainment.json",
+ "type": "full",
+ "questions": [
+  "Why did Nazara's revenue rise 52.6% in Jul–Sep 2026, and why is its P/E so high?",
+  "How big are the unlisted digital players such as Playsimple Games and JioHotstar?",
+  "How do the four listed companies compare on growth, returns and valuation?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,749</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a> holds <span class=\"lv\" data-lv=\"c:NAZARA:share_of_value_pct:1\">95.9</span>% of that value, and its Jul–Sep 2026 revenue rose 52.6% to ₹803 Cr as it moved from a loss to a profit.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span><span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,749</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a> alone holds <span class=\"lv\" data-lv=\"c:NAZARA:share_of_value_pct:1\">95.9</span>% of the value. The other three are worth between ₹110 Cr and ₹296 Cr each (prices of 21 Dec 2026). Source: FinLit data.</span></li><li><b>The quarter.</b> <span>The 2 companies with five quarters of results in FinLit's data of 21 Dec 2026 earned ₹842 Cr of revenue in Jul–Sep 2026, 53.1% more than a year earlier, and ₹39 Cr of net profit attributable to shareholders, against a loss of ₹27 Cr; their combined operating margin was 14.2% against 11.6%. Source: FinLit results data.</span></li><li><b>Nazara.</b> <span><a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a>'s revenue rose 52.6% to ₹803 Cr in Jul–Sep 2026, a record; gaming was ₹656 Cr of it, about 82%, and net profit was ₹36 Cr after a loss of ₹29 Cr a year earlier. Source: Nazara Technologies, results of 26 Oct 2026.</span></li><li><b>Five years.</b> <span><a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a>'s yearly revenue grew from ₹622 Cr in FY22 to ₹1,829 Cr in FY26, 31.0% a year, and its operating margin went from 13.8% to 7.5% in FY25 and back to 13.6% in FY26. Source: FinLit results data.</span></li><li><b>Valuation.</b> <span>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">582.1</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit; over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, a median move of <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+17.9</span>%. Source: FinLit data.</span></li><li><b>Unlisted.</b> <span>Playsimple Games, a mobile games company that filed its draft prospectus with SEBI in Apr 2026, reported revenue of ₹22,598.19 million and a restated profit of ₹3,590.33 million for calendar 2025. Source: its draft red herring prospectus.</span></li><li><b>Streaming.</b> <span>JioHotstar, the streaming service inside the unlisted JioStar India, had over 450 million average monthly active users and more than 300 million paid subscribers, its rating agency wrote on 24 Apr 2026. Source: Crisil Ratings.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 309
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,749</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> make up Digital Entertainment; <a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a> holds <span class=\"lv\" data-lv=\"c:NAZARA:share_of_value_pct:1\">95.9</span>% of the value, and the sub-industry is one of four in Entertainment.",
+   "body_html": "<p>Digital Entertainment is the part of India's Entertainment industry that reaches people through phones, computers, consoles and the internet rather than through a TV channel or a cinema. Its companies make and publish games, run esports and online media, produce shows for streaming services and help broadcasters publish online. FinLit's sources describe each of the four listed companies. <a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a> calls itself, in its Annual Report 2025-26, a diversified global gaming and interactive entertainment platform built on owned intellectual property, across mobile, PC, console and location-based games; most of its games revenue comes from players outside India, through in-game purchases and advertising. <a class=\"kd-lk2\" href=\"/stocks/540874\">7seas Entertainment</a> describes itself on its own website as a game development company in India, with a racing game it calls India's own Formula Racing Game. <a class=\"kd-lk2\" href=\"/stocks/BAGDIGITAL\">BAG Convergence</a>, established in 2007 by its own account, says it helps broadcasters move from traditional media to the digital sphere as digital publishers. <a class=\"kd-lk2\" href=\"/stocks/BTML\">Bodhi Tree Multimedia</a> makes series and films for screens; its website names the young adult series Class, an Indian adaptation of the Spanish series Elite, which streams on Netflix.</p><p>The value chain runs from studios to players and advertisers. A studio designs a game, a show or a feed of content. A publisher pays for it, markets it and places it on the platforms where people find it: app stores, PC and console stores, streaming apps and websites. Money comes back in four ways. Players buy items, levels or subscriptions inside games; advertisers pay to show ads to the players and viewers, through ad networks; streaming services and broadcasters pay producers to make or license content; and sponsors, ticket buyers and media-rights buyers pay for esports and live events. Spending to win new players is the largest cost in this chain, which is why a game company's margin moves with its marketing.</p><h3>Who is in the group</h3><p>FinLit's classification table, which follows NSE's July 2023 classification, places <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies in this sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,749</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Digital Entertainment's <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,749</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> are one of four sub-industries of Entertainment. The parent <a class=\"kd-lk2\" href=\"/learn/sectors/media-entertainment-publication/entertainment\">Entertainment industry report</a> compares the four and carries the industry-wide view of broadcasters, music labels, cinemas and studios; this report goes into the digital companies themselves and the unlisted players beside them. Some digital businesses sit elsewhere in FinLit's classification: OnMobile Global, which makes mobile games and ringtones, is outside this sub-industry (its revenue moved −0.8% and it lost ₹10 Cr in Jul–Sep 2026, by FinLit's report of 11 Dec 2026), and the streaming apps of the broadcasters sit inside their TV companies.</p><p>The group is as concentrated as a group can be. <a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a> is worth ₹<span class=\"lv\" data-lv=\"c:NAZARA:market_cap:0g\">15,107</span> Cr, <span class=\"lv\" data-lv=\"c:NAZARA:share_of_value_pct:1\">95.9</span>% of the group's value; <a class=\"kd-lk2\" href=\"/stocks/540874\">7seas Entertainment</a> ₹<span class=\"lv\" data-lv=\"c:540874:market_cap:0\">296</span> Cr, <span class=\"lv\" data-lv=\"c:540874:share_of_value_pct:1\">1.9</span>%; <a class=\"kd-lk2\" href=\"/stocks/BAGDIGITAL\">BAG Convergence</a> ₹<span class=\"lv\" data-lv=\"c:BAGDIGITAL:market_cap:0\">236</span> Cr, <span class=\"lv\" data-lv=\"c:BAGDIGITAL:share_of_value_pct:1\">1.5</span>%; and <a class=\"kd-lk2\" href=\"/stocks/BTML\">Bodhi Tree Multimedia</a> ₹<span class=\"lv\" data-lv=\"c:BTML:market_cap:0\">110</span> Cr, <span class=\"lv\" data-lv=\"c:BTML:share_of_value_pct:1\">0.7</span>%. The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value because there are only four. All <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> are worth ₹100 Cr or more, so every median and count in this report covers all four, and a median of four companies moves a long way when one of them changes.</p><h3>The parts: games, content and digital services</h3><p>NSE gives the group no level below the sub-industry, so its parts are shown here by business, as FinLit's sources describe each company. Two of the four listed companies make games (Nazara Technologies and 7seas Entertainment), one produces content for screens (Bodhi Tree Multimedia) and one sells digital publishing services to broadcasters (BAG Convergence), so 2, 1 and 1 add up to the 4. By value the games companies are almost the whole group.</p><p>By product, the clearest split is inside the largest company. Nazara's gaming revenue was ₹656 Cr in Jul–Sep 2026, about 82% of its ₹803 Cr, by its results of 26 Oct 2026; the rest came from its other businesses, which its annual report names as esports, sports media, offline entertainment and adtech. Among the unlisted players the split runs the same way: Playsimple Games earned 84.83% of its calendar 2025 revenue from in-app ads, 78.83% in 2024 and 77.75% in 2023 by its draft prospectus, and the rest mostly from in-app purchases.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Digital Entertainment at a glance (company figures in FinLit's data of 21 Dec 2026)</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">4</td><td>21 Dec 2026</td><td>FinLit's classification table places them here</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,749</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Nazara Technologies is 95.9% of it</td></tr><tr><td>Revenue, 2 companies with five quarters</td><td class=\"kd-r\">₹842 Cr (+53.1%)</td><td>Jul–Sep 2026</td><td>Against Jul–Sep 2025</td></tr><tr><td>Net profit attributable to shareholders, same 2</td><td class=\"kd-r\">₹39 Cr</td><td>Jul–Sep 2026</td><td>Against a loss of ₹27 Cr a year earlier</td></tr><tr><td>Nazara gaming revenue</td><td class=\"kd-r\">₹656 Cr</td><td>Jul–Sep 2026</td><td>About 82% of its revenue</td></tr><tr><td>JioHotstar paid subscribers (unlisted, inside JioStar)</td><td class=\"kd-r\">More than 300 million</td><td>Rationale of 24 Apr 2026</td><td>Streaming at national scale</td></tr><tr><td>Playsimple average daily active users (unlisted)</td><td class=\"kd-r\">4.62 million</td><td>Calendar 2025</td><td>Players a day across its games</td></tr><tr><td>Consumer price inflation (CPI)</td><td class=\"kd-r\">6.09%</td><td>Oct 2026</td><td>Household budgets, which advertisers follow</td></tr></tbody></table></div><h3>Listed and unlisted</h3><p>The listed companies are a small part of India's digital entertainment. The largest streaming service, JioHotstar, sits inside JioStar India, which is unlisted and owned by Reliance Industries and The Walt Disney Company; FinLit classifies JioStar in TV Broadcasting &amp; Software Production, so it is named here for its digital figures and kept out of every sum. The largest game studios in the group are unlisted subsidiaries of Nazara, whose results are already inside Nazara's, and the largest independent games company with published figures, Playsimple Games, is preparing to list. No regulator or industry body in FinLit's file counts all the digital entertainment companies, listed and unlisted, so no listed share of the market is given.</p><p>The operating environment in the year to December 2026 turned on one law and one cost. India's 2025 online gaming law bans online games played for money, so the listed games companies earn from games played for fun; and the cost of winning players, which Playsimple put at 63.72% of its 2025 revenue, decides how much of each rupee of revenue becomes profit. Consumer inflation was 6.09% in October 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 896
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Players outside India pay for most of the group's games: Playsimple drew more than 75% of its 2025 revenue from North America, and Nazara's gaming revenue was ₹656 Cr of ₹803 Cr in Jul–Sep 2026.",
+   "body_html": "<p>Demand in this sub-industry comes from four payers, and each company leans on one or two of them. Players are the first: they download free games and then buy items, levels or subscriptions inside them. Advertisers are the second: free games, sports sites and streaming services sell space in front of their audiences. Platforms and broadcasters are the third, paying producers to make or license shows and paying service firms to run their digital publishing. Sponsors and ticket buyers at esports and live events are the fourth.</p><h3>Players, at home and abroad</h3><p>Much of the money comes from outside India. Nazara's games revenue comes mostly from players outside India, through in-game purchases and advertising, by FinLit's report of 11 Dec 2026, and its gaming revenue was ₹656 Cr in Jul–Sep 2026, about 82% of its total. Playsimple Games, the unlisted mobile games company, says players in North America accounted for more than 75% of its revenue in 2025, 80% in 2024 and 85% in 2023 by its draft prospectus. Nazara's studios sell across the world: Fusebox Games' narrative games, led by Love Island, Big Brother and Bigg Boss, earned ₹317.7 Cr in FY26, and Kiddopia, a subscription app of gamified early learning for children, ₹189.6 Cr, with an average revenue per user of US$ 7.49 by the year's end.</p><h3>Advertisers</h3><p>Advertising pays for free play and free viewing. Playsimple earned 84.83% of its calendar 2025 revenue from in-app ads. Advertising is around 50% of JioStar's total operating income, by its rating agency on 24 Apr 2026, across its television channels and JioHotstar. Absolute Sports, the Nazara subsidiary that runs Sportskeeda, earned ₹147.2 Cr in FY26, and its annual report links a fall in Sportskeeda's organic traffic to Google's March Core Update. India's consumer inflation of 6.09% in October 2026 bears on household budgets, which advertisers follow.</p><h3>Streaming services, broadcasters and events</h3><p>Streaming is the largest digital audience FinLit's sources measure: JioHotstar had over 450 million average monthly active users and more than 300 million paid subscribers, by Crisil Ratings. Bodhi Tree Multimedia sells to such services as a producer, and its revenue rose 66.2% to ₹39 Cr in Jul–Sep 2026. BAG Convergence sells digital publishing services to broadcasters, and its yearly revenue rose from ₹25 Cr in FY23 to ₹43 Cr in FY26. Esports and live events are the fourth market: NODWIN Gaming, Nazara's associate, earned ₹658 Cr in FY26 against ₹524 Cr in FY25 from events such as DreamHack and Comic Con India.</p><p>Capacity in this business is counted in players and viewers rather than plants. Playsimple had 4.62 million average daily active users in 2025, against 3.17 million in 2024 and 2.87 million in 2023 and with 150.18 million downloads in the year. No official body in FinLit's file publishes the size of India's digital entertainment market, so the market's size and growth are not given here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand by payer, with the latest evidence</caption><thead><tr><th>Payer</th><th>Who in this group</th><th>Latest evidence</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Players (in-game purchases, subscriptions)</td><td>Nazara Technologies, 7seas Entertainment; Kiddopia, Fusebox (unlisted)</td><td>Nazara gaming revenue ₹656 Cr; Kiddopia ARPU US$ 7.49</td><td>Jul–Sep 2026; FY26</td><td>Nazara results; annual report</td></tr><tr><td>Advertisers</td><td>Nazara Technologies; Playsimple, Sportskeeda (unlisted)</td><td>Playsimple in-app ads 84.83% of revenue</td><td>Calendar 2025</td><td>Draft prospectus</td></tr><tr><td>Players in North America</td><td>Playsimple (unlisted)</td><td>More than 75% of revenue</td><td>Calendar 2025</td><td>Draft prospectus</td></tr><tr><td>Streaming subscribers</td><td>JioHotstar inside JioStar (unlisted)</td><td>More than 300 million paid subscribers</td><td>Rationale of 24 Apr 2026</td><td>Crisil Ratings</td></tr><tr><td>Streaming services and producers' clients</td><td>Bodhi Tree Multimedia</td><td>Revenue ₹39 Cr (+66.2%)</td><td>Jul–Sep 2026</td><td>FinLit results data</td></tr><tr><td>Broadcasters buying digital services</td><td>BAG Convergence</td><td>Revenue ₹43 Cr</td><td>FY26</td><td>FinLit results data</td></tr><tr><td>Sponsors and ticket buyers (esports)</td><td>NODWIN Gaming (unlisted, Nazara associate)</td><td>Revenue ₹658 Cr</td><td>FY26</td><td>Nazara annual report</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 479
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Nazara Technologies turned ₹803 Cr of Jul–Sep 2026 revenue into ₹113 Cr of operating profit, a 14.1% margin, and ₹36 Cr of net profit attributable to shareholders; Bodhi Tree Multimedia kept 16.9% of ₹39 Cr.",
+   "body_html": "<p>A digital entertainment company earns from the attention it holds. A game is usually free to download; it earns when players buy something inside it (in-app purchases), when they watch ads inside it, or when they subscribe. A streaming service earns from subscriptions and ads. A producer earns a fee for each show it makes for a platform, and a digital services firm earns fees from the broadcasters it serves. Nazara's annual report lists the ways its businesses earn: in-app purchases, in-app advertising, subscriptions, premium PC and console sales, sponsorships, entry tickets and branded content.</p><p>The main cost is winning and keeping players. Playsimple spent ₹14,399.40 million on user acquisition in 2025, 63.72% of its revenue, against 47.91% in 2024 and 57.43% in 2023; it still made a restated profit of ₹3,590.33 million. Content and staff are the other large costs. Because marketing can be turned up or down, a games company's margin swings with how hard it is buying players in a quarter, and the same company can show a thin margin one quarter and a wide one the next.</p><h3>A worked example: Nazara Technologies, Jul–Sep 2026</h3><p>Nazara's revenue from operations was ₹803 Cr in Jul–Sep 2026, up 52.6% on a year earlier and 87.3% on Apr–Jun 2026. After operating costs, operating profit (EBITDA in FinLit's results data: revenue less operating costs, before interest, depreciation, other income and tax) was ₹113 Cr, a margin of 14.1% against 11.4% a year earlier. Other income added ₹14 Cr. After depreciation, interest, tax and minority interests, net profit attributable to shareholders was ₹36 Cr, against a loss of ₹29 Cr in Jul–Sep 2025 and a loss of ₹80 Cr in Apr–Jun 2026 in FinLit's data. The company's own release, on its own basis, gave EBITDA of ₹120 Cr, up 93%, a margin of 14.9%, and a loss of ₹82.5 Cr for Apr–Jun; the two bases differ and this report uses FinLit's results data for every sum.</p><p>The year-ago quarter shows why the line below operating profit matters. In Jul–Sep 2025 Nazara booked ₹1,104 Cr of other income, more than its ₹526 Cr of revenue, so its total income was ₹1,631 Cr, and it still reported a net loss of ₹29 Cr attributable to shareholders. FinLit's data do not say what that item was. Its total income in Jul–Sep 2026, ₹817 Cr, was 49.9% lower than a year earlier even though revenue rose 52.6%.</p><h3>A small producer: Bodhi Tree Multimedia</h3><p>Bodhi Tree Multimedia earned ₹39 Cr of revenue in Jul–Sep 2026, up 66.2% on a year earlier, and kept ₹6.6 Cr as operating profit, a margin of 16.9%, and ₹2.8 Cr as net profit attributable to shareholders, up 8.0%. Its margin has moved between 8.6% and 16.9% over five quarters, the pattern of a producer paid show by show.</p><h3>Unit economics where they are published</h3><p>Revenue per player is published by two of the unlisted companies. Playsimple's average revenue per daily active user (ARPDAU) was ₹13.35 in 2025, against ₹15.88 in 2024 and ₹17.51 in 2023 while its average daily users rose from 2.87 million to 4.62 million: more players, each earning less. Kiddopia's average revenue per user reached US$ 7.49 by the end of FY26, by Nazara's annual report. The listed companies do not publish such figures in FinLit's data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to net profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Nazara Technologies</th><th class=\"kd-r\">Bodhi Tree Multimedia</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">803</td><td class=\"kd-r\">39</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">113</td><td class=\"kd-r\">6.6</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">14.1%</td><td class=\"kd-r\">16.9%</td></tr><tr><td>Other income</td><td class=\"kd-r\">14</td><td class=\"kd-r\">0.3</td></tr><tr><td>Total income</td><td class=\"kd-r\">817</td><td class=\"kd-r\">39</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">36</td><td class=\"kd-r\">2.8</td></tr><tr><td>Revenue growth on a year earlier</td><td class=\"kd-r\">+52.6%</td><td class=\"kd-r\">+66.2%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 548
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 2 companies with five quarters of results earned ₹842 Cr of revenue in Jul–Sep 2026, up 53.1%, and ₹39 Cr of net profit attributable to shareholders, against a loss of ₹27 Cr a year earlier.",
+   "body_html": "<p>FinLit sums the results of the companies that have all five quarters from Jul–Sep 2025 to Jul–Sep 2026 in its stored data, the same companies in every quarter. In this sub-industry there are 2 such companies, Nazara Technologies and Bodhi Tree Multimedia, in FinLit's data of 21 Dec 2026. 7seas Entertainment and BAG Convergence have no quarterly results in FinLit's stored data of that date, so they are outside the sums; BAG Convergence has yearly figures, which the profit section uses.</p><p>Their revenue was ₹842 Cr in Jul–Sep 2026, 53.1% more than in Jul–Sep 2025 and 83.5% more than in Apr–Jun 2026. Net profit attributable to shareholders was ₹39 Cr, against a loss of ₹27 Cr a year earlier and a loss of ₹79 Cr in the quarter before, so no growth rate can be given. The combined operating margin was 14.2%, against 11.6% a year earlier and 5.9% in Apr–Jun 2026. Nazara is most of every figure: its revenue was ₹803 Cr of the ₹842 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 2 companies with five quarters of results, combined (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit attributable to shareholders</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">550</td><td class=\"kd-r\">−27</td><td class=\"kd-r\">11.6%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">445</td><td class=\"kd-r\">11</td><td class=\"kd-r\">16.1%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">433</td><td class=\"kd-r\">49</td><td class=\"kd-r\">18.2%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">459</td><td class=\"kd-r\">−79</td><td class=\"kd-r\">5.9%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">842</td><td class=\"kd-r\">39</td><td class=\"kd-r\">14.2%</td></tr></tbody></table></div><h3>Who grew and who fell</h3><p>Net profit grew at 1 of the 2, Bodhi Tree Multimedia, by 8.0% to ₹2.8 Cr; none fell and none made a loss in Jul–Sep 2026. The other, Nazara Technologies, moved from a loss of ₹29 Cr to a profit of ₹36 Cr, which is neither growth nor a fall on FinLit's count. Both grew revenue strongly: Bodhi Tree by 66.2% and Nazara by 52.6%. Nazara's operating profit rose 88.8% on a year earlier and 357.6% on the quarter before, by FinLit's report of 11 Dec 2026.</p><p>The spread comes from different sources. Nazara's growth came partly from game studios it bought and began consolidating this year, its results of 26 Oct 2026 said, and its gaming revenue more than doubled to ₹656 Cr. Bodhi Tree's revenue moves with the shows it delivers in a quarter: ₹23 Cr in Jul–Sep 2025, ₹39 Cr in Oct–Dec 2025, ₹35 Cr, ₹30 Cr and ₹39 Cr in the three quarters after.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 by company (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th><th>Net profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a></td><td class=\"kd-r\">803</td><td class=\"kd-r\"><span class=\"kd-up\">+52.6%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+87.3%</span></td><td class=\"kd-r\">14.1%</td><td class=\"kd-r\">36</td><td>From a loss of ₹29 Cr</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BTML\">Bodhi Tree Multimedia</a></td><td class=\"kd-r\">39</td><td class=\"kd-r\"><span class=\"kd-up\">+66.2%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+29.2%</span></td><td class=\"kd-r\">16.9%</td><td class=\"kd-r\">2.8</td><td><span class=\"kd-up\">+8.0%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540874\">7seas Entertainment</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>No quarterly results in FinLit's data</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BAGDIGITAL\">BAG Convergence</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>No quarterly results in FinLit's data</td></tr></tbody></table></div><h3>What the companies said</h3><p>Nazara Technologies said in its results of 26 Oct 2026 that revenue rose 52.6% to a record ₹803 Cr and that gaming revenue was ₹656 Cr, about 82% of the total; it gave no numeric guidance and said new game launches are planned during FY27. Its half-year revenue for Apr–Sep 2026 rose 20% to ₹1,232 Cr and its half-year EBITDA 52% to ₹166 Cr, on its own basis. Its annual report for FY26 described the year as one of scale and integration, with acquired studios run through shared centres for user acquisition, data and product.</p><p>Seasonality cannot be read from one year of quarters, and this report does not claim a pattern. In the five quarters to Jul–Sep 2026, Nazara's lowest operating margin of the five quarters, 5.8%, came in Apr–Jun 2026, and its largest revenue in Jul–Sep 2026, ₹803 Cr; NODWIN Gaming's event business, now an associate, follows the events calendar.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 486
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Nazara Technologies is worth ₹<span class=\"lv\" data-lv=\"c:NAZARA:market_cap:0g\">15,107</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> and sold ₹1,829 Cr in FY26; the unlisted Playsimple Games reported ₹22,598.19 million of revenue in calendar 2025 and Fusebox Games, inside Nazara, ₹317.7 Cr in FY26.",
+   "body_html": "<p>The table sets all four listed companies side by side with FinLit's trailing-year ratios (prices of 21 Dec 2026). The largest company earns the least on its capital. Nazara Technologies earns a return on equity (ROE, net profit over shareholders' equity) of 1.9% and a return on capital employed (ROCE, operating profit before interest and tax over all the capital in the business) of 3.2%. BAG Convergence, the smallest but one, earns an ROE of 25.8% and an ROCE of 31.3%, and Bodhi Tree Multimedia an ROCE of 19.1%. 7seas Entertainment earns an ROE of 7.9% and an ROCE of 8.3%.</p><p>Sales growth over five years is high everywhere, from bases of very different sizes. FinLit's five-year sales growth is 32.1% a year for Nazara, 39.4% for Bodhi Tree Multimedia, 20.1% for BAG Convergence and 298.6% for 7seas Entertainment, whose figure is a growth rate on a very small starting base. Nazara's yearly revenue rose from ₹1,091 Cr in FY23 to ₹1,829 Cr in FY26, Bodhi Tree's from ₹43 Cr to ₹116 Cr and BAG Convergence's from ₹25 Cr to ₹43 Cr. Bodhi Tree Multimedia's revenue close to tripled over those years, so among the three with yearly results the smallest grew its revenue fastest, while Nazara's revenue, ₹1,829 Cr in FY26, stayed many times the other two together.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The four listed companies with ratios, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a></td><td class=\"kd-r\">15,107</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NAZARA:pe_ttm:1g\">1,148.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NAZARA:pb:2\">3.56</span>×</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">3.2%</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">32.1%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:NAZARA:return_1y:1s\">+58.7</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540874\">7seas Entertainment</a></td><td class=\"kd-r\">296</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540874:pb:2\">9.51</span>×</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\">8.3%</td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">298.6%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:540874:return_1y:1s\">+45.1</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BAGDIGITAL\">BAG Convergence</a></td><td class=\"kd-r\">236</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BAGDIGITAL:pb:2\">5.31</span>×</td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\">31.3%</td><td class=\"kd-r\">33.6%</td><td class=\"kd-r\">20.1%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BAGDIGITAL:return_1y:1s\">−9.2</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BTML\">Bodhi Tree Multimedia</a></td><td class=\"kd-r\">110</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BTML:pe_ttm:1\">16.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BTML:pb:2\">1.29</span>×</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\">19.1%</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">39.4%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BTML:return_1y:1s\">−25.4</span>%</span></td></tr></tbody></table></div><p>A dash means FinLit has no figure: 7seas Entertainment and BAG Convergence have no four quarters of results in FinLit's stored data, so they have no P/E on the report's basis. The operating margin in the table is FinLit's trailing-year figure, which differs from the quarter's: Nazara's trailing margin of 6.5% sits beside 14.1% in Jul–Sep 2026, because the trailing year holds the thin Apr–Jun 2026 quarter, and BAG Convergence's trailing 33.6% sits beside 42.3% in its FY26 accounts in FinLit's results data; the report sets the figures side by side and does not reconcile them.</p><h3>The unlisted players beside them</h3><p>The unlisted players are larger than three of the four listed companies, and some are larger than the group's leader. Playsimple Games, a mobile games company 97.53% held by MTGx Gaming Holding AB and the rest by Modern Times Group MTG AB, a company listed in Sweden, reported revenue of ₹22,598.19 million in calendar 2025, against ₹18,768.63 million in 2024, and a restated profit of ₹3,590.33 million, against ₹5,211.92 million, by the draft red herring prospectus it filed with SEBI in Apr 2026; its promoter proposes to sell shares worth up to ₹31,500.00 million in the offer. Its year ends in December, so its figures are not on the same period as the listed companies' March years.</p><p>JioStar India, whose JioHotstar service had over 450 million average monthly active users and more than 300 million paid subscribers, reported operating revenue of ₹22,676 Cr for Apr–Dec 2025 for the whole company, television included, by Crisil Ratings; FinLit classifies it in TV Broadcasting &amp; Software Production, so it is named here for its digital figures and its revenue is not split. Nazara's own studios are the next tier: Fusebox Games earned ₹317.7 Cr in FY26, Curve Games ₹260.7 Cr, Kiddopia ₹189.6 Cr, Absolute Sports (Sportskeeda) ₹147.2 Cr and Animal Jam ₹107.9 Cr, by Nazara's annual report; their results are inside Nazara's ₹1,829 Cr, so they are named and kept out of every sum. NODWIN Gaming, 47.66% held by Nazara and an associate since 14 Aug 2025, earned ₹658 Cr. None of the unlisted companies has a share price, so none has a market value, P/E or return, and none is in any listed-only sum, share or median.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The major unlisted players, with their reported figures</caption><thead><tr><th>Company</th><th>Business</th><th>Revenue</th><th>Profit</th><th>Size measure</th><th>Source</th></tr></thead><tbody><tr><td>Playsimple Games (IPO candidate)</td><td>Casual mobile games</td><td>₹22,598.19 million (2025); ₹18,768.63 million (2024)</td><td>₹3,590.33 million (2025)</td><td>4.62 million average daily users (2025)</td><td><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf\">Playsimple Games, draft red herring prospectus, Apr 2026</a></td></tr><tr><td>JioStar India (TV Broadcasting; JioHotstar)</td><td>Broadcasting and streaming</td><td>₹22,676 Cr (Apr–Dec 2025, whole company)</td><td>–</td><td>Over 450 million monthly users; more than 300 million paid</td><td><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html\">Crisil Ratings, JioStar India, 24 Apr 2026</a></td></tr><tr><td>NODWIN Gaming (Nazara associate, 47.66%)</td><td>Esports and youth events</td><td>₹658 Cr (FY26); ₹524 Cr (FY25)</td><td>EBITDA ₹21 Cr (FY26)</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a></td></tr><tr><td>Fusebox Games (inside Nazara)</td><td>Narrative games</td><td>₹317.7 Cr (FY26)</td><td>EBITDA ₹68.4 Cr; profit after tax ₹6,288 lakh (FY26)</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a></td></tr><tr><td>Curve Games (inside Nazara)</td><td>PC and console publishing</td><td>₹260.7 Cr (FY26)</td><td>EBITDA ₹101.3 Cr (FY26)</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a></td></tr><tr><td>Kiddopia (inside Nazara)</td><td>Children's learning app</td><td>₹189.6 Cr (FY26)</td><td>EBITDA ₹22.5 Cr; profit after tax ₹1,348 lakh (FY26)</td><td>ARPU US$ 7.49</td><td><a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a></td></tr><tr><td>Absolute Sports, Sportskeeda (inside Nazara)</td><td>Sports content</td><td>₹147.2 Cr (FY26)</td><td>EBITDA ₹17.8 Cr (FY26)</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a></td></tr><tr><td>Animal Jam, WildWorks (inside Nazara)</td><td>Children's game</td><td>₹107.9 Cr (FY26)</td><td>EBITDA ₹27 Cr; profit after tax ₹1,961 lakh (FY26)</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a></td></tr><tr><td>Bluetile and BestPlay (being bought by Nazara)</td><td>Casual games</td><td>₹1,405 Cr (2025)</td><td>EBITDA ₹254 Cr (2025)</td><td>–</td><td><a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 595
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Nazara Technologies' operating margin fell from 13.8% in FY22 to 7.5% in FY25 and recovered to 13.6% in FY26; in the five quarters to Jul–Sep 2026 it ran from 5.8% to 18.6%.",
+   "body_html": "<p>Margins in this group are set by how much each company spends to win players and to make content, and they move quarter by quarter. Over the five quarters to Jul–Sep 2026, Nazara's operating margin was 11.4%, 16.7%, 18.6%, 5.8% and 14.1%: the widest in Jan–Mar 2026 and the narrowest in Apr–Jun 2026, when it lost ₹80 Cr. Bodhi Tree Multimedia's was 16.7%, 10.5%, 13.9%, 8.6% and 16.9%. Neither company has a margin that held steady through the five quarters.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters of operating margin and net profit attributable to shareholders</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Nazara op. margin</th><th class=\"kd-r\">Nazara net profit ₹ Cr</th><th class=\"kd-r\">Bodhi Tree op. margin</th><th class=\"kd-r\">Bodhi Tree net profit ₹ Cr</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">11.4%</td><td class=\"kd-r\">−29</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">2.6</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">10</td><td class=\"kd-r\">10.5%</td><td class=\"kd-r\">1.4</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">18.6%</td><td class=\"kd-r\">47</td><td class=\"kd-r\">13.9%</td><td class=\"kd-r\">1.9</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\">−80</td><td class=\"kd-r\">8.6%</td><td class=\"kd-r\">0.6</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">14.1%</td><td class=\"kd-r\">36</td><td class=\"kd-r\">16.9%</td><td class=\"kd-r\">2.8</td></tr></tbody></table></div><h3>Five years: a dip and a recovery</h3><p>The yearly figures show a cycle in Nazara's margin as it grew. Its operating margin was 13.8% in FY22, 9.3% in FY23, 8.8% in FY24 and 7.5% in FY25, then 13.6% in FY26, from 13.8% in FY22 to 7.5% in FY25 while revenue nearly trebled from ₹622 Cr to ₹1,624 Cr. Its operating profit doubled in FY26, from ₹122 Cr to ₹249 Cr. Its net profit attributable to shareholders rose every year, from ₹28 Cr in FY22 to ₹81 Cr in FY26, a net margin far below its operating margin because of depreciation, interest, tax and minority interests. Bodhi Tree Multimedia's margin was 12.0% in FY23, 9.0% in FY24, 10.1% in FY25 and 12.2% in FY26, and BAG Convergence's FY26 operating profit was ₹18 Cr on ₹43 Cr of revenue, a margin of 42.3%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five years of revenue and operating margin</caption><thead><tr><th>Year</th><th class=\"kd-r\">Nazara revenue ₹ Cr</th><th class=\"kd-r\">Nazara op. margin</th><th class=\"kd-r\">Bodhi Tree revenue ₹ Cr</th><th class=\"kd-r\">Bodhi Tree op. margin</th><th class=\"kd-r\">BAG Convergence revenue ₹ Cr</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">622</td><td class=\"kd-r\">13.8%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>FY23</td><td class=\"kd-r\">1,091</td><td class=\"kd-r\">9.3%</td><td class=\"kd-r\">43</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">25</td></tr><tr><td>FY24</td><td class=\"kd-r\">1,138</td><td class=\"kd-r\">8.8%</td><td class=\"kd-r\">64</td><td class=\"kd-r\">9.0%</td><td class=\"kd-r\">30</td></tr><tr><td>FY25</td><td class=\"kd-r\">1,624</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">89</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">36</td></tr><tr><td>FY26</td><td class=\"kd-r\">1,829</td><td class=\"kd-r\">13.6%</td><td class=\"kd-r\">116</td><td class=\"kd-r\">12.2%</td><td class=\"kd-r\">43</td></tr></tbody></table></div><h3>Pricing power and the cost of players</h3><p>The main input here is not a raw material but the cost of winning a player. Playsimple's user acquisition spend was 63.72% of its revenue in 2025, up from 47.91% in 2024, and its restated profit fell from ₹5,211.92 million to ₹3,590.33 million in the same years while revenue rose. Its revenue per daily user fell from ₹17.51 in 2023 to ₹13.35 in 2025. That is the history of its pricing power in this period: it grew by adding players who earn less each, and paid more to win them. Kiddopia, a subscription app, raised its average revenue per user to US$ 7.49 by the end of FY26 while its EBITDA was ₹22.5 Cr, which Nazara's annual report says was held down by higher marketing costs.</p><h3>Entry barriers</h3><p>A game or an app can be launched by a small studio, but scale is expensive. Playsimple spent ₹14,399.40 million in one year to win players, and the paying base of the largest streaming service, more than 300 million paid subscribers at JioHotstar, came with a broadcaster's content and cricket rights behind it. Law is the other barrier: India's 2025 online gaming law bans online games played for money, which closed that format to new and old players alike. Owned content is the third: Nazara's studios own franchises such as Animal Jam, whose FY26 EBITDA was ₹27 Cr on ₹107.9 Cr of revenue, and Curve Games, ₹101.3 Cr on ₹260.7 Cr.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 467
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Nazara Technologies carries debt of 0.02 times its equity, BAG Convergence and 7seas Entertainment none, and Bodhi Tree Multimedia 0.52 times; the median across the 4 is 0.0.",
+   "body_html": "<p>The listed group runs almost entirely on its own money. The median debt to equity across the 4 companies worth ₹100 Cr or more is 0.0. Nazara Technologies carries debt of 0.02 times its equity, and BAG Convergence and 7seas Entertainment carry none. Bodhi Tree Multimedia is the exception, at 0.52 times, the only company here with debt of a size that matters to its accounts. None of the four pays a dividend: each has a dividend yield of 0.00% in FinLit's data of 21 Dec 2026.</p><p>Returns on capital are wide apart. The median ROCE is 13.7% and the median ROE 7.9% across the 4. BAG Convergence earns the most on its capital, an ROCE of 31.3% and an ROE of 25.8%, on yearly revenue of ₹43 Cr. Nazara earns an ROE of 1.9% and an ROCE of 3.2%. Its P/B of 3.56× and ROE of 1.9% sit together: investors value its equity at several times its book while the book earns little in a year.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheets and returns of the listed companies (FinLit ratios of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt/equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a></td><td class=\"kd-r\">0.02</td><td class=\"kd-r\">3.2%</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NAZARA:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540874\">7seas Entertainment</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">8.3%</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540874:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BAGDIGITAL\">BAG Convergence</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">31.3%</td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BAGDIGITAL:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BTML\">Bodhi Tree Multimedia</a></td><td class=\"kd-r\">0.52</td><td class=\"kd-r\">19.1%</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BTML:dividend_yield:2\">0.00</span>%</td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"><b>0.0</b></td><td class=\"kd-r\"><b>13.7%</b></td><td class=\"kd-r\"><b>7.9%</b></td><td class=\"kd-r\"><b><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%</b></td></tr></tbody></table></div><h3>Quality of profit</h3><p>Nazara's profit has leaned on items outside its main business. In Jul–Sep 2025 its other income was ₹1,104 Cr against revenue of ₹526 Cr, and it still reported a loss of ₹29 Cr; FinLit's data do not say what the item was. Its net profit over the last four quarters was ₹13.16 Cr, small against FY26's ₹81 Cr, because Apr–Jun 2026 lost ₹80 Cr. Its annual report names the impairment of its investment in Moonshine Technology (PokerBaazi), a 46.07% associate, after the ban on real-money games. FinLit's results data hold no cash-flow statements, so how much of the companies' profit turns into cash, and what they spend on studios and content, is not shown here.</p><h3>The unlisted balance sheets</h3><p>The unlisted figures FinLit holds are of results, not balance sheets, apart from what the annual report of Nazara shows of its subsidiaries in its Form AOC-1. Fusebox Games made a profit after tax of ₹6,288 lakh in FY26, WildWorks ₹1,961 lakh and Kiddopia ₹1,348 lakh, in the amounts in lakhs that form gives. Nazara agreed to pay about ₹918 Cr (US$ 100.3 million) for an initial 50% controlling stake in Bluetile Games and BestPlay Systems, announced on 18 Mar 2026, a commitment that its annual report describes as pending a Spanish regulatory approval.</p><h3>The industry's KPIs and where FinLit stands</h3><p>A digital entertainment company is judged by operating measures beyond its accounts: the family's KPIs are advertising revenue, subscription revenue and screens, and for games and streaming also users, revenue per user and the cost of winning them. FinLit's KPI registry, which reads such measures from filings with their documents, does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a). The table says, KPI by KPI, what this report holds from the unlisted companies' own documents and what it does not; a KPI it does not hold is never shown as zero, and no company is ranked on a measure each defines differently.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Advertising revenue</td><td>Money from advertisers in games, sites and streaming</td><td>Playsimple (unlisted): 84.83% of revenue from in-app ads in 2025 (draft prospectus); JioStar (unlisted): around 50% of total operating income (Crisil Ratings, 24 Apr 2026); for the listed companies: Not read yet: FinLit's KPI registry does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Subscription revenue</td><td>Money from paying subscribers</td><td>JioHotstar (unlisted): more than 300 million paid subscribers (Crisil Ratings); Kiddopia (inside Nazara): ARPU US$ 7.49 (FY26); for the listed companies: Not read yet: FinLit's KPI registry does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Users</td><td>Daily or monthly active users</td><td>Playsimple: 4.62 million average daily active users (2025); JioHotstar: over 450 million average monthly active users; for the listed companies: Not read yet: FinLit's KPI registry does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>User acquisition spend</td><td>Marketing to win players</td><td>Playsimple: ₹14,399.40 million, 63.72% of revenue (2025); for the listed companies: Not read yet: FinLit's KPI registry does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Screens</td><td>Cinema screens run</td><td>No company of this sub-industry runs cinema screens in FinLit's sources; Not read yet: FinLit's KPI registry does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 495
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Games sold abroad (Nazara gaming revenue ₹656 Cr in Jul–Sep 2026), bought studios, streaming (JioHotstar over 450 million monthly users) and advertising (84.83% of Playsimple's 2025 revenue) drive this sub-industry.",
+   "body_html": "<p>Four forces explain most of what moved in this group over the year to December 2026. Each is shown with the figure that is its evidence; none is a forecast.</p><h3>Games sold to the world</h3><p>The group's largest company earns most of its games revenue from players outside India, through in-game purchases and advertising. Nazara's gaming revenue was ₹656 Cr in Jul–Sep 2026, about 82% of its revenue, and more than doubled on a year earlier. Its studios sell globally: Fusebox Games' narrative games earned ₹317.7 Cr in FY26 and Curve Games' PC and console titles, such as Human: Fall Flat and Wobbly Life, ₹260.7 Cr. The unlisted Playsimple shows the same pattern from India, with more than 75% of its 2025 revenue from players in North America. A games company here is an exporter of services, so foreign players' spending and foreign ad markets matter more to it than Indian household budgets.</p><h3>Buying studios</h3><p>Acquisitions have built Nazara. Part of its Jul–Sep 2026 growth came from game studios it bought and began consolidating this year, its results of 26 Oct 2026 said, and on 18 Mar 2026 it announced what its annual report calls its largest-ever acquisition, an initial 50% controlling stake in Bluetile Games and BestPlay Systems for about ₹918 Cr; the two earned ₹1,405 Cr of revenue in 2025. It also moved the other way: NODWIN Gaming, its esports arm, became an associate from 14 Aug 2025, with Nazara holding 47.66%. Bought revenue makes growth rates hard to compare from one year to the next, so the report gives each company's figures with their period.</p><h3>Streaming and content for platforms</h3><p>Viewing is moving to streaming apps, and the scale is with an unlisted company: JioHotstar had over 450 million average monthly active users and more than 300 million paid subscribers, by Crisil Ratings on 24 Apr 2026. The listed group takes part as suppliers. Bodhi Tree Multimedia produces shows such as Class for Netflix, and its revenue rose from ₹43 Cr in FY23 to ₹116 Cr in FY26; BAG Convergence helps broadcasters publish digitally, and its revenue rose from ₹25 Cr to ₹43 Cr. Technology is changing how this work is done: Nazara's annual report describes AI-driven tools across development and operations, centres of excellence for user acquisition and data, and Animal Jam's move onto Roblox, while Bodhi Tree's website describes a new film city it is developing in Thane.</p><h3>Advertising and free play</h3><p>Free games and free content are paid for by advertisers. Playsimple earned 84.83% of its revenue from in-app ads in 2025, against 77.75% in 2023; and JioStar around 50% of its total operating income from advertising. Esports and youth events add sponsorship and tickets: NODWIN Gaming's revenue rose from ₹524 Cr in FY25 to ₹658 Cr in FY26 and its EBITDA turned to a profit of ₹21 Cr. Advertising follows audiences and budgets, so it can fall when traffic falls: Nazara's annual report links a decline in Sportskeeda's organic traffic to a Google search update, and Absolute Sports' revenue was ₹147.2 Cr in FY26.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 511
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's 2025 online gaming law bans online games played for money and is administered by the Ministry of Electronics and IT; the next Union Budget is on 1 Feb 2027.",
+   "body_html": "<p>One law has reshaped this sub-industry. The Promotion and Regulation of Online Gaming Act, 2025, which Nazara's annual report names, prohibits online games played for real money and promotes other online games and esports; the Ministry of Electronics and Information Technology (MeitY) makes the rules for online games and esports under it. Since 2025 Nazara's focus has been games played for fun, by FinLit's report of 11 Dec 2026. Its annual report says the law led it to impair its investment in Moonshine Technology (PokerBaazi), in which it holds 46.07%, and to issue a notice ending its agreement to acquire the remaining shares of I3 Interactive Inc.</p><p>Listing rules shape the unlisted players' path to the market. Playsimple Games filed its draft red herring prospectus with SEBI in Apr 2026 under the SEBI ICDR Regulations, with an offer for sale of up to ₹31,500.00 million by its promoter. Content on streaming services and television is regulated separately, and the parent Entertainment industry report covers the broadcasting rules. FinLit's file holds no GST rate for online games or digital services, so no rate is quoted.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and dates that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Promotion and Regulation of Online Gaming Act (bans real-money online games; promotes esports and other games)</td><td>2025</td><td>Game companies; Nazara's associate Moonshine Technology (PokerBaazi)</td></tr><tr><td>MeitY rules for online games and esports</td><td>Under the 2025 law</td><td>Every online game company</td></tr><tr><td>Playsimple Games' draft red herring prospectus filed with SEBI</td><td>Apr 2026</td><td>A large unlisted games company preparing to list</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>Taxes and spending</td></tr></tbody></table></div><p>The law's effect shows in the companies' choices rather than in a figure FinLit can measure across the group: the listed games companies earn from casual, mid-core and premium games, children's apps and esports, and none earns from real-money games in FinLit's sources.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 227
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">582.1</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit; Nazara Technologies trades at <span class=\"lv\" data-lv=\"c:NAZARA:pe_ttm:1g\">1,148.0</span>× and Bodhi Tree Multimedia at <span class=\"lv\" data-lv=\"c:BTML:pe_ttm:1\">16.3</span>×.",
+   "body_html": "<p>The median P/E (market value over the last four quarters' profit attributable to shareholders) is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">582.1</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit. A median of two companies is their midpoint, and these two are far apart: <a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a> trades at <span class=\"lv\" data-lv=\"c:NAZARA:pe_ttm:1g\">1,148.0</span>× its last four quarters' profit, because that profit was only ₹13.16 Cr after the Apr–Jun 2026 loss, and <a class=\"kd-lk2\" href=\"/stocks/BTML\">Bodhi Tree Multimedia</a> at <span class=\"lv\" data-lv=\"c:BTML:pe_ttm:1\">16.3</span>×. 7seas Entertainment and BAG Convergence have no P/E on this basis, because FinLit's stored data hold no four quarters of results for them.</p><p>On book value the spread is narrower. The median price to book (P/B) is <span class=\"lv\" data-lv=\"a:median_pb:1\">4.4</span>× across the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/540874\">7seas Entertainment</a> trades at <span class=\"lv\" data-lv=\"c:540874:pb:2\">9.51</span>× its book, <a class=\"kd-lk2\" href=\"/stocks/BAGDIGITAL\">BAG Convergence</a> at <span class=\"lv\" data-lv=\"c:BAGDIGITAL:pb:2\">5.31</span>×, <a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a> at <span class=\"lv\" data-lv=\"c:NAZARA:pb:2\">3.56</span>× and <a class=\"kd-lk2\" href=\"/stocks/BTML\">Bodhi Tree Multimedia</a> at <span class=\"lv\" data-lv=\"c:BTML:pb:2\">1.29</span>×. On enterprise value (market value plus net debt) over a year's operating profit, FinLit's figures of 10 Dec 2026 put Nazara at an EV/EBITDA of 42.2×. Set beside their returns, BAG Convergence's P/B comes with an ROE of 25.8%, and Nazara's with an ROE of 1.9% (prices of 21 Dec 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns, FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Nazara Technologies</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NAZARA:pe_ttm:1g\">1,148.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NAZARA:pb:2\">3.56</span>×</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:NAZARA:ret_3m:1s\">+0.1</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:NAZARA:ret_6m:1s\">+22.8</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:NAZARA:return_1y:1s\">+58.7</span>%</span></td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:NAZARA:pct_from_high:1\">15.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540874\">7seas Entertainment</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540874:pb:2\">9.51</span>×</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:540874:ret_3m:1s\">+30.9</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:540874:ret_6m:1s\">+56.4</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:540874:return_1y:1s\">+45.1</span>%</span></td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:540874:pct_from_high:1\">3.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BAGDIGITAL\">BAG Convergence</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BAGDIGITAL:pb:2\">5.31</span>×</td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:BAGDIGITAL:ret_3m:1s\">+4.6</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:BAGDIGITAL:ret_6m:1s\">+3.9</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BAGDIGITAL:return_1y:1s\">−9.2</span>%</span></td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:BAGDIGITAL:pct_from_high:1\">20.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BTML\">Bodhi Tree Multimedia</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BTML:pe_ttm:1\">16.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BTML:pb:2\">1.29</span>×</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BTML:ret_3m:1s\">−16.1</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BTML:ret_6m:1s\">−5.6</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BTML:return_1y:1s\">−25.4</span>%</span></td><td class=\"kd-r\">−<span class=\"lv\" data-lv=\"c:BTML:pct_from_high:1\">34.9</span>%</td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"><b><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">582.1</span>×</b></td><td class=\"kd-r\"><b><span class=\"lv\" data-lv=\"a:median_pb:1\">4.4</span>×</b></td><td class=\"kd-r\"><b>7.9%</b></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><b><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+17.9</span>%</b></td><td class=\"kd-r\">–</td></tr></tbody></table></div><h3>The year in share prices</h3><p>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, and the median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+17.9</span>%. The two games companies rose and the two others fell: Nazara Technologies and 7seas Entertainment rose more than 40%, while BAG Convergence and Bodhi Tree Multimedia fell (prices of 21 Dec 2026). 7seas Entertainment traded close to its 52-week high and Bodhi Tree Multimedia about a third below it. Returns are price changes without dividends, and none of the four pays one.</p><h3>Ownership and flows</h3><p>FinLit's shareholding data for the group cover Nazara Technologies. At 30 Sep 2026 its promoters held 32.00%, 3.46 points less than a year earlier; foreign institutions held 15.42%, up 3.45 points, and domestic institutions 2.75%, down 0.87 points. Foreign institutions added to their holding over the year while promoters and domestic institutions reduced theirs. FinLit's report of 11 Dec 2026 did not carry the shareholding of the three smaller companies, so their owners are not given here.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 376
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 2025 ban on real-money games, the cost of winning players (63.72% of Playsimple's 2025 revenue), platform and search changes, bought studios and Nazara's thin four-quarter profit of ₹13.16 Cr are the main risks.",
+   "body_html": "<p>Five risks run through the figures. Each is named with the companies most exposed by the data; none is a forecast.</p><h3>Rules on online games</h3><p>India's 2025 law banned online games played for money, and the rules under it are made by MeitY. A change to the rules, or to how a format is classified, would fall first on the games companies. Nazara Technologies is the most exposed listed company: its annual report links the ban to an impairment of its investment in Moonshine Technology (PokerBaazi), a 46.07% associate. 7seas Entertainment, the other listed games maker, earns from games played for fun in FinLit's sources.</p><h3>Hit-driven revenue and the cost of players</h3><p>Games and shows live or die by a few hits, and players have to be bought. Playsimple's user acquisition spend rose to 63.72% of revenue in 2025 and its profit fell from ₹5,211.92 million to ₹3,590.33 million. Nazara's operating margin fell to 5.8% in Apr–Jun 2026, when it lost ₹80 Cr, before recovering to 14.1%. Nazara is most exposed among the listed companies, with Bodhi Tree Multimedia, whose quarterly revenue moved between ₹23 Cr and ₹39 Cr.</p><h3>Platforms, stores and search</h3><p>The companies reach players through platforms they do not control: app stores, ad networks and search engines. Nazara's annual report links a decline in Sportskeeda's organic traffic to Google's March Core Update, and Absolute Sports' FY26 revenue was ₹147.2 Cr. Playsimple, which earns 84.83% of its revenue from in-app ads, names its dependence on ad networks among its risk factors. Nazara, through Sportskeeda and its ad-funded games, is the listed company most exposed.</p><h3>Bought studios and one-off items</h3><p>Growth built by acquisition can be reversed by write-downs. Nazara booked ₹1,104 Cr of other income in Jul–Sep 2025 and still reported a loss of ₹29 Cr, and its total income in Jul–Sep 2026 was 49.9% lower than a year earlier. It has committed about ₹918 Cr for half of Bluetile Games and BestPlay Systems. A weaker year at a bought studio would show in its profit; FinLit's report of 11 Dec 2026 named write-downs on acquired studios as an early warning.</p><h3>Thin profits and small companies</h3><p>Nazara's net profit over the last four quarters was ₹13.16 Cr, against FY26's ₹81 Cr, so a small change in profit moves its P/E a great deal. The three smaller companies are worth under ₹300 Cr each: Bodhi Tree Multimedia carries debt of 0.52 times its equity and its share price fell over the year, and 7seas Entertainment and BAG Convergence have no quarterly results in FinLit's stored data, so their latest quarter cannot be read here.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 435
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Oct–Dec 2026 results, due by 14 Feb 2027, and the Union Budget on 1 Feb 2027 are next; CPI and WPI, last at 6.09% and 12.29%, come monthly, and Nazara said its new games launch during FY27.",
+   "body_html": "<p>The next readings will show whether the turn of Jul–Sep 2026 holds: Nazara back in profit with a 14.1% margin, and the group's revenue up 53.1%. None of the dates below is a forecast; each is when a figure will be published.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Whether Nazara's profit (₹36 Cr in Jul–Sep 2026) and margin (14.1%) hold after the ₹80 Cr loss of Apr–Jun</td><td>By 14 Feb 2027</td></tr><tr><td>Nazara's new game launches</td><td>It said launches are planned during FY27</td><td>FY27</td></tr><tr><td>Bluetile and BestPlay acquisition</td><td>Pending a Spanish regulatory approval; about ₹918 Cr for the first 50%</td><td>When approved</td></tr><tr><td>Playsimple Games' offer</td><td>Draft prospectus filed with SEBI in Apr 2026; an updated filing would carry newer figures</td><td>SEBI filings</td></tr><tr><td>Union Budget</td><td>Taxes and spending</td><td>1 Feb 2027</td></tr><tr><td>Consumer price index (MoSPI)</td><td>Household budgets and advertising; last 6.09%</td><td>Monthly</td></tr><tr><td>Wholesale price index (Office of the Economic Adviser)</td><td>Input costs; last 12.29%</td><td>Monthly</td></tr><tr><td>Index of industrial production (MoSPI)</td><td>Activity; capital goods +22.5% in Oct 2026</td><td>Monthly</td></tr></tbody></table></div><p>Each date carries a figure this report already sets out, so a reader can set the new reading beside the old one without recalculating anything; where the new figure comes on a different basis, the report will say so when it is next rebuilt. The results show whether the combined operating margin of the 2 companies with five quarters, 14.2% in Jul–Sep 2026 against 11.6% a year earlier, holds, and whether 7seas Entertainment and BAG Convergence can be read quarter by quarter. Nazara's annual report for FY27 will carry its studios' figures again: Fusebox Games at ₹317.7 Cr and Curve Games at ₹260.7 Cr of FY26 revenue are the figures to compare. For the unlisted Playsimple, any updated offer document would show whether its user acquisition spend, 63.72% of revenue in 2025, came down.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 176
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Nazara Technologies, worth ₹<span class=\"lv\" data-lv=\"c:NAZARA:market_cap:0g\">15,107</span> Cr, leads all <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies profiled; Playsimple Games, with ₹22,598.19 million of 2025 revenue, leads ten unlisted players, most of them inside Nazara.",
+   "body_html": "<p>Every one of the four listed companies is profiled below, largest first by value (prices of 21 Dec 2026), followed by the unlisted players with published figures. Where FinLit's sources do not describe a company's business, the snapshot says so rather than guess.</p><h3>Nazara Technologies</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:NAZARA:market_cap:0g\">15,107</span> Cr, <span class=\"lv\" data-lv=\"c:NAZARA:share_of_value_pct:1\">95.9</span>% of the group's value, Nazara owns mobile and PC game studios in India and abroad, plus esports and sports media businesses. In Jul–Sep 2026 its revenue rose 52.6% to a record ₹803 Cr, with gaming ₹656 Cr, and net profit attributable to shareholders was ₹36 Cr after a loss of ₹29 Cr. Its FY26 revenue was ₹1,829 Cr. It trades at <span class=\"lv\" data-lv=\"c:NAZARA:pe_ttm:1g\">1,148.0</span>× its last four quarters' profit of ₹13.16 Cr and <span class=\"lv\" data-lv=\"c:NAZARA:pb:2\">3.56</span>× book, with an ROE of 1.9%, and its share price <span class=\"lv\" data-lv=\"w:c:NAZARA:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:NAZARA:return_1y:1\">58.7</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/NAZARA\">Open the Nazara Technologies company report</a>.</p><h3>7seas Entertainment</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:540874:market_cap:0\">296</span> Cr, <span class=\"lv\" data-lv=\"c:540874:share_of_value_pct:1\">1.9</span>% of the group's value, 7seas Entertainment describes itself on its website as a game development company in India, with a racing game it calls India's own Formula Racing Game. FinLit holds no quarterly or yearly results for it in its stored data of 21 Dec 2026. Its trailing ROE is 7.9%, ROCE 8.3% and operating margin 11.3%, with no debt; it trades at 9.51× book, the highest P/B in the group (prices of 21 Dec 2026). Its share price moved <span class=\"lv\" data-lv=\"c:540874:return_1y:1s\">+45.1</span>% over the year and <span class=\"lv\" data-lv=\"c:540874:ret_6m:1s\">+56.4</span>% over six months. <a class=\"kd-lk2\" href=\"/stocks/540874\">Open the 7seas Entertainment company report</a>.</p><h3>BAG Convergence</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:BAGDIGITAL:market_cap:0\">236</span> Cr, <span class=\"lv\" data-lv=\"c:BAGDIGITAL:share_of_value_pct:1\">1.5</span>% of the group's value, BAG Convergence was established in 2007 and says on its website that it helps broadcasters move from traditional media to digital platforms. Its yearly revenue rose from ₹25 Cr in FY23 to ₹43 Cr in FY26 and its net profit attributable to shareholders from ₹5 Cr to ₹11 Cr; its FY26 operating margin was 42.3%. It earns the group's highest returns, an ROE of 25.8% and an ROCE of 31.3%, with no debt. It trades at <span class=\"lv\" data-lv=\"c:BAGDIGITAL:pb:2\">5.31</span>× book. Its share price <span class=\"lv\" data-lv=\"w:c:BAGDIGITAL:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:BAGDIGITAL:return_1y:1\">9.2</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/BAGDIGITAL\">Open the BAG Convergence company report</a>.</p><h3>Bodhi Tree Multimedia</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:BTML:market_cap:0\">110</span> Cr, <span class=\"lv\" data-lv=\"c:BTML:share_of_value_pct:1\">0.7</span>% of the group's value, Bodhi Tree Multimedia produces series; its website names Class, an Indian adaptation of the Spanish series Elite, on Netflix, and a new film city in Thane, Dharamveer Media City. Its Jul–Sep 2026 revenue rose 66.2% to ₹39 Cr and net profit attributable to shareholders 8.0% to ₹2.8 Cr, at an operating margin of 16.9%. It trades at <span class=\"lv\" data-lv=\"c:BTML:pe_ttm:1\">16.3</span>× earnings and <span class=\"lv\" data-lv=\"c:BTML:pb:2\">1.29</span>× book, carries debt of 0.52 times equity, and its share price <span class=\"lv\" data-lv=\"w:c:BTML:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:BTML:return_1y:1\">25.4</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/BTML\">Open the Bodhi Tree Multimedia company report</a>.</p><p>The three smaller listed companies hold <span class=\"lv\" data-lv=\"c:540874:share_of_value_pct:1\">1.9</span>%, <span class=\"lv\" data-lv=\"c:BAGDIGITAL:share_of_value_pct:1\">1.5</span>% and <span class=\"lv\" data-lv=\"c:BTML:share_of_value_pct:1\">0.7</span>% of the group's value, and two of them, 7seas Entertainment and BAG Convergence, have no quarterly results in FinLit's stored data; there is no listed company beyond the four, and none worth ₹10,000 Cr or more is left without a snapshot.</p><h3>Playsimple Games (unlisted)</h3><p>Playsimple Games is a mobile games company based in India with 30 live casual games across five categories; its games are free to play and earn mainly from in-app ads, 84.83% of revenue in 2025. MTGx Gaming Holding AB holds 97.53% and Modern Times Group MTG AB, listed in Sweden, 2.47%. Its calendar 2025 revenue was ₹22,598.19 million and restated profit ₹3,590.33 million, with 4.62 million average daily users and user acquisition spend of 63.72% of revenue. Its draft prospectus proposes an offer for sale of up to ₹31,500.00 million. Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf\">Playsimple Games, draft red herring prospectus, Apr 2026</a>; <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/filings/public-issues/apr-2026/playsimple-games-limited-drhp_101159.html\">SEBI filing page</a>.</p><h3>JioStar India: JioHotstar (unlisted)</h3><p>JioStar runs television broadcasting, digital streaming through JioHotstar, film production and distribution, and sports and events, with over 120 TV channels, by Crisil Ratings; Reliance Industries owns 16.55% directly and 46.61% through Studio 18, and The Walt Disney Company 36.84%. JioHotstar had over 450 million average monthly active users and more than 300 million paid subscribers, and advertising is around 50% of JioStar's total operating income. JioStar reported operating revenue of ₹22,676 Cr for Apr–Dec 2025, television included. FinLit classifies it in TV Broadcasting &amp; Software Production, so its figures are kept out of every sum here. Source: <a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html\">Crisil Ratings, JioStar India, 24 Apr 2026</a>.</p><h3>Fusebox Games (unlisted, inside Nazara)</h3><p>Fusebox Games, wholly owned by Nazara Technologies, makes narrative games based on reality TV shows, led by Love Island, Big Brother and Bigg Boss; Big Brother launched in May 2025 and Bigg Boss was its first India-focused game, by Nazara's annual report. Its FY26 revenue was ₹317.7 Cr and its EBITDA ₹68.4 Cr, and the Form AOC-1 gives its profit after tax as ₹6,288 lakh. Its results are inside Nazara's consolidated figures, so it is named and kept out of every sum. Source: <a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>.</p><h3>Curve Games (unlisted, inside Nazara)</h3><p>Curve Games is Nazara's PC and console publishing arm, with titles such as Human: Fall Flat and Wobbly Life and a pipeline of new releases, by Nazara's annual report. In FY26 it earned revenue of ₹260.7 Cr and EBITDA of ₹101.3 Cr, the highest EBITDA among the studios the report names. Premium PC and console sales take Nazara beyond mobile games. Its results are inside Nazara's consolidated figures, so it is named and kept out of every sum. Source: <a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>.</p><h3>Kiddopia (unlisted, inside Nazara)</h3><p>Kiddopia, wholly owned by Nazara, is a subscription app of gamified early learning content for children, with characters licensed from global children's brands, by Nazara's annual report. Its FY26 revenue was ₹189.6 Cr and EBITDA ₹22.5 Cr, which the report says higher marketing costs held down, and its average revenue per user reached US$ 7.49; the Form AOC-1 gives Kiddopia Inc.'s profit after tax as ₹1,348 lakh. Its results are inside Nazara's, so it is named and kept out of every sum. Source: <a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>.</p><h3>Animal Jam, WildWorks (unlisted, inside Nazara)</h3><p>WildWorks, wholly owned by Nazara, makes Animal Jam, a game for children and part of Nazara's kids portfolio with Kiddopia; Nazara's annual report describes its expansion onto Roblox and AI-driven moderation. Animal Jam's FY26 revenue was ₹107.9 Cr and EBITDA ₹27 Cr, and the Form AOC-1 gives WildWorks Inc.'s profit after tax as ₹1,961 lakh. Its results are inside Nazara's consolidated figures, so it is named and kept out of every sum. Source: <a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>.</p><h3>Absolute Sports: Sportskeeda (unlisted, inside Nazara)</h3><p>Absolute Sports, wholly owned by Nazara, runs Sportskeeda, a sports content platform with a strong presence across the US and India, and the newer Pro Football Network and PrimeTimer. Its FY26 revenue was ₹147.2 Cr and EBITDA ₹17.8 Cr; Nazara's annual report links a decline in Sportskeeda's organic traffic to Google's March Core Update and says the business stayed profitable by cutting costs. Its results are inside Nazara's, so it is named and kept out of every sum. Source: <a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>.</p><h3>NODWIN Gaming (unlisted, Nazara associate)</h3><p>NODWIN Gaming is an esports and youth entertainment platform with properties such as DreamHack, Comic Con India and NH7 Weekender, by Nazara's annual report. Nazara holds 47.66% and has treated it as an associate since 14 Aug 2025, so its revenue is no longer added to Nazara's line by line. Its revenue rose to ₹658 Cr in FY26 from ₹524 Cr in FY25, and its EBITDA turned to a profit of ₹21 Cr. Its income comes from tickets, sponsorships, media rights and event production. Source: <a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>.</p><h3>Bluetile Games and BestPlay Systems (unlisted, being bought by Nazara)</h3><p>Bluetile runs casual puzzle and word games and BestPlay a rewarded-engagement platform for them, by Nazara's annual report. On 18 Mar 2026 Nazara announced an initial 50% controlling stake in the two for US$ 100.3 million, about ₹918 Cr, through Nazara UK, pending a Spanish regulatory approval, with payments that can take it to full ownership. The combined entities earned ₹1,405 Cr of revenue and ₹254 Cr of EBITDA in 2025. They are not yet part of Nazara's results and are in no sum here. Source: <a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>.</p><h3>Moonshine Technology: PokerBaazi (unlisted, Nazara associate)</h3><p>Moonshine Technology is the company behind PokerBaazi, in which Nazara holds 46.07% as an associate, by the Form AOC-1 in Nazara's annual report. Nazara's annual report links the 2025 ban on real-money gaming to an impairment of its investment in Moonshine, and in May 2025 Nazara sold its subsidiary Openplay Technologies to Moonshine. FinLit's sources give no revenue or profit for Moonshine that this report can quote on a clear basis, so only the holding is given. Source: <a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1474
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Nazara Technologies holds 95.9% of the group's value and grew Jul–Sep 2026 revenue 52.6% to ₹803 Cr; eight common questions answered with figures.",
+   "body_html": "<details><summary>How did digital entertainment companies do in Jul–Sep 2026?</summary><p>The 2 listed companies with five quarters of results earned ₹842 Cr of revenue, 53.1% more than a year earlier, and ₹39 Cr of net profit attributable to shareholders, against a loss of ₹27 Cr. Nazara Technologies' revenue rose 52.6% to ₹803 Cr and Bodhi Tree Multimedia's 66.2% to ₹39 Cr.</p></details><details><summary>Why is Nazara's P/E so high?</summary><p>Its profit over the last four quarters was only ₹13.16 Cr, because it lost ₹80 Cr in Apr–Jun 2026, so its market value is <span class=\"lv\" data-lv=\"c:NAZARA:pe_ttm:1g\">1,148.0</span>× that profit. Its FY26 net profit attributable to shareholders was ₹81 Cr in FinLit's data.</p></details><details><summary>Does Nazara run real-money games?</summary><p>No. India's 2025 online gaming law bans online games played for money, and Nazara focuses on games played for fun. Its annual report links the ban to an impairment of its 46.07% stake in Moonshine Technology (PokerBaazi).</p></details><details><summary>Where does Nazara's money come from?</summary><p>Gaming was ₹656 Cr of its ₹803 Cr of revenue in Jul–Sep 2026, about 82%, mostly from players outside India through in-game purchases and ads. Its studios include Fusebox Games (₹317.7 Cr of FY26 revenue), Curve Games (₹260.7 Cr) and Kiddopia (₹189.6 Cr).</p></details><details><summary>Which big digital entertainment companies are not listed?</summary><p>Playsimple Games, a mobile games company that filed a draft prospectus with SEBI in Apr 2026, reported ₹22,598.19 million of revenue for 2025. JioHotstar, inside the unlisted JioStar India, has over 450 million monthly active users and more than 300 million paid subscribers.</p></details><details><summary>How do free games make money?</summary><p>Mostly from ads and in-app purchases. Playsimple earned 84.83% of its 2025 revenue from in-app ads and spent 63.72% of its revenue on winning players; its revenue per daily user was ₹13.35.</p></details><details><summary>Do these companies carry debt?</summary><p>Little. The median debt to equity across the 4 is 0.0; Nazara carries 0.02 times its equity and Bodhi Tree Multimedia 0.52 times. None pays a dividend.</p></details><details><summary>How did the shares do over the year?</summary><p>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, with a median move of <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+17.9</span>%. The two games companies, Nazara and 7seas Entertainment, rose and the other two fell (prices of 21 Dec 2026).</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 370
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms used in this report, from daily active users, ARPDAU and user acquisition spend to esports, real-money games, EBITDA and P/E.",
+   "body_html": "<dl><dt>Daily active users (DAU)</dt><dd>The number of people who play a game or use an app on a day, averaged over a period.</dd><dt>Monthly active users (MAU)</dt><dd>The number of people who use a service at least once in a month, averaged over a period.</dd><dt>Average revenue per daily active user (ARPDAU)</dt><dd>Revenue divided by the average number of daily active users and the days in the period.</dd><dt>Average revenue per user (ARPU)</dt><dd>Revenue divided by the average number of users or subscribers.</dd><dt>User acquisition (UA) spend</dt><dd>Marketing spent to win new players, usually ads in other apps and on platforms.</dd><dt>In-app purchase</dt><dd>A payment a player makes inside a free game for items, levels or a subscription.</dd><dt>In-app advertising</dt><dd>Ads shown to players inside a free game, paid for by advertisers through ad networks.</dd><dt>Esports</dt><dd>Organised competitive video gaming, earning from tickets, sponsors and media rights.</dd><dt>Real-money game</dt><dd>An online game played for money stakes; banned in India by the 2025 online gaming law.</dd><dt>Associate company</dt><dd>A company in which another holds a significant share but not control; only its share of profit is counted.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 217
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit data for the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed Digital Entertainment companies to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, results to Jul–Sep 2026; unlisted figures from Nazara's Annual Report 2025-26, Playsimple Games' draft prospectus filed with SEBI and one Crisil Ratings rationale.",
+   "body_html": "<h3>Coverage and bases</h3><p><b>What the figures cover.</b> This report covers the 4 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the Digital Entertainment basic industry of the Entertainment industry, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, 4 in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; each median is over those with the figure (P/E: the 2 with a profit over the last four quarters in FinLit's results data; one-year return: the 4 with a price record). Ratios such as ROE, ROCE, trailing operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing-year figures. Nazara's EV/EBITDA is FinLit's figure of 10 Dec 2026 as carried in FinLit's report of 11 Dec 2026. No company here sits inside another's results on FinLit's overlap list, none is listed twice and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is operating profit as a share of revenue. No company here is a bank. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes Nazara's own EBITDA (₹120 Cr, margin 14.9%), its own Apr–Jun loss (₹82.5 Cr) and its half-year figures with its results date, beside FinLit's results data.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; FinLit's report of 11 Dec 2026 gave Nazara a P/E of its date that this report does not use.</p><h3>Results and FinLit's earlier report</h3><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the quarter's sums add the own lines of the 2 companies with all five quarters in FinLit's data of 21 Dec 2026 (Nazara Technologies and Bodhi Tree Multimedia). 7seas Entertainment has no quarterly or yearly results in FinLit's stored data of that date, and BAG Convergence has yearly figures (FY23 to FY26) but no quarters, so both are outside the sums. Yearly figures are FY22 to FY26 for Nazara and FY23 to FY26 for the others. A quarter label names the quarter's last month: Sep 2026 is Jul–Sep 2026; growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</p><p><b>FinLit's report of 11 Dec 2026.</b> Nazara's statements (gaming revenue, its own EBITDA, the half-year figures, guidance), its shareholding at 30 Sep 2026, the description of its business, OnMobile Global's quarter, CPI, WPI, IIP and the dates ahead are from FinLit's analyst-written report of 11 Dec 2026, which cites Nazara Technologies' results of 26 Oct 2026, MoSPI and the Office of the Economic Adviser. That report covered only Nazara, and gave Nazara's FY26 net profit as ₹66 Cr with a net margin of 3.6%, against ₹81 Cr in the yearly results data used here; the two disagree and this report uses the results data without explaining the gap.</p><h3>Business descriptions, KPIs and unlisted players</h3><p><b>Business descriptions.</b> What 7seas Entertainment, BAG Convergence and Bodhi Tree Multimedia do is taken from their own websites, read on 21 Dec 2026, for words only; no figure is taken from those pages. Nazara's business and its studios are described from its Annual Report 2025-26.</p><p><b>KPIs.</b> FinLit's KPI registry does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a), so the KPI table in Balance sheet and quality gives each KPI the figures this report holds from the unlisted companies' own documents, each with its company, period and source, and marks the rest as not read yet; none is shown as zero.</p><p><b>Unlisted players.</b> Figures from three kinds of source, each read on 21 Dec 2026 with plain requests and each figure with its period, quote and page in FinLit's checked file: Nazara Technologies' Annual Report 2025-26 on its own investor site (Management Discussion and Analysis, and the Form AOC-1, whose amounts are in lakhs), read at 20:04 IST, for Fusebox Games, Curve Games, Kiddopia, WildWorks (Animal Jam), Absolute Sports (Sportskeeda), NODWIN Gaming, Bluetile Games and BestPlay Systems, and Moonshine Technology; Playsimple Games' draft red herring prospectus filed with SEBI in Apr 2026, read at 20:08 IST, whose year ends on 31 December; and Crisil Ratings' rationale of 24 Apr 2026 on JioStar India, read for the Entertainment industry report and reused here unchanged. They are reported figures, never estimates, on each company's own basis and period. Unlisted companies have no share price, so no market value, P/E or return is given, and they are in no listed-only sum, share or median. Fusebox Games, Curve Games, Kiddopia, WildWorks and Absolute Sports are subsidiaries whose results sit inside Nazara Technologies' consolidated results, so they are named and kept out of every sum; NODWIN Gaming and Moonshine Technology are associates; Bluetile and BestPlay are being acquired; JioStar India is classified in TV Broadcasting &amp; Software Production, and its JioHotstar figures are inside JioStar, not a separate company. Moonshine's profit line in the Form AOC-1 is not quoted, because the form does not make its basis clear. No other unlisted digital entertainment company had a source FinLit may use on 21 Dec 2026; rating agencies' pages other than the one Crisil Ratings rationale were not read for this report.</p><p>For the Entertainment industry as a whole, the four sub-industries compared and its other companies, see the <a class=\"kd-lk2\" href=\"/learn/sectors/media-entertainment-publication/entertainment\">Entertainment industry report</a>; for the sector, the <a class=\"kd-lk2\" href=\"/learn/sectors/media-entertainment-publication\">Media, Entertainment &amp; Publication sector report</a>. FinLit describes; it makes no forecast and no recommendation.</p><h4>Sources</h4><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf\">Nazara Technologies, Annual Report 2025-26</a>: published on its investor site on 3 Sep 2026 (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777447805864_1234.pdf\">Playsimple Games, draft red herring prospectus, Apr 2026</a>: filed with SEBI in Apr 2026 (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/filings/public-issues/apr-2026/playsimple-games-limited-drhp_101159.html\">SEBI, Playsimple Games Limited, DRHP filing page</a>: Apr 2026 (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html\">Crisil Ratings, JioStar India, 24 Apr 2026</a>: rating rationale of 24 Apr 2026</li><li>Nazara Technologies, results for Jul–Sep 2026: 26 Oct 2026, as recorded in FinLit's report of 11 Dec 2026</li><li>7seas Entertainment, BAG Convergence and Bodhi Tree Multimedia, their own websites: business descriptions only (page read 21 Dec 2026)</li><li>Ministry of Electronics and Information Technology: the online gaming law of 2025 and its rules, as named in FinLit's report of 11 Dec 2026 and Nazara's annual report</li><li><a class=\"kd-lk2\" href=\"https://www.mospi.gov.in\">MoSPI</a>: consumer price index and index of industrial production for October 2026, as carried in FinLit's report of 11 Dec 2026 (page read 21 Dec 2026)</li><li>Office of the Economic Adviser: wholesale price index for October 2026, as carried in FinLit's report of 11 Dec 2026</li><li>FinLit company data: market values and ratios of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No regulator or industry body in FinLit's file counts all of India's digital entertainment companies, listed and unlisted, or publishes the listed share of the market, so no listed + unlisted count or market share is given</li><li><b>Market size and growth</b>: No official body in FinLit's file publishes the size or growth of India's digital entertainment, gaming or streaming market; it waits for official market data in the fact builder</li><li><b>Exports and imports</b>: FinLit's file holds no official export or import figures for games, streaming or digital content services, nor the listed companies' overseas revenue; it waits for the commerce ministry's services trade data in the fact builder</li><li><b>Energy, labour and logistics</b>: FinLit's results data do not split these companies' costs into staff, servers, content and marketing; it waits for the expense lines from filings (the registry's task, UPGRADE-PLAN layer L1a)</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow lines or receivable days for these companies, so how much profit turned into cash cannot be shown; it waits for cash-flow data from filings</li><li><b>Capital spending</b>: FinLit's fact file holds no cash-flow lines or announced spending on studios, technology or content for the listed companies; it waits for cash-flow data from filings</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition (SAST) disclosures are not in FinLit's data yet; they come with plan A10</li><li><b>Government schemes</b>: FinLit's file holds no official page on a central government scheme for games, esports or digital content; it waits for scheme data from the ministries</li><li><b>Taxes and duties</b>: The GST rates on online games, digital services and advertising are not in FinLit's official data yet, so no rate is quoted; they wait for GST Council data in the fact builder</li><li><b>Currency and interest rates</b>: FinLit's file holds no RBI or FBIL rupee or interest-rate series, nor the companies' currency exposure from filings; it waits for that data in the fact builder</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet, so nothing from them is quoted</li><li><b>The sub-industry's own measures</b>: FinLit's KPI registry does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a), so advertising revenue, subscription revenue, users and screens are not read from the listed companies' filings</li><li><b>ESG operating measures</b>: FinLit does not yet hold BRSR operating measures (emissions, energy, water, waste, safety) with their year and company for these companies</li><li><b>Industry KPI table per company</b>: No KPI list for Entertainment is in FinLit's KPI registry yet (the registry's task, UPGRADE-PLAN layer L1a), so no listed company's five quarters of KPIs can be shown; a value not read is never shown as zero</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1725
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Its companies make and publish games, run esports and online media"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from studios to players and advertisers"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so 2, 1 and 1 add up to the 4"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are one of four sub-industries of Entertainment"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Nazara's gaming revenue was ₹656 Cr in Jul–Sep 2026, about 82% of its ₹803 Cr"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "players in North America accounted for more than 75% of its revenue in 2025"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Playsimple had 4.62 million average daily active users in 2025"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "lowest operating margin of the five quarters, 5.8%"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "from 13.8% in FY22 to 7.5% in FY25"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "user acquisition spend was 63.72% of its revenue in 2025, up from"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its revenue per daily user fell from ₹17.51 in 2023 to ₹13.35 in 2025"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Nazara's revenue from operations was ₹803 Cr in Jul–Sep 2026"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "average revenue per daily active user (ARPDAU) was ₹13.35 in 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin was 13.8% in FY22, 9.3% in FY23"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Nazara Technologies carries debt of 0.02 times its equity"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Their revenue was ₹842 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Nazara's operating margin was 11.4%, 16.7%, 18.6%, 5.8% and 14.1%"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit grew at 1 of the 2, Bodhi Tree Multimedia, by 8.0%"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Nazara Technologies said in its results of 26 Oct 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Nazara Technologies earns a return on equity (ROE, net profit over shareholders' equity) of 1.9%"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its yearly revenue rose from ₹25 Cr in FY23 to ₹43 Cr in FY26"
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "The three smaller listed companies hold"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so among the three with yearly results the smallest grew its revenue fastest"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "on 18 Mar 2026 it announced what its annual report calls its largest-ever acquisition"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "At 30 Sep 2026 its promoters held 32.00%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "reported revenue of ₹22,598.19 million in calendar 2025"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "the law led it to impair its investment in Moonshine Technology"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "with more than 75% of its 2025 revenue from players in North America"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Set beside their returns, BAG Convergence's P/B comes with an ROE of 25.8%"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "and the median one-year move was"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 15.42%, up 3.45 points"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Technology is changing how this work is done"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Nazara Technologies is the most exposed listed company"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "14.2% in Jul–Sep 2026 against 11.6% a year earlier, holds"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Playsimple spent ₹14,399.40 million in one year to win players"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Nazara Technologies alone holds"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body in FinLit's file counts all of India's digital entertainment companies, listed and unlisted, or publishes the listed share of the market, so no listed + unlisted count or market share is given"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official body in FinLit's file publishes the size or growth of India's digital entertainment, gaming or streaming market; it waits for official market data in the fact builder"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official export or import figures for games, streaming or digital content services, nor the listed companies' overseas revenue; it waits for the commerce ministry's services trade data in the fact builder"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data do not split these companies' costs into staff, servers, content and marketing; it waits for the expense lines from filings (the registry's task, UPGRADE-PLAN layer L1a)"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow lines or receivable days for these companies, so how much profit turned into cash cannot be shown; it waits for cash-flow data from filings"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow lines or announced spending on studios, technology or content for the listed companies; it waits for cash-flow data from filings"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition (SAST) disclosures are not in FinLit's data yet; they come with plan A10"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official page on a central government scheme for games, esports or digital content; it waits for scheme data from the ministries"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "The GST rates on online games, digital services and advertising are not in FinLit's official data yet, so no rate is quoted; they wait for GST Council data in the fact builder"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no RBI or FBIL rupee or interest-rate series, nor the companies' currency exposure from filings; it waits for that data in the fact builder"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet, so nothing from them is quoted"
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry does not cover Digital Entertainment yet (the registry's task, UPGRADE-PLAN layer L1a), so advertising revenue, subscription revenue, users and screens are not read from the listed companies' filings"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold BRSR operating measures (emissions, energy, water, waste, safety) with their year and company for these companies"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "No KPI list for Entertainment is in FinLit's KPI registry yet (the registry's task, UPGRADE-PLAN layer L1a), so no listed company's five quarters of KPIs can be shown; a value not read is never shown as zero"
+  }
+ }
+}
