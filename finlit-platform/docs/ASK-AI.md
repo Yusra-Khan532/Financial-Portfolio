@@ -510,6 +510,10 @@ does not know is said to be a saved code FinLit could not match. What the member
   was answered for TMCV alone, without saying so). `companies.ALIASES` maps "tata motors" to both TMPV and TMCV, and `companies.demerger_note`
   adds to the question's note: cover both, each in its own part, or say which one; name the company beside every figure. A question that names
   one of them ("commercial vehicles", "passenger vehicles", JLR) reads that one with no note. Tests: `backend/tests/test_ask_demerged_867.py`.
+- The watchlist PAGE (the owner's signed-in check, 22 Dec 2026: "Reliable Ventures India Ltd (532124)" beside the name): the "Not in Discover
+  yet" note under What changed (`frontend/src/lib/whatChanged.ts footnote`) and a filing's summary (`newsSentiments/summary.ts`) printed the
+  symbol in brackets after the name, so a BSE-only company showed its bare code. They now print "BSE 532124" (`companyLabel.codeText`, the rule
+  every other list follows); an NSE symbol is unchanged. Tests: `frontend/src/lib/whatChanged867.test.ts`.
 
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
