@@ -168,13 +168,27 @@ def family_of(industry: Optional[str]) -> Optional[str]:
     return _FAMILY_OF.get(industry or "")
 
 
-def applicable(level: str, industry: Optional[str]) -> Dict[str, Dict[str, Any]]:
+def _new_for(level: str, industry: Optional[str]) -> Dict[str, Tuple[str, str, str, str, str]]:
+    """The standard-2 aspects (task #871, aspect_meta.NEW_ASPECTS) that apply at this level and to this industry's family."""
+    from .aspect_meta import NEW_ASPECTS, scope
+    fam = family_of(industry) if level in ("industry", "sub") else None
+    out = {}
+    for aid, spec in NEW_ASPECTS.items():
+        levels, families = scope(aid)
+        if level in levels and (families is None or fam in families):
+            out[aid] = spec
+    return out
+
+
+def applicable(level: str, industry: Optional[str], standard: int = 1) -> Dict[str, Dict[str, Any]]:
     """Every aspect a document of this level (and, for an industry or sub-industry, this industry) must account for, with its definition; the
-    family's not-applicable aspects are left out (they appear in `not_applicable`)."""
+    family's not-applicable aspects are left out (they appear in `not_applicable`). Standard 2 (task #871) adds the aspects of the 20 Dec member
+    run that apply here."""
     fam = FAMILIES.get(family_of(industry) or "") if level in ("industry", "sub") else None
     na = (fam or {}).get("na") or {}
     out = {}
-    for aid, (grp, title, what, source, section) in list(ASPECTS.items()) + list((LEVEL_ASPECTS.get(level) or {}).items()):
+    extra = list(_new_for(level, industry).items()) if standard >= 2 else []
+    for aid, (grp, title, what, source, section) in list(ASPECTS.items()) + list((LEVEL_ASPECTS.get(level) or {}).items()) + extra:
         if aid in na:
             continue
         out[aid] = {"group": grp, "title": title, "what": what, "source": source, "section": section}
@@ -197,11 +211,13 @@ def check(doc: Dict[str, Any], level: str, industry: Optional[str]) -> Tuple[Lis
     """The audit's aspect check and the document's coverage. Errors: an applicable aspect not accounted for; a covered aspect whose section is
     missing or does not hold its evidence phrase, or whose evidence sentence has no figure; a no-data or not-applicable aspect without a reason
     (at least 20 characters); an unknown aspect id or status."""
-    want = applicable(level, industry)
+    standard = int(doc.get("standard") or 1)
+    want = applicable(level, industry, standard)
     got = doc.get("aspects") or {}
     secs = {s["key"]: _text((s.get("lead") or "") + " " + (s.get("body_html") or "")) for s in doc.get("sections") or []}
     errors: List[str] = []
-    known = set(ASPECTS) | {a for lv in LEVEL_ASPECTS.values() for a in lv}
+    from .aspect_meta import NEW_ASPECTS
+    known = set(ASPECTS) | {a for lv in LEVEL_ASPECTS.values() for a in lv} | set(NEW_ASPECTS)
     for aid in got:
         if aid not in known:
             errors.append(f"aspects: unknown aspect {aid!r}")
@@ -233,7 +249,8 @@ def check(doc: Dict[str, Any], level: str, industry: Optional[str]) -> Tuple[Lis
     # the coordinator's addition (18 Dec, plan B7: never a dead end): every aspect left out says why IN THE REPORT, in the method section,
     # so the page and FinLit AI can give the reason instead of going quiet: its title and its reason, word for word
     meth = secs.get("meth", "")
-    titles = {**{k: v[1] for k, v in ASPECTS.items()}, **{k: v[1] for k, v in (LEVEL_ASPECTS.get(level) or {}).items()}}   # this level's titles
+    titles = {**{k: v[1] for k, v in ASPECTS.items()}, **{k: v[1] for k, v in (LEVEL_ASPECTS.get(level) or {}).items()},
+              **{k: v[1] for k, v in NEW_ASPECTS.items()}}   # this level's titles
     owed = {aid: (a.get("reason") or "").strip() for aid, a in got.items()
             if isinstance(a, dict) and a.get("status") in ("no_data", "not_applicable") and aid in want}
     owed.update(not_applicable(level, industry))
@@ -244,6 +261,9 @@ def check(doc: Dict[str, Any], level: str, industry: Optional[str]) -> Tuple[Lis
     total = len(want)
     cov = {"applicable": total, "covered": len(covered), "accounted": total - sum(1 for e in errors if "is not accounted" in e),
            "coverage_pct": round(100 * len(covered) / total, 1) if total else None,
+           "standard": standard,
+           # what a standard-1 report still owes of standard 2 (task #871): picked up when it is next rebuilt
+           "owes_standard_2": sorted(a for a in _new_for(level, industry) if a not in got) if standard < 2 else [],
            "no_data": sorted(k for k, v in got.items() if isinstance(v, dict) and v.get("status") == "no_data" and k in want),
            "not_applicable": sorted(set(not_applicable(level, industry)) |
                                     {k for k, v in got.items() if isinstance(v, dict) and v.get("status") == "not_applicable" and k in want})}

@@ -1,0 +1,142 @@
+{
+ "doc_id": "A-I-metals-mining--diversified-metals",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "cmrg",
+   "name": "CMR Green Technologies Ltd",
+   "cin": null,
+   "basic_industry": "Diversified Metals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A privately held metal recycler that makes aluminium and zinc die-casting alloys and supplies molten aluminium to car makers, and also segregates and sells stainless steel, brass, copper and zinc scrap, from 12 plants including four in joint ventures with Toyota Tsusho Corporation and Nikkei MC Aluminium.",
+   "aliases": [
+    "CMR Green Technologies",
+    "CMR group",
+    "Century Metal Recycling"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "cmrg",
+   "measure": "revenue",
+   "label": "Revenue (group, combined)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 5869,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "Revenue Rs crore 5869 5010"
+  },
+  {
+   "company": "cmrg",
+   "measure": "revenue",
+   "label": "Revenue (group, combined)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 5010,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "Revenue Rs crore 5869 5010"
+  },
+  {
+   "company": "cmrg",
+   "measure": "net_profit",
+   "label": "Profit after tax (group, combined)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 105,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 105 357"
+  },
+  {
+   "company": "cmrg",
+   "measure": "net_profit",
+   "label": "Profit after tax (group, combined)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 357,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 105 357"
+  },
+  {
+   "company": "cmrg",
+   "measure": "revenue",
+   "label": "Revenue, about (group, as the rationale words it)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 5960,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "Revenue remained flattish at around Rs 5,960 crore in fiscal 2024, despite a 6-7% increase in volumes"
+  },
+  {
+   "company": "cmrg",
+   "measure": "capacity",
+   "label": "Alloy capacity, tonnes a year (over)",
+   "period": "as of 7 Aug 2024",
+   "period_end": "2024-08-07",
+   "value": 450000,
+   "unit": "tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "With capacity of over 450,000 tonne per annum (expected to increase to ~500,000 tonne per annum by end of fiscal 2025) spread across 12 plants"
+  },
+  {
+   "company": "cmrg",
+   "measure": "plants",
+   "label": "Manufacturing plants",
+   "period": "as of 7 Aug 2024",
+   "period_end": "2024-08-07",
+   "value": 12,
+   "unit": "plants",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "The group is operating through 12 manufacturing plants, including four plants under two JVs"
+  },
+  {
+   "company": "cmrg",
+   "measure": "aluminium_share_of_revenue",
+   "label": "Aluminium's share of revenue, upper end (%)",
+   "period": "as of 7 Aug 2024",
+   "period_end": "2024-08-07",
+   "value": 85,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "Though the share of aluminium in total revenue is close to 80-85%, product diversity is improving with steel, copper and other materials accounting fo r about 15-20% now"
+  },
+  {
+   "company": "cmrg",
+   "measure": "operating_margin",
+   "label": "Operating (EBITDA) margin, about (group, as the rationale words it)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3.5,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html",
+   "page": null,
+   "quote": "Operating (Ebitda; earnings before interest tax depreciation and amortisation) margin reduced to around 3.5% in fiscal 2024"
+  }
+ ]
+}

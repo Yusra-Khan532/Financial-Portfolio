@@ -1,0 +1,306 @@
+{
+ "doc_id": "A-B-services--commercial-services-supplies--diversified-commercial-services",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "sila",
+   "name": "Sila Solutions Pvt Ltd (Sila Group)",
+   "cin": null,
+   "basic_industry": "Diversified Commercial Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Promoters 30.0%, Norwest Venture Partners 39.7%, Permira 22.1% (fully diluted, June 2026, per ICRA)",
+   "what": "An integrated facility management group (housekeeping, hospitality, technical services, project management) that bought SMS Integrated Facility Services in Jan-Mar 2026.",
+   "aliases": [
+    "Sila Group",
+    "Sila Solutions",
+    "SMS Integrated Facility Services",
+    "FFServices"
+   ],
+   "site": null
+  },
+  {
+   "key": "firstmeridian",
+   "name": "FirstMeridian Business Services Ltd",
+   "cin": null,
+   "basic_industry": "Diversified Commercial Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A staffing group (general staffing, IT staffing and, through CPM India, sales and marketing services) that holds Innovsource Services.",
+   "aliases": [
+    "FirstMeridian",
+    "Innovsource Services",
+    "Innovsource"
+   ],
+   "site": null
+  },
+  {
+   "key": "tablespace",
+   "name": "Tablespace Technologies Ltd",
+   "cin": null,
+   "basic_industry": "Diversified Commercial Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A managed workspace operator that leases fitted-out offices to large companies in seven Indian cities.",
+   "aliases": [
+    "Table Space",
+    "Tablespace"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "sila",
+   "measure": "total_income",
+   "label": "Consolidated operating income",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1256.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146779",
+   "page": 5,
+   "quote": "Operating income 241.2 280.4 913.9 1,256.1"
+  },
+  {
+   "company": "sila",
+   "measure": "total_income",
+   "label": "Consolidated operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 913.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146779",
+   "page": 5,
+   "quote": "Operating income 241.2 280.4 913.9 1,256.1"
+  },
+  {
+   "company": "sila",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 17.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146779",
+   "page": 5,
+   "quote": "PAT 8.4 6.4 11.5 17.1"
+  },
+  {
+   "company": "sila",
+   "measure": "op_margin",
+   "label": "Consolidated operating margin (OPBDIT/OI)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4.3,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146779",
+   "page": 5,
+   "quote": "OPBDIT/OI (%) 6.1% 5.1% 3.9% 4.3%"
+  },
+  {
+   "company": "sila",
+   "measure": "employees",
+   "label": "Employees",
+   "period": "Aug 2026",
+   "period_end": "2026-08-31",
+   "value": 60000,
+   "unit": "people",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146779",
+   "page": 2,
+   "quote": "It employed nearly 60,000 employees as of August 2026"
+  },
+  {
+   "company": "firstmeridian",
+   "measure": "total_income",
+   "label": "Consolidated operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4461.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140383",
+   "page": 4,
+   "quote": "Operating income 3690.0 4461.3"
+  },
+  {
+   "company": "firstmeridian",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 48.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140383",
+   "page": 4,
+   "quote": "PAT 31.7 48.5"
+  },
+  {
+   "company": "firstmeridian",
+   "measure": "op_margin",
+   "label": "Consolidated operating margin (OPBDIT/OI)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1.7,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140383",
+   "page": 4,
+   "quote": "OPBDIT/OI 1.8% 1.7%"
+  },
+  {
+   "company": "firstmeridian",
+   "measure": "revenue_growth",
+   "label": "Consolidated revenue growth",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 20.9,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140383",
+   "page": 1,
+   "quote": "In FY2025 the Group, witnessed healthy YoY growth of 20.9%"
+  },
+  {
+   "company": "firstmeridian",
+   "measure": "associates",
+   "label": "Associate employees (staff deployed at clients)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 146710,
+   "unit": "people",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140383",
+   "page": 2,
+   "quote": "with a total associate strength of 1,46,710 as on March 31, 2025"
+  },
+  {
+   "company": "tablespace",
+   "measure": "total_income",
+   "label": "Consolidated operating income (provisional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2259.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144227",
+   "page": 4,
+   "quote": "Operating income 1360.5 2259.7"
+  },
+  {
+   "company": "tablespace",
+   "measure": "total_income",
+   "label": "Consolidated operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1360.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144227",
+   "page": 4,
+   "quote": "Operating income 1360.5 2259.7"
+  },
+  {
+   "company": "tablespace",
+   "measure": "op_margin",
+   "label": "Consolidated operating margin (OPBDIT/OI, provisional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 52.0,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144227",
+   "page": 4,
+   "quote": "OPBDIT/OI 46.2% 52.0%"
+  },
+  {
+   "company": "tablespace",
+   "measure": "area",
+   "label": "Rent-paying area",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 10.1,
+   "unit": "million sq ft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144227",
+   "page": 1,
+   "quote": "The company’s rent paying area stood at 10.1 million square feet (msf) as of March 2026"
+  },
+  {
+   "company": "sila",
+   "measure": "revenue_growth",
+   "label": "Consolidated revenue growth",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 37,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146779",
+   "page": 2,
+   "quote": "The Group’s top line witnessed healthy YoY growth of 37% in FY2026, despite only a limited contribution from SMS, which was acquired in Q4 FY2026"
+  },
+  {
+   "company": "firstmeridian",
+   "measure": "stake_acquired",
+   "label": "Stake acquired in CPM India and Sales Marketing Pvt Ltd",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 51,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140383",
+   "page": 1,
+   "quote": "During FY2025, the Group acquired 51% stake in CPM India and Sales Marketing Private Limited (CPM)"
+  },
+  {
+   "company": "firstmeridian",
+   "measure": "segment_share",
+   "label": "General staffing's share of revenue",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 91,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140383",
+   "page": 2,
+   "quote": "due to the high share of revenues from the general staffing segment (91% of revenue)"
+  },
+  {
+   "company": "tablespace",
+   "measure": "revenue",
+   "label": "Rental income",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2304,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144227",
+   "page": 2,
+   "quote": "TTL’s rental income witnessed significant growth of 55% YoY to Rs. 2,304 crore in FY2026"
+  },
+  {
+   "company": "tablespace",
+   "measure": "revenue_growth",
+   "label": "Rental income growth",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 55,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144227",
+   "page": 2,
+   "quote": "TTL’s rental income witnessed significant growth of 55% YoY to Rs. 2,304 crore in FY2026"
+  }
+ ]
+}

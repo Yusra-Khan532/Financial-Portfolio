@@ -122,15 +122,30 @@ def test_speed_first_words_and_the_whole_answer():
     assert SC.speed_row([0.8, 1.1, 1.5], [5.0])["status"] == "met"
 
 
+def _answer(figures: int, cited: int) -> str:
+    """An answer with `figures` figure points, the first `cited` of them with a source mark."""
+    return "\n".join(["TCS, from its FinLit company report:"] + [f"- Revenue grew {10 + i}% in Q2 FY27" + (" [FinLit company report, financials]" if i < cited else "")
+                                                               for i in range(figures)])
+
+
+def test_an_answer_checks_source_marks_are_counted_from_its_text_for_every_set():
+    # The bank and Iris sets keep the bank checker's measures ("cited" is one yes/no, no "citedFigures"): the count reads the answers themselves
+    assert SC.check_marks([_answer(4, 4), _answer(3, 1), None, ""]) == (7, 5)
+    iris = "Net profit, Q2 FY27:\n- Net profit Rs 12,075 crore, up 8.9% [FinLit company report, quarterly results · 15 Oct 2026]\n- Margin 24.1% [ratios]"
+    assert SC.check_marks([iris]) == (2, 2)
+    row = SC.untraced_row({}, 0, {"id": 3, "qset": "iris", "day": "2026-12-19", "figures": 2, "cited": 2})
+    assert row["numbers"]["checkUncited"] == 0
+
+
 # ------------------------------------------------------------------------------------------------------------------ the route, on the database
 async def _seed(app):
     today = SC.ist_today()
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("DELETE FROM ask_cost_log")
         run = await conn.fetchval("INSERT INTO ask_check_runs (style, qset, status, done, questions, finished_at) VALUES ('v2', 'fixed', 'done', 2, 2, now()) RETURNING id")
-        for q, fig, cited in (("q1", 4, 4), ("q2", 3, 1)):
-            await conn.execute("INSERT INTO ask_check_answers (run_id, qid, question, checks) VALUES ($1, $2, 'x', $3::jsonb)", run, q,
-                               json.dumps({"fixed": {"measures": {"figures": fig, "citedFigures": cited}}}))
+        for q, fig, cited in (("q1", 4, 4), ("q2", 3, 1)):    # counted from the answers' own text (task #762 fix, 21 Dec 2026)
+            await conn.execute("INSERT INTO ask_check_answers (run_id, qid, question, answer, checks) VALUES ($1, $2, 'x', $3, $4::jsonb)", run, q,
+                               _answer(fig, cited), json.dumps({"fixed": {"measures": {"figures": fig, "citedFigures": cited}}}))
         facts = await conn.fetchval("INSERT INTO ask_check_runs (style, qset, status, done, questions, finished_at, model) VALUES ('v2', 'facts', 'done', 2, 2, now(), 'm') RETURNING id")
         for q, verdict in (("f1", "correct"), ("f2", "wrong")):
             await conn.execute("INSERT INTO ask_check_answers (run_id, qid, question, kind, checks) VALUES ($1, $2, 'x', 'exact', $3::jsonb)", facts, q,
