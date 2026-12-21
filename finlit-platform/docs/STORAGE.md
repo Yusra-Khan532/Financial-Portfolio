@@ -78,6 +78,14 @@ Every change to what the server keeps is written here: what changed, what was re
 | `kpi_rule_values` (migration 324): KPI values read by rules from the tables an industry must file (first: the analytical ratios of each bank results filing: CRAR, CET1, % gross and net NPA, RoA), each with its document, page, line, column date and basis | new table; about 15 rows (a few hundred bytes each) per bank results filing, at most the kept results filings of the 41 listed banks (8 quarters each): under 5,000 rows | the database | `DROP TABLE kpi_rule_values` (the job reads the filings again) |
 | `kpi_rule_reads` (migration 324): one row a document read by a rule reader (status, what was dropped and why) | new table, a few hundred bytes a document | the database | `DROP TABLE kpi_rule_reads` (every filing would be read again) |
 
+**21 Dec 2026, task #896** (for #896: the EPS each company reported in its own filings, kept beside the provider's figure: two new database tables and two new fields in the stored financials section, nothing removed or moved, the provider's EPS left as it is; created at the first deploy of this change, `worker migrate`; filled by the new `reported-eps` job, rules only, no model; docs/finlit-ai/REPORTED-EPS.md):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `reported_eps` (migration `327_reported_eps.sql`): the EPS a company printed in its own results filing or annual report (basic, diluted, consolidated or standalone, year or quarter), each with its document, page, line and the check it passed; never updated in place (a trigger refuses it), a new reading adds a row and supersedes the old | new table; about 5 to 10 rows (a few hundred bytes each) per results filing and up to 30 per annual report, at most the kept results filings and annual reports (`document_pages`, about 400 days): measured 560 rows from 120 documents on a local copy | the database | `DROP TABLE reported_eps` (the job reads the filings again) |
+| `reported_eps_reads` (migration 327): one row a document read (status, values kept, values not read by reason) | new table, a few hundred bytes a document | the database | `DROP TABLE reported_eps_reads` (every filing would be read again) |
+| The stored `financials` section (`snapshots` and its Redis copy) gains `epsReported` and `epsBasis` | added fields only, about 1 to 3 KB a company; written at each report build and by the job for each company it read (`store.save_sections`; Redis refreshed only for a company already cached) | the database and Redis, as before | remove `repeps.attach` from `worker._build_sections`; the next build drops the fields |
+
 **18 Dec 2026, task #814** (FinLit AI plan F6, our own writer: three new tables and one Redis key a day, nothing removed or moved; created at the first deploy of this change, `worker migrate`; migration `297_own_writer.sql`):
 
 | What | Done | Where it is now | Undo |
@@ -362,6 +370,8 @@ Where that server is (measured 13 Dec 2026, task #700): the FinData server, like
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `init: true` on the `redis` service | Redis is PID 1 in its container and its health check runs a shell every 5 s; under swap pressure the check hits its 5 s timeout, Docker kills the shell and its `redis-cli`/`grep` children are handed to Redis, which never reaps them. A tiny init (as `app`, `jobs` and `app-b` have) reaps them | `deploy/aws/docker-compose.aws.yml`; the next deploy recreates Redis with it (`up -d ... redis`), emptying the cache once (it rebuilds itself) | remove the line; the next deploy recreates Redis without it |
+
+Proven live 21 Dec 2026, 06:23 UTC (owner's read-only check, version 6e52bb5): `docker top finlit-redis-1` shows `/sbin/docker-init` as PID 1 with `redis-server` its child; 0 zombie processes on the host (83 before); Redis 19 MiB of 320 MiB. The host was not rebooted (up 26 days); the drop in swap at 18:05 UTC on 20 Dec was this deploy recreating Redis and restarting `app`.
 
 **20 Dec 2026, WhatsApp alerts** (a new Docker volume, only once the owner sets `COMPOSE_PROFILES=...whatsapp`; nothing removed or moved):
 

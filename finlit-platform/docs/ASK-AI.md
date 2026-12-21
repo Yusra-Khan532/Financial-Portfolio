@@ -1369,6 +1369,15 @@ data, the guard's reply, advice declined; test questions not counted) and the fi
 and the seconds to the first words of each fresh answer, a new column of the cost table. The listed questions answer in the browser and are not
 counted.
 
+## FinLit AI searches the member's own past chats (task #867 point 7, 20 Dec 2026)
+
+In the owner's member run of 20 Dec 2026 FinLit AI said it cannot search past chats, though Chat History can (task #781, D18). FinLit AI now has
+`get_my_past_chats` (after `get_my_watchlists`, "Searching your past chats"): the same search as Chat History (`GET /api/ask/history?q=`), so only
+the member's own kept questions, each with when it was asked, its subject and, for a search, the answer's key line that matched. With no words it
+gives the latest questions. The search matches the words as written, so a phrase that matches nothing is tried word by word (the three longest
+words of 3 letters or more). Memory switched off and nothing found are said in the notes. The instructions name the tool and say never to claim
+that past chats cannot be searched. Private: listed with the member's own data in the coverage map. Tests: `backend/tests/test_ask_past_chats_867.py`.
+
 ## Actions from chat and asking back (task #775, FinLit AI plan D16, 18 Dec 2026)
 
 Until now every FinLit AI tool only read. A member can now ask the chat to do things, each shown as a card with a button and never done silently:
