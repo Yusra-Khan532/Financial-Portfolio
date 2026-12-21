@@ -201,15 +201,29 @@ def fetch_json(base: str, path: str, tries: int = 3, sleep: Any = None) -> Optio
     raise FetchFailed(why)
 
 
-def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: Any = None) -> Tuple[Dict[str, Any], Dict[str, str]]:
+SINGLE_PACE_S = 5.0      # a company the batch left out is asked on the single route at most once every 5 s (the build's pace)
+
+
+def _stored(got: Any) -> Optional[bool]:
+    """The single route's answer: True when it holds the statements, False when it says they are not ready ("busy", "preparing", "queued", or no
+    statements at all), None for an empty answer (nothing to give: a real "no results")."""
+    if not got:
+        return None
+    if isinstance(got, dict) and (got.get("quarterly") or got.get("yearly")):
+        return True
+    return False
+
+
+def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: Any = None) -> Tuple[Dict[str, Any], Dict[str, str], Dict[str, str]]:
     """The stored financials (consolidated, as /api/stocks/<symbol>/financials serves them) of many companies: one batch call per 150 (stored
-    copies only, nothing prepared), then the single route, one a second, only for the `prepare` companies (the largest) the batch does not hold:
-    that route may prepare a report from the data provider, which is not asked of the live site for a small company's last four quarters.
-    For #789: returns (financials, failed). A company the batch answered without is a real "no results"; a company whose call failed after its
-    tries is in `failed` with the reason, never silently treated as having none."""
+    copies only, nothing prepared), then the single route for every company the batch left out, the `prepare` companies (the largest) first.
+    For #789: returns (financials, failed, not_stored). A company whose call failed after its tries is in `failed` with the reason (the build
+    then writes nothing); a company the single route says is not ready ("busy", not stored at build time) is in `not_stored`, named in the fact
+    file, never treated as having no results; only an empty answer (a 404 or nothing) is a real "no results"."""
     sleep = sleep or time.sleep
     out: Dict[str, Any] = {}
     failed: Dict[str, str] = {}
+    not_stored: Dict[str, str] = {}
     for i in range(0, len(symbols), 150):
         part = symbols[i:i + 150]
         sleep(1.0)
@@ -218,20 +232,22 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str], sleep: A
             out.update({k: v for k, v in (got.get("items") or {}).items() if v})
         except FetchFailed as exc:
             failed.update({s: f"the batch call failed: {exc}" for s in part})
-    for sym in prepare:
-        if sym in out:
-            continue
-        sleep(1.0)
+    rest = [s for s in dict.fromkeys(list(prepare) + list(symbols)) if s not in out]
+    for sym in rest:
+        sleep(1.0 if sym in prepare else SINGLE_PACE_S)
         try:
             got = fetch_json(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials", sleep=sleep)
         except FetchFailed as exc:
             failed[sym] = f"its results call failed: {exc}"
             continue
         failed.pop(sym, None)
-        if got:
+        st = _stored(got)
+        if st:
             out[sym] = got
-    return out, {s: w for s, w in failed.items() if s not in out}
-
+        elif st is False:
+            not_stored[sym] = ("not stored at build time: FinLit's copy of its statements was being prepared "
+                               f"({(got or {}).get('status') or 'no statements in the answer'})")
+    return out, {s: w for s, w in failed.items() if s not in out}, not_stored
 
 def q_rows(f: Dict[str, Any]) -> Any:
     q = ((f.get("quarterly") or {}).get("pl") or {})
@@ -384,7 +400,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
 
     # the results of every company worth ₹100 Cr or more (their last four quarters' profit gives the P/E basis of point 4), in full for the largest `top`
     big_syms = [c["symbol"] for c in companies if (c["market_cap"] or 0) >= figures.BIG_CR]
-    fin, failed = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
+    fin, failed, not_stored = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)),
+                                               [c["symbol"] for c in companies[:top]])
     if failed:      # for #789: never a sum or median without a company whose results could not be fetched; the file is not written
         names = {c["symbol"]: c.get("name") or c["symbol"] for c in companies}
         raise FactBuildFailed("not written: the results of " + str(len(failed)) + " companies could not be fetched (try again later): "
@@ -529,7 +546,9 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         agg["quarter_in_loss"] = sum(1 for r in same if (r["net_profit"][-1] or 0) < 0)
     return {"doc_id": doc_id, "industry": industry, "path": d.get("path"), "as_of": as_of,
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": base,
-            "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's "
+            "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in "
+                     "results_not_stored had no stored statements when the file was built: their results are left out of every sum and median "
+                     "and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's "
                      "last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. "
                      "'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: "
                      "its revenue is its interest earned).",
@@ -540,6 +559,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "measures": measures.of_group(c.get("cls_industry") for c in companies) if g["level"] in ("macro", "sector") else measures.of(industry),
             "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies], g.get("value")),
             "ownership": ownership_of(base, g["level"], g["value"], companies, as_of),
+            "results_not_stored": [{"symbol": sym, "name": next((c.get("name") for c in companies if c["symbol"] == sym), sym), "why": why}
+                                   for sym, why in sorted(not_stored.items())],
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 

@@ -92,15 +92,26 @@ def test_a_persistent_429_stops_after_three_tries(monkeypatch):
     assert "429" in str(e.value) and len(calls) == 3 and waits == [60.0, 60.0]
 
 
-def test_a_company_the_batch_answered_without_is_no_results_but_a_failed_call_is_named(monkeypatch):
+def test_a_company_the_batch_left_out_is_asked_once_on_the_single_route(monkeypatch):
     facts = _facts()
-    # batch 1 answers without BBB (a real "no results"); the single route for the largest, CCC, fails three times
-    _serve(monkeypatch, facts, [{"items": {"AAA": {"quarterly": {"pl": {}}}}}, _http(429), _http(429), _http(429)])
-    fin, failed = facts.fetch_financials("https://x", ["AAA", "BBB", "CCC"], ["CCC"], sleep=lambda s: None)
-    assert set(fin) == {"AAA"} and "BBB" not in failed and set(failed) == {"CCC"} and "429" in failed["CCC"]
-    # a whole batch that fails names every company in it
+    waits = []
+    # the batch holds AAA only; the single route: BBB answers 404 (a real "no results"), DDD answers busy (not stored at build time)
+    plan = [{"items": {"AAA": {"quarterly": {"pl": {}}}}}, _http(404), {"status": "busy"}]
+    calls = _serve(monkeypatch, facts, plan)
+    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB", "DDD"], [], sleep=waits.append)
+    assert set(fin) == {"AAA"} and failed == {} and set(not_stored) == {"DDD"} and "busy" in not_stored["DDD"]
+    assert "BBB" not in not_stored                                                   # a 404 is an answer: no results
+    assert [c.rsplit("/", 2)[-2] for c in calls[1:]] == ["BBB", "DDD"] and waits.count(5.0) == 2     # one call each, at the build's pace
+
+
+def test_a_failed_single_call_is_named_and_a_stored_answer_is_kept(monkeypatch):
+    facts = _facts()
+    _serve(monkeypatch, facts, [{"items": {}}, {"quarterly": {"pl": {"periods": ["Sep 2026"]}}}, _http(429), _http(429), _http(429)])
+    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "CCC"], ["AAA"], sleep=lambda s: None)
+    assert set(fin) == {"AAA"} and set(failed) == {"CCC"} and "429" in failed["CCC"] and not_stored == {}
+    # a whole batch that fails, and whose companies then fail one by one too, names every company
     _serve(monkeypatch, facts, [_http(502)])
-    fin, failed = facts.fetch_financials("https://x", ["AAA", "BBB"], [], sleep=lambda s: None)
+    fin, failed, not_stored = facts.fetch_financials("https://x", ["AAA", "BBB"], [], sleep=lambda s: None)
     assert fin == {} and set(failed) == {"AAA", "BBB"} and "502" in failed["AAA"]
 
 
@@ -132,7 +143,28 @@ def test_the_build_refuses_before_any_sum_when_a_fetch_failed(monkeypatch):
         return {}
     monkeypatch.setattr(facts, "get", fake_get)
     monkeypatch.setattr(facts, "fetch_financials",
-                        lambda base, syms, prep, sleep=None: ({"AAA": {}}, {"NEOGEN": "its results call failed: HTTP 429"}))
+                        lambda base, syms, prep, sleep=None: ({"AAA": {}}, {"NEOGEN": "its results call failed: HTTP 429"}, {}))
     with pytest.raises(facts.FactBuildFailed) as e:
         facts.build("A-I-financial-services--banks", "https://x", 25)
     assert "Neogen (NEOGEN): its results call failed: HTTP 429" in str(e.value.code)
+
+
+def test_a_company_not_stored_at_build_time_is_named_in_the_fact_file(monkeypatch):
+    facts = _facts()
+    rows = [{"symbol": s, "name": n, "market_cap": mc, "cls_macro": "Financial Services", "cls_sector": "Financial Services", "cls_industry": "Banks",
+             "nse_industry": "Banks"} for s, n, mc in (("AAA", "Aaa Bank", 50000.0), ("BIKAJI", "Bikaji Foods", 9000.0))]
+
+    def fake_get(base, path, tries=3):
+        if path.startswith("/api/screener/universe"):
+            return {"rows": rows, "as_of": "2026-12-19"}
+        if path.startswith("/api/taxonomy/companies"):
+            return {"companies": {r["symbol"]: {"macro_sector": "Financial Services", "sector": "Financial Services", "industry": "Banks",
+                                                "basic_industry": "Private Sector Bank"} for r in rows}}
+        raise OSError("offline")                                                      # every optional block keeps its reason
+    monkeypatch.setattr(facts, "get", fake_get)
+    monkeypatch.setattr(facts, "fetch_financials", lambda base, syms, prep, sleep=None: (
+        {"AAA": {}}, {}, {"BIKAJI": "not stored at build time: FinLit's copy of its statements was being prepared (busy)"}))
+    f = facts.build("A-I-financial-services--banks", "https://x", 25)
+    assert f["results_not_stored"] == [{"symbol": "BIKAJI", "name": "Bikaji Foods",
+                                        "why": "not stored at build time: FinLit's copy of its statements was being prepared (busy)"}]
+    assert "results_not_stored" in f["rules"] and "never count as companies with no results" in f["rules"]
