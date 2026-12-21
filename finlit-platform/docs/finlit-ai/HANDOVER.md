@@ -139,7 +139,7 @@ Browser prompts for him are read-only, never click a Data source switch, and nev
 | A3-odd | Batches 9 and 10 (ranks 165-195), #1998 Aegis overlap, #1980. |
 | A12b | #1996 (#907 duplicated periods), #1885 and #1888 (held for the Aegis rebuild), #1810, then #1946. |
 | B3 | #2000 never-rank card. |
-| D16 | #867 done (7 points plus #1979 and #1984). The owner's 9-check member prompt is drafted; send it once it is live. |
+| D16 | #867: 7 points plus #1979 and #1984 merged; the owner's check of 22 Dec passed 8 of 9 checks. Point 5 (HDFC 10x clash, no basis) and the findings (b), (c), (d), (d2), (f), (f2), (g) are fixed in #2062, #2064, #2065, #2074, #2092, #2096; then the live check of each and the done note. The RBI repo card reads 4 Dec only after the 22 Dec evening macro run (D16 rechecks after 16:00 UTC). |
 | A3-auto | #862 pipeline. deep_auto_publish stays OFF. |
 | A13 | #1988 bank reader v2, #2004 (#888 ownership facts), then #888 b-d and insurance reader v2. |
 | A14 | #2002 KPI trend chart; P1/P2 owner page checks after 22 Dec 01:00 UTC. |
