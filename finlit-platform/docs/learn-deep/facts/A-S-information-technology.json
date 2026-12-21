@@ -3,7 +3,7 @@
  "industry": "Information Technology",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-20T07:20:41+00:00",
+ "fetched_at": "2026-12-21T12:58:24+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,7 +23,7 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the sector level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
@@ -382,7 +382,7 @@
    {
     "left_out": "543931",
     "kept": "VEEFIN",
-    "why": "the same company (one ISIN) under two symbols (a BSE code beside the NSE symbol, or an old symbol left after a rename); counted once"
+    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
    }
   ],
   "companies": 307,
@@ -401,8 +401,8 @@
   "median_return_1y": -17.1,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
-  "median_pe_ttm": 21.5,
-  "with_pe_ttm": 91,
+  "median_pe_ttm": 20.4,
+  "with_pe_ttm": 97,
   "rose_1y": 54,
   "fell_1y": 102,
   "with_return_1y": 156,
@@ -420,6 +420,12 @@
     "pe_stored": 45.72,
     "pe_ttm": 52.14,
     "differs_pct": -12.3
+   },
+   {
+    "symbol": "LTTS",
+    "pe_stored": 30.96,
+    "pe_ttm": 34.79,
+    "differs_pct": -11.0
    },
    {
     "symbol": "MPHASIS",
@@ -440,10 +446,10 @@
     "differs_pct": 4.0
    },
    {
-    "symbol": "526433",
-    "pe_stored": 149.03,
-    "pe_ttm": 108.8,
-    "differs_pct": 37.0
+    "symbol": "E2E",
+    "pe_stored": 75.39,
+    "pe_ttm": 78.81,
+    "differs_pct": -4.3
    },
    {
     "symbol": "RATEGAIN",
@@ -452,22 +458,16 @@
     "differs_pct": 2.3
    },
    {
-    "symbol": "AURUM",
-    "pe_stored": 183.47,
-    "pe_ttm": 29.47,
-    "differs_pct": 522.6
+    "symbol": "TECHNVISN",
+    "pe_stored": 858.61,
+    "pe_ttm": 881.99,
+    "differs_pct": -2.7
    },
    {
     "symbol": "539682",
     "pe_stored": 63.11,
     "pe_ttm": 52.77,
     "differs_pct": 19.6
-   },
-   {
-    "symbol": "CEINSYS",
-    "pe_stored": 8.24,
-    "pe_ttm": 8.64,
-    "differs_pct": -4.6
    },
    {
     "symbol": "534535",
@@ -482,22 +482,52 @@
     "differs_pct": -5.5
    },
    {
+    "symbol": "EXCELSOFT",
+    "pe_stored": 19.46,
+    "pe_ttm": 18.91,
+    "differs_pct": 2.9
+   },
+   {
+    "symbol": "KELLTONTEC",
+    "pe_stored": 9.57,
+    "pe_ttm": 7.16,
+    "differs_pct": 33.7
+   },
+   {
     "symbol": "ACSTECH",
     "pe_stored": 36.65,
     "pe_ttm": 41.49,
     "differs_pct": -11.7
    },
    {
-    "symbol": "IRIS",
-    "pe_stored": 34.5,
-    "pe_ttm": 43.47,
-    "differs_pct": -20.6
+    "symbol": "INNOVANA",
+    "pe_stored": 22.09,
+    "pe_ttm": 20.36,
+    "differs_pct": 8.5
    },
    {
     "symbol": "DIGISPICE",
     "pe_stored": 16.15,
-    "pe_ttm": 19.06,
-    "differs_pct": -15.3
+    "pe_ttm": 16.86,
+    "differs_pct": -4.2
+   },
+   {
+    "symbol": "INSPIRISYS",
+    "pe_stored": 9.62,
+    "pe_ttm": 9.25,
+    "differs_pct": 4.0
+   },
+   {
+    "symbol": "VGINFOTECH",
+    "pe_stored": 6.69,
+    "pe_ttm": 5.82,
+    "differs_pct": 14.9
+   },
+   {
+    "symbol": "EQUIPPP",
+    "pe_stored": 162.64,
+    "pe_ttm": 157.55,
+    "differs_pct": 3.2
    },
    {
     "symbol": "SMARTLINK",
@@ -506,22 +536,16 @@
     "differs_pct": 2.2
    },
    {
-    "symbol": "ASMS",
-    "pe_stored": 40.73,
-    "pe_ttm": 0.31,
-    "differs_pct": 13038.7
-   },
-   {
     "symbol": "AVANCE",
     "pe_stored": 16.25,
     "pe_ttm": 14.47,
     "differs_pct": 12.3
    },
    {
-    "symbol": "RICHA",
-    "pe_stored": 33.41,
-    "pe_ttm": 59.7,
-    "differs_pct": -44.0
+    "symbol": "EMPOWER",
+    "pe_stored": 7.77,
+    "pe_ttm": 7.51,
+    "differs_pct": 3.5
    },
    {
     "symbol": "ADROITINFO",
@@ -540,8 +564,8 @@
      "value_cr": 2805138,
      "value_text": "28,05,138",
      "share_of_value_pct": 89.7,
-     "median_pe_ttm": 22.2,
-     "with_pe_ttm": 48,
+     "median_pe_ttm": 21.5,
+     "with_pe_ttm": 54,
      "symbols": [
       "TCS",
       "INFY",
@@ -714,8 +738,8 @@
      "value_cr": 298709,
      "value_text": "2,98,709",
      "share_of_value_pct": 9.6,
-     "median_pe_ttm": 19.6,
-     "with_pe_ttm": 35,
+     "median_pe_ttm": 19.3,
+     "with_pe_ttm": 36,
      "symbols": [
       "LTTS",
       "TATATECH",
@@ -843,8 +867,8 @@
      "value_cr": 21721,
      "value_text": "21,721",
      "share_of_value_pct": 0.7,
-     "median_pe_ttm": 22.4,
-     "with_pe_ttm": 8,
+     "median_pe_ttm": 16.1,
+     "with_pe_ttm": 7,
      "symbols": [
       "EBGNG",
       "RPTECH",
@@ -1303,16 +1327,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 1539.5,
+   "ttm_net_profit": 1370.9,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 30.98,
-   "pe_stored_vs_ttm_pct": -0.1,
-   "pe_stored_differs": false,
+   "pe_ttm": 34.79,
+   "pe_stored_vs_ttm_pct": -11.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 1.5
   },
   {
@@ -1906,16 +1930,11 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": 101.49,
-   "ttm_quarters": [
-    "Sep 2025",
-    "Dec 2025",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 108.8,
-   "pe_stored_vs_ttm_pct": 37.0,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
   {
@@ -1944,11 +1963,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 117.33,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 78.81,
+   "pe_stored_vs_ttm_pct": -4.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.3
   },
   {
@@ -2917,11 +2941,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 2.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 881.99,
+   "pe_stored_vs_ttm_pct": -2.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -3059,16 +3088,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 69.78,
+   "ttm_net_profit": 11.21,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 29.47,
-   "pe_stored_vs_ttm_pct": 522.6,
-   "pe_stored_differs": true,
+   "pe_ttm": 183.47,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
   {
@@ -3277,10 +3306,15 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 100.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.17,
+   "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3604,15 +3638,10 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 25.45,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 54.33,
-   "pe_stored_vs_ttm_pct": -0.8,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -3675,16 +3704,11 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 139.6,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 8.64,
-   "pe_stored_vs_ttm_pct": -4.6,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -4106,15 +4130,10 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 46.28,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 18.86,
-   "pe_stored_vs_ttm_pct": -0.7,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -4220,11 +4239,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 44.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.91,
+   "pe_stored_vs_ttm_pct": 2.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4253,8 +4277,13 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -20.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4537,11 +4566,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 90.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.16,
+   "pe_stored_vs_ttm_pct": 33.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4854,11 +4888,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 24.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.36,
+   "pe_stored_vs_ttm_pct": 8.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5052,16 +5091,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": 9.58,
+   "ttm_net_profit": 12.07,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 43.47,
-   "pe_stored_vs_ttm_pct": -20.6,
-   "pe_stored_differs": true,
+   "pe_ttm": 34.5,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -5232,15 +5271,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 20.3,
+   "ttm_net_profit": 22.95,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 19.06,
-   "pe_stored_vs_ttm_pct": -15.3,
+   "pe_ttm": 16.86,
+   "pe_stored_vs_ttm_pct": -4.2,
    "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
@@ -5369,11 +5408,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 36.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.25,
+   "pe_stored_vs_ttm_pct": 4.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5440,10 +5484,15 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 3.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 89.94,
+   "pe_stored_vs_ttm_pct": 1.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5615,11 +5664,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 48.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.82,
+   "pe_stored_vs_ttm_pct": 14.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5752,8 +5806,13 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5851,11 +5910,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 1.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 157.55,
+   "pe_stored_vs_ttm_pct": 3.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6153,8 +6217,13 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -6602,8 +6671,13 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -23.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -6635,16 +6709,11 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 443.27,
-   "ttm_quarters": [
-    "Mar 2023",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 0.31,
-   "pe_stored_vs_ttm_pct": 13038.7,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -6924,10 +6993,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 20.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.95,
+   "pe_stored_vs_ttm_pct": -1.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7056,11 +7130,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 15.04,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.51,
+   "pe_stored_vs_ttm_pct": 3.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -7089,16 +7168,11 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": 1.88,
-   "ttm_quarters": [
-    "Mar 2021",
-    "Jun 2021",
-    "Dec 2021",
-    "Mar 2022"
-   ],
-   "pe_ttm": 59.7,
-   "pe_stored_vs_ttm_pct": -44.0,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -7127,8 +7201,13 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -8.19,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -7302,13 +7381,8 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": -2.02,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -12830,8 +12904,8 @@
     17.6
    ],
    "revenue_cagr_4y_pct": 13.7,
-   "ttm_net_profit": 1539.5,
-   "pe_ttm": 30.98
+   "ttm_net_profit": 1370.9,
+   "pe_ttm": 34.79
   },
   {
    "symbol": "MPHASIS",
