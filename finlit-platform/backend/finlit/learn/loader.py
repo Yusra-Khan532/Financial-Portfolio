@@ -226,6 +226,12 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
 async def sync(pool, force: bool = False, data_date: Optional[str] = None) -> Dict[str, Any]:
     """Write the docs when the package's content changed (or `force`), stamped with `data_date` (the nightly data date) when given. Never raises."""
     try:
+        try:                                    # task #862: the published pipeline reports, laid over the repo seed before anything is written
+            from .autowrite import store as auto_store
+            async with pool.acquire() as conn:
+                pack.set_overlay(await auto_store.published(conn))
+        except Exception:                       # noqa: BLE001 - the seed alone, as before
+            log.exception("learn docs: the pipeline's published reports could not be read; the repo seed alone is written")
         stamp = content.content_hash()
         if not data_date:
             # task #723 follow-up: a start-up sync (a new website or job process) stamps the live sections with the board's data date, not the

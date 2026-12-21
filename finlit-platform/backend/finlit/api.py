@@ -461,6 +461,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         try:      # task #780 (plan F0): the outside calls of the last seconds, written before the website stops
             from .ai import ledger as _ledger
             await _ledger.flush()
+            from .ai import pairs as _pairs
+            await _pairs.flush()
         except Exception:   # nosec B110 - never blocks a shutdown
             pass
         if pages_keep:
@@ -654,6 +656,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.screener.trading_api", fromlist=["admin"]).admin)   # /api/admin/screener/not-trading (task #789)
     app.include_router(__import__("finlit.learn.api", fromlist=["admin"]).admin)   # /api/admin/learn/versions: section versions and deep-report figures (task #764)
     app.include_router(__import__("finlit.learn.timemachine", fromlist=["router"]).router)   # /api/learn/versions, /as-of, /changes: the time machine (task #813, D6)
+    app.include_router(__import__("finlit.learn.autowrite.api", fromlist=["admin"]).admin)   # /api/admin/learn/deep-auto: the pipeline's deep reports (task #862)
     app.include_router(__import__("finlit.brokerlink", fromlist=["router"]).router)   # /api/me/broker/*: broker import, read-only (task #816, FinLit AI D14; switch broker_link)
     app.include_router(__import__("finlit.ask.learning", fromlist=["admin"]).admin)   # /api/admin/ai/learning: the learning loop's counts (task #821, FinLit AI D9)
     _kpis = __import__("finlit.ask.kpis", fromlist=["router"])
@@ -665,6 +668,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
     app.include_router(__import__("finlit.seasonality", fromlist=["router"]).router)   # /api/markets/seasonality, /cycles (task #621, pack 03)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
+    app.include_router(__import__("finlit.ask.promises", fromlist=["router"]).router)   # task #839 (D3): /api/stocks/{symbol}/promises, before the catch-all
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
     app.include_router(section_batch.router)   # S6 (task #666): /api/batch/stocks/{symbol}/sections, the company page's sections in one call
     app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
