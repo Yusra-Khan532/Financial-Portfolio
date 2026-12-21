@@ -43,7 +43,7 @@ LABELS: Tuple[Tuple[str, "re.Pattern[str]", float, float], ...] = (
                        r"(?:\s*%)?", re.I), -10.0, 10.0),
 )
 _TIER = re.compile(r"additional\s+tier|tier\s*(?:-?\s*)?(?:ii|2)\b", re.I)     # AT1 and tier 2 lines are not CET1
-_TOKEN = re.compile(r"\(\s*-?\d[\d,]*(?:\.\d+)?\s*\)\s*%?|-?\d[\d,]*(?:\.\d+)?\s*%?|\bN\.?\s?A\.?(?=\s|$)|\bNIL\b|\bNil\b|(?<![\w.])[-–—](?![\w.])",
+_TOKEN = re.compile(r"\(\s*-?\d[\d,]*(?:\.\d+)?\s*(?:%\s*)?\)\s*%?|-?\d[\d,]*(?:\.\d+)?\s*%?|\bN\.?\s?A\.?(?=\s|$)|\bNIL\b|\bNil\b|(?<![\w.])[-–—](?![\w.])",
                     re.I)
 _ROMAN = re.compile(r"^\s*(?:\(?[ivxlc]+\)|\(?[a-h]\)|\d{1,2}[.)])\s*", re.I)
 
@@ -158,13 +158,13 @@ def tokens_pct(text: str) -> List[Tuple[Optional[float], bool]]:
     out: List[Tuple[Optional[float], bool]] = []
     for m in _TOKEN.finditer(text or ""):
         raw = m.group(0).strip()
-        pct = raw.endswith("%")
-        t = raw.rstrip("%").strip()
+        pct = "%" in raw                                     # "1.24%", "(0.24%)" and "(0.24)%" alike
+        t = raw.replace("%", "").strip()
         if re.fullmatch(r"[-–—]|n\.?\s?a\.?|nil", t, re.I):
             out.append((None, False))
             continue
-        neg = t.startswith("(")
-        t = t.strip("() ").replace(",", "")
+        neg = t.startswith("(")                             # brackets mean negative, for every figure, ratios included
+        t = t.strip("() ").replace(",", "").strip()
         try:
             v = float(t)
         except ValueError:
@@ -178,7 +178,7 @@ def tokens(text: str) -> List[Optional[float]]:
     return [v for v, _ in tokens_pct(text)]
 
 
-_FIGURE_TOKEN = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?%?|%|N\.?A\.?|NIL|Nil|[-–—]")
+_FIGURE_TOKEN = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?%?\)?%?|%|N\.?A\.?|NIL|Nil|[-–—]")
 
 
 def figures_only(line: str) -> bool:

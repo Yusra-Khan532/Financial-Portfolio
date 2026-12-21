@@ -211,3 +211,15 @@ def test_the_head_reader_is_fast_on_hostile_text():
     t = time.monotonic()
     BR.header_dates("Sep" + " " * 20000 + "x" + " q2 " + "  - " * 5000 + "y")
     assert time.monotonic() - t < 0.5
+
+
+def test_brackets_mean_negative_for_ratios_and_percentages():
+    # Utkarsh Small Finance Bank, 3 Nov 2026: its return on assets was printed in brackets (a loss) and was stored as positive
+    assert BR.tokens_pct("(0.24) (0.12) 1.28") == [(-0.24, False), (-0.12, False), (1.28, False)]
+    assert BR.tokens_pct("(0.24%) (0.12)% ( 1.28 % ) 2.10%") == [(-0.24, True), (-0.12, True), (-1.28, True), (2.10, True)]
+    head = "Particulars Quarter ended Half year ended Year ended\n30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026\n"
+    for row in ("Return on Assets (annualised) (0.24) (0.12) 1.28 (0.18) 1.30 0.95\n",
+                "Return on Assets (annualised) % (0.24%) (0.12%) 1.28% (0.18%) 1.30% 0.95%\n"):
+        got = _by(BR.read([head + row], FILED)[0])
+        assert got[("roa", "Q2 FY27")]["value"] == -0.24 and got[("roa", "Q1 FY27")]["value"] == -0.12 and got[("roa", "Q2 FY26")]["value"] == 1.28
+    assert BR.figures_only("(0.24%) (0.12%) 1.28%") is True
