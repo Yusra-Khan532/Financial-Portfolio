@@ -1,0 +1,3686 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production",
+ "industry": "Entertainment",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T14:13:55+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "TV Broadcasting & Software Production",
+  "column": "basic_industry",
+  "value": "TV Broadcasting & Software Production",
+  "industry": "Entertainment",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=TV%20Broadcasting%20%26%20Software%20Production answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "jiostar",
+    "name": "JioStar India Private Limited",
+    "cin": null,
+    "basic_industry": "TV Broadcasting & Software Production",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "Reliance Industries (16.55% directly, 46.61% through Studio 18, which Network18 Media & Investments owns 13.54% of); The Walt Disney Company 36.84% (Crisil Ratings, 24 Apr 2026)",
+    "what": "Television broadcasting, digital streaming (JioHotstar), movie production and distribution, and sports and events, with over 120 TV channels including Star Plus, Star GOLD, Star Sports, Colors and Sports 18 (Crisil Ratings).",
+    "aliases": [
+     "JioStar",
+     "Star India"
+    ],
+    "site": null
+   },
+   {
+    "key": "tataplay",
+    "name": "Tata Play Limited",
+    "cin": null,
+    "basic_industry": "TV Broadcasting & Software Production",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Tata Sons (70% directly and indirectly, by Crisil Ratings)",
+    "what": "A subscription-based direct-to-home (DTH) and streaming (Tata Play Binge) service, with broadband through Tata Play Broadband (Crisil Ratings).",
+    "aliases": [
+     "Tata Play",
+     "Tata Sky"
+    ],
+    "site": null
+   },
+   {
+    "key": "telemedia",
+    "name": "Bharti Telemedia Limited",
+    "cin": null,
+    "basic_industry": "TV Broadcasting & Software Production",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Bharti Airtel (100%, by Crisil Ratings)",
+    "what": "The Airtel Digital TV (Airtel d2h) direct-to-home platform, offering standard and high-definition digital TV services (Crisil Ratings).",
+    "aliases": [
+     "Airtel Digital TV",
+     "Airtel d2h",
+     "Telemedia"
+    ],
+    "site": null
+   },
+   {
+    "key": "sundirect",
+    "name": "Sun Direct TV Pvt. Ltd.",
+    "cin": null,
+    "basic_industry": "TV Broadcasting & Software Production",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "One of India's four licensed pay direct-to-home (DTH) operators, by TRAI's performance indicator report; FinLit's sources do not describe its owners.",
+    "aliases": [
+     "Sun Direct"
+    ],
+    "site": null
+   },
+   {
+    "key": "sonypni",
+    "name": "Sony Pictures Networks India Private Limited",
+    "cin": null,
+    "basic_industry": "TV Broadcasting & Software Production",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A pay television broadcaster that reported 28 pay channels to TRAI at 30 Sep 2026; FinLit's sources do not describe its owners.",
+    "aliases": [
+     "Sony Pictures Networks India",
+     "SPNI"
+    ],
+    "site": null
+   },
+   {
+    "key": "eenadutv",
+    "name": "Eenadu Television Private Limited",
+    "cin": null,
+    "basic_industry": "TV Broadcasting & Software Production",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A pay television broadcaster that reported 14 pay channels to TRAI at 30 Sep 2026; FinLit's sources do not describe its owners.",
+    "aliases": [
+     "Eenadu Television"
+    ],
+    "site": null
+   },
+   {
+    "key": "timeshorizon",
+    "name": "Times Horizon Private Limited",
+    "cin": null,
+    "basic_industry": "TV Broadcasting & Software Production",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A pay television broadcaster that reported 12 pay channels to TRAI at 30 Sep 2026; FinLit's sources do not describe its owners.",
+    "aliases": [
+     "Times Horizon"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "jiostar",
+    "measure": "revenue",
+    "label": "Operating revenue (consolidated), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "9M FY26 (Apr-Dec 2025)",
+    "period_end": "2025-12-31",
+    "value": 22676,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "JioStar reported operating revenue of Rs 22,676 crore in the first nine months of fiscal 2026"
+   },
+   {
+    "company": "jiostar",
+    "measure": "operating_profit",
+    "label": "Ebitda (consolidated), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "9M FY26 (Apr-Dec 2025)",
+    "period_end": "2025-12-31",
+    "value": 4058,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "earnings before interest, depreciation, amortisation and taxes (Ebitda) of Rs 4,058 crore"
+   },
+   {
+    "company": "jiostar",
+    "measure": "revenue",
+    "label": "Revenue (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 21256,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "Revenue Rs crore 21,256 20,142"
+   },
+   {
+    "company": "jiostar",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 462,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 462 -12,718*"
+   },
+   {
+    "company": "jiostar",
+    "measure": "tv_viewership_share",
+    "label": "Share of television viewership, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 34.6,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "This has enabled JioStar to capture approximately 34.6% of the television viewership share."
+   },
+   {
+    "company": "jiostar",
+    "measure": "sports_viewership_share",
+    "label": "Viewership share in sports, television and digital, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 85,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "The company commands an impressive 85% viewership share in the sports segment across both television and digital platforms."
+   },
+   {
+    "company": "jiostar",
+    "measure": "monthly_active_users",
+    "label": "JioHotstar average monthly active users, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 450,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "JioHotstar, boasts of impressive user base of over 450 million average monthly active users with more than 300 million paid subscribers."
+   },
+   {
+    "company": "jiostar",
+    "measure": "paid_subscribers",
+    "label": "JioHotstar paid subscribers, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 300,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "JioHotstar, boasts of impressive user base of over 450 million average monthly active users with more than 300 million paid subscribers."
+   },
+   {
+    "company": "jiostar",
+    "measure": "tv_channels",
+    "label": "Television channels, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 120,
+    "unit": "channels",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "With a robust portfolio of over 120 television channels"
+   },
+   {
+    "company": "jiostar",
+    "measure": "ad_share",
+    "label": "Advertisement revenue as a share of total operating income, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 50,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "advertisement revenue, which contributes around 50% to its total operating income"
+   },
+   {
+    "company": "jiostar",
+    "measure": "debt",
+    "label": "External debt, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 2308,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "substantial networth base that outweighs its external debt of Rs 2,308 crore as of December 31, 2025"
+   },
+   {
+    "company": "jiostar",
+    "measure": "rights_fee",
+    "label": "BCCI media rights fee, Sep 2023 to Mar 2028, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "Sep 2023 to Mar 2028",
+    "period_end": "2028-03-31",
+    "value": 5963,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "from September 2023 to March 2028 for a rights fee of Rs 5,963 crore"
+   },
+   {
+    "company": "jiostar",
+    "measure": "studio18_stake_network18",
+    "label": "Network18 Media & Investments' holding in Studio 18, which owns 46.61% of JioStar, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "latest (rationale of 24 Apr 2026)",
+    "period_end": "2026-04-24",
+    "value": 13.54,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "Studio18 owned 70.49% by RIL, 13.54% by Network18 Media and Investments Ltd [RIL group]"
+   },
+   {
+    "company": "tataplay",
+    "measure": "revenue",
+    "label": "Revenue (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3530,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+    "page": null,
+    "quote": "Revenue Rs crore 3530 4082"
+   },
+   {
+    "company": "tataplay",
+    "measure": "revenue",
+    "label": "Revenue (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4082,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+    "page": null,
+    "quote": "Revenue Rs crore 3530 4082"
+   },
+   {
+    "company": "tataplay",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated, Crisil Ratings-adjusted), Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -551,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+    "page": null,
+    "quote": "PAT Rs crore (551) 529"
+   },
+   {
+    "company": "tataplay",
+    "measure": "operating_margin",
+    "label": "Adjusted Ebitda margin (consolidated), Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 38,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+    "page": null,
+    "quote": "Adjusted consolidated earnings before interest, tax, depreciation and amortization (Adjusted Ebitda) margin remained flat at ~38% in fiscal 2026 against 38.5% in fiscal 2025."
+   },
+   {
+    "company": "tataplay",
+    "measure": "subscriber_share",
+    "label": "DTH subscriber market share on TRAI's data, Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 31.1,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+    "page": null,
+    "quote": "As per TRAI's data, Tata Play had a subscriber market share of 31.1%, the largest in the industry, as on December 31, 2025."
+   },
+   {
+    "company": "tataplay",
+    "measure": "debt",
+    "label": "Adjusted debt, Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3357,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+    "page": null,
+    "quote": "The adjusted debt has reduced over past years from Rs.4129 crore in fiscal 2024 to Rs. 3357 crores in fiscal 2026"
+   },
+   {
+    "company": "tataplay",
+    "measure": "licence_fee_demand",
+    "label": "Consolidated disputed DTH licence fee demand, Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 4548,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+    "page": null,
+    "quote": "the company has received a consolidated demand for Rs 4548 crore against which Tata Play has made provision of around ~Rs 2331 crore"
+   },
+   {
+    "company": "telemedia",
+    "measure": "revenue",
+    "label": "Revenue (Crisil Ratings-adjusted), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3063,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "Revenue Rs.Crore 3,063 3,048"
+   },
+   {
+    "company": "telemedia",
+    "measure": "revenue",
+    "label": "Revenue (Crisil Ratings-adjusted), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3048,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "Revenue Rs.Crore 3,063 3,048"
+   },
+   {
+    "company": "telemedia",
+    "measure": "net_profit",
+    "label": "Profit after tax (Crisil Ratings-adjusted), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -25,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "Profit After Tax (PAT) Rs.Crore -25 -76"
+   },
+   {
+    "company": "telemedia",
+    "measure": "operating_margin",
+    "label": "Operating margin, Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 54,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "The operating margin remained healthy at ~54% in fiscal 2025"
+   },
+   {
+    "company": "telemedia",
+    "measure": "subscriber_share",
+    "label": "DTH market share on TRAI's data, Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 30.2,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "market share of around 30.20% as on March 31, 2025, as per Telecom Regulatory Authority of India"
+   },
+   {
+    "company": "telemedia",
+    "measure": "subscribers",
+    "label": "Subscriber base, Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 15.9,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "The company had subscriber base of around 15.9 million as on March 31, 2025."
+   },
+   {
+    "company": "telemedia",
+    "measure": "industry_subscribers",
+    "label": "Net active DTH subscribers, whole industry (Crisil Ratings), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 56.92,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "reduced the net active subscriber base for the DTH industry to 56.92 million in fiscal 2025, from 61.97 million in fiscal 2024 and 70.26 million in fiscal 2020"
+   },
+   {
+    "company": "telemedia",
+    "measure": "industry_subscribers",
+    "label": "Net active DTH subscribers, whole industry (Crisil Ratings), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY20",
+    "period_end": "2020-03-31",
+    "value": 70.26,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "reduced the net active subscriber base for the DTH industry to 56.92 million in fiscal 2025, from 61.97 million in fiscal 2024 and 70.26 million in fiscal 2020"
+   },
+   {
+    "company": "telemedia",
+    "measure": "licence_fee_provision",
+    "label": "Provision for disputed licence fees, Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 3937,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "Telemedia has made provision of around Rs 3,937 crore"
+   },
+   {
+    "company": "jiostar",
+    "measure": "rights_fee",
+    "label": "IPL TV and digital rights fee, seasons 2023 to 2027, Crisil Ratings rationale of 24 Apr 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "2023 to 2027",
+    "period_end": "2027-12-31",
+    "value": 47551,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JiostarIndiaPrivateLimited_April%2024_%202026_RR_394263.html",
+    "page": null,
+    "quote": "acquired for a rights fee of Rs 47,551 crore"
+   },
+   {
+    "company": "tataplay",
+    "measure": "licence_term",
+    "label": "Term of the provisional DTH licences issued to all DTH players from 1 Apr 2021, Crisil Ratings rationale of 9 Jun 2026 (read 21 Dec 2026 15:28 IST)",
+    "period": "from 1 Apr 2021",
+    "period_end": "2041-03-31",
+    "value": 20,
+    "unit": "years",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataPlayLimited_June%2009_%202026_RR_398122.html",
+    "page": null,
+    "quote": "issued a provisional license to all DTH players for 20 years with effect from April 1, 2021"
+   },
+   {
+    "company": "telemedia",
+    "measure": "arpu_growth",
+    "label": "Growth in average revenue per user (ARPU), Crisil Ratings rationale of 17 Jul 2025 (read 21 Dec 2026 15:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1.3,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BhartiTelemediaLimited_July%2017_%202025_RR_370746.html",
+    "page": null,
+    "quote": "average subscriber base while average revenue per user (ARPU) increased by 1.3%"
+   },
+   {
+    "company": "tataplay",
+    "measure": "active_subscribers",
+    "label": "Total active pay DTH subscribers (TRAI Table 5.7), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 13791588,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 123,
+    "quote": "1. Tata Play Ltd. 1,37,91,588"
+   },
+   {
+    "company": "telemedia",
+    "measure": "active_subscribers",
+    "label": "Total active pay DTH subscribers (TRAI Table 5.7), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 12667051,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 123,
+    "quote": "2. Bharti Telemedia Ltd. 1,26,67,051"
+   },
+   {
+    "company": "sundirect",
+    "measure": "active_subscribers",
+    "label": "Total active pay DTH subscribers (TRAI Table 5.7), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 10558699,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 123,
+    "quote": "3. Sun Direct TV Pvt. Ltd. 1,05,58,699"
+   },
+   {
+    "company": "jiostar",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported by the broadcaster (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 103,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "1. JioStar India Private Limited 103"
+   },
+   {
+    "company": "sonypni",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported by the broadcaster (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 28,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "4. Sony Pictures Networks India Private Limited 28"
+   },
+   {
+    "company": "eenadutv",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported by the broadcaster (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 14,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "6. Eenadu Television Private Limited 14"
+   },
+   {
+    "company": "timeshorizon",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported by the broadcaster (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 12,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "9. Times Horizon Private Limited 12"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "pay_broadcasters",
+    "label": "Number of pay broadcasters (TRAI Table 5.1), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 37,
+    "unit": "broadcasters",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 116,
+    "quote": "1. Number of pay Broadcasters 37 2. Number of permitted private satellite TV channels 918 3. Number of pay TV channels 342 Television Distribution 4. Number of licensed pay DTH Operators 04 5. Number of registered MSOs 735 6. Number of HITS Operators 02"
+   },
+   {
+    "measure": "permitted_satellite_tv_channels",
+    "label": "Private satellite TV channels permitted by the Ministry of Information and Broadcasting (TRAI Table 5.1), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 918,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 116,
+    "quote": "1. Number of pay Broadcasters 37 2. Number of permitted private satellite TV channels 918 3. Number of pay TV channels 342 Television Distribution 4. Number of licensed pay DTH Operators 04 5. Number of registered MSOs 735 6. Number of HITS Operators 02"
+   },
+   {
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels (TRAI Table 5.1), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 342,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 116,
+    "quote": "1. Number of pay Broadcasters 37 2. Number of permitted private satellite TV channels 918 3. Number of pay TV channels 342 Television Distribution 4. Number of licensed pay DTH Operators 04 5. Number of registered MSOs 735 6. Number of HITS Operators 02"
+   },
+   {
+    "measure": "registered_msos",
+    "label": "Multi-system operators (MSOs) registered with the Ministry of Information and Broadcasting (TRAI Table 5.1), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "31 Aug 2026",
+    "value": 735,
+    "unit": "operators",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 116,
+    "quote": "1. Number of pay Broadcasters 37 2. Number of permitted private satellite TV channels 918 3. Number of pay TV channels 342 Television Distribution 4. Number of licensed pay DTH Operators 04 5. Number of registered MSOs 735 6. Number of HITS Operators 02"
+   },
+   {
+    "measure": "pay_sd_hd_channels",
+    "label": "Pay TV channels in standard definition (SD) and high definition (HD), with about 567 free-to-air channels, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 238,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 15,
+    "quote": "Out of 342 pay channels, 238 are SD TV channels and 104 are HD TV channels. Apart from these pay channels reported to TRAI, remaining approximately 567 channels, permitted by MIB, are considered as Free-to-Air (FTA) channels."
+   },
+   {
+    "measure": "pay_channels_by_price_range",
+    "label": "Pay TV channels by monthly price range in rupees, SD and HD columns (TRAI Table 5.3); the value is the SD total, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 238,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 119,
+    "quote": "Less than 1 36 -- 1 to 5 74 10 5 to 12 54 17 12 to15 08 03 15 to 19 11 08 19 49 52 Greater than 19 06 14 Total 238 104"
+   },
+   {
+    "measure": "pay_channels_by_genre",
+    "label": "Pay TV channels by genre (TRAI Table 5.4), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 342,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "1 General Entertainment 107 2 Movies 63 3 News and Current Affairs 61 4 Sports 41 5 Kids 24 6 Infotainment 23 7 Music 17 8 Devotional 05 9 Miscellaneous 01 Total 342"
+   },
+   {
+    "measure": "pay_channels_by_broadcaster_rows_1_25",
+    "label": "Pay TV channels by broadcaster, rows 1 to 25 of 37 (TRAI Table 5.5); the value is row 1, JioStar India, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 103,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "1. JioStar India Private Limited 103 2. Zee Entertainment Enterprises Limited 43 3. SUN TV Network Limited 31 4. Sony Pictures Networks India Private Limited 28 5. Network 18 Media & Investment Limited 18 6. Eenadu Television Private Limited 14 7. Zee Media Corporation Limited 14 8. Discovery Communications India 14 9. Times Horizon Private Limited 12 10. Kalaignar TV Pvt Limited 06 11. Raj Television Network Limited 06 12. Tarang Broadcasting Company Limited 06 13. Mavis Satcom Limited 04 14. Warner Media India Private Limited 04 15. Celebrities Management Pvt Limited 04 16. Sarthak Music Private Limited 04 17. Silverstar Communications Limited 03 18. IN 10 Media Private Limited 03 19. TV Today Network Limited 02 20. Direct New Private Limited 02 21. New Delhi Television Limited 02 22. AETN 18 Media Pvt Limited 02 23. BBC Global News India Private Limited 02 24. MSM Worldwide Factual Media Private Limited 02 25. Information TV Private Limited 01"
+   },
+   {
+    "measure": "pay_channels_by_broadcaster_rows_26_37",
+    "label": "Pay TV channels by broadcaster, rows 26 to 37 and the total (TRAI Table 5.5), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 342,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 121,
+    "quote": "26. Polimer Media Private Limited 01 27. CSL Info Media Private Limited 01 28. Catvision Limited 01 29. Fame Media Private Limited 01 30. Independent News Service Pvt Limited 01 31. IBN Lokmat News Private Ltd 01 32. Bloomberg Television Production Services India 01 Private Limited 33. Lifestyle and Media Broadcasting Limited 01 34. Sidharth Broadcasting Private Limited 01 35. Suryansh Broadcasting Private Limited 01 36. Zee Akaash News Private Limited 01 37 Zoom Entertainment Network Limited 01 Total 342"
+   },
+   {
+    "measure": "tv_distribution_active_subscribers",
+    "label": "Total active subscribers reported by TV distribution platforms: DTH, MSOs, HITS and IPTV (TRAI Table 5.6), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 97.33,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 122,
+    "quote": "1. DTH Operators (4/4) 46.06 2. MSOs (202/735) 38.29††† 3. HITS Operators (2/2) 5.83 4. IPTV Operators (11/97) 7.15 Total 97.33"
+   },
+   {
+    "measure": "pay_dth_active_subscribers",
+    "label": "Total active pay DTH subscribers, all four operators, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 46.06,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 122,
+    "quote": "The total active subscriber base of pay DTH services has declined from 48.56 million in the quarter ending June 2026 to 46.06 million in the quarter ending September 2026."
+   },
+   {
+    "measure": "pay_dth_active_subscribers",
+    "label": "Total active pay DTH subscribers, all four operators, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Jun 2026",
+    "value": 48.56,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 122,
+    "quote": "The total active subscriber base of pay DTH services has declined from 48.56 million in the quarter ending June 2026 to 46.06 million in the quarter ending September 2026."
+   },
+   {
+    "measure": "pay_dth_active_subscribers_by_operator",
+    "label": "Total active pay DTH subscribers by operator (TRAI Table 5.7), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 46055041,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 123,
+    "quote": "1. Tata Play Ltd. 1,37,91,588 2. Bharti Telemedia Ltd. 1,26,67,051 3. Sun Direct TV Pvt. Ltd. 1,05,58,699 4. Dish TV India Ltd. 90,37,703 Total 4,60,55,041"
+   },
+   {
+    "measure": "mso_active_subscribers",
+    "label": "Total active cable subscribers reported by 202 of the 735 registered MSOs, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 38.29,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 124,
+    "quote": "202 MSOs (covering major portion of subscriber base) have reported a total active subscriber base of 38.29 million (including total active subscriber base of 28 MSOs that submitted report for QE June 2026 but not for QE September 2026. For such MSOs, total active subscriber base of June 2026 has been considered, while calculating the total active subscriber base for QE September 2026, for completeness) on 30th September 2026 to TRAI (this includes subscriber base of their JVs also), as against 37.24 million total active subscriber base reported by 127 MSOs on 30th June 2026."
+   },
+   {
+    "measure": "mso_active_subscribers_over_1mn",
+    "label": "Total active subscribers of MSOs with more than 1 million subscribers, by MSO (TRAI Table 5.8), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 28201367,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 125,
+    "quote": "1. GTPL Hathway Ltd. (including 8 JVs) 66,38,752 2. Hathway Digital Ltd. 43,30,204 3. Siti Networks Ltd. (including 6 JVs) 43,26,723 4. Kerala Communicators Cable Ltd. (KCCL) 41,35,569 5. Thamizhaga Cable TV Communication Ltd. (TCCL) 27,09,580 6. DEN Networks Ltd. 17,81,596 7. Tamil Nadu Arasu Cable TV Corporation Ltd. (TACTV) 16,71,144 8. Kal Cables Pvt. Ltd. 13,80,506 13,32,217 9. Indian Cable Net Company Ltd. (JV of Siti Networks) (included in Siti) 10. VK Digital Network Pvt. Ltd. 12,27,293 Total 2,82,01,367"
+   },
+   {
+    "measure": "hits_active_subscribers",
+    "label": "Total active subscribers of the two HITS operators (TRAI Table 5.10), TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 5826437,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 126,
+    "quote": "1. GTPL Hathway Ltd. 43,13,226 2. Hinduja Global Solutions Ltd. (NXT Digital) 15,13,211 Total 58,26,437"
+   },
+   {
+    "measure": "iptv_active_subscribers",
+    "label": "Total active IPTV subscribers reported by 11 operators, TRAI, The Indian Telecom Services Performance Indicators July-September 2026, released 1 Dec 2026 (read 21 Dec 2026 17:38 IST)",
+    "period": "30 Sep 2026",
+    "value": 7.15,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 16,
+    "quote": "A total active subscriber base of 7.15 million has been reported to TRAI by 11 IPTV operators as on 30th September 2026, as against 6.21 million total active subscriber base reported by 12 IPTV operators on 30th June 2026."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 20,
+  "companies_100cr_plus": 10,
+  "total_value_cr": 35030,
+  "total_value_text": "35,030",
+  "top5_share_pct": 93.1,
+  "top10_share_pct": 99.3,
+  "median_pe": 22.5,
+  "median_pb": 0.6,
+  "median_roe": 1.9,
+  "median_roce": 3.1,
+  "median_operating_margin": 2.9,
+  "median_sales_cagr": 3.8,
+  "median_profit_cagr": -19.7,
+  "median_return_1y": -28.4,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 23.1,
+  "with_pe_ttm": 6,
+  "rose_1y": 1,
+  "fell_1y": 9,
+  "with_return_1y": 10,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 6,
+  "pe_stored_differs": [
+   {
+    "symbol": "TVTODAY",
+    "pe_stored": 21.51,
+    "pe_ttm": 22.9,
+    "differs_pct": -6.1
+   },
+   {
+    "symbol": "AQYLON",
+    "pe_stored": 193.6,
+    "pe_ttm": 172.32,
+    "differs_pct": 12.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 13,
+   "revenue": [
+    5842.4,
+    5826.6,
+    5448.7,
+    6031.2,
+    5967.1
+   ],
+   "net_profit": [
+    284.3,
+    248.9,
+    -261.5,
+    395.2,
+    87.5
+   ],
+   "revenue_text": [
+    "5,842",
+    "5,827",
+    "5,449",
+    "6,031",
+    "5,967"
+   ],
+   "net_profit_text": [
+    "284",
+    "249",
+    "−262",
+    "395",
+    "88"
+   ],
+   "revenue_yoy_pct": 2.1,
+   "revenue_qoq_pct": -1.1,
+   "net_profit_yoy_pct": -69.2,
+   "net_profit_qoq_pct": -77.9,
+   "op_margin_pct": [
+    19.6,
+    15.0,
+    2.9,
+    14.8,
+    10.3
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 5
+ },
+ "companies": [
+  {
+   "symbol": "SUNTV",
+   "isin": "INE424H01027",
+   "name": "Sun TV Network Ltd",
+   "market_cap": 23117.01,
+   "pe": 15.02,
+   "pb": 1.72,
+   "roe": 11.45,
+   "roce": 15.12,
+   "dividend_yield": 2.13,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.41,
+   "profit_cagr": -1.13,
+   "operating_margin": 45.26,
+   "return_1y": 7.01,
+   "ret_3m": 29.86,
+   "ret_6m": 12.4,
+   "pct_from_high": 17.89,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "23,117",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": 1540.33,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.01,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 66.0
+  },
+  {
+   "symbol": "ZEEL",
+   "isin": "INE256A01028",
+   "name": "Zee Entertainment Enterprises Ltd",
+   "market_cap": 6111.79,
+   "pe": 34.6,
+   "pb": 0.49,
+   "roe": 1.43,
+   "roce": 1.1,
+   "dividend_yield": 3.14,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 0.94,
+   "profit_cagr": -19.34,
+   "operating_margin": 1.72,
+   "return_1y": -29.68,
+   "ret_3m": -19.07,
+   "ret_6m": -43.08,
+   "pct_from_high": 46.26,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "6,112",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": 177.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 34.53,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 17.4
+  },
+  {
+   "symbol": "HATHWAY",
+   "isin": "INE982F01036",
+   "name": "Hathway Cable & Datacom Ltd",
+   "market_cap": 1578.93,
+   "pe": 23.47,
+   "pb": 0.35,
+   "roe": 1.51,
+   "roce": 2.11,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.42,
+   "profit_cagr": -20.1,
+   "operating_margin": 4.11,
+   "return_1y": -27.19,
+   "ret_3m": -10.92,
+   "ret_6m": -23.36,
+   "pct_from_high": 30.64,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "1,579",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": 67.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.31,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.5
+  },
+  {
+   "symbol": "DEN",
+   "isin": "INE947J01015",
+   "name": "Den Networks Ltd",
+   "market_cap": 1126.24,
+   "pe": 7.53,
+   "pb": 0.29,
+   "roe": 3.88,
+   "roce": 4.97,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -5.71,
+   "profit_cagr": -3.49,
+   "operating_margin": 16.33,
+   "return_1y": -23.53,
+   "ret_3m": -11.01,
+   "ret_6m": -24.34,
+   "pct_from_high": 31.89,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "1,126",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": 149.55,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.53,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.2
+  },
+  {
+   "symbol": "NDTV",
+   "isin": "INE155G01029",
+   "name": "New Delhi Television Ltd",
+   "market_cap": 685.41,
+   "pe": null,
+   "pb": 5.35,
+   "roe": 2109.73,
+   "roce": -86.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": -19.27,
+   "sales_cagr": 8.12,
+   "profit_cagr": null,
+   "operating_margin": -52.31,
+   "return_1y": -29.7,
+   "ret_3m": -15.3,
+   "ret_6m": -26.94,
+   "pct_from_high": 41.9,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "685",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": -323.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "GTPL",
+   "isin": "INE869I01013",
+   "name": "GTPL Hathway Ltd",
+   "market_cap": 584.82,
+   "pe": null,
+   "pb": 0.52,
+   "roe": -0.23,
+   "roce": 2.12,
+   "dividend_yield": 3.85,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 8.56,
+   "profit_cagr": -39.1,
+   "operating_margin": 0.91,
+   "return_1y": -48.83,
+   "ret_3m": -9.84,
+   "ret_6m": -19.83,
+   "pct_from_high": 52.25,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "585",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": -2.62,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "TVTODAY",
+   "isin": "INE038F01029",
+   "name": "TV Today Network Ltd",
+   "market_cap": 578.79,
+   "pe": 21.51,
+   "pb": 0.64,
+   "roe": 2.27,
+   "roce": 4.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 0.65,
+   "profit_cagr": -35.79,
+   "operating_margin": 5.56,
+   "return_1y": -26.51,
+   "ret_3m": -10.5,
+   "ret_6m": -8.62,
+   "pct_from_high": 35.85,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "579",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": 25.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.9,
+   "pe_stored_vs_ttm_pct": -6.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "ZEEMEDIA",
+   "isin": "INE966H01019",
+   "name": "Zee Media Corporation Ltd",
+   "market_cap": 432.51,
+   "pe": null,
+   "pb": 1.81,
+   "roe": -4.76,
+   "roce": -1.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 3.18,
+   "profit_cagr": -52.16,
+   "operating_margin": 0.02,
+   "return_1y": -23.8,
+   "ret_3m": -6.06,
+   "ret_6m": -18.08,
+   "pct_from_high": 36.17,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "433",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": -11.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "DISHTV",
+   "isin": "INE836F01026",
+   "name": "Dish TV India Ltd",
+   "market_cap": 338.8,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 19.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -18.58,
+   "profit_cagr": -7.27,
+   "operating_margin": -66.37,
+   "return_1y": -51.27,
+   "ret_3m": -26.72,
+   "ret_6m": -39.05,
+   "pct_from_high": 56.71,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "339",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": -1162.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "AQYLON",
+   "isin": "INE416A01051",
+   "name": "Aqylon Nexus Ltd",
+   "market_cap": 239.52,
+   "pe": 193.6,
+   "pb": null,
+   "roe": null,
+   "roce": 83.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 111.76,
+   "profit_cagr": null,
+   "operating_margin": 49.46,
+   "return_1y": -99.43,
+   "ret_3m": -47.33,
+   "ret_6m": -80.29,
+   "pct_from_high": 95.46,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "240",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": 1.39,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 172.32,
+   "pe_stored_vs_ttm_pct": 12.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "BAGFILMS",
+   "isin": "INE116D01028",
+   "name": "BAG Films & Media Ltd",
+   "market_cap": 81.72,
+   "pe": 15.2,
+   "pb": 0.44,
+   "roe": 2.9,
+   "roce": 6.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 8.36,
+   "profit_cagr": null,
+   "operating_margin": 11.78,
+   "return_1y": -42.02,
+   "ret_3m": -15.63,
+   "ret_6m": -26.31,
+   "pct_from_high": 48.63,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "82",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": 5.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.54,
+   "pe_stored_vs_ttm_pct": -2.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "SITINET",
+   "isin": "INE965H01011",
+   "name": "Siti Networks Ltd",
+   "market_cap": 42.73,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 8.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -6.15,
+   "profit_cagr": 2.07,
+   "operating_margin": -8.06,
+   "return_1y": 25.64,
+   "ret_3m": 75.0,
+   "ret_6m": 40.0,
+   "pct_from_high": 0.0,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "43",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": -196.85,
+   "ttm_quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "RAJTV",
+   "isin": "INE952H01027",
+   "name": "Raj Television Network Ltd",
+   "market_cap": 41.48,
+   "pe": 44.33,
+   "pb": 0.33,
+   "roe": 0.76,
+   "roce": 2.51,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": -2.2,
+   "profit_cagr": 43.11,
+   "operating_margin": 5.51,
+   "return_1y": -81.62,
+   "ret_3m": -7.21,
+   "ret_6m": -36.36,
+   "pct_from_high": 82.42,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "41",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": 0.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 44.13,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "540821",
+   "isin": "INE994R01028",
+   "name": "Crystal Business System Ltd",
+   "market_cap": 19.05,
+   "pe": 201.0,
+   "pb": 1.47,
+   "roe": 0.87,
+   "roce": 3.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.14,
+   "sales_cagr": -17.33,
+   "profit_cagr": null,
+   "operating_margin": 6.66,
+   "return_1y": -5.63,
+   "ret_3m": 2.03,
+   "ret_6m": -13.36,
+   "pct_from_high": 45.24,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "19",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "540023",
+   "isin": "INE621I01042",
+   "name": "Colorchips New Media Ltd",
+   "market_cap": 16.47,
+   "pe": null,
+   "pb": 0.98,
+   "roe": -9.0,
+   "roce": -8.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -93.06,
+   "profit_cagr": -91.55,
+   "operating_margin": -1053.43,
+   "return_1y": -45.27,
+   "ret_3m": -12.14,
+   "ret_6m": -27.11,
+   "pct_from_high": 49.4,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "16",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "521062",
+   "isin": "INE814L01013",
+   "name": "Perfect-octave Media Projects Ltd",
+   "market_cap": 11.69,
+   "pe": 12.59,
+   "pb": 1.24,
+   "roe": 9.71,
+   "roce": 9.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": -24.78,
+   "profit_cagr": null,
+   "operating_margin": -493.59,
+   "return_1y": -35.85,
+   "ret_3m": -5.82,
+   "ret_6m": -17.87,
+   "pct_from_high": 50.8,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "12",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "509073",
+   "isin": "INE525B01016",
+   "name": "Hathway Bhawani Cabletel & Datacom",
+   "market_cap": 8.1,
+   "pe": null,
+   "pb": 4.93,
+   "roe": -7.93,
+   "roce": -0.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -11.33,
+   "profit_cagr": null,
+   "operating_margin": -0.04,
+   "return_1y": -27.43,
+   "ret_3m": -16.67,
+   "ret_6m": -13.27,
+   "pct_from_high": 37.5,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "8",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": -0.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "TVVISION",
+   "isin": "INE871L01013",
+   "name": "TV Vision Ltd",
+   "market_cap": 6.39,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 18.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -26.92,
+   "profit_cagr": -8.22,
+   "operating_margin": -474.17,
+   "return_1y": -82.3,
+   "ret_3m": -37.26,
+   "ret_6m": -69.16,
+   "pct_from_high": 86.48,
+   "sector": "TV Broadcasting & Software Production",
+   "market_cap_text": "6",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ORTEL",
+   "isin": "INE849L01019",
+   "name": "Ortel Communications Ltd",
+   "market_cap": 5.38,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -29.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -28.25,
+   "profit_cagr": null,
+   "operating_margin": -38.3,
+   "return_1y": -12.35,
+   "ret_3m": -15.34,
+   "ret_6m": -4.49,
+   "pct_from_high": 32.37,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "5",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "533268",
+   "isin": "INE351L01016",
+   "name": "Sea Tv Network Ltd",
+   "market_cap": 3.2,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 15.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -8.29,
+   "profit_cagr": null,
+   "operating_margin": -10.14,
+   "return_1y": -33.81,
+   "ret_3m": -9.09,
+   "ret_6m": -15.66,
+   "pct_from_high": 51.01,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "3",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Entertainment",
+   "nse_industry": "Entertainment",
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SUNTV",
+   "name": "Sun TV Network Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1299.9,
+    862.2,
+    882.5,
+    1457.9,
+    940.3
+   ],
+   "operating_profit": [
+    784.5,
+    419.6,
+    390.7,
+    735.3,
+    450.0
+   ],
+   "net_profit": [
+    354.7,
+    324.3,
+    232.3,
+    619.1,
+    364.6
+   ],
+   "other_income": [
+    139.9,
+    137.1,
+    99.7,
+    176.5,
+    138.3
+   ],
+   "total_income": [
+    1439.8,
+    999.3,
+    982.2,
+    1634.4,
+    1078.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -27.7,
+   "revenue_qoq_pct": -35.5,
+   "net_profit_yoy_pct": 2.8,
+   "op_margin_pct": [
+    60.3,
+    48.7,
+    44.3,
+    50.4,
+    47.9
+   ],
+   "revenue_text": [
+    "1,300",
+    "862",
+    "883",
+    "1,458",
+    "940"
+   ],
+   "net_profit_text": [
+    "355",
+    "324",
+    "232",
+    "619",
+    "365"
+   ],
+   "other_income_text": [
+    "140",
+    "137",
+    "100",
+    "177",
+    "138"
+   ],
+   "total_income_text": [
+    "1,440",
+    "999",
+    "982",
+    "1,634",
+    "1,079"
+   ],
+   "total_income_yoy_pct": -25.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3585,
+    3772,
+    4282,
+    4015,
+    4335
+   ],
+   "net_profit_yearly": [
+    1642,
+    1706,
+    1926,
+    1704,
+    1441
+   ],
+   "operating_profit_yearly": [
+    2287,
+    2393,
+    2638,
+    2133,
+    2214
+   ],
+   "op_margin_yearly_pct": [
+    63.8,
+    63.4,
+    61.6,
+    53.1,
+    51.1
+   ],
+   "revenue_cagr_4y_pct": 4.9,
+   "ttm_net_profit": 1540.33,
+   "pe_ttm": 15.01
+  },
+  {
+   "symbol": "ZEEL",
+   "name": "Zee Entertainment Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1969.2,
+    2280.1,
+    2024.8,
+    1907.3,
+    2224.6
+   ],
+   "operating_profit": [
+    159.0,
+    255.6,
+    -254.8,
+    99.6,
+    85.8
+   ],
+   "net_profit": [
+    76.5,
+    155.3,
+    -102.4,
+    76.3,
+    47.8
+   ],
+   "other_income": [
+    26.4,
+    18.4,
+    76.3,
+    31.2,
+    22.6
+   ],
+   "total_income": [
+    1995.6,
+    2298.5,
+    2101.1,
+    1938.5,
+    2247.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.0,
+   "revenue_qoq_pct": 16.6,
+   "net_profit_yoy_pct": -37.5,
+   "op_margin_pct": [
+    8.1,
+    11.2,
+    -12.6,
+    5.2,
+    3.9
+   ],
+   "revenue_text": [
+    "1,969",
+    "2,280",
+    "2,025",
+    "1,907",
+    "2,225"
+   ],
+   "net_profit_text": [
+    "76",
+    "155",
+    "−102",
+    "76",
+    "48"
+   ],
+   "other_income_text": [
+    "26",
+    "18",
+    "76",
+    "31",
+    "23"
+   ],
+   "total_income_text": [
+    "1,996",
+    "2,298",
+    "2,101",
+    "1,938",
+    "2,247"
+   ],
+   "total_income_yoy_pct": 12.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8189,
+    8088,
+    8637,
+    8294,
+    8099
+   ],
+   "net_profit_yearly": [
+    965,
+    48,
+    141,
+    680,
+    273
+   ],
+   "operating_profit_yearly": [
+    1718,
+    1107,
+    911,
+    1212,
+    399
+   ],
+   "op_margin_yearly_pct": [
+    21.0,
+    13.7,
+    10.5,
+    14.6,
+    4.9
+   ],
+   "revenue_cagr_4y_pct": -0.3,
+   "ttm_net_profit": 177.0,
+   "pe_ttm": 34.53
+  },
+  {
+   "symbol": "HATHWAY",
+   "name": "Hathway Cable & Datacom Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    536.7,
+    536.6,
+    545.9,
+    565.1,
+    567.5
+   ],
+   "operating_profit": [
+    80.9,
+    77.4,
+    76.0,
+    75.4,
+    58.7
+   ],
+   "net_profit": [
+    18.3,
+    21.7,
+    11.3,
+    24.5,
+    10.2
+   ],
+   "other_income": [
+    18.8,
+    21.1,
+    20.4,
+    32.3,
+    31.1
+   ],
+   "total_income": [
+    555.5,
+    557.6,
+    566.2,
+    597.4,
+    598.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.7,
+   "revenue_qoq_pct": 0.4,
+   "net_profit_yoy_pct": -44.1,
+   "op_margin_pct": [
+    15.1,
+    14.4,
+    13.9,
+    13.3,
+    10.4
+   ],
+   "revenue_text": [
+    "537",
+    "537",
+    "546",
+    "565",
+    "568"
+   ],
+   "net_profit_text": [
+    "18",
+    "22",
+    "11",
+    "24",
+    "10"
+   ],
+   "other_income_text": [
+    "19",
+    "21",
+    "20",
+    "32",
+    "31"
+   ],
+   "total_income_text": [
+    "555",
+    "558",
+    "566",
+    "597",
+    "599"
+   ],
+   "total_income_yoy_pct": 7.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1793,
+    1858,
+    1981,
+    2040,
+    2150
+   ],
+   "net_profit_yearly": [
+    130,
+    65,
+    99,
+    93,
+    82
+   ],
+   "operating_profit_yearly": [
+    393,
+    315,
+    322,
+    341,
+    322
+   ],
+   "op_margin_yearly_pct": [
+    21.9,
+    17.0,
+    16.3,
+    16.7,
+    15.0
+   ],
+   "revenue_cagr_4y_pct": 4.6,
+   "ttm_net_profit": 67.74,
+   "pe_ttm": 23.31
+  },
+  {
+   "symbol": "DEN",
+   "name": "Den Networks Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    241.4,
+    251.0,
+    240.6,
+    242.8,
+    232.6
+   ],
+   "operating_profit": [
+    19.0,
+    13.1,
+    15.3,
+    12.7,
+    10.1
+   ],
+   "net_profit": [
+    35.2,
+    38.0,
+    38.4,
+    36.7,
+    36.5
+   ],
+   "other_income": [
+    51.7,
+    56.9,
+    52.9,
+    55.4,
+    60.7
+   ],
+   "total_income": [
+    293.1,
+    307.9,
+    293.5,
+    298.2,
+    293.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.7,
+   "revenue_qoq_pct": -4.2,
+   "net_profit_yoy_pct": 3.7,
+   "op_margin_pct": [
+    7.9,
+    5.2,
+    6.4,
+    5.2,
+    4.3
+   ],
+   "revenue_text": [
+    "241",
+    "251",
+    "241",
+    "243",
+    "233"
+   ],
+   "net_profit_text": [
+    "35",
+    "38",
+    "38",
+    "37",
+    "36"
+   ],
+   "other_income_text": [
+    "52",
+    "57",
+    "53",
+    "55",
+    "61"
+   ],
+   "total_income_text": [
+    "293",
+    "308",
+    "293",
+    "298",
+    "293"
+   ],
+   "total_income_yoy_pct": 0.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1226,
+    1130,
+    1081,
+    1005,
+    974
+   ],
+   "net_profit_yearly": [
+    176,
+    243,
+    215,
+    200,
+    166
+   ],
+   "operating_profit_yearly": [
+    203,
+    152,
+    155,
+    112,
+    68
+   ],
+   "op_margin_yearly_pct": [
+    16.6,
+    13.5,
+    14.3,
+    11.1,
+    7.0
+   ],
+   "revenue_cagr_4y_pct": -5.6,
+   "ttm_net_profit": 149.55,
+   "pe_ttm": 7.53
+  },
+  {
+   "symbol": "NDTV",
+   "name": "New Delhi Television Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    122.3,
+    150.4,
+    148.0,
+    117.2,
+    129.5
+   ],
+   "operating_profit": [
+    -56.9,
+    -61.4,
+    -84.6,
+    -67.7,
+    -50.4
+   ],
+   "net_profit": [
+    -74.1,
+    -80.2,
+    -97.8,
+    -81.6,
+    -63.3
+   ],
+   "other_income": [
+    2.7,
+    1.8,
+    2.6,
+    2.7,
+    4.9
+   ],
+   "total_income": [
+    125.0,
+    152.2,
+    150.6,
+    120.0,
+    134.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.9,
+   "revenue_qoq_pct": 10.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -46.5,
+    -40.8,
+    -57.2,
+    -57.8,
+    -39.0
+   ],
+   "revenue_text": [
+    "122",
+    "150",
+    "148",
+    "117",
+    "129"
+   ],
+   "net_profit_text": [
+    "−74",
+    "−80",
+    "−98",
+    "−82",
+    "−63"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "3",
+    "3",
+    "5"
+   ],
+   "total_income_text": [
+    "125",
+    "152",
+    "151",
+    "120",
+    "134"
+   ],
+   "total_income_yoy_pct": 7.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    396,
+    386,
+    370,
+    465,
+    528
+   ],
+   "net_profit_yearly": [
+    80,
+    49,
+    -20,
+    -216,
+    -323
+   ],
+   "operating_profit_yearly": [
+    98,
+    57,
+    -29,
+    -179,
+    -260
+   ],
+   "op_margin_yearly_pct": [
+    24.8,
+    14.8,
+    -7.8,
+    -38.4,
+    -49.3
+   ],
+   "revenue_cagr_4y_pct": 7.4,
+   "ttm_net_profit": -323.0,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GTPL",
+   "name": "GTPL Hathway Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    959.0,
+    932.6,
+    923.8,
+    1015.4,
+    1143.1
+   ],
+   "operating_profit": [
+    104.2,
+    113.4,
+    80.4,
+    104.7,
+    106.9
+   ],
+   "net_profit": [
+    9.2,
+    11.0,
+    -15.0,
+    2.3,
+    -0.9
+   ],
+   "other_income": [
+    5.9,
+    5.5,
+    10.6,
+    4.5,
+    3.4
+   ],
+   "total_income": [
+    964.9,
+    938.2,
+    934.4,
+    1019.9,
+    1146.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.2,
+   "revenue_qoq_pct": 12.6,
+   "net_profit_yoy_pct": -110.1,
+   "op_margin_pct": [
+    10.9,
+    12.2,
+    8.7,
+    10.3,
+    9.4
+   ],
+   "revenue_text": [
+    "959",
+    "933",
+    "924",
+    "1,015",
+    "1,143"
+   ],
+   "net_profit_text": [
+    "9",
+    "11",
+    "−15",
+    "2",
+    "−1"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "11",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "965",
+    "938",
+    "934",
+    "1,020",
+    "1,146"
+   ],
+   "total_income_yoy_pct": 18.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2414,
+    2664,
+    3212,
+    3477,
+    3719
+   ],
+   "net_profit_yearly": [
+    200,
+    114,
+    107,
+    48,
+    16
+   ],
+   "operating_profit_yearly": [
+    528,
+    466,
+    478,
+    432,
+    405
+   ],
+   "op_margin_yearly_pct": [
+    21.9,
+    17.5,
+    14.9,
+    12.4,
+    10.9
+   ],
+   "revenue_cagr_4y_pct": 11.4,
+   "ttm_net_profit": -2.62,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "TVTODAY",
+   "name": "TV Today Network Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    187.6,
+    212.4,
+    213.5,
+    206.2,
+    194.4
+   ],
+   "operating_profit": [
+    3.5,
+    12.7,
+    4.6,
+    15.8,
+    9.2
+   ],
+   "net_profit": [
+    -2.0,
+    -0.1,
+    9.0,
+    10.3,
+    7.8
+   ],
+   "other_income": [
+    9.8,
+    7.2,
+    13.6,
+    6.4,
+    10.5
+   ],
+   "total_income": [
+    197.3,
+    219.5,
+    227.0,
+    212.7,
+    204.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.6,
+   "revenue_qoq_pct": -5.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    1.9,
+    6.0,
+    2.1,
+    7.7,
+    4.7
+   ],
+   "revenue_text": [
+    "188",
+    "212",
+    "213",
+    "206",
+    "194"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−0",
+    "9",
+    "10",
+    "8"
+   ],
+   "other_income_text": [
+    "10",
+    "7",
+    "14",
+    "6",
+    "11"
+   ],
+   "total_income_text": [
+    "197",
+    "220",
+    "227",
+    "213",
+    "205"
+   ],
+   "total_income_yoy_pct": 3.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    930,
+    878,
+    952,
+    993,
+    809
+   ],
+   "net_profit_yearly": [
+    182,
+    88,
+    56,
+    75,
+    14
+   ],
+   "operating_profit_yearly": [
+    244,
+    131,
+    89,
+    100,
+    31
+   ],
+   "op_margin_yearly_pct": [
+    26.3,
+    14.9,
+    9.3,
+    10.0,
+    3.8
+   ],
+   "revenue_cagr_4y_pct": -3.4,
+   "ttm_net_profit": 25.27,
+   "pe_ttm": 22.9
+  },
+  {
+   "symbol": "ZEEMEDIA",
+   "name": "Zee Media Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    178.7,
+    240.3,
+    157.8,
+    190.8,
+    181.4
+   ],
+   "operating_profit": [
+    17.1,
+    78.2,
+    -9.3,
+    16.3,
+    4.5
+   ],
+   "net_profit": [
+    -15.5,
+    52.8,
+    -26.5,
+    -12.1,
+    -25.6
+   ],
+   "other_income": [
+    1.2,
+    1.0,
+    14.2,
+    1.7,
+    1.0
+   ],
+   "total_income": [
+    180.0,
+    241.3,
+    171.9,
+    192.5,
+    182.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 1.5,
+   "revenue_qoq_pct": -4.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    9.6,
+    32.5,
+    -5.9,
+    8.5,
+    2.5
+   ],
+   "revenue_text": [
+    "179",
+    "240",
+    "158",
+    "191",
+    "181"
+   ],
+   "net_profit_text": [
+    "−16",
+    "53",
+    "−27",
+    "−12",
+    "−26"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "14",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "180",
+    "241",
+    "172",
+    "193",
+    "182"
+   ],
+   "total_income_yoy_pct": 1.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    867,
+    721,
+    638,
+    622,
+    759
+   ],
+   "net_profit_yearly": [
+    -118,
+    -69,
+    -98,
+    -119,
+    2
+   ],
+   "operating_profit_yearly": [
+    254,
+    66,
+    -39,
+    -18,
+    106
+   ],
+   "op_margin_yearly_pct": [
+    29.3,
+    9.1,
+    -6.1,
+    -3.0,
+    13.9
+   ],
+   "revenue_cagr_4y_pct": -3.3,
+   "ttm_net_profit": -11.47,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DISHTV",
+   "name": "Dish TV India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    291.1,
+    299.1,
+    243.1,
+    265.8,
+    292.1
+   ],
+   "operating_profit": [
+    31.9,
+    -41.5,
+    -70.0,
+    -108.7,
+    -72.9
+   ],
+   "net_profit": [
+    -132.7,
+    -276.2,
+    -303.9,
+    -286.3,
+    -295.7
+   ],
+   "other_income": [
+    8.2,
+    5.7,
+    10.8,
+    5.6,
+    2.8
+   ],
+   "total_income": [
+    299.3,
+    304.7,
+    253.9,
+    271.5,
+    294.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.3,
+   "revenue_qoq_pct": 9.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    10.9,
+    -13.9,
+    -28.8,
+    -40.9,
+    -25.0
+   ],
+   "revenue_text": [
+    "291",
+    "299",
+    "243",
+    "266",
+    "292"
+   ],
+   "net_profit_text": [
+    "−133",
+    "−276",
+    "−304",
+    "−286",
+    "−296"
+   ],
+   "other_income_text": [
+    "8",
+    "6",
+    "11",
+    "6",
+    "3"
+   ],
+   "total_income_text": [
+    "299",
+    "305",
+    "254",
+    "271",
+    "295"
+   ],
+   "total_income_yoy_pct": -1.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2802,
+    2262,
+    1857,
+    1568,
+    1163
+   ],
+   "net_profit_yearly": [
+    -1831,
+    -1684,
+    -1967,
+    -488,
+    -807
+   ],
+   "operating_profit_yearly": [
+    1644,
+    913,
+    754,
+    529,
+    -7
+   ],
+   "op_margin_yearly_pct": [
+    58.7,
+    40.4,
+    40.6,
+    33.8,
+    -0.6
+   ],
+   "revenue_cagr_4y_pct": -19.7,
+   "ttm_net_profit": -1162.24,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AQYLON",
+   "name": "Aqylon Nexus Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4.3,
+    5.0,
+    3.9,
+    8.5,
+    8.2
+   ],
+   "operating_profit": [
+    -0.7,
+    1.8,
+    0.1,
+    4.9,
+    6.5
+   ],
+   "net_profit": [
+    14.1,
+    1.5,
+    -8.0,
+    4.3,
+    3.6
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    4.3,
+    5.0,
+    3.9,
+    8.5,
+    8.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 90.1,
+   "revenue_qoq_pct": -2.5,
+   "net_profit_yoy_pct": -74.2,
+   "op_margin_pct": [
+    -16.6,
+    37.0,
+    2.6,
+    58.0,
+    79.0
+   ],
+   "revenue_text": [
+    "4",
+    "5",
+    "4",
+    "8",
+    "8"
+   ],
+   "net_profit_text": [
+    "14",
+    "1",
+    "−8",
+    "4",
+    "4"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "5",
+    "4",
+    "9",
+    "8"
+   ],
+   "total_income_yoy_pct": 91.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    0,
+    2,
+    6,
+    13
+   ],
+   "net_profit_yearly": [
+    -21,
+    -21,
+    -22,
+    -22,
+    6
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -1,
+    -3,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    -210.0,
+    9.2,
+    4.0
+   ],
+   "ttm_net_profit": 1.39,
+   "pe_ttm": 172.32
+  },
+  {
+   "symbol": "BAGFILMS",
+   "name": "BAG Films & Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    35.8,
+    39.9,
+    42.9,
+    38.6,
+    34.4
+   ],
+   "operating_profit": [
+    3.4,
+    2.9,
+    6.2,
+    7.2,
+    4.2
+   ],
+   "net_profit": [
+    0.4,
+    0.7,
+    1.1,
+    2.6,
+    0.9
+   ],
+   "other_income": [
+    0.1,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    35.8,
+    40.0,
+    43.9,
+    38.6,
+    34.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.9,
+   "revenue_qoq_pct": -11.0,
+   "net_profit_yoy_pct": 155.6,
+   "op_margin_pct": [
+    9.5,
+    7.2,
+    14.4,
+    18.6,
+    12.3
+   ],
+   "revenue_text": [
+    "36",
+    "40",
+    "43",
+    "39",
+    "34"
+   ],
+   "net_profit_text": [
+    "0",
+    "1",
+    "1",
+    "3",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "36",
+    "40",
+    "44",
+    "39",
+    "34"
+   ],
+   "total_income_yoy_pct": -4.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    121,
+    112,
+    132,
+    136,
+    150
+   ],
+   "net_profit_yearly": [
+    3,
+    -2,
+    4,
+    6,
+    4
+   ],
+   "operating_profit_yearly": [
+    20,
+    13,
+    22,
+    21,
+    18
+   ],
+   "op_margin_yearly_pct": [
+    16.7,
+    11.4,
+    16.3,
+    15.2,
+    11.9
+   ],
+   "revenue_cagr_4y_pct": 5.6,
+   "ttm_net_profit": 5.26,
+   "pe_ttm": 15.54
+  },
+  {
+   "symbol": "SITINET",
+   "name": "Siti Networks Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025"
+   ],
+   "revenue": [
+    302.5,
+    279.2,
+    288.5,
+    270.7,
+    296.1
+   ],
+   "operating_profit": [
+    -0.9,
+    -13.9,
+    -8.4,
+    -1.7,
+    -2.7
+   ],
+   "net_profit": [
+    -50.6,
+    -61.5,
+    -50.7,
+    -45.2,
+    -39.4
+   ],
+   "other_income": [
+    5.5,
+    5.5,
+    18.0,
+    7.0,
+    5.6
+   ],
+   "total_income": [
+    308.0,
+    284.6,
+    306.5,
+    277.7,
+    301.7
+   ],
+   "latest_quarter": "Sep 2025",
+   "revenue_yoy_pct": -2.1,
+   "revenue_qoq_pct": 9.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.3,
+    -5.0,
+    -2.9,
+    -0.6,
+    -0.9
+   ],
+   "revenue_text": [
+    "303",
+    "279",
+    "289",
+    "271",
+    "296"
+   ],
+   "net_profit_text": [
+    "−51",
+    "−62",
+    "−51",
+    "−45",
+    "−39"
+   ],
+   "other_income_text": [
+    "6",
+    "5",
+    "18",
+    "7",
+    "6"
+   ],
+   "total_income_text": [
+    "308",
+    "285",
+    "306",
+    "278",
+    "302"
+   ],
+   "total_income_yoy_pct": -2.1,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    1537,
+    1446,
+    1345,
+    1291,
+    1179
+   ],
+   "net_profit_yearly": [
+    -241,
+    -252,
+    -280,
+    -184,
+    -209
+   ],
+   "operating_profit_yearly": [
+    242,
+    186,
+    119,
+    30,
+    -16
+   ],
+   "op_margin_yearly_pct": [
+    15.8,
+    12.9,
+    8.9,
+    2.3,
+    -1.4
+   ],
+   "revenue_cagr_4y_pct": -6.4,
+   "ttm_net_profit": -196.85,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RAJTV",
+   "name": "Raj Television Network Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15.8,
+    16.4,
+    21.3,
+    15.0,
+    18.5
+   ],
+   "operating_profit": [
+    1.1,
+    0.9,
+    0.8,
+    -0.4,
+    3.0
+   ],
+   "net_profit": [
+    0.2,
+    0.1,
+    0.2,
+    -1.0,
+    1.7
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    15.8,
+    16.4,
+    21.8,
+    15.0,
+    18.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.3,
+   "revenue_qoq_pct": 23.5,
+   "net_profit_yoy_pct": 888.2,
+   "op_margin_pct": [
+    6.9,
+    5.4,
+    3.7,
+    -2.5,
+    16.0
+   ],
+   "revenue_text": [
+    "16",
+    "16",
+    "21",
+    "15",
+    "18"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "−1",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "16",
+    "16",
+    "22",
+    "15",
+    "18"
+   ],
+   "total_income_yoy_pct": 17.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    69,
+    85,
+    106,
+    126,
+    70
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    -21,
+    1
+   ],
+   "operating_profit_yearly": [
+    12,
+    6,
+    5,
+    -20,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    16.9,
+    6.7,
+    4.5,
+    -15.7,
+    5.9
+   ],
+   "revenue_cagr_4y_pct": 0.3,
+   "ttm_net_profit": 0.94,
+   "pe_ttm": 44.13
+  },
+  {
+   "symbol": "540821",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "540023",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "521062",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "509073",
+   "name": "Hathway Bhawani Cabletel & Datacom",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "operating_profit": [
+    0.0,
+    0.1,
+    -0.0,
+    0.1,
+    -0.1
+   ],
+   "net_profit": [
+    -0.0,
+    0.0,
+    -0.2,
+    0.1,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    0.6,
+    0.6,
+    0.6,
+    0.7,
+    0.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -13.3,
+   "revenue_qoq_pct": -10.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    3.3,
+    12.1,
+    -0.0,
+    10.3,
+    -13.5
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "−0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": -13.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    28.8,
+    14.1,
+    6.3,
+    1.6,
+    5.0
+   ],
+   "revenue_cagr_4y_pct": -11.1,
+   "ttm_net_profit": -0.13,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "TVVISION",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "ORTEL",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "533268",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "20 listed companies; FinLit covers 1, worth ₹0.24 lakh Cr. Sun TV's revenue fell 28% in Jul–Sep 2026, but lower costs lifted profit 3%; pay DTH homes keep falling. The median stock trades at 16.3× earnings and is up 16% in a year.",
+     "text": "Companies 20 1 with full data Total market value ₹24,014 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +2.8% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 16.3× Companies with a profit Median 1-year move +16.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue fell 27.7% but profit rose 2.8%: costs fell even faster.",
+     "text": "30 Oct Sun TV Network : revenue ₹940 Cr (−27.7%); profit ₹365 Cr (+2.8%); expenses ₹609 Cr (−34%). 30 Oct It declared a second interim dividend of ₹3.75 a share; Apr–Sep profit was ₹984 Cr (+11%). Nov Pay DTH subscribers fell to 46.06 million at end-September 2026 from 48.56 million at end-June. TRAI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run TV channels and make shows, earning from advertising and subscription fees.",
+     "text": "Sun TV runs Tamil, Telugu, Kannada and Malayalam channels and the Sun NXT app, and owns cricket teams including Sunrisers Hyderabad. It earns from ads and subscription revenue i . FinLit lists 20 companies here; only Sun TV has full data. Zee Entertainment and Network18 have no sub-industry in FinLit. Who does what Company What it does Sun TV Network Regional TV channels, Sun NXT, cricket teams"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Sun TV is the only company here with FinLit data, so the table below sets out its quarter, with two broadcasters FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Regional TV and cricket Sun TV Network ₹0.24 lakh Cr −27.7% ₹365 Cr +2.8% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sun TV, Jul–Sep 2026, and other broadcasters Measure or company Jul–Sep 2026 Change Notes Reported Revenue from operations ₹940 Cr −27.7% ₹1,300 Cr a year earlier 30 Oct Total expenses ₹609 Cr −34% ₹924 Cr a year earlier 30 Oct Profit ₹365 Cr +2.8% ₹355 Cr a year earlier 30 Oct Profit, Apr–Sep ₹984 Cr +11% Interim dividend ₹3.75 30 Oct Zee Entertainment Revenue +13.0% (FinLit) ₹48 Cr, −37.5% (FinLit) TV channels and Zee5; no sub-industry in FinLit FinLit Network18 Media Revenue +9.4% (FinLit) ₹52 Cr, +27.3% (FinLit) News and entertainment channels; no sub-industry in FinLit FinLit Sources: Sun TV results, 30 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Pay DTH subscribers fell 5% in Jul–Sep 2026 to 46.06 million, as viewers move to streaming and internet TV.",
+     "text": "Measure Latest Period What it tells you Pay DTH subscribers 46.06 million Sep 2026 Pay-TV reach Pay DTH subscribers 48.56 million Jun 2026 A quarter earlier Sun TV revenue ₹940 Cr (−27.7%) Jul–Sep 2026 Ads, subscriptions, cricket Sun TV profit ₹365 Cr (+2.8%) Jul–Sep 2026 Costs fell faster Sun TV profit, Apr–Sep ₹984 Cr (+11%) Apr–Sep 2026 Half-year Sources: TRAI performance indicators; Sun TV."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Broadcasters earn from advertising and subscription revenue i ; cricket teams add sponsorship and media-rights income in season. Operating margin was 47.9% against 60.4%.",
+     "text": "Advertising. Follows viewership and consumer spending. Subscriptions i . Steady but shrinking as pay-TV homes fall. Cricket. Seasonal; lumpy quarter to quarter. Content costs. Shows and films are the main expense."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a broadcaster",
+     "lead": "Read advertising and subscription revenue separately, content costs and cash; cricket income makes quarters lumpy.",
+     "text": "Check What it tells you Advertising revenue Consumer demand Subscription revenue i Pay-TV base Content costs Margins Digital subscribers Shift to streaming Cash and dividends Returns Median P/E here is 16.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 14.7% below its high and moved +40.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −14.7% Latest price Median 3-month move +40.1% Weekly closes Value-weighted 3 months +40.1% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can profit hold while revenue falls? Sun TV's revenue fell 27.7% in Jul–Sep 2026, but profit rose 2.8% on lower costs.",
+     "text": "Supporting Pressuring Lower costs Revenue −27.7% Regional strength Pay DTH homes falling Cash-rich, dividends Streaming competition What would answer it: advertising and subscription revenue in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue fell 27.7% and net profit rose 2.8%. Profit grew at 1 of 1; the median company's sales grew -27.7%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue −27.7% ₹940 Cr combined Operating profit −42.6% Margin 47.9% (was 60.4%) Net profit +2.8% ₹365 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Sun TV Network ₹940 Cr −27.7% −42.6% 47.9% ₹365 Cr +2.8% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Sun TV Network is the largest at ₹24,014 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Sun TV Network Regional TV channels, Sun NXT, cricket teams 24,014 16.3× 11.4% −27.7% +16.2% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 5.5% (−1.18 pts in a year) and domestic institutions 10.8% (+0.62 pts); promoters hold 75.0%.",
+     "text": "Foreign institutions 5.5% −1.18 pts in a year Domestic institutions 10.8% +0.62 pts in a year Promoters 75.0% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Sun TV Network 75.00% 0.00 pts 5.53% −1.18 pts 10.81% +0.62 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The Ministry of Information and Broadcasting licenses channels; TRAI sets pay-TV rules.",
+     "text": "Rule What it does Source Channel licences Uplinking and downlinking permissions. Ministry of Information and Broadcasting Pay-TV rules Tariff order and subscriber data. TRAI Advertising Monthly CPI as a demand signal. MoSPI Trade Content exports. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Falling pay-TV homes, weak advertising and streaming competition would show first.",
+     "text": "Risk The number that would show it early Pay DTH decline Subscription revenue Advertising slowdown Revenue Streaming apps Viewers Cricket seasons Lumpy income"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 20 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Sun TV do in Jul–Sep 2026? Revenue −27.7% to ₹940 Cr; profit +2.8% to ₹365 Cr. Why are pay-TV homes falling? Viewers are moving to streaming apps and internet TV; pay DTH fell to 46.06 million in September 2026 (TRAI). Are Zee and Network18 here? No: FinLit lists both without a sub-industry."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "TRAI : performance indicators, Jul–Sep 2026 Ministry of Information and Broadcasting Sun TV Network, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue −27.7%, profit +2.8%. Source: FinLit. Sun TV. Revenue −27.7%, profit +2.8%. Source: Sun TV. Pay DTH. 46.06 million at end-September. Source: TRAI. Dividend. ₹3.75 interim. Source: Sun TV. Valuation. Median P/E 16.3×; median one-year return +16.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue −27.7%, operating profit −42.6%, net profit +2.8% on a year earlier, across 1 companies; operating margin 47.9% against 60.4%.",
+     "text": "Revenue ₹940 Cr −27.7% YoY Operating profit ₹450 Cr −42.6% YoY Operating margin 47.9% was 60.4% Net profit ₹365 Cr +2.8% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −35.5% and operating profit −38.8%. FinLit quarterly results data. Figures cover 1 company of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 16.3×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Sun TV Network 24,014 16.3× 1.86× 9.6× 11.4% 15.1% 0.00 51.1% 6.4% +16.2% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹4,335 Cr of annual revenue. Sun TV Network sells the most (100%).",
+     "text": "Sun TV competes with Zee, Star (JioStar) and regional channels on TV, and with streaming apps for viewers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Sun TV Network 4,335 100.0% 1,441 33.2% 15.1% 6.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue fell 28%: advertising, subscriptions, cricket and content costs drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Advertising Consumer spending Mixed Subscriptions i Pay-TV homes Falling Cricket Team income Seasonal Costs Content −34% at Sun TV"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Sun TV gave no numeric guidance; it declared a second interim dividend.",
+     "text": "Company What management said When Sun TV Network Second interim dividend ₹3.75 a share; no numeric guidance. Results, 30 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 16.3×, median P/B 1.86×, median EV/EBITDA 9.6×. Lowest P/B: Sun TV Network (1.86×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Sun TV Network 16.3× 1.86× 9.6× 2.05% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 5.5% (−1.18 pts in a year) and domestic institutions 10.8% (+0.62 pts); promoters hold 75.0%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Sun TV Network 75.00% 0.00 pts 5.53% −1.18 pts 10.81% +0.62 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Sun TV Network holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Sun TV Network 24,014 100.0% ₹4,335 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +40.1%; over a year +16.2%, against +16.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Sun TV Network +5.7% +40.1% +16.2% −14.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Sun TV Network ₹24,014 Cr Regional TV channels, Sun NXT, cricket teams Jul–Sep 2026: revenue ₹940 Cr ( −27.7% ), operating profit ₹450 Cr ( −42.6% ), net profit ₹365 Cr ( +2.8% ). P/E 16.3×, ROE 11.4%, debt/equity 0.00, 1 year +16.2% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Falling pay-TV homes, weak advertising and streaming competition would show first.",
+     "text": "Risk Most exposed Why Pay DTH decline Companies here Subscription revenue Advertising slowdown Companies here Revenue Streaming apps Companies here Viewers Cricket seasons Companies here Lumpy income"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "TV advertising is under pressure; growth must come from digital and regional content.",
+     "text": "Segment Supporting it Weighing on it The number that settles it TV channels Regional viewers Streaming Ratings Digital Sun NXT Competition Subscribers Sports Cricket teams Seasons Income Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; TRAI's Oct–Dec data in early 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mar 2027 Performance indicators for Oct–Dec · TRAI Pay-TV subscribers. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Sun TV do in Jul–Sep 2026? Revenue −27.7% to ₹940 Cr; profit +2.8% to ₹365 Cr. Why are pay-TV homes falling? Viewers are moving to streaming apps and internet TV; pay DTH fell to 46.06 million in September 2026 (TRAI). Are Zee and Network18 here? No: FinLit lists both without a sub-industry."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Subscription revenue Money a channel earns from viewers through cable, DTH and streaming fees, as distinct from advertising."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources TRAI : performance indicators, Jul–Sep 2026 Ministry of Information and Broadcasting Sun TV Network, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

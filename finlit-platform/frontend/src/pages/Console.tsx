@@ -30,7 +30,9 @@ import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
 import { KpiCoverage } from "../components/admin/KpiCoverage";   // task #763: industry KPIs from filings
+import { DeepAutoAdmin } from "../components/admin/DeepAutoAdmin";   // task #862: the deep reports the pipeline writes (A3-auto)
 import { AiScorecard } from "../components/admin/AiScorecard";   // task #761: the FinLit AI plan's eight measures
+import { OutsideAiCard } from "../components/admin/OutsideAi";   // task #780 (plan F0): every outside AI call, by feature
 import { LabAccess } from "../components/admin/LabAccess";
 import { WorldSourcesAdmin } from "../components/admin/WorldSourcesAdmin";   // Global Desk Part 22
 import { WorldGateAdmin } from "../components/admin/WorldGateAdmin";   // task #646: Not market-moving (last 48 h)
@@ -78,7 +80,7 @@ function Features() {
     onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.removeQueries({ queryKey: ["leadership"] }); toast(v.enabled ? "Switched on for everyone." : "Switched off: only administrators see it."); },
     onError: (e) => toast(msg(e)),
   });
-  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", ai_outside: "Outside AI models (off = every AI feature runs locally, no outside AI host is called; per feature: FinLit AI modes below)", broker_link: "Equity portfolio: link a broker to bring in holdings, read-only (Upstox first; needs BROKER_UPSTOX_API_KEY and _SECRET in the server's settings)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
+  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", ai_outside: "Outside AI models (off = every AI feature runs locally, no outside AI host is called; per feature: FinLit AI modes below)", broker_link: "Equity portfolio: link a broker to bring in holdings, read-only (Upstox first; needs BROKER_UPSTOX_API_KEY and _SECRET in the server's settings)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)", ask_trace: "FinLit AI: keep what each answer read for 30 days, so it can be replayed on the same data (about 12 KB an answer before sharing; /api/ask/trace/<id>)",
     // task #773 (FinLit AI plan C0): the filing feed's gap fill from NSE's own list, off until the team switches it on (20 Dec 2026)
     // task #793 (FinLit AI plan C5, part 2): BSE's own announcement list for the companies FinLit lists only on BSE
     filing_feed_bse: "Filing feed, BSE-only companies: BSE's own announcement list added where FinLit's feed lacks a filing of a company listed only on BSE",
@@ -86,7 +88,8 @@ function Features() {
     // task #645 (Global Desk Part 16): the desk's release switches; what each releases is spelled out in Console > World health > Release switches
     world_company_stats: "Global Desk: company-level statistics (each company's betas and event figures; sector figures are shown without it)", world_alerts: "Global Desk: alerts (Part 19; nothing is sent before this is on)", world_public_metrics: "Global Desk: new public metrics (the impact engine v2's gold-set scores on /world/methodology)",
     // task #621 (phase 1 packs): each pack ships behind its own switch; off = admins only
-    p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)" };
+    p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)",
+    ai_cards_open: "FinLit AI: answer cards (no model) for visitors (3 a day) and the Free plan (30 a month); written answers stay paid" };
   if (q.isError) return null;
   return (
     <section className="card acct-c">
@@ -141,7 +144,7 @@ export function Console() {
       {tab === "exposure" && <ExposureAdmin />}
       {tab === "whealth" && <WorldHealthAdmin />}
       {tab === "impact" && <ImpactReviewAdmin />}
-      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><AnswerCheck /><KpiCoverage /></>}
+      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><OutsideAiCard /><AnswerCheck /><KpiCoverage /><DeepAutoAdmin /></>}
       {tab === "aiq" && <AiQuotasAdmin />}
       {tab === "audit" && <Audit />}
     </div>

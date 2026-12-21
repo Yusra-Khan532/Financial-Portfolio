@@ -1,0 +1,2746 @@
+{
+ "doc_id": "A-B-automobile-and-auto-components--auto-components--tyres-rubber-products",
+ "industry": "Auto Components",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T05:56:43+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Tyres & Rubber Products",
+  "column": "basic_industry",
+  "value": "Tyres & Rubber Products",
+  "industry": "Auto Components",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-automobile-and-auto-components--auto-components--tyres-rubber-products",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "atctires",
+    "name": "ATC Tires Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Tyres & Rubber Products",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Yokohama Off-Highway Tires K.K., part of Yokohama Rubber Company (Japan)",
+    "what": "Makes off-highway tyres for farm, construction, industrial and earth-moving machines under the Alliance, Galaxy and Primex brands at Tirunelveli, Dahej and Visakhapatnam, and has started passenger car radial tyres.",
+    "aliases": [
+     "ATC Tires",
+     "ATPL",
+     "Yokohama Off-Highway Tires"
+    ],
+    "site": null
+   },
+   {
+    "key": "mahansaria",
+    "name": "Mahansaria Tyres Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Tyres & Rubber Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Mahansaria family",
+    "what": "Makes off-highway tyres under the Ascenso brand at Panoli in Gujarat and sells them abroad through its own distributors in Germany, the US and the UK.",
+    "aliases": [
+     "Mahansaria Tyres",
+     "MTPL",
+     "Ascenso"
+    ],
+    "site": null
+   },
+   {
+    "key": "ralsonindia",
+    "name": "Ralson (India) Ltd",
+    "cin": null,
+    "basic_industry": "Tyres & Rubber Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Ludhiana maker of bicycle tyres and tubes, the largest in that segment in India, which also makes motorcycle tyres.",
+    "aliases": [
+     "Ralson India",
+     "RIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "ralsontyres",
+    "name": "Ralson Tyres Ltd",
+    "cin": null,
+    "basic_industry": "Tyres & Rubber Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Ralson group (shareholding moved to the promoter family after the group's reorganisation)",
+    "what": "Makes truck and bus radial tyres in Madhya Pradesh, mostly for overseas customers; its plant began work in February 2023.",
+    "aliases": [
+     "Ralson Tyres",
+     "RTL"
+    ],
+    "site": null
+   },
+   {
+    "key": "mrltyres",
+    "name": "MRL Tyres Ltd",
+    "cin": null,
+    "basic_industry": "Tyres & Rubber Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Malhotra family",
+    "what": "Makes off-highway tyres for farm, industrial, construction and mining vehicles at Greater Noida and exports about 85% of its production.",
+    "aliases": [
+     "MRL Tyres",
+     "MRL"
+    ],
+    "site": null
+   },
+   {
+    "key": "metrotyres",
+    "name": "Metro Tyres Ltd",
+    "cin": null,
+    "basic_industry": "Tyres & Rubber Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Metro Group",
+    "what": "A Ludhiana maker of bicycle and rickshaw tyres, tubes and chains and two- and three-wheeler tyres, with a long technical tie-up with Continental AG.",
+    "aliases": [
+     "Metro Tyres",
+     "MTL"
+    ],
+    "site": null
+   },
+   {
+    "key": "spinnmax",
+    "name": "Spinnmax Tyres Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Tyres & Rubber Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Exel Group",
+    "what": "Makes two-wheeler and passenger car tyres near Hyderabad on conversion (job-work) for tyre brands including Michelin, Apollo Tyres and Goodyear.",
+    "aliases": [
+     "Spinnmax Tyres",
+     "STPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "atctires",
+    "measure": "total_income",
+    "label": "Total operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5838.51,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 5,502.64 5,838.51 2,457.16"
+   },
+   {
+    "company": "atctires",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 528.08,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 687.10 528.08 231.06"
+   },
+   {
+    "company": "atctires",
+    "measure": "op_margin",
+    "label": "PBILDT (operating) margin",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 22.22,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+    "page": 2,
+    "quote": "of PBILDT margin to 22.22% in FY25 (PY: 26.29%)"
+   },
+   {
+    "company": "atctires",
+    "measure": "capacity",
+    "label": "Installed capacity",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 63700,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+    "page": 2,
+    "quote": "from 13,800 tonnes per annum (TPA) in FY23 to over 63,700 TPA in FY25"
+   },
+   {
+    "company": "atctires",
+    "measure": "group_sales_share",
+    "label": "Share of revenue from sales to Yokohama group companies in the US and Europe",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 69,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+    "page": 2,
+    "quote": "revenue—69% in FY25 (PY: 72%)—is derived from sales to fellow group companies in the US and Europe (subsidiaries of YRC)"
+   },
+   {
+    "company": "atctires",
+    "measure": "capex",
+    "label": "Project cost of Phase 1 of the Visakhapatnam expansion (completed, added 50,000 tonnes)",
+    "period": "to FY25",
+    "period_end": "2025-12-05",
+    "value": 160,
+    "unit": "USD million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Phase 1, with a project cost of USD 160 million, is completed and added 50,000 tonnes of capacity."
+   },
+   {
+    "company": "atctires",
+    "measure": "capex",
+    "label": "Estimated cost of Phase 2 (50,000 to 96,000 tonnes, due by Jan-Mar 2026)",
+    "period": "to FY26",
+    "period_end": "2025-12-05",
+    "value": 129.5,
+    "unit": "USD million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Phase 2, estimated at USD 129.5 million, will enhance capacity from 50,000 tonnes to 96,000 tonnes and is expected to be"
+   },
+   {
+    "company": "atctires",
+    "measure": "debt",
+    "label": "Total debt excluding Yokohama group borrowings",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2840.32,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Total debt (excluding YRC borrowings) rose to ₹2,840.32 crore by end-FY25"
+   },
+   {
+    "company": "ralsontyres",
+    "measure": "us_revenue_share",
+    "label": "Share of revenue from exports to the US",
+    "period": "2026",
+    "period_end": "2026-04-06",
+    "value": 60,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+    "page": null,
+    "quote": "as RTL generates around 60% of its revenue from exports to the US"
+   },
+   {
+    "company": "mahansaria",
+    "measure": "total_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1605,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MahansariaTyresPrivateLimited_July%2027_%202026_RR_399538.html",
+    "page": null,
+    "quote": "Operating income Rs crore 1605 1309"
+   },
+   {
+    "company": "mahansaria",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 139,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MahansariaTyresPrivateLimited_July%2027_%202026_RR_399538.html",
+    "page": null,
+    "quote": "Reported profit after tax Rs crore 139 142"
+   },
+   {
+    "company": "ralsonindia",
+    "measure": "revenue",
+    "label": "Revenue (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1120,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+    "page": null,
+    "quote": "At standalone level, RIL’s revenue has remained stable at Rs 1,120 crore for fiscal 2025 against Rs 1,078 crore for fiscal 2024"
+   },
+   {
+    "company": "ralsonindia",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 37.19,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 37.19 71.55"
+   },
+   {
+    "company": "ralsontyres",
+    "measure": "revenue",
+    "label": "Revenue (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 554,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+    "page": null,
+    "quote": "For RTL, revenue increased to Rs 554 crore in fiscal 2025 from Rs 288.36 crores in the previous fiscal"
+   },
+   {
+    "company": "ralsontyres",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 12 -62"
+   },
+   {
+    "company": "ralsontyres",
+    "measure": "capacity",
+    "label": "Truck and bus tyre capacity",
+    "period": "2026",
+    "period_end": "2026-04-06",
+    "value": 900000,
+    "unit": "tyres a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+    "page": null,
+    "quote": "to manufacture bus and truck tyres with capacity of more than 900,000 tyres per annum in Madhya Pradesh"
+   },
+   {
+    "company": "mrltyres",
+    "measure": "total_income",
+    "label": "Total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 559.48,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130326_MRL_Tyres_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 509.17 559.48"
+   },
+   {
+    "company": "mrltyres",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 22.54,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130326_MRL_Tyres_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 21.07 22.54"
+   },
+   {
+    "company": "mrltyres",
+    "measure": "capacity",
+    "label": "Installed capacity",
+    "period": "2026",
+    "period_end": "2026-03-30",
+    "value": 26800,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130326_MRL_Tyres_Limited.pdf",
+    "page": 3,
+    "quote": "The annual installed capacity is of 26800 MT with current utilization at 76%."
+   },
+   {
+    "company": "mrltyres",
+    "measure": "capacity_utilisation",
+    "label": "Capacity utilisation",
+    "period": "2026",
+    "period_end": "2026-03-30",
+    "value": 76,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130326_MRL_Tyres_Limited.pdf",
+    "page": 3,
+    "quote": "The annual installed capacity is of 26800 MT with current utilization at 76%."
+   },
+   {
+    "company": "metrotyres",
+    "measure": "capacity",
+    "label": "Installed capacity, bicycle tyres",
+    "period": "30 Sep 2024",
+    "period_end": "2024-09-30",
+    "value": 30.0,
+    "unit": "million pieces a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120140_Metro_Tyres_Limited.pdf",
+    "page": 3,
+    "quote": "with total installed capacity of 30.0 million pieces of cycle tyres, 40.0 million pieces of cycle"
+   },
+   {
+    "company": "mahansaria",
+    "measure": "limit_utilisation",
+    "label": "Average use of fund-based bank limits, 12 months to June 2026",
+    "period": "12 months to June 2026",
+    "period_end": "2026-06-30",
+    "value": 70,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MahansariaTyresPrivateLimited_July%2027_%202026_RR_399538.html",
+    "page": null,
+    "quote": "Fund based bank limits utilization averaged around 70 % for the past 12 months ended June 2026"
+   },
+   {
+    "company": "metrotyres",
+    "measure": "total_income",
+    "label": "Total operating income",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 524.66,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120140_Metro_Tyres_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 650.87 524.66 295.52"
+   },
+   {
+    "company": "metrotyres",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 6.56,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120140_Metro_Tyres_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 10.44 6.56 2.96"
+   },
+   {
+    "company": "spinnmax",
+    "measure": "total_income",
+    "label": "Total operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 146.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140446_Spinnmax_Tyres_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 111.97 146.70 152.94"
+   },
+   {
+    "company": "spinnmax",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -1.18,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140446_Spinnmax_Tyres_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 8.45 -1.18 11.70"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 19,
+  "companies_100cr_plus": 13,
+  "total_value_cr": 160536,
+  "total_value_text": "1,60,536",
+  "top5_share_pct": 95.9,
+  "top10_share_pct": 99.5,
+  "median_pe": 22.3,
+  "median_pb": 2.5,
+  "median_roe": 10.0,
+  "median_roce": 12.7,
+  "median_operating_margin": 7.9,
+  "median_sales_cagr": 13.4,
+  "median_profit_cagr": 11.5,
+  "median_return_1y": -12.4,
+  "median_dividend_yield": 0.7,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 24.3,
+  "with_pe_ttm": 7,
+  "rose_1y": 4,
+  "fell_1y": 8,
+  "with_return_1y": 12,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 12,
+  "pe_stored_differs": [
+   {
+    "symbol": "APOLLOTYRE",
+    "pe_stored": 16.65,
+    "pe_ttm": 16.07,
+    "differs_pct": 3.6
+   },
+   {
+    "symbol": "CEATLTD",
+    "pe_stored": 29.15,
+    "pe_ttm": 27.77,
+    "differs_pct": 5.0
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    25052.3,
+    27589.7,
+    27445.5,
+    28391.4,
+    30560.9
+   ],
+   "net_profit": [
+    1480.0,
+    1935.6,
+    2067.5,
+    1354.4,
+    1168.2
+   ],
+   "revenue_text": [
+    "25,052",
+    "27,590",
+    "27,446",
+    "28,391",
+    "30,561"
+   ],
+   "net_profit_text": [
+    "1,480",
+    "1,936",
+    "2,068",
+    "1,354",
+    "1,168"
+   ],
+   "revenue_yoy_pct": 22.0,
+   "revenue_qoq_pct": 7.6,
+   "net_profit_yoy_pct": -21.1,
+   "net_profit_qoq_pct": -13.7,
+   "op_margin_pct": [
+    14.8,
+    16.0,
+    15.3,
+    11.4,
+    10.7
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "MRF",
+   "isin": "INE883A01011",
+   "name": "MRF Ltd",
+   "market_cap": 55391.43,
+   "pe": 24.23,
+   "pb": 2.53,
+   "roe": 10.45,
+   "roce": 14.27,
+   "dividend_yield": 0.18,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 14.02,
+   "profit_cagr": 13.69,
+   "operating_margin": 10.2,
+   "return_1y": -14.65,
+   "ret_3m": 3.92,
+   "ret_6m": 1.7,
+   "pct_from_high": 15.93,
+   "sector": "Tyres & Rubber Products",
+   "market_cap_text": "55,391",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": 2276.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.33,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 34.5
+  },
+  {
+   "symbol": "BALKRISIND",
+   "isin": "INE787D01026",
+   "name": "Balkrishna Industries Ltd",
+   "market_cap": 46109.05,
+   "pe": 32.22,
+   "pb": 3.94,
+   "roe": 12.22,
+   "roce": 14.46,
+   "dividend_yield": 0.67,
+   "debt_to_equity": 0.52,
+   "sales_cagr": 13.35,
+   "profit_cagr": 1.09,
+   "operating_margin": 16.05,
+   "return_1y": 0.78,
+   "ret_3m": 5.29,
+   "ret_6m": 6.76,
+   "pct_from_high": 14.05,
+   "sector": "Tyres & Rubber Products",
+   "market_cap_text": "46,109",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": 1425.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.36,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 28.7
+  },
+  {
+   "symbol": "APOLLOTYRE",
+   "isin": "INE438A01022",
+   "name": "Apollo Tyres Ltd",
+   "market_cap": 28004.78,
+   "pe": 16.65,
+   "pb": 1.65,
+   "roe": 9.93,
+   "roce": 9.6,
+   "dividend_yield": 1.36,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 10.35,
+   "profit_cagr": 31.41,
+   "operating_margin": 8.52,
+   "return_1y": -10.21,
+   "ret_3m": 9.65,
+   "ret_6m": 15.56,
+   "pct_from_high": 16.97,
+   "sector": "Tyres & Rubber Products",
+   "market_cap_text": "28,005",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": 1742.65,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.07,
+   "pe_stored_vs_ttm_pct": 3.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 17.4
+  },
+  {
+   "symbol": "CEATLTD",
+   "isin": "INE482A01020",
+   "name": "CEAT Ltd",
+   "market_cap": 14316.85,
+   "pe": 29.15,
+   "pb": 3.03,
+   "roe": 10.39,
+   "roce": 16.0,
+   "dividend_yield": 0.99,
+   "debt_to_equity": 0.78,
+   "sales_cagr": 15.55,
+   "profit_cagr": 10.06,
+   "operating_margin": 7.26,
+   "return_1y": -1.48,
+   "ret_3m": 13.33,
+   "ret_6m": 17.99,
+   "pct_from_high": 14.22,
+   "sector": "Tyres & Rubber Products",
+   "market_cap_text": "14,317",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": 515.62,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.77,
+   "pe_stored_vs_ttm_pct": 5.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 8.9
+  },
+  {
+   "symbol": "JKTYRE",
+   "isin": "INE573A01042",
+   "name": "JK Tyre & Industries Ltd",
+   "market_cap": 10118.96,
+   "pe": 20.44,
+   "pb": 1.67,
+   "roe": 8.16,
+   "roce": 10.1,
+   "dividend_yield": 1.14,
+   "debt_to_equity": 0.99,
+   "sales_cagr": 12.4,
+   "profit_cagr": 19.44,
+   "operating_margin": 7.2,
+   "return_1y": -23.5,
+   "ret_3m": 0.47,
+   "ret_6m": -11.64,
+   "pct_from_high": 42.61,
+   "sector": "Tyres & Rubber Products",
+   "market_cap_text": "10,119",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": 494.89,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.45,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.3
+  },
+  {
+   "symbol": "TVSSRICHAK",
+   "isin": "INE421C01016",
+   "name": "TVS Srichakra Ltd",
+   "market_cap": 3291.21,
+   "pe": 26.84,
+   "pb": 2.71,
+   "roe": 10.1,
+   "roce": 12.9,
+   "dividend_yield": 0.88,
+   "debt_to_equity": 0.63,
+   "sales_cagr": 13.44,
+   "profit_cagr": -0.74,
+   "operating_margin": 5.37,
+   "return_1y": 3.63,
+   "ret_3m": -11.36,
+   "ret_6m": 8.38,
+   "pct_from_high": 25.36,
+   "sector": "Tyres & Rubber Products",
+   "market_cap_text": "3,291",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.1
+  },
+  {
+   "symbol": "GOODYEAR",
+   "isin": "INE533A01012",
+   "name": "Goodyear India Ltd",
+   "market_cap": 1522.74,
+   "pe": 26.24,
+   "pb": 2.67,
+   "roe": 10.18,
+   "roce": 13.4,
+   "dividend_yield": 4.01,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 6.68,
+   "profit_cagr": -14.71,
+   "operating_margin": 3.49,
+   "return_1y": -21.32,
+   "ret_3m": -6.34,
+   "ret_6m": -12.35,
+   "pct_from_high": 28.24,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "1,523",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": 58.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.24,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "MATANGI",
+   "isin": "INE1DHT01017",
+   "name": "Matangi Rubber Ltd",
+   "market_cap": 440.54,
+   "pe": 19.73,
+   "pb": 3.43,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 24.37,
+   "profit_cagr": 11.48,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 21.31,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "441",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "TOLINS",
+   "isin": "INE0RWQ01014",
+   "name": "Tolins Tyres Ltd",
+   "market_cap": 317.43,
+   "pe": 9.91,
+   "pb": 0.85,
+   "roe": 8.58,
+   "roce": 11.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 19.57,
+   "profit_cagr": 17.14,
+   "operating_margin": 12.05,
+   "return_1y": -40.04,
+   "ret_3m": -6.12,
+   "ret_6m": -24.46,
+   "pct_from_high": 43.81,
+   "sector": "Tyres & Rubber Products",
+   "market_cap_text": "317",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "MODIRUBBER",
+   "isin": "INE832A01018",
+   "name": "Modi Rubber Ltd",
+   "market_cap": 275.6,
+   "pe": null,
+   "pb": 0.41,
+   "roe": -0.58,
+   "roce": -1.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 65.36,
+   "profit_cagr": -32.65,
+   "operating_margin": -27.33,
+   "return_1y": 6.49,
+   "ret_3m": -7.87,
+   "ret_6m": -11.25,
+   "pct_from_high": 34.29,
+   "sector": "Tyres & Rubber Products",
+   "market_cap_text": "276",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "509162",
+   "isin": "INE802D01023",
+   "name": "Indag Rubber Ltd",
+   "market_cap": 247.07,
+   "pe": 18.0,
+   "pb": 1.05,
+   "roe": 5.81,
+   "roce": 7.26,
+   "dividend_yield": 2.55,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 2.35,
+   "profit_cagr": 32.05,
+   "operating_margin": 6.56,
+   "return_1y": -23.07,
+   "ret_3m": -19.86,
+   "ret_6m": 10.5,
+   "pct_from_high": 35.86,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "247",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": 13.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.01,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "VIAZ",
+   "isin": "INE0MO401019",
+   "name": "Viaz Tyres Ltd",
+   "market_cap": 172.53,
+   "pe": 18.83,
+   "pb": 4.22,
+   "roe": 24.35,
+   "roce": 34.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.44,
+   "sales_cagr": 46.18,
+   "profit_cagr": 49.12,
+   "operating_margin": 10.17,
+   "return_1y": 56.86,
+   "ret_3m": null,
+   "ret_6m": 67.54,
+   "pct_from_high": 16.03,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "173",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ETML",
+   "isin": "INE0RHD01013",
+   "name": "Emerald Tyre Manufacturers Ltd",
+   "market_cap": 135.08,
+   "pe": 28.11,
+   "pb": 1.18,
+   "roe": 4.18,
+   "roce": 12.49,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.12,
+   "sales_cagr": 9.1,
+   "profit_cagr": 4.94,
+   "operating_margin": 9.39,
+   "return_1y": -27.6,
+   "ret_3m": -7.13,
+   "ret_6m": -7.53,
+   "pct_from_high": 37.49,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "135",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ITTL",
+   "isin": "INE070Y01023",
+   "name": "Innovative Tyres & Tubes Ltd",
+   "market_cap": 62.2,
+   "pe": 40.0,
+   "pb": null,
+   "roe": null,
+   "roce": 11.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 258.05,
+   "profit_cagr": null,
+   "operating_margin": 2.92,
+   "return_1y": -37.8,
+   "ret_3m": null,
+   "ret_6m": -17.56,
+   "pct_from_high": 41.32,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "62",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539040",
+   "isin": "INE812Q01016",
+   "name": "Tirupati Innovar Ltd",
+   "market_cap": 48.87,
+   "pe": 72.22,
+   "pb": 0.83,
+   "roe": 1.17,
+   "roce": 1.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 384.04,
+   "profit_cagr": null,
+   "operating_margin": 0.6,
+   "return_1y": -21.9,
+   "ret_3m": 7.27,
+   "ret_6m": -25.74,
+   "pct_from_high": 50.85,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "49",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "509196",
+   "isin": "INE159E01026",
+   "name": "Mm Rubber Company Ltd",
+   "market_cap": 28.9,
+   "pe": 64.26,
+   "pb": 2.3,
+   "roe": 3.58,
+   "roce": 4.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.91,
+   "sales_cagr": 7.48,
+   "profit_cagr": -20.34,
+   "operating_margin": 2.38,
+   "return_1y": -41.92,
+   "ret_3m": -19.14,
+   "ret_6m": -30.16,
+   "pct_from_high": 45.35,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "29",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "508571",
+   "isin": "INE788M01017",
+   "name": "Cochin Malabar Estates & Indus Ltd",
+   "market_cap": 22.79,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 10.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -56.07,
+   "profit_cagr": -6.47,
+   "operating_margin": -116.36,
+   "return_1y": -9.77,
+   "ret_3m": -12.45,
+   "ret_6m": -10.6,
+   "pct_from_high": 25.81,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "530369",
+   "isin": "INE380C01014",
+   "name": "Vamshi Rubber Ltd",
+   "market_cap": 15.7,
+   "pe": null,
+   "pb": 1.17,
+   "roe": -5.11,
+   "roce": 5.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.49,
+   "sales_cagr": 7.72,
+   "profit_cagr": null,
+   "operating_margin": 1.39,
+   "return_1y": -22.54,
+   "ret_3m": -3.22,
+   "ret_6m": -12.0,
+   "pct_from_high": 33.39,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "16",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531346",
+   "isin": "INE500D01015",
+   "name": "Eastern Treads Ltd",
+   "market_cap": 14.32,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 116.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -1.29,
+   "profit_cagr": null,
+   "operating_margin": 0.4,
+   "return_1y": -14.1,
+   "ret_3m": -6.04,
+   "ret_6m": -1.76,
+   "pct_from_high": 23.98,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "14",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Auto Components",
+   "nse_industry": "Auto Components",
+   "basic_industry": "Tyres & Rubber Products",
+   "ttm_net_profit": -0.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "MRF",
+   "name": "MRF Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7378.7,
+    8050.4,
+    8044.2,
+    8415.5,
+    8660.2
+   ],
+   "operating_profit": [
+    1125.9,
+    1399.2,
+    1304.8,
+    990.6,
+    957.5
+   ],
+   "net_profit": [
+    525.6,
+    691.8,
+    702.2,
+    495.4,
+    387.0
+   ],
+   "other_income": [
+    108.1,
+    124.6,
+    139.1,
+    195.1,
+    131.4
+   ],
+   "total_income": [
+    7486.8,
+    8175.0,
+    8183.3,
+    8610.6,
+    8791.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.4,
+   "revenue_qoq_pct": 2.9,
+   "net_profit_yoy_pct": -26.4,
+   "op_margin_pct": [
+    15.3,
+    17.4,
+    16.2,
+    11.8,
+    11.1
+   ],
+   "revenue_text": [
+    "7,379",
+    "8,050",
+    "8,044",
+    "8,416",
+    "8,660"
+   ],
+   "net_profit_text": [
+    "526",
+    "692",
+    "702",
+    "495",
+    "387"
+   ],
+   "other_income_text": [
+    "108",
+    "125",
+    "139",
+    "195",
+    "131"
+   ],
+   "total_income_text": [
+    "7,487",
+    "8,175",
+    "8,183",
+    "8,611",
+    "8,792"
+   ],
+   "total_income_yoy_pct": 17.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    19317,
+    23008,
+    25169,
+    28153,
+    31149
+   ],
+   "net_profit_yearly": [
+    669,
+    769,
+    2081,
+    1869,
+    2426
+   ],
+   "operating_profit_yearly": [
+    2050,
+    2389,
+    4254,
+    4084,
+    4901
+   ],
+   "op_margin_yearly_pct": [
+    10.6,
+    10.4,
+    16.9,
+    14.5,
+    15.7
+   ],
+   "revenue_cagr_4y_pct": 12.7,
+   "ttm_net_profit": 2276.42,
+   "pe_ttm": 24.33
+  },
+  {
+   "symbol": "BALKRISIND",
+   "name": "Balkrishna Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2393.4,
+    2736.8,
+    2932.8,
+    3455.3,
+    3471.7
+   ],
+   "operating_profit": [
+    511.2,
+    643.0,
+    640.0,
+    744.4,
+    633.5
+   ],
+   "net_profit": [
+    273.2,
+    382.1,
+    299.5,
+    450.8,
+    292.6
+   ],
+   "other_income": [
+    71.2,
+    77.4,
+    -3.9,
+    99.7,
+    43.5
+   ],
+   "total_income": [
+    2464.7,
+    2814.2,
+    2928.9,
+    3554.9,
+    3515.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 45.1,
+   "revenue_qoq_pct": 0.5,
+   "net_profit_yoy_pct": 7.1,
+   "op_margin_pct": [
+    21.4,
+    23.5,
+    21.8,
+    21.5,
+    18.2
+   ],
+   "revenue_text": [
+    "2,393",
+    "2,737",
+    "2,933",
+    "3,455",
+    "3,472"
+   ],
+   "net_profit_text": [
+    "273",
+    "382",
+    "299",
+    "451",
+    "293"
+   ],
+   "other_income_text": [
+    "71",
+    "77",
+    "−4",
+    "100",
+    "44"
+   ],
+   "total_income_text": [
+    "2,465",
+    "2,814",
+    "2,929",
+    "3,555",
+    "3,515"
+   ],
+   "total_income_yoy_pct": 42.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8295,
+    9760,
+    9369,
+    10447,
+    10823
+   ],
+   "net_profit_yearly": [
+    1435,
+    1057,
+    1471,
+    1655,
+    1243
+   ],
+   "operating_profit_yearly": [
+    2009,
+    1707,
+    2255,
+    2458,
+    2300
+   ],
+   "op_margin_yearly_pct": [
+    24.2,
+    17.5,
+    24.1,
+    23.5,
+    21.3
+   ],
+   "revenue_cagr_4y_pct": 6.9,
+   "ttm_net_profit": 1425.0,
+   "pe_ttm": 32.36
+  },
+  {
+   "symbol": "APOLLOTYRE",
+   "name": "Apollo Tyres Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6831.1,
+    7743.1,
+    7335.7,
+    7397.8,
+    7968.1
+   ],
+   "operating_profit": [
+    1020.7,
+    1185.9,
+    1068.8,
+    868.0,
+    855.4
+   ],
+   "net_profit": [
+    258.1,
+    470.5,
+    631.0,
+    348.9,
+    292.3
+   ],
+   "other_income": [
+    29.7,
+    49.5,
+    35.2,
+    58.3,
+    42.4
+   ],
+   "total_income": [
+    6860.8,
+    7792.6,
+    7370.9,
+    7456.1,
+    8010.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.6,
+   "revenue_qoq_pct": 7.7,
+   "net_profit_yoy_pct": 13.3,
+   "op_margin_pct": [
+    14.9,
+    15.3,
+    14.6,
+    11.7,
+    10.7
+   ],
+   "revenue_text": [
+    "6,831",
+    "7,743",
+    "7,336",
+    "7,398",
+    "7,968"
+   ],
+   "net_profit_text": [
+    "258",
+    "471",
+    "631",
+    "349",
+    "292"
+   ],
+   "other_income_text": [
+    "30",
+    "50",
+    "35",
+    "58",
+    "42"
+   ],
+   "total_income_text": [
+    "6,861",
+    "7,793",
+    "7,371",
+    "7,456",
+    "8,011"
+   ],
+   "total_income_yoy_pct": 16.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    20948,
+    24568,
+    25378,
+    26123,
+    28471
+   ],
+   "net_profit_yearly": [
+    639,
+    1105,
+    1722,
+    1121,
+    1372
+   ],
+   "operating_profit_yearly": [
+    2574,
+    3314,
+    4447,
+    3572,
+    4143
+   ],
+   "op_margin_yearly_pct": [
+    12.3,
+    13.5,
+    17.5,
+    13.7,
+    14.6
+   ],
+   "revenue_cagr_4y_pct": 8.0,
+   "ttm_net_profit": 1742.65,
+   "pe_ttm": 16.07
+  },
+  {
+   "symbol": "CEATLTD",
+   "name": "CEAT Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3772.7,
+    4157.1,
+    4218.9,
+    4318.0,
+    4762.0
+   ],
+   "operating_profit": [
+    503.4,
+    563.4,
+    592.7,
+    365.0,
+    457.0
+   ],
+   "net_profit": [
+    185.9,
+    155.8,
+    243.8,
+    4.0,
+    112.0
+   ],
+   "other_income": [
+    3.9,
+    6.0,
+    25.7,
+    6.0,
+    5.0
+   ],
+   "total_income": [
+    3776.5,
+    4163.1,
+    4244.6,
+    4324.0,
+    4767.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.2,
+   "revenue_qoq_pct": 10.3,
+   "net_profit_yoy_pct": -39.8,
+   "op_margin_pct": [
+    13.3,
+    13.6,
+    14.0,
+    8.5,
+    9.6
+   ],
+   "revenue_text": [
+    "3,773",
+    "4,157",
+    "4,219",
+    "4,318",
+    "4,762"
+   ],
+   "net_profit_text": [
+    "186",
+    "156",
+    "244",
+    "4",
+    "112"
+   ],
+   "other_income_text": [
+    "4",
+    "6",
+    "26",
+    "6",
+    "5"
+   ],
+   "total_income_text": [
+    "3,777",
+    "4,163",
+    "4,245",
+    "4,324",
+    "4,767"
+   ],
+   "total_income_yoy_pct": 26.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    9363,
+    11315,
+    11943,
+    13218,
+    15678
+   ],
+   "net_profit_yearly": [
+    71,
+    186,
+    643,
+    471,
+    698
+   ],
+   "operating_profit_yearly": [
+    710,
+    974,
+    1652,
+    1474,
+    2047
+   ],
+   "op_margin_yearly_pct": [
+    7.6,
+    8.6,
+    13.8,
+    11.2,
+    13.1
+   ],
+   "revenue_cagr_4y_pct": 13.8,
+   "ttm_net_profit": 515.62,
+   "pe_ttm": 27.77
+  },
+  {
+   "symbol": "JKTYRE",
+   "name": "JK Tyre & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4011.3,
+    4223.0,
+    4223.4,
+    3946.2,
+    4840.7
+   ],
+   "operating_profit": [
+    521.4,
+    570.8,
+    537.1,
+    258.2,
+    333.9
+   ],
+   "net_profit": [
+    221.4,
+    207.8,
+    178.0,
+    44.0,
+    65.1
+   ],
+   "other_income": [
+    14.3,
+    12.3,
+    9.4,
+    9.4,
+    9.2
+   ],
+   "total_income": [
+    4025.6,
+    4235.3,
+    4232.8,
+    3955.7,
+    4850.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.7,
+   "revenue_qoq_pct": 22.7,
+   "net_profit_yoy_pct": -70.6,
+   "op_margin_pct": [
+    13.0,
+    13.5,
+    12.7,
+    6.5,
+    6.9
+   ],
+   "revenue_text": [
+    "4,011",
+    "4,223",
+    "4,223",
+    "3,946",
+    "4,841"
+   ],
+   "net_profit_text": [
+    "221",
+    "208",
+    "178",
+    "44",
+    "65"
+   ],
+   "other_income_text": [
+    "14",
+    "12",
+    "9",
+    "9",
+    "9"
+   ],
+   "total_income_text": [
+    "4,026",
+    "4,235",
+    "4,233",
+    "3,956",
+    "4,850"
+   ],
+   "total_income_yoy_pct": 20.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11983,
+    14645,
+    15002,
+    14693,
+    16327
+   ],
+   "net_profit_yearly": [
+    210,
+    262,
+    786,
+    495,
+    776
+   ],
+   "operating_profit_yearly": [
+    1073,
+    1298,
+    2078,
+    1599,
+    2031
+   ],
+   "op_margin_yearly_pct": [
+    9.0,
+    8.9,
+    13.8,
+    10.9,
+    12.4
+   ],
+   "revenue_cagr_4y_pct": 8.0,
+   "ttm_net_profit": 494.89,
+   "pe_ttm": 20.45
+  },
+  {
+   "symbol": "TVSSRICHAK",
+   "name": "TVS Srichakra Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GOODYEAR",
+   "name": "Goodyear India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    596.5,
+    606.9,
+    616.3,
+    774.4,
+    760.9
+   ],
+   "operating_profit": [
+    26.9,
+    42.2,
+    41.5,
+    10.0,
+    32.4
+   ],
+   "net_profit": [
+    13.1,
+    24.6,
+    9.7,
+    6.5,
+    17.2
+   ],
+   "other_income": [
+    4.5,
+    4.6,
+    4.9,
+    5.8,
+    4.6
+   ],
+   "total_income": [
+    601.0,
+    611.5,
+    621.2,
+    780.2,
+    765.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 27.6,
+   "revenue_qoq_pct": -1.7,
+   "net_profit_yoy_pct": 31.6,
+   "op_margin_pct": [
+    4.5,
+    6.9,
+    6.7,
+    1.3,
+    4.3
+   ],
+   "revenue_text": [
+    "596",
+    "607",
+    "616",
+    "774",
+    "761"
+   ],
+   "net_profit_text": [
+    "13",
+    "25",
+    "10",
+    "7",
+    "17"
+   ],
+   "other_income_text": [
+    "5",
+    "5",
+    "5",
+    "6",
+    "5"
+   ],
+   "total_income_text": [
+    "601",
+    "612",
+    "621",
+    "780",
+    "765"
+   ],
+   "total_income_yoy_pct": 27.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2436,
+    2928,
+    2552,
+    2608,
+    2476
+   ],
+   "net_profit_yearly": [
+    103,
+    123,
+    95,
+    55,
+    62
+   ],
+   "operating_profit_yearly": [
+    172,
+    207,
+    171,
+    117,
+    141
+   ],
+   "op_margin_yearly_pct": [
+    7.1,
+    7.1,
+    6.7,
+    4.5,
+    5.7
+   ],
+   "revenue_cagr_4y_pct": 0.4,
+   "ttm_net_profit": 58.03,
+   "pe_ttm": 26.24
+  },
+  {
+   "symbol": "MATANGI",
+   "name": "Matangi Rubber Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "TOLINS",
+   "name": "Tolins Tyres Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MODIRUBBER",
+   "name": "Modi Rubber Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "509162",
+   "name": "Indag Rubber Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    52.5,
+    56.2,
+    60.8,
+    70.1,
+    80.8
+   ],
+   "operating_profit": [
+    3.1,
+    2.8,
+    2.6,
+    5.7,
+    3.5
+   ],
+   "net_profit": [
+    3.2,
+    2.9,
+    2.7,
+    5.0,
+    3.1
+   ],
+   "other_income": [
+    2.6,
+    2.5,
+    2.3,
+    3.1,
+    2.4
+   ],
+   "total_income": [
+    55.2,
+    58.7,
+    63.1,
+    73.2,
+    83.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 53.9,
+   "revenue_qoq_pct": 15.3,
+   "net_profit_yoy_pct": -5.3,
+   "op_margin_pct": [
+    5.8,
+    4.9,
+    4.3,
+    8.1,
+    4.3
+   ],
+   "revenue_text": [
+    "53",
+    "56",
+    "61",
+    "70",
+    "81"
+   ],
+   "net_profit_text": [
+    "3",
+    "3",
+    "3",
+    "5",
+    "3"
+   ],
+   "other_income_text": [
+    "3",
+    "3",
+    "2",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "55",
+    "59",
+    "63",
+    "73",
+    "83"
+   ],
+   "total_income_yoy_pct": 50.8,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    170,
+    167,
+    251,
+    228,
+    215
+   ],
+   "net_profit_yearly": [
+    3,
+    2,
+    16,
+    7,
+    10
+   ],
+   "operating_profit_yearly": [
+    16,
+    1,
+    17,
+    2,
+    9
+   ],
+   "op_margin_yearly_pct": [
+    9.6,
+    0.4,
+    6.6,
+    0.8,
+    4.1
+   ],
+   "revenue_cagr_4y_pct": 6.0,
+   "ttm_net_profit": 13.72,
+   "pe_ttm": 18.01
+  },
+  {
+   "symbol": "VIAZ",
+   "name": "Viaz Tyres Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    51,
+    57,
+    108
+   ],
+   "net_profit_yearly": [
+    2,
+    3,
+    5
+   ],
+   "operating_profit_yearly": [
+    null,
+    7,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    12.7,
+    8.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ETML",
+   "name": "Emerald Tyre Manufacturers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ITTL",
+   "name": "Innovative Tyres & Tubes Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2,
+    22,
+    47,
+    85
+   ],
+   "net_profit_yearly": [
+    -53,
+    34,
+    -16,
+    -2
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    -11,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    -24.4,
+    3.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539040",
+   "name": "Tirupati Innovar Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "509196",
+   "name": "Mm Rubber Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "508571",
+   "name": "Cochin Malabar Estates & Indus Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "530369",
+   "name": "Vamshi Rubber Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531346",
+   "name": "Eastern Treads Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    16.1,
+    16.2,
+    13.4,
+    14.1,
+    16.5
+   ],
+   "operating_profit": [
+    0.2,
+    0.7,
+    -0.7,
+    0.7,
+    -0.1
+   ],
+   "net_profit": [
+    -0.5,
+    0.1,
+    0.6,
+    -0.2,
+    -1.1
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    16.2,
+    16.3,
+    13.5,
+    14.2,
+    16.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2.0,
+   "revenue_qoq_pct": 17.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    1.4,
+    4.5,
+    -5.1,
+    5.2,
+    -0.7
+   ],
+   "revenue_text": [
+    "16",
+    "16",
+    "13",
+    "14",
+    "16"
+   ],
+   "net_profit_text": [
+    "−1",
+    "0",
+    "1",
+    "−0",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "16",
+    "16",
+    "14",
+    "14",
+    "17"
+   ],
+   "total_income_yoy_pct": 1.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    72,
+    60,
+    60,
+    60,
+    62
+   ],
+   "net_profit_yearly": [
+    -10,
+    -7,
+    -3,
+    -3,
+    0
+   ],
+   "operating_profit_yearly": [
+    -5,
+    -3,
+    1,
+    -1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    -7.2,
+    -4.8,
+    1.4,
+    -1.5,
+    1.2
+   ],
+   "revenue_cagr_4y_pct": -3.6,
+   "ttm_net_profit": -0.45,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "18 listed companies; FinLit covers 4, worth ₹1.43 lakh Cr. Revenue rose 22% but profit fell 13% in Jul–Sep 2026 as rubber and oil-linked costs jumped. The median stock trades at 26.0× earnings and is down 9% in a year.",
+     "text": "Companies 18 4 with full data Total market value ₹1.43 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −12.8% 4 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 26.0× Companies with a profit Median 1-year move −9.0% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 22% but profit fell 12.8%: tyre makers sold more and raised prices, but raw materials rose faster.",
+     "text": "14 Oct CEAT : revenue ₹4,762 Cr (+26.2%), about 40% of the growth from volume; profit ₹112 Cr (−39.8%). 2 Nov Natural rubber (RSS-4) crossed ₹300 a kg for the first time at the Rubber Board's Kottayam price. Rubber Board 4 Nov Apollo Tyres : revenue ₹7,968 Cr (+16.7%); India revenue up about 26% with India margin 11.1% against 15.3%; profit ₹292 Cr (+13.3%). 10 Nov MRF : revenue ₹8,660 Cr (+17.4%); profit ₹387 Cr (−26.6%); materials cost up about 43%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of tyres for cars, two-wheelers, trucks, tractors and mining machines.",
+     "text": "MRF is the largest listed maker by revenue; Apollo Tyres also owns Vredestein in Europe; CEAT makes car, two-wheeler and truck tyres and owns the Camso off-highway business; Balkrishna Industries (BKT) exports off-highway tyres i . Natural rubber, synthetic rubber, carbon black and steel cord are most of the cost. Tyres go either to vehicle makers ( OEM i ) or to the replacement market through dealers. Who does what Company What it does MRF Car, two-wheeler and truck tyres Apollo Tyres Tyres in India and Europe (Vredestein) CEAT Car, two-wheeler and truck tyres (RPG group) Balkrishna Industries Off-highway tyres for export (BKT)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Car, two-wheeler and truck tyres MRF , Apollo Tyres , CEAT ₹0.98 lakh Cr +19.0% ₹791 Cr −18.4% Off-highway tyres Balkrishna Industries ₹0.45 lakh Cr +45.0% ₹293 Cr +7.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit Margin or volumes Reported MRF ₹8,660 Cr, +17.4% ₹387 Cr, −26.6% Materials cost up about 43% 10 Nov Apollo Tyres ₹7,968 Cr, +16.7% ₹292 Cr, +13.3% India margin 11.1% (15.3%); Europe revenue −12% 4 Nov CEAT ₹4,762 Cr, +26.2% ₹112 Cr, −39.8% Standalone volumes up about 10% 14 Oct Balkrishna Industries ₹3,472 Cr, +45% ₹293 Cr, +7.1% Apr–Sep volumes 1,85,187 tonnes, +23% 4 Nov JK Tyre & Industries +20.7% (FinLit) ₹65 Cr, −70.6% (FinLit) Truck, car and two-wheeler tyres; no sub-industry in FinLit FinLit TVS Srichakra +37.4% (FinLit) ₹44 Cr, +299.9% (FinLit) Two- and three-wheeler tyres; no sub-industry in FinLit FinLit Goodyear India +27.6% (FinLit) ₹17 Cr, +31.6% (FinLit) Farm and car tyres; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. Brackets: a year earlier. The lower block lists tyre makers FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Natural rubber crossed ₹300 a kg for the first time on 2 Nov 2026, while tyre sales kept growing.",
+     "text": "Measure Latest Period What it tells you Natural rubber (RSS-4, Kottayam) ₹300 a kg 2 Nov 2026 First time above ₹300 MRF materials cost About +43% Jul–Sep 2026 Cost pressure Apollo India revenue About +26% Jul–Sep 2026 Volume and price roughly equal CEAT growth from volume About 40% Jul–Sep 2026 Real demand GST on tyres 18% , from 28% From 22 Sep 2025 Cheaper replacement tyres Sources: Rubber Board , 2 Nov 2026; company results and calls; GST Council (PIB) ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Tyre makers buy rubber and oil-based materials and pass costs on with a lag; replacement tyres earn more than tyres sold to vehicle makers. Operating margin was 11.7% against 15.5%.",
+     "text": "Raw materials. Natural and synthetic rubber, carbon black and steel cord; several follow crude oil. Replacement market. Sold through dealers, with more pricing power. Vehicle makers ( OEM i ). Large volumes; CEAT says OEM prices reset about three months after costs. Exports. Off-highway tyres i for Europe and the US (BKT)."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a tyre maker",
+     "lead": "Read volume growth, gross margin and price increases first.",
+     "text": "Check What it tells you Volume growth Demand Gross margin Raw-material pressure Price increases Pass-through Replacement and OEM mix i Pricing power Capital spending and debt Expansion load Median P/E here is 26.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "4 of 4 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 15.9% below its high and moved +4.8% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 4 of 4 11 Dec 2026 Within 10% of 52-week high 0 of 4 11 Dec 2026 Median from 52-week high −15.9% Latest price Median 3-month move +4.8% Weekly closes Value-weighted 3 months +4.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will price increases catch up with rubber costs? CEAT expects raw-material costs to rise another 3–3.5% in Oct–Dec.",
+     "text": "Supporting Pressuring Revenue +22% Rubber at ₹300 a kg Price increases from October Margins down at MRF, Apollo and CEAT GST cut helps replacement Oil-linked inputs What would answer it: gross margins in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 22.0% and net profit fell 12.8%. Profit grew at 2 of 4; the median company's sales grew 21.8%.",
+     "text": "Companies reported 4 of 4 Jul–Sep 2026 Revenue +22.0% ₹24,862 Cr combined Operating profit −8.2% Margin 11.7% (was 15.5%) Net profit −12.8% ₹1,084 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY MRF ₹8,660 Cr +17.4% −15.0% 11.1% ₹387 Cr −26.4% Balkrishna Industries ₹3,472 Cr +45.0% +23.9% 18.2% ₹293 Cr +7.1% Apollo Tyres ₹7,968 Cr +16.6% −16.2% 10.7% ₹292 Cr +13.3% CEAT ₹4,762 Cr +26.2% −9.2% 9.6% ₹112 Cr −39.8% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "MRF is the largest at ₹54,772 Cr, 38% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year MRF Car, two-wheeler and truck tyres 54,772 24.0× 10.4% +17.4% −16.3% Balkrishna Industries Off-highway tyres for export (BKT) 44,695 31.7× 12.2% +45.0% +0.4% Apollo Tyres Tyres in India and Europe (Vredestein) 28,630 15.9× 9.9% +16.6% −16.3% CEAT Car, two-wheeler and truck tyres (RPG group) 14,890 28.0× 10.4% +26.2% −1.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 12.8% (−1.61 pts in a year) and domestic institutions 21.9% (+1.68 pts); promoters hold 41.1%.",
+     "text": "Foreign institutions 12.8% −1.61 pts in a year Domestic institutions 21.9% +1.68 pts in a year Promoters 41.1% −0.05 pts in a year Over the year, cut most at CEAT (−2.80 pts); domestic institutions added most at Apollo Tyres (+5.41 pts). Company Promoter Change Foreign Change Domestic Change MRF 27.62% −0.13 pts 17.10% −1.17 pts 12.70% +0.32 pts Balkrishna Industries 58.29% 0.00 pts 9.07% −1.63 pts 25.46% +0.77 pts Apollo Tyres 36.93% −0.02 pts 10.08% −1.82 pts 33.34% +5.41 pts CEAT 47.29% +0.08 pts 13.41% −2.80 pts 23.26% +2.21 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 4 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Tax, trade rules and rubber policy shape tyre makers.",
+     "text": "Rule What it does Source GST on tyres 18% from 22 Sep 2025. GST Council (PIB) Natural rubber Rubber Board prices and support schemes. Rubber Board Imports and anti-dumping Duties on tyre imports. DGTR Vehicle production Monthly industry data. SIAM"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Rubber and crude prices, weak OEM demand and export tariffs would show first.",
+     "text": "Risk The number that would show it early Rubber prices Gross margin Crude oil Synthetic rubber, carbon black OEM demand Volumes US and EU tariffs Exports"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 18 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did tyre profits fall while sales rose? Raw materials rose faster than prices: MRF's materials cost rose about 43% while revenue rose 17.4%. How high are rubber prices? The Rubber Board's RSS-4 price crossed ₹300 a kg for the first time on 2 Nov 2026. Why did Balkrishna's volumes jump? US tariffs cut its US sales sharply a year earlier; Apr–Sep volumes rose 23%."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Rubber Board : natural rubber prices GST Council (PIB) : GST rates from 22 Sep 2025 SIAM Company results for Jul–Sep 2026: MRF, Apollo Tyres, CEAT, Balkrishna Industries, JK Tyre FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +22.0%, profit −12.8%. Source: FinLit. MRF. Profit −26.6%. Source: MRF. Rubber. RSS-4 above ₹300 a kg on 2 Nov. Source: Rubber Board. CEAT. Revenue +26.2%, profit −39.8%. Source: CEAT. Valuation. Median P/E 26.0×; median one-year return −9.0%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +22.0%, operating profit −8.2%, net profit −12.8% on a year earlier, across 4 companies; operating margin 11.7% against 15.5%.",
+     "text": "Revenue ₹24,862 Cr +22.0% YoY Operating profit ₹2,903 Cr −8.2% YoY Operating margin 11.7% was 15.5% Net profit ₹1,084 Cr −12.8% YoY Profit grew at 2 of 4 Year on year In a loss 0 of 4 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +5.4% and operating profit −2.2%. FinLit quarterly results data. Figures cover 4 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 9.9% to 12.2%, median 10.4%; median P/E 26.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year MRF 54,772 24.0× 2.51× 11.0× 10.4% 14.3% 0.15 15.7% 14.0% −16.3% Balkrishna Industries 44,695 31.7× 3.87× 16.9× 12.2% 14.5% 0.52 21.2% 13.3% +0.4% Apollo Tyres 28,630 15.9× 1.58× 8.2× 9.9% 9.6% 0.25 14.6% 10.3% −16.3% CEAT 14,890 28.0× 2.91× 9.2× 10.4% 16.0% 0.78 13.1% 15.6% −1.7% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹86,121 Cr of annual revenue. MRF sells the most (36%).",
+     "text": "MRF, Apollo, CEAT and JK Tyre lead on-road tyres; Balkrishna leads off-highway tyre exports; global makers such as Michelin and Bridgestone, and imports, compete in India. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr MRF 31,149 36.2% 2,426 7.8% 14.3% 14.0% Apollo Tyres 28,471 33.1% 1,372 4.8% 9.6% 10.3% CEAT 15,678 18.2% 698 4.5% 16.0% 15.6% Balkrishna Industries 10,823 12.6% 1,243 11.5% 14.5% 13.3% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 4 companies with a figure hold more cash than debt; median debt is 0.39× equity. Most stretched: Balkrishna Industries, with net debt 1.8× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE MRF 0.15× 0.4× 14.3% 10.4% Balkrishna Industries 0.52× 1.8× 14.5% 12.2% Apollo Tyres 0.25× 0.4× 9.6% 9.9% CEAT 0.78× 1.4× 16.0% 10.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 22%: rubber prices, volumes, price increases and exports drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Rubber Main raw material ₹300 a kg Volumes Replacement and OEM CEAT standalone about +10% Prices Pass-through Increases from October Exports i Off-highway tyres BKT Apr–Sep +23%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "CEAT expects raw-material costs up 3–3.5% in Oct–Dec and raised replacement prices; MRF expects costs to stay high.",
+     "text": "Company What management said When CEAT Raw-material costs to rise 3–3.5% in Oct–Dec; replacement prices raised from October. Results call, Oct 2026 MRF Expects raw-material and logistics costs to stay elevated. Results, 10 Nov 2026 JK Tyre & Industries Record revenue ₹4,850 Cr (+20%); EBITDA margin 7.1% (6.8% in Apr–Jun). Results, 23 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 26.0×, median P/B 2.71×, median EV/EBITDA 10.1×. Lowest P/B: Apollo Tyres (1.58×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield MRF 24.0× 2.51× 11.0× 0.18% Balkrishna Industries 31.7× 3.87× 16.9× 0.69% Apollo Tyres 15.9× 1.58× 8.2× 1.33% CEAT 28.0× 2.91× 9.2× 0.95% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 12.8% (−1.61 pts in a year) and domestic institutions 21.9% (+1.68 pts); promoters hold 41.1%.",
+     "text": "Over the year, cut most at CEAT (−2.80 pts); domestic institutions added most at Apollo Tyres (+5.41 pts). Company Promoter Change Foreign Change Domestic Change MRF 27.62% −0.13 pts 17.10% −1.17 pts 12.70% +0.32 pts Balkrishna Industries 58.29% 0.00 pts 9.07% −1.63 pts 25.46% +0.77 pts Apollo Tyres 36.93% −0.02 pts 10.08% −1.82 pts 33.34% +5.41 pts CEAT 47.29% +0.08 pts 13.41% −2.80 pts 23.26% +2.21 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; MRF holds 38% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year MRF 54,772 38.3% ₹31,149 Cr Balkrishna Industries 44,695 31.3% ₹10,823 Cr Apollo Tyres 28,630 20.0% ₹28,471 Cr CEAT 14,890 10.4% ₹15,678 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +4.8%; over a year −9.0%, against −9.5% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high MRF +1.4% +0.2% −16.3% −16.9% Balkrishna Industries −0.4% +5.7% +0.4% −16.7% Apollo Tyres +4.9% +3.9% −16.3% −15.1% CEAT +4.4% +13.1% −1.7% −10.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "MRF ₹54,772 Cr Car, two-wheeler and truck tyres Jul–Sep 2026: revenue ₹8,660 Cr ( +17.4% ), operating profit ₹958 Cr ( −15.0% ), net profit ₹387 Cr ( −26.4% ). P/E 24.0×, ROE 10.4%, debt/equity 0.15, 1 year −16.3% . Open the company report Balkrishna Industries ₹44,695 Cr Off-highway tyres for export (BKT) Jul–Sep 2026: revenue ₹3,472 Cr ( +45.0% ), operating profit ₹634 Cr ( +23.9% ), net profit ₹293 Cr ( +7.1% ). P/E 31.7×, ROE 12.2%, debt/equity 0.52, 1 year +0.4% . Open the company report Apollo Tyres ₹28,630 Cr Tyres in India and Europe (Vredestein) Jul–Sep 2026: revenue ₹7,968 Cr ( +16.6% ), operating profit ₹855 Cr ( −16.2% ), net profit ₹292 Cr ( +13.3% ). P/E 15.9×, ROE 9.9%, debt/equity 0.25, 1 year −16.3% . Open the company report CEAT ₹14,890 Cr Car, two-wheeler and truck tyres (RPG group) Jul–Sep 2026: revenue ₹4,762 Cr ( +26.2% ), operating profit ₹457 Cr ( −9.2% ), net profit ₹112 Cr ( −39.8% ). P/E 28.0×, ROE 10.4%, debt/equity 0.78, 1 year −1.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Rubber and crude prices, weak OEM demand and export tariffs would show first.",
+     "text": "Risk Most exposed Why Rubber prices Companies here Gross margin Crude oil Companies here Synthetic rubber, carbon black OEM demand Companies here Volumes US and EU tariffs Companies here Exports"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand is healthy; margins hinge on rubber prices and price increases.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Replacement Steady demand Rubber costs Gross margin OEM i Vehicle production Price lag Volumes Off-highway exports i Farm and mining demand Tariffs Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: CEAT's Oct–Dec results in mid-January; all due by 14 Feb 2027.",
+     "text": "Mid-Jan 2027 CEAT Oct–Dec results · CEAT Margins. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did tyre profits fall while sales rose? Raw materials rose faster than prices: MRF's materials cost rose about 43% while revenue rose 17.4%. How high are rubber prices? The Rubber Board's RSS-4 price crossed ₹300 a kg for the first time on 2 Nov 2026. Why did Balkrishna's volumes jump? US tariffs cut its US sales sharply a year earlier; Apr–Sep volumes rose 23%."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Off-highway tyres Tyres for tractors, farm machines, mining trucks and construction equipment. OEM Original equipment: tyres sold to vehicle makers for new vehicles, as opposed to replacement tyres sold through dealers."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Rubber Board : natural rubber prices GST Council (PIB) : GST rates from 22 Sep 2025 SIAM Company results for Jul–Sep 2026: MRF, Apollo Tyres, CEAT, Balkrishna Industries, JK Tyre FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

@@ -205,9 +205,10 @@ def test_theil_sen_on_the_whole_market_is_quick_and_small():
     n = 5862                                  # every listed company on 11 Dec 2026
     xs = [math.log10(rnd.uniform(1, 1e6)) for _ in range(n)]
     ys = [x * 0.4 + rnd.gauss(0, 1) for x in xs]
-    t0 = time.perf_counter()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t0 = time.thread_time()
     assert S.theil_sen(xs, ys) is not None
-    assert time.perf_counter() - t0 < 5.0     # about 0.3 s on a laptop; the plain list took 8 s there
+    assert time.thread_time() - t0 < 5.0     # about 0.3 s on a laptop; the plain list took 8 s there
     tracemalloc.start()
     try:
         S.theil_sen(xs, ys)

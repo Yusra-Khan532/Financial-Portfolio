@@ -1,0 +1,471 @@
+{
+ "doc_id": "A-B-power--power--integrated-power-utilities",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "dvc",
+   "name": "Damodar Valley Corporation",
+   "cin": null,
+   "basic_industry": "Integrated Power Utilities",
+   "ownership": [
+    "government"
+   ],
+   "parent": "A statutory body under the Ministry of Power",
+   "what": "A statutory body under the Ministry of Power and a major integrated power utility in the Eastern Region, whose main functions are the generation, transmission and distribution of electricity.",
+   "aliases": [
+    "DVC",
+    "Damodar Valley"
+   ],
+   "site": null
+  },
+  {
+   "key": "pspcl",
+   "name": "Punjab State Power Corporation Limited",
+   "cin": null,
+   "basic_industry": "Integrated Power Utilities",
+   "ownership": [
+    "government"
+   ],
+   "parent": null,
+   "what": "Punjab's state-sector power utility, whose thermal and hydro plants the Central Electricity Authority monitors under the state sector.",
+   "aliases": [
+    "PSPCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "kseb",
+   "name": "Kerala State Electricity Board Limited",
+   "cin": null,
+   "basic_industry": "Integrated Power Utilities",
+   "ownership": [
+    "government"
+   ],
+   "parent": null,
+   "what": "Kerala's state-sector power utility, whose hydro plants the Central Electricity Authority monitors under the state sector and which commissioned the Thottiyar hydro units in 2024.",
+   "aliases": [
+    "KSEB",
+    "KSEBL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "dvc",
+   "measure": "thermal_capacity_mw",
+   "label": "DVC: thermal capacity monitored by CEA, Nov 2026 (6,540 MW) (read 21 Dec 2026 14:02 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6540.0,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-5_2026-NOV.pdf",
+   "page": 1,
+   "quote": "Total DVC 6540.00 44000.00 3444.00 3191.71 2962.69 92.67 107.73 28297.00 27316.48 26343.94 96.53 103.69 72.89 67.78 62.92 73.72 71.33 68.79"
+  },
+  {
+   "company": "dvc",
+   "measure": "thermal_generation_gwh",
+   "label": "DVC: thermal generation, Apr–Nov 2026 (27,316.48 GWh) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 27316.48,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-5_2026-NOV.pdf",
+   "page": 1,
+   "quote": "Total DVC 6540.00 44000.00 3444.00 3191.71 2962.69 92.67 107.73 28297.00 27316.48 26343.94 96.53 103.69 72.89 67.78 62.92 73.72 71.33 68.79"
+  },
+  {
+   "company": "dvc",
+   "measure": "thermal_generation_last_year_gwh",
+   "label": "DVC: thermal generation, Apr–Nov 2025 (26,343.94 GWh) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 26343.94,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-5_2026-NOV.pdf",
+   "page": 1,
+   "quote": "Total DVC 6540.00 44000.00 3444.00 3191.71 2962.69 92.67 107.73 28297.00 27316.48 26343.94 96.53 103.69 72.89 67.78 62.92 73.72 71.33 68.79"
+  },
+  {
+   "company": "dvc",
+   "measure": "thermal_plf",
+   "label": "DVC: thermal plant load factor, Apr–Nov 2026 (71.33%) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 71.33,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-5_2026-NOV.pdf",
+   "page": 1,
+   "quote": "Total DVC 6540.00 44000.00 3444.00 3191.71 2962.69 92.67 107.73 28297.00 27316.48 26343.94 96.53 103.69 72.89 67.78 62.92 73.72 71.33 68.79"
+  },
+  {
+   "company": "dvc",
+   "measure": "hydro_capacity_mw",
+   "label": "DVC: hydro capacity monitored by CEA, Nov 2026 (143.20 MW) (read 21 Dec 2026 14:02 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 143.2,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-8_2026-NOV.pdf",
+   "page": 1,
+   "quote": "Total DVC 143.20 295.00 9.00 8.70 17.96 96.67 48.44 255.00 230.33 292.77 90.33 78.67"
+  },
+  {
+   "company": "dvc",
+   "measure": "thermal_generation_fy24_mu",
+   "label": "DVC: thermal generation, FY24 (44,128 MU), Ministry of Power annual report 2024-25 (read 21 Dec 2026 14:00 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 44128,
+   "unit": "MU",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 151,
+   "quote": "Thermal Generation (MU) 44128 32525 11675 44200 43700 44200"
+  },
+  {
+   "company": "dvc",
+   "measure": "thermal_plf_fy24",
+   "label": "DVC: thermal plant load factor, FY24 (76.81%), Ministry of Power annual report 2024-25 (read 21 Dec 2026 14:00 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 76.81,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 151,
+   "quote": "Thermal PLF (%) 76.81 75.35 82.6 77.15 76.27 77.15"
+  },
+  {
+   "company": "dvc",
+   "measure": "ehv_lines_ckm",
+   "label": "DVC: EHV transmission lines (7,118 circuit km), Ministry of Power annual report 2024-25 (read 21 Dec 2026 14:00 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7118,
+   "unit": "circuit km",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 152,
+   "quote": "7118 CKM of EHV transmission lines."
+  },
+  {
+   "company": "dvc",
+   "measure": "capex_apr_dec_2024",
+   "label": "DVC: capital spending, Apr–Dec 2024 (₹1,813 Cr of a ₹3,262 Cr FY25 target) (read 21 Dec 2026 14:00 IST)",
+   "period": "Apr–Dec 2024",
+   "period_end": "2024-12-31",
+   "value": 1813,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 152,
+   "quote": "DVC has achieved 56 % of FY 2024-25 Capex target (i.e. Rs. 1813 Cr. out of Rs. 3262 Cr.) up to December 2024"
+  },
+  {
+   "company": "pspcl",
+   "measure": "thermal_capacity_mw",
+   "label": "PSPCL: thermal capacity monitored by CEA, Nov 2026 (2,300 MW) (read 21 Dec 2026 14:02 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 2300.0,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+   "page": 1,
+   "quote": "PSPCL 2300.00 12800.00 974.00 856.13 1045.09 87.90 81.92 8721.00 7995.95 8670.54 91.69 92.22 58.82 51.70 63.11 64.75 59.37 64.38"
+  },
+  {
+   "company": "pspcl",
+   "measure": "thermal_generation_gwh",
+   "label": "PSPCL: thermal generation, Apr–Nov 2026 (7,995.95 GWh) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 7995.95,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+   "page": 1,
+   "quote": "PSPCL 2300.00 12800.00 974.00 856.13 1045.09 87.90 81.92 8721.00 7995.95 8670.54 91.69 92.22 58.82 51.70 63.11 64.75 59.37 64.38"
+  },
+  {
+   "company": "pspcl",
+   "measure": "thermal_generation_last_year_gwh",
+   "label": "PSPCL: thermal generation, Apr–Nov 2025 (8,670.54 GWh) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 8670.54,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+   "page": 1,
+   "quote": "PSPCL 2300.00 12800.00 974.00 856.13 1045.09 87.90 81.92 8721.00 7995.95 8670.54 91.69 92.22 58.82 51.70 63.11 64.75 59.37 64.38"
+  },
+  {
+   "company": "pspcl",
+   "measure": "thermal_plf",
+   "label": "PSPCL: thermal plant load factor, Apr–Nov 2026 (59.37%) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 59.37,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+   "page": 1,
+   "quote": "PSPCL 2300.00 12800.00 974.00 856.13 1045.09 87.90 81.92 8721.00 7995.95 8670.54 91.69 92.22 58.82 51.70 63.11 64.75 59.37 64.38"
+  },
+  {
+   "company": "pspcl",
+   "measure": "hydro_capacity_mw",
+   "label": "PSPCL: hydro capacity monitored by CEA, Nov 2026 (1,051 MW) (read 21 Dec 2026 14:02 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1051.0,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+   "page": 1,
+   "quote": "PSPCL 1051.00 3570.00 264.00 193.05 216.41 73.12 89.21 2684.00 2785.48 2803.14 103.78 99.37"
+  },
+  {
+   "company": "pspcl",
+   "measure": "hydro_generation_gwh",
+   "label": "PSPCL: hydro generation, Apr–Nov 2026 (2,785.48 GWh) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 2785.48,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+   "page": 1,
+   "quote": "PSPCL 1051.00 3570.00 264.00 193.05 216.41 73.12 89.21 2684.00 2785.48 2803.14 103.78 99.37"
+  },
+  {
+   "company": "pspcl",
+   "measure": "hydro_generation_last_year_gwh",
+   "label": "PSPCL: hydro generation, Apr–Nov 2025 (2,803.14 GWh) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 2803.14,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+   "page": 1,
+   "quote": "PSPCL 1051.00 3570.00 264.00 193.05 216.41 73.12 89.21 2684.00 2785.48 2803.14 103.78 99.37"
+  },
+  {
+   "company": "kseb",
+   "measure": "hydro_capacity_mw",
+   "label": "KSEB: hydro capacity monitored by CEA, Nov 2026 (2,008.15 MW) (read 21 Dec 2026 14:02 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 2008.15,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+   "page": 1,
+   "quote": "KSEB 2008.15 7740.00 530.00 249.45 580.37 47.07 42.98 5475.00 3705.83 7049.41 67.69 52.57"
+  },
+  {
+   "company": "kseb",
+   "measure": "hydro_generation_gwh",
+   "label": "KSEB: hydro generation, Apr–Nov 2026 (3,705.83 GWh) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 3705.83,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+   "page": 1,
+   "quote": "KSEB 2008.15 7740.00 530.00 249.45 580.37 47.07 42.98 5475.00 3705.83 7049.41 67.69 52.57"
+  },
+  {
+   "company": "kseb",
+   "measure": "hydro_generation_last_year_gwh",
+   "label": "KSEB: hydro generation, Apr–Nov 2025 (7,049.41 GWh) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 7049.41,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-9_2026-NOV.pdf",
+   "page": 1,
+   "quote": "KSEB 2008.15 7740.00 530.00 249.45 580.37 47.07 42.98 5475.00 3705.83 7049.41 67.69 52.57"
+  },
+  {
+   "company": "kseb",
+   "measure": "thottiyar_unit2_mw",
+   "label": "KSEB: Thottiyar hydro Unit-2 commissioned 30 Sep 2024 (30 MW), Ministry of Power annual report 2024-25 (read 21 Dec 2026 14:00 IST)",
+   "period": "30 Sep 2024",
+   "period_end": "2024-09-30",
+   "value": 30,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 187,
+   "quote": "KSEB's Thottiyar HEP Unit-2 of 30 MW has been commissioned on 30.09.2024."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "installed_capacity_all_india",
+   "label": "All-India installed capacity, 30 Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+   "period": "30 Nov 2026",
+   "value": 569346.92,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_private",
+   "label": "Private-sector installed capacity, 30 Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+   "period": "30 Nov 2026",
+   "value": 312150.97,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "17 PVT SECTOR 73092.51 1830.00 5408.50 71.99 80403.00 6001.00 225746.97 0.00 312150.97"
+  },
+  {
+   "measure": "installed_capacity_state",
+   "label": "State-sector installed capacity, 30 Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+   "period": "30 Nov 2026",
+   "value": 130638.03,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "16 STATE SECTOR 77045.00 900.00 6497.60 216.35 84658.96 27524.94 18454.13 0.00 130638.03"
+  },
+  {
+   "measure": "installed_capacity_central",
+   "label": "Central-sector installed capacity, 30 Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+   "period": "30 Nov 2026",
+   "value": 126557.92,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "18 CENTRAL SECTOR 74930.00 3640.00 7237.91 0.00 85807.91 18788.72 13181.29 8780.00 126557.92"
+  },
+  {
+   "measure": "state_thermal_plf",
+   "label": "State-sector thermal plant load factor, Apr–Nov 2026 (CEA) (read 21 Dec 2026 14:02 IST)",
+   "period": "Apr–Nov 2026",
+   "value": 63.35,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-6_2026-NOV.pdf",
+   "page": 1,
+   "quote": "Total STATE 84658.96 467975.00 36701.00 33836.07 27566.64 92.19 122.74 301592.00 295099.31 250961.68 97.85 117.59 65.44 59.25 50.15 66.08 63.35 56.28"
+  },
+  {
+   "measure": "discom_atc_loss_fy24",
+   "label": "Distribution utilities' AT&C loss, FY24 provisional (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "FY24",
+   "value": 16.73,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 39,
+   "quote": "AT&C Losses (%) 21.91 16.23 15.37 16.73"
+  },
+  {
+   "measure": "discom_atc_loss_fy21",
+   "label": "Distribution utilities' AT&C loss, FY21 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "FY21",
+   "value": 21.91,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 39,
+   "quote": "AT&C Losses (%) 21.91 16.23 15.37 16.73"
+  },
+  {
+   "measure": "discom_debt_fy24",
+   "label": "Distribution utilities' borrowings, FY24 provisional (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "FY24",
+   "value": 753257,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 39,
+   "quote": "Borrowings / Total Outstanding Debt (Rs. Crore) 5,76,112 6,14,853 6,84,379 7,53,257"
+  },
+  {
+   "measure": "discom_accumulated_losses_fy24",
+   "label": "Distribution utilities' accumulated losses, FY24 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "FY24",
+   "value": 692269,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 38,
+   "quote": "The total accumulated losses for the Distribution Utilities as in FY24 is to the tune of Rs. 6,92,269 Cr."
+  },
+  {
+   "measure": "discom_acs_arr_gap_fy21",
+   "label": "Gap between average cost of supply and revenue, FY21 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "FY21",
+   "value": 0.63,
+   "unit": "₹ per unit",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 39,
+   "quote": "ACS-ARR Gap (Rs./unit) 0.63 0.10 0.46 0.21"
+  },
+  {
+   "measure": "discom_acs_arr_gap_fy24",
+   "label": "Gap between average cost of supply and revenue, FY24 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "FY24",
+   "value": 0.21,
+   "unit": "₹ per unit",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 38,
+   "quote": "The ACS-ARR Gap has indeed reduced from Rs.0.63 per unit in FY 21 to Rs. 0.21 per unit in FY24"
+  },
+  {
+   "measure": "lps_legacy_dues_paid",
+   "label": "Legacy dues paid by discoms under the late payment surcharge rules, to Dec 2024 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "Dec 2024",
+   "value": 115263,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 38,
+   "quote": "As of December, 2024, DISCOMs had paid ₹1,15,263 crore out of the ₹1,39,947 crore legacy dues"
+  },
+  {
+   "measure": "lps_legacy_dues_total",
+   "label": "Legacy dues under the late payment surcharge rules (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "Dec 2024",
+   "value": 139947,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 38,
+   "quote": "As of December, 2024, DISCOMs had paid ₹1,15,263 crore out of the ₹1,39,947 crore legacy dues"
+  },
+  {
+   "measure": "rdss_gbs",
+   "label": "Revamped Distribution Sector Scheme: central budgetary support (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+   "period": "FY22–FY26",
+   "value": 97631,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+   "page": 34,
+   "quote": "estimated Gross Budgetary Support (GBS) from Central Government of Rs. 97,631 Cr."
+  }
+ ]
+}

@@ -17,6 +17,17 @@ from test_flows import fake_sites as flows_sites, nifty as flows_nifty
 from test_macro import fake_sites as macro_sites
 from test_mf import amfi_client
 
+
+@pytest.fixture(autouse=True)
+def _mcp_admin_gate_open(monkeypatch):
+    """21 Dec 2026: POST /mcp answers administrators only (finlit/mcp/server.py admin_allowed). These tests check the protocol and the tools,
+    so their anonymous test client is let through; the gate itself is tested in test_mcp_admin_only.py."""
+    from finlit.mcp import server as _srv
+
+    async def _yes(request):
+        return True
+    monkeypatch.setattr(_srv, "admin_allowed", _yes)
+
 TOOL_NAMES = ["search_stocks", "get_stock_quote", "get_batch_quotes", "get_company_profile", "get_financials", "get_ratios", "get_shareholding",
               "get_price_history", "get_finlit_score", "get_quarter_results", "get_results_calendar", "screen_stocks", "get_market_overview",
               "get_fii_dii_flows", "get_ipo_calendar", "get_bulk_block_deals", "search_funds", "get_fund_details", "list_etfs", "get_etf", "get_data_freshness"]
@@ -307,7 +318,7 @@ async def test_well_known_file(app):  # noqa: F811
         r = await c.get("/.well-known/mcp.json")
         j = r.json()
         assert r.status_code == 200 and j["endpoint"] == "http://test/mcp" and j["transport"] == "streamable-http" and j["tools"] == 21
-        assert j["toolNames"] == TOOL_NAMES and j["authentication"] == "none" and j["readOnly"] is True
+        assert j["toolNames"] == TOOL_NAMES and j["authentication"] == "administrators only (bearer key)" and j["readOnly"] is True
 
 
 async def test_unknown_tool_and_argument_errors(app):  # noqa: F811
@@ -454,7 +465,7 @@ async def test_screener_equals_the_screener_route_and_stays_in_the_free_tier(app
         route = await site(c, "/api/screener/query", json=body)
         got = (await ok(c, "screen_stocks", {"filters": {"pe": {"max": 60}}, "limit": 5}))["data"]
         assert got["matched"] == route["total"] and [r["symbol"] for r in got["rows"]] == [r["symbol"] for r in route["rows"]]
-        assert [r["values"] for r in got["rows"]] == [r["v"] for r in route["rows"]] and got["rows"][0]["values"]["pe"] == 41.36
+        assert [r["values"] for r in got["rows"]] == [r["v"] for r in route["rows"]] and got["rows"][0]["values"]["pe"] == 40.85      # FinLit's own P/E (task #874)
         # a Silver filter is refused by the route and by the tool (the key is not even offered)
         assert (await c.post("/api/screener/query", json={"filters": {"revenue": {"min": 1}}})).status_code == 403
         assert "not a filter" in await err(c, "screen_stocks", {"filters": {"revenue": {"min": 1}}})

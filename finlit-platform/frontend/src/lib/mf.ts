@@ -12,7 +12,7 @@ import type { PortfolioResult } from "../holdings/types";
 
 export const DISCLAIMER = "Information only. Not investment advice. Past returns do not guarantee future returns.";
 /** The AMFI risk line every mutual fund page carries (task #130, the design pack's common rules). */
-export const AMFI_RISK_LINE = "Mutual fund investments are subject to market risks; read all scheme-related documents carefully.";
+export { AMFI_RISK_LINE } from "./amfiRisk";   // its own module since S6 (task #666): the page note reads it without this library
 export const MIRROR_LABEL = "NAV history: third-party mirror of AMFI data (api.mfapi.in)";
 
 export type Facts = { dataDate: string | null; updatedAt: string | null; source: string; disclaimer: string; excludedAmcs?: string[];

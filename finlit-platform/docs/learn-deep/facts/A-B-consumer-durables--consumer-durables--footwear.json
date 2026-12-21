@@ -1,0 +1,2793 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--footwear",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T14:08:01+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Footwear",
+  "column": "basic_industry",
+  "value": "Footwear",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Footwear answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-durables--consumer-durables--footwear",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "paragon",
+    "name": "Paragon Polymer Products Private Limited",
+    "cin": null,
+    "basic_industry": "Footwear",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The main company of the Paragon group, which makes and sells rubber and polymer footwear (Hawai slippers, flip-flops, sandals, casual and sports shoes) from plants at Kottayam, Bengaluru, Salem and Hyderabad through a pan-India network of over 550 dealers; CareEdge rates it on a combined basis with Elastrex Polymers, Preston India and Paragon Footwears.",
+    "aliases": [
+     "Paragon",
+     "Paragon group",
+     "Paragon Footwear"
+    ],
+    "site": null
+   },
+   {
+    "key": "woodland",
+    "name": "Woodland (Aero Club) Private Limited",
+    "cin": null,
+    "basic_industry": "Footwear",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A family-owned company established in 1962 that makes footwear, apparel and leather accessories under the Woodland and Woods brands and sells them through about 367 exclusive showrooms; footwear is the major share of its revenue.",
+    "aliases": [
+     "Woodland",
+     "Aero Club"
+    ],
+    "site": null
+   },
+   {
+    "key": "ajanta",
+    "name": "Ajanta Shoes (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Footwear",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Kolkata maker of rubber and EVA Hawai slippers and non-leather footwear under the Ajanta brand, strongest in eastern India; CareEdge rates it combined with its retail arm Ajanta Footcare (India), which runs 116 showrooms.",
+    "aliases": [
+     "Ajanta",
+     "Ajanta Shoes",
+     "Ajanta group"
+    ],
+    "site": null
+   },
+   {
+    "key": "condor",
+    "name": "Condor Footwear (India) Limited",
+    "cin": null,
+    "basic_industry": "Footwear",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A maker of PU footwear, sandals and slippers sold under the Inblu, Aerowalk and Chips brands through wholesale channels and exported to over 45 countries; the group has a joint venture with the Italian company Condor Trade S.R.L.",
+    "aliases": [
+     "Condor Footwear",
+     "Inblu"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "paragon",
+    "measure": "revenue",
+    "label": "Total operating income, combined (CareEdge, 6 Jul 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1572.7,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1686.14 1572.70"
+   },
+   {
+    "company": "paragon",
+    "measure": "revenue",
+    "label": "Total operating income, combined (CareEdge, 6 Jul 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1686.14,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1686.14 1572.70"
+   },
+   {
+    "company": "paragon",
+    "measure": "operating_profit",
+    "label": "PBILDT (operating profit), combined (CareEdge, 6 Jul 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 158.17,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 187.52 158.17"
+   },
+   {
+    "company": "paragon",
+    "measure": "net_profit",
+    "label": "Profit after tax, combined (CareEdge, 6 Jul 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 45.46,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 64.58 45.46"
+   },
+   {
+    "company": "paragon",
+    "measure": "net_profit",
+    "label": "Profit after tax, combined (CareEdge, 6 Jul 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 64.58,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 64.58 45.46"
+   },
+   {
+    "company": "paragon",
+    "measure": "op_margin",
+    "label": "Operating margin (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 10.06,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 2,
+    "quote": "operating profitability margins of 11.12% and 10.06% in FY25 and FY26, respectively"
+   },
+   {
+    "company": "paragon",
+    "measure": "capacity",
+    "label": "Combined manufacturing capacity (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 6 Jul 2026",
+    "period_end": "2026-07-06",
+    "value": 16.5,
+    "unit": "crore pairs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "with a combined manufacturing capacity of 16.5 crore pairs per annum"
+   },
+   {
+    "company": "paragon",
+    "measure": "dealers",
+    "label": "Dealers in the pan-India distribution network (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 6 Jul 2026",
+    "period_end": "2026-07-06",
+    "value": 550,
+    "unit": "dealers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "sells its merchandise through a common pan-India distribution network of over 550 dealers"
+   },
+   {
+    "company": "paragon",
+    "measure": "raw_material_share",
+    "label": "Raw material cost as a share of total operating income (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 6 Jul 2026",
+    "period_end": "2026-07-06",
+    "value": 44,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Raw material consumption cost is the major cost component for the group and constituted ~44% of the total operating income (TOI)."
+   },
+   {
+    "company": "paragon",
+    "measure": "operating_cycle",
+    "label": "Operating cycle (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 106,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The entity’s operating cycle was 106 days in FY26 against 105 days in FY25."
+   },
+   {
+    "company": "paragon",
+    "measure": "plastic_share",
+    "label": "Share of footwear sold that is made of plastic (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 6 Jul 2026",
+    "period_end": "2026-07-06",
+    "value": 55,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Almost 55% of footwears sold by the company are of plastic made, with balance being rubber and synthetic made."
+   },
+   {
+    "company": "woodland",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge, 18 Jun 2026, audited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 913.12,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Total operating income 1076.86 913.12 850.00"
+   },
+   {
+    "company": "woodland",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge, 18 Jun 2026, audited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1076.86,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Total operating income 1076.86 913.12 850.00"
+   },
+   {
+    "company": "woodland",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (CareEdge, 18 Jun 2026, provisional) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 850.0,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Total operating income 1076.86 913.12 850.00"
+   },
+   {
+    "company": "woodland",
+    "measure": "operating_profit",
+    "label": "PBILDT (operating profit), standalone (CareEdge, 18 Jun 2026, audited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 125.24,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "PBILDT -44.76 125.24"
+   },
+   {
+    "company": "woodland",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (CareEdge, 18 Jun 2026, audited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4.18,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "PAT -114.78 4.18"
+   },
+   {
+    "company": "woodland",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (CareEdge, 18 Jun 2026, audited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -114.78,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "PAT -114.78 4.18"
+   },
+   {
+    "company": "woodland",
+    "measure": "showrooms",
+    "label": "Exclusive showrooms (CareEdge, 18 Jun 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 18 Jun 2026",
+    "period_end": "2026-06-18",
+    "value": 367,
+    "unit": "showrooms",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company operates a network of 367 exclusive showrooms (with three being company-owned) on a lease rental basis across the country."
+   },
+   {
+    "company": "woodland",
+    "measure": "inventory_days",
+    "label": "Inventory holding (CareEdge, 18 Jun 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 285,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 1,
+    "quote": "primarily due to higher inventory holding of 285 days in FY25"
+   },
+   {
+    "company": "ajanta",
+    "measure": "revenue",
+    "label": "Total operating income, combined (CareEdge, 1 Oct 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 580.28,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 501.22 580.28 167.73"
+   },
+   {
+    "company": "ajanta",
+    "measure": "revenue",
+    "label": "Total operating income, combined (CareEdge, 1 Oct 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 501.22,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 501.22 580.28 167.73"
+   },
+   {
+    "company": "ajanta",
+    "measure": "revenue",
+    "label": "Total operating income, combined (CareEdge, 1 Oct 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "Apr-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 167.73,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 501.22 580.28 167.73"
+   },
+   {
+    "company": "ajanta",
+    "measure": "operating_profit",
+    "label": "PBILDT (operating profit), combined (CareEdge, 1 Oct 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 41.62,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "PBILDT* 39.54 41.62 NA"
+   },
+   {
+    "company": "ajanta",
+    "measure": "net_profit",
+    "label": "Profit after tax, combined (CareEdge, 1 Oct 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 14.49,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "PAT 14.23 14.49 NA"
+   },
+   {
+    "company": "ajanta",
+    "measure": "net_profit",
+    "label": "Profit after tax, combined (CareEdge, 1 Oct 2026, unaudited) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 14.23,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "PAT 14.23 14.49 NA"
+   },
+   {
+    "company": "ajanta",
+    "measure": "production",
+    "label": "Production volume (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 495,
+    "unit": "lakh pairs",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "increasing from 405 lakh pairs in FY24 to 438 lakh pairs in FY25 and further to 495 lakh pairs in FY26"
+   },
+   {
+    "company": "ajanta",
+    "measure": "capacity_utilisation",
+    "label": "Capacity utilisation (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 80.5,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "which improved to 80.50% in FY26 from 72.1% in FY25 and 70.2% in FY24"
+   },
+   {
+    "company": "ajanta",
+    "measure": "showrooms",
+    "label": "Showrooms of the retail arm Ajanta Footcare (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 1 Oct 2026",
+    "period_end": "2026-10-01",
+    "value": 116,
+    "unit": "showrooms",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "engaged in trading Footwear and other accessories through its 116 showrooms (112 rented space and four owned) and 49 franchisee partners across Eastern India"
+   },
+   {
+    "company": "ajanta",
+    "measure": "dealers",
+    "label": "Dealers in West Bengal (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 1 Oct 2026",
+    "period_end": "2026-10-01",
+    "value": 230,
+    "unit": "dealers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company has strong dealer network of 230 dealers in West Bengal. This apart, the company has 182 dealers in non-Bengal region, which increased from 128 dealers from last year."
+   },
+   {
+    "company": "ajanta",
+    "measure": "home_state_share",
+    "label": "West Bengal's share of sales (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 53,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Contribution of West Bengal to total sales declined from 64% in FY22 to 53% in FY26"
+   },
+   {
+    "company": "ajanta",
+    "measure": "imported_inputs_share",
+    "label": "Imports as a share of raw material needs (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 21,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Imports account for ~21% of its overall raw material requirements in FY26, improving from ~27% in the previous fiscal."
+   },
+   {
+    "company": "ajanta",
+    "measure": "gst_pass_through",
+    "label": "Reduction passed on to customers after the GST cut of September 2025 (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Reduction in GST rates in September 2025 from 12% to 5% was passed on to customers through a price reduction of ~7%."
+   },
+   {
+    "company": "condor",
+    "measure": "revenue",
+    "label": "Total operating income (CareEdge, 9 Feb 2026, audited; issuer not cooperating) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 125.1,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130241_Condor_Footwear_(india_)_Limited.pdf",
+    "page": 2,
+    "quote": "Total operating income 127.94 125.10"
+   },
+   {
+    "company": "condor",
+    "measure": "net_profit",
+    "label": "Profit after tax (CareEdge, 9 Feb 2026, audited; issuer not cooperating) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -0.23,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130241_Condor_Footwear_(india_)_Limited.pdf",
+    "page": 2,
+    "quote": "PAT 4.07 -0.23"
+   },
+   {
+    "company": "condor",
+    "measure": "export_countries",
+    "label": "Countries it exports to (CareEdge, 9 Feb 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 9 Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 45,
+    "unit": "countries",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130241_Condor_Footwear_(india_)_Limited.pdf",
+    "page": 2,
+    "quote": "The group has been selling in the Indian footwear market and is also an exporter to over 45 countries in the Middle East, African"
+   },
+   {
+    "company": "paragon",
+    "measure": "marketing_share",
+    "label": "Marketing spend as a share of sales (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 6 Jul 2026",
+    "period_end": "2026-07-06",
+    "value": 3,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 2,
+    "quote": "with the group normally expending ~3% of its sales on marketing campaigns"
+   },
+   {
+    "company": "paragon",
+    "measure": "raw_material_rise",
+    "label": "Blended rise in raw material costs in Q1, per management (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "Q1, as stated on 6 Jul 2026",
+    "period_end": "2026-06-30",
+    "value": 10,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Per the management, there is ~10% blended increase in raw material prices in Q1 due to increase in crude price. The company has taken price revision on its products by 5% to protect its margin"
+   },
+   {
+    "company": "paragon",
+    "measure": "selling_rate_revision",
+    "label": "Revision taken across its products to protect its margin (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "Q1, as stated on 6 Jul 2026",
+    "period_end": "2026-06-30",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Per the management, there is ~10% blended increase in raw material prices in Q1 due to increase in crude price. The company has taken price revision on its products by 5% to protect its margin"
+   },
+   {
+    "company": "paragon",
+    "measure": "operating_cash_flow",
+    "label": "Cash flow from operations, combined (CareEdge, 6 Jul 2026, provisional) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 95.56,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Cash flow from operations increased to ₹95.56 crore in FY26 (provisional) from ₹68.48 crore in FY25 for combined entity"
+   },
+   {
+    "company": "paragon",
+    "measure": "operating_cash_flow",
+    "label": "Cash flow from operations, combined (CareEdge, 6 Jul 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 68.48,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120750_Paragon_Polymer_Products_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Cash flow from operations increased to ₹95.56 crore in FY26 (provisional) from ₹68.48 crore in FY25 for combined entity"
+   },
+   {
+    "company": "woodland",
+    "measure": "op_margin",
+    "label": "Operating (PBILDT) margin (CareEdge, 18 Jun 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13.72,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "as marked by the PBILDT and profit after tax (PAT) margins of 13.72% and 0.46% in FY25, respectively"
+   },
+   {
+    "company": "woodland",
+    "measure": "working_capital_cycle",
+    "label": "Working capital cycle (CareEdge, 18 Jun 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 232,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130648_Woodland_(Aero_Club)_Private_Limited.pdf",
+    "page": 1,
+    "quote": "as marked by elongated working capital cycle of 232 days in FY25"
+   },
+   {
+    "company": "ajanta",
+    "measure": "op_margin",
+    "label": "Operating (PBILDT) margin, combined (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.11,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "with the PBILDT margin declining to 7.11% in FY26 from 7.89% in FY25"
+   },
+   {
+    "company": "ajanta",
+    "measure": "op_margin",
+    "label": "Operating (PBILDT) margin, combined (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "Apr-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 8.69,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "reflected in a TOI of ₹167.73 crore and a PBILDT margin of 8.69%"
+   },
+   {
+    "company": "ajanta",
+    "measure": "volume_growth",
+    "label": "Sales volume growth on a year earlier (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 9.4,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Sales volumes grew by ~9.4% on a year-on-year basis"
+   },
+   {
+    "company": "ajanta",
+    "measure": "capacity_utilisation",
+    "label": "Capacity utilisation (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "Apr-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 96.7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "with capacity utilisation reaching 96.7% in Q1FY27 compared to 82.8% in Q1FY26"
+   },
+   {
+    "company": "ajanta",
+    "measure": "operating_cycle",
+    "label": "Operating cycle, combined (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 85,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 4,
+    "quote": "slightly improvement in operating cycle to 85 days in FY26 compared to 87 days in FY25"
+   },
+   {
+    "company": "ajanta",
+    "measure": "raw_material_rise",
+    "label": "Rise in key raw material costs in March 2026 (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "The group witnessed increase of ~7% in key raw material prices in March 2026"
+   },
+   {
+    "company": "ajanta",
+    "measure": "gst_rate",
+    "label": "GST on footwear below ₹1,000 from 1 Jan 2022, as the rationale records (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "from 1 Jan 2022",
+    "period_end": "2022-01-01",
+    "value": 12,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 4,
+    "quote": "had increased the GST on footwear below ₹1,000 (segment where ASPL is operating) from 5% to 12%, effective from January 01, 2022"
+   },
+   {
+    "company": "ajanta",
+    "measure": "gst_receivable",
+    "label": "GST receivables outstanding, ASIPL (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 31.42,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 4,
+    "quote": "ASIPL's outstanding GST receivables stood at ₹31.42 crore, compared to ₹36.73 crore as of March 31, 2025"
+   },
+   {
+    "company": "ajanta",
+    "measure": "capacity",
+    "label": "Yearly capacity for Hawai slippers, ASIPL (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 1 Oct 2026",
+    "period_end": "2026-10-01",
+    "value": 180,
+    "unit": "lakh pairs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "180 lakh pairs of Hawai slippers, 270 lakh pairs of EVA slippers and 164 lakh pairs of footwear annually"
+   },
+   {
+    "company": "ajanta",
+    "measure": "capacity",
+    "label": "Yearly capacity for EVA slippers, ASIPL (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 1 Oct 2026",
+    "period_end": "2026-10-01",
+    "value": 270,
+    "unit": "lakh pairs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "180 lakh pairs of Hawai slippers, 270 lakh pairs of EVA slippers and 164 lakh pairs of footwear annually"
+   },
+   {
+    "company": "ajanta",
+    "measure": "capacity",
+    "label": "Yearly capacity for other footwear, ASIPL (CareEdge, 1 Oct 2026) (read 21 Dec 2026 16:48 IST)",
+    "period": "as of 1 Oct 2026",
+    "period_end": "2026-10-01",
+    "value": 164,
+    "unit": "lakh pairs a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610121024_Ajanta_Shoes_(India)_Private_Limited.pdf",
+    "page": 5,
+    "quote": "180 lakh pairs of Hawai slippers, 270 lakh pairs of EVA slippers and 164 lakh pairs of footwear annually"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 15,
+  "companies_100cr_plus": 11,
+  "total_value_cr": 51650,
+  "total_value_text": "51,650",
+  "top5_share_pct": 95.9,
+  "top10_share_pct": 99.4,
+  "median_pe": 37.2,
+  "median_pb": 2.4,
+  "median_roe": 11.1,
+  "median_roce": 14.1,
+  "median_operating_margin": 11.2,
+  "median_sales_cagr": 14.6,
+  "median_profit_cagr": 18.1,
+  "median_return_1y": -19.2,
+  "median_dividend_yield": 0.7,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 39.9,
+  "with_pe_ttm": 7,
+  "rose_1y": 1,
+  "fell_1y": 8,
+  "with_return_1y": 9,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 10,
+  "pe_stored_differs": [
+   {
+    "symbol": "RELAXO",
+    "pe_stored": 33.85,
+    "pe_ttm": 34.57,
+    "differs_pct": -2.1
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 9,
+   "revenue": [
+    2701.7,
+    3361.0,
+    3128.5,
+    2910.0,
+    2909.2
+   ],
+   "net_profit": [
+    100.6,
+    264.3,
+    205.2,
+    197.9,
+    128.6
+   ],
+   "revenue_text": [
+    "2,702",
+    "3,361",
+    "3,128",
+    "2,910",
+    "2,909"
+   ],
+   "net_profit_text": [
+    "101",
+    "264",
+    "205",
+    "198",
+    "129"
+   ],
+   "revenue_yoy_pct": 7.7,
+   "revenue_qoq_pct": -0.0,
+   "net_profit_yoy_pct": 27.8,
+   "net_profit_qoq_pct": -35.0,
+   "op_margin_pct": [
+    14.1,
+    17.6,
+    16.4,
+    16.6,
+    13.5
+   ]
+  },
+  "quarter_profit_grew": 6,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "METROBRAND",
+   "isin": "INE317I01021",
+   "name": "Metro Brands Ltd",
+   "market_cap": 23143.35,
+   "pe": 53.59,
+   "pb": 10.62,
+   "roe": 19.82,
+   "roce": 19.3,
+   "dividend_yield": 0.71,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 20.84,
+   "profit_cagr": 18.07,
+   "operating_margin": 21.55,
+   "return_1y": -24.42,
+   "ret_3m": -9.77,
+   "ret_6m": -17.72,
+   "pct_from_high": 30.41,
+   "sector": "Footwear",
+   "market_cap_text": "23,143",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 44.8
+  },
+  {
+   "symbol": "BATAINDIA",
+   "isin": "INE176A01028",
+   "name": "Bata India Ltd",
+   "market_cap": 7655.74,
+   "pe": 51.33,
+   "pb": 6.22,
+   "roe": 12.12,
+   "roce": 13.72,
+   "dividend_yield": 5.71,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 15.52,
+   "profit_cagr": null,
+   "operating_margin": 10.04,
+   "return_1y": -36.12,
+   "ret_3m": -5.91,
+   "ret_6m": -23.97,
+   "pct_from_high": 38.24,
+   "sector": "Footwear",
+   "market_cap_text": "7,656",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": 150.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.9,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.8
+  },
+  {
+   "symbol": "RELAXO",
+   "isin": "INE131B01039",
+   "name": "Relaxo Footwears Ltd",
+   "market_cap": 6433.82,
+   "pe": 33.85,
+   "pb": 2.74,
+   "roe": 8.09,
+   "roce": 10.79,
+   "dividend_yield": 1.35,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 2.75,
+   "profit_cagr": -9.27,
+   "operating_margin": 9.57,
+   "return_1y": -35.75,
+   "ret_3m": -11.16,
+   "ret_6m": -29.66,
+   "pct_from_high": 43.25,
+   "sector": "Footwear",
+   "market_cap_text": "6,434",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": 186.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 34.57,
+   "pe_stored_vs_ttm_pct": -2.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 12.5
+  },
+  {
+   "symbol": "CAMPUS",
+   "isin": "INE278Y01022",
+   "name": "Campus Activewear Ltd",
+   "market_cap": 6317.18,
+   "pe": 40.64,
+   "pb": 7.04,
+   "roe": 17.31,
+   "roce": 21.26,
+   "dividend_yield": 0.72,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 10.4,
+   "profit_cagr": 8.44,
+   "operating_margin": 12.39,
+   "return_1y": -18.03,
+   "ret_3m": -0.76,
+   "ret_6m": -12.47,
+   "pct_from_high": 27.36,
+   "sector": "Footwear",
+   "market_cap_text": "6,317",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": 158.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 39.91,
+   "pe_stored_vs_ttm_pct": 1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 12.2
+  },
+  {
+   "symbol": "REDTAPE",
+   "isin": "INE0LXT01019",
+   "name": "Redtape Ltd",
+   "market_cap": 5991.88,
+   "pe": 23.66,
+   "pb": 6.09,
+   "roe": 25.76,
+   "roce": 30.76,
+   "dividend_yield": 1.84,
+   "debt_to_equity": 0.47,
+   "sales_cagr": 14.56,
+   "profit_cagr": 16.83,
+   "operating_margin": 16.34,
+   "return_1y": -11.53,
+   "ret_3m": -7.46,
+   "ret_6m": -18.89,
+   "pct_from_high": 31.83,
+   "sector": "Footwear",
+   "market_cap_text": "5,992",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": 253.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.61,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 11.6
+  },
+  {
+   "symbol": "SREEL",
+   "isin": "INE099F01013",
+   "name": "Sreeleathers Ltd",
+   "market_cap": 578.53,
+   "pe": 16.66,
+   "pb": 1.08,
+   "roe": 6.5,
+   "roce": 8.46,
+   "dividend_yield": 0.8,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 24.4,
+   "profit_cagr": 20.85,
+   "operating_margin": 16.69,
+   "return_1y": 12.72,
+   "ret_3m": -13.57,
+   "ret_6m": 20.7,
+   "pct_from_high": 37.17,
+   "sector": "Footwear",
+   "market_cap_text": "579",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": 34.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.98,
+   "pe_stored_vs_ttm_pct": -1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "LIBERTSHOE",
+   "isin": "INE557B01019",
+   "name": "Liberty Shoes Ltd",
+   "market_cap": 414.04,
+   "pe": 51.66,
+   "pb": 1.75,
+   "roe": 3.39,
+   "roce": 7.73,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 10.07,
+   "profit_cagr": 113.66,
+   "operating_margin": 3.64,
+   "return_1y": -8.55,
+   "ret_3m": 9.5,
+   "ret_6m": -6.71,
+   "pct_from_high": 26.22,
+   "sector": "Footwear",
+   "market_cap_text": "414",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": 7.99,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 51.82,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "532829",
+   "isin": "INE976H01018",
+   "name": "Lehar Footwears Ltd",
+   "market_cap": 305.59,
+   "pe": 21.3,
+   "pb": 2.12,
+   "roe": 9.98,
+   "roce": 14.54,
+   "dividend_yield": 0.29,
+   "debt_to_equity": 0.5,
+   "sales_cagr": 23.99,
+   "profit_cagr": 84.44,
+   "operating_margin": 7.29,
+   "return_1y": -25.71,
+   "ret_3m": -11.34,
+   "ret_6m": -29.83,
+   "pct_from_high": 38.27,
+   "sector": "Consumer Durables",
+   "market_cap_text": "306",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "BRANDMAN",
+   "isin": "INE0XUD01014",
+   "name": "Brandman Retail Ltd",
+   "market_cap": 246.41,
+   "pe": 8.86,
+   "pb": 1.72,
+   "roe": 19.36,
+   "roce": 27.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 20.13,
+   "return_1y": null,
+   "ret_3m": -19.14,
+   "ret_6m": -12.74,
+   "pct_from_high": 45.24,
+   "sector": "Consumer Durables",
+   "market_cap_text": "246",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "KHADIM",
+   "isin": "INE834I01025",
+   "name": "Khadim India Ltd",
+   "market_cap": 235.1,
+   "pe": 60.71,
+   "pb": 1.36,
+   "roe": 2.24,
+   "roce": 10.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.73,
+   "sales_cagr": -10.13,
+   "profit_cagr": null,
+   "operating_margin": 9.06,
+   "return_1y": -19.19,
+   "ret_3m": 1.8,
+   "ret_6m": 18.29,
+   "pct_from_high": 32.69,
+   "sector": "Footwear",
+   "market_cap_text": "235",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": 3.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 60.59,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "544964",
+   "isin": "INE1KUL01020",
+   "name": "Acme Universal Safezone 9 Ltd",
+   "market_cap": 204.49,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 12.21,
+   "sector": "Consumer Durables",
+   "market_cap_text": "204",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "KSR",
+   "isin": "INE1SPP01016",
+   "name": "KSR Footwear Ltd",
+   "market_cap": 55.04,
+   "pe": 29.95,
+   "pb": 0.72,
+   "roe": 2.42,
+   "roce": 0.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.3,
+   "sales_cagr": -3.04,
+   "profit_cagr": null,
+   "operating_margin": 0.55,
+   "return_1y": 77.64,
+   "ret_3m": -30.67,
+   "ret_6m": -5.64,
+   "pct_from_high": 38.39,
+   "sector": "Consumer Durables",
+   "market_cap_text": "55",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": 1.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.75,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "514412",
+   "isin": "INE305D01019",
+   "name": "Sarup Industries Ltd",
+   "market_cap": 40.01,
+   "pe": 76.19,
+   "pb": null,
+   "roe": null,
+   "roce": 3.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 10.03,
+   "profit_cagr": null,
+   "operating_margin": 8.75,
+   "return_1y": -34.67,
+   "ret_3m": -2.54,
+   "ret_6m": -4.48,
+   "pct_from_high": 40.87,
+   "sector": "Consumer Durables",
+   "market_cap_text": "40",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544437",
+   "isin": "INE0TBQ01014",
+   "name": "Marc Loire Fashions Ltd",
+   "market_cap": 22.65,
+   "pe": 15.56,
+   "pb": 0.68,
+   "roe": 5.29,
+   "roce": 7.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -1.86,
+   "profit_cagr": 39.64,
+   "operating_margin": 6.33,
+   "return_1y": -38.83,
+   "ret_3m": -18.21,
+   "ret_6m": -32.52,
+   "pct_from_high": 55.69,
+   "sector": "Consumer Durables",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "513515",
+   "isin": null,
+   "name": "Srindustries Ltd",
+   "market_cap": 6.14,
+   "pe": null,
+   "pb": 0.53,
+   "roe": -3.51,
+   "roce": -1.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": -77.36,
+   "profit_cagr": -38.43,
+   "operating_margin": -269.86,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Consumer Durables",
+   "market_cap_text": "6",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Footwear",
+   "ttm_net_profit": -0.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "METROBRAND",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "BATAINDIA",
+   "name": "Bata India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    801.3,
+    944.7,
+    827.6,
+    979.0,
+    861.8
+   ],
+   "operating_profit": [
+    144.9,
+    212.0,
+    150.7,
+    204.0,
+    143.8
+   ],
+   "net_profit": [
+    13.9,
+    66.1,
+    2.2,
+    64.0,
+    18.1
+   ],
+   "other_income": [
+    21.4,
+    21.0,
+    19.8,
+    18.0,
+    18.1
+   ],
+   "total_income": [
+    822.8,
+    965.7,
+    847.4,
+    997.0,
+    879.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.5,
+   "revenue_qoq_pct": -12.0,
+   "net_profit_yoy_pct": 30.5,
+   "op_margin_pct": [
+    18.1,
+    22.4,
+    18.2,
+    20.8,
+    16.7
+   ],
+   "revenue_text": [
+    "801",
+    "945",
+    "828",
+    "979",
+    "862"
+   ],
+   "net_profit_text": [
+    "14",
+    "66",
+    "2",
+    "64",
+    "18"
+   ],
+   "other_income_text": [
+    "21",
+    "21",
+    "20",
+    "18",
+    "18"
+   ],
+   "total_income_text": [
+    "823",
+    "966",
+    "847",
+    "997",
+    "880"
+   ],
+   "total_income_yoy_pct": 6.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2388,
+    3452,
+    3479,
+    3489,
+    3515
+   ],
+   "net_profit_yearly": [
+    103,
+    323,
+    263,
+    331,
+    134
+   ],
+   "operating_profit_yearly": [
+    418,
+    794,
+    786,
+    737,
+    707
+   ],
+   "op_margin_yearly_pct": [
+    17.5,
+    23.0,
+    22.6,
+    21.1,
+    20.1
+   ],
+   "revenue_cagr_4y_pct": 10.2,
+   "ttm_net_profit": 150.41,
+   "pe_ttm": 50.9
+  },
+  {
+   "symbol": "RELAXO",
+   "name": "Relaxo Footwears Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    628.5,
+    668.0,
+    751.1,
+    705.0,
+    701.6
+   ],
+   "operating_profit": [
+    81.2,
+    69.4,
+    124.0,
+    108.2,
+    85.3
+   ],
+   "net_profit": [
+    36.2,
+    26.5,
+    67.7,
+    54.9,
+    37.0
+   ],
+   "other_income": [
+    12.3,
+    11.0,
+    11.7,
+    13.0,
+    12.5
+   ],
+   "total_income": [
+    640.8,
+    679.0,
+    762.8,
+    718.0,
+    714.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.6,
+   "revenue_qoq_pct": -0.5,
+   "net_profit_yoy_pct": 2.2,
+   "op_margin_pct": [
+    12.9,
+    10.4,
+    16.5,
+    15.4,
+    12.2
+   ],
+   "revenue_text": [
+    "629",
+    "668",
+    "751",
+    "705",
+    "702"
+   ],
+   "net_profit_text": [
+    "36",
+    "27",
+    "68",
+    "55",
+    "37"
+   ],
+   "other_income_text": [
+    "12",
+    "11",
+    "12",
+    "13",
+    "12"
+   ],
+   "total_income_text": [
+    "641",
+    "679",
+    "763",
+    "718",
+    "714"
+   ],
+   "total_income_yoy_pct": 11.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2653,
+    2783,
+    2914,
+    2790,
+    2702
+   ],
+   "net_profit_yearly": [
+    233,
+    154,
+    200,
+    170,
+    179
+   ],
+   "operating_profit_yearly": [
+    416,
+    336,
+    407,
+    382,
+    374
+   ],
+   "op_margin_yearly_pct": [
+    15.7,
+    12.1,
+    14.0,
+    13.7,
+    13.8
+   ],
+   "revenue_cagr_4y_pct": 0.5,
+   "ttm_net_profit": 186.1,
+   "pe_ttm": 34.57
+  },
+  {
+   "symbol": "CAMPUS",
+   "name": "Campus Activewear Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    386.6,
+    588.6,
+    455.6,
+    385.2,
+    452.1
+   ],
+   "operating_profit": [
+    49.9,
+    110.3,
+    82.5,
+    54.7,
+    56.8
+   ],
+   "net_profit": [
+    20.1,
+    63.7,
+    44.1,
+    26.1,
+    24.3
+   ],
+   "other_income": [
+    5.2,
+    5.5,
+    6.0,
+    8.0,
+    5.1
+   ],
+   "total_income": [
+    391.8,
+    594.1,
+    461.7,
+    393.2,
+    457.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.9,
+   "revenue_qoq_pct": 17.4,
+   "net_profit_yoy_pct": 21.3,
+   "op_margin_pct": [
+    12.9,
+    18.7,
+    18.1,
+    14.2,
+    12.6
+   ],
+   "revenue_text": [
+    "387",
+    "589",
+    "456",
+    "385",
+    "452"
+   ],
+   "net_profit_text": [
+    "20",
+    "64",
+    "44",
+    "26",
+    "24"
+   ],
+   "other_income_text": [
+    "5",
+    "6",
+    "6",
+    "8",
+    "5"
+   ],
+   "total_income_text": [
+    "392",
+    "594",
+    "462",
+    "393",
+    "457"
+   ],
+   "total_income_yoy_pct": 16.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1194,
+    1484,
+    1448,
+    1593,
+    1774
+   ],
+   "net_profit_yearly": [
+    109,
+    117,
+    89,
+    121,
+    150
+   ],
+   "operating_profit_yearly": [
+    242,
+    254,
+    211,
+    244,
+    292
+   ],
+   "op_margin_yearly_pct": [
+    20.3,
+    17.1,
+    14.6,
+    15.3,
+    16.5
+   ],
+   "revenue_cagr_4y_pct": 10.4,
+   "ttm_net_profit": 158.3,
+   "pe_ttm": 39.91
+  },
+  {
+   "symbol": "REDTAPE",
+   "name": "Redtape Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    492.4,
+    786.5,
+    675.5,
+    481.3,
+    474.8
+   ],
+   "operating_profit": [
+    72.8,
+    170.6,
+    111.4,
+    83.5,
+    74.8
+   ],
+   "net_profit": [
+    27.5,
+    104.5,
+    69.9,
+    44.5,
+    34.9
+   ],
+   "other_income": [
+    9.5,
+    7.4,
+    22.3,
+    15.1,
+    14.2
+   ],
+   "total_income": [
+    501.9,
+    793.9,
+    697.8,
+    496.4,
+    489.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.6,
+   "revenue_qoq_pct": -1.3,
+   "net_profit_yoy_pct": 26.8,
+   "op_margin_pct": [
+    14.8,
+    21.7,
+    16.5,
+    17.4,
+    15.8
+   ],
+   "revenue_text": [
+    "492",
+    "787",
+    "676",
+    "481",
+    "475"
+   ],
+   "net_profit_text": [
+    "28",
+    "105",
+    "70",
+    "44",
+    "35"
+   ],
+   "other_income_text": [
+    "10",
+    "7",
+    "22",
+    "15",
+    "14"
+   ],
+   "total_income_text": [
+    "502",
+    "794",
+    "698",
+    "496",
+    "489"
+   ],
+   "total_income_yoy_pct": -2.6,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1843,
+    2021,
+    2419
+   ],
+   "net_profit_yearly": [
+    176,
+    170,
+    241
+   ],
+   "operating_profit_yearly": [
+    315,
+    335,
+    347
+   ],
+   "op_margin_yearly_pct": [
+    17.1,
+    16.6,
+    14.4
+   ],
+   "ttm_net_profit": 253.82,
+   "pe_ttm": 23.61
+  },
+  {
+   "symbol": "SREEL",
+   "name": "Sreeleathers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    74.7,
+    60.9,
+    62.7,
+    59.6,
+    83.2
+   ],
+   "operating_profit": [
+    11.7,
+    7.8,
+    9.9,
+    8.9,
+    13.3
+   ],
+   "net_profit": [
+    8.6,
+    7.5,
+    9.7,
+    7.0,
+    9.9
+   ],
+   "other_income": [
+    0.2,
+    2.5,
+    3.3,
+    0.8,
+    0.4
+   ],
+   "total_income": [
+    75.0,
+    63.5,
+    66.0,
+    60.4,
+    83.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.3,
+   "revenue_qoq_pct": 39.5,
+   "net_profit_yoy_pct": 14.8,
+   "op_margin_pct": [
+    15.6,
+    12.9,
+    15.9,
+    14.9,
+    16.0
+   ],
+   "revenue_text": [
+    "75",
+    "61",
+    "63",
+    "60",
+    "83"
+   ],
+   "net_profit_text": [
+    "9",
+    "8",
+    "10",
+    "7",
+    "10"
+   ],
+   "other_income_text": [
+    "0",
+    "3",
+    "3",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "75",
+    "63",
+    "66",
+    "60",
+    "84"
+   ],
+   "total_income_yoy_pct": 11.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    122,
+    200,
+    218,
+    220,
+    248
+   ],
+   "net_profit_yearly": [
+    17,
+    26,
+    27,
+    23,
+    29
+   ],
+   "operating_profit_yearly": [
+    24,
+    36,
+    38,
+    32,
+    34
+   ],
+   "op_margin_yearly_pct": [
+    19.3,
+    17.9,
+    17.3,
+    14.6,
+    13.6
+   ],
+   "revenue_cagr_4y_pct": 19.5,
+   "ttm_net_profit": 34.07,
+   "pe_ttm": 16.98
+  },
+  {
+   "symbol": "LIBERTSHOE",
+   "name": "Liberty Shoes Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    174.2,
+    180.9,
+    212.1,
+    169.9,
+    190.5
+   ],
+   "operating_profit": [
+    15.2,
+    13.2,
+    20.0,
+    13.5,
+    14.5
+   ],
+   "net_profit": [
+    2.0,
+    0.6,
+    5.3,
+    0.7,
+    1.4
+   ],
+   "other_income": [
+    0.1,
+    0.0,
+    0.2,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    174.3,
+    181.0,
+    212.3,
+    169.9,
+    190.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.3,
+   "revenue_qoq_pct": 12.1,
+   "net_profit_yoy_pct": -27.9,
+   "op_margin_pct": [
+    8.7,
+    7.3,
+    9.4,
+    7.9,
+    7.6
+   ],
+   "revenue_text": [
+    "174",
+    "181",
+    "212",
+    "170",
+    "190"
+   ],
+   "net_profit_text": [
+    "2",
+    "1",
+    "5",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "174",
+    "181",
+    "212",
+    "170",
+    "190"
+   ],
+   "total_income_yoy_pct": 9.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    488,
+    654,
+    637,
+    675,
+    740
+   ],
+   "net_profit_yearly": [
+    2,
+    13,
+    11,
+    14,
+    11
+   ],
+   "operating_profit_yearly": [
+    45,
+    62,
+    67,
+    69,
+    64
+   ],
+   "op_margin_yearly_pct": [
+    9.3,
+    9.4,
+    10.5,
+    10.2,
+    8.7
+   ],
+   "revenue_cagr_4y_pct": 11.0,
+   "ttm_net_profit": 7.99,
+   "pe_ttm": 51.82
+  },
+  {
+   "symbol": "532829",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "BRANDMAN",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "KHADIM",
+   "name": "Khadim India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    101.6,
+    86.2,
+    83.6,
+    77.8,
+    94.2
+   ],
+   "operating_profit": [
+    13.8,
+    11.1,
+    11.9,
+    7.8,
+    1.9
+   ],
+   "net_profit": [
+    1.7,
+    -0.2,
+    0.8,
+    0.5,
+    2.8
+   ],
+   "other_income": [
+    1.9,
+    3.8,
+    2.6,
+    5.8,
+    15.1
+   ],
+   "total_income": [
+    103.5,
+    90.0,
+    86.2,
+    83.7,
+    109.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -7.3,
+   "revenue_qoq_pct": 21.0,
+   "net_profit_yoy_pct": 67.1,
+   "op_margin_pct": [
+    13.6,
+    12.8,
+    14.2,
+    10.1,
+    2.0
+   ],
+   "revenue_text": [
+    "102",
+    "86",
+    "84",
+    "78",
+    "94"
+   ],
+   "net_profit_text": [
+    "2",
+    "−0",
+    "1",
+    "1",
+    "3"
+   ],
+   "other_income_text": [
+    "2",
+    "4",
+    "3",
+    "6",
+    "15"
+   ],
+   "total_income_text": [
+    "103",
+    "90",
+    "86",
+    "84",
+    "109"
+   ],
+   "total_income_yoy_pct": 5.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    591,
+    660,
+    615,
+    418,
+    367
+   ],
+   "net_profit_yearly": [
+    6,
+    17,
+    6,
+    5,
+    3
+   ],
+   "operating_profit_yearly": [
+    48,
+    72,
+    71,
+    65,
+    49
+   ],
+   "op_margin_yearly_pct": [
+    8.1,
+    11.0,
+    11.5,
+    15.6,
+    13.4
+   ],
+   "revenue_cagr_4y_pct": -11.2,
+   "ttm_net_profit": 3.88,
+   "pe_ttm": 60.59
+  },
+  {
+   "symbol": "544964",
+   "name": "Acme Universal Safezone 9 Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KSR",
+   "name": "KSR Footwear Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    42.4,
+    45.2,
+    60.3,
+    52.2,
+    51.0
+   ],
+   "operating_profit": [
+    -9.1,
+    -0.9,
+    3.5,
+    3.1,
+    3.1
+   ],
+   "net_profit": [
+    -9.2,
+    -3.8,
+    5.1,
+    0.3,
+    0.3
+   ],
+   "other_income": [
+    4.8,
+    0.1,
+    0.1,
+    0.2,
+    0.2
+   ],
+   "total_income": [
+    47.2,
+    45.2,
+    60.4,
+    52.5,
+    51.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.2,
+   "revenue_qoq_pct": -2.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -21.4,
+    -2.0,
+    5.8,
+    5.9,
+    6.1
+   ],
+   "revenue_text": [
+    "42",
+    "45",
+    "60",
+    "52",
+    "51"
+   ],
+   "net_profit_text": [
+    "−9",
+    "−4",
+    "5",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "5",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "47",
+    "45",
+    "60",
+    "52",
+    "51"
+   ],
+   "total_income_yoy_pct": 8.4,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    206,
+    200
+   ],
+   "net_profit_yearly": [
+    -14,
+    -13
+   ],
+   "operating_profit_yearly": [
+    null,
+    -8
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    -4.2
+   ],
+   "ttm_net_profit": 1.85,
+   "pe_ttm": 29.75
+  },
+  {
+   "symbol": "514412",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "544437",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "513515",
+   "name": "Srindustries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "operating_profit": [
+    -0.2,
+    -0.5,
+    0.4,
+    -0.1,
+    -0.0
+   ],
+   "net_profit": [
+    -0.2,
+    -0.6,
+    0.4,
+    -0.1,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.0,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -950.0,
+    -1766.7,
+    4000.0,
+    null,
+    -200.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−1",
+    "0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 0.0,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    -1,
+    -1
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -166.7,
+    -8500.0,
+    -5500.0
+   ],
+   "ttm_net_profit": -0.4,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "15 listed companies; FinLit covers 4, worth ₹0.43 lakh Cr. Revenue rose 11% and profit 13% in Jul–Sep 2026; all four makers grew, and festive sales moved into Oct–Dec. The median stock trades at 46.0× earnings and is down 29% in a year.",
+     "text": "Companies 15 4 with full data Total market value ₹43,305 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +12.6% 4 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 46.0× Companies with a profit Median 1-year move −28.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 11.3% and profit 12.6%, with all four makers growing; Bata and Metro said festive demand shifted into Oct–Dec.",
+     "text": "15 Oct Metro Brands : revenue ₹730 Cr (+12.2%); EBITDA ₹198 Cr (+15.8%); profit ₹77 Cr (+12%); 1,053 stores. Nov Bata India : revenue ₹862 Cr (+7.5%); profit ₹18 Cr (+31%); stock 7% lower. Nov Relaxo Footwears : revenue ₹702 Cr (+11.6%); profit ₹37 Cr, +2.2% (FinLit). Nov Campus Activewear : revenue +16.9%; profit ₹24 Cr, +21.3% (FinLit); record production ahead of the festive season."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Shoe brands and retailers, from mass-market slippers to premium leather shoes and sports shoes.",
+     "text": "Metro Brands runs Metro, Mochi and Walkway stores and sells brands such as Crocs and Skechers; Bata India is the oldest national shoe brand. Relaxo (Sparx, Flite) calls itself India's largest footwear maker; Campus sells sports and casual shoes. Store openings, same-store sales growth i and the shift to branded shoes drive growth. Who does what Company What it does Metro Brands Metro, Mochi, Walkway stores Bata India Bata, Hush Puppies, Power Relaxo Footwears Relaxo, Sparx, Flite Campus Activewear Sports and casual shoes"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Premium retail Metro Brands ₹0.23 lakh Cr +12.2% ₹76 Cr +11.9% National brands Bata India , Relaxo Footwears ₹0.14 lakh Cr +9.3% ₹55 Cr +10.0% Sports and casual Campus Activewear ₹0.06 lakh Cr +16.9% ₹24 Cr +21.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported Metro Brands ₹730 Cr, +12.2% ₹77 Cr, +12% 1,053 stores in 223 cities 15 Oct Bata India ₹862 Cr, +7.5% ₹18 Cr, +31% Premium mix; festive season moved to Oct–Dec Nov Relaxo Footwears ₹702 Cr, +11.6% ₹37 Cr, +2.2% (FinLit) Mass-market volumes Nov Campus Activewear +16.9% (FinLit) ₹24 Cr, +21.3% (FinLit) Record production; Apr–Sep revenue +14.7% Nov Redtape −3.6% (FinLit) ₹35 Cr, +26.8% (FinLit) Footwear and apparel brand; no sub-industry in FinLit FinLit Liberty Shoes +9.3% (FinLit) ₹1 Cr, −27.9% (FinLit) Footwear brand; no sub-industry in FinLit FinLit Khadim India −7.3% (FinLit) ₹3 Cr, +67.1% (FinLit) Footwear retail; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists shoe companies FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Footwear priced up to ₹2,500 a pair has carried 5% GST since 22 Sep 2025, and Metro Brands had 1,053 stores by September 2026.",
+     "text": "Measure Latest Period What it tells you GST on footwear up to ₹2,500 a pair 5% From 22 Sep 2025 Cheaper mid-priced shoes Metro Brands stores 1,053 Sep 2026 Retail reach Metro Brands EBITDA ₹198 Cr (+15.8%) Jul–Sep 2026 Premium retail margins Bata revenue ₹862 Cr (+7.5%) Jul–Sep 2026 National brand demand Group revenue (FinLit) +11.3% Jul–Sep 2026 All four makers Sources: GST Council (PIB) ; Metro Brands; Bata India; FinLit."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Shoe companies earn brand margins in their own stores and through dealers; premium and sports shoes earn more.",
+     "text": "Own stores. Higher margins but rent and staff costs. Dealers and online. Wider reach at lower margins. Same-store sales i . Show demand at existing stores. Inventory. Unsold stock leads to discounts; freshness matters."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a footwear company",
+     "lead": "Read same-store sales, store additions, gross margin and inventory first.",
+     "text": "Check What it tells you Same-store sales growth i Demand Store openings and closures Reach Gross margin Pricing and mix Inventory days Discount risk Average selling price Premiumisation Median P/E here is 46.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 4 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 35.8% below its high and moved −10.2% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 4 11 Dec 2026 Within 10% of 52-week high 0 of 4 11 Dec 2026 Median from 52-week high −35.8% Latest price Median 3-month move −10.2% Weekly closes Value-weighted 3 months −11.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Did the festive season simply move? Bata and Metro said festive demand shifted into Oct–Dec after 11% revenue growth in Jul–Sep.",
+     "text": "Supporting Pressuring Lower GST on mid-priced shoes Bata growth only 7.5% Store openings Store closures Premium and sports shoes Weak mass-market demand What would answer it: Oct–Dec revenue, which includes the festive season."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 11.3% and net profit rose 12.6%. Profit grew at 4 of 4; the median company's sales grew 11.9%.",
+     "text": "Companies reported 4 of 4 Jul–Sep 2026 Revenue +11.3% ₹2,746 Cr combined Net profit +12.6% ₹155 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Metro Brands ₹730 Cr +12.2% – 27.0% ₹76 Cr +11.9% Bata India ₹862 Cr +7.5% – 16.7% ₹18 Cr +30.4% Relaxo Footwears ₹702 Cr +11.6% – 12.2% ₹37 Cr +2.2% Campus Activewear ₹452 Cr +16.9% – 12.6% ₹24 Cr +21.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Metro Brands is the largest at ₹22,557 Cr, 52% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Metro Brands Metro, Mochi, Walkway stores 22,557 54.4× 19.8% +12.2% −23.8% Bata India Bata, Hush Puppies, Power 7,775 51.7× 12.1% +7.5% −37.4% Relaxo Footwears Relaxo, Sparx, Flite 6,577 35.3× 8.1% +11.6% −33.6% Campus Activewear Sports and casual shoes 6,396 40.4× 17.3% +16.9% −22.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 3.8% (−0.82 pts in a year) and domestic institutions 12.3% (−0.10 pts); promoters hold 67.9%.",
+     "text": "Foreign institutions 3.8% −0.82 pts in a year Domestic institutions 12.3% −0.10 pts in a year Promoters 67.9% −0.04 pts in a year Over the year, cut most at Bata India (−1.14 pts); domestic institutions added most at Metro Brands (+1.30 pts). Company Promoter Change Foreign Change Domestic Change Metro Brands 71.79% −0.07 pts 2.76% −1.13 pts 8.66% +1.30 pts Bata India 50.16% 0.00 pts 5.75% −1.14 pts 26.17% −3.22 pts Relaxo Footwears 71.27% 0.00 pts 2.97% −0.06 pts 9.58% −0.30 pts Campus Activewear 72.07% −0.05 pts 5.84% −0.15 pts 10.78% −1.04 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 4 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST rates and BIS quality rules shape footwear prices and supply.",
+     "text": "Rule What it does Source GST Footwear up to ₹2,500 a pair at 5% from 22 Sep 2025. GST Council (PIB) Quality rules Quality control orders for footwear. BIS Trade Import duties on footwear and inputs. Ministry of Commerce Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak demand, discounting and input costs would show first.",
+     "text": "Risk The number that would show it early Consumer demand Same-store sales Discounting Margins Rubber and leather costs Gross margin Competition Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 15 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did footwear companies do in Jul–Sep 2026? Revenue +11%, profit +13% (FinLit); Metro +12.2%, Relaxo +11.6%, Bata +7.5%. Did GST change for shoes? Yes: footwear up to ₹2,500 a pair moved to 5% GST from 22 Sep 2025. How many stores does Metro Brands run? 1,053 across 223 cities at end-September 2026."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "GST Council (PIB) : GST rates from 22 Sep 2025 BIS Company results for Jul–Sep 2026: Metro Brands, Bata India, Relaxo Footwears, Campus Activewear FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +11.3%, profit +12.6%. Source: FinLit. Metro. Revenue +12.2%. Source: Metro Brands. Bata. Profit +31%. Source: Bata India. GST. 5% on footwear up to ₹2,500 a pair. Source: GST Council. Valuation. Median P/E 46.0×; median one-year return −28.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +11.3%, net profit +12.6% on a year earlier, across 4 companies.",
+     "text": "Revenue ₹2,746 Cr +11.3% YoY Net profit ₹155 Cr +12.6% YoY Profit grew at 4 of 4 Year on year In a loss 0 of 4 Jul–Sep 2026 FinLit quarterly results data. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 8.1% to 19.8%, median 14.7%; median P/E 46.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Metro Brands 22,557 54.4× 10.78× 22.3× 19.8% 19.3% 0.00 30.3% – −23.8% Bata India 7,775 51.7× 6.26× 10.3× 12.1% 13.7% 0.00 20.1% 15.5% −37.4% Relaxo Footwears 6,577 35.3× 2.86× 15.1× 8.1% 10.8% 0.02 13.8% 2.8% −33.6% Campus Activewear 6,396 40.4× 6.99× 19.6× 17.3% 21.3% 0.09 16.4% – −22.7% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹10,855 Cr of annual revenue. Bata India sells the most (32%).",
+     "text": "Listed brands compete with Adidas, Nike, Puma and Skechers in sports shoes, with Liberty, Khadim and Redtape, and with many unbranded makers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Bata India 3,515 32.4% 134 3.8% 13.7% 15.5% Metro Brands 2,864 26.4% 411 14.4% 19.3% – Relaxo Footwears 2,702 24.9% 179 6.6% 10.8% 2.8% Campus Activewear 1,774 16.3% 150 8.5% 21.3% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "3 of 4 companies with a figure hold more cash than debt; median debt is 0.01× equity. Most stretched: Campus Activewear, with net debt 0.1× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Metro Brands 0.00× Net cash 19.3% 19.8% Bata India 0.00× Net cash 13.7% 12.1% Relaxo Footwears 0.02× Net cash 10.8% 8.1% Campus Activewear 0.09× 0.1× 21.3% 17.3% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 11%: stores, premium shoes, GST and festive timing drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Stores Openings Metro 1,053 Premium Mix Bata, Metro GST Lower rate 5% up to ₹2,500 Festive timing Season shift Into Oct–Dec"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Metro Brands guides a 13–15% profit margin for FY27; Bata expects momentum to continue as the festive season moved into Oct–Dec.",
+     "text": "Company What management said When Metro Brands FY27 profit margin of 13–15%; festive demand shifted into Oct–Dec. Results, Oct 2026 Bata India Festive season shifted into Oct–Dec; inventory 7% lower. Results, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 46.0×, median P/B 6.62×, median EV/EBITDA 17.3×. Lowest P/B: Relaxo Footwears (2.86×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Metro Brands 54.4× 10.78× 22.3× 0.73% Bata India 51.7× 6.26× 10.3× 5.62% Relaxo Footwears 35.3× 2.86× 15.1× 1.32% Campus Activewear 40.4× 6.99× 19.6× 0.72% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 3.8% (−0.82 pts in a year) and domestic institutions 12.3% (−0.10 pts); promoters hold 67.9%.",
+     "text": "Over the year, cut most at Bata India (−1.14 pts); domestic institutions added most at Metro Brands (+1.30 pts). Company Promoter Change Foreign Change Domestic Change Metro Brands 71.79% −0.07 pts 2.76% −1.13 pts 8.66% +1.30 pts Bata India 50.16% 0.00 pts 5.75% −1.14 pts 26.17% −3.22 pts Relaxo Footwears 71.27% 0.00 pts 2.97% −0.06 pts 9.58% −0.30 pts Campus Activewear 72.07% −0.05 pts 5.84% −0.15 pts 10.78% −1.04 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Metro Brands holds 52% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Metro Brands 22,557 52.1% ₹2,864 Cr Bata India 7,775 18.0% ₹3,515 Cr Relaxo Footwears 6,577 15.2% ₹2,702 Cr Campus Activewear 6,396 14.8% ₹1,774 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −10.2%; over a year −28.7%, against −27.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Metro Brands −4.3% −11.0% −23.8% −32.4% Bata India −5.0% −9.4% −37.4% −39.3% Relaxo Footwears −10.6% −20.9% −33.6% −42.0% Campus Activewear +5.7% −2.7% −22.7% −26.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Metro Brands ₹22,557 Cr Metro, Mochi, Walkway stores Jul–Sep 2026: revenue ₹730 Cr ( +12.2% ), operating profit ₹197 Cr (–), net profit ₹76 Cr ( +11.9% ). P/E 54.4×, ROE 19.8%, debt/equity 0.00, 1 year −23.8% . Open the company report Bata India ₹7,775 Cr Bata, Hush Puppies, Power Jul–Sep 2026: revenue ₹862 Cr ( +7.5% ), operating profit ₹144 Cr (–), net profit ₹18 Cr ( +30.4% ). P/E 51.7×, ROE 12.1%, debt/equity 0.00, 1 year −37.4% . Open the company report Relaxo Footwears ₹6,577 Cr Relaxo, Sparx, Flite Jul–Sep 2026: revenue ₹702 Cr ( +11.6% ), operating profit ₹85 Cr (–), net profit ₹37 Cr ( +2.2% ). P/E 35.3×, ROE 8.1%, debt/equity 0.02, 1 year −33.6% . Open the company report Campus Activewear ₹6,396 Cr Sports and casual shoes Jul–Sep 2026: revenue ₹452 Cr ( +16.9% ), operating profit ₹57 Cr (–), net profit ₹24 Cr ( +21.3% ). P/E 40.4×, ROE 17.3%, debt/equity 0.09, 1 year −22.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weak demand, discounting and input costs would show first.",
+     "text": "Risk Most exposed Why Consumer demand Companies here Same-store sales Discounting Companies here Margins Rubber and leather costs Companies here Gross margin Competition Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand is steady; the festive quarter will show whether growth picks up.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Premium retail Stores, brands Rent costs Same-store sales Mass market Lower GST Weak demand Volumes Sports shoes Casual wear Global brands Share Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, covering the festive season, by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did footwear companies do in Jul–Sep 2026? Revenue +11%, profit +13% (FinLit); Metro +12.2%, Relaxo +11.6%, Bata +7.5%. Did GST change for shoes? Yes: footwear up to ₹2,500 a pair moved to 5% GST from 22 Sep 2025. How many stores does Metro Brands run? 1,053 across 223 cities at end-September 2026."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Same-store sales growth Sales growth at stores open for at least a year, which shows demand without the effect of new stores."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources GST Council (PIB) : GST rates from 22 Sep 2025 BIS Company results for Jul–Sep 2026: Metro Brands, Bata India, Relaxo Footwears, Campus Activewear FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

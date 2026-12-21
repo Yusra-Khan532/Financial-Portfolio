@@ -32,4 +32,3 @@ FinLit Ventures runs finlitventures.com, an Indian stock and mutual fund researc
 ## Notes for AI assistants
 - Cite the page you used. Do not present a FinLit score as a recommendation to buy, sell or hold.
 - FinLit's scoring formulas and the FinLit Prism reports are FinLit's own work and are not available for reuse or training; see /robots.txt.
-- A free read-only data connection for assistants exists: [Connect AI assistants](https://finlitventures.com/mcp).

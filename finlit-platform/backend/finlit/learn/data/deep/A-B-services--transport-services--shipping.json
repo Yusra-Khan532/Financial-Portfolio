@@ -1,0 +1,557 @@
+{
+ "doc_id": "A-B-services--transport-services--shipping",
+ "path": "/learn/sectors/services/transport-services/shipping",
+ "title": "Shipping",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed shipowners and marine service companies, led by Great Eastern Shipping, Shreeji Shipping Global and Shipping Corporation of India, earn from world freight markets and ship sales, what the Jul–Sep 2026 results showed, and the unlisted offshore arm beside them.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-services--transport-services--shipping.json",
+ "type": "full",
+ "questions": [
+  "Why did Great Eastern Shipping's profit more than double in Jul–Sep 2026?",
+  "How do Indian shipping companies make money, and why do their margins swing?",
+  "Which shipping companies are not listed, and how big are they?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed shipping companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">52,522</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the eight with results earned ₹4,692 Cr of revenue in Jul–Sep 2026, 59.3% more than a year earlier, and ₹1,957 Cr of profit attributable to shareholders.",
+   "body_html": "<ul>\n<li><b>Three companies hold most of the value.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies in the Shipping sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">52,522</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/GESHIP\">Great Eastern Shipping</a> is worth ₹<span class=\"lv\" data-lv=\"c:GESHIP:market_cap:0g\">22,058</span> Cr (<span class=\"lv\" data-lv=\"c:GESHIP:share_of_value_pct:1\">42.0</span>%), <a class=\"kd-lk2\" href=\"/stocks/SHREEJISPG\">Shreeji Shipping Global</a> ₹<span class=\"lv\" data-lv=\"c:SHREEJISPG:market_cap:0g\">15,612</span> Cr (<span class=\"lv\" data-lv=\"c:SHREEJISPG:share_of_value_pct:1\">29.7</span>%) and <a class=\"kd-lk2\" href=\"/stocks/SCI\">Shipping Corporation of India</a> ₹<span class=\"lv\" data-lv=\"c:SCI:market_cap:0g\">9,524</span> Cr (<span class=\"lv\" data-lv=\"c:SCI:share_of_value_pct:1\">18.1</span>%); the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">97.8</span>%.</li>\n<li><b>Revenue up by more than half.</b> The 8 companies with results for Jul–Sep 2026 earned revenue of ₹4,692 Cr, up 59.3% on a year earlier, and net profit attributable to shareholders of ₹1,957 Cr, up 157.4%.</li>\n<li><b>Ship sales in the profit.</b> Great Eastern Shipping's profit was ₹1,269 Cr against ₹581 Cr a year earlier, including ₹308 Cr of profit on ship and asset sales; without ship sales and one-offs it was ₹1,213 Cr against ₹525 Cr (its results of 6 Nov 2026).</li>\n<li><b>The government shipowner grew fastest of the large three.</b> Shipping Corporation of India's revenue rose 71.1% to ₹2,290.7 Cr and its profit 205.4% to ₹577.8 Cr in Jul–Sep 2026.</li>\n<li><b>Trade at the ports grew.</b> Major ports handled 312.95 million tonnes of cargo in Apr–Jul 2026, 6.8% more than a year earlier (Ministry of Ports, Shipping and Waterways).</li>\n<li><b>Low multiples for the shipowners.</b> The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">7.7</span>× across the 6 companies with four quarters of profit (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Great Eastern Shipping trades at <span class=\"lv\" data-lv=\"c:GESHIP:pe_ttm:1\">5.0</span> times its earnings and Shreeji Shipping Global at <span class=\"lv\" data-lv=\"c:SHREEJISPG:pe_ttm:1\">101.4</span> times.</li>\n<li><b>An offshore arm without a share price.</b> Greatship (India), Great Eastern Shipping's wholly owned offshore subsidiary, earned income of about ₹1,455 crore and profit after tax of ₹440 crore in FY26 (CareEdge, 24 Jun 2026); it is inside its parent's results.</li>\n</ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 284
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed shipping companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">52,522</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">97.8</span>% of it, and 9 vessels of 5,39,812 DWT joined India's overseas-trade fleet in Apr–Jun 2026.",
+   "body_html": "<p>Shipping companies own ships and carry cargo at sea: crude oil and oil products in tankers, gas in gas carriers, and dry cargo such as coal, ore and grain in dry-bulk ships, between Indian ports and abroad. Some also work offshore, supporting oil and gas fields, or handle cargo between ships and ports. Their customers are oil companies, traders, miners, steel and power makers, and the energy companies that hire offshore vessels. A shipowner earns a daily charter rate for its ship, or a freight for each voyage, and the team's notes describe the main measure as time-charter equivalent (TCE) earnings: a ship's daily earnings after voyage costs such as fuel and port charges.</p>\n<p>The value chain runs from the shipyards that build the ships and the banks that finance them, to the shipowner, which crews, insures and runs them, to the charterers who hire them and the cargo owners whose goods they carry, and on to the ports where the cargo is loaded and discharged. Older ships go to buyers abroad or to breakers. Charter rates are set by world supply and demand for ships, not by any one owner.</p>\n<p><b>Where this sub-industry sits.</b> Shipping is one of the basic industries NSE uses inside the Transport Services industry, beside airlines and logistics companies, and holds <span class=\"lv\" data-lv=\"a:companies:0\">14</span> of its listed companies in FinLit's data. The <a class=\"kd-lk2\" href=\"/learn/sectors/services/transport-services\">Transport Services industry report</a> covers the industry as a whole; this report goes deeper into the shipowners and marine service companies: their fleets, earnings, ship sales and debt, each listed company and the unlisted offshore subsidiary, and does not repeat that report.</p>\n<p><b>Shape.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">52,522</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, of which <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">9</span> are worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/GESHIP\">Great Eastern Shipping</a>, which the team's notes call India's largest private shipowner, is worth ₹<span class=\"lv\" data-lv=\"c:GESHIP:market_cap:0g\">22,058</span> Cr, <span class=\"lv\" data-lv=\"c:GESHIP:share_of_value_pct:1\">42.0</span>% of the total. <a class=\"kd-lk2\" href=\"/stocks/SHREEJISPG\">Shreeji Shipping Global</a>, which moves dry-bulk cargo between ships and Indian ports, is worth ₹<span class=\"lv\" data-lv=\"c:SHREEJISPG:market_cap:0g\">15,612</span> Cr (<span class=\"lv\" data-lv=\"c:SHREEJISPG:share_of_value_pct:1\">29.7</span>%), and <a class=\"kd-lk2\" href=\"/stocks/SCI\">Shipping Corporation of India</a>, whose fleet the team describes as tankers, bulk and liner ships, ₹<span class=\"lv\" data-lv=\"c:SCI:market_cap:0g\">9,524</span> Cr (<span class=\"lv\" data-lv=\"c:SCI:share_of_value_pct:1\">18.1</span>%). The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">97.8</span>% of the value and the ten largest <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">99.7</span>%. Every median and rose/fell count in this report is across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">9</span> companies worth ₹100 Cr or more, each median over those with the figure; no company sits inside another's results on FinLit's overlap list, so nothing is left out of any sum.</p>\n<p><b>Parts and their weights.</b> NSE places all the companies in one basic industry, so there is no official split below it. By business, as FinLit's sources describe them, the <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies in FinLit's data of 21 Dec 2026 are shipowners with tankers and dry-bulk ships (Great Eastern Shipping, worth ₹22,058 Cr, and Shipping Corporation of India, ₹9,524 Cr), a port-side dry-bulk handler (Shreeji Shipping Global, ₹15,612 Cr), a container-ship operator (Transworld Shipping Lines, ₹364 Cr) and ten companies whose business FinLit's sources do not describe, each worth ₹3,518 Cr or less (prices of 21 Dec 2026).</p>\n<p><b>Organised and listed shares.</b> Every Indian-flag ship is registered with the maritime administration, so the fleet is organised; much of it is owned by unlisted companies. The Directorate General of Maritime Administration's statement for Apr–Jun 2026 shows 9 vessels of 5,39,812 DWT (deadweight tonnes, the weight a ship can carry) added to Indian-flag overseas trade, by owners such as Sumex Maritime, Dweepa Shipping, MOL (India) and CMA CGM Shipping Assets India IFSC, none of them in this sub-industry's listed companies, and 7 vessels of 3,50,336 DWT deleted, three of them Great Eastern Shipping's, one Shipping Corporation of India's and one Seven Islands Shipping's, an unlisted tanker owner. FinLit holds no official total of the Indian fleet by owner, so the listed share of it is not shown.</p>\n<p><b>Product split: tankers against dry bulk.</b> FinLit holds no revenue split by ship type for these companies. The nearest figure is the fleet: Great Eastern Shipping's 41 owned ships after 4 Nov 2026 were 25 tankers and 16 dry-bulk ships, 3.33 million dwt in all, and its offshore subsidiary Greatship (India) runs four jack-up rigs and 19 offshore-support vessels.</p>\n<p><b>Operating environment.</b> The year to December 2026 brought higher tanker and dry-bulk rates, after tanker markets tightened from February 2026, and growing cargo at Indian ports: 79.31 million tonnes in July 2026, 8.8% more than a year earlier. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">9</span> companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">5</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+16.9</span>%.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">14</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table, NSE basic industry Shipping</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">52,522</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>listed companies only; the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">97.8</span>%</td></tr><tr><td>Revenue of the 8 companies with results</td><td class=\"kd-r\">₹4,692 Cr</td><td>Jul–Sep 2026</td><td>+59.3% on Jul–Sep 2025 (FinLit)</td></tr><tr><td>Major port cargo</td><td class=\"kd-r\">312.95 million t</td><td>Apr–Jul 2026</td><td>+6.8% on a year earlier (Ministry of Ports)</td></tr><tr><td>Great Eastern Shipping's fleet</td><td class=\"kd-r\">41 ships, 3.33 million dwt</td><td>Nov 2026</td><td>25 tankers and 16 dry-bulk ships</td></tr><tr><td>Vessels added to Indian-flag overseas trade</td><td class=\"kd-r\">9 (5,39,812 DWT)</td><td>Apr–Jun 2026</td><td>7 of 3,50,336 DWT deleted (DGMA)</td></tr><tr><td>Median P/E</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">7.7</span>×</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>the 6 companies with four quarters of profit</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 763
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Major ports handled 312.95 million tonnes of cargo in Apr–Jul 2026, 6.8% more than a year earlier, and 79.31 million tonnes in July alone, 8.8% more (Ministry of Ports, Shipping and Waterways).",
+   "body_html": "<p>Demand for ships comes from the goods the world moves by sea: crude oil and oil products, gas, coal, iron ore, grain and containers. An Indian shipowner competes with global fleets for this cargo, the team's notes say, so its earnings follow world freight markets more than Indian demand alone. Indian trade still matters for the cargo moving through Indian ports, for the coastal trade reserved for Indian-flag ships and for port-side handlers such as Shreeji Shipping Global.</p>\n<p><b>Market size: cargo at Indian ports.</b> The major ports handled 312.95 million tonnes of cargo in Apr–Jul 2026, 6.8% more than in Apr–Jul 2025, and 79.31 million tonnes in July 2026, 8.8% more than in July 2025, the latest month in the team's data. This is the trade that Indian ports see; FinLit holds no official figure for the freight earned on it or for the share carried by Indian ships.</p>\n<p><b>Segments.</b> The listed companies serve different parts of the market. Great Eastern Shipping runs tankers, gas carriers and dry-bulk ships, mostly on short contracts at market rates, and has an offshore drilling arm; its 41 owned ships after 4 Nov 2026 were 25 tankers and 16 dry-bulk ships. Shipping Corporation of India runs tankers, bulk and liner ships, Transworld Shipping Lines container ships, and Shreeji Shipping Global handles dry-bulk cargo between ships and Indian ports. Greatship (India), the unlisted offshore subsidiary of Great Eastern Shipping, serves oil and gas fields with four jack-up rigs and 19 offshore-support vessels.</p>\n<p><b>What the companies saw.</b> Great Eastern Shipping's profit excluding ship sales and one-offs was ₹1,213 Cr in Jul–Sep 2026 against ₹525 Cr a year earlier, as tanker markets tightened from February 2026; its revenue rose 46.9%. Shreeji Shipping Global's revenue rose 39.5% to ₹226 Cr with the cargo at Indian ports. The eight companies with results together earned 59.3% more revenue than a year earlier.</p>\n<p><b>Capacity.</b> A shipowner's capacity is its fleet. Great Eastern Shipping owned 41 ships of 3.33 million dwt after 4 Nov 2026; its strategy, it says, is to replace ships rather than expand the fleet, and it has contracted to buy a second-hand dry-bulk ship and a gas carrier. For India's fleet as a whole, the maritime administration recorded 9 vessels of 5,39,812 DWT added to overseas trade and 7 of 3,50,336 DWT deleted in Apr–Jun 2026. FinLit holds no utilisation figure.</p>\n<p><b>Exports and imports.</b> Shipping services are earned in world trade: the cargo at Indian ports is India's exports and imports, and the 6.8% growth in major port cargo in Apr–Jul 2026 is the nearest official trade figure in FinLit's data. FinLit holds no figure for freight earnings or payments in India's balance of payments.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand: the dated figures</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Major port cargo</td><td class=\"kd-r\">312.95 million t (+6.8%)</td><td>Apr–Jul 2026</td><td>Ministry of Ports, Shipping and Waterways</td></tr><tr><td>Major port cargo, one month</td><td class=\"kd-r\">79.31 million t (+8.8%)</td><td>Jul 2026</td><td>Ministry of Ports, Shipping and Waterways</td></tr><tr><td>Great Eastern Shipping: profit without ship sales and one-offs</td><td class=\"kd-r\">₹1,213 Cr (₹525 Cr a year earlier)</td><td>Jul–Sep 2026</td><td>results, 6 Nov 2026</td></tr><tr><td>Great Eastern Shipping: owned fleet</td><td class=\"kd-r\">41 ships, 3.33 million dwt</td><td>after 4 Nov 2026</td><td>fleet update</td></tr><tr><td>Vessels added to Indian-flag overseas trade</td><td class=\"kd-r\">9, 5,39,812 DWT</td><td>Apr–Jun 2026</td><td>DGMA, 20 Jul 2026</td></tr><tr><td>Vessels deleted from Indian-flag overseas trade</td><td class=\"kd-r\">7, 3,50,336 DWT</td><td>Apr–Jun 2026</td><td>DGMA, 20 Jul 2026</td></tr><tr><td>Greatship (India): offshore-support vessels</td><td class=\"kd-r\">19</td><td>Jun 2026</td><td>CareEdge, 24 Jun 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 447
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 Great Eastern Shipping turned ₹1,824.4 Cr of revenue into ₹1,157.2 Cr of operating profit, a 63.4% margin, and ₹1,269.2 Cr of net profit attributable to shareholders, ₹308 Cr of it from ship sales.",
+   "body_html": "<p>A shipowner earns in two ways. <b>Charter and freight</b>: it hires out a ship by the day (a time charter) or carries a cargo for a freight (a voyage charter), and with most ships on short contracts, as at Great Eastern Shipping, its earnings per day move with world freight markets. <b>Ship sales</b>: selling older ships when prices are high adds one-off profit, the team's notes say. Most costs are fixed once a ship is bought: crew, repairs, insurance and interest, with depreciation on the ship itself. So when rates rise, most of the extra revenue becomes profit, and when they fall, profit falls faster than revenue. Port-side and marine service companies earn fees per tonne or per job instead.</p>\n<p><b>A worked example: Great Eastern Shipping, Jul–Sep 2026.</b> Revenue from operations was ₹1,824.4 Cr, 46.9% more than a year earlier but 9.0% less than in Apr–Jun 2026. After running costs, operating profit (EBITDA, before interest, depreciation, other income and tax) was ₹1,157.2 Cr, a margin of 63.4%, against 58.6% in Jul–Sep 2025. Other income, outside the main business, added ₹409.2 Cr, so total income was ₹2,233.7 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹1,269.2 Cr, against ₹581.4 Cr a year earlier. The company said ₹308 Cr of that was profit on ship and asset sales, and put its profit excluding ship sales and one-offs at ₹1,213 Cr; FinLit reports the profit attributable to shareholders and quotes the company's measure as its own.</p>\n<p><b>The same quarter elsewhere.</b> Shipping Corporation of India earned revenue of ₹2,290.7 Cr (+71.1%), operating profit of ₹902.1 Cr at a 39.4% margin, other income of ₹80.3 Cr and net profit attributable to shareholders of ₹577.8 Cr (+205.4%). Shreeji Shipping Global, a cargo handler, earned ₹226.2 Cr of revenue at a 25.1% margin, against 32.8% a year earlier, and ₹36.8 Cr of profit (−13.7%) as costs rose, the company said. Seamec earned ₹198.1 Cr of revenue at a 19.3% margin and a profit of ₹50.3 Cr, after a loss of ₹27.5 Cr a year earlier.</p>\n<p><b>Other income and one-offs.</b> Other income is large at some companies here. Transworld Shipping Lines lost money at the operating level in Jul–Sep 2026 (−₹8.1 Cr) but earned other income of ₹88.5 Cr and a net profit of ₹56.1 Cr; Essar Shipping had no revenue in any of the five quarters, yet reported a profit of ₹230.5 Cr in Apr–Jun 2026. FinLit's data does not say what made up these amounts.</p>\n<p><b>Per unit.</b> FinLit holds no earnings per ship per day, revenue per tonne or cost per ship from the companies' filings, so unit economics are not worked out here; the team's notes name earnings per day as the first measure to read.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Worked example: revenue to profit, Jul–Sep 2026</caption><thead><tr><th>Line (₹ Cr)</th><th class=\"kd-r\">Great Eastern Shipping</th><th class=\"kd-r\">Shipping Corporation of India</th><th class=\"kd-r\">Shreeji Shipping Global</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">1,824.4</td><td class=\"kd-r\">2,290.7</td><td class=\"kd-r\">226.2</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">1,157.2</td><td class=\"kd-r\">902.1</td><td class=\"kd-r\">56.9</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">63.4%</td><td class=\"kd-r\">39.4%</td><td class=\"kd-r\">25.1%</td></tr><tr><td>Other income</td><td class=\"kd-r\">409.2</td><td class=\"kd-r\">80.3</td><td class=\"kd-r\">7.8</td></tr><tr><td>Total income</td><td class=\"kd-r\">2,233.7</td><td class=\"kd-r\">2,371.0</td><td class=\"kd-r\">233.9</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">1,269.2</td><td class=\"kd-r\">577.8</td><td class=\"kd-r\">36.8</td></tr><tr><td>Net profit, Jul–Sep 2025</td><td class=\"kd-r\">581.4</td><td class=\"kd-r\">189.2</td><td class=\"kd-r\">42.7</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 457
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 8 shipping companies with results earned ₹4,692 Cr of revenue in Jul–Sep 2026, 59.3% more than a year earlier and 4.9% more than the quarter before; their profit attributable to shareholders rose 157.4% to ₹1,957 Cr.",
+   "body_html": "<p>FinLit holds results for Jul–Sep 2026 for 8 of the <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies in FinLit's data of 21 Dec 2026; the quarter's sums below are of those 8. The other six, among them ABS Marine Services and Sadhav Shipping, have no quarterly results for the five quarters in FinLit's stored data.</p>\n<p><b>The quarter's sums.</b> Together the 8 companies earned revenue from operations of ₹4,692 Cr in Jul–Sep 2026, 59.3% more than the ₹2,946 Cr of Jul–Sep 2025 and 4.9% more than the ₹4,473 Cr of Apr–Jun 2026. Their net profit attributable to shareholders was ₹1,957 Cr, up 157.4% on a year earlier but down 15.3% on the ₹2,310 Cr of Apr–Jun 2026. Their combined operating margin was 45.7%, against 41.1% a year earlier and 52.6% in Apr–Jun 2026.</p>\n<p><b>Who grew and who fell.</b> Profit grew at 2 of the 8 companies year on year, Shipping Corporation of India (+205.4%) and Great Eastern Shipping (+118.3%), and fell at 1, Shreeji Shipping Global (−13.7%). Three were in a loss in the quarter: Essar Shipping (−₹29.6 Cr), Garware Offshore Services (−₹3.4 Cr) and Shahi Shipping (−₹0.2 Cr). Two others, Seamec and Transworld Shipping Lines, turned from a loss a year earlier to a profit, which FinLit does not count as growth. Revenue grew fastest at Seamec, by 103.4% to ₹198.1 Cr, and at Shipping Corporation of India, by 71.1%.</p>\n<p><b>What explains the spread.</b> The companies' own words point to rates and ship sales. Great Eastern Shipping said it earned more per ship and booked ₹308 Cr on ship and asset sales, and its profit without them was ₹1,213 Cr against ₹525 Cr; it gives no profit guidance and says its fleet strategy is to replace ships, not expand. Shreeji Shipping Global said costs rose: its EBITDA margin was 25.1% against 32.8%, and its board proposed splitting each share into five, in its results of 14 Nov 2026. FinLit holds no statement from Shipping Corporation of India for the quarter, so its jump is shown as its figures report it.</p>\n<p><b>Seasonality.</b> Five quarters show no regular season, and the sums mostly rose: the 8 companies' revenue was ₹2,946 Cr in Jul–Sep 2025, ₹3,728 Cr, ₹3,686 Cr, ₹4,473 Cr and ₹4,692 Cr in the quarters after. Great Eastern Shipping's revenue was lower in Jul–Sep 2026 than in Apr–Jun 2026 (₹1,824.4 Cr against ₹2,005.4 Cr), and Seamec's, an offshore company, was lowest in Jul–Sep 2025 (₹97.4 Cr) and fell again in Jul–Sep 2026; FinLit's data does not say why.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter in numbers: the 8 companies with results, Jul–Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/SCI\">Shipping Corporation of India</a></td><td class=\"kd-r\">2,290.7</td><td class=\"kd-r\"><span class=\"kd-up\">71.1%</span></td><td class=\"kd-r\">39.4%</td><td class=\"kd-r\">577.8</td><td class=\"kd-r\"><span class=\"kd-up\">+205.4%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GESHIP\">Great Eastern Shipping</a></td><td class=\"kd-r\">1,824.4</td><td class=\"kd-r\"><span class=\"kd-up\">46.9%</span></td><td class=\"kd-r\">63.4%</td><td class=\"kd-r\">1269.2</td><td class=\"kd-r\"><span class=\"kd-up\">+118.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHREEJISPG\">Shreeji Shipping Global</a></td><td class=\"kd-r\">226.2</td><td class=\"kd-r\"><span class=\"kd-up\">39.5%</span></td><td class=\"kd-r\">25.1%</td><td class=\"kd-r\">36.8</td><td class=\"kd-r\"><span class=\"kd-dn\">−13.7%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SEAMECLTD\">Seamec</a></td><td class=\"kd-r\">198.1</td><td class=\"kd-r\"><span class=\"kd-up\">103.4%</span></td><td class=\"kd-r\">19.3%</td><td class=\"kd-r\">50.3</td><td class=\"kd-r\">loss to profit</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TRANSWORLD\">Transworld Shipping Lines</a></td><td class=\"kd-r\">141.2</td><td class=\"kd-r\"><span class=\"kd-up\">44.0%</span></td><td class=\"kd-r\">−5.8%</td><td class=\"kd-r\">56.1</td><td class=\"kd-r\">loss to profit</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/501848\">Garware Offshore Services</a></td><td class=\"kd-r\">10.8</td><td class=\"kd-r\"><span class=\"kd-up\">60.1%</span></td><td class=\"kd-r\">31.6%</td><td class=\"kd-r\">−3.4</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526508\">Shahi Shipping</a></td><td class=\"kd-r\">1.0</td><td class=\"kd-r\"><span class=\"kd-dn\">−31.9%</span></td><td class=\"kd-r\">−34.7%</td><td class=\"kd-r\">−0.2</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESSARSHPNG\">Essar Shipping</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−29.6</td><td class=\"kd-r\">–</td></tr><tr><td>Total</td><td class=\"kd-r\">4,692.4</td><td class=\"kd-r\"><span class=\"kd-up\">+59.3%</span></td><td class=\"kd-r\">45.7%</td><td class=\"kd-r\">1,957.0</td><td class=\"kd-r\"><span class=\"kd-up\">+157.4%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters of the 8 companies' sums</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">2,946</td><td class=\"kd-r\">760</td><td class=\"kd-r\">41.1%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">3,728</td><td class=\"kd-r\">1,321</td><td class=\"kd-r\">46.0%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">3,686</td><td class=\"kd-r\">1,521</td><td class=\"kd-r\">47.7%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">4,473</td><td class=\"kd-r\">2,310</td><td class=\"kd-r\">52.6%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">4,692</td><td class=\"kd-r\">1,957</td><td class=\"kd-r\">45.7%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 413
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Great Eastern Shipping is worth ₹<span class=\"lv\" data-lv=\"c:GESHIP:market_cap:0g\">22,058</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> and trades at <span class=\"lv\" data-lv=\"c:GESHIP:pe_ttm:1\">5.0</span> times its earnings; Shipping Corporation of India earned more revenue in FY26, ₹5,780 Cr against ₹5,409 Cr.",
+   "body_html": "<p>The peer table shows all <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies in FinLit's data of 21 Dec 2026 in order of market value (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/GESHIP\">Great Eastern Shipping</a> is worth ₹<span class=\"lv\" data-lv=\"c:GESHIP:market_cap:0g\">22,058</span> Cr and trades at <span class=\"lv\" data-lv=\"c:GESHIP:pe_ttm:1\">5.0</span> times its last four quarters' earnings of ₹4,434.68 Cr, with a return on equity (ROE) of 23.42% and debt of 0.04 times equity. <a class=\"kd-lk2\" href=\"/stocks/SHREEJISPG\">Shreeji Shipping Global</a> is worth ₹<span class=\"lv\" data-lv=\"c:SHREEJISPG:market_cap:0g\">15,612</span> Cr and trades at <span class=\"lv\" data-lv=\"c:SHREEJISPG:pe_ttm:1\">101.4</span> times its ₹153.92 Cr, with an ROE of 17.57%. <a class=\"kd-lk2\" href=\"/stocks/SCI\">Shipping Corporation of India</a> is worth ₹<span class=\"lv\" data-lv=\"c:SCI:market_cap:0g\">9,524</span> Cr and trades at <span class=\"lv\" data-lv=\"c:SCI:pe_ttm:1\">4.8</span> times its ₹2,006.67 Cr, with an ROE of 19.47%. <a class=\"kd-lk2\" href=\"/stocks/SEAMECLTD\">Seamec</a> trades at <span class=\"lv\" data-lv=\"c:SEAMECLTD:pe_ttm:1\">10.5</span> times its earnings, with an ROE of 23.36%.</p>\n<p><b>Market-share moves.</b> Shipping Corporation of India earned more revenue than Great Eastern Shipping in four of the five quarters, and the gap widened in Jul–Sep 2026: ₹2,290.7 Cr against ₹1,824.4 Cr, as its revenue grew 71.1% against 46.9%. Over the year it earned ₹5,780 Cr in FY26 against Great Eastern Shipping's ₹5,409 Cr, but Great Eastern Shipping earned more profit, ₹2,943 Cr against ₹1,353 Cr, and is worth more than twice as much (prices of 21 Dec 2026). Shreeji Shipping Global's revenue rose 39.5% to ₹226.2 Cr, and Seamec's 103.4% to ₹198.1 Cr.</p>\n<p><b>The unlisted players.</b> Great Eastern Shipping's offshore business is run by its wholly owned subsidiary Greatship (India), which has no share price. CareEdge's release of 24 Jun 2026 says its income grew 13% to about ₹1,455 crore in FY26 from ₹1,285 crore in FY25, and its profit after tax was ₹440 crore against ₹233 crore; it runs four jack-up rigs, with an average age of 14.6 years, and 19 offshore-support vessels. Its figures are inside Great Eastern Shipping's consolidated results and are never added to them. Other unlisted Indian-flag owners appear in the maritime administration's records, such as Seven Islands Shipping, Sumex Maritime, Dweepa Shipping and MOL (India), but FinLit holds no revenue or profit figures for them from a free source.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table: the listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GESHIP\">Great Eastern Shipping</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GESHIP:market_cap:0g\">22,058</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GESHIP:share_of_value_pct:1\">42.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GESHIP:pe_ttm:1\">5.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GESHIP:pb:2\">1.17</span>×</td><td class=\"kd-r\">23.42%</td><td class=\"kd-r\">23.34%</td><td class=\"kd-r\">57.13%</td><td class=\"kd-r\">10.15%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:GESHIP:return_1y:1s\">+39.2</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHREEJISPG\">Shreeji Shipping Global</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:market_cap:0g\">15,612</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:share_of_value_pct:1\">29.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:pe_ttm:1\">101.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:pb:2\">17.80</span>×</td><td class=\"kd-r\">17.57%</td><td class=\"kd-r\">21.72%</td><td class=\"kd-r\">26.17%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:return_1y:1s\">+188.5</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SCI\">Shipping Corporation of India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SCI:market_cap:0g\">9,524</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SCI:share_of_value_pct:1\">18.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SCI:pe_ttm:1\">4.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SCI:pb:2\">0.92</span>×</td><td class=\"kd-r\">19.47%</td><td class=\"kd-r\">19.04%</td><td class=\"kd-r\">30.67%</td><td class=\"kd-r\">9.31%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:SCI:return_1y:1s\">−2.1</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SEAMECLTD\">Seamec</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:market_cap:0g\">3,518</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:share_of_value_pct:1\">6.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:pe_ttm:1\">10.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:pb:2\">2.45</span>×</td><td class=\"kd-r\">23.36%</td><td class=\"kd-r\">23.88%</td><td class=\"kd-r\">27.61%</td><td class=\"kd-r\">29.97%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:return_1y:1s\">+35.7</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ABSMARINE\">ABS Marine Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABSMARINE:market_cap:0\">628</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABSMARINE:share_of_value_pct:1\">1.2</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABSMARINE:pb:2\">2.57</span>×</td><td class=\"kd-r\">36.60%</td><td class=\"kd-r\">22.54%</td><td class=\"kd-r\">37.70%</td><td class=\"kd-r\">41.01%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ABSMARINE:return_1y:1s\">+32.6</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TRANSWORLD\">Transworld Shipping Lines</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:market_cap:0\">364</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:share_of_value_pct:1\">0.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:pe_ttm:1\">11.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:pb:2\">0.48</span>×</td><td class=\"kd-r\">4.06%</td><td class=\"kd-r\">6.83%</td><td class=\"kd-r\">9.75%</td><td class=\"kd-r\">−0.42%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:return_1y:1s\">−16.4</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESSARSHPNG\">Essar Shipping</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESSARSHPNG:market_cap:0\">309</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESSARSHPNG:share_of_value_pct:1\">0.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESSARSHPNG:pe_ttm:1\">1.9</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−35.98%</td><td class=\"kd-r\">60.12%</td><td class=\"kd-r\">−67.26%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ESSARSHPNG:return_1y:1s\">−46.3</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SADHAV\">Sadhav Shipping</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SADHAV:market_cap:0\">187</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SADHAV:share_of_value_pct:1\">0.4</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SADHAV:pb:2\">1.66</span>×</td><td class=\"kd-r\">17.55%</td><td class=\"kd-r\">11.47%</td><td class=\"kd-r\">16.93%</td><td class=\"kd-r\">0.11%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SADHAV:return_1y:1s\">+16.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/501848\">Garware Offshore Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:501848:market_cap:0\">110</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:501848:share_of_value_pct:1\">0.2</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:501848:pb:2\">0.96</span>×</td><td class=\"kd-r\">−12.02%</td><td class=\"kd-r\">−4.23%</td><td class=\"kd-r\">−14.88%</td><td class=\"kd-r\">−14.39%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:501848:return_1y:1s\">−39.2</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/501833\">Chowgule Steamships</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:501833:market_cap:0\">71</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:501833:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:501833:pb:2\">1.58</span>×</td><td class=\"kd-r\">−0.33%</td><td class=\"kd-r\">2.21%</td><td class=\"kd-r\">17.38%</td><td class=\"kd-r\">−14.95%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:501833:return_1y:1s\">−9.2</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARVINDPORT\">Arvind Port &amp; Infra</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARVINDPORT:market_cap:0\">57</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARVINDPORT:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARVINDPORT:pb:2\">0.69</span>×</td><td class=\"kd-r\">3.02%</td><td class=\"kd-r\">5.09%</td><td class=\"kd-r\">28.65%</td><td class=\"kd-r\">−46.66%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ARVINDPORT:return_1y:1s\">−21.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544904\">Fly-hi Maritime Travels</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544904:market_cap:0\">51</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544904:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526508\">Shahi Shipping</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526508:market_cap:0\">18</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526508:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526508:pb:2\">37.68</span>×</td><td class=\"kd-r\">464.15%</td><td class=\"kd-r\">−18.45%</td><td class=\"kd-r\">−23.99%</td><td class=\"kd-r\">−7.11%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:526508:return_1y:1s\">−31.2</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/519413\">Datiware Maritime Infra</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:519413:market_cap:0\">12</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:519413:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−2.28%</td><td class=\"kd-r\">−48.04%</td><td class=\"kd-r\">−35.01%</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted offshore subsidiary: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Income ₹ Cr</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th>Fleet</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Greatship (India) (inside Great Eastern Shipping)</td><td>Great Eastern Shipping 100%</td><td class=\"kd-r\">1,455</td><td class=\"kd-r\">440</td><td>4 jack-up rigs, 19 offshore-support vessels</td><td>FY26</td><td>CareEdge, 24 Jun 2026</td></tr><tr><td>Greatship (India), a year earlier</td><td>Great Eastern Shipping 100%</td><td class=\"kd-r\">1,285</td><td class=\"kd-r\">233</td><td>–</td><td>FY25</td><td>CareEdge, 24 Jun 2026</td></tr></tbody></table></div><p><small>A dash means FinLit holds no figure, or, for the P/E, no four quarters of profit. Unlisted companies have no share price, so no market value, P/E or return; Greatship (India) is inside its parent's results and is left out of every sum.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 373
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Great Eastern Shipping's operating margin rose from 58.6% in Jul–Sep 2025 to 63.4% in Jul–Sep 2026; its yearly margin went from 43.5% in FY22 to 58.2% in FY26 as rates rose.",
+   "body_html": "<p><b>Five quarters.</b> Great Eastern Shipping's operating margin was 58.6% in Jul–Sep 2025, 57.5% and 62.3% in the next two quarters, 66.7% in Apr–Jun 2026 and 63.4% in Jul–Sep 2026; its net profit rose every quarter from ₹581.4 Cr to ₹1,308.8 Cr before easing to ₹1,269.2 Cr. Shipping Corporation of India's margin rose from 30.4% in Jul–Sep 2025 to 47.8% in Apr–Jun 2026 and was 39.4% in Jul–Sep 2026, with profit rising from ₹189.2 Cr to ₹619.3 Cr and then ₹577.8 Cr. Shreeji Shipping Global's margin narrowed from 32.8% to 25.1% as costs rose. Seamec's swung most: 8.0% in Jul–Sep 2025, 48.7% in Jan–Mar 2026 and 19.3% in Jul–Sep 2026.</p>\n<p><b>Five years.</b> Great Eastern Shipping's yearly operating margin was 43.5% in FY22, 55.0% in FY23, 57.5% in FY24, 50.3% in FY25 and 58.2% in FY26. Shipping Corporation of India's was 30.6%, 26.9%, 28.2%, 31.5% and 37.8%, and Seamec's 36.9%, 28.9%, 33.2%, 32.8% and 42.0%. Transworld Shipping Lines' fell from 50.9% in FY23 to 8.4% in FY24 and was 7.9% in FY26. In FY26 Great Eastern Shipping kept ₹2,943 Cr of profit on ₹5,409 Cr of revenue.</p>\n<p><b>Pricing power, as history.</b> A shipowner takes the market's rate; charter rates are set by world supply and demand for ships, the team's notes say. What the figures show is how margins moved with the market: Great Eastern Shipping's margin rose from 43.5% in FY22 to 55.0% in FY23 as its revenue rose from ₹3,509 Cr to ₹5,690 Cr, then fell to 50.3% in FY25 when revenue was ₹5,323 Cr. Transworld Shipping Lines, a container operator, kept 8.4% in FY24 against 50.9% the year before, as its revenue fell from ₹484 Cr to ₹282 Cr.</p>\n<p><b>Costs.</b> FinLit's results data does not split operating costs into fuel, crew, repairs and charter hire, so which cost moved each margin is not shown; the team's notes say crew, repairs and interest are largely fixed. Wholesale prices rose 12.29% in October 2026 (WPI), the team's input-cost indicator.</p>\n<p><b>Entry barriers.</b> A shipowner needs ships, which take large capital: Great Eastern Shipping's fleet of 41 ships, 3.33 million dwt, is backed by a balance sheet with debt of 0.04 times equity, and its offshore arm runs rigs and 19 support vessels. Ships must be registered and certified by the maritime administration to fly the Indian flag, and Indian-flag ships may carry cargo on the coast. Yet the record shows entry is possible: 9 vessels of 5,39,812 DWT joined Indian-flag overseas trade in Apr–Jun 2026, most of them owned by unlisted companies.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters: operating margin and net profit</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>Great Eastern Shipping: op. margin</td><td class=\"kd-r\">58.6%</td><td class=\"kd-r\">57.5%</td><td class=\"kd-r\">62.3%</td><td class=\"kd-r\">66.7%</td><td class=\"kd-r\">63.4%</td></tr><tr><td>Great Eastern Shipping: net profit ₹ Cr</td><td class=\"kd-r\">581.4</td><td class=\"kd-r\">812.5</td><td class=\"kd-r\">1,044.1</td><td class=\"kd-r\">1,308.8</td><td class=\"kd-r\">1,269.2</td></tr><tr><td>Shipping Corporation of India: op. margin</td><td class=\"kd-r\">30.4%</td><td class=\"kd-r\">42.1%</td><td class=\"kd-r\">40.4%</td><td class=\"kd-r\">47.8%</td><td class=\"kd-r\">39.4%</td></tr><tr><td>Shipping Corporation of India: net profit ₹ Cr</td><td class=\"kd-r\">189.2</td><td class=\"kd-r\">405.0</td><td class=\"kd-r\">404.6</td><td class=\"kd-r\">619.3</td><td class=\"kd-r\">577.8</td></tr><tr><td>Shreeji Shipping Global: op. margin</td><td class=\"kd-r\">32.8%</td><td class=\"kd-r\">28.5%</td><td class=\"kd-r\">23.4%</td><td class=\"kd-r\">29.5%</td><td class=\"kd-r\">25.1%</td></tr><tr><td>Seamec: op. margin</td><td class=\"kd-r\">8.0%</td><td class=\"kd-r\">42.8%</td><td class=\"kd-r\">48.7%</td><td class=\"kd-r\">41.7%</td><td class=\"kd-r\">19.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five years: revenue and operating margin</caption><thead><tr><th>Year</th><th class=\"kd-r\">Great Eastern revenue ₹ Cr</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">SCI revenue ₹ Cr</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Seamec revenue ₹ Cr</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">3,509</td><td class=\"kd-r\">43.5%</td><td class=\"kd-r\">4,995</td><td class=\"kd-r\">30.6%</td><td class=\"kd-r\">350</td><td class=\"kd-r\">36.9%</td></tr><tr><td>FY23</td><td class=\"kd-r\">5,690</td><td class=\"kd-r\">55.0%</td><td class=\"kd-r\">5,794</td><td class=\"kd-r\">26.9%</td><td class=\"kd-r\">437</td><td class=\"kd-r\">28.9%</td></tr><tr><td>FY24</td><td class=\"kd-r\">5,255</td><td class=\"kd-r\">57.5%</td><td class=\"kd-r\">5,047</td><td class=\"kd-r\">28.2%</td><td class=\"kd-r\">729</td><td class=\"kd-r\">33.2%</td></tr><tr><td>FY25</td><td class=\"kd-r\">5,323</td><td class=\"kd-r\">50.3%</td><td class=\"kd-r\">5,606</td><td class=\"kd-r\">31.5%</td><td class=\"kd-r\">652</td><td class=\"kd-r\">32.8%</td></tr><tr><td>FY26</td><td class=\"kd-r\">5,409</td><td class=\"kd-r\">58.2%</td><td class=\"kd-r\">5,780</td><td class=\"kd-r\">37.8%</td><td class=\"kd-r\">952</td><td class=\"kd-r\">42.0%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 420
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Great Eastern Shipping's debt is 0.04 times its equity and Shipping Corporation of India's 0.23 times; ABS Marine Services, at 1.39 times, carries the most among the companies worth ₹100 Cr or more.",
+   "body_html": "<p>Ships are bought with equity and loans, so debt is the first thing to read on a shipowner's balance sheet. On FinLit's ratios, Great Eastern Shipping's debt is 0.04 times its equity, Shipping Corporation of India's 0.23, Shreeji Shipping Global's 0.3, Seamec's 0.11 and Transworld Shipping Lines' 0.07. ABS Marine Services carries 1.39 times, Sadhav Shipping 0.8 and Garware Offshore Services 0.56. The median debt to equity across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">9</span> companies worth ₹100 Cr or more is 0.3. Shahi Shipping's ratio is negative (−18.44) and its ROE of 464.15% is not meaningful, because its equity is negative on FinLit's figures; Essar Shipping has no debt-to-equity figure and a ROCE of −35.98%. CareEdge's release of 24 Jun 2026 notes that Greatship (India) runs four jack-up rigs and 19 offshore-support vessels, assets that sit on its parent's balance sheet.</p>\n<p><b>Returns on capital.</b> Great Eastern Shipping's ROE is 23.42% and ROCE 23.34%; Seamec's 23.36% and 23.88%; Shipping Corporation of India's 19.47% and 19.04%; Shreeji Shipping Global's 17.57% and 21.72%. ABS Marine Services has the highest ROE among the companies with a sound equity base, 36.6% (prices of 21 Dec 2026 for the ranking), with a ROCE of 22.54%. The medians across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">9</span> companies worth ₹100 Cr or more are an ROE of 18.5% and a ROCE of 19.0%. Garware Offshore Services' ROE is −12.02%.</p>\n<p><b>Cash and capital spending.</b> FinLit's fact file holds no cash-flow statements for these companies, so how much of their profit turns into cash, and what they spend on ships, is not shown. The team's notes add that Great Eastern Shipping holds more cash than debt, and that Shreeji Shipping Global's net debt is 1.2 times a year's operating profit. Dividend yields show part of the cash returned: Shipping Corporation of India's is <span class=\"lv\" data-lv=\"c:SCI:dividend_yield:2\">4.16</span>%, Great Eastern Shipping's <span class=\"lv\" data-lv=\"c:GESHIP:dividend_yield:2\">3.21</span>% and Transworld Shipping Lines' <span class=\"lv\" data-lv=\"c:TRANSWORLD:dividend_yield:2\">6.62</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</p>\n<p><b>The sub-industry's own measures.</b> The transport family's measures are cargo volumes, fleet and yield. For a shipowner the fleet is the measure FinLit holds: Great Eastern Shipping owned 41 ships of 3.33 million dwt after 4 Nov 2026, 25 tankers and 16 dry-bulk ships, and Greatship (India) 19 offshore-support vessels and four jack-up rigs. Yield, a ship's earnings per day, is not in FinLit's data. The Industry KPI registry is not built yet, so a five-quarter table of fleet, volumes and earnings per day for every company cannot be shown.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns: the companies worth ₹100 Cr or more</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">P/B</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GESHIP\">Great Eastern Shipping</a></td><td class=\"kd-r\">0.04</td><td class=\"kd-r\">23.42%</td><td class=\"kd-r\">23.34%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GESHIP:pb:2\">1.17</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHREEJISPG\">Shreeji Shipping Global</a></td><td class=\"kd-r\">0.30</td><td class=\"kd-r\">17.57%</td><td class=\"kd-r\">21.72%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:pb:2\">17.80</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SCI\">Shipping Corporation of India</a></td><td class=\"kd-r\">0.23</td><td class=\"kd-r\">19.47%</td><td class=\"kd-r\">19.04%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SCI:pb:2\">0.92</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SEAMECLTD\">Seamec</a></td><td class=\"kd-r\">0.11</td><td class=\"kd-r\">23.36%</td><td class=\"kd-r\">23.88%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:pb:2\">2.45</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ABSMARINE\">ABS Marine Services</a></td><td class=\"kd-r\">1.39</td><td class=\"kd-r\">36.60%</td><td class=\"kd-r\">22.54%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABSMARINE:pb:2\">2.57</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TRANSWORLD\">Transworld Shipping Lines</a></td><td class=\"kd-r\">0.07</td><td class=\"kd-r\">4.06%</td><td class=\"kd-r\">6.83%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:pb:2\">0.48</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESSARSHPNG\">Essar Shipping</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−35.98%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SADHAV\">Sadhav Shipping</a></td><td class=\"kd-r\">0.80</td><td class=\"kd-r\">17.55%</td><td class=\"kd-r\">11.47%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SADHAV:pb:2\">1.66</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/501848\">Garware Offshore Services</a></td><td class=\"kd-r\">0.56</td><td class=\"kd-r\">−12.02%</td><td class=\"kd-r\">−4.23%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:501848:pb:2\">0.96</span>×</td></tr><tr><td>Median, the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">9</span> companies worth ₹100 Cr or more</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">18.5%</td><td class=\"kd-r\">19.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">1.4</span>×</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Fleet: the figures FinLit holds</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">Figure</th><th>Date</th><th>Source</th></tr></thead><tbody><tr><td>Great Eastern Shipping</td><td>Owned ships</td><td class=\"kd-r\">41 (25 tankers, 16 dry bulk)</td><td>after 4 Nov 2026</td><td>fleet update</td></tr><tr><td>Great Eastern Shipping</td><td>Deadweight</td><td class=\"kd-r\">3.33 million dwt</td><td>after 4 Nov 2026</td><td>fleet update</td></tr><tr><td>Greatship (India) (unlisted)</td><td>Offshore-support vessels</td><td class=\"kd-r\">19</td><td>Jun 2026</td><td>CareEdge, 24 Jun 2026</td></tr><tr><td>Greatship (India) (unlisted)</td><td>Jack-up rigs, average age</td><td class=\"kd-r\">4 rigs, 14.6 years</td><td>Jun 2026</td><td>CareEdge, 24 Jun 2026</td></tr><tr><td>Indian-flag overseas trade</td><td>Vessels added / deleted</td><td class=\"kd-r\">9 / 7</td><td>Apr–Jun 2026</td><td>DGMA, 20 Jul 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 402
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Freight rates, ship sales, fleet and trade drive this sub-industry: Great Eastern Shipping's profit without ship sales rose to ₹1,213 Cr from ₹525 Cr after tanker markets tightened from February 2026.",
+   "body_html": "<h3>World freight rates</h3>\n<p>With most ships on short contracts at market rates, a shipowner's earnings follow world freight markets. Tanker markets tightened from February 2026, the team's notes say, and Great Eastern Shipping's profit excluding ship sales and one-offs rose to ₹1,213 Cr in Jul–Sep 2026 from ₹525 Cr a year earlier, while its operating margin rose to 63.4% from 58.6%. Shipping Corporation of India's revenue rose 71.1% in the same quarter. Rates can fall as quickly as they rise, and new ships delivered worldwide add supply, the team notes; the rates themselves are not in FinLit's data.</p>\n<h3>Ship sales and fleet renewal</h3>\n<p>Selling older ships when prices are high adds one-off profit. Great Eastern Shipping booked ₹308 Cr of profit on ship and asset sales in Jul–Sep 2026, by its results of 6 Nov 2026, and its owned fleet was 41 ships after 4 Nov 2026. Its strategy, it says, is to replace ships rather than expand, and it has contracted to buy a second-hand dry-bulk ship and a gas carrier. The maritime administration's list for Apr–Jun 2026 shows three of its ships deleted from Indian-flag overseas trade and one bulk carrier added to its Indian-controlled tonnage. Shreeji Shipping Global's board proposed splitting each share into five with its results of 14 Nov 2026.</p>\n<h3>Trade through Indian ports</h3>\n<p>Cargo at the major ports rose 6.8% to 312.95 million tonnes in Apr–Jul 2026, and 8.8% in July alone. This is the business of the port-side handlers: Shreeji Shipping Global's revenue rose 39.5% in Jul–Sep 2026, though its margin fell. Indian trade also feeds the coastal fleet that only Indian-flag ships may serve. Factory output, another sign of trade, grew strongly: capital goods production rose 22.5% in October 2026 (IIP).</p>\n<h3>The past cycle, as history</h3>\n<p>FinLit's five years of results show the swings. Great Eastern Shipping's revenue rose from ₹3,509 Cr in FY22 to ₹5,690 Cr in FY23 and its profit from ₹630 Cr to ₹2,575 Cr, then revenue eased to ₹5,255 Cr in FY24 and ₹5,323 Cr in FY25 before ₹5,409 Cr in FY26. Transworld Shipping Lines earned a profit of ₹211 Cr in FY22 and lost ₹51 Cr in FY24, and lost ₹75 Cr in FY26. Essar Shipping's revenue fell from ₹328 Cr in FY22 to ₹2 Cr in FY26. Shipping Corporation of India's revenue stayed between ₹4,995 Cr and ₹5,794 Cr, a narrower band.</p>\n<p><b>Technology.</b> FinLit's data and the team's text hold no figures on fuel-saving ships, cleaner fuels or other changes in how ships are run, so technology is not taken further here.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 426
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Ministry of Ports, Shipping and Waterways and the maritime administration regulate Indian shipping; the administration's statement of 20 Jul 2026 recorded 9 vessels added to Indian-flag overseas trade in Apr–Jun 2026.",
+   "body_html": "<p>Indian shipping is regulated by the Ministry of Ports, Shipping and Waterways, which also publishes the monthly cargo at the major ports, and by the Directorate General of Shipping, now the Directorate General of Maritime Administration, which registers Indian-flag ships, certifies them and their crews, and sets the safety rules, the team's notes say. Trade rules come from the Ministry of Commerce and fuel supply from the Ministry of Petroleum. A ship must be registered in India to fly the Indian flag, and only Indian-flag ships may carry cargo between Indian ports, which gives Indian owners the coastal trade.</p>\n<p><b>The fleet register.</b> The maritime administration's quarterly statement of Indian-flag tonnage, dated 20 Jul 2026, recorded for Apr–Jun 2026 the vessels added to and deleted from coastal trade, overseas trade and Indian-controlled tonnage. In overseas trade, 9 vessels of 5,39,812 DWT were added and 7 of 3,50,336 DWT deleted. The deleted ships included three of Great Eastern Shipping's and one of Shipping Corporation of India's, and the additions one bulk carrier of Great Eastern Shipping's to its Indian-controlled tonnage. It is the official record of who is adding and selling ships.</p>\n<p><b>What FinLit does not hold.</b> FinLit holds no official pages on the government's shipbuilding and ship-owning schemes, the tonnage tax or the GST on freight, and no statement by the companies on what any rule change means for them. The next Union Budget, on 1 Feb 2027, is in what to watch.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules and dates that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Ship registration, certification and safety: Indian-flag rules (DG Shipping, now DGMA)</td><td>in force</td><td>every Indian-flag shipowner</td></tr><tr><td>Coastal trade reserved for Indian-flag ships</td><td>in force</td><td>Indian owners on the coast and port-side handlers</td></tr><tr><td>DGMA quarterly statement of Indian-flag tonnage, Apr–Jun 2026</td><td>20 Jul 2026</td><td>owners adding or selling ships: 9 added, 7 deleted in overseas trade</td></tr><tr><td>Major port cargo data, July 2026 (Ministry of Ports)</td><td>2026</td><td>all: cargo up 6.8% in Apr–Jul 2026</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>taxes and spending</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 242
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">7.7</span>× across the 6 companies with four quarters of profit (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">9</span> companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:rose_1y:0\">5</span> rose over the year and <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> fell.",
+   "body_html": "<p>The P/E here is the market value divided by the last four quarters' profit attributable to shareholders. Six companies have four quarters of profit in FinLit's stored data, and the median P/E across them is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">7.7</span>×. Great Eastern Shipping trades at <span class=\"lv\" data-lv=\"c:GESHIP:pe_ttm:1\">5.0</span> times its earnings and Shipping Corporation of India at <span class=\"lv\" data-lv=\"c:SCI:pe_ttm:1\">4.8</span> times, while Shreeji Shipping Global, a cargo handler with a different business, trades at <span class=\"lv\" data-lv=\"c:SHREEJISPG:pe_ttm:1\">101.4</span> times. Essar Shipping's P/E of <span class=\"lv\" data-lv=\"c:ESSARSHPNG:pe_ttm:1\">1.9</span>× rests on a profit of ₹230.5 Cr in Apr–Jun 2026 earned with no revenue, so it says little about its business. Shipowners' P/Es are low when profits are near a high in the cycle, as the history above shows; FinLit holds no P/E history to compare with.</p>\n<p><b>Price to book.</b> The median P/B across the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.4</span>×. Great Eastern Shipping trades at <span class=\"lv\" data-lv=\"c:GESHIP:pb:2\">1.17</span> times its book value and Shipping Corporation of India at <span class=\"lv\" data-lv=\"c:SCI:pb:2\">0.92</span> times; Shreeji Shipping Global at <span class=\"lv\" data-lv=\"c:SHREEJISPG:pb:2\">17.80</span> times. For a shipowner the book is mostly ships, so P/B reads against what the fleet would sell for, a figure FinLit does not hold.</p>\n<p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">9</span> companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:rose_1y:0\">5</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">4</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+16.9</span>%. Shreeji Shipping Global's shares moved <span class=\"lv\" data-lv=\"c:SHREEJISPG:return_1y:1s\">+188.5</span>% and stand <span class=\"lv\" data-lv=\"c:SHREEJISPG:pct_from_high:1\">1.6</span>% below their 52-week high; Great Eastern Shipping's moved <span class=\"lv\" data-lv=\"c:GESHIP:return_1y:1s\">+39.2</span>% over the year and <span class=\"lv\" data-lv=\"c:GESHIP:ret_3m:1s\">+8.1</span>% over three months; Shipping Corporation of India's <span class=\"lv\" data-lv=\"c:SCI:return_1y:1s\">−2.1</span>% over the year and <span class=\"lv\" data-lv=\"c:SCI:ret_3m:1s\">−26.2</span>% over three months, <span class=\"lv\" data-lv=\"c:SCI:pct_from_high:1\">44.5</span>% below their high. Essar Shipping's moved <span class=\"lv\" data-lv=\"c:ESSARSHPNG:return_1y:1s\">−46.3</span>%.</p>\n<p><b>Ownership and flows.</b> At Great Eastern Shipping, promoters held 30.07% at 30 Sep 2026, unchanged in a year; foreign institutions held 29.52% (+4.64 points) and domestic institutions 11.62% (−4.22 points), FinLit's shareholding data shows. At Shreeji Shipping Global, promoters held 88.00% (−2.00 points) and foreign institutions 0.91% (+0.46 points). Weighted by value across the two, foreign institutions owned 18.1% (+2.97 points) and domestic institutions 7.2% (−3.15 points).</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation in context: the 6 companies with four quarters of profit (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GESHIP\">Great Eastern Shipping</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GESHIP:pe_ttm:1\">5.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GESHIP:pb:2\">1.17</span>×</td><td class=\"kd-r\">23.42%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GESHIP:dividend_yield:2\">3.21</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:GESHIP:return_1y:1s\">+39.2</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHREEJISPG\">Shreeji Shipping Global</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:pe_ttm:1\">101.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:pb:2\">17.80</span>×</td><td class=\"kd-r\">17.57%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:dividend_yield:2\">0.10</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SHREEJISPG:return_1y:1s\">+188.5</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SCI\">Shipping Corporation of India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SCI:pe_ttm:1\">4.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SCI:pb:2\">0.92</span>×</td><td class=\"kd-r\">19.47%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SCI:dividend_yield:2\">4.16</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:SCI:return_1y:1s\">−2.1</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SEAMECLTD\">Seamec</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:pe_ttm:1\">10.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:pb:2\">2.45</span>×</td><td class=\"kd-r\">23.36%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:dividend_yield:2\">0.14</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:SEAMECLTD:return_1y:1s\">+35.7</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TRANSWORLD\">Transworld Shipping Lines</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:pe_ttm:1\">11.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:pb:2\">0.48</span>×</td><td class=\"kd-r\">4.06%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:dividend_yield:2\">6.62</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:TRANSWORLD:return_1y:1s\">−16.4</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ESSARSHPNG\">Essar Shipping</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESSARSHPNG:pe_ttm:1\">1.9</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ESSARSHPNG:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ESSARSHPNG:return_1y:1s\">−46.3</span>%</span></td></tr><tr><td>Median, companies worth ₹100 Cr or more</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">7.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">1.4</span>×</td><td class=\"kd-r\">18.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+16.9</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership, 30 Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Domestic institutions</th></tr></thead><tbody><tr><td>Great Eastern Shipping</td><td class=\"kd-r\">30.07% (0.00 pts)</td><td class=\"kd-r\">29.52% (+4.64 pts)</td><td class=\"kd-r\">11.62% (−4.22 pts)</td></tr><tr><td>Shreeji Shipping Global</td><td class=\"kd-r\">88.00% (−2.00 pts)</td><td class=\"kd-r\">0.91% (+0.46 pts)</td><td class=\"kd-r\">0.53% (−1.55 pts)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 340
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Falling freight rates, new ship supply and conflict at sea would show first; Great Eastern Shipping's ₹308 Cr of ship-sale profit in Jul–Sep 2026 also depends on ship prices.",
+   "body_html": "<h3>Falling freight rates</h3>\n<p>Earnings move with world rates, and with most ships on short contracts Great Eastern Shipping is the most exposed by size: its operating margin of 63.4% in Jul–Sep 2026 rests on rates that can fall quickly, the team notes. History shows the swing: its margin was 50.3% in FY25 against 57.5% in FY24. Shipping Corporation of India, whose margin rose to 39.4% from 30.4%, and Seamec, whose margin was 8.0% a year before 19.3%, are exposed too.</p>\n<h3>New ship supply</h3>\n<p>New ships delivered worldwide add capacity and can push rates down, the team's notes say. FinLit holds no world order-book figure. India's own fleet record for Apr–Jun 2026 shows 9 vessels of 5,39,812 DWT added and 7 of 3,50,336 DWT deleted in overseas trade, more added than removed.</p>\n<h3>Conflict at sea</h3>\n<p>Conflict on shipping routes changes routes, voyage times and insurance costs, the team's notes say. FinLit's file holds no figure on the routes each company's ships use, so who is most exposed cannot be measured; by size, Great Eastern Shipping, worth ₹22,058 Cr with 41 ships, and Shipping Corporation of India, with ₹5,780 Cr of FY26 revenue, carry the most cargo among the listed companies (prices of 21 Dec 2026).</p>\n<h3>Ship prices and one-off gains</h3>\n<p>Profit on ship sales depends on second-hand prices: Great Eastern Shipping booked ₹308 Cr on ship and asset sales in Jul–Sep 2026, part of its ₹1,269 Cr profit. Large other income lifts profit at others: Transworld Shipping Lines earned ₹88.5 Cr of other income against an operating loss of ₹8.1 Cr, and Essar Shipping a profit of ₹230.5 Cr in Apr–Jun 2026 with no revenue. Reported profit can fall when such items stop.</p>\n<h3>Debt and weak balance sheets</h3>\n<p>ABS Marine Services carries debt of 1.39 times equity and Sadhav Shipping 0.8. Essar Shipping, with no revenue in five quarters and a ROCE of −35.98%, and Shahi Shipping, with negative equity, are the weakest balance sheets on FinLit's figures. Rates and the rupee: shipping earns in world markets, but FinLit's file holds no rupee or interest-rate series for this sub-industry. Sustainability: FinLit does not yet hold the companies' BRSR disclosures on fuel and emissions.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 362
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: the Union Budget on 1 Feb 2027 and the Oct–Dec 2026 results by 14 Feb 2027; the Ministry's monthly port cargo and the maritime administration's quarterly fleet statements in between.",
+   "body_html": "<p>The figures that will show where the sub-industry is heading come from the companies each quarter and from the ministry and the maritime administration. The Oct–Dec 2026 results are due by 14 Feb 2027: for Great Eastern Shipping, earnings per day and ship sales, against its profit without ship sales of ₹1,213 Cr in Jul–Sep 2026, the team's notes say; for Shipping Corporation of India, whether its 39.4% margin held; for Shreeji Shipping Global, whether its 25.1% margin recovered. The Ministry of Ports' monthly cargo figures will show whether port cargo keeps growing from the 6.8% of Apr–Jul 2026. The maritime administration's next quarterly tonnage statement will show who added and sold ships after the 9 additions and 7 deletions of Apr–Jun 2026. The Union Budget on 1 Feb 2027 sets taxes and spending, including any change to the rules on ship-owning. Insider trades: the exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch next</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>earnings per day, ship sales and margins</td><td>by 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>taxes and spending</td><td>1 Feb 2027</td></tr><tr><td>Major port cargo (Ministry of Ports)</td><td>trade through Indian ports (+6.8% in Apr–Jul 2026)</td><td>monthly</td></tr><tr><td>DGMA quarterly tonnage statement</td><td>ships added to and sold from the Indian flag</td><td>each quarter</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 156
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Great Eastern Shipping, worth ₹22,058 Cr (prices of 21 Dec 2026), earned ₹1,269.2 Cr attributable to shareholders in Jul–Sep 2026; its unlisted offshore arm Greatship (India) earned profit after tax of ₹440 crore in FY26.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies by market value on 21 Dec 2026, in order (prices of 21 Dec 2026), then the unlisted offshore subsidiary. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Every listed company has a snapshot, so there is no table of the next largest; the mid-size and small companies, from Seamec (₹3,518 Cr) and ABS Marine Services (₹628 Cr) down to Datiware Maritime Infra (₹12.5 Cr), are snapshots 4 to 14 (prices of 21 Dec 2026). FinLit's file holds no listing dates; Fly-hi Maritime Travels has no ratios or results in FinLit's data at all. The unlisted company follows with its source; it has no share price, so no market value, P/E or return is given for it.</p>\n<h3>1. Great Eastern Shipping</h3><p>India's largest private shipowner, in the team's words: it runs tankers, gas carriers and dry-bulk ships, mostly on short contracts at market rates, and has an offshore drilling arm through Greatship (India). Worth ₹<span class=\"lv\" data-lv=\"c:GESHIP:market_cap:0g\">22,058</span> Cr, <span class=\"lv\" data-lv=\"c:GESHIP:share_of_value_pct:1\">42.0</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹1,824.4 Cr (+46.9%), at an operating margin of 63.4%, and net profit attributable to shareholders ₹1,269.2 Cr. Yearly revenue went from ₹3,509 Cr in FY22 to ₹5,409 Cr in FY26. P/E <span class=\"lv\" data-lv=\"c:GESHIP:pe_ttm:1\">5.0</span>×, P/B <span class=\"lv\" data-lv=\"c:GESHIP:pb:2\">1.17</span>×, ROE 23.42%, debt 0.04 times equity; the stock moved <span class=\"lv\" data-lv=\"c:GESHIP:return_1y:1s\">+39.2</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/GESHIP\">Open the Great Eastern Shipping company report</a>.</p><p>Its Jul–Sep 2026 profit of ₹1,269.2 Cr included ₹308 Cr of profit on ship and asset sales; without ship sales and one-offs it was ₹1,213 Cr against ₹525 Cr. It owned 41 ships of 3.33 million dwt after 4 Nov 2026, 25 tankers and 16 dry-bulk ships, and says it replaces ships rather than expands. FY26 revenue was ₹5,409 Cr and profit ₹2,943 Cr.</p><h3>2. Shreeji Shipping Global</h3><p>Moves dry-bulk cargo between ships and Indian ports, the team's notes say. Worth ₹<span class=\"lv\" data-lv=\"c:SHREEJISPG:market_cap:0g\">15,612</span> Cr, <span class=\"lv\" data-lv=\"c:SHREEJISPG:share_of_value_pct:1\">29.7</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹226.2 Cr (+39.5%), at an operating margin of 25.1%, and net profit attributable to shareholders ₹36.8 Cr. P/E <span class=\"lv\" data-lv=\"c:SHREEJISPG:pe_ttm:1\">101.4</span>×, P/B <span class=\"lv\" data-lv=\"c:SHREEJISPG:pb:2\">17.80</span>×, ROE 17.57%, debt 0.30 times equity; the stock moved <span class=\"lv\" data-lv=\"c:SHREEJISPG:return_1y:1s\">+188.5</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/SHREEJISPG\">Open the Shreeji Shipping Global company report</a>.</p><p>Its EBITDA margin was 25.1% against 32.8% a year earlier as costs rose, and its board proposed splitting each share into five (results of 14 Nov 2026). FY26 revenue was ₹709 Cr and profit ₹153 Cr. Promoters hold 88.00%.</p><h3>3. Shipping Corporation of India</h3><p>The government shipowner, whose fleet the team's notes describe as tankers, bulk and liner ships. Worth ₹<span class=\"lv\" data-lv=\"c:SCI:market_cap:0g\">9,524</span> Cr, <span class=\"lv\" data-lv=\"c:SCI:share_of_value_pct:1\">18.1</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹2,290.7 Cr (+71.1%), at an operating margin of 39.4%, and net profit attributable to shareholders ₹577.8 Cr. Yearly revenue went from ₹4,995 Cr in FY22 to ₹5,780 Cr in FY26. P/E <span class=\"lv\" data-lv=\"c:SCI:pe_ttm:1\">4.8</span>×, P/B <span class=\"lv\" data-lv=\"c:SCI:pb:2\">0.92</span>×, ROE 19.47%, debt 0.23 times equity; the stock moved <span class=\"lv\" data-lv=\"c:SCI:return_1y:1s\">−2.1</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/SCI\">Open the Shipping Corporation of India company report</a>.</p><p>Its revenue was larger than Great Eastern Shipping's in four of the five quarters; FY26 revenue was ₹5,780 Cr and profit ₹1,353 Cr. Its dividend yield is the highest of the large three on FinLit's figures (prices of 21 Dec 2026).</p><h3>4. Seamec</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:SEAMECLTD:market_cap:0g\">3,518</span> Cr, <span class=\"lv\" data-lv=\"c:SEAMECLTD:share_of_value_pct:1\">6.7</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹198.1 Cr (+103.4%), at an operating margin of 19.3%, and net profit attributable to shareholders ₹50.3 Cr. Yearly revenue went from ₹350 Cr in FY22 to ₹952 Cr in FY26. P/E <span class=\"lv\" data-lv=\"c:SEAMECLTD:pe_ttm:1\">10.5</span>×, P/B <span class=\"lv\" data-lv=\"c:SEAMECLTD:pb:2\">2.45</span>×, ROE 23.36%, debt 0.11 times equity; the stock moved <span class=\"lv\" data-lv=\"c:SEAMECLTD:return_1y:1s\">+35.7</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/SEAMECLTD\">Open the Seamec company report</a>.</p><h3>5. ABS Marine Services</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:ABSMARINE:market_cap:0\">628</span> Cr, <span class=\"lv\" data-lv=\"c:ABSMARINE:share_of_value_pct:1\">1.2</span>% of the sub-industry. FinLit's stored data holds no quarterly results for it; its revenue was ₹319 Cr in FY26 and its profit ₹80 Cr. P/B <span class=\"lv\" data-lv=\"c:ABSMARINE:pb:2\">2.57</span>×, ROE 36.60%, debt 1.39 times equity; the stock moved <span class=\"lv\" data-lv=\"c:ABSMARINE:return_1y:1s\">+32.6</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/ABSMARINE\">Open the ABS Marine Services company report</a>.</p><h3>6. Transworld Shipping Lines</h3><p>Runs container ships, the team's notes say. Worth ₹<span class=\"lv\" data-lv=\"c:TRANSWORLD:market_cap:0\">364</span> Cr, <span class=\"lv\" data-lv=\"c:TRANSWORLD:share_of_value_pct:1\">0.7</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹141.2 Cr (+44.0%), at an operating margin of −5.8%, and net profit attributable to shareholders ₹56.1 Cr. Yearly revenue went from ₹536 Cr in FY22 to ₹548 Cr in FY26. P/E <span class=\"lv\" data-lv=\"c:TRANSWORLD:pe_ttm:1\">11.9</span>×, P/B <span class=\"lv\" data-lv=\"c:TRANSWORLD:pb:2\">0.48</span>×, ROE 4.06%, debt 0.07 times equity; the stock moved <span class=\"lv\" data-lv=\"c:TRANSWORLD:return_1y:1s\">−16.4</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/TRANSWORLD\">Open the Transworld Shipping Lines company report</a>.</p><h3>7. Essar Shipping</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:ESSARSHPNG:market_cap:0\">309</span> Cr, <span class=\"lv\" data-lv=\"c:ESSARSHPNG:share_of_value_pct:1\">0.6</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹0.0 Cr, and it lost ₹29.6 Cr attributable to shareholders. Yearly revenue went from ₹328 Cr in FY22 to ₹2 Cr in FY26. P/E <span class=\"lv\" data-lv=\"c:ESSARSHPNG:pe_ttm:1\">1.9</span>×; the stock moved <span class=\"lv\" data-lv=\"c:ESSARSHPNG:return_1y:1s\">−46.3</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/ESSARSHPNG\">Open the Essar Shipping company report</a>.</p><p>It had no revenue from operations in any of the five quarters to Jul–Sep 2026, yet reported a profit of ₹230.5 Cr in Apr–Jun 2026 on FinLit's figures; FinLit's data does not say why. Its yearly revenue fell from ₹328 Cr in FY22 to ₹2 Cr in FY26.</p><h3>8. Sadhav Shipping</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:SADHAV:market_cap:0\">187</span> Cr, <span class=\"lv\" data-lv=\"c:SADHAV:share_of_value_pct:1\">0.4</span>% of the sub-industry. In Apr–Jun 2026 revenue was ₹31.2 Cr, and net profit attributable to shareholders ₹3.4 Cr. FinLit's stored data holds no result for it after Apr–Jun 2026. Yearly revenue went from ₹97 Cr in FY25 to ₹98 Cr in FY26. P/B <span class=\"lv\" data-lv=\"c:SADHAV:pb:2\">1.66</span>×, ROE 17.55%, debt 0.80 times equity; the stock moved <span class=\"lv\" data-lv=\"c:SADHAV:return_1y:1s\">+16.9</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/SADHAV\">Open the Sadhav Shipping company report</a>.</p><h3>9. Garware Offshore Services</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:501848:market_cap:0\">110</span> Cr, <span class=\"lv\" data-lv=\"c:501848:share_of_value_pct:1\">0.2</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹10.8 Cr (+60.1%), at an operating margin of 31.6%, and it lost ₹3.4 Cr attributable to shareholders. Yearly revenue went from ₹65 Cr in FY22 to ₹36 Cr in FY26. P/B <span class=\"lv\" data-lv=\"c:501848:pb:2\">0.96</span>×, ROE −12.02%, debt 0.56 times equity; the stock moved <span class=\"lv\" data-lv=\"c:501848:return_1y:1s\">−39.2</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/501848\">Open the Garware Offshore Services company report</a>.</p><h3>10. Chowgule Steamships</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:501833:market_cap:0\">71</span> Cr, <span class=\"lv\" data-lv=\"c:501833:share_of_value_pct:1\">0.1</span>% of the sub-industry. FinLit's stored data holds no results for it. P/B <span class=\"lv\" data-lv=\"c:501833:pb:2\">1.58</span>×, ROE −0.33%, debt 0.00 times equity; the stock moved <span class=\"lv\" data-lv=\"c:501833:return_1y:1s\">−9.2</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/501833\">Open the Chowgule Steamships company report</a>.</p><h3>11. Arvind Port &amp; Infra</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:ARVINDPORT:market_cap:0\">57</span> Cr, <span class=\"lv\" data-lv=\"c:ARVINDPORT:share_of_value_pct:1\">0.1</span>% of the sub-industry. FinLit's stored data holds no quarterly results for it; its revenue was ₹13 Cr in FY26 and its profit ₹1 Cr. P/B <span class=\"lv\" data-lv=\"c:ARVINDPORT:pb:2\">0.69</span>×, ROE 3.02%, debt 0.06 times equity; the stock moved <span class=\"lv\" data-lv=\"c:ARVINDPORT:return_1y:1s\">−21.9</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/ARVINDPORT\">Open the Arvind Port &amp; Infra company report</a>.</p><h3>12. Fly-hi Maritime Travels</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:544904:market_cap:0\">51</span> Cr, <span class=\"lv\" data-lv=\"c:544904:share_of_value_pct:1\">0.1</span>% of the sub-industry. FinLit's stored data holds no results for it. the stock moved <span class=\"lv\" data-lv=\"c:544904:ret_3m:1s\">−33.5</span>% over three months. <a class=\"kd-lk2\" href=\"/stocks/544904\">Open the Fly-hi Maritime Travels company report</a>.</p><h3>13. Shahi Shipping</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:526508:market_cap:0\">18</span> Cr, <span class=\"lv\" data-lv=\"c:526508:share_of_value_pct:1\">0.0</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹1.0 Cr (−31.9%), at an operating margin of −34.7%, and it lost ₹0.2 Cr attributable to shareholders. Yearly revenue went from ₹9 Cr in FY22 to ₹6 Cr in FY26. P/B <span class=\"lv\" data-lv=\"c:526508:pb:2\">37.68</span>×, ROE 464.15%, debt −18.44 times equity; the stock moved <span class=\"lv\" data-lv=\"c:526508:return_1y:1s\">−31.2</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/526508\">Open the Shahi Shipping company report</a>.</p><h3>14. Datiware Maritime Infra</h3><p>FinLit's fact file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:519413:market_cap:0\">12</span> Cr, <span class=\"lv\" data-lv=\"c:519413:share_of_value_pct:1\">0.0</span>% of the sub-industry. FinLit's data holds no revenue for it for Jul–Sep 2026; it lost ₹0.1 Cr attributable to shareholders in the quarter. Yearly revenue went from ₹2 Cr in FY22 to ₹0 Cr in FY26. FinLit holds no return for it. <a class=\"kd-lk2\" href=\"/stocks/519413\">Open the Datiware Maritime Infra company report</a>.</p><h3>15. Greatship (India) (unlisted, inside Great Eastern Shipping)</h3>\n<p>The offshore oilfield services subsidiary, wholly owned by Great Eastern Shipping, so its figures are already inside its parent's consolidated results and are shown here only for scale. It runs four jack-up rigs, with an average age of 14.6 years, and 19 offshore-support vessels. Its income grew 13% to about ₹1,455 crore in FY26 from ₹1,285 crore in FY25, and its profit after tax was ₹440 crore against ₹233 crore, CareEdge's release on its parent says. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202606130630_The_Great_Eastern_Shipping_Company_Limited.pdf\">Read the CareEdge rating release on Great Eastern Shipping of 24 Jun 2026</a>.</p>\n",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1619
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The 8 shipping companies with results earned ₹4,692 Cr of revenue in Jul–Sep 2026, up 59.3%; the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">7.7</span>× across the 6 with four quarters of profit (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).",
+   "body_html": "<details><summary>How did shipping companies do in Jul–Sep 2026?</summary><p>The 8 listed companies with results earned revenue of ₹4,692 Cr, 59.3% more than a year earlier, and net profit attributable to shareholders of ₹1,957 Cr, 157.4% more. Profit grew at Shipping Corporation of India (+205.4%) and Great Eastern Shipping (+118.3%) and fell at Shreeji Shipping Global (−13.7%); three companies lost money.</p></details>\n<details><summary>Why did Great Eastern Shipping's profit more than double?</summary><p>It earned more per ship as tanker markets tightened from February 2026, and booked ₹308 Cr of profit on ship and asset sales. Its profit was ₹1,269 Cr against ₹581 Cr; without ship sales and one-offs it was ₹1,213 Cr against ₹525 Cr.</p></details>\n<details><summary>How many ships does Great Eastern Shipping own?</summary><p>41 after 4 Nov 2026: 25 tankers and 16 dry-bulk ships, 3.33 million dwt in all. Its offshore subsidiary Greatship (India) runs four jack-up rigs and 19 offshore-support vessels.</p></details>\n<details><summary>How do shipping companies earn money?</summary><p>They hire out ships by the day or carry cargo for a freight, at rates set by world supply and demand for ships, and sometimes sell older ships at a profit. Most costs are fixed, so margins swing: Great Eastern Shipping's operating margin was 63.4% in Jul–Sep 2026 against 43.5% for FY22.</p></details>\n<details><summary>Is trade through Indian ports growing?</summary><p>Yes: major ports handled 312.95 million tonnes of cargo in Apr–Jul 2026, 6.8% more than a year earlier, and 79.31 million tonnes in July 2026, 8.8% more (Ministry of Ports, Shipping and Waterways).</p></details>\n<details><summary>What do shipping stocks trade at?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">7.7</span>× across the 6 companies with four quarters of profit (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Great Eastern Shipping trades at <span class=\"lv\" data-lv=\"c:GESHIP:pe_ttm:1\">5.0</span>× and Shipping Corporation of India at <span class=\"lv\" data-lv=\"c:SCI:pe_ttm:1\">4.8</span>×, while the cargo handler Shreeji Shipping Global trades at <span class=\"lv\" data-lv=\"c:SHREEJISPG:pe_ttm:1\">101.4</span>×.</p></details>\n<details><summary>What about freight rates and the Red Sea?</summary><p>FinLit's data holds no freight-rate series or route figures; the team's notes name falling rates, new ships and conflict at sea, which changes routes and insurance, as the first risks. The effect shows in earnings: Great Eastern Shipping's profit without ship sales rose to ₹1,213 Cr from ₹525 Cr after tanker markets tightened.</p></details>\n",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 359
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms, from time-charter equivalent to deadweight tonnage, explained in plain English.",
+   "body_html": "<dl><dt>Time-charter equivalent (TCE)</dt><dd>A ship's daily earnings after voyage costs such as fuel and port charges, so ships on different contracts can be compared.</dd>\n<dt>Time charter</dt><dd>Hiring out a ship for a period at a daily rate; the charterer pays for fuel and ports.</dd>\n<dt>Voyage charter</dt><dd>Carrying one cargo between ports for a freight; the owner pays the voyage costs.</dd>\n<dt>Deadweight tonnage (DWT)</dt><dd>The weight of cargo, fuel and stores a ship can carry; the usual measure of a fleet's size.</dd>\n<dt>Gross tonnage (GT)</dt><dd>A measure of a ship's enclosed volume, used for registration and fees.</dd>\n<dt>Tanker</dt><dd>A ship that carries crude oil, oil products, chemicals or gas in bulk.</dd>\n<dt>Dry bulk</dt><dd>Unpackaged dry cargo such as coal, iron ore and grain, carried in bulk carriers.</dd>\n<dt>Jack-up rig</dt><dd>An offshore drilling platform whose legs stand on the seabed.</dd>\n<dt>Indian-controlled tonnage</dt><dd>Ships owned or controlled by Indian companies, counted by the maritime administration.</dd>\n<dt>Operating margin</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd>\n<dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests; the basis earnings per share is quoted on.</dd>\n<dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 198
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; port cargo from the Ministry of Ports; fleet changes from the maritime administration; the unlisted offshore arm from a CareEdge release.",
+   "body_html": "<ul><li>Company figures are FinLit data for the <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies in FinLit's data of 21 Dec 2026 that FinLit's classification table (NSE Indices, July 2023) places in the Shipping sub-industry of the Transport Services industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">9</span> companies worth ₹100 Cr or more, each median over those with the figure.</li>\n<li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash, dividends and gains, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li>\n<li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. Great Eastern Shipping's profit excluding ship sales and one-offs (₹1,213 Cr in Jul–Sep 2026) is the company's own measure and is quoted only as the company's.</li>\n<li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the 6 companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). A dash means FinLit holds no figure or the company lost money over the four quarters.</li>\n<li>Quarter sums cover the 8 companies with results for Jul–Sep 2026 in FinLit's data. ABS Marine Services, Sadhav Shipping, Chowgule Steamships, Arvind Port &amp; Infra, Fly-hi Maritime Travels and Datiware Maritime Infra have no full five quarters in FinLit's stored data (Datiware's Jul–Sep 2026 revenue is missing; Fly-hi has no ratios or results at all), though all have market values. No company is inside another's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice.</li>\n<li>The sub-industry has no official split below it (NSE uses one basic industry for all the companies). Business descriptions come only from the team's notes; companies they do not describe are shown by their figures.</li>\n<li>Great Eastern Shipping's ship-sale profit, underlying profit, fleet and statements, Shreeji Shipping Global's margin and share split, the shareholding, major port cargo and the WPI and IIP figures are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' results of 6 and 14 Nov 2026 and the official bodies named.</li>\n<li><b>Unlisted players</b>: Greatship (India)'s figures are from CareEdge's rating release on its parent (a SEBI-registered rating agency), with period, quote and page in FinLit's checked file; it is inside Great Eastern Shipping's results and is never added to them. It has no share price, so no market value, P/E or return. The fleet additions and deletions are from the Directorate General of Maritime Administration's quarterly statement. FinLit holds no free-source revenue or profit figures for the other unlisted owners named there.</li>\n<li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li>\n<li>For the Transport Services industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/services/transport-services\">Transport Services industry report</a>.</li>\n<li>FinLit describes; it makes no forecast and no recommendation.</li></ul>\n<h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202606130630_The_Great_Eastern_Shipping_Company_Limited.pdf\">CareEdge rating release on The Great Eastern Shipping Company (Greatship (India) figures)</a>, 24 Jun 2026</li>\n<li><a class=\"kd-lk2\" href=\"https://www.dgma.gov.in/download/1784714343_6a609467b9f9d_quarterly-report-apr-26-to-jun-26.pdf\">Directorate General of Maritime Administration: quarterly statement of Indian-flag tonnage, Apr–Jun 2026</a>, dated 20 Jul 2026</li>\n<li><a class=\"kd-lk2\" href=\"https://shipmin.gov.in\">Ministry of Ports, Shipping and Waterways</a>: major port cargo, July 2026, through the team's notes of 11 Dec 2026</li>\n<li>Company results for Jul–Sep 2026 (Great Eastern Shipping, 6 Nov 2026; Shreeji Shipping Global, 14 Nov 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li>\n<li>MoSPI (IIP) and the Office of the Economic Adviser (WPI), October 2026, through the team's notes of 11 Dec 2026</li>\n<li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol>\n<h4>Not covered here, and why</h4><ul><li><b>Raw materials and input costs</b>: FinLit's file holds no official price series for marine fuel, the main input a shipowner buys, and the companies' results do not split fuel from other costs; it waits for the operating figures from filings (task #763).</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split operating costs into fuel, crew, repairs and charter hire; that split comes from the filings (task #763).</li><li><b>Unit economics</b>: FinLit holds no earnings per ship per day, revenue per tonne or cost per ship from the companies' filings; the transport operating figures from filings (task #763) do not cover shipowners yet.</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow statements for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings (plan A2).</li><li><b>Capital spending</b>: Spending on ships comes from cash-flow statements in filings, which FinLit's data does not hold yet; Great Eastern Shipping's contracted purchases are described in words, without amounts, under growth drivers.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit does not yet hold the official pages (ministry, PIB, Budget) on the government's shipbuilding and ship-owning schemes, and the team's text names none; the rules that shape shipowners are under policy.</li><li><b>Taxes and duties</b>: FinLit's file holds no official figure on the tonnage tax, the GST on freight or other levies on shipping; it waits for CBIC, GST Council and Budget data.</li><li><b>Currency and interest rates</b>: FinLit's file holds no RBI or FBIL rupee or interest-rate series for this sub-industry, so who is exposed to the rupee and to rates is not measured.</li><li><b>Technology and disruption</b>: Neither FinLit's data nor the team's text describes fuel-saving ships, cleaner fuels or other changes in how ships are run; it comes with the companies' filings (plan A2).</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' business responsibility and sustainability reports (SEBI BRSR); their disclosures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; fuel use, emissions intensity and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of fleet, cargo volumes and earnings per day for five quarters cannot be shown; the fleet figures FinLit holds are in the text.</li><li><b>Named mid-size companies</b>: The sub-industry has only 14 listed companies in FinLit's data of 21 Dec 2026, all with snapshots; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1129
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Shipping companies own ships and carry cargo at sea"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the shipyards that build the ships"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "listed companies in FinLit's data of 21 Dec 2026 are shipowners with tankers and dry-bulk ships"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "added to Indian-flag overseas trade, by owners such as Sumex Maritime"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "its 41 owned ships after 4 Nov 2026 were 25 tankers and 16 dry-bulk ships"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The major ports handled 312.95 million tonnes of cargo in Apr–Jul 2026"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "the 6.8% growth in major port cargo in Apr–Jul 2026 is the nearest official trade figure"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Five quarters show no regular season"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Great Eastern Shipping's revenue rose from ₹3,509 Cr in FY22 to ₹5,690 Cr in FY23"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Great Eastern Shipping owned 41 ships of 3.33 million dwt after 4 Nov 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Great Eastern Shipping's margin rose from 43.5% in FY22 to 55.0% in FY23"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations was ₹1,824.4 Cr"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Great Eastern Shipping's yearly operating margin was 43.5% in FY22"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Great Eastern Shipping's debt is 0.04 times its equity"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together the 8 companies earned revenue from operations of ₹4,692 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Great Eastern Shipping's operating margin was 58.6% in Jul–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at 2 of the 8 companies year on year"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "its EBITDA margin was 25.1% against 32.8%"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "in order of market value (prices of 21 Dec 2026)"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "from Seamec (₹3,518 Cr) and ABS Marine Services (₹628 Cr)"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Shipping Corporation of India earned more revenue than Great Eastern Shipping in four of the five quarters"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Great Eastern Shipping booked ₹308 Cr of profit on ship and asset sales in Jul–Sep 2026"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 30.07% at 30 Sep 2026"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "its profit after tax was ₹440 crore against ₹233 crore"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "dated 20 Jul 2026, recorded for Apr–Jun 2026"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Tanker markets tightened from February 2026"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Six companies have four quarters of profit in FinLit's stored data"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "and the median moved"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 29.52% (+4.64 points)"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Great Eastern Shipping is the most exposed by size"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Great Eastern Shipping owned 41 ships of 3.33 million dwt after 4 Nov 2026, 25 tankers and 16 dry-bulk ships"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Shipping is one of the basic industries NSE uses"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Great Eastern Shipping's 41 owned ships after 4 Nov 2026 were 25 tankers and 16 dry-bulk ships"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "9 vessels of 5,39,812 DWT joined Indian-flag overseas trade in Apr–Jun 2026"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Revenue up by more than half."
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official price series for marine fuel, the main input a shipowner buys, and the companies' results do not split fuel from other costs; it waits for the operating figures from filings (task #763)."
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split operating costs into fuel, crew, repairs and charter hire; that split comes from the filings (task #763)."
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit holds no earnings per ship per day, revenue per tonne or cost per ship from the companies' filings; the transport operating figures from filings (task #763) do not cover shipowners yet."
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings (plan A2)."
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "Spending on ships comes from cash-flow statements in filings, which FinLit's data does not hold yet; Great Eastern Shipping's contracted purchases are described in words, without amounts, under growth drivers."
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the official pages (ministry, PIB, Budget) on the government's shipbuilding and ship-owning schemes, and the team's text names none; the rules that shape shipowners are under policy."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure on the tonnage tax, the GST on freight or other levies on shipping; it waits for CBIC, GST Council and Budget data."
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no RBI or FBIL rupee or interest-rate series for this sub-industry, so who is exposed to the rupee and to rates is not measured."
+  },
+  "technology": {
+   "status": "no_data",
+   "reason": "Neither FinLit's data nor the team's text describes fuel-saving ships, cleaner fuels or other changes in how ships are run; it comes with the companies' filings (plan A2)."
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' business responsibility and sustainability reports (SEBI BRSR); their disclosures wait for that data."
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; fuel use, emissions intensity and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of fleet, cargo volumes and earnings per day for five quarters cannot be shown; the fleet figures FinLit holds are in the text."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 14 listed companies in FinLit's data of 21 Dec 2026, all with snapshots; there are no companies beyond the top 15 to name."
+  }
+ }
+}

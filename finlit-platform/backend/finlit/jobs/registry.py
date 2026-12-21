@@ -158,6 +158,23 @@ def _doc_hours_next(t: datetime) -> datetime:
 DOC_HOURS = TimeRule(_doc_hours, _doc_hours_next, "starts only off-peak: every night 21:30 to 08:30 IST, and all of Saturday and Sunday")
 
 
+# For #881 (21 Dec 2026, the coordinator from the live job table): ai-h2h-check (650 MB measured, so it runs alone) took the run-alone turn at 12:29
+# IST on a market day, with quotes, kpi-registry, company-docs and the FinEdge capture waiting behind it, though its set runs only in the quiet
+# hours (LIMIT_POLICY) and a daytime run ends in a second. It now starts only every night from 21:30 to 08:30 IST.
+def _quiet_nights(t: datetime) -> bool:
+    hm = (t.hour, t.minute)
+    return hm >= (21, 30) or hm < (8, 30)
+
+
+def _quiet_nights_next(t: datetime) -> datetime:
+    if _quiet_nights(t):
+        return t
+    return t.replace(hour=21, minute=30, second=0, microsecond=0)
+
+
+QUIET_NIGHTS = TimeRule(_quiet_nights, _quiet_nights_next, "starts only every night from 21:30 to 08:30 IST")
+
+
 # Task #773 (FinLit AI plan C0): the filing-feed check asks FinEdge and the data platform for the day's announcements every evening hour, from 16:00
 # (after the close) to 02:00 IST, and once from 08:00 to 09:00 (the night's late filings); never in market hours, never in the sector job's hours.
 def _feed_check_hours(t: datetime) -> bool:
@@ -177,6 +194,7 @@ def _feed_check_hours_next(t: datetime) -> datetime:
     return step
 
 
+FINEDGE_ENDS = "2026-12-26T23:59:59+05:30"   # for #899: the owner, 21 Dec 2026: FinEdge access lasts until 26 Dec (Job.due_by of its capture and export)
 FEED_CHECK_RAISED_UNTIL = "2026-12-21T23:59:59+05:30"   # task #773: filing-feed-check ordered at 20 until then (Job.raised)
 FEED_CHECK_HOURS = TimeRule(_feed_check_hours, _feed_check_hours_next, "starts only from 16:00 to 02:00 IST and from 08:00 to 09:00, never in the "
                             "sector job's hours")
@@ -228,6 +246,27 @@ WEEKDAY_NIGHTS = TimeRule(_weekday_nights, _weekday_nights_next,
                           "and the weekend nights)")
 
 
+# Task #862 (FinLit AI plan A3-auto, the owner's Sunday plan of 20 Dec 2026): the deep reports' writer is sent to the free machine once a week,
+# Saturday 23:00 to Sunday 01:00 IST (the offload dispatcher sends only in the NIGHT window). One GitHub call: a light job, beside the sector
+# job's weekend night (which only long jobs wait for); the reports come back on Sunday, when the market is closed.
+def _saturday_night(t: datetime) -> bool:
+    return (t.weekday() == 5 and (t.hour, t.minute) >= (23, 0)) or (t.weekday() == 6 and t.hour < 1)
+
+
+def _saturday_night_next(t: datetime) -> datetime:
+    if _saturday_night(t):
+        return t
+    for k in range(8):
+        c = (t + timedelta(days=k)).replace(hour=23, minute=0, second=0, microsecond=0)
+        if c >= t and c.weekday() == 5:
+            return c
+    return t + timedelta(days=7)
+
+
+SATURDAY_NIGHT = TimeRule(_saturday_night, _saturday_night_next,
+                          "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)")
+
+
 @dataclass(frozen=True)
 class Job:
     name: str
@@ -271,6 +310,10 @@ class Job:
     # A priority raised for a while (task #773, 18 Dec 2026): (the raised priority, the instant it ends, ISO with its offset). Until then the
     # supervisor orders the job by the raised priority; from then on by `priority` again, with no deploy and no restart (priority_at).
     raised: Optional[Tuple[int, str]] = None
+    # Work that must be done by an instant (for #899, 21 Dec 2026: FinEdge access ends 26 Dec), ISO with its offset. Until then a job with no time
+    # promise counts as overdue whenever it is due (supervisor.no_promise_overdue), so outside market hours it is not stopped for a run-alone
+    # job and takes its turn; from then on the usual rules apply by themselves.
+    due_by: Optional[str] = None
 
     def priority_at(self, now: datetime) -> int:
         """The priority the supervisor orders by at `now`: the raised one until its end, then `priority`. Pure: tested."""
@@ -357,10 +400,11 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 LIMIT_POLICY: Dict[str, str] = {
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
+    "promise-tracker": "deadline: starts no new company after --max-minutes 10 (limit 20) and records what it checked; database reads and one transaction per company",
     "ask-cards": "deadline: builds no new card after --max-minutes 20 (limit 30) and records what it built; 500 questions, each read against the Glossary and the Learn library in memory and at most two small database reads; measured 4 s for 500 questions on a copy of the full library",
     "connection-map": "deadline: stops reading passages at --max-minutes (20, limit 30); the companies it finished are kept and the rest stay as they were until the next night",
     "ai-never-dead-end": "measured: 40 questions at five a minute, each a no-model answer of a few seconds (its reads capped at 12 s, a question cut at 45 s): 8 min 16 s measured on 18 Dec 2026 against a 25-minute limit; a run cut short records nothing, so the probe starts tonight's drill again",
-    "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 145 minutes for all 100 and about 60 at the usual 35 s an answer (limit 150); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
+    "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts; 130 since task #873 added the 30 industry prompts of 20 Dec), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 190 minutes for all 130 and about 105 at the usual 35 s an answer (limit 195); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
     "ath": "deadline: stops itself after --max-minutes 8 (limit 12)",
@@ -386,8 +430,12 @@ LIMIT_POLICY: Dict[str, str] = {
     "world-classify": "deadline: no new step after --max-minutes 4 (limit 8); at most 400 stories of the last 72 hours a run (only those new or changed, or read by an older engine, or waiting for the router), the rules in memory (the 300-story gold set in about 0.2 s), then at most 2 batched classify calls and 6 impact-card calls through the AI router, under the engine's own day caps (40 and 60, Redis, IST day) and the kill switch; each call has the router's 90-second deadline; one transaction for the events; the dictionary is the one the matcher keeps in memory (shared with the gold check)",
     "world-tag": "deadline: no new batch after --max-minutes 2 (limit 5); no outside request at all; at most 600 stories of the last 7 days a run (only those new or changed since they were last read, or read by an older version of the rules), 50 to a batch, each batch one read of at most 40 reports a story and one transaction; the rules are held in memory (27 drivers, the dictionary's names that carry a driver; measured on 7 Dec 2026: the 188-headline gold set in about 0.1 s)",
     "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 1 group (US yields from H.15, the Treasury second; the wire groups moved to world-wire with Part 3), about 2 small downloads, an unchanged feed answers 304",
-    "world-wire": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 23 official sources, each only when its own interval has passed (5 minutes for the RBI, SEBI, PIB, NSE, the Fed, ECB, BoE, BoJ and SEC, 10 to 60 for the rest; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 8 small feeds (an unchanged one answers 304) plus up to 8 PIB release pages read once each for their time; then linking (at most 400 items against the in-memory dictionary), at most 6 one-line summaries through the AI router (none when no provider is ready) and, once a day, the 180-day prune in batches of 5,000",
+    "world-wire": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 22 official sources, each only when its own interval has passed (5 minutes for the RBI, SEBI, NSE, the Fed, ECB, BoE, BoJ and SEC, 10 to 60 for the rest; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 8 small feeds (an unchanged one answers 304); PIB is not asked since 21 Dec 2026 (it refuses the reader with 403); then linking (at most 400 items against the in-memory dictionary), at most 6 one-line summaries through the AI router (none when no provider is ready) and, once a day, the 180-day prune in batches of 5,000",
     "offload-dispatch": "deadline: no new task after --max-minutes 3 (limit 8); per task a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (world betas of the 100 largest companies: one export of about 25,000 closes and the arithmetic, measured in seconds)",
+    "deep-auto": "deadline: --max-minutes 3 (limit 8): at most one GitHub call (20 s) to send the week's deep-writer task, the expiry of a run past "
+                 "its 6-hour deadline; no model and no report building here (the reports are checked when their results arrive: 0.3 s and 75 MB "
+                 "each, measured 20 Dec 2026)",
+    "own-writer": "deadline: no new pack is read after --max-minutes 15 (limit 25), each pack's reads cut at 10 s; then at most one GitHub call (20 s) and, only when the runner did not deliver, the facts-only version (no model: the packs' own lines); the packs are read only in the NIGHT window, once a night; measured before it ships (see the PR)",
     "impact-stats": "deadline: no new task after --max-minutes 3 (limit 8); a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (the 35 sectors and the 100 largest companies over 751 sessions: one export and the arithmetic; measured on 7 Dec 2026 with a production-sized store of 1,200 companies over 1,150 sessions: 7.2 s and a peak of 164 MB for the whole job process); Part 14b adds analog-stats to the same pass, after factor-betas (its reduced run: the 35 sectors over 1,200 calendar days, 280 logged events and 100 placebo draws; the Nifty 500 from the index store, else at most one FinEdge call to make that copy): measured on 10 Dec 2026 on a copy of the same store, both reduced runs in one job process took 9.5 s with a peak of 176 MB (analog-stats alone 5.9 s and 164 MB)",
     "exposure-extract": "deadline: no new report after --max-minutes 10 (limit 15); at most 40 annual reports a run, each one database read of its stored pages (at most 120), the page pre-selection in memory (no model; measured on 16 real reports: under 0.1 s each) and one AI router call of at most 60,000 characters (12 pages), under the router's own time limit and the provider's daily and minute caps; when a cap is reached the run stops and says it waits for the next window, never a failed run",
     "global-cues": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s and a publisher that does not answer is not asked again that run, so a publisher that hangs costs 15 s, not 9 x 60 s as on 28 Nov 2026 when FRED stopped answering; about 6 small downloads from the Federal Reserve Board (H.15 and H.10), New York Fed and EIA (the US Treasury's yearly yield file, 1 or 2 more, only when the Board did not give the yields; FRED only for a series no publisher gave); measured from a cloud machine on 28 Nov 2026: about 1 s, 13 s while the Board was building its file",
@@ -420,6 +468,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "mf-flags": "database: one transaction over tables already held, in memory; the 5-year back-test reads the same month-end NAVs again",
     "fund-checks": "fixed: AMFI's NAV file once, then one transaction over tables already held (task #656 F); every live scheme and ETF once",
     "backtest-leadership": "database: quarterly, stored weekly prices only",
+    "ai-cost-rollup": "database: one grouped INSERT over 3 days of ai_cost_log (an index on day); measured under a second on the test database",
     "ai-coverage": "database: four small grouped queries (job runs, Learn sections, What changed lines, Postgres's own row estimates); measured under a second",
     "rebuild-metrics": "database: only the companies still missing their screener values (--only-missing)",
     "universe": "fixed: one provider list, Sundays only",
@@ -525,7 +574,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # ---------------------------------------------------------------- bulk: one at a time, in this order
         Job("prune", ("prune",), cls="bulk", priority=5, max_runtime_min=30, weight_mb=150, windows=(W("NIGHT", 20),), sla=Sla("hours", 30),
             owns=("disk",), what="old prices and logs out of the database (keeps the disk from filling); never-confirmed accounts after 7 days"),
-        Job("technicals", ("refresh-technicals",), cls="bulk", priority=10, max_runtime_min=75, weight_mb=350, resumable=True, probe="technicals",
+        # weight_mb 100 (was 350): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 84 MB over 20 runs; declared 350, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("technicals", ("refresh-technicals",), cls="bulk", priority=10, max_runtime_min=75, weight_mb=100, resumable=True, probe="technicals",
             windows=(W("AFTER_CLOSE", 0), W("MORNING", 0)), sla=Sla("session", 12), owns=("technicals", "daily_prices"),
             what="technical view of every stored Prism report from fresh Dhan daily candles (resumable, yields to members)"),
         # task #325 (developer file 26, 5.5): the exchange's own daily candles (NSE first, Dhan) for prices, volume and the chart patterns; three years on first
@@ -588,6 +638,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             probe="learn-docs", min_gap_min=30, windows=(W("MORNING", 20),), sla=Sla("hours", 30), catchup=True, max_attempts=5,
             what="FinLit Learn's docs written again after each Sector Pulse build (task #640): the pre-publish checks, FinLit AI's chunks and the "
                  "data date of every section that reads FinLit's data, so the hub and every doc show the same nightly data date (finlit/learn/loader.py)"),
+        # A14 (21 Dec 2026, launch 25 Dec): the deep reports' key highlights, quarter lines and charts read doc_facts, which learn-docs works out in
+        # a 240-second share of its 10 minutes (learn/nightfacts.py BUDGET_S), the rest "the next night": 3 of 89 reports had highlights, and about
+        # 227 reports are due by launch, the last merged on 24 Dec. This job, right after learn-docs (its prerequisite), works out every report whose
+        # facts are older than the docs' last write, the oldest first, 20 minutes a run, and runs again while any is left (probe), so one night
+        # covers all of them. learn-docs keeps its own limit and step; database only, the same process as learn-docs (its weight).
+        Job("learn-facts", ("refresh-learn-facts", "--max-minutes", "20"), cls="light", priority=55, max_runtime_min=25, weight_mb=150, stall_min=10,
+            prerequisites=("learn-docs",), probe="learn-facts", min_gap_min=5, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5,
+            what="The deep reports' facts (A14; learn/nightfacts.py): every Learn doc with a Full report whose facts are older than the docs' last "
+                 "nightly write worked out from FinLit's database (results of its largest companies, the quarter's sums on two bases, the split), "
+                 "the oldest first, 20 minutes a run and again while any is left, so the key highlights, quarter lines and charts are filled every night"),
         # task #845 (FinLit AI C4): "tell me when", after each learn-docs run: database only, a cursor over doc_change, one bell item a member; measured below.
         Job("learn-tell-me", ("learn-tell-me",), cls="light", priority=56, max_runtime_min=10, weight_mb=150, stall_min=8, prerequisites=("learn-docs",),
             windows=(W("MORNING", 20),), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
@@ -603,7 +663,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("ingest-flagship", ("ingest", "RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "BHARTIARTL", "HINDUNILVR"), cls="bulk",
             priority=15, max_runtime_min=30, weight_mb=300, windows=(W("NIGHT", 144),), sla=Sla("hours", 400), boot=True, resumable=True,
             what="the ten flagship companies first (first start: visitors see them before the long load)"),
-        Job("ingest", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", f"{max(10.0, ingest_cap - 15):g}"), cls="bulk", priority=20, max_runtime_min=ingest_cap, weight_mb=450,
+        # weight_mb 200 (was 450): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 174 MB over 12 runs; declared 450, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("ingest", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", f"{max(10.0, ingest_cap - 15):g}"), cls="bulk", priority=20, max_runtime_min=ingest_cap, weight_mb=200,
             windows=night_morning, sla=Sla("hours", 26), resumable=True, boot=True, owns=("daily_prices",), prerequisites=("ingest-flagship",),
             what="load or reload every company's statements (resumable; one run is capped so other bulk jobs get their turn)"),
         Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=300, windows=night_morning, sla=Sla("hours", 26), resumable=True,
@@ -647,12 +708,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "revenue estimate x the recent net margin, scored against the latest year held flat, and Theta for quarters) over every company's "
                  "stored financials, by company size; writes the measured ranges and "
                  "accuracy to forecast_calibration in one transaction for GET /api/forecast (finlit/forecast/job.py)"),
-        Job("earnings-calls", ("refresh-earnings-calls",), cls="bulk", priority=44, max_runtime_min=60, weight_mb=250, stall_min=40, windows=(W("NIGHT", 20), W("MORNING", 14)),
+        # weight_mb 180 (was 250): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 159 MB over 12 runs; declared 250, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("earnings-calls", ("refresh-earnings-calls",), cls="bulk", priority=44, max_runtime_min=60, weight_mb=180, stall_min=40, windows=(W("NIGHT", 20), W("MORNING", 14)),
             sla=Sla("hours", 48), resumable=True, catchup=False, max_attempts=3,
             gate=Gate("GEMINI_API_KEY", "Earnings-call summaries are off: GEMINI_API_KEY is empty (docs/EARNINGS-CALLS.md)", kind="set"),
             what="earnings-call summaries: finds the latest transcripts of the largest companies, reads their text and answers ten fixed questions with the language model, quote by quote (bounded per run, free tier)"),
+        # for #881 (21 Dec 2026, the coordinator from the live job table): its measured peak is 720 MB (reading up to 80 pages of a presentation), so
+        # it runs alone, and its probe re-ran it every 5 minutes at any hour while presentations were left: at 13:42 IST on a market day it was next
+        # in line for the run-alone turn, ahead of kpi-registry and company-docs. It starts only every night from 21:30 to 08:30 IST (QUIET_NIGHTS).
         Job("discovery", ("refresh-discovery", "--max-minutes", "40", "--limit", "300"), cls="bulk", priority=48, max_runtime_min=50, weight_mb=250, stall_min=25,
-            windows=(W("NIGHT", 20), W("MORNING", 14)), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5, probe="discovery", min_gap_min=5,
+            windows=(W("NIGHT", 20), W("MORNING", 14)), time_rule=QUIET_NIGHTS, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5, probe="discovery", min_gap_min=5,
             what="Discovery (task #221): reads each company's newest investor presentation from Documents (first 80 pages) and puts the company in the founder's 35 "
                  "themes by their keywords, with the sentences that hold figures; only companies with a new presentation (or a failed read a day old); resumable: a run "
                  "that stops with presentations left is run again a few minutes later (probe); a file the exchange does not give is recorded with the reason (docs/DISCOVERY.md)"),
@@ -664,7 +729,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # task #560: FinLit AI's filing history (finlit/dochistory.py). The last of the bulk jobs before the sector job, off-peak only. Each run has a
         # 15-minute share before it steps aside for a job with time to spare (12 Dec 2026: stepping aside for any waiting job left it at 0 files a run);
         # a deploy, or a waiting job that is late, near its promise or in its deadline hours, gets the lane at once
-        Job("doc-history", ("refresh-doc-history", "--max-minutes", "25", "--limit", "300"), cls="bulk", priority=94, max_runtime_min=35, weight_mb=250,
+        # weight_mb 110 (was 250): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 97 MB over 20 runs; declared 250, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("doc-history", ("refresh-doc-history", "--max-minutes", "25", "--limit", "300"), cls="bulk", priority=94, max_runtime_min=35, weight_mb=110,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), time_rule=DOC_HOURS, sla=Sla("hours", 30), resumable=True, catchup=True,
             max_attempts=5, probe="doc-history", min_gap_min=10,
             what="FinLit AI's filing history (task #560): the last 8 quarters of results filings, investor presentations and call transcripts, plus annual "
@@ -674,11 +740,21 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "any job waiting for it; at once for a deploy, or for a waiting job that is late, near its promise or in its deadline hours; stops downloading at 85% disk (the disk ladder, after the 82% alert); resumable (progress: /api/jobs/doc-history)"),
         # task #566: FinLit AI's head-to-head set re-run by the server (finlit/ask/irisjob.py). Daily; it asks the model only when the set changed or
         # its last run is 7 days old, so most days it ends in a second
-        Job("ai-h2h-check", ("run-h2h-check",), cls="light", priority=72, max_runtime_min=150, weight_mb=300, stall_min=15, windows=(W("NIGHT", 20),),
-            sla=Sla("hours", 192), catchup=True, max_attempts=3, probe="ai-h2h-check", min_gap_min=30,
+        # for #881: QUIET_NIGHTS, so it is never due by day and never takes the run-alone turn in market hours
+        Job("ai-h2h-check", ("run-h2h-check",), cls="light", priority=72, max_runtime_min=195, weight_mb=300, stall_min=15, windows=(W("NIGHT", 20),),
+            time_rule=QUIET_NIGHTS, sla=Sla("hours", 192), catchup=True, max_attempts=3, probe="ai-h2h-check", min_gap_min=30,
             what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
                  "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old (then at any hour, 30 min after the last try, while no other check is asking); each prompt's "
-                 "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check"),
+                 "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check; starts only 21:30 to 08:30 IST"),
+        # task #807 (FinLit AI A4): one document per listed company (finlit/company_docs.py), built by code from FinLit's public data, no model;
+        # light, the night shift; resumable (the companies never built first, then the oldest)
+        Job("company-docs", ("company-docs", "--max-minutes", "25", "--limit", "400"), cls="light", priority=74, max_runtime_min=35, weight_mb=300,
+            stall_min=12, windows=(W("NIGHT", 40),), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3, probe="company-docs",
+            min_gap_min=30,
+            what="One document per listed company (task #807, FinLit AI A4): the company report of D5 (overview, results, industry measures from "
+                 "filings with their page, checked filing articles, strengths and watch-outs) built by code from FinLit's public data as a visitor "
+                 "(the same for everyone), every figure traced, no outside model; the companies never built first, then the oldest past 20 hours; "
+                 "resumable; served at /api/company-docs/<symbol>"),
         # task #811 (FinLit AI D4): the connection map (finlit/connections.py), rules over the classification and the filing passages, no model;
         # light, the night shift, once a night
         Job("connection-map", ("connection-map", "--max-minutes", "20"), cls="light", priority=75, max_runtime_min=30, weight_mb=250, stall_min=12,
@@ -719,6 +795,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "memory and the Learn question log, counted by their words, topped up from the team's question bank), each given its card from the "
                  "Glossary and the Learn docs for the Free and the paid Learn tier, kept in Redis (ask:card:*) for 36 hours; no model, no outside "
                  "service; the share answered and the cards by kind at /api/mf/status (run:build-ask-cards)"),
+        # task #839 (FinLit AI plan D3): the management promise tracker, from the checked call-transcript articles and the stored results; light,
+        # database only (no model, no provider)
+        Job("promise-tracker", ("build-promises", "--max-minutes", "10"), cls="light", priority=74, max_runtime_min=20, weight_mb=200,
+            stall_min=10, windows=(W("NIGHT", 20),), sla=Sla("hours", 48), catchup=True, max_attempts=3, probe="promise-tracker", min_gap_min=60,
+            what="FinLit AI's promise tracker (task #839, docs/finlit-ai/PLAN.md D3): each guidance or margin point of the checked call-transcript "
+                 "articles read by rules as a claim (measure, range, period) and checked against the company's reported quarters, into promise_claims; "
+                 "no model; the counts at /api/mf/status (run:build-promises)"),
         Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=250,
             stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,
             what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
@@ -735,6 +818,27 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
                  "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
                  "(/api/jobs/filing-day)"),
+        # FinLit AI plan A7 part 1 (task #828): each Global Desk story the gate kept, written as a dated, sourced "What changed" line in every
+        # Learn industry and sub-industry document its driver rules reach; only while the world_desk switch is on (closed: the lines are held).
+        Job("world-lines", ("world-lines",), cls="light", priority=59, max_runtime_min=8, weight_mb=120, stall_min=6,
+            time_rule=FILING_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=3, probe="world-lines", min_gap_min=60,
+            what="World updates in the Learn documents (plan A7, finlit/world_lines.py): each story the Global Desk's gate kept in the last 7 days "
+                 "(a top-tier story only once its card is published), one line in each industry and sub-industry document the desk's active driver "
+                 "rules reach (headline, outlet, date, the channel and what the rule says it tends to do), at most 3 a document a day, checked like "
+                 "every Learn line; at most hourly, outside market hours and the sector job's hours; nothing while the world_desk switch is off"),
+        # FinLit AI plan A6 (task #825): each new PIB release (the official wire's pib-rss items) linked to the central scheme it names, the outlay
+        # and period only from a release that states them, a release announcing a scheme not yet listed kept for a person; database only.
+        Job("gov-schemes", ("gov-schemes", "--limit", "20000"), cls="light", priority=71, max_runtime_min=10, weight_mb=120, stall_min=8,
+            daily_at=(21, 50), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
+            what="Government schemes (plan A6, finlit/schemes.py): the PIB releases not read yet linked to the central scheme each names, outlays and "
+                 "periods only from a release that states them, new-scheme releases kept for a person (gov_schemes, /api/schemes, FinLit AI's "
+                 "get_government_schemes); every evening at 21:50 IST"),
+        # FinLit AI plan F0 (task #780): every outside AI call is a row of ai_cost_log (ai/ledger.py); this sums the last 3 days per feature into
+        # ai_cost_daily for Console > FinLit AI, "Outside AI by feature". One grouped INSERT, database only.
+        Job("ai-cost-rollup", ("ai-cost-rollup",), cls="light", priority=73, max_runtime_min=5, weight_mb=100, stall_min=4, interval_min=60,
+            sla=Sla("hours", 30), catchup=True, max_attempts=3,
+            what="Outside AI by feature (plan F0, ai/ledger.py): the last 3 days of ai_cost_log summed per day, feature, provider and model into "
+                 "ai_cost_daily (calls, failed calls, text sent and received, cost, seconds), read by Console > FinLit AI; hourly, one grouped query"),
         # FinLit AI plan A8 (task #823): every data family FinLit holds, checked three ways (FinLit AI reads it, a document carries it, it is fresh), stored
         # once a month so the change is visible; the AI scorecard shows the same table live. Database only, under a second.
         Job("ai-coverage", ("ai-coverage",), cls="light", priority=72, max_runtime_min=5, weight_mb=120, stall_min=4,
@@ -783,12 +887,19 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "per tonne; constant-currency growth, attrition; US revenue, R&D; volumes by segment, EV share), every value's quote checked on its "
                  "page and its figure found there; within a daily cap (DOC_KPIS_PER_DAY, DOC_KPIS_USD_PER_DAY); without the Anthropic key only "
                  "the statement rows; resumable"),
-        Job("kpi-registry", ("kpi-registry", "--max-minutes", "10", "--limit", "200"), cls="light", priority=63, max_runtime_min=15, weight_mb=120,
+        Job("kpi-registry", ("kpi-registry", "--max-minutes", "10", "--limit", "200"), cls="light", priority=63, max_runtime_min=15, weight_mb=180,
             stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="kpi-registry", min_gap_min=30,
             what="The Industry KPI registry's rule readers (task #887, docs/finlit-ai/UPGRADE-PLAN.md L1a): each kept results filing of a bank "
                  "read by rules, no model, for the analytical ratios SEBI's format makes every bank print (capital adequacy, CET1, gross and net "
                  "NPA %, return on assets), three quarters a filing, each value kept with its page and line; newest first; database only; the "
                  "per-company tables at /api/kpi-registry; resumable"),
+        Job("reported-eps", ("reported-eps", "--max-minutes", "8", "--limit", "120", "--batch", "20"), cls="light", priority=64, max_runtime_min=12,
+            weight_mb=170, stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="reported-eps",
+            min_gap_min=30,
+            what="Reported EPS (task #896, docs/finlit-ai/REPORTED-EPS.md): each kept results filing and annual report read by rules, no model, "
+                 "for the EPS the company printed (basic and diluted, consolidated or standalone, with its page), kept only when the filing's own "
+                 "profit and share figures bear it out, beside the provider's figure, never over it; then the stored financials section of each "
+                 "company read gets its epsReported block afresh; newest first, 20 documents at a time; database only; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
@@ -806,11 +917,20 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "of their PDFs on the exchange's archive (letterhead, addresses and signatures taken out), for the sentiment score; newest first, 300 a run, "
                  "none started after 20 min, one request at a time with a pause, robots.txt obeyed; routine filings are not fetched; a file that fails is "
                  "tried again after 3, 9 and 27 days, a scan with no text is not asked for again (finlit/filing_text.py)"),
+        # task #831 (FinLit AI D10): the morning brief, built in the MORNING window (05:00 to 08:00 IST) on weekdays from tables already held. Measured on a
+        # local copy: 1,000 members (10 companies each, 400 filings, 200 companies' quarters) in 2 s, 106 MB peak for the whole worker process.
+        Job("member-brief", ("member-brief", "--max-minutes", "15"), priority=40, max_runtime_min=20, weight_mb=200, stall_min=15,
+            windows=(W("MORNING", 20),), day_rule=_weekdays, interval_min=1200, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
+            what="Morning brief (task #831, FinLit AI D10): for each member with the equity portfolio and watchlists, what was filed and published "
+                 "since their last brief about the companies they hold and follow (filings, results with their figures, insider and SAST trades), "
+                 "the day's Indian policy releases, and a holding's measure that left its own range of the previous 8 quarters; one brief and one bell "
+                 "item per member, each trend break its own bell item once; database only, by code; members who switched it off get none (finlit/brief/)"),
         # task #826 (FinLit AI A9): official alternate data. Light and short: a live run (GST, FADA, AMFI's copy, UPI's check) took 30 s at 127 MB peak.
         Job("alt-data", ("alt-data",), priority=46, max_runtime_min=10, weight_mb=200, stall_min=8,
             windows=(W("NIGHT", 20),), interval_min=720, sla=Sla("hours", 50), resumable=True, catchup=True, max_attempts=3,
             what="Official alternate data (task #826, FinLit AI A9): GST collections from the GST Network's monthly release, vehicle registrations "
-                 "from FADA's monthly retail data (compiled from VAHAN), mutual fund flows from FinLit's copy of AMFI's monthly report; each release "
+                 "from FADA's monthly retail data (compiled from VAHAN), mutual fund flows from FinLit's copy of AMFI's monthly report, power generation, "
+                 "installed capacity and peak demand from the Central Electricity Authority's monthly reports (task #894; npp.gov.in, cea.nic.in); each release "
                  "checked by its own sums and stored by month with its link (alt_point, a revised value supersedes the old); UPI recorded as refused "
                  "(NPCI's robots.txt; PIB, DFS and RBI refused or did not answer); robots.txt asked first, at most 3 files a family a run, a release read once (finlit/altdata/)"),
         # task #820 (FinLit AI A10): insider and SAST trades from the filings already in the feed. Light like filing-text (one small PDF at a time;
@@ -855,7 +975,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("mf-flags", ("refresh-mf-flags",), cls="bulk", priority=58, max_runtime_min=30, weight_mb=400, group="funds", windows=night_morning,
             sla=Sla("hours", 30), prerequisites=("mf", "facts", "portfolios"), nightly_inputs=True, gate=FUNDS_GATE, boot=True,
             what="Mutual fund red flags (task #655): each fund's Amber / Red / Watch flags from the stored NAVs, AUM, portfolios and costs, and the 5-year back-test (database only; docs/MF-RED-FLAGS.md)"),
-        Job("fund-checks", ("check-funds",), cls="bulk", priority=59, max_runtime_min=20, weight_mb=300, group="funds", windows=night_morning,
+        # weight_mb 170 (was 300): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 152 MB over 7 runs; declared 300, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("fund-checks", ("check-funds",), cls="bulk", priority=59, max_runtime_min=20, weight_mb=170, group="funds", windows=night_morning,
             sla=Sla("hours", 30), prerequisites=("mf", "facts", "portfolios"), nightly_inputs=True, gate=FUNDS_GATE, boot=True,
             what="Mutual fund and ETF figures checked against their public sources (task #656 F): NAV against AMFI's file, AUM month and value, expense ratio, returns worked out again, ETF price date, premium and index; the admin report (docs/FUND-CHECKS.md)"),
         Job("mf-swot", ("write-mf-swot", "--max-minutes", "20", "--limit", "400"), cls="light", priority=62, max_runtime_min=30, weight_mb=200, group="funds",
@@ -872,7 +993,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("mf-returns", ("fill-mf-returns", "--limit", "400", "--max-minutes", "10"), priority=27, max_runtime_min=14, weight_mb=120, stall_min=10, interval_min=30,
             windows=night_morning, sla=Sla("hours", 30), gate=FUNDS_GATE, prerequisites=("mf",), resumable=True,
             what="1, 3 and 5 year returns of every fund that has none, from the mirror of AMFI's data (held funds first; also run at once when a fund is added)"),
-        Job("backfill-history", ("backfill-history",), cls="bulk", priority=65, max_runtime_min=120, weight_mb=250, windows=night_morning,
+        # weight_mb 170 (was 250): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 147 MB over 11 runs; declared 250, it ran alone above the 426 MB idle max or held the memory others needed)
+        Job("backfill-history", ("backfill-history",), cls="bulk", priority=65, max_runtime_min=120, weight_mb=170, windows=night_morning,
             sla=Sla("hours", 192), resumable=True, boot=True, what="weekly closes back to 2004 for the leadership backtest (resumable)"),
         Job("backtest-leadership", ("backtest-leadership",), cls="bulk", priority=70, max_runtime_min=60, weight_mb=250, windows=(W("NIGHT", 24 * 80),),
             day_rule=_first_sunday_of_quarter, sla=Sla("hours", 24 * 100), catchup=False, what="quarterly: has leadership held in each peer group?"),
@@ -893,20 +1015,28 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # Owner, 29 Nov 2026: a run starting 00:00-07:00 IST works 50 minutes instead of 25 (the limit is 55, so the run in hand and its summary fit). The
         # audit lane runs one job at a time without pre-emption: coverage or integrity, if due meanwhile, waits at most one such run, far inside
         # their 30-hour promise. stall_min stays 25: the worker's heartbeat (every 20 s) keeps a long run alive.
+        # for #899 (the owner, 21 Dec 2026: FinEdge access lasts until 26 Dec; every capture run missed is data lost for good): on the 2 GB host it
+        # was stopped for every run-alone job (paused for stress at 05:25 and commodity-history at 02:14 on 21 Dec) and has not completed since 18 Dec
+        # with 156,540 requests left. Until FINEDGE_ENDS it counts as overdue whenever due (Job.due_by), as does its export.
         Job("finedge-capture", ("capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50"), cls="audit", priority=90, max_runtime_min=55,
             weight_mb=120, stall_min=25,
-            resumable=True, probe="finedge-capture", min_gap_min=5, sla=Sla("none"),
+            resumable=True, probe="finedge-capture", min_gap_min=5, sla=Sla("none"), due_by=FINEDGE_ENDS,
             what="the raw copy of every FinEdge answer, every company and market-wide endpoint, both bases, the longest history FinEdge gives (finedge_capture.py)"),
         # 30 Nov 2026 (owner, for the platform's loader): each tier is exported as soon as it has nothing left to capture, with its own manifest, so the
         # export goes before the capture in the audit lane (88): a tier export is rare (once, then at most daily when it holds newer answers) and short.
         Job("finedge-export", ("export-finedge-capture", "--if-due", "--max-minutes", "40"), cls="audit", priority=88, max_runtime_min=55, weight_mb=150,
-            stall_min=25, resumable=True, probe="finedge-export", min_gap_min=30, sla=Sla("none"),
+            stall_min=25, resumable=True, probe="finedge-export", min_gap_min=30, sla=Sla("none"), due_by=FINEDGE_ENDS,
             what="writes each FinEdge capture tier to the exports volume (gzipped NDJSON parts and the tier's own manifest) as soon as the tier has nothing left to capture; continues where it stopped"),
         # Part 13 (30 Nov 2026): the nightly shadow comparison for the FinEdge -> FinLit Data platform switch. Quiet unless the platform key is set
         # and a dataset is in shadow mode (Console > Data source); then once a night, 00:00-07:00 IST, ahead of the capture (it asks the platform
         # only, never FinEdge). Resumable: a night it does not finish in one run continues in the next.
-        Job("data-shadow", ("shadow-compare", "--max-minutes", "45"), cls="audit", priority=89, max_runtime_min=55, weight_mb=120, stall_min=25,
-            resumable=True, probe="data-shadow", min_gap_min=10, sla=Sla("none"),
+        # task #898 (20 Dec 2026, the 2 GB server): declared 120 MB, measured over its last 20 runs (the gate's whole window) at a peak of 86 MB, so
+        # p95 + 10% is about 95 MB, under the 105 MB the jobs container has had free with no job running. Declared at 95 it runs in the gap instead of
+        # waiting for a run-alone turn; the gate still takes the larger of this and the measured p95 + 10%, so a heavier run raises it by itself.
+        # for #899 (21 Dec 2026): four clean nights in a row are needed before FinEdge ends on 26 Dec; like the capture, it counts as overdue whenever
+        # due until then (Job.due_by), so it is not stopped for a run-alone job at night
+        Job("data-shadow", ("shadow-compare", "--max-minutes", "45"), cls="audit", priority=89, max_runtime_min=55, weight_mb=95, stall_min=25,
+            resumable=True, probe="data-shadow", min_gap_min=10, sla=Sla("none"), due_by=FINEDGE_ENDS,
             what="compares the FinLit Data platform with FinEdge's stored answers for the datasets in shadow mode (Console > Data source)"),
         # Part 13R (1 Dec 2026): the company report PDFs an administrator asked for (Console > Data source > Download PDFs): FinEdge's report, the
         # FinLit Data platform's and the comparison, one company at a time (about 25 FinEdge calls and 25 platform calls a basis). Quiet unless a
@@ -969,7 +1099,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "linked (world/media.py)"),
         # weight_mb 450 (was 250): about 308 MB measured on the server on 11 Dec 2026 plus the headline model (about 130 MB) loaded once a run;
         # three out-of-memory kills that day. The gate also learns from each run's peak (resources.effective_weight)
-        Job("world-cluster", ("refresh-world-cluster", "--max-minutes", "4"), priority=26, max_runtime_min=9, weight_mb=450, interval_min=10,
+        # weight_mb 330 (was 450), for #881 (21 Dec 2026): the gate's own measurement over its last 20 runs (memoryGate: 14 days, out-of-memory
+        # kills counted as lower bounds) is a p95 peak of 297 MB, the whole process with the headline model loaded, so p95 + 10% is 330. Declared at
+        # 450 it was heavier than the most the container had free with no job running (426 MB), so it ran alone every time it was due (every 10
+        # minutes, a 1-hour promise) and quotes, world-news and the rest waited behind it. A heavier run raises the weight again by itself.
+        Job("world-cluster", ("refresh-world-cluster", "--max-minutes", "4"), priority=26, max_runtime_min=9, weight_mb=330, interval_min=10,
             sla=Sla("hours", 1), catchup=False, owns=("world_stories",),
             what="Global Desk stories (Part 4): the wire's and the press's items of the last 72 hours grouped into one story per event "
                  "(near-duplicates, shared names, then a small headline-embedding model on the server), each story's outlets, first and last "
@@ -1056,6 +1190,23 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             sla=Sla("hours", 2), catchup=False, deploy_hold_exempt=True, honours_pause=False,
             what="Global Desk offloaded compute: sends each offloaded task (world betas of Indian companies) to GitHub Actions in the NIGHT window, "
                  "expires runs past their deadline and, when the runner did not deliver, computes the reduced version on the server (world/offload/dispatch.py)"),
+        # Task #814 (FinLit AI plan F6): our own writer. Light: no model here (the model runs on GitHub's free machines). In the NIGHT window it
+        # reads tonight's packs (the most-asked questions' FinLit data, as the Free plan sees it; no outside AI host), then, like offload-dispatch,
+        # sends own-writer to GitHub Actions, expires a run past its deadline and, when the runner did not deliver, stores the facts-only version.
+        # Task #862 (FinLit AI plan A3-auto): the deep reports written by the pipeline. Light: no model here. Weekly, Saturday night: sends the
+        # deep-writer task to the free machine (Kaggle's GPU or GitHub Actions), expires a run past its deadline; the results are checked on arrival.
+        Job("deep-auto", ("deep-auto", "--max-minutes", "3"), cls="light", priority=28, max_runtime_min=8, weight_mb=150, interval_min=7 * 24 * 60,
+            time_rule=SATURDAY_NIGHT, sla=Sla("hours", 8 * 24), catchup=False, max_attempts=3,
+            what="FinLit Learn deep reports written by the pipeline (task #862, A3-auto): each Saturday night sends the week's docs (the "
+                 "rewrites due before 90 days, the queue's next docs, a few shadow docs) to a free machine where our own open model writes the "
+                 "prose around figures code fills from each fact file; every report is checked again and audited here when it comes back, and "
+                 "published only while the switch deep_auto_publish is on (learn/autowrite, world/offload/deep_writer*.py)"),
+        Job("own-writer", ("own-writer", "--max-minutes", "15"), cls="light", priority=27, max_runtime_min=25, weight_mb=300, interval_min=30,
+            sla=Sla("hours", 30), catchup=False, max_attempts=3, stall_min=12,
+            what="FinLit AI's own writer (task #814, plan F6): reads the night's data packs for the most-asked questions and the head-to-head set "
+                 "(FinLit's own data as the Free plan sees it, no outside AI), sends them to GitHub Actions where a small open model writes short "
+                 "answers, and keeps each answer only when every figure traces and it passes the advice, judgement and direction checks; nothing "
+                 "is shown to members until the drill scores it at least equal to the outside model (ask/ownwriter.py, world/offload/writer.py)"),
         # Global Desk Part 14a (docs/WORLD.md D65-D68, task #590): factor statistics. Like offload-dispatch it only decides and asks, for one task,
         # factor-betas: on weekday nights it sends the task to GitHub Actions, expires a run past its deadline and, when the runner did not deliver,
         # computes the reduced version here (the 35 sectors and the 100 largest companies). Its promise is one snapshot after each trading day.

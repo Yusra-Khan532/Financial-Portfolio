@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-I-healthcare--pharmaceuticals-biotechnology",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "intas",
@@ -108,6 +108,38 @@
     "what": "An Ahmedabad maker of active ingredients, finished medicines and biotech products across more than 45 therapeutic areas.",
     "aliases": [
      "Cadila Pharmaceuticals Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "biological_e",
+    "name": "Biological E",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Hyderabad maker of vaccines and medicines, founded in 1953 and held entirely by its promoters and their associate firms.",
+    "aliases": [
+     "Biological E. Limited",
+     "Biological E Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "bharat_biotech",
+    "name": "Bharat Biotech International",
+    "cin": null,
+    "basic_industry": "Biotechnology",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Hyderabad vaccine maker promoted by Dr Krishna Ella, selling mostly to government immunisation programmes.",
+    "aliases": [
+     "Bharat Biotech International Limited",
+     "Bharat Biotech"
     ],
     "site": null
    }
@@ -307,6 +339,110 @@
     "link": "https://www.acuite.in/documents/ratings/revised/30036-RR-20251111.pdf",
     "page": 6,
     "quote": "Key Financials … FY 25 (Provisional) … PAT Rs. Cr. 19.70"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 4977.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 1,
+    "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+   },
+   {
+    "company": "biological_e",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 753.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 4,
+    "quote": "BEL (consolidated) … FY2025 … PAT … 753.3"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA, provisional)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 4976.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 4,
+    "quote": "BEL (consolidated) … FY2026 (Prov.) … Operating income … 4,976.0"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue_growth",
+    "label": "Revenue growth, year on year (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 91,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 1,
+    "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+   },
+   {
+    "company": "bharat_biotech",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA, provisional)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1584.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 1,
+    "quote": "The company reported revenue growth of 8.0% in FY2026, with operating income (OI) increasing to Rs. 1,584.3 crore from Rs. 1,466.5 crore in FY2025."
+   },
+   {
+    "company": "bharat_biotech",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA, provisional)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 148.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "BBIL (consolidated) … FY2026* … PAT … 148.3"
+   },
+   {
+    "company": "bharat_biotech",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 291.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "BBIL (consolidated) FY2025 … Operating income (OI) 1,466.5 … PAT 291.4"
+   },
+   {
+    "company": "bharat_biotech",
+    "measure": "revenue_growth",
+    "label": "Revenue growth, year on year (ICRA)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 8.0,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 1,
+    "quote": "The company reported revenue growth of 8.0% in FY2026"
    }
   ],
   "status": "ok",

@@ -42,7 +42,7 @@ async def test_the_deadline_stops_new_companies_and_keeps_what_was_checked():
 async def test_one_company_that_hangs_does_not_hold_the_rest_back():
     t0 = time.monotonic()
     out = await worker.audit_coverage(FakeClient(hang={"S1"}), ["S0", "S1", "S2", "S3"], per_company_s=0.2)
-    assert time.monotonic() - t0 < 5
+    assert time.monotonic() - t0 < 15                        # cut at 0.2 s, not after the 30 s hang (CI, 21 Dec 2026: the limit sits far between the time the cut-off takes and the hang, so a busy runner cannot fail it while a run that waits still does)
     assert out["checked"] == 3 and [s for s, _ in out["errors"]] == ["S1"] and "no answer" in out["errors"][0][1]
 
 

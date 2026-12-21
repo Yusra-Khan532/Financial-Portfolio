@@ -33,6 +33,8 @@ class Kpi:
     sources: Tuple[str, ...] = ()  # the measure keys it is kept under: company_kpis.measure (task #763) and kpi_rule_values.kpi
     required: bool = False         # every company of the industry must print it (a regulator's format), so a blank is FinLit's, never the company's
     applies: Tuple[str, ...] = ()  # the NSE basic industries it applies to (empty: every company of the industry); others show "not applicable"
+    comparable: bool = True        # False: each company prints it on its own base (NIM, PCR, credit cost), so it is read against the company's own
+                                   # past and never ranked or compared across companies (the coordinator, 21 Dec; with data-even's #1954 bases)
 
 
 @dataclass(frozen=True)
@@ -67,7 +69,7 @@ BANKS = Industry(
             "bank states), annualised.", "%", (DECK, CALL),
             "What the bank earns on its loans and investments above what it pays on deposits and borrowings; each bank states its own base, so a "
             "bank is first read against its own past.",
-            "NIM is not in " + BANK_FORMAT + "; banks print it in the investor presentation, each on its own base.", sources=("nim",)),
+            "NIM is not in " + BANK_FORMAT + "; banks print it in the investor presentation, each on its own base.", sources=("nim",), comparable=False),
         Kpi("gnpa", "Gross NPA", "Gross non-performing assets as a % of gross advances, at the end of the quarter.", "%", (RESULTS, DECK),
             "The share of the loan book on which interest or principal is overdue for more than 90 days, before provisions.",
             "Every listed bank must print it in its results filing (" + BANK_FORMAT + "); a blank here is FinLit's (the filing not kept or not "
@@ -80,11 +82,11 @@ BANKS = Industry(
             "technical write-offs, as the bank states).", "%", (DECK, CALL),
             "How much of the bad loans is already covered by provisions; banks differ on whether written-off loans are counted.",
             "PCR is not in " + BANK_FORMAT + "; banks print it in the investor presentation, stating whether it includes technical write-offs.",
-            sources=("pcr",)),
+            sources=("pcr",), comparable=False),
         Kpi("credit_cost", "Credit cost", "Provisions for loan losses in the period as a % of average advances, annualised.", "%", (DECK, CALL),
             "What bad loans cost the bank in the period, against the size of its loan book.",
             "Credit cost is not in " + BANK_FORMAT + "; banks that print it do so in the presentation or the call, each on its own base, and "
-            "FinLit does not work it out for a bank that does not.", sources=("credit_cost",)),
+            "FinLit does not work it out for a bank that does not.", sources=("credit_cost",), comparable=False),
         Kpi("car", "Capital adequacy ratio (CRAR)", "Total capital as a % of risk-weighted assets under Basel III, at the end of the quarter.", "%",
             (RESULTS, DECK), "The bank's capital cushion against its risk-weighted loans and investments; RBI sets the minimum.",
             "Every listed bank must print it in its results filing (" + BANK_FORMAT + "); a blank here is FinLit's, never the bank's.",
@@ -269,7 +271,8 @@ FINANCE = Industry(
             "lender.", "%", (RESULTS, DECK), "The lender's capital cushion; RBI sets the minimum for each kind of lender.", _R52,
             sources=("car",), applies=LENDERS),
         Kpi("pcr", "Provision coverage ratio", "Provisions on Stage 3 loans as a % of gross Stage 3 loans, at the end of the quarter.", "%",
-            (RESULTS, DECK), "How much of the bad loans is already covered by provisions.", _R52, sources=("pcr",), applies=LENDERS),
+            (RESULTS, DECK), "How much of the bad loans is already covered by provisions.", _R52, sources=("pcr",), applies=LENDERS,
+            comparable=False),
         Kpi("lcr", "Liquidity coverage ratio", "High-quality liquid assets as a % of the net cash outflow of the next 30 days of stress.", "%",
             (RESULTS, DECK), "Whether the lender holds enough cash and liquid securities for a month of stress; RBI sets the minimum.", _R52,
             sources=("lcr",), applies=LENDERS),
@@ -279,116 +282,11 @@ FINANCE = Industry(
     ),
 )
 
-# ---------------------------------------------------------------------------------------------------- the other ten (task #887, group 5)
-# No regulator's format holds these: each company prints its operating figures in its presentation, press release or call, on its own
-# definitions. The ids are the measure keys of ask/kpis.py (read by task #805's local rules first, the capped model only as the fallback).
-
-
-def _k(id_: str, name: str, definition: str, unit: str, read: str, extra: str = "", filed: Tuple[str, ...] = (DECK, CALL)) -> Kpi:
-    return Kpi(id_, name, definition, unit, filed, read, _OWN + (" " + extra if extra else ""), sources=(id_,))
-
-
-POWER = Industry(
-    key="power", name="Power", note="Power companies print capacity, generation and plant load factor in the presentation; each says which plants it counts.",
-    levels=(("industry", "Power"), ("basic_industry", "Power Generation"), ("basic_industry", "Integrated Power Utilities"),
-            ("basic_industry", "Power - Transmission"), ("basic_industry", "Power Distribution"), ("basic_industry", "Power Trading")),
-    kpis=(_k("capacity_mw", "Installed capacity", "Generation capacity installed at the end of the quarter, MW.", "mw", "How much power the plants can make.",
-             "A transmission, distribution or trading company owns little or no generation."),
-          _k("plf", "Plant load factor", "Power generated as a % of what the plants could make running all the time.", "%",
-             "How hard the plants ran; thermal and renewable plants are read apart.", "A company without thermal plants often prints none."),
-          _k("generation_mu", "Electricity generated", "Electricity generated in the quarter, million units (MU).", "mu", "The power actually produced.",
-             "A company without generation has none."),
-          _k("renewable_share", "Renewable share of capacity", "Solar, wind and hydro capacity as a % of total capacity.", "%",
-             "How much of the capacity is renewable.")),
-)
-TELECOM = Industry(
-    key="telecom", name="Telecom - Services", note="Telecom companies print customers and revenue per user in the quarterly fact sheet; tower companies print towers.",
-    levels=(("industry", "Telecom - Services"), ("basic_industry", "Telecom - Cellular & Fixed line services"), ("basic_industry", "Telecom - Infrastructure")),
-    kpis=(_k("subscribers", "Subscribers", "Customers at the end of the quarter.", "count", "The size of the customer base.", "A tower company has none."),
-          _k("arpu", "ARPU", "Average revenue per user per month, in rupees.", "rs", "What each customer pays a month on average.", "A tower company has none."),
-          _k("churn", "Monthly churn", "Customers leaving in a month, as a % of customers.", "%", "How many customers leave.", "Several operators do not print it."),
-          _k("towers", "Towers", "Towers (sites) at the end of the quarter.", "count", "The size of a tower company's network.", "Only tower companies print it.")),
-)
-STEEL = Industry(
-    key="steel", name="Ferrous Metals", note="Steel makers print production, sales and EBITDA per tonne in the quarterly presentation or production update.",
-    levels=(("industry", "Ferrous Metals"), ("basic_industry", "Iron & Steel")),
-    kpis=(_k("steel_sales", "Steel sales volume", "Steel sold in the quarter, million tonnes.", "mt", "How much steel the company sold."),
-          _k("steel_production", "Crude steel production", "Crude steel produced in the quarter, million tonnes.", "mt", "How much steel the plants made."),
-          _k("steel_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of steel sold.", "rs_t", "Profit on each tonne sold."),
-          _k("steel_capacity", "Steel capacity", "Installed crude steel capacity, million tonnes a year.", "mtpa", "How much steel the plants can make in a year.")),
-)
-NONFERROUS = Industry(
-    key="nonferrous", name="Non - Ferrous Metals", note="Aluminium, copper and zinc producers print production and sales volumes in the quarterly presentation.",
-    levels=(("industry", "Non - Ferrous Metals"), ("basic_industry", "Aluminium"), ("basic_industry", "Copper"), ("basic_industry", "Zinc")),
-    kpis=(_k("metal_production", "Metal production", "Metal produced in the quarter, thousand tonnes.", "kt", "How much metal the plants made."),
-          _k("metal_sales", "Metal sales volume", "Metal sold in the quarter, thousand tonnes.", "kt", "How much metal the company sold."),
-          _k("nf_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of metal sold.", "rs_t", "Profit on each tonne sold.",
-             "Few producers print it.")),
-)
-FMCG = Industry(
-    key="fmcg", name="Fast Moving Consumer Goods", note="Consumer goods companies print volume growth and margins in the presentation or the call, each on its own basis.",
-    levels=(("sector", "Fast Moving Consumer Goods"), ("industry", "Diversified FMCG"), ("industry", "Personal Products"), ("industry", "Food Products"),
-            ("industry", "Household Products"), ("industry", "Beverages")),
-    kpis=(_k("volume_growth", "Underlying volume growth", "Growth in the quantity sold over the same quarter a year ago, as the company prints it.", "%",
-             "Growth from selling more, not from prices.", "Many companies say it only in words."),
-          _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue.", "%", "What is left after the cost of materials."),
-          _k("ad_spend_pct", "Advertising and promotion, % of revenue", "Advertising and promotion spend as a % of revenue.", "%",
-             "How much the company spends on its brands.")),
-)
-CHEMICALS = Industry(
-    key="chemicals", name="Chemicals & Petrochemicals", note="Chemical makers print plant utilisation and export share in the presentation, when they print them.",
-    levels=(("industry", "Chemicals & Petrochemicals"), ("basic_industry", "Specialty Chemicals"), ("basic_industry", "Commodity Chemicals")),
-    kpis=(_k("capacity_utilisation", "Capacity utilisation", "Production as a % of the plants' capacity.", "%", "How full the plants ran."),
-          _k("export_share", "Export share of revenue", "Exports as a % of revenue.", "%", "How much of the business is sold abroad.")),
-)
-REALTY = Industry(
-    key="realty", name="Realty", note="Developers print bookings, collections and area sold in the quarterly presentation or business update.",
-    levels=(("industry", "Realty"), ("basic_industry", "Residential, Commercial Projects")),
-    kpis=(_k("presales", "Pre-sales (bookings)", "Value of homes and offices booked by customers in the quarter.", "cr", "New sales signed in the quarter.",
-             "A REIT or a services company has none."),
-          _k("collections", "Collections", "Money collected from customers in the quarter.", "cr", "Cash coming in from earlier and new sales."),
-          _k("area_sold", "Area sold", "Area booked by customers in the quarter, million square feet.", "msf", "The size of what was sold.")),
-)
-CAPGOODS = Industry(
-    key="capgoods", name="Capital Goods", note="Engineering and equipment makers print orders in hand and new orders in the presentation or the press release.",
-    levels=(("sector", "Capital Goods"), ("industry", "Electrical Equipment"), ("industry", "Industrial Manufacturing"),
-            ("industry", "Industrial Products"), ("industry", "Aerospace & Defense")),
-    kpis=(_k("order_book", "Order book", "Orders in hand at the end of the quarter.", "cr", "Work already won and still to be delivered.",
-             "A company selling from stock has none."),
-          _k("order_inflow", "Order inflow", "New orders received in the quarter.", "cr", "New work won in the quarter."),
-          _k("book_to_bill", "Book-to-bill", "Order book as a multiple of the last twelve months' revenue, as printed.", "x",
-             "How many years of revenue the orders in hand cover.")),
-)
-AIRLINES = Industry(
-    key="airlines", name="Airline", note="Airlines print passengers, load factor and fleet in the quarterly presentation.",
-    levels=(("basic_industry", "Airline"),),
-    kpis=(_k("passengers", "Passengers flown", "Passengers carried in the quarter.", "count", "How many people flew."),
-          _k("load_factor", "Load factor", "Seats filled as a % of seats flown.", "%", "How full the flights were."),
-          _k("fleet", "Fleet", "Aircraft in the fleet at the end of the quarter.", "count", "The size of the airline.")),
-)
-HOTELS = Industry(
-    key="hotels", name="Hotels & Resorts", note="Hotel companies print occupancy, room rates and RevPAR in the quarterly presentation, for the hotels they count.",
-    levels=(("basic_industry", "Hotels & Resorts"),),
-    kpis=(_k("occupancy", "Occupancy", "Rooms sold as a % of rooms available.", "%", "How full the hotels were."),
-          _k("arr", "Average room rate", "Average price of a room sold, in rupees.", "rs", "The price per room night."),
-          _k("revpar", "RevPAR", "Room revenue per available room, in rupees.", "rs", "Occupancy and price together."),
-          _k("rooms", "Rooms", "Rooms operated (owned, leased and managed) at the end of the quarter.", "count", "The size of the hotel portfolio.")),
-)
-RETAIL = Industry(
-    key="retail", name="Retailing", note="Retailers print stores, area and like-for-like growth in the quarterly presentation or business update.",
-    levels=(("industry", "Retailing"), ("basic_industry", "Speciality Retail"), ("basic_industry", "Diversified Retail")),
-    kpis=(_k("stores", "Stores", "Stores at the end of the quarter.", "count", "The size of the store network.", "An online retailer has none."),
-          _k("retail_area", "Retail area", "Retail area at the end of the quarter, million square feet.", "msf", "The size of the stores together.",
-             "An online retailer has none."),
-          _k("ssg", "Same-store sales growth", "Sales growth of stores open a year ago and now, over the same quarter a year ago.", "%",
-             "Growth from existing stores, not new ones.")),
-)
-
-INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE, POWER, TELECOM, STEEL, NONFERROUS, FMCG, CHEMICALS,
-                                    REALTY, CAPGOODS, AIRLINES, HOTELS, RETAIL)
+INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
-PLANNED: Tuple[str, ...] = ()        # every industry of UPGRADE-PLAN.md L1a is in the registry
+PLANNED = ("Power", "Telecommunication", "Metals & Mining", "Fast Moving Consumer Goods", "Chemicals", "Realty", "Capital Goods",
+           "Airlines", "Hotels", "Retail")
 
 
 def slug(name: str) -> str:
@@ -409,11 +307,11 @@ def find(name_or_slug: str) -> Optional[Tuple[Industry, str, str]]:
     return None
 
 
-def for_classification(industry: Optional[str], basic_industry: Optional[str], sector: Optional[str] = None) -> Optional[Industry]:
-    """The registry industry a company belongs to, from its NSE basic industry first, then its industry, then its sector. Pure."""
-    for level, value in (("basic_industry", basic_industry), ("industry", industry), ("sector", sector)):
-        for ind in INDUSTRIES:
-            if value and (level, value) in ind.levels:
+def for_classification(industry: Optional[str], basic_industry: Optional[str]) -> Optional[Industry]:
+    """The registry industry a company belongs to, from its NSE industry or basic industry. Pure."""
+    for ind in INDUSTRIES:
+        for level, nse in ind.levels:
+            if (level == "industry" and industry == nse) or (level == "basic_industry" and basic_industry == nse):
                 return ind
     return None
 
@@ -422,7 +320,8 @@ def public(ind: Industry) -> Dict[str, object]:
     """The registry entry as the API and the fact file give it."""
     return {"key": ind.key, "name": ind.name, "levels": [{"level": lv, "name": n, "slug": slug(n)} for lv, n in ind.levels], "note": ind.note,
             "kpis": [{"id": k.id, "name": k.name, "definition": k.definition, "unit": k.unit, "filedIn": list(k.filed), "howRead": k.read,
-                      "whenNotFiled": k.not_filed, "requiredByFormat": k.required, "appliesTo": list(k.applies)} for k in ind.kpis]}
+                      "whenNotFiled": k.not_filed, "requiredByFormat": k.required, "appliesTo": list(k.applies),
+                      "comparableAcrossCompanies": k.comparable} for k in ind.kpis]}
 
 
 def every() -> List[Dict[str, object]]:

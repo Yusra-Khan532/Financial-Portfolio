@@ -1,0 +1,1709 @@
+{
+ "doc_id": "A-I-media-entertainment-publication--printing-publication",
+ "industry": "Printing & Publication",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T16:21:24+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Printing & Publication",
+  "column": "industry",
+  "value": "Printing & Publication",
+  "industry": null,
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=industry&name=Printing%20%26%20Publication answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-I-media-entertainment-publication--printing-publication",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "orientblackswan",
+    "name": "Orient Blackswan Private Limited",
+    "cin": "U22110TG1948PTC003663",
+    "basic_industry": "Printing & Publication",
+    "ownership": [
+     "private"
+    ],
+    "parent": "ADCCII Private Limited (holding company, 85.48% of shares, per its Form MGT-7 for FY26)",
+    "what": "A private book publisher registered in Telangana whose Form MGT-7 filing for FY26 puts 100% of its turnover in publishing activities; its website offers school education and higher education books, and that filing names The Book Point (India) Private Limited as a 77.32% subsidiary.",
+    "aliases": [
+     "Orient Blackswan",
+     "Orient BlackSwan"
+    ],
+    "site": "orientblackswan.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "orientblackswan",
+    "measure": "turnover",
+    "label": "Turnover as defined in the Companies Act, 2013, standalone: ₹201.77 Cr (Form MGT-7 filing for FY26, page 9; read 21 Dec 2026 20:56 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2017677000,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2025-26.pdf",
+    "page": 9,
+    "quote": "i *Turnover 2017677000"
+   },
+   {
+    "company": "orientblackswan",
+    "measure": "net_worth",
+    "label": "Net worth as defined in the Companies Act, 2013, standalone: ₹321.57 Cr (Form MGT-7 filing for FY26, page 9; read 21 Dec 2026 20:56 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3215743000,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2025-26.pdf",
+    "page": 9,
+    "quote": "ii * Net worth of the Company 3215743000"
+   },
+   {
+    "company": "orientblackswan",
+    "measure": "turnover",
+    "label": "Turnover as defined in the Companies Act, 2013, standalone: ₹209.25 Cr (Form MGT-7 filing for FY25, page 9; read 21 Dec 2026 20:58 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2092515000,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2024-25.pdf",
+    "page": 9,
+    "quote": "i *Turnover 2092515000"
+   },
+   {
+    "company": "orientblackswan",
+    "measure": "net_worth",
+    "label": "Net worth as defined in the Companies Act, 2013, standalone: ₹279.73 Cr (Form MGT-7 filing for FY25, page 9; read 21 Dec 2026 20:58 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2797321000,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2024-25.pdf",
+    "page": 9,
+    "quote": "ii * Net worth of the Company 2797321000"
+   },
+   {
+    "company": "orientblackswan",
+    "measure": "publishing_share_of_turnover",
+    "label": "Share of turnover from publishing activities (business activity code 58), per cent (Form MGT-7 filing for FY26, page 3; read 21 Dec 2026 20:56 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 100,
+    "unit": "per cent",
+    "source_kind": "mca_master",
+    "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2025-26.pdf",
+    "page": 3,
+    "quote": "1 J 58 Publishing activities 100"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 11,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 4668,
+  "total_value_text": "4,668",
+  "top5_share_pct": 95.9,
+  "top10_share_pct": 99.7,
+  "median_pe": 7.7,
+  "median_pb": 1.3,
+  "median_roe": 22.8,
+  "median_roce": 27.4,
+  "median_operating_margin": 16.4,
+  "median_sales_cagr": 19.9,
+  "median_profit_cagr": 24.2,
+  "median_return_1y": -23.1,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 7.6,
+  "with_pe_ttm": 3,
+  "rose_1y": 0,
+  "fell_1y": 3,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    353.9,
+    420.1,
+    958.5,
+    506.6,
+    493.3
+   ],
+   "net_profit": [
+    -17.4,
+    8.1,
+    205.6,
+    160.6,
+    -19.3
+   ],
+   "revenue_text": [
+    "354",
+    "420",
+    "958",
+    "507",
+    "493"
+   ],
+   "net_profit_text": [
+    "−17",
+    "8",
+    "206",
+    "161",
+    "−19"
+   ],
+   "revenue_yoy_pct": 39.4,
+   "revenue_qoq_pct": -2.6,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": -112.0,
+   "op_margin_pct": [
+    2.3,
+    9.0,
+    34.0,
+    14.2,
+    0.9
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "MPSLTD",
+   "isin": "INE943D01017",
+   "name": "MPS Ltd",
+   "market_cap": 3404.06,
+   "pe": 18.4,
+   "pb": 4.84,
+   "roe": 26.3,
+   "roce": 33.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 12.7,
+   "profit_cagr": 24.22,
+   "operating_margin": 30.6,
+   "return_1y": -0.98,
+   "ret_3m": -25.38,
+   "ret_6m": 9.95,
+   "pct_from_high": 33.22,
+   "sector": "E-Learning",
+   "market_cap_text": "3,404",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": null,
+   "ttm_net_profit": 185.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.4,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 72.9
+  },
+  {
+   "symbol": "SCHAND",
+   "isin": "INE807K01035",
+   "name": "S Chand & Company Ltd",
+   "market_cap": 440.06,
+   "pe": 7.58,
+   "pb": 0.46,
+   "roe": 6.07,
+   "roce": 9.63,
+   "dividend_yield": 3.21,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 13.44,
+   "profit_cagr": null,
+   "operating_margin": 12.2,
+   "return_1y": -23.06,
+   "ret_3m": -6.81,
+   "ret_6m": -16.66,
+   "pct_from_high": 32.08,
+   "sector": "Printing & Publication",
+   "market_cap_text": "440",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": 58.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.59,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.4
+  },
+  {
+   "symbol": "REPRO",
+   "isin": "INE461B01014",
+   "name": "Repro India Ltd",
+   "market_cap": 412.35,
+   "pe": 3.7,
+   "pb": 0.88,
+   "roe": 23.89,
+   "roce": 34.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 29.04,
+   "profit_cagr": -5.15,
+   "operating_margin": 0.45,
+   "return_1y": -37.34,
+   "ret_3m": -5.61,
+   "ret_6m": -18.03,
+   "pct_from_high": 43.08,
+   "sector": "Printing & Publication",
+   "market_cap_text": "412",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": 113.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 3.64,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.8
+  },
+  {
+   "symbol": "544667",
+   "isin": "INE1F9M01018",
+   "name": "Dachepalli Publishers Ltd",
+   "market_cap": 134.05,
+   "pe": 7.72,
+   "pb": 1.68,
+   "roe": 21.7,
+   "roce": 21.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.44,
+   "sales_cagr": 26.39,
+   "profit_cagr": 218.6,
+   "operating_margin": 20.6,
+   "return_1y": null,
+   "ret_3m": -1.69,
+   "ret_6m": 16.63,
+   "pct_from_high": 14.75,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "134",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.9
+  },
+  {
+   "symbol": "544947",
+   "isin": "INE2MKZ01017",
+   "name": "Sk Offset Ltd",
+   "market_cap": 83.63,
+   "pe": 11.18,
+   "pb": 4.23,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 63.28,
+   "profit_cagr": 105.65,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 16.28,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "84",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "CHETANA",
+   "isin": "INE0U1T01012",
+   "name": "Chetana Education Ltd",
+   "market_cap": 71.3,
+   "pe": 4.79,
+   "pb": 0.87,
+   "roe": 18.23,
+   "roce": 25.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 64.48,
+   "profit_cagr": 15.84,
+   "operating_margin": 20.98,
+   "return_1y": -40.11,
+   "ret_3m": -21.72,
+   "ret_6m": -26.85,
+   "pct_from_high": 42.7,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "71",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "530787",
+   "isin": "INE055O01033",
+   "name": "Inland Printers Ltd",
+   "market_cap": 31.91,
+   "pe": null,
+   "pb": 24.3,
+   "roe": -27.93,
+   "roce": -21.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": -91.67,
+   "profit_cagr": 25.3,
+   "operating_margin": -1586.83,
+   "return_1y": 49.57,
+   "ret_3m": -6.12,
+   "ret_6m": 16.39,
+   "pct_from_high": 29.22,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "32",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "541503",
+   "isin": "INE250G01010",
+   "name": "Unick Fix-a- Form & Printers Ltd",
+   "market_cap": 25.06,
+   "pe": 33.35,
+   "pb": 0.68,
+   "roe": 2.04,
+   "roce": 7.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.51,
+   "sales_cagr": 1.01,
+   "profit_cagr": -18.2,
+   "operating_margin": 5.59,
+   "return_1y": -28.5,
+   "ret_3m": 6.23,
+   "ret_6m": -5.7,
+   "pct_from_high": 29.71,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "25",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "526841",
+   "isin": "INE794C01016",
+   "name": "Shakti Press Ltd",
+   "market_cap": 25.03,
+   "pe": 11.51,
+   "pb": 0.28,
+   "roe": 2.42,
+   "roce": 4.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 54.65,
+   "profit_cagr": -15.93,
+   "operating_margin": 2.6,
+   "return_1y": -59.92,
+   "ret_3m": -39.17,
+   "ret_6m": -67.16,
+   "pct_from_high": 72.92,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "25",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": 2.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.09,
+   "pe_stored_vs_ttm_pct": -4.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "INFOMEDIA",
+   "isin": "INE669A01022",
+   "name": "Infomedia Press Ltd",
+   "market_cap": 24.83,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 447.72,
+   "profit_cagr": -3.25,
+   "operating_margin": 86.15,
+   "return_1y": -21.53,
+   "ret_3m": -2.9,
+   "ret_6m": -13.13,
+   "pct_from_high": 30.96,
+   "sector": "Printing & Publication",
+   "market_cap_text": "25",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": -2.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "531413",
+   "isin": "INE516D01011",
+   "name": "Kiran Print-pack Ltd",
+   "market_cap": 15.57,
+   "pe": 135.35,
+   "pb": 5.14,
+   "roe": 3.81,
+   "roce": 4.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -1.54,
+   "profit_cagr": null,
+   "operating_margin": 8.07,
+   "return_1y": 32.47,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "16",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Printing & Publication",
+   "nse_industry": "Printing & Publication",
+   "basic_industry": "Printing & Publication",
+   "ttm_net_profit": 0.11,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 141.55,
+   "pe_stored_vs_ttm_pct": -4.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "MPSLTD",
+   "name": "MPS Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    194.4,
+    182.5,
+    205.2,
+    224.2,
+    224.3
+   ],
+   "operating_profit": [
+    60.5,
+    57.6,
+    67.5,
+    77.0,
+    77.0
+   ],
+   "net_profit": [
+    55.4,
+    35.5,
+    47.0,
+    50.4,
+    52.1
+   ],
+   "other_income": [
+    2.3,
+    2.1,
+    6.6,
+    2.9,
+    2.2
+   ],
+   "total_income": [
+    196.7,
+    184.6,
+    211.7,
+    227.2,
+    226.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.4,
+   "revenue_qoq_pct": 0.0,
+   "net_profit_yoy_pct": -6.0,
+   "op_margin_pct": [
+    31.1,
+    31.6,
+    32.9,
+    34.3,
+    34.3
+   ],
+   "revenue_text": [
+    "194",
+    "182",
+    "205",
+    "224",
+    "224"
+   ],
+   "net_profit_text": [
+    "55",
+    "36",
+    "47",
+    "50",
+    "52"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "7",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "197",
+    "185",
+    "212",
+    "227",
+    "227"
+   ],
+   "total_income_yoy_pct": 15.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    449,
+    501,
+    545,
+    727,
+    768
+   ],
+   "net_profit_yearly": [
+    87,
+    109,
+    119,
+    149,
+    173
+   ],
+   "operating_profit_yearly": [
+    126,
+    157,
+    170,
+    211,
+    236
+   ],
+   "op_margin_yearly_pct": [
+    28.1,
+    31.3,
+    31.2,
+    29.0,
+    30.7
+   ],
+   "revenue_cagr_4y_pct": 14.4,
+   "ttm_net_profit": 185.03,
+   "pe_ttm": 18.4
+  },
+  {
+   "symbol": "SCHAND",
+   "name": "S Chand & Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    49.4,
+    99.0,
+    547.8,
+    114.5,
+    47.8
+   ],
+   "operating_profit": [
+    -60.1,
+    -31.6,
+    245.8,
+    -9.7,
+    -77.8
+   ],
+   "net_profit": [
+    -52.7,
+    -27.8,
+    169.8,
+    -17.9,
+    -66.0
+   ],
+   "other_income": [
+    2.4,
+    7.4,
+    2.3,
+    3.9,
+    4.9
+   ],
+   "total_income": [
+    51.8,
+    106.3,
+    550.2,
+    118.5,
+    52.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.1,
+   "revenue_qoq_pct": -58.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -121.9,
+    -32.0,
+    44.9,
+    -8.4,
+    -162.7
+   ],
+   "revenue_text": [
+    "49",
+    "99",
+    "548",
+    "115",
+    "48"
+   ],
+   "net_profit_text": [
+    "−53",
+    "−28",
+    "170",
+    "−18",
+    "−66"
+   ],
+   "other_income_text": [
+    "2",
+    "7",
+    "2",
+    "4",
+    "5"
+   ],
+   "total_income_text": [
+    "52",
+    "106",
+    "550",
+    "118",
+    "53"
+   ],
+   "total_income_yoy_pct": 1.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    481,
+    610,
+    663,
+    720,
+    799
+   ],
+   "net_profit_yearly": [
+    11,
+    66,
+    57,
+    64,
+    76
+   ],
+   "operating_profit_yearly": [
+    61,
+    96,
+    110,
+    135,
+    145
+   ],
+   "op_margin_yearly_pct": [
+    12.8,
+    15.8,
+    16.6,
+    18.8,
+    18.1
+   ],
+   "revenue_cagr_4y_pct": 13.5,
+   "ttm_net_profit": 58.01,
+   "pe_ttm": 7.59
+  },
+  {
+   "symbol": "REPRO",
+   "name": "Repro India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    107.8,
+    130.3,
+    139.5,
+    139.9,
+    178.6
+   ],
+   "operating_profit": [
+    7.5,
+    10.4,
+    11.2,
+    3.8,
+    4.7
+   ],
+   "net_profit": [
+    -20.1,
+    0.8,
+    -11.3,
+    128.6,
+    -4.8
+   ],
+   "other_income": [
+    0.1,
+    1.1,
+    1.5,
+    1.5,
+    3.6
+   ],
+   "total_income": [
+    107.9,
+    131.4,
+    141.0,
+    141.4,
+    182.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 65.7,
+   "revenue_qoq_pct": 27.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    7.0,
+    8.0,
+    8.1,
+    2.7,
+    2.6
+   ],
+   "revenue_text": [
+    "108",
+    "130",
+    "139",
+    "140",
+    "179"
+   ],
+   "net_profit_text": [
+    "−20",
+    "1",
+    "−11",
+    "129",
+    "−5"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "2",
+    "1",
+    "4"
+   ],
+   "total_income_text": [
+    "108",
+    "131",
+    "141",
+    "141",
+    "182"
+   ],
+   "total_income_yoy_pct": 68.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    287,
+    422,
+    479,
+    466,
+    494
+   ],
+   "net_profit_yearly": [
+    -23,
+    9,
+    12,
+    -2,
+    -33
+   ],
+   "operating_profit_yearly": [
+    12,
+    43,
+    52,
+    32,
+    36
+   ],
+   "op_margin_yearly_pct": [
+    4.3,
+    10.2,
+    10.8,
+    6.8,
+    7.3
+   ],
+   "revenue_cagr_4y_pct": 14.5,
+   "ttm_net_profit": 113.29,
+   "pe_ttm": 3.64
+  },
+  {
+   "symbol": "544667",
+   "name": "Dachepalli Publishers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    14.8,
+    35.8,
+    45.2
+   ],
+   "operating_profit": [
+    3.3,
+    5.8,
+    9.2
+   ],
+   "net_profit": [
+    1.4,
+    5.2,
+    6.3
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    14.8,
+    35.9,
+    45.2
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    45,
+    51,
+    64,
+    91
+   ],
+   "net_profit_yearly": [
+    0,
+    3,
+    8,
+    15
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    24
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    25.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544947",
+   "name": "Sk Offset Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    23,
+    49,
+    67
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    2,
+    8
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CHETANA",
+   "name": "Chetana Education Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    40,
+    102,
+    109
+   ],
+   "net_profit_yearly": [
+    10,
+    14,
+    13
+   ],
+   "operating_profit_yearly": [
+    null,
+    21,
+    22
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    20.8,
+    20.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "530787",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "541503",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "526841",
+   "name": "Shakti Press Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.5,
+    8.1,
+    65.8,
+    27.7,
+    42.4
+   ],
+   "operating_profit": [
+    0.4,
+    1.3,
+    1.5,
+    0.9,
+    0.5
+   ],
+   "net_profit": [
+    0.2,
+    0.5,
+    0.9,
+    0.4,
+    0.2
+   ],
+   "other_income": [
+    0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    1.8,
+    8.2,
+    65.8,
+    27.7,
+    42.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2691.4,
+   "revenue_qoq_pct": 53.4,
+   "net_profit_yoy_pct": -5.0,
+   "op_margin_pct": [
+    28.3,
+    16.0,
+    2.3,
+    3.1,
+    1.2
+   ],
+   "revenue_text": [
+    "2",
+    "8",
+    "66",
+    "28",
+    "42"
+   ],
+   "net_profit_text": [
+    "0",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "8",
+    "66",
+    "28",
+    "42"
+   ],
+   "total_income_yoy_pct": 2310.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10,
+    8,
+    12,
+    13,
+    78
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    0,
+    2
+   ],
+   "operating_profit_yearly": [
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    20.4,
+    27.1,
+    19.6,
+    15.8,
+    4.8
+   ],
+   "revenue_cagr_4y_pct": 67.6,
+   "ttm_net_profit": 2.07,
+   "pe_ttm": 12.09
+  },
+  {
+   "symbol": "INFOMEDIA",
+   "name": "Infomedia Press Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    -0.2,
+    -0.9,
+    -0.8,
+    -0.9,
+    -0.8
+   ],
+   "other_income": [
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -98.3,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−1",
+    "−1",
+    "−1",
+    "−1"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -98.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    null,
+    0,
+    null,
+    1
+   ],
+   "net_profit_yearly": [
+    -3,
+    -3,
+    -4,
+    -4,
+    -3
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": -2.57,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531413",
+   "name": "Kiran Print-pack Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.2,
+    0.2,
+    0.2,
+    0.3,
+    0.2
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1
+   ],
+   "net_profit": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    0.2,
+    0.1,
+    0.2
+   ],
+   "total_income": [
+    0.3,
+    0.4,
+    0.4,
+    0.5,
+    0.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.1,
+   "revenue_qoq_pct": -42.9,
+   "net_profit_yoy_pct": -25.0,
+   "op_margin_pct": [
+    -61.1,
+    -57.1,
+    -58.3,
+    -34.3,
+    -60.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 9.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -48.7,
+    -60.0,
+    -98.9,
+    -50.0,
+    -56.3
+   ],
+   "revenue_cagr_4y_pct": 2.8,
+   "ttm_net_profit": 0.11,
+   "pe_ttm": 141.55
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "11 listed companies, worth ₹0.04 lakh Cr. Revenue rose 28% in Jul–Sep 2026 and profit −6.0%; the median stock trades at 7.5× earnings and is down 24% in a year.",
+     "text": "Companies 11 3 with full data, 99% of value Total market value ₹4,390 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −6.0% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 7.5× Companies with a profit Median 1-year move −23.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "MPS grew revenue +15.3% but profit changed −6.0%.",
+     "text": "Jul–Sep MPS revenue +15.3%, profit −6.0% (FinLit)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make, distribute and show films, run TV channels, own music libraries, publish newspapers and books, and run games.",
+     "text": "Cinemas earn on tickets and food; broadcasters on subscriptions and advertising i ; music companies on rights i streamed and licensed; newspapers on ads and copies. Who does what Company What it does MPS Publishing services S Chand & Company School books"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Publishing services and books MPS , S Chand & Company , Repro India ₹0.04 lakh Cr +28.2% Loss ₹19 Cr −6.0% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Printing & Publication 9 3 ₹4,390 Cr +28.2% −6.0% 7.5× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Consumer inflation was 6.09% in October; print and TV ad spending keeps moving online.",
+     "text": "Measure Latest Period What it tells you CPI 6.09% Oct 2026 Budgets DB Corp revenue −5.5% Jul–Sep 2026 Print ads Sources: MoSPI; FinLit."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Cinemas earn on tickets and food; broadcasters on subscriptions and ads; music firms on rights.",
+     "text": "Tickets and food. Price and footfall. Ad revenue i . Under pressure on TV and print. Subscriptions. TV and streaming. Music and film rights i . Long-lived income."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a company here",
+     "lead": "Read footfalls and ticket prices for cinemas, ad and subscription income for broadcasters, and rights income for music firms.",
+     "text": "Check What it tells you Footfalls and ticket price Cinemas Ad revenue Broadcasters, newspapers Subscriptions TV and streaming Rights income Music Median P/E here is 7.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 3 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 33.2% below its high and moved −7.5% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 3 11 Dec 2026 Within 10% of 52-week high 0 of 3 11 Dec 2026 Median from 52-week high −33.2% Latest price Median 3-month move −7.5% Weekly closes Value-weighted 3 months −18.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can publishing services keep growing? MPS grew revenue +15.3%.",
+     "text": "Supporting Pressuring Local advertisers Ads moving online Low valuations Newsprint costs What would answer it: ad revenue in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue rose 28.2% and net profit fell 6.0%. Profit grew at 0 of 3; the median company's sales grew 15.3%.",
+     "text": "Companies reported 3 of 3 Jul–Sep 2026 Revenue +28.2% ₹451 Cr combined Net profit −6.0% ₹52 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY MPS ₹224 Cr +15.3% – 34.3% ₹52 Cr −6.0% S Chand & Company ₹48 Cr −3.1% – -162.7% ₹−66 Cr Loss Repro India ₹179 Cr +65.7% – 2.6% ₹−5 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies worth ₹100 Cr or more, 99% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "MPS is the largest at ₹3,529 Cr, 80% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year MPS Publishing services 3,529 19.6× 26.3% +15.3% +4.7% S Chand & Company School books 433 7.5× 6.1% −3.1% −23.7% Repro India None 429 3.7× 23.9% +65.7% −38.0% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies worth ₹100 Cr or more, 99% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 2.5% (−0.07 pts in a year) and domestic institutions 1.8% (+1.11 pts); promoters hold 64.2%.",
+     "text": "Foreign institutions 2.5% −0.07 pts in a year Domestic institutions 1.8% +1.11 pts in a year Promoters 64.2% +0.07 pts in a year Over the year, cut most at S Chand & Company (−0.55 pts); domestic institutions added most at MPS (+1.64 pts). Company Promoter Change Foreign Change Domestic Change MPS 68.34% 0.00 pts 1.49% +0.02 pts 2.11% +1.64 pts S Chand & Company 46.99% −0.03 pts 4.07% −0.55 pts 1.26% −2.30 pts Repro India 47.52% +0.74 pts 8.74% −0.34 pts 0.29% +0.20 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Broadcast pricing, film certification and gaming rules shape this sector.",
+     "text": "Rule What it does Source TV tariff order Sets channel pricing. TRAI Film certification CBFC approves releases. Ministry of Information and Broadcasting Online gaming law (2025) Bans real-money games. MeitY"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "TV ad revenue, film slates and streaming would show first.",
+     "text": "Risk The number that would show it early Ad spending TV and print Film slate Cinemas Streaming Viewership Rules Gaming, broadcast"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 11 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Why is print shrinking? Advertisers are moving to digital media. Which companies are here? Publishing services and school-book companies."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "TRAI Ministry of Information and Broadcasting PVR INOX results, 28 Oct 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +28.2%, profit −6.0%. Source: FinLit. Print. DB Corp revenue −5.5%. Source: FinLit. Valuation. Median P/E 7.5×; median one-year return −23.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +28.2%, net profit −6.0% on a year earlier, across 3 companies.",
+     "text": "Revenue ₹451 Cr +28.2% YoY Net profit ₹52 Cr −6.0% YoY Profit grew at 0 of 3 Year on year In a loss 2 of 3 Jul–Sep 2026 FinLit quarterly results data. Figures cover 3 companies worth ₹100 Cr or more, 99% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 6.1% to 26.3%, median 23.9%; median P/E 7.5×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year MPS 3,529 19.6× 5.16× 12.2× 26.3% 33.2% 0.00 30.7% 12.7% +4.7% S Chand & Company 433 7.5× 0.46× 2.9× 6.1% 9.6% 0.07 18.1% 13.4% −23.7% Repro India 429 3.7× 0.88× 2.8× 23.9% 34.5% 0.02 7.3% 29.0% −38.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 3 companies worth ₹100 Cr or more, 99% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹2,061 Cr of annual revenue. S Chand & Company sells the most (39%).",
+     "text": "PVR INOX leads cinemas; Sun TV, Zee and Network18 lead listed broadcasting; Saregama and Tips lead music; Nazara leads listed gaming; DB Corp and Jagran lead newspapers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr S Chand & Company 799 38.8% 76 9.5% 9.6% 13.4% MPS 768 37.3% 173 22.5% 33.2% 12.7% Repro India 494 24.0% −33 -6.7% 34.5% 29.0% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies worth ₹100 Cr or more, 99% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 3 companies with a figure hold more cash than debt; median debt is 0.02× equity. Most stretched: Repro India, with net debt 4.1× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE MPS 0.00× Net cash 33.2% 26.3% S Chand & Company 0.07× Net cash 9.6% 6.1% Repro India 0.02× 4.1× 34.5% 23.9% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 3 companies worth ₹100 Cr or more, 99% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Print ad revenue is shrinking as spending moves online.",
+     "text": "Driver What it means for companies here The evidence so far Ads Revenue Shift online Newsprint Costs Prices Digital New revenue Websites, apps"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "MPS's profit changed −6.0% (FinLit).",
+     "text": "Company What management said When MPS Revenue +15.3%, profit −6.0% (FinLit). Jul–Sep 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 7.5×, median P/B 0.88×, median EV/EBITDA 2.9×. Lowest P/B: S Chand & Company (0.46×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield MPS 19.6× 5.16× 12.2× 0.00% S Chand & Company 7.5× 0.46× 2.9× 3.26% Repro India 3.7× 0.88× 2.8× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 2.5% (−0.07 pts in a year) and domestic institutions 1.8% (+1.11 pts); promoters hold 64.2%.",
+     "text": "Over the year, cut most at S Chand & Company (−0.55 pts); domestic institutions added most at MPS (+1.64 pts). Company Promoter Change Foreign Change Domestic Change MPS 68.34% 0.00 pts 1.49% +0.02 pts 2.11% +1.64 pts S Chand & Company 46.99% −0.03 pts 4.07% −0.55 pts 1.26% −2.30 pts Repro India 47.52% +0.74 pts 8.74% −0.34 pts 0.29% +0.20 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; MPS holds 80% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year MPS 3,529 80.4% ₹768 Cr S Chand & Company 433 9.9% ₹799 Cr Repro India 429 9.8% ₹494 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies worth ₹100 Cr or more, 99% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.5%; over a year −23.7%, against −2.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high MPS −5.2% −21.3% +4.7% −30.8% S Chand & Company −2.4% −7.5% −23.7% −33.2% Repro India −3.0% −5.0% −38.0% −40.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "MPS ₹3,529 Cr Publishing services Jul–Sep 2026: revenue ₹224 Cr ( +15.3% ), operating profit ₹77 Cr (–), net profit ₹52 Cr ( −6.0% ). P/E 19.6×, ROE 26.3%, debt/equity 0.00, 1 year +4.7% . Open the company report S Chand & Company ₹433 Cr School books Jul–Sep 2026: revenue ₹48 Cr ( −3.1% ), operating profit ₹−78 Cr (–), net profit ₹−66 Cr. P/E 7.5×, ROE 6.1%, debt/equity 0.07, 1 year −23.7% . Open the company report Repro India ₹429 Cr . Jul–Sep 2026: revenue ₹179 Cr ( +65.7% ), operating profit ₹5 Cr (–), net profit ₹−5 Cr. P/E 3.7×, ROE 23.9%, debt/equity 0.02, 1 year −38.0% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "TV ad revenue, film slates and streaming would show first.",
+     "text": "Risk Most exposed Why Ad spending Companies here TV and print Film slate Companies here Cinemas Streaming Companies here Viewership Rules Companies here Gaming, broadcast"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Print is in slow decline; digital is the hope.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Newspapers Local ads Digital shift Ad revenue Publishing services Global publishers AI Contracts Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Why is print shrinking? Advertisers are moving to digital media. Which companies are here? Publishing services and school-book companies."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Average ticket price Box-office revenue divided by admissions; PVR INOX's rose 14% to ₹298 in Jul–Sep 2026. Ad revenue Money from advertisers; TV and print ad revenue is under pressure as spending moves online. Music and film rights Libraries of songs and films that earn royalties from streaming, broadcast and licensing for years."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies worth ₹100 Cr or more, 99% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources TRAI Ministry of Information and Broadcasting PVR INOX results, 28 Oct 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

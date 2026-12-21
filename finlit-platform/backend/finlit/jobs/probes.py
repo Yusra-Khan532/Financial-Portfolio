@@ -103,6 +103,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..learn import loader as learn_loader   # task #640 rework: the sector board holds a session the Learn docs are not stamped with yet
         return await learn_loader.has_work(store)
 
+    async def learn_facts() -> Optional[bool]:
+        from ..learn import nightfacts   # A14: a deep report's facts not worked out since the docs' last nightly write
+        return await nightfacts.has_work(store)
+
     async def finedge_capture() -> Optional[bool]:
         from .. import finedge_capture as fc   # a FinEdge request is waiting, or the weekly plan refresh or 1% re-check is due
         return await fc.has_work(store)
@@ -118,6 +122,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
     async def ai_h2h_check() -> Optional[bool]:
         from ..ask import irisjob   # task #566: the head-to-head set is due (changed, 7 days old, or never asked by the job) and no other check is asking
         return await irisjob.has_work(store)
+
+    async def company_docs() -> Optional[bool]:
+        from .. import company_docs as cd   # task #807: a listed company has no document yet, or one older than 20 hours
+        return await cd.has_work(store)
 
     async def connection_map() -> Optional[bool]:
         from .. import connections   # task #811: no connection built in the last 20 hours (and there are filing passages)
@@ -156,6 +164,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..ask import ownvec     # task #759: the model is in the image and a Learn section or a passage waits for our vector
         return await ownvec.has_work(store)
 
+    async def promise_tracker() -> Optional[bool]:
+        from ..ask import promises   # task #839: the promise tracker did not run in the last 20 hours
+        return await promises.has_work(store)
+
     async def ask_cards() -> Optional[bool]:
         from ..ask import cards      # task #767: the most-asked questions' answer cards were not built in the last 20 hours
         return await cards.has_work(store)
@@ -163,6 +175,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
     async def filing_day() -> Optional[bool]:
         from .. import filingday     # task #768: new filings in the feed, a filing to read, or a kept filing waiting for its What changed line
         return await filingday.has_work(store)
+
+    async def world_lines() -> Optional[bool]:
+        from .. import world_lines as wl     # task #828: a story the gate kept since the last world line, or lines to hold after the desk closed
+        return await wl.has_work(store)
 
     async def filing_feed() -> Optional[bool]:
         from .. import filingfeed   # task #773: today's announcement count is more than an hour old
@@ -190,4 +206,8 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..kpireg import service as kpireg   # task #887: a kept bank results filing not read by this reader version
         return await kpireg.has_work(store)
 
-    return {"breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "doc-articles": doc_articles, "doc-articles-local": doc_articles_local, "filing-lines": filing_lines, "filing-feed": filing_feed, "filing-day": filing_day, "doc-kpis": doc_kpis, "kpi-registry": kpi_registry, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "ai-h2h-check": ai_h2h_check, "doc-index": doc_index, "own-embed": own_embed, "ask-cards": ask_cards, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes, "ai-never-dead-end": ai_never_dead_end, "connection-map": connection_map}
+    async def reported_eps() -> Optional[bool]:
+        from ..repeps import service as repeps   # task #896: a kept results filing or annual report not read by this reader version
+        return await repeps.has_work(store)
+
+    return {"breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "learn-facts": learn_facts, "doc-articles": doc_articles, "doc-articles-local": doc_articles_local, "filing-lines": filing_lines, "filing-feed": filing_feed, "world-lines": world_lines, "filing-day": filing_day, "doc-kpis": doc_kpis, "kpi-registry": kpi_registry, "reported-eps": reported_eps, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "ai-h2h-check": ai_h2h_check, "doc-index": doc_index, "own-embed": own_embed, "ask-cards": ask_cards, "promise-tracker": promise_tracker, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes, "ai-never-dead-end": ai_never_dead_end, "connection-map": connection_map, "company-docs": company_docs}

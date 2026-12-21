@@ -4,10 +4,12 @@ didn't answer"): no question asked of FinLit AI ends in an error, a blank or "co
 The fallback ladder (docs/ASK-AI.md "Never a dead end"). Each rung is tried only when the one above gave nothing the member can use:
 
   1. engine     the engine the Console's switch chose (ask/engine.py)
-  2. standin    the next engine of the fallback order: after a provider error, a refusal with no text, an empty answer, or a failure after the
+  2. standin    the next engine of the fallback order: after a provider error, a refusal with no text, an empty answer, a reply that is only a
+                working note, a plan or a timeout message (task #866, ask/notes.py), or a failure after the
                 first words (the half answer is cleared and the stand-in writes it whole; never a half answer with an error under it). With no
                 stand-in, a passing fault (busy, connection, timeout, 5xx) is retried once on the same engine after a short pause ("retry").
-  3. data       an answer without a model, from FinLit's own data: the B3 answer cards when they are in (`card_hook`), else the figures this
+  3. data       an answer without a model, from FinLit's own data: the B3 answer cards when they are in (`card_hook`), else our own writer's
+                kept answer to this very question once its 14-day gate is open (rung "own", task #814 part 2), else the figures this
                 answer already read (the company cards, the Learn pieces), each with its source and date, else a few quick reads made now
                 (the companies the question names, FinLit Learn's pieces on its words); never an outside API
   4. have       "what FinLit has on this": says what is missing and why, and the FinLit pages that hold the nearest figures
@@ -32,7 +34,7 @@ log = logging.getLogger("finlit.ask.ladder")
 
 FAILED_KEY = "ask:failed:{day}"
 KEEP_DAYS = 120
-RUNGS = ("standin", "retry", "data", "have", "none")
+RUNGS = ("standin", "retry", "own", "data", "have", "none")   # "own": task #814 part 2, our own writer's kept answer (after its 14-day gate)
 # Why an answer did not come from the first engine as asked. Each is a field of ask:failed:<day> ("reason:<code>").
 REASONS = {
     "busy": "the provider was busy (rate limit)",
@@ -45,6 +47,7 @@ REASONS = {
     "slow": "time ran out before any word",
     "ran_out": "time ran out; FinLit AI said what it had read",
     "empty": "the model wrote nothing",
+    "working_note": "the reply was only a working note, a plan or a timeout message",
     "unfit": "the summary was not a short stance twice",
     "after_words": "the engine failed after its first words",
     "no_key": "no engine has an API key",
@@ -112,6 +115,23 @@ async def count(redis: Any, reason: str, rung: str, tz: Any = None, checking: bo
             p.hincrby(k, "total", 1)
             p.hincrby(k, f"reason:{reason if reason in REASONS else 'failed'}", 1)
             p.hincrby(k, f"rung:{rung if rung in RUNGS else 'none'}", 1)
+            p.expire(k, KEEP_DAYS * 86400)
+            await p.execute()
+    except Exception:   # nosec B110 - a counter must never break an answer
+        pass
+
+
+async def count_cut(redis: Any, n: int, tz: Any = None, checking: bool = False) -> None:
+    """Task #866: `n` planning or working-note sentences cut from an answer that was otherwise whole, in today's ask:failed:<day> as
+    "notes_cut" (not a failure: the total is not raised). Never breaks an answer."""
+    if checking or redis is None or n <= 0:
+        return
+    try:
+        from .service import IST
+        k = FAILED_KEY.format(day=_today(tz or IST))
+        async with redis.pipeline(transaction=False) as p:
+            p.hincrby(k, "notes_cut", int(n))
+            p.hincrby(k, "notes_cut_answers", 1)
             p.expire(k, KEEP_DAYS * 86400)
             await p.execute()
     except Exception:   # nosec B110 - a counter must never break an answer
@@ -280,6 +300,39 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
     return lines, used
 
 
+# The launch smoke set (25 Dec 2026, ask/smoke.py): with no model, the data rung showed the nearest facts even when none of them is about the
+# measure asked (promoter pledging, a portfolio's beta, valuations against their history), so the reply read as an answer on another subject.
+# The measures members ask for by name; when the question names one and no line shown carries it, the reply says so first, plainly.
+SUBJECTS: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)) for label, p in (
+    ("promoter pledging", r"\bpledg\w*"),
+    ("beta", r"\bbetas?\b"),
+    ("correlation", r"\bcorrelat\w*"),
+    ("valuations against their own history", r"\bvaluations?\b[^.?]*\bhistor\w*|\bhistor\w*\b[^.?]*\bvaluations?\b"),
+    ("guidance against results", r"\bguidance\b"),
+    ("expected credit loss stages", r"\bstage [123]\b|\becl\b|\bexpected credit loss\w*"),
+    ("EPS growth", r"\beps\b|\bearnings per share\b"),
+    ("net interest margin", r"\bnims?\b|\bnet interest margins?\b"),
+    ("CASA ratio", r"\bcasa\b"),
+    ("market share", r"\bmarket shares?\b"),
+    ("value of new business margin", r"\bvnb\b|\bvalue of new business\b"),
+    ("solvency ratio", r"\bsolvency\b"),
+    ("realisation per tonne", r"\breali[sz]ations?\b|\bper tonne\b"),
+    ("electric vehicle share", r"\belectric vehicles?\b|\bev share\b|\bev penetration\b"),
+))
+UNHELD = "FinLit's data read for this holds nothing on {what}; the nearest facts it has follow."
+
+
+def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
+    """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
+    Pure: tested."""
+    body = "\n".join(lines)
+    missing = [label for label, rx in SUBJECTS if rx.search(question or "") and not rx.search(body)]
+    if not missing:
+        return None
+    what = missing[0] if len(missing) == 1 else ", ".join(missing[:-1]) + " or " + missing[-1]
+    return UNHELD.format(what=what)
+
+
 def describe_only(lines: List[str]) -> List[str]:
     """Every line passes the same advice check as a written answer (service.reads_like_advice); a line that does not is left out."""
     from .service import reads_like_advice
@@ -334,6 +387,26 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
     return out
 
 
+def engine_of(rung: str) -> str:
+    """The engine named on a no-model answer: our own writer's kept answer, or FinLit's data. Pure: tested."""
+    return "finlit-own" if rung == "own" else "finlit-data"
+
+
+async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str, Any]]:
+    """Task #814 part 2 (NO-API.md F6): our own writer's kept answer to exactly this question (ask/ownwriter.answer_for), only once its gate is
+    open (14 straight days scored at least equal to outside mode). Written from FinLit's data as the Free plan sees it, so the same for every
+    member; checked for advice again before it is served. None otherwise; never raises, never waits past the rung's time."""
+    try:
+        store = getattr(getattr(getattr(gw, "app", None), "state", None), "store", None)
+        if store is None:
+            return None
+        from . import ownwriter
+        return await asyncio.wait_for(ownwriter.answer_for(store.pool, question), timeout=max(0.5, min(3.0, until - time.monotonic())))
+    except Exception:
+        log.warning("ask ladder: our own writer's answer could not be read", exc_info=True)
+        return None
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -350,6 +423,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if isinstance(got, dict) and str(got.get("text") or "").strip():
                 return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []), "tools": list(got.get("tools") or []),
                         "pages": list(got.get("pages") or [])}
+        own = await _own_answer(gw, question, until)    # task #814 part 2 (F6): our own writer's kept answer to this very question
+        if own is not None:
+            return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:
@@ -362,7 +438,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             links = P.page_links(used) if used else []
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
-            return {"rung": "data", "text": "\n".join([intro, ""] + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
+            gap = unheld(question, lines)
+            head = [intro, "", gap, ""] if gap else [intro, ""]
+            return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     text, links = have_text(question, who)

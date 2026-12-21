@@ -129,18 +129,23 @@ services:
       POSTGRES_USER: finlit
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.aws}   # used only when the data volume is created; see README before changing it later
       POSTGRES_DB: finlit
+    # Memory settings (21 Dec 2026, memory headroom): each is read from the env file, and the default is the value the server ran with before,
+    # so a merge changes nothing (the resolved config, and so compose's config hash, stays the same: test_memory_headroom.py). deploy.sh runs
+    # `up -d db redis ...` on EVERY deploy, so a changed value here would restart the database at the next auto-deploy, whenever that falls.
+    # To change one: add e.g. PG_SHARED_BUFFERS=128MB to /opt/finlit/.env.aws in the quiet gap (21:30 to 23:00 IST, no long job running), then
+    # recreate db alone (deploy/aws/README.md, "Memory settings"). Undo: delete the line and recreate db again.
     command:
       - postgres
       - -c
-      - shared_buffers=256MB
+      - shared_buffers=${PG_SHARED_BUFFERS:-256MB}
       - -c
-      - effective_cache_size=768MB
+      - effective_cache_size=${PG_EFFECTIVE_CACHE_SIZE:-768MB}
       - -c
-      - work_mem=8MB
+      - work_mem=${PG_WORK_MEM:-8MB}
       - -c
-      - maintenance_work_mem=64MB
+      - maintenance_work_mem=${PG_MAINTENANCE_WORK_MEM:-64MB}
       - -c
-      - max_connections=60
+      - max_connections=${PG_MAX_CONNECTIONS:-60}
       - -c
       - random_page_cost=1.1            # SSD (gp3)
       - -c
@@ -170,7 +175,7 @@ services:
   redis:
     image: redis:7.4-alpine
     # Cache only, rebuilt from Postgres when empty: no snapshots, no append file. The password comes from the environment, not the command line.
-    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --save '' --appendonly no --maxmemory 256mb --maxmemory-policy allkeys-lru"]
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --save '' --appendonly no --maxmemory ${REDIS_MAXMEMORY:-256mb} --maxmemory-policy allkeys-lru"]
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env.aws}
       REDISCLI_AUTH: ${REDIS_PASSWORD}
@@ -178,6 +183,10 @@ services:
     oom_score_adj: -300
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    # 20 Dec 2026: 83 zombie processes, all children of redis-server (PID 1 here, exec'd by the command above). The health check below runs a
+    # shell every 5 s; under swap pressure it hits its 5 s timeout, Docker kills the shell, and its redis-cli/grep children are handed to PID 1,
+    # which never reaps processes it did not start. A tiny init as PID 1 (as app, jobs and app-b have) reaps them.
+    init: true
     logging: *logging
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]

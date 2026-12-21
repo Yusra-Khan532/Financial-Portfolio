@@ -276,3 +276,62 @@ def test_the_skeleton_script_writes_the_writers_brief_and_the_facts_only_report(
     assert "Never type a digit" in b["rules"]
     doc = json.loads((tmp_path / f"{doc_id}.facts-only.json").read_text(encoding="utf-8"))
     assert doc["writer"] == {"by": "a3-auto", "held": sorted(s["id"] for s in b["slots"])}
+
+
+def test_a_long_paragraph_is_split_at_its_sentence_breaks_and_a_handles_dots_never_split_it():
+    from finlit.learn.autowrite.handles import split_long
+    long = " ".join(f"Sentence {{{{g.pe}}}} number {i} with several more words in it to make it long." for i in range(12))
+    parts = split_long(long, 40)
+    assert len(parts) > 1 and all(len(p.split()) <= 40 for p in parts)
+    assert " ".join(parts) == long                                     # nothing lost, nothing changed
+    assert all(p.count("{{") == p.count("}}") for p in parts)          # a handle is never cut
+    assert split_long("Short one. Another.", 40) == ["Short one. Another."]
+    one = "word " * 90 + "end."
+    assert split_long(one, 40) == [one]                                 # a single longer sentence stays whole
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_every_linked_source_in_the_method_carries_the_day_its_page_was_read(doc_id):
+    """Task #872's audit check (#1945): a linked method source with no date fails the report. The pipeline's sources are read by the fact
+    builder on the fact file's day, so each says "page read <that day>"."""
+    f, reg, _rep, doc, _held = _build(doc_id)
+    meth = next(s["body_html"] for s in doc["sections"] if s["key"] == "meth")
+    items = [li for li in re.findall(r"<li>([\s\S]*?)</li>", meth) if 'href="http' in li]
+    assert items and all(f"(page read {reg.day})" in li for li in items)
+    assert reg.day == figures.day(f["as_of"])
+
+
+NEW_871 = ("highlights", "kpi_table", "named_midsize", "product_split", "entry_barriers", "esg_metrics", "reg_transition", "rate_linked")
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_the_pipeline_writes_to_standard_2_and_accounts_for_every_new_aspect(doc_id):
+    # task #871 (standard 2, UPGRADE-PLAN L2): the eight aspects of the 20 Dec member run; each covered by a code block or owed with its reason
+    f, reg, rep, doc, held = _build(doc_id)
+    assert doc["standard"] == 2
+    errs, cov = aspects.of_doc(doc)
+    assert cov["standard"] == 2 and cov["owes_standard_2"] == []
+    assert not [e for e in errs if any(a in e for a in NEW_871) or e.startswith("meth")]     # covered with evidence, or owed and said why
+    want = aspects.applicable("industry", (f.get("group") or {}).get("industry") or f.get("industry"), 2)
+    for aid in (a for a in NEW_871 if a in want):
+        a = doc["aspects"][aid]
+        assert a["status"] in ("covered", "no_data")
+        if a["status"] == "no_data":
+            assert len(a["reason"]) >= 20 and a["reason"] in aspects._text(next(s["body_html"] for s in doc["sections"] if s["key"] == "meth"))
+    assert doc["aspects"]["highlights"] == {"status": "covered", "section": "key", "evidence": "listed companies worth"}
+
+
+def test_the_kpi_table_is_covered_only_when_a_company_filed_and_the_next_companies_are_named_when_there_are_more():
+    f, reg, rep, doc, held = _build("A-I-financial-services--banks")
+    k = f.get("kpis") or {}
+    assert doc["aspects"]["kpi_table"]["status"] == ("covered" if (k.get("coverage") or {}).get("filled") else "no_data")
+    if doc["aspects"]["kpi_table"]["status"] == "covered":
+        assert doc["aspects"]["kpi_table"]["evidence"] == doc["aspects"]["kpis"]["evidence"]
+    f.pop("kpis", None)                                     # no registry table: owed, with the reason
+    reg2 = handles.Registry(f)
+    rep2 = sections.skeleton(f, reg2, doc_id="A-I-financial-services--banks")
+    assert rep2.aspects["kpi_table"]["status"] == "no_data" and "operating figures" in rep2.aspects["kpi_table"]["reason"]
+    many = [d for d in PILOT if len(sections.leaders(_facts(d))) > sections.SNAPSHOTS]
+    for d in many:
+        a = _build(d)[3]["aspects"]["named_midsize"]
+        assert a["status"] == "covered" and a["section"] == "cos" and a["evidence"].startswith("The next largest companies")
