@@ -1249,6 +1249,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn piece (task #760) and every filing passage embedded on our own server by the image's bge-small model")
     p_ov.add_argument("--max-minutes", type=float, default=40.0, help="stop after this many minutes; the next run continues")
     p_ov.add_argument("--limit", type=int, default=4000, help="texts embedded in this run")
+    p_pr = sub.add_parser("build-promises", help="FinLit AI's promise tracker (task #839; finlit/ask/promises.py): call guidance against what was reported next")
+    p_pr.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes")
     p_ac = sub.add_parser("build-ask-cards", help="FinLit AI's answer cards (task #767; finlit/ask/cards.py): the most-asked questions' cards from the Glossary and the Learn docs, kept for both Learn tiers")
     p_ac.add_argument("--limit", type=int, default=500, help="questions given their cards in this run")
     p_ac.add_argument("--max-minutes", type=float, default=20.0, help="build no new card after this many minutes")
@@ -1259,6 +1261,9 @@ def build_parser() -> argparse.ArgumentParser:
     gs = sub.add_parser("gov-schemes", help="FinLit AI plan A6 (task #825; finlit/schemes.py): PIB releases linked to the central schemes they name")
     gs.add_argument("--limit", type=int, default=20000)
     sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
+    rom = sub.add_parser("register-own-model", help="FinLit AI plan F7 (task #848; finlit/ai/own_model.py): keep a trained model's manifest and held-out eval; it may serve only the features its eval says go for")
+    rom.add_argument("manifest")
+    rom.add_argument("eval")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
@@ -2541,6 +2546,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             print(json.dumps(res, default=str)[:3000])
             from .jobs.reasons import PARTIAL_EXIT
             return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "build-promises":
+            from .ask import promises
+            from .mf import record_run
+            try:
+                res = await promises.run(store, max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "build-ask-cards":
             from .ask import cards
             from .mf import record_run
@@ -2593,6 +2609,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             res = await coverage.run(store)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str))
+            return 0
+        if args.cmd == "register-own-model":
+            from .ai import own_model
+            with open(args.manifest, encoding="utf-8") as f:
+                manifest = json.load(f)
+            with open(args.eval, encoding="utf-8") as f:
+                ev = json.load(f)
+            async with store.pool.acquire() as conn:
+                print(json.dumps(await own_model.register(conn, manifest, ev)))
             return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
@@ -3021,6 +3046,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if not looping:
             await wake.mark_end(store.redis, args.cmd)
         await _ledger.flush()                 # the calls this job made, written before the process ends
+        from .ai import pairs as _pairs
+        await _pairs.flush()                  # task #782 (plan F1): and the training pairs it kept
         await store.close()
     return 0
 

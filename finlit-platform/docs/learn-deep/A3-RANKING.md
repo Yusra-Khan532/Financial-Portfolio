@@ -128,25 +128,25 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 122 | even | `A-I-financial-services--financial-technology` | Financial Technology (Fintech) | industry | 15 | 2,11,971 |  |
 | 123 | odd | `A-B-textiles--textiles-apparels--other-textile-products` | Other Textile Products | sub | 283 | 2,11,604 || deep |
 | 124 | even | `A-B-financial-services--financial-technology--financial-technology` | Financial Technology (Fintech) | sub | 14 | 2,08,422 |  |
-| 125 | odd | `A-B-financial-services--finance--housing-finance-company` | Housing Finance Company | sub | 20 | 2,04,771 |  |
+| 125 | odd | `A-B-financial-services--finance--housing-finance-company` | Housing Finance Company | sub | 20 | 2,04,771 || deep |
 | 126 | even | `A-B-capital-goods--industrial-products--cables-electricals` | Cables - Electricals | sub | 26 | 2,04,319 |  |
-| 127 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--edible-oil` | Edible Oil | sub | 40 | 1,90,800 |  |
+| 127 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--edible-oil` | Edible Oil | sub | 40 | 1,90,800 || deep |
 | 128 | even | `A-B-chemicals--chemicals-petrochemicals--explosives` | Explosives | sub | 5 | 1,87,370 |  |
-| 129 | odd | `A-B-metals-mining--minerals-mining--industrial-minerals` | Industrial Minerals | sub | 15 | 1,84,698 |  |
+| 129 | odd | `A-B-metals-mining--minerals-mining--industrial-minerals` | Industrial Minerals | sub | 15 | 1,84,698 || deep |
 | 130 | even | `A-I-metals-mining--minerals-mining` | Minerals & Mining | industry | 15 | 1,84,698 |  |
-| 131 | odd | `A-B-chemicals--fertilizers-agrochemicals--fertilizers` | Fertilizers | sub | 28 | 1,82,260 |  |
+| 131 | odd | `A-B-chemicals--fertilizers-agrochemicals--fertilizers` | Fertilizers | sub | 28 | 1,82,260 || deep |
 | 132 | even | `A-B-consumer-durables--consumer-durables--consumer-electronics` | Consumer Electronics | sub | 24 | 1,67,534 |  |
-| 133 | odd | `A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier` | LPG/CNG/PNG/LN G Supplier | sub | 9 | 1,65,847 |  |
+| 133 | odd | `A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier` | LPG/CNG/PNG/LN G Supplier | sub | 9 | 1,65,847 || deep |
 | 134 | even | `A-B-chemicals--chemicals-petrochemicals--commodity-chemicals` | Commodity Chemicals | sub | 73 | 1,64,898 |  |
-| 135 | odd | `A-B-automobile-and-auto-components--auto-components--tyres-rubber-products` | Tyres & Rubber Products | sub | 19 | 1,61,133 |  |
+| 135 | odd | `A-B-automobile-and-auto-components--auto-components--tyres-rubber-products` | Tyres & Rubber Products | sub | 19 | 1,61,133 || deep |
 | 136 | even | `A-B-power--power--power-distribution` | Power Distribution | sub | 2 | 1,60,627 |  |
-| 137 | odd | `A-B-services--transport-services--logistics-solution-provider` | Logistics Solution Provider | sub | 87 | 1,53,026 |  |
+| 137 | odd | `A-B-services--transport-services--logistics-solution-provider` | Logistics Solution Provider | sub | 87 | 1,53,026 || deep |
 | 138 | even | `A-B-fast-moving-consumer-goods--beverages--other-beverages` | Other Beverages | sub | 5 | 1,46,234 |  |
-| 139 | odd | `A-S-media-entertainment-publication` | Media, Entertainment & Publication | sector | 143 | 1,40,200 |  |
+| 139 | odd | `A-S-media-entertainment-publication` | Media, Entertainment & Publication | sector | 143 | 1,40,200 || deep |
 | 140 | even | `A-B-oil-gas-consumable-fuels--gas--gas-transmission-marketing` | Gas Transmission/Marketing | sub | 3 | 1,38,017 |  |
-| 141 | odd | `A-B-telecommunication--telecom-services--telecom-infrastructure` | Telecom - Infrastructure | sub | 10 | 1,37,085 |  |
+| 141 | odd | `A-B-telecommunication--telecom-services--telecom-infrastructure` | Telecom - Infrastructure | sub | 10 | 1,37,085 || deep |
 | 142 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee` | Tea & Coffee | sub | 27 | 1,33,177 |  |
-| 143 | odd | `A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals` | Pesticides & Agrochemicals | sub | 34 | 1,32,736 |  |
+| 143 | odd | `A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals` | Pesticides & Agrochemicals | sub | 34 | 1,32,736 || deep |
 | 144 | even | `A-B-capital-goods--industrial-products--plastic-products-industrial` | Plastic Products - Industrial | sub | 75 | 1,29,286 |  |
 | 145 | odd | `A-B-capital-goods--industrial-products--other-industrial-products` | Other Industrial Products | sub | 56 | 1,26,610 |  |
 | 146 | even | `A-I-media-entertainment-publication--entertainment` | Entertainment | industry | 88 | 1,21,934 |  |

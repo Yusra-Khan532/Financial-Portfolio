@@ -181,6 +181,10 @@ class Router:
             for k, v in (getattr(reply, "usage", None) or {}).items():
                 spent[k] = spent.get(k, 0) + int(v or 0)
             checked = validators.check(reply.text, spec)
+            if not member:      # task #782 (plan F1): public inputs only (news and market facts); a call that may hold member text is never kept
+                from . import pairs
+                pairs.keep(f"router:{task}", model, f"{prompt.system}\n\n{prompt.user}", reply.text, "failed" if checked.problems else "passed",
+                           {"problems": len(checked.problems)}, {"task": task, "provider": str(row["id"])})
             if checked.problems:
                 invalid += 1
                 problems += checked.problems
