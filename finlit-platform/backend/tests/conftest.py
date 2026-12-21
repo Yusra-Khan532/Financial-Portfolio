@@ -80,6 +80,34 @@ def _no_instant_fill(monkeypatch):
     monkeypatch.setattr(mf_fill, "BACKGROUND", False)
 
 
+@pytest.fixture(autouse=True, scope="session")
+def _learn_clean_once():
+    """CI speed (21 Dec 2026): every Learn loader run (learn/loader.py sync) cleans the same ~19,600 pack HTML strings through content.clean (HTML
+    sanitizing and the preview-sentence regexes); about 27 s of CPU each time, repeated in dozens of tests. content.clean's answer depends only on the
+    text and on the published addresses, which content._published_slugs keeps for the whole process (lru_cache), so the suite keeps each answer for
+    the session, keyed by the text, and forgets them all whenever that address map is made again: changed text or a new map is cleaned afresh.
+    The live site is unchanged (this is the test suite only), and the tests of sanitize.clean itself call it directly."""
+    try:
+        from finlit.learn import content
+    except Exception:
+        yield
+        return
+    original, kept, made_with = content.clean, {}, [None]
+
+    def clean(h: str) -> str:
+        addresses = content.published_slugs()
+        if addresses is not made_with[0]:          # the address map was made again: nothing kept from the old one is used
+            kept.clear()
+            made_with[0] = addresses
+        if h not in kept:
+            kept[h] = original(h)
+        return kept[h]
+
+    content.clean = clean
+    yield
+    content.clean = original
+
+
 @pytest.fixture(autouse=True)
 def _fresh_hot_cache():
     """The website's short-lived answer cache (finlit/hotcache.py) lives in the process: each test starts with it empty, so a list one test read is never
@@ -120,3 +148,30 @@ def _fresh_preset_menu():
     api.forget_menu()
     yield
     api.forget_menu()
+
+
+# CI shard balance (scripts/ci_shards.py): with PYTEST_FILE_TIMINGS=<path>, the run writes the wall seconds each test file took (setup, call and
+# teardown of its tests, module fixtures included) to that JSON file. Platform CI uploads it per shard; `ci_shards.py merge` folds the files into
+# tests/ci_timings.json. Without the variable nothing is measured or written.
+_FILE_SECONDS: dict = {}
+_TEST_STARTED: dict = {}
+
+
+def pytest_runtest_logstart(nodeid, location):
+    if os.environ.get("PYTEST_FILE_TIMINGS"):
+        import time
+        _TEST_STARTED[nodeid] = time.monotonic()
+
+
+def pytest_runtest_logfinish(nodeid, location):
+    started = _TEST_STARTED.pop(nodeid, None)
+    if started is not None:
+        import time
+        path = nodeid.split("::", 1)[0]
+        _FILE_SECONDS[path] = _FILE_SECONDS.get(path, 0.0) + time.monotonic() - started
+
+
+def pytest_sessionfinish(session, exitstatus):
+    out = os.environ.get("PYTEST_FILE_TIMINGS")
+    if out:
+        Path(out).write_text(json.dumps({k: round(v, 2) for k, v in sorted(_FILE_SECONDS.items())}, indent=0) + "\n")

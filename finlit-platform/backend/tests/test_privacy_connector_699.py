@@ -24,9 +24,11 @@ def test_the_section_is_in_the_privacy_notice():
     assert "finlitventures.com/mcp" in section()
 
 
-def test_read_only_and_no_sign_in():
-    # "a free, read-only connector ... It needs no account and no sign-in"
-    assert "read-only" in section() and "no sign-in" in section()
+def test_read_only_and_administrators_only():
+    # "a read-only connector ... For now only FinLit's administrators can use it" (21 Dec 2026, the owner: admin only until its plan is decided)
+    assert "read-only" in section() and "only FinLit's administrators can use it" in section()
+    assert "free" not in section().split(".")[0] and "no sign-in" not in section()
+    assert server.ADMIN_ONLY_MESSAGE
     for t in server.tools_listing(True):
         a = t["annotations"]
         assert a["readOnlyHint"] is True and a["destructiveHint"] is False, t["name"]
