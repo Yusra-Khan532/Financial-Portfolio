@@ -146,7 +146,7 @@ fairly free. So the job can be done there to update the documents, deep reports.
   which other jobs run (the weekly ones, the backups). The job's weight and batch size are set from those numbers, recorded here and on task
   #862. Measured below on Monday 21 Dec 2026; a Saturday night and a Sunday are still to be read.
 
-### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 17:16 IST, 26 reads; from 14:03 to
+### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 20:47 IST, 33 reads; from 14:03 to
 16:46 about one read an hour, where a read failed or the reader was re-armed)
 Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 Dec 2026 is a Monday, a market day (the market opens at
 09:15 IST). The readings are unchanged; what they say about Sunday is withdrawn below.
@@ -178,12 +178,19 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 | 15:46 | 268 | 1338 | 1.79 | 168 | company-docs |
 | 16:46 | 232 | 2056 | 6.70 | 170 | filing-day |
 | 17:16 | 461 | 1505 | 1.25 | 226 | ipo-prices |
+| 17:46 | 225 | 1427 | 0.33 | 226 | presets |
+| 18:16 | 400 | 1488 | 0.65 | 226 | none |
+| 18:46 | 270 | 1214 | 0.74 | not shown | mf-screen |
+| 19:16 | 269 | 1342 | 0.86 | 226 | none |
+| 19:47 | 221 | 1108 | 0.59 | 226 | world-cluster |
+| 20:17 | 231 | 1379 | 1.76 | 380 | learn-docs |
+| 20:47 | 215 | 1453 | 0.55 | 380 | none |
 
-- Free memory 162 to 526 MB (median 275.5); the host's own recent samples went as low as 86 MB (04:01) and 113 MB
-  (17:16). Swap in use 0.9 to 1.6 GB all morning and up to 2.1 GB at 16:46 (filing-day, load 6.7). The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 168 MB by 10:33, read 426
+- Free memory 162 to 526 MB (median 270); the host's own recent samples went as low as 86 MB (04:01) and 93 MB
+  (18:16). Swap in use 0.9 to 1.6 GB all morning and up to 2.1 GB at 16:46 (filing-day, load 6.7). The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 168 MB by 10:33, read 426
   MB from 11:03 to 14:03, and 168 to 226 MB after.
 - A weekday morning is busy: discovery, technicals, data-shadow, portfolios, filing-day, ai-h2h-check, doc-articles, news-sentiment,
-  stress, world-alerts, ingest and, in the afternoon, results-light, score, company-docs, filing-day and ipo-prices, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
+  stress, world-alerts, ingest and, in the afternoon, results-light, score, company-docs, filing-day, ipo-prices and, in the evening, presets, mf-screen, world-cluster and learn-docs, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
   Sunday; the earlier line "Sunday is not idle" is withdrawn.
 - Not measured: a Saturday night 23:00 to 01:00 IST (the job's own window) and a Sunday. The next ones are Saturday 26 and Sunday 27 Dec
   2026; they are read the same way and added here and on task #862 before the job's weight is changed.
