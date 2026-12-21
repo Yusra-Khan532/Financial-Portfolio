@@ -26,6 +26,9 @@ jobs:
   backend-shard:
     name: backend shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
+    # 21 Dec 2026: a shard sat 56 min in the tests (the others took 25-35) until it was cancelled by hand; without a limit GitHub waits 360 min and
+    # the free runner is held all that time. The slowest normal shard measured that day took 51 min, so 90 never cuts a normal run.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -73,6 +76,8 @@ jobs:
           for i in $(seq 1 60); do docker exec "${{ job.services.postgres.id }}" pg_isready -U finlit -d finlit_test && break; sleep 1; done
           docker exec "${{ job.services.postgres.id }}" psql -U finlit -d finlit_test -tAc "SHOW timescaledb.max_background_workers"
       # --durations=30 lists the slowest tests in the log, so the next speed-up is chosen from measurements.
+      # faulthandler_timeout (pytest's own option, no plugin): a single test still running after 900 s (the slowest measured is about 245 s) has every
+      # thread's stack written to the log, so a hung test is named; the job's timeout-minutes then ends it.
       # PYTEST_FILE_TIMINGS writes each file's seconds (tests/conftest.py); the artifact refreshes tests/ci_timings.json (scripts/ci_shards.py merge).
       - name: Backend tests (this shard's files)
         env:
@@ -82,7 +87,7 @@ jobs:
           files=$(python scripts/ci_shards.py list --shard ${{ matrix.shard }})
           test -n "$files"
           echo "$(echo "$files" | wc -l) test files in shard ${{ matrix.shard }}"
-          python -m pytest -q -s --durations=30 $files
+          python -m pytest -q -s --durations=30 -o faulthandler_timeout=900 $files
       - name: Upload this shard's per-file timings
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -141,6 +146,7 @@ jobs:
 
   site-api:
     runs-on: ubuntu-latest
+    timeout-minutes: 20      # about 1.5 min normally
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
