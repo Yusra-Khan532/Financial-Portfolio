@@ -94,6 +94,16 @@ from the tools the answer used), cached answers too; the panel shows them as "Re
 Meet/Con. Call Updates", which the Documents page used to count (8 of Reliance's 9; 195 of the newest 200 filings site-wide, 55 real). The same rule
 is in `frontend/src/lib/feed.ts docType` and `pages.doc_type`.
 
+## Unlisted companies (task #806, FinLit AI plan A12b, 18 Dec 2026)
+
+The owner: "In the deep documents there should be also unlisted companies, not only listed companies. Apply this update to everywhere where it is
+to be updated." The tool `get_unlisted_company` (`finlit/ask/unlisted.py`, listed with the company tools, after `search_company_filings`) reads the public routes
+`/api/unlisted/search` and `/api/unlisted/company/<key>` (`finlit/unlisted/api.py`): what the company does, its ownership (privately held,
+foreign-owned, government-owned, a cooperative, part of a listed group, has filed to list) and the figures its regulator, industry body or own offer
+document reported, each with its period, unit, source and link (docs/finlit-ai/UNLISTED.md). The result carries the rule the answer keeps: say the
+company is unlisted; give each figure with its period and source exactly as given; never a market value, P/E, P/B, share price or return (it has
+no share price); never an estimate. A name FinLit does not hold answers "found: false" with what that means, never a guess.
+
 ## The learning loop (task #821, FinLit AI plan D9, 18 Dec 2026)
 
 "Every thumbs-down and every unanswered question goes into the test sets and decides the next documents." The night job `learning-loop`
@@ -976,6 +986,10 @@ untraced figure is removed or the answer held, and each figure carries a "verifi
   fraction (x100), crore as read or from rupees or lakh crore, lakh crore from crore or rupees, a multiple only as read, a plain ratio as read or
   x100 or /100. Only the unit's own scales are tried, so a figure is not found by chance in a large read (240 KB of random numbers: 0 of 41
   random figures found, 25 ms, 2.4 MB at most; with every scale for every figure it was 40 of 41).
+- **A date or a clock time in a read is never a source** (21 Dec 2026): a read's dates and stamps ("2026-12-21T17:13:37.5+00:00", "15:59:02+05:30",
+  "09:15") are set aside before its numbers are read. A company card stamps the time it was read, so an answer's "37.5%" was "found" in a stamp
+  whose seconds read 37.5 and its point was not cut (the CI test of the cut failed now and then, by the clock). The figures beside a date are read
+  as before (`test_a_date_or_a_clock_time_in_a_read_is_never_where_a_figure_is_found`).
 - **What the member sees** (`components/AskFigureCheck.tsx`, under the answer, before "Go deeper"): "12 of 14 figures found in the data FinLit
   read for this answer", opening to each figure with a mark: found, with the FinLit page of the read it was found in (the same page as the
   "Read on FinLit" chips), or "not found in what FinLit read (worked out from those figures, rounded another way, or from the web)". A figure
@@ -1374,6 +1388,15 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   question about the industry that names no company (its word used for the group: "textile profits", "the steel sector", never "Tata Steel"),
   and a "why" or "how is it doing" question about one of the five deep-report industries reads its report first too. The note puts the
   companies' filings and FinLit's results data before press reports and asks for no first-person "could not verify" lines.
+- **A KPI never ranked across companies** (21 Dec 2026, the coordinator, with the registry's `Kpi.comparable`, API
+  `comparableAcrossCompanies`, A13's #1962): NIM, PCR and credit cost are printed by each company on its own base, so FinLit never ranks or
+  compares them across companies. A ranking or comparison of such a KPI (no company named and a ranking word, "Which bank has the highest
+  NIM?"; two companies named, "Compare HDFC Bank and ICICI Bank PCR"; one company with words that bring in others, "HDFC Bank NIM vs peers")
+  gets a short card (kind `kpi_not_ranked`, `kpicards.not_ranked_card`) saying why, with the registry's own "how it is read" words for each
+  industry that has it and its definition; no company's figure is printed. One company against its own past ("HDFC Bank's NIM compared with
+  last year") is not a ranking.
+  The company card leaves out a quote the registry marks `quoteHasLabel: false` (a bare row of numbers, A13's #1975) and cites the document
+  and page alone.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 

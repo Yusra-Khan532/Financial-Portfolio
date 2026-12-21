@@ -114,3 +114,17 @@ def test_the_listed_iris_regtech_may_be_named_the_competitors_assistant_never():
     assert not A.names_another_site(ok, facts)
     assert not A.names_another_site('<p><a href="/stocks/IRISDOREME">Iris Clothings</a> grew 40.3%.</p>', facts)
     assert A.names_another_site("<p>Ask Iris about it.</p>", facts) and A.names_another_site("<p>Multibagg says so.</p>", facts)
+
+def test_the_groups_own_count_is_live_or_dated():
+    # task #834: the group's count moves when a listing stops trading, so it is the live mark a:companies:0 or dated in its sentence
+    facts = {"aggregate": {"companies": 41}}
+    flagged = lambda body: A.bare_counts(_doc(body), facts)                                          # noqa: E731
+    assert flagged("<p>FinLit counts 41 listed banks in the industry.</p>")
+    assert flagged("<p>The 41 companies earned more.</p>")
+    assert not flagged('<p>FinLit counts <span class="lv" data-lv="a:companies:0">41</span> listed banks.</p>')
+    assert not flagged("<p>The split adds up to the 41 companies in FinLit's data of 20 Dec 2026.</p>")
+    assert not flagged("<p>The RBI counted 41 scheduled banks at end-March 2025.</p>")                    # a regulator's own count
+    assert not flagged("<p>Medians cover the 41 companies worth ₹100 Cr or more.</p>")                    # a part of the group
+    assert not flagged("<p>FinLit counts 40 listed banks.</p>")                                           # not the group's count
+    assert not flagged("<table><tr><td>41 companies</td></tr></table>")                                   # tables are fixed rows
+    assert any("task #834" in w for w in A.faults(_doc("<p>The 41 companies earned more.</p>"), facts)[1])   # a warning, for now

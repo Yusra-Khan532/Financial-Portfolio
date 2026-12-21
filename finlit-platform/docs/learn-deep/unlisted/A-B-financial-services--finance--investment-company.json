@@ -1,0 +1,290 @@
+{
+ "doc_id": "A-B-financial-services--finance--investment-company",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "tataind",
+   "name": "Tata Industries Limited",
+   "cin": "U44003MH1945PLC004403",
+   "basic_industry": "Investment Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons Private Limited (unlisted)",
+   "what": "A Tata group investment holding company registered with the RBI as a core investment company, with more than 90% of its net assets in investments in Tata companies; its main inflow is dividends from Tata companies, and with its divisions and four subsidiaries it is engaged in strategy and management consulting, data analytics, healthcare devices and education technology.",
+   "aliases": [
+    "Tata Industries"
+   ],
+   "site": "tata.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "tataind",
+   "measure": "total_income",
+   "label": "Total income, standalone (dividend, interest and other income; ₹411.70 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 41169.65,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Total Income 41,169.65 31,455.43 45,836.73 37,569.16"
+  },
+  {
+   "company": "tataind",
+   "measure": "total_income_prev",
+   "label": "Total income, standalone, a year earlier (₹314.55 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 31455.43,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Total Income 41,169.65 31,455.43 45,836.73 37,569.16"
+  },
+  {
+   "company": "tataind",
+   "measure": "total_income_consolidated",
+   "label": "Total income, consolidated (₹458.37 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 45836.73,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Total Income 41,169.65 31,455.43 45,836.73 37,569.16"
+  },
+  {
+   "company": "tataind",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (₹44.58 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4457.69,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Profit / (Loss) after Tax 4,457.69 7,982.47 39,541.67 8,722.78"
+  },
+  {
+   "company": "tataind",
+   "measure": "net_profit_prev",
+   "label": "Profit after tax, standalone, a year earlier (₹79.82 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7982.47,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Profit / (Loss) after Tax 4,457.69 7,982.47 39,541.67 8,722.78"
+  },
+  {
+   "company": "tataind",
+   "measure": "net_profit_consolidated",
+   "label": "Profit after tax, consolidated (₹395.42 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 39541.67,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Profit / (Loss) after Tax 4,457.69 7,982.47 39,541.67 8,722.78"
+  },
+  {
+   "company": "tataind",
+   "measure": "net_profit_consolidated_prev",
+   "label": "Profit after tax, consolidated, a year earlier (₹87.23 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 8722.78,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Profit / (Loss) after Tax 4,457.69 7,982.47 39,541.67 8,722.78"
+  },
+  {
+   "company": "tataind",
+   "measure": "share_of_associates",
+   "label": "Share of profit of equity accounted investees, consolidated (₹311.73 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 31172.85,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Share of profit / (loss) of equity accounted investees (net of income tax) - - 31,172.85 20,397.21"
+  },
+  {
+   "company": "tataind",
+   "measure": "exceptional_items",
+   "label": "Exceptional items, standalone, a charge (₹82.28 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -8227.62,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Exceptional Items (8,227.62) (709.19) (338.73) (709.19)"
+  },
+  {
+   "company": "tataind",
+   "measure": "oci",
+   "label": "Other comprehensive income, standalone (₹85.32 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8532.29,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Other Comprehensive Income 8,532.29 (2,33,981.54) 20,561.98 (2,34,960.71)"
+  },
+  {
+   "company": "tataind",
+   "measure": "oci_prev",
+   "label": "Other comprehensive income, standalone, a year earlier, negative (₹2,339.82 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -233981.54,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 13,
+   "quote": "Other Comprehensive Income 8,532.29 (2,33,981.54) 20,561.98 (2,34,960.71)"
+  },
+  {
+   "company": "tataind",
+   "measure": "investments_fair_value",
+   "label": "Fair value of gross investments (₹7,719.72 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 771971.62,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 14,
+   "quote": "The fair value of the gross investments of the Company as at March 31, 2026 stood at ₹7,71,971.62 lakhs, cost price ₹3,56,509.65 lakhs"
+  },
+  {
+   "company": "tataind",
+   "measure": "investments_cost",
+   "label": "Cost of those investments (₹3,565.10 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 356509.65,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 14,
+   "quote": "The fair value of the gross investments of the Company as at March 31, 2026 stood at ₹7,71,971.62 lakhs, cost price ₹3,56,509.65 lakhs"
+  },
+  {
+   "company": "tataind",
+   "measure": "total_assets",
+   "label": "Total assets, standalone balance sheet (₹7,905.90 crore) (read 21 Dec 2026 14:22 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 790589.59,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 54,
+   "quote": "Other Non-Financial Assets 14 1,162.72 1,227.87 13,630.95 17,661.06 Total Assets 7,90,589.59 7,92,673.42"
+  },
+  {
+   "company": "tataind",
+   "measure": "subsidiaries",
+   "label": "Subsidiaries (read 21 Dec 2026 14:22 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 4,
+   "unit": "companies",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 42,
+   "quote": "As on March 31, 2026, the Company has 4 subsidiaries"
+  },
+  {
+   "company": "tataind",
+   "measure": "net_assets_in_tata_cos",
+   "label": "Share of net assets held as investments in Tata companies, more than (read 21 Dec 2026 14:22 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 90,
+   "unit": "% of net assets",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/tata-industries/TataIndustriesAnnualReportFY2025-26.pdf",
+   "page": 42,
+   "quote": "More than 90% of the net assets of the Company are in the form of investments in various Tata companies."
+  },
+  {
+   "company": "tataind",
+   "measure": "held_by_tata_sons",
+   "label": "Shares of Tata Industries held by Tata Sons, as given in Tata Sons' yearly filing (Form MGT-7) for FY26 (read 21 Dec 2026 14:00 IST)",
+   "period": "FY26 (Form MGT-7)",
+   "period_end": "2026-03-31",
+   "value": 54.54,
+   "unit": "% of shares held",
+   "source_kind": "annual_report",
+   "link": "https://www.tata.com/content/dam/tata/pdf/fy26/Tata-Sons-Annual-Returns-FY26v1.pdf",
+   "page": 4,
+   "quote": "17 U44003MH1945PLC004403 TATA INDUSTRIES LIMITED Subsidiary 54.54"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "cic_group_assets_min",
+   "label": "A CIC holds not less than this share of its net assets in investments and loans in group companies (RBI CIC Directions, 2025) (read 21 Dec 2026 13:59 IST)",
+   "period": "Directions of 28 Nov 2025, updated 10 Mar 2026",
+   "value": 90,
+   "unit": "% of net assets",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12937",
+   "page": null,
+   "quote": "it holds not less than 90 percent of its net assets in the form of investment in equity shares, preference shares, bonds, debentures, debt or loans in group companies"
+  },
+  {
+   "measure": "cic_group_equity_min",
+   "label": "Of which equity in group companies (and InvIT units as sponsor) is not less than this share of net assets (read 21 Dec 2026 13:59 IST)",
+   "period": "Directions of 28 Nov 2025, updated 10 Mar 2026",
+   "value": 60,
+   "unit": "% of net assets",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12937",
+   "page": null,
+   "quote": "constitute not less than 60 percent of its net assets"
+  },
+  {
+   "measure": "cic_size",
+   "label": "A CIC, as defined, has total assets of not less than this amount and raises or holds public funds (read 21 Dec 2026 13:59 IST)",
+   "period": "Directions of 28 Nov 2025, updated 10 Mar 2026",
+   "value": 100,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12937",
+   "page": null,
+   "quote": "means a core investment company having total assets of not less than ₹100 crore either individually or in aggregate along with other CICs in the Group and which raises or holds public funds"
+  },
+  {
+   "measure": "cic_leverage_max",
+   "label": "Outside liabilities of a CIC, at most this multiple of its adjusted net worth (read 21 Dec 2026 13:59 IST)",
+   "period": "Directions of 28 Nov 2025, updated 10 Mar 2026",
+   "value": 2.5,
+   "unit": "times adjusted net worth",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12937",
+   "page": null,
+   "quote": "The outside liabilities of a CIC shall at no point of time exceed 2.5 times its Adjusted Net Worth"
+  }
+ ]
+}
