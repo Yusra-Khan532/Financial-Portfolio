@@ -202,7 +202,7 @@ def test_the_fact_builder_reads_guarded_figures_and_names_the_blanks(monkeypatch
     drf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(drf)   # type: ignore[union-attr]
     monkeypatch.setattr(drf.time, "sleep", lambda s: None)
-    monkeypatch.setattr(drf, "get", lambda base, path: {"items": {"KRISHNAGVK": served("KRISHNAGVK"), "MMTC": served("MMTC")}})
+    monkeypatch.setattr(drf, "get", lambda base, path, *a, **k: {"items": {"KRISHNAGVK": served("KRISHNAGVK"), "MMTC": served("MMTC")}})
     fin = drf.fetch_financials("http://x", ["KRISHNAGVK", "MMTC"], [])
     per, rows = drf.q_rows(fin["KRISHNAGVK"])
     assert per[-1] == "Sep 2026" and rows["revenue"][-1] is None and rows["net_profit"][-1] is None
