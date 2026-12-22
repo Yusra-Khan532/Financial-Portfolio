@@ -16,6 +16,15 @@
 .prep-bar span { display: block; height: 100%; background: var(--gold); border-radius: var(--ui-r-mark); transition: width .6s ease; }
 .prep-card p.prep-hint { margin: 10px 0 0; font-size: var(--fs-14); color: var(--text); }
 .prep-sec { color: var(--faint); }
+/* task #758: the server's text about the company follows, so the card is only as tall as its words and the text starts on the first screen */
+.prep[data-text-below] { padding-bottom: 0; }
+.prep[data-text-below] .prep-head { grid-template-columns: 1fr; min-height: 0; }
+.prep[data-text-below] .prep-card { padding: 16px 22px; margin: 16px 0 0; min-height: 0; }
+.prep[data-text-below] .prep-card > :last-child { margin-bottom: 0; }
+/* the server's text: its table fits a phone (the words wrap, the date column stays in view), so the page never scrolls sideways */
+.server-copy { overflow-wrap: break-word; }
+.server-copy table { width: 100%; }
+.server-copy :is(th, td) { white-space: normal; padding: 8px 6px; }
 .prep-skel { display: grid; gap: 14px; opacity: .85; }
 .prep-chart { height: 260px; border-radius: var(--r-card); }
 .prep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }

@@ -88,7 +88,8 @@ const poster = (png, out) => execFileSync(FFMPEG, ["-y", "-v", "error", "-i", pn
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, serviceWorkers: "block", recordVideo: { dir: path.join(WORK, "raw"), size: { width: W, height: H } } });
-await prepare(ctx, "light", WORK, LOCAL, "platinum");   // Platinum, so Stress Lab (a Platinum tool) opens too await ctx.addInitScript(OVERLAY);
+await prepare(ctx, "light", WORK, LOCAL, "platinum");   // Platinum, so Stress Lab (a Platinum tool) opens too
+await ctx.addInitScript(OVERLAY);
 // every tool with a clip, and the six that play a part of the tour (their picture only)
 const names = [...new Set([...Object.keys(CLIPS), ...Object.keys(PATHS)])].filter((n) => (!PICK.length || PICK.includes(n)) && !NEEDS_SESSION.includes(n));
 const done = new Map();
