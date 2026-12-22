@@ -11605,20 +11605,16 @@
   {
    "term": "MCP (Model Context Protocol)",
    "topic": "FinLit words",
-   "meaning": "An open standard that lets AI assistants, such as Claude, ChatGPT or Cursor, call outside data sources. FinLit offers a free, read-only MCP connection to its Indian stock, fund and market data.",
-   "why": "An assistant connected this way can look up FinLit's figures instead of relying on what it remembers.",
-   "how": "Check any figure an assistant quotes against the FinLit page; assistants can still misread data.",
+   "meaning": "An open standard that lets AI assistants, such as Claude, ChatGPT or Cursor, look things up in outside data sources and use outside tools through one shared set of rules.",
+   "why": "An assistant connected to a data source this way can look up a current figure instead of relying on what it remembers.",
+   "how": "Check any figure an assistant quotes against its source; assistants can still misread data.",
    "formula": "",
    "id": "mcp-model-context-protocol",
    "letter": "M",
    "finlit": "",
    "aliases": [
     "MCP",
-    "Model Context Protocol",
-    "Connect AI",
-    "Connect AI assistants",
-    "FinLit MCP",
-    "FinLit MCP address"
+    "Model Context Protocol"
    ]
   },
   {

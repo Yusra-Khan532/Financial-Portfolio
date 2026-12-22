@@ -249,6 +249,14 @@ def snapshot(now: Optional[float] = None, with_census: bool = True) -> Dict[str,
     if objects is not None:
         out["objects"] = objects
         out["censusMs"] = round((time.perf_counter() - t1) * 1000)
+    try:                                   # where the memory lives (21 Dec 2026): smaps by kind and Python's pools, a few ms
+        sm = breakdown()
+        if sm is not None:                 # numbers only: /api/jobs/status shows these snapshots publicly, so the mapped files' names stay
+            sm.pop("files", None)          # on the admin page (GET /api/admin/memory)
+        out["smaps"] = sm
+        out["pymalloc"] = pymalloc()
+    except Exception:   # noqa: BLE001     # a figure that cannot be read never stops the snapshot
+        log.debug("webmem: breakdown failed", exc_info=True)
     return out
 
 
@@ -269,3 +277,164 @@ async def recent(redis: Any, n: int = HOLDERS_KEEP) -> List[Dict[str, Any]]:
         except (TypeError, ValueError):
             continue
     return out
+
+
+# ------------------------------------------------------------------ where the process's memory lives (21 Dec 2026, memory headroom)
+# On 21 Dec 2026 the website held about 800 MB (434 MiB in RAM against its 500 MiB limit plus about 400 MB in swap) within about 40 minutes of each
+# start, while the holders and the census above name well under 100 MB. Nobody knew whether the rest was Python's own small objects, larger Python
+# allocations (strings, query results, numpy arrays), native libraries (the ONNX models and their arenas, the tokenizers) or memory the allocator
+# keeps after a free. These read-only figures split it, cheaply enough to sit in the hourly snapshot:
+#   breakdown(): /proc/self/smaps added up by kind (the heap, anonymous mappings, files mapped in; each RSS plus swap), the 8 biggest anonymous
+#     mappings by size and the 8 biggest mapped files by base name (a library or a model file; never a path inside a member's data), plus
+#   pymalloc(): Python's small-object pools from sys._debugmallocstats (arenas of 1 MiB each, and the bytes really in use inside them).
+# Python's small objects are what pymalloc reports; everything else anonymous is larger Python blocks, numpy, native libraries and the allocator.
+# trace() (admin only, on demand, time-limited: finlit/webmem_api.py) adds where NEW Python memory is allocated during a window.
+SMAPS_TOP = 8
+TRACE_MIN_S = 10
+TRACE_MAX_S = 300
+TRACE_TOP = 25
+
+
+def breakdown(proc_self: str = PROC_SELF, top: int = SMAPS_TOP) -> Optional[Dict[str, Any]]:
+    """{"heapMb", "anonMb", "fileMb", "stackMb", "swapMb", "mappings", "bigAnonMb": [...], "files": [{"name", "mb"}]} from /proc/self/smaps,
+    each mapping counted as its RSS plus its swap; None when smaps cannot be read (not Linux)."""
+    text = _read(f"{proc_self}/smaps")
+    if not text:
+        return None
+    kinds = {"heap": 0, "anon": 0, "file": 0, "stack": 0}
+    swap_total = 0
+    anon_sizes: List[int] = []
+    files: Dict[str, int] = {}
+    count = 0
+    current: Optional[str] = None
+    rss = swp = 0
+
+    def close() -> None:
+        nonlocal swap_total
+        if current is None:
+            return
+        kb = rss + swp
+        swap_total += swp
+        if current == "[heap]":
+            kinds["heap"] += kb
+        elif current.startswith("[stack"):
+            kinds["stack"] += kb
+        elif current == "" or current.startswith("["):     # anonymous, or the kernel's own small areas ([vdso], [vvar], [anon:...])
+            kinds["anon"] += kb
+            if current == "":
+                anon_sizes.append(kb)
+        else:
+            kinds["file"] += kb
+            name = current.rsplit("/", 1)[-1].replace(" (deleted)", "")
+            files[name] = files.get(name, 0) + kb
+
+    for line in text.splitlines():
+        head = line.split(None, 5)
+        if head and "-" in head[0] and len(head) >= 5 and ":" in head[3]:   # "start-end perms offset dev inode [path]" starts a mapping
+            close()
+            current = head[5].strip() if len(head) > 5 else ""
+            rss = swp = 0
+            count += 1
+        elif line.startswith("Rss:"):
+            rss = _int(line[4:]) or 0
+        elif line.startswith("Swap:"):
+            swp = _int(line[5:]) or 0
+    close()
+    mb = lambda kb: round(kb / 1024, 1)   # noqa: E731
+    return {"heapMb": mb(kinds["heap"]), "anonMb": mb(kinds["anon"]), "fileMb": mb(kinds["file"]), "stackMb": mb(kinds["stack"]),
+            "swapMb": mb(swap_total), "mappings": count,
+            "bigAnonMb": [mb(k) for k in sorted(anon_sizes, reverse=True)[:top] if k >= 1024],
+            "files": [{"name": n, "mb": mb(k)} for n, k in sorted(files.items(), key=lambda x: -x[1])[:top] if k >= 1024]}
+
+
+def parse_mallocstats(text: str) -> Optional[Dict[str, float]]:
+    """{"arenas", "arenasMb", "usedMb"} from the text sys._debugmallocstats writes; None when the lines are not there."""
+    arenas = used = total = None
+    for line in text.splitlines():
+        if line.startswith("# arenas allocated current"):
+            arenas = _int(line.split("=", 1)[1].replace(",", ""))
+        elif line.startswith("# bytes in allocated blocks"):
+            used = _int(line.split("=", 1)[1].replace(",", ""))
+        elif "bytes/arena" in line and "=" in line:
+            total = _int(line.split("=", 1)[1].replace(",", ""))
+    if arenas is None or used is None:
+        return None
+    return {"arenas": arenas, "arenasMb": round((total if total is not None else arenas * MB) / MB, 1), "usedMb": round(used / MB, 1)}
+
+
+def pymalloc() -> Optional[Dict[str, float]]:
+    """Python's small-object pools. sys._debugmallocstats writes to the C stderr, so file descriptor 2 is pointed at a temporary file for the
+    call (about 2 ms, measured; a line another thread logs in those milliseconds lands in the file and is dropped). None if unavailable."""
+    import os
+    import tempfile
+    fn = getattr(sys, "_debugmallocstats", None)
+    if fn is None:
+        return None
+    try:
+        with tempfile.TemporaryFile() as tmp:
+            sys.stderr.flush()
+            saved = os.dup(2)
+            try:
+                os.dup2(tmp.fileno(), 2)
+                fn()
+            finally:
+                os.dup2(saved, 2)
+                os.close(saved)
+            tmp.seek(0)
+            return parse_mallocstats(tmp.read().decode("utf-8", "replace"))
+    except OSError:
+        return None
+
+
+def memory(proc_self: str = PROC_SELF) -> Dict[str, Any]:
+    """The split for the hourly snapshot and the admin page: the process figures, the smaps breakdown and Python's pools."""
+    return {"process": process(proc_self=proc_self), "smaps": breakdown(proc_self), "pymalloc": pymalloc()}
+
+
+def where(filename: str) -> str:
+    """A code location without the machine's folders: from finlit/ or site-packages/ on, else the file's base name."""
+    f = filename.replace("\\", "/")
+    for mark in ("/site-packages/", "/finlit/", "/finlit_technicals/", "/lib/python"):
+        i = f.rfind(mark)
+        if i >= 0:
+            return f[i + 1:] if mark != "/site-packages/" else f[i + len(mark):]
+    return f.rsplit("/", 1)[-1]
+
+
+TRACE: Dict[str, Any] = {"state": "idle"}     # the last window's result, or the running one (finlit/webmem_api.py shows it)
+
+
+async def trace(seconds: float, top: int = TRACE_TOP, sleep: Any = None, now: Any = time.time) -> Dict[str, Any]:
+    """Watch where Python allocates for `seconds` (TRACE_MIN_S to TRACE_MAX_S): tracemalloc on, wait, snapshot, off. The result is what was
+    allocated in the window and is still alive at its end, by code line (the top `top`), with tracemalloc's own total and peak. Never two at once;
+    tracemalloc is always switched off again, also when the wait is cancelled (the process stopping). While it runs every Python allocation costs
+    a little more (tracemalloc keeps one frame per block): that is why it is on demand and time-limited."""
+    import asyncio
+    import tracemalloc
+    if TRACE.get("state") == "running" or tracemalloc.is_tracing():
+        raise RuntimeError("a trace is already running")
+    secs = max(TRACE_MIN_S, min(TRACE_MAX_S, float(seconds)))
+    started = now()
+    TRACE.clear()
+    TRACE.update({"state": "running", "seconds": secs, "startedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started))})
+    before = process()
+    tracemalloc.start(1)
+    try:
+        await (sleep or asyncio.sleep)(secs)
+        snap = tracemalloc.take_snapshot()
+        traced, peak = tracemalloc.get_traced_memory()
+    except BaseException as e:            # cancelled (the process stopping) or failed: never left "running", so the next one can start
+        TRACE.update({"state": "stopped", "error": type(e).__name__})
+        raise
+    finally:
+        tracemalloc.stop()
+    stats = snap.statistics("lineno")
+    lines = [{"where": f"{where(s.traceback[0].filename)}:{s.traceback[0].lineno}", "mb": round(s.size / MB, 2), "n": s.count}
+             for s in stats[:top]]
+    after = process()
+    TRACE.clear()
+    TRACE.update({"state": "done", "seconds": secs, "startedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
+                  "tracedMb": round(traced / MB, 1), "peakMb": round(peak / MB, 1), "top": lines,
+                  "rssMbBefore": before.get("webRssMb"), "rssMbAfter": after.get("webRssMb"),
+                  "swapMbBefore": before.get("webSwapMb"), "swapMbAfter": after.get("webSwapMb")})
+    return dict(TRACE)
