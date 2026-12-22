@@ -9,6 +9,7 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 |---|---|---|
 | The registry | `backend/finlit/kpireg/registry.py` | per industry: NSE levels; per KPI: name, definition, unit, filed in, how read, reason when not filed, whether the regulator's format requires it |
 | Rule readers (no model) | `backend/finlit/kpireg/bank_results.py` | banks: the analytical ratios of the SEBI results format (CRAR, CET1, % gross NPA, % net NPA, RoA), 3 quarters per filing |
+| Rule readers of presentations (no model; A14) | `backend/finlit/kpireg/deck_results.py` | IT, pharma and cement: the KPIs these industries print in the investor presentation, the results press release (filed as the results) or the call; a row under a head of periods (one figure per head) or a single unambiguous figure for the document's quarter; units converted with `ask/kpis.unit_factor`, a plausible range per KPI, consolidated preferred, every drop counted |
 | The model reader (task #763) | `backend/finlit/ask/kpis.py` | presentations and calls (CASA, NIM, PCR, credit cost, RoE...), table `company_kpis`; local rules for it: task #805 (PR #1798) |
 | Table, reasons, job, routes | `backend/finlit/kpireg/service.py` | job `kpi-registry`; `GET /api/kpi-registry`, `/industry/{name or slug}`, `/company/{symbol}` (public, the same for everyone) |
 | Storage | migration 324: `kpi_rule_values`, `kpi_rule_reads` | apart from `company_kpis`, so the model job never removes rule values |
@@ -43,9 +44,9 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | Industry (NSE) | Levels | KPIs | Source of figures |
 |---|---|---|---|
 | Banks | Banks; Private Sector Bank, Public Sector Bank, Other Bank | casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe | rules (results filing: car, cet1, gnpa, nnpa, roa); task #763 reader (the rest) |
-| IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india | task #763 reader (presentations, calls) |
-| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | task #763 reader |
-| Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | task #763 reader |
+| IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india | rules (`kpireg/deck_results.py`, reader `it-deck-1`: presentations, results releases, calls); task #763 reader |
+| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | rules (`deck_results.py`, reader `pharma-deck-1`); task #763 reader |
+| Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | rules (`deck_results.py`, reader `cement-deck-1`); task #763 reader |
 | Insurance | Insurance; Life Insurance, General Insurance | life: solvency, expense_ratio, persistency_13m, persistency_61m, conservation; general: solvency, expense_ratio, combined_ratio, net_retention, net_commission, ronw (each KPI says which insurer it is for; others show `not_applicable`) | rules (IRDAI's results format, `kpireg/insurance_results.py`) |
 | Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |

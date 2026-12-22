@@ -124,7 +124,7 @@ Each point was checked against the sources listed at the end; where sources disa
 ### F. Agents (AXO)
 | Item | Status |
 |---|---|
-| Public MCP server `/mcp`, 21 read-only tools with annotations, `/.well-known/mcp.json` | Done (checked 12 Dec) |
+| MCP server `/mcp`, 21 read-only tools with annotations, `/.well-known/mcp.json` | Administrators only since 21 Dec 2026 (the owner, task #905); the three listing rows below are on hold until its plan is decided |
 | Listed in Claude's connectors directory | **P6** |
 | Listed in ChatGPT's apps/plugins directory: domain check file `/.well-known/openai-apps-challenge` | **S10** serves it from a server setting; **P6** gets the value, then submits |
 | Listed in the official MCP Registry (`server.json`) and the main MCP directories (Smithery, Glama, PulseMCP, mcp.so) | S10 (registry), **P6** (directories). 13 Dec, P6 part A: none listed. Claude's directory could not connect (fixed by task #695; part A2 retries); Smithery closed, PulseMCP paused and reads the registry, Glama appears to read it, mcp.so paid only; OpenAI needs a plugin ZIP (S10) |

@@ -67,7 +67,7 @@ def now_ist() -> datetime:
 def unfinished_week(now: datetime) -> str:
     """The ISO week that is not finished yet: always the current one. Saturday and Sunday count too, because the stored Friday close is written by the
     nightly refresh and may not be there yet. The newest week the card uses is therefore the last one completed before this one."""
-    from .calc import iso_week_key
+    from .weeks import iso_week_key        # not .calc: that loads numpy, pandas, scipy and sklearn (diversification/weeks.py)
     return iso_week_key(now.date())
 
 

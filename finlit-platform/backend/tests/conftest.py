@@ -109,6 +109,19 @@ def _learn_clean_once():
 
 
 @pytest.fixture(autouse=True)
+def _ai_outside_on_as_the_tests_were_written():
+    """Outside AI is off by default since 22 Dec 2026 (the owner; finlit/ai_modes.py, migration 334). The tests script the outside engines and
+    readers with fakes and were written with it on, so each test starts with this process's switch on, not yet read (a read follows the test
+    database, which tests/test_integration.py also keeps on). The default itself is tested where it matters (test_privacy_ai_713,
+    test_ai_modes_794), which call ai_modes.reset() first; local mode is tested by switching it off."""
+    from finlit import ai_modes
+    ai_modes.reset()
+    ai_modes._state.update(outside=True)
+    yield
+    ai_modes.reset()
+
+
+@pytest.fixture(autouse=True)
 def _fresh_hot_cache():
     """The website's short-lived answer cache (finlit/hotcache.py) lives in the process: each test starts with it empty, so a list one test read is never
     the answer another test (another database) gets."""
@@ -175,3 +188,18 @@ def pytest_sessionfinish(session, exitstatus):
     out = os.environ.get("PYTEST_FILE_TIMINGS")
     if out:
         Path(out).write_text(json.dumps({k: round(v, 2) for k, v in sorted(_FILE_SECONDS.items())}, indent=0) + "\n")
+
+
+def _forget_route_functions():
+    """FastAPI remembers up to 4,096 route functions in each of these caches, and a remembered route function keeps the whole app it belongs to."""
+    from fastapi.dependencies import models
+    for cached in (models._is_gen_callable_cached, models._is_async_gen_callable_cached, models._is_coroutine_callable_cached):
+        cached.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def _let_old_apps_go():
+    """The site builds one app and keeps it; the tests build a new one each time. Without this every finished test's app stayed in memory, millions of
+    objects by the end of a long run, and Python's own clean-up then froze the run for seconds in the middle of tests that measure time."""
+    yield
+    _forget_route_functions()
