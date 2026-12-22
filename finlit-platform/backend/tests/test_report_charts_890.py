@@ -131,22 +131,62 @@ def test_company_margins_chart_is_operating_profit_over_revenue_and_not_for_a_le
     assert charts.company_margins_chart(facts_of("A-I-financial-services--banks"), {}, "all") == (None, None)   # the margins note says why
 
 
-def test_pe_chart_is_the_reports_basis_against_the_median_and_names_a_company_without_one():
+def test_pe_chart_is_the_reports_basis_and_a_loss_or_tiny_profit_is_nm_never_a_bar():
     figs = {"as_of": "2026-12-18", "group": {"median_pe_ttm": 9.4},
-            "companies": {"A": {"market_cap": 9, "pe_ttm": 16.8}, "B": {"market_cap": 8, "pe_ttm": 20.2}, "C": {"market_cap": 7, "pe_ttm": None},
-                          "D": {"market_cap": 6, "pe_ttm": -4.0}, "E": {"market_cap": 5, "pe_ttm": 11.1}}}
-    c, why = charts.pe_chart(figs, {"C": "Loss Ltd"})
+            "companies": {"A": {"market_cap": 900000, "pe_ttm": 16.8}, "B": {"market_cap": 800000, "pe_ttm": 20.2},
+                          "C": {"market_cap": 700000, "pe_ttm": None},             # a loss over the four quarters
+                          "D": {"market_cap": 600000, "pe_ttm": -4.0},
+                          "T": {"market_cap": 500, "pe_ttm": 900.0},                # profit ₹0.56 Cr: under ₹1 Cr, n.m.
+                          "E": {"market_cap": 400000, "pe_ttm": 11.1}}}
+    c, why = charts.pe_chart(figs, {"C": "Loss Ltd", "T": "Tiny Ltd"})
     assert why is None and c["x"] == ["A", "B", "E"] and c["series"][0]["values"] == [16.8, 20.2, 11.1] and c["unit"] == "×"
     assert c["ref"] == {"label": "The group's median", "value": 9.4}
-    assert "No P/E" in c["note"] and "Loss Ltd" in c["note"] and "D" in c["note"]
+    assert "n.m. (not meaningful, so not drawn): Loss Ltd, D, Tiny Ltd" in c["note"] and "under ₹1 Cr" in c["note"]
+    assert "Market value over the last four quarters' profit attributable to shareholders" in c["note"]
     same_numbers(c)
-    c, why = charts.pe_chart({"companies": {"A": {"market_cap": 1, "pe_ttm": 5}}}, {})
+    c, why = charts.pe_chart({"companies": {"A": {"market_cap": 1000, "pe_ttm": 5}}}, {})
     assert c is None and "fewer than three" in why
+
+
+def test_a_quarter_blanked_as_a_provider_copy_is_never_drawn_and_is_named():
+    f = facts_of(CEMENT)
+    r1 = f["results_top"][1]
+    rev = list(r1["revenue"]); rev[0] = None                     # #907: the store blanks a quarter that copies another (results_of)
+    op = list(r1["operating_profit"]); op[4] = None
+    f["results_top"][1] = dict(r1, revenue=rev, operating_profit=op)
+    g, _ = charts.growth_chart(f, {r1["symbol"]: "Copied Ltd"}, "")
+    m, _ = charts.company_margins_chart(f, {r1["symbol"]: "Copied Ltd"}, "")
+    for c in (g, m):
+        assert "Copied Ltd" not in c["x"] and None not in c["series"][0]["values"]      # dropped, never interpolated
+        assert "Left out" in c["note"] and "Copied Ltd" in c["note"] and "repeated another quarter's figures" in c["note"]
+        assert len(c["x"]) == charts.TOP_RANK                                           # the next company takes its place
+        same_numbers(c)
+
+
+def test_one_bar_of_each_new_chart_recomputed_from_the_stores_matches_its_table_and_label():
+    f = facts_of(CEMENT)
+    raw = json.loads((FACTS / f"{CEMENT}.json").read_text())
+    from finlit.learn import figures as F
+    figs = {"as_of": raw["as_of"], "group": F.group_of(raw["companies"]), "companies": F.companies_of(raw["companies"])}
+    names = {c["symbol"]: c["name"] for c in raw["companies"]}
+    r = next(x for x in f["results_top"] if x["symbol"] == "SHREECEM")
+    co = next(c for c in raw["companies"] if c["symbol"] == "SHREECEM")
+    want = {"growth": round(100 * (r["revenue"][4] / r["revenue"][0] - 1), 1),
+            "company_margins": round(100 * r["operating_profit"][4] / r["revenue"][4], 1),
+            "pe": round(co["market_cap"] / co["ttm_net_profit"], 1),
+            "returns": round(co["return_1y"], 1)}
+    built = {"growth": charts.growth_chart(f, names, "")[0], "company_margins": charts.company_margins_chart(f, names, "")[0],
+             "pe": charts.pe_chart(figs, names)[0], "returns": charts.returns_chart(figs, names)[0]}
+    for cid, c in built.items():
+        i = c["x"].index(names["SHREECEM"])                       # the label is the company's own name
+        assert c["series"][0]["values"][i] == want[cid], cid       # the bar
+        assert c["table"]["rows"][i] == [names["SHREECEM"], want[cid]], cid   # its table row, the same number beside the same label
+        assert c["asOf"] == raw["as_of"], cid                     # the source date is the figures' own date
 
 
 def test_returns_chart_keeps_the_sign_and_the_median():
     c, why = charts.returns_chart(FIGS3, {"ULTRACEMCO": "UltraTech Cement Ltd"})
-    assert why is None and c["x"][0] == "UltraTech Cement Ltd" and c["series"][0]["values"] == [4.4, -33.9, -36.3]
+    assert why is None and c["x"][0] == "UltraTech Cement Ltd" and c["series"][0]["values"] == [4.4, -36.3, -33.9]
     assert c["ref"]["value"] == -25.4 and c["source"] and c["asOf"] == "2026-12-18"
     same_numbers(c)
     c, why = charts.returns_chart(None, {})
@@ -205,9 +245,9 @@ class FakeConn:
 
 
 FIGS3 = {"as_of": "2026-12-18", "group": {"median_pe_ttm": 24.5, "median_return_1y": -25.4},
-         "companies": {"ULTRACEMCO": {"share_of_value_pct": 50, "market_cap": 5, "pe_ttm": 40.4, "return_1y": 4.4},
-                       "ACC": {"share_of_value_pct": 30, "market_cap": 3, "pe_ttm": 23.6, "return_1y": -33.9},
-                       "AMBUJACEM": {"share_of_value_pct": 20, "market_cap": 2, "pe_ttm": 30.5, "return_1y": -36.3}}}
+         "companies": {"ULTRACEMCO": {"share_of_value_pct": 50, "market_cap": 350000, "pe_ttm": 40.4, "return_1y": 4.4},
+                       "ACC": {"share_of_value_pct": 30, "market_cap": 34000, "pe_ttm": 23.6, "return_1y": -33.9},
+                       "AMBUJACEM": {"share_of_value_pct": 20, "market_cap": 120000, "pe_ttm": 30.5, "return_1y": -36.3}}}
 
 
 def test_for_doc_builds_each_chart_on_its_section():

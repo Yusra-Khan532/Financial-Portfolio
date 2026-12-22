@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import logging
 import re
+from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import figures, measures, pack, sources
@@ -213,54 +214,97 @@ def _results(facts: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return [r for r in (facts or {}).get("results_top") or [] if r.get("symbol") not in left and len(r.get("quarters") or []) == 5]
 
 
+BLANK = ("not filed, or blanked by FinLit because the data provider repeated another quarter's figures (task #907); never filled in or "
+         "estimated")
+
+
+def _newest(rows: List[Dict[str, Any]]) -> Optional[List[str]]:
+    """The five quarters most of the largest companies share, among those ending with the newest quarter held."""
+    qs = [tuple(r["quarters"]) for r in rows if _ym(r["quarters"][4])]
+    if not qs:
+        return None
+    last = max(_ym(q[4]) for q in qs)
+    common = Counter(q for q in qs if _ym(q[4]) == last).most_common()
+    return list(max(common, key=lambda kv: (kv[1], _year_apart(kv[0][0], kv[0][4])))[0])
+
+
+def _pick(facts: Optional[Dict[str, Any]], need) -> Tuple[Optional[List[str]], List[Tuple[str, Any]], List[str]]:
+    """The newest quarter, the companies drawn for it (market value order, at most TOP_RANK: `need(r)` gives the bar's value or None), and the
+    companies passed over on the way because a figure of theirs is blank for the quarters needed (named in the chart's note)."""
+    rows = _results(facts)
+    newest = _newest(rows)
+    drawn: List[Tuple[str, Any]] = []
+    blank: List[str] = []
+    for r in rows:
+        if len(drawn) >= TOP_RANK:
+            break
+        if newest is None or list(r["quarters"]) != newest:
+            continue                    # its results are not for the newest quarter yet: another quarter's figures are not compared
+        v = need(r)
+        if v is None:
+            blank.append(r["symbol"])
+        else:
+            drawn.append((r["symbol"], v))
+    return newest, drawn, blank
+
+
+def _blank_note(blank: List[str], names: Dict[str, str], what: str) -> str:
+    if not blank:
+        return ""
+    return f" Left out, with no {what} held: {', '.join(names.get(s) or s for s in blank)} ({BLANK})."
+
+
 def growth_chart(facts: Optional[Dict[str, Any]], names: Dict[str, str], lender: str = "") -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
     """Each large company's revenue (a bank's interest earned) in the newest quarter against the same quarter a year earlier, the five-quarter
-    sum's growth beside it. A company whose oldest and newest quarters are not a year apart, or with no revenue a year earlier, is left out."""
+    sum's growth beside it. A blank quarter (not filed, or a provider copy the store blanked, #907) leaves the company out, named in the note."""
     what = {"all": "Interest earned", "some": "Revenue (a bank's: interest earned)"}.get(lender, "Revenue")
-    rows = []
-    for r in _results(facts):
-        q, rev = r["quarters"], r.get("revenue") or []
-        a, b = (_n(rev[0]), _n(rev[4])) if len(rev) == 5 else (None, None)
-        if _year_apart(q[0], q[4]) and a and a > 0 and b is not None:
-            rows.append((r["symbol"], q, _r(100 * (b / a - 1))))
-    if len(rows) < 3:
-        return None, f"{what} growth by company: fewer than three of the largest companies have the same quarter a year earlier held."
-    newest = max((t[1] for t in rows), key=lambda q: _ym(q[4]) or (0, 0))
-    rows = [t for t in rows if t[1] == newest][:TOP_RANK]
-    if len(rows) < 3:
-        return None, f"{what} growth by company: fewer than three of the largest companies have results for the newest quarter."
+
+    def need(r):
+        rev = r.get("revenue") or []
+        if len(rev) != 5 or not _year_apart(r["quarters"][0], r["quarters"][4]):
+            return None
+        a, b = _n(rev[0]), _n(rev[4])
+        return _r(100 * (b / a - 1)) if a and a > 0 and b is not None else None
+    newest, rows, blank = _pick(facts, need)
+    if newest is None or not _year_apart(newest[0], newest[4]) or len(rows) < 3:
+        return None, (f"{what} growth by company: fewer than three of the largest companies have both quarters held."
+                      + _blank_note(blank, names, "figure for one of the two quarters"))
     qs = (facts or {}).get("quarter_sums") or {}
     rv = qs.get("revenue") or []
-    group = _r(100 * (_n(rv[4]) / _n(rv[0]) - 1)) if len(rv) == 5 and _n(rv[0]) and _n(rv[4]) is not None and list(qs.get("quarters") or []) == list(newest) else None
-    note = (f"Each company's {what.lower()} in {_qwords(newest[4])} against {_qwords(newest[0])}, as filed. The group's figure "
-            f"is the sum of the {qs.get('companies')} largest companies with results for all five quarters." if group is not None else
-            f"Each company's {what.lower()} in {_qwords(newest[4])} against {_qwords(newest[0])}, as filed.")
-    return rank("growth", f"{what} growth by company, {_qwords(newest[4])} on {_qwords(newest[0])}", "%", [names.get(s) or s for s, _, _ in rows],
-                f"{what} growth", [g for _, _, g in rows], SRC_RESULTS, (facts or {}).get("as_of"), note,
+    group = (_r(100 * (_n(rv[4]) / _n(rv[0]) - 1)) if len(rv) == 5 and _n(rv[0]) and _n(rv[4]) is not None
+             and list(qs.get("quarters") or []) == list(newest) else None)
+    note = f"Each company's {what.lower()} in {_qwords(newest[4])} against {_qwords(newest[0])}, as filed."
+    if group is not None:
+        note += f" The group's figure is the sum of the {qs.get('companies')} largest companies with results for all five quarters."
+    note += _blank_note(blank, names, "figure for one of the two quarters")
+    return rank("growth", f"{what} growth by company, {_qwords(newest[4])} on {_qwords(newest[0])}", "%", [names.get(s) or s for s, _ in rows],
+                f"{what} growth", [g for _, g in rows], SRC_RESULTS, (facts or {}).get("as_of"), note,
                 ("The largest companies together", group)), None
 
 
 def company_margins_chart(facts: Optional[Dict[str, Any]], names: Dict[str, str], lender: str = "") -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-    """Each large company's operating margin (operating profit, EBITDA, over revenue) in the newest quarter, the group's beside it. Not for a
-    lender (its operating margin is measured against total income), said so."""
+    """Each large company's operating margin (operating profit, EBITDA, over revenue) in the newest quarter, the group's beside it. Never for a
+    lender or a group with lenders: their operating margin is on another basis (C2's lender basis), and the five-quarter margins chart's note
+    already says why, so nothing is drawn and nothing repeated. A blank quarter leaves the company out, named in the note."""
     if lender:
-        return None, None               # the five-quarter margins chart's note already says why a lender's margins are not drawn
-    rows = []
-    for r in _results(facts):
+        return None, None
+    got: Dict[str, Tuple[float, float]] = {}
+
+    def need(r):
         rev, op = r.get("revenue") or [], r.get("operating_profit") or []
         if len(rev) == 5 and len(op) == 5 and _n(rev[4]) and _n(rev[4]) > 0 and _n(op[4]) is not None:
-            rows.append((r["symbol"], r["quarters"], _r(100 * _n(op[4]) / _n(rev[4])), _n(rev[4]), _n(op[4])))
-    if len(rows) < 3:
-        return None, "Operating margin by company: fewer than three of the largest companies have revenue and operating profit for the newest quarter."
-    newest = max((t[1] for t in rows), key=lambda q: _ym(q[4]) or (0, 0))
-    rows = [t for t in rows if t[1] == newest][:TOP_RANK]
-    if len(rows) < 3:
-        return None, "Operating margin by company: fewer than three of the largest companies have results for the newest quarter."
-    tot_rev, tot_op = sum(t[3] for t in rows), sum(t[4] for t in rows)
-    note = (f"Operating profit (EBITDA) as a share of revenue in {_qwords(newest[4])}, as each company filed it. The group's figure is over "
-            "the companies drawn.")
-    return rank("company_margins", f"Operating margin by company, {_qwords(newest[4])}", "%", [names.get(s) or s for s, *_ in rows], "Operating margin",
-                [t[2] for t in rows], SRC_RESULTS, (facts or {}).get("as_of"), note,
+            got[r["symbol"]] = (_n(rev[4]), _n(op[4]))
+            return _r(100 * _n(op[4]) / _n(rev[4]))
+        return None
+    newest, rows, blank = _pick(facts, need)
+    if newest is None or len(rows) < 3:
+        return None, ("Operating margin by company: fewer than three of the largest companies have revenue and operating profit for the newest "
+                      "quarter." + _blank_note(blank, names, "revenue or operating profit for the quarter"))
+    tot_rev, tot_op = sum(got[s][0] for s, _ in rows), sum(got[s][1] for s, _ in rows)
+    note = (f"Operating profit (EBITDA) as a share of revenue in {_qwords(newest[4])}, as each company filed it. The group's figure is over the "
+            "companies drawn." + _blank_note(blank, names, "revenue or operating profit for the quarter"))
+    return rank("company_margins", f"Operating margin by company, {_qwords(newest[4])}", "%", [names.get(s) or s for s, _ in rows],
+                "Operating margin", [v for _, v in rows], SRC_RESULTS, (facts or {}).get("as_of"), note,
                 ("These companies together", _r(100 * tot_op / tot_rev) if tot_rev > 0 else None)), None
 
 
@@ -269,19 +313,28 @@ def _by_value(figs: Optional[Dict[str, Any]]) -> List[Tuple[str, Dict[str, Any]]
     return sorted(cos.items(), key=lambda kv: -(_n(kv[1].get("market_cap")) or -1))
 
 
+PE_MIN_EARNINGS_CR = 1.0             # a P/E on four quarters' profit under ₹1 Cr is not meaningful (n.m.), never a bar
+
+
 def pe_chart(figs: Optional[Dict[str, Any]], names: Dict[str, str]) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-    """The P/E of the largest companies (on the last four quarters' profit, figures.pe_ttm: the report's live basis) against the group's median.
-    A company with a loss over the four quarters has no P/E: named in the note, never drawn as a number."""
-    top = _by_value(figs)[:TOP_RANK]
-    drawn = [(s, _r(_n(c.get("pe_ttm")))) for s, c in top if (_n(c.get("pe_ttm")) or 0) > 0]
-    loss = [names.get(s) or s for s, c in top if _n(c.get("pe_ttm")) is None or (_n(c.get("pe_ttm")) or 0) <= 0]
+    """The P/E of the largest companies on the report's live basis (figures.pe_ttm: market value ÷ the last four quarters' profit attributable to
+    shareholders) against the group's median. A loss, a profit under ₹1 Cr, or four quarters not held is "n.m." with its reason in the note,
+    never a bar."""
+    drawn, nm = [], []
+    for s, c in _by_value(figs)[:TOP_RANK]:
+        pe, mc = _n(c.get("pe_ttm")), _n(c.get("market_cap"))
+        if pe and pe > 0 and mc and mc / pe >= PE_MIN_EARNINGS_CR:
+            drawn.append((s, _r(pe)))
+        else:
+            nm.append(names.get(s) or s)
     if len(drawn) < 3:
-        return None, "P/E of the largest companies: fewer than three of them have a P/E on the night's figures."
+        return None, "P/E of the largest companies: fewer than three of them have a meaningful P/E on the night's figures."
     g = (figs or {}).get("group") or {}
-    note = ("Share price over the last four quarters' profit attributable to shareholders (continuing operations where material), the basis of "
+    note = ("Market value over the last four quarters' profit attributable to shareholders (continuing operations where material), the basis of "
             f"the P/E in this report. The median covers the companies worth ₹{figures.BIG_CR} Cr or more.")
-    if loss:
-        note += f" No P/E (a loss or no profit over the four quarters, or not held): {', '.join(loss)}."
+    if nm:
+        note += (f" n.m. (not meaningful, so not drawn): {', '.join(nm)}, with a loss or a profit under ₹{PE_MIN_EARNINGS_CR:.0f} Cr over the "
+                 "last four quarters, or four quarters not held.")
     return rank("pe", "P/E of the largest companies", "×", [names.get(s) or s for s, _ in drawn], "P/E", [v for _, v in drawn], SRC_VALUE,
                 (figs or {}).get("as_of"), note, ("The group's median", _r(_n(g.get("median_pe_ttm"))))), None
 
