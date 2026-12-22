@@ -485,3 +485,11 @@ async def test_the_page_company_own_words_still_get_the_card():
 
 def test_plural_possessives_of_holders_are_not_another_company():
     assert not PG.OTHER_NAME.search("What is the FIIs' stake in this stock?") and not PG.OTHER_NAME.search("Have DIIs’ holdings risen in this stock?")
+
+
+@pytest.mark.parametrize("q", ["What guidance did the RBI give on rates?", "What guidance does SEBI give on mutual fund risk?",
+                               "What did the RBI governor say about inflation on the call?", "What did the finance minister say about demand on the call?",
+                               "What is the government's guidance on the fiscal deficit?", "What did the Fed say about demand on its last call?"])
+def test_a_regulator_or_the_government_is_never_the_page_company_management(q):
+    # B3's check layer (22 Dec): what a regulator, the government or a central bank says is not the page company's call
+    assert PG.asks_page(q) is None
