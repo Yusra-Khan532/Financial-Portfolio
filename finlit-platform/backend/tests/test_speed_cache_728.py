@@ -34,6 +34,7 @@ from test_auth import app, new_client, signed_in  # noqa: F401  (fixtures + help
 from test_discovery import exchange, seed
 from test_integration import ingested, make_settings, store  # noqa: F401
 from test_results import seeded  # noqa: F401
+from waits import settled
 
 pg = pytest.mark.integration
 HUB_BEFORE = Path(__file__).parent / "fixtures" / "learn_hub_before_728.txt"
@@ -150,7 +151,7 @@ async def test_the_kept_board_follows_the_ttl_the_day_and_the_discovery_job(app,
     # wait for that background rebuild itself (task #864: 20 event-loop turns were not always enough for its database read under load)
     pending = list(CACHE._refreshing.values())
     if pending:
-        await asyncio.wait_for(asyncio.gather(*pending), timeout=10)
+        await settled(asyncio.gather(*pending))
     assert len(calls) == 2
     clock.t += 600 + 1800 + 1                                         # past both: built while the visitor waits
     await _client_get(app, "/api/discovery/board")
