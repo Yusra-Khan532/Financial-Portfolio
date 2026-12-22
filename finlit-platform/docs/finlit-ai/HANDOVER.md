@@ -22,6 +22,20 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 22 Dec 2026, 13:50 UTC (19:20 IST): changes since 08:50 (read first)
+
+- **39 PRs merged through trains today**: train 1 (10) and train 2 (9) at 12:22-12:23, train 3 (5) at 12:36, train 4 (7) at 12:55, train 5 (8) at 13:47. Train 6 (PR #2210, 10 PRs) is in CI; train 7 is built when its PRs are green (#2165 draft gate, #2176 FinLit AI for paid members, #2211, #2197, #2213, #2198, #2222, #2183, #2231, #2233, #2185, #2230, #2235).
+- **Four lanes, reused**: lane 1 TRAIN (claude/merge-train, PR #2190), lane 2 TRAIN2 (PR #2203), lane 3 TRAIN3 (claude/merge-train-3, PR #2210), lane 4 TRAIN4 (session_01BUFeL7wETmxQn13LuVk99E, claude/merge-train-4, PR #2224). A lane whose train merged takes the next train by `git merge --ff-only <newest train head>` (its old head is an ancestor), so no force push; the PR is retitled "TRAIN n (never merge)". Train PRs never merge.
+- **Merge window with the other sessions** (agreed 10:47-11:49 UTC): the other coordinator (task #914) and the repository-analysis session merge only at UTC minutes 00-19 (IST :30-:49); trainmerge.sh waits during it. A note asking the same is on tasks #917, #919 and #920 (their session couldn't be messaged).
+- **Stacked-train freshness** (trainfresh.py): main commits that are not an ancestor train's merges are judged exactly as pr_freshness.py judges a PR (the owner's rule, #2052): fresh if at most 3, or none touches backend/.github/deploy. Before, any such commit made the train stale, which is stricter than the owner's rule.
+- **TRAP, keep in mind**: train 2 took #2165 out with a revert commit (c28df36). Every train since descends from it, so #2165's old head counts as merged there and its changes stay reverted. The train that carries #2165 must first `git revert --no-edit c28df36`, then merge #2165 (7525fd9), and check that backend/tests/test_ci_draft_gate.py and the draft guard on every workflow job are present. Main is unaffected (each PR squash-merges with its own head). Found by CI-speed.
+- **Pre-merging a conflicting PR into another** (to get it into a train early) leaves it "dirty" against main once the first PR squash-merges; the owner then merges main in once more. Happened to #2211, #2197, #2213, #2198, #2074, #2222.
+- **Stacked PRs with a non-main base** (AI-CONTENT's #2194 → #2202 → #2215 → #2223 on #2188) can't ride a train; after each lands, AI-CONTENT retargets the next to main and merges main in.
+- **CI waste**: trainmerge.sh now cancels the queued codeql and platform-image runs of a train's intermediate merges (the owner's standing rule; Platform CI's concurrency already cancels its own). The Actions queue was 96 runs at 13:20; the live site lags main by about two hours for that reason.
+- **Jobs**: the 10-minute settle before every run-alone turn idled the box for hours (C2: #2213 starts after 60 s of nothing running). company-mix has never run (about 5 h behind three different heavy jobs) and kpi-registry not since 10:01: C2 is to cover a bounded turn for never-run light jobs in #2213 before train 7.
+- **Statements**: 348 stored / 135 null of the 483 cited companies at 13:18 (331/152 at 07:22), none dropped since 07:22; #2171 and #2206 merged in train 4.
+- **Owner, optional, nothing blocks**: #839 promise tracker look (TCS or INFY, signed in); open TITAGARH, JWL, ORIRAIL, CARERATING, ICRA, MEDPLUS, VIJAYPD and KMEW pages signed in (A3-even-2's guard refused live-side-effect calls); #2046's server-side proof (ci_reds file); the merge-queue setting question.
+
 ## 22 Dec 2026, 08:50 UTC (14:20 IST): changes since 06:20 (read first)
 - **Three merge-train lanes.** Lane 1 TRAIN (session_01BUFeL8zQjheXTppBz7HTbj, branch `claude/merge-train`, PR #2190). Lane 2 TRAIN2
   (session_01BUFeL8r3hXqrqbgCpoDiB8, its own branch, PR #2203). Lane 3 TRAIN3 (session_01BUFeL5qvvonaXiQZokvE17, branch
