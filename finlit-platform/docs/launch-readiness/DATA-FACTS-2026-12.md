@@ -58,7 +58,7 @@ How it was made: two read-only searches of the whole repository (backend, site-a
 - **F37.** Company logos are loaded by the visitor's browser from Logo.dev (`img.logo.dev`), so Logo.dev receives the visitor's internet address and the page as referrer. `frontend/src/lib/logoCdn.ts:2-7`; `backend/finlit/config.py:124-126`.
 
 ### The AI-assistant connector
-- **F38.** The connector at `/mcp` needs no account, keeps no record of who asked what, keeps per-tool daily counts in Redis for 45 days and limits requests by internet address. `backend/finlit/mcp/server.py:1, 37, 123-130, 182`; `Legal.tsx:31`.
+- **F38.** The connector at `/mcp` answers FinLit's administrators only since 21 Dec 2026 (task #905), keeps no record of who asked what, keeps per-tool daily counts in Redis for 45 days and limits requests by internet address. `backend/finlit/mcp/server.py:1, 37, 123-130, 182`; `Legal.tsx:31`.
 
 ## B. Where it is stored
 
