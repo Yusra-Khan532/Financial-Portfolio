@@ -7,6 +7,7 @@ import { apiGet, apiSend } from "./api";
 import { useAuth } from "./auth";
 import { DEMO } from "./demo";
 import type { Sentiment } from "./sentiment";
+import { codeText } from "./companyLabel";
 
 export type KindFiling = { n: number; d: string; t: string | null; l: string | null; dates: string[]; /** task #365: the newest filing's sentiment, null while not scored */ snt?: Sentiment | null };
 export type ChangesCompany = { s: string; n: string; ev: Record<string, KindFiling> };
@@ -76,7 +77,9 @@ export function headline(data: Changes | undefined, total: number, listName: str
 /** "Not in Discover yet: Wheels India (WHEELS). Filings as the companies reported them to NSE in the last 90 days; not a recommendation." */
 export function footnote(data: Changes | undefined, nameOf: (s: string) => string | undefined): string {
   const days = data?.days ?? 90;
-  const np = (data?.notPlaced ?? []).map((x) => { const nm = nameOf(x.s) || (x.n !== x.s ? x.n : ""); return nm ? `${nm} (${x.s})` : x.s; });
+  // task #867 (the owner's check of 22 Dec 2026: "Reliable Ventures India Ltd (532124)" on the watchlist page): a BSE-only company's code is never shown
+  // bare; it reads "BSE 532124" (companyLabel.codeText), as on every other list. An NSE symbol is unchanged.
+  const np = (data?.notPlaced ?? []).map((x) => { const nm = nameOf(x.s) || (x.n !== x.s ? x.n : ""); return nm ? `${nm} (${codeText(x.s)})` : codeText(x.s); });
   const head = np.length ? `Not in Discover yet: ${np.slice(0, 8).join(", ")}${np.length > 8 ? ` and ${np.length - 8} more` : ""}. ` : "";
   return `${head}Filings as the companies reported them to NSE in the last ${days} days; not a recommendation.`;
 }

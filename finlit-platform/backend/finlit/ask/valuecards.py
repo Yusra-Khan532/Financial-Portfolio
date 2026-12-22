@@ -44,11 +44,14 @@ def norm(question: str) -> str:
 
 def asks_value(question: str) -> Optional[str]:
     """'pe_history', 'peers' or 'debt' for a question these cards answer, or None. Pure: tested."""
+    from .pagecards import wrong_subject
     q = norm(question)
     if not q or len(q) > 200 or NOT.search(q):
         return None
     if PE_HIST.search(q):
-        return "pe_history"
+        return "pe_history" if not wrong_subject(q, history=True) else None
+    if wrong_subject(q):
+        return None
     if PEERS.search(q):
         from .pagecards import trend_metric
         return "peers" if trend_metric(q) else None
