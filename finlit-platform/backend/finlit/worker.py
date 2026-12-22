@@ -671,6 +671,19 @@ async def serve_one(client: FinEdgeClient, store: Store, symbol: str, statement:
     return result
 
 
+async def _visitor_waits(store: Store, items: List[Tuple[str, str]]) -> List[Tuple[str, str]]:
+    """Task #916: of the claimed companies, those a visitor is waiting for right now (the API sets pending:<symbol>:<statement> for every build it waits
+    on; a background refresh from the refresh lane has none). Redis trouble counts as waiting, as before."""
+    out = []
+    for sym, st in items:
+        try:
+            if await store.redis.exists(f"pending:{sym.upper()}:{st}"):
+                out.append((sym, st))
+        except Exception:
+            out.append((sym, st))
+    return out
+
+
 async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, idle_seconds: float = 0.5, recheck_seconds: float = QUEUE_RECHECK_S,
                       lanes: int = ONDEMAND_LANES) -> int:
     """With loop=True the idle wait watches a Redis flag set by enqueue, and looks at Postgres only when the flag is up (or every
@@ -704,12 +717,12 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
     serving: set = set()      # the visitor lanes now running (not the pre-warm one): while any runs, the bulk jobs' flag is kept up
     flag_at = [0.0]
 
-    def start(items, low: bool = False):
+    def start(items, low: bool = False, refresh: bool = False):
         for sym, st in items:
             task = asyncio.create_task(lane_low(sym, st) if low else lane(sym, st))
             active.add(task)
             task.add_done_callback(active.discard)
-            if not low:
+            if not low and not refresh:   # task #916: a background refresh holds a lane but does not keep the bulk jobs waiting
                 serving.add(task)
                 task.add_done_callback(serving.discard)
                 flag_at[0] = time.monotonic()
@@ -746,12 +759,15 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
                     more = len(items) >= free
                     if items:
                         log.info("claimed %s (lanes busy %d of %d)", ", ".join(f"{a}/{b[:4]}" for a, b in items), len(active) + len(items), lanes)
-                        try:
-                            await store.redis.set(store.READER_FLAG, 1, ex=120)   # tells the bulk jobs to wait while these are prepared
-                        except Exception:   # nosec B110
-                            pass
+                        waited = await _visitor_waits(store, items)
+                        if waited:
+                            try:
+                                await store.redis.set(store.READER_FLAG, 1, ex=120)   # tells the bulk jobs to wait while these are prepared
+                            except Exception:   # nosec B110
+                                pass
                         total += len(items)
-                        start(items)
+                        start([it for it in items if it in waited])
+                        start([it for it in items if it not in waited], refresh=True)
                         continue   # more may be waiting and a lane may still be free
                     if not active:
                         try:
