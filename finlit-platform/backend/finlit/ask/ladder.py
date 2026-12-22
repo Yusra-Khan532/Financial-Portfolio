@@ -480,6 +480,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if isinstance(got, dict) and str(got.get("text") or "").strip():
                 return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []), "tools": list(got.get("tools") or []),
                         "pages": list(got.get("pages") or [])}
+        from . import sums
+        worked = sums.answer(question)                  # OWN-AI, 22 Dec 2026: a money sum with its own numbers, worked with its formula
+        if worked is not None:
+            return {"rung": "data", "via": "calc", "text": worked[0], "calls": [], "tools": [], "pages": worked[1]}
         if personal_of(question):                       # OWN-AI, 22 Dec 2026: the member's own money: describe, never advise
             text, links = personal_text(question)
             return {"rung": "have", "via": "personal", "text": text, "calls": [], "tools": [], "pages": links}
