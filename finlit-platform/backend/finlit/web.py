@@ -23,6 +23,17 @@ from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
 
+# Task #664 part 2: each company page's sitemap day. `changed`: the last time its own figures were seen to change (seo_facts.changed_at, never a new
+# price); `results`: else the latest results day (FinLit's results calendar) on or before its figures were last built, the day those figures changed.
+# Neither known: no date (seo.sitemap_xml leaves lastmod out).
+# One grouped join (only the calendar's result rows, never a walk through each company's news), run at most once an hour (the sitemap is cached).
+COMPANY_DATES = ("SELECT c.symbol, f.changed::date AS changed, max(i.item_date) AS results "
+                 "FROM companies c "
+                 "LEFT JOIN (SELECT symbol, max(changed_at) AS changed, max(built_at) AS built FROM seo_facts GROUP BY symbol) f ON f.symbol = c.symbol "
+                 "LEFT JOIN feed_items i ON i.kind = 'result' AND i.symbol = c.symbol AND i.item_date <= COALESCE(f.built::date, current_date) "
+                 "WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') "
+                 "GROUP BY c.symbol, f.changed ORDER BY c.symbol")
+
 log = logging.getLogger("finlit.web")
 
 # Task #708: a crawler whose page lookup found the database busy twice gets a 503 with Retry-After instead of the plain shell, whose title is the
@@ -81,14 +92,16 @@ async def fund_row(pool, code: int) -> Optional[dict]:
 # Logos and icons other sites may show (task #717, 13 Dec 2026). Every answer carries Cross-Origin-Resource-Policy: same-site (security.py), so a
 # browser refused to draw a FinLit logo on any other site: Claude's connector directory said "Couldn't load an image from this URL" for
 # /brand/icon-512.png (the founder's prompt P6 part A2), and the same held for OpenAI's directory, MCP lists and any page linking a FinLit logo.
-# These public images say cross-origin instead (and any site may read them); every other file and page keeps same-site.
+# These public images say cross-origin instead (and any site may read them); every other file and page keeps same-site. Task #919 (22 Dec 2026): the
+# blog's share pictures too, which each article names in og:image and in its structured data; Google Images' large preview is drawn on Google's page.
 SHARED_ROOT_IMAGES = frozenset({"favicon.ico", "favicon-16.png", "favicon-32.png", "favicon-48.png", "favicon-96.png", "favicon-theme.svg",
                                 "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og-finlit-1200x630.png"})
 
 
 def shared_image(rel: str) -> bool:
-    """A public logo, icon or share picture that other sites may show: everything under /brand/ and the icons at the site root."""
-    return rel.startswith("brand/") or rel in SHARED_ROOT_IMAGES
+    """A public logo, icon or share picture that other sites may show: everything under /brand/, the blog's share pictures
+    (/blog/og/) and the icons at the site root."""
+    return rel.startswith(("brand/", "blog/og/")) or rel in SHARED_ROOT_IMAGES
 
 
 def _cache_control(rel: str) -> str:
@@ -307,7 +320,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     log.warning("seo lookup failed for %s", p, exc_info=True)
                     return None
         if p in seo.PUBLIC:
-            return seo.render_static(base, p)
+            from . import seo_lists
+            return seo.render_static(base, p, await seo_lists.of(request.app, p))     # task #921: a hub's own list, linked
         if seo.is_private(p):
             return seo.render_private(base, p)
         return seo.render_generic(base, p)
@@ -323,11 +337,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             body = cached.decode() if isinstance(cached, bytes) else cached
         else:
             async with request.app.state.store.pool.acquire() as conn:
-                rows = await conn.fetch("SELECT c.symbol, c.updated_at FROM companies c WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') ORDER BY c.symbol")
+                rows = await conn.fetch(COMPANY_DATES)
             groups = await directory(request)
             try:
                 async with request.app.state.store.pool.acquire() as conn:
-                    fund_codes = tuple(r["code"] for r in await conn.fetch(f"SELECT code FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
+                    fund_codes = tuple((r["code"], r["day"]) for r in await conn.fetch(f"SELECT code, GREATEST(aum_asof, ter_date) AS day FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
             except Exception:   # nosec B110 - no fund table yet: the sitemap just leaves funds out
                 fund_codes = ()
             try:
@@ -350,8 +364,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             except Exception:   # nosec B110 - no data story table yet: the sitemap just leaves them out
                 stories = None
             from .learn.site import sitemap_paths
-            body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["updated_at"].date() if r["updated_at"] else None) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories)
+            from . import content_dates
+            body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
+                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories,
+                                   content_dates.dated())
             try:
                 await redis.set(seo.SITEMAP_KEY, body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time

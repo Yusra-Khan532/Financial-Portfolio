@@ -9,7 +9,7 @@ const served = typeof document === "undefined" ? null : { page: oneAddress(locat
 
 /** A page's one address: no double or trailing slash, a company's or an ETF's symbol in capitals, a company list's letter small (as seo.py writes them). */
 export function oneAddress(pathname: string): string {
-  const [head, value, ...rest] = pathname.split("/").filter(Boolean);
+  const [head, value, ...rest] = pathname.replace(/%26/g, "&").split("/").filter(Boolean);   // an in-app link writes M&M as M%26M; the server writes "&"
   if (!head) return "/";
   const one = value === undefined ? [] : [head === "stocks" || head === "etfs" ? value.toUpperCase() : head === "companies" ? value.toLowerCase() : value];
   return "/" + [head, ...one, ...rest].join("/");

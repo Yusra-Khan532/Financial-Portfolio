@@ -447,7 +447,8 @@ async def _fetch_dhan_levels(app, code: str) -> List[Dict[str, Any]]:
 def _client(app) -> FinEdgeClient:
     c = getattr(app.state, "index_client", None)
     if c is None:
-        c = app.state.index_client = FinEdgeClient(app.state.settings)
+        from .finedge import live_client   # #899: the app's own FinEdge calls are live calls: marked, so the capture never sends beside them
+        c = app.state.index_client = live_client(FinEdgeClient(app.state.settings), getattr(getattr(app.state, "store", None), "redis", None))
     return c
 
 

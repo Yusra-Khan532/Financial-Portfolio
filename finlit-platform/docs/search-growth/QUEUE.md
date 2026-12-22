@@ -136,11 +136,12 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 
 | Item | Status | Next |
 |---|---|---|
-| Public MCP server, 21 read-only tools | Done | |
-| MCP Registry entry | Done 13 Dec | |
-| MCP server's own text names what it holds (#678 part) | In PR #1677 | Merge, then **P6 part A4**: re-sync and self-test "TCS latest quarter" |
-| Claude connectors directory | Approved, not published | **Founder publishes after A4 shows FinLit's tool answering** |
-| ChatGPT apps directory (P6 part B) | Founder | After the founder's OpenAI identity check |
+| MCP server, 21 read-only tools | Administrators only since 21 Dec 2026 (the owner, task #905) | The owner decides its plan |
+| MCP Registry entry | Still active on 22 Dec, though the server is closed | Founder: withdraw it or leave it (`AI-ANSWERS-2026-12-22.md`) |
+| MCP server's own text names what it holds (#678 part) | In PR #1677 | On hold with the server: do not run P6 part A4 |
+| Claude connectors directory | Approved, not published | On hold with the server: do not publish |
+| ChatGPT apps directory (P6 part B) | On hold with the server | Do not upload |
+| Every page type read as an AI crawler, scored, and the gaps closed (task #913) | In review 22 Dec | `AI-ANSWERS-2026-12-22.md`; live check after the deploy |
 | Pages work without JavaScript | Done (S5) and S3 | |
 | Labelled buttons and fields (accessibility tree) | Building | L5 accessibility audit (#671), worker 6 (given 18 Dec, 14:00 IST) |
 | No bot challenge on public pages | Done (P3) | |
