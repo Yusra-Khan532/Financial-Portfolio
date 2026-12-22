@@ -57,11 +57,17 @@ MGMT_ASK = re.compile(r"\bwhat guidance\b|\bguidance (?:did|has|does) (?:the )?(
 FUNDING = re.compile(r"\bfund(?:ed|ing|s)?\b|\bdebt\b|\bborrow\w*\b|\baccruals?\b|\bequity\b|\bcash\b|\brais\w*\b|\bqip\b|\brights issue\b", re.I)
 
 
+# Not the page company's management: a regulator, the government or a central bank (B3's check layer, 22 Dec 2026: "What guidance did the RBI
+# give on rates?" took the call card).
+NOT_MGMT = re.compile(r"\brbi\b|\bsebi\b|\birdai\b|\bpfrda\b|\bgovernment'?s?\b|\bregulators?'?s?\b|\bgovernor\b|\bfinance minist\w*\b|"
+                      r"\bministry\b|\bminister\b|\bfed\b|\bfederal reserve\b|\bcentral bank\b|\becb\b|\bimf\b|\bworld bank\b")
+
+
 def call_topics(question: str) -> List[str]:
     """The sections (at most two, in TOPICS order) a question about what management said in its last call asks for: 'demand', 'guidance',
     'margins', 'capex', 'risks'; [] when it is not such a question. Pure: tested."""
     q = norm(question)
-    if re.search(r"\bcall options?\b|\bcall writ\w*\b|\bput\b", q):
+    if re.search(r"\bcall options?\b|\bcall writ\w*\b|\bput\b", q) or NOT_MGMT.search(q):
         return []
     if not (CALL.search(q) and SAID.search(q)) and not MGMT_ASK.search(q):
         return []
