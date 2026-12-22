@@ -1,5 +1,6 @@
 /* Superinvestor portfolios (pages/Superinvestors.tsx, task #212). Only the site's tokens, so light and dark themes follow. Prefix: si-. */
 .si { display: grid; gap: 18px; padding-bottom: 48px; min-width: 0; }
+.si-load { min-height: 100vh; align-content: start; }   /* task #918: the disclaimer and the footer stay below the screen while the filings are read */
 .si .gate, .si .gate > div { min-width: 0; }
 .si-wait, .si-empty { margin: 0; padding: 14px 16px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); color: var(--muted); font-size: var(--fs-14); }
 

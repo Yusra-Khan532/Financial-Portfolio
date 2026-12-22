@@ -40,7 +40,7 @@ export function DataStoryPage() {
   return (
     <div className="wrap dst">
       <nav className="dst-crumbs" aria-label="Breadcrumb"><Link to="/research">Research</Link><span aria-hidden="true">/</span><Link to="/research/data">Data stories</Link></nav>
-      {q.isLoading ? <div className="skeleton" style={{ height: 520 }} />
+      {q.isLoading ? <div className="skeleton" style={{ height: 520, minHeight: "100vh" }} />
         : q.isError || !s ? (
           <div className="card dst-empty">
             <h1 className="ui-title">{status === 404 ? "There is no data story at this address" : status === 503 ? "The figures are being prepared" : "This data story could not be loaded"}</h1>

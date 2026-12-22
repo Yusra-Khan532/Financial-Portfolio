@@ -11,8 +11,12 @@
 .ck-btns .ck-btn { min-width: 112px; height: 44px; }
 @media (max-width: 760px) {
   .ck-banner { left: 8px; right: 8px; bottom: calc(var(--ui-bar-h, 56px) + 9px + env(safe-area-inset-bottom, 0px)); }
-  .ck-in { flex-direction: column; align-items: stretch; padding: 12px; }
-  .ck-text { font-size: var(--fs-13); }
+  /* task #918: the box covered 22.6% of a phone's first screen. The same words and the same two buttons, with the privacy link on the buttons' line
+     in place of a line of its own, and tighter lines and gaps */
+  .ck-in { position: relative; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
+  .ck-text { font-size: var(--fs-13); line-height: 1.4; }
+  .ck-text a { position: absolute; left: 12px; bottom: 10px; display: flex; align-items: center; height: 44px; }
+  .ck-btns { margin-left: 100px; }
   .ck-btns .ck-btn { flex: 1; min-width: 0; }
 }
 @media print { .ck-banner { display: none; } }

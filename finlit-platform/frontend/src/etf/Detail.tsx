@@ -47,7 +47,8 @@ export function EtfDetailPage() {
     return <div className="wrap etf-page"><div className="etf-state"><h2>We do not have an ETF with the symbol {sym}</h2><p>Check the spelling, or search the full list.</p><Link className="btn primary" to="/etfs">All ETFs</Link></div></div>;
   }
   if (isError && !data) return <div className="wrap etf-page"><ErrorState what="This ETF" onRetry={() => refetch()} /></div>;
-  if (isLoading || !data) return <div className="wrap etf-page"><Skeleton rows={6} /></div>;
+  // task #918: the wait has the page's own first line and fills the screen, so nothing jumps when the ETF arrives (the page moved by 0.89 on a computer)
+  if (isLoading || !data) return <div className="wrap etf-page etf-detail etf-wait"><nav className="etf-crumb" aria-label="Breadcrumb"><Link to="/etfs">← All ETFs</Link></nav><Skeleton rows={6} /></div>;
   const d = data;
   const termKey = d.category ? CATEGORY_TERM[d.category] : undefined;
 

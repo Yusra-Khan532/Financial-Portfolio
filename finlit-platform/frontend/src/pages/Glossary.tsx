@@ -93,24 +93,14 @@ export function GlossaryPage() {
   const heading = one ? one.term : query ? `Results for “${query}”${tab === "nu" ? " in New and updated" : ""}` : tab === "fw" ? FINLIT_WORDS : tab === "nu" ? `New and updated${nuLetter ? `: ${nuLetter}` : ""}` : letter;
   const sub = query ? `${list.length} term${list.length === 1 ? "" : "s"} match` : countLine(list.length);
 
-  return (
-    <div className="wrap gp sp">
-      <nav className="gp-crumb" aria-label="Breadcrumb"><span>Learn</span><span aria-hidden="true">›</span><span aria-current="page">Glossary</span></nav>
-      <header className="gp-head card" aria-labelledby="gp-title">
-        <div className="gp-head-top">
-          <div><p className="gp-eyebrow">{one ? "Learn · Glossary" : "Learn"}</p><h1 id="gp-title" className="ui-title ui-title--read">{one ? one.term : "Glossary"}</h1><p className="gp-desc">{DESC(C.terms)}</p></div>
-          <nav className="gp-links" aria-label="Related pages"><Link to="/blog">Insights &amp; blog →</Link><Link to="/faq">FAQs →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
-        </div>
-        <label className="gp-search"><Icon name="search" /><input ref={box} type="search" value={q} onChange={(e) => { setQ(e.target.value); fresh(); if (one) nav("/glossary"); }} placeholder={SEARCH_HINT(C.terms)} aria-label="Search the glossary" /><kbd>Ctrl K</kbd></label>
-        <div className="gp-tiles">{tiles(C).map((x) => <div key={x.k} className="gp-tile"><span>{x.k}</span><b>{fmtCount(x.v)}</b><small>{x.s}</small></div>)}</div>
-        <p className="gp-edu">{EDU}</p>
-      </header>
-
+  // task #918: a term's own page answers what the visitor searched for on the first screen: the meaning under the name, then the term itself. The
+  // glossary's counts are the glossary's page only; its views and topics come after the term (on a computer the topics keep their column on the left)
+  const views = (
       <div className="gp-tabs" role="group" aria-label="Views">
         {tabs(C).map((t) => <button key={t.id} type="button" className="gp-tab" aria-pressed={!one && !query && tab === t.id} onClick={() => { setTab(t.id); setQ(""); setNuLetter(""); fresh(); if (one) nav("/glossary"); }}><b>{t.title}</b><small>{t.sub}</small></button>)}
       </div>
-
-      <div className="gp-cols">
+  );
+  const side = (
         <aside className="gp-side" aria-label="Topics">
           <p className="gp-k">Topic</p>
           <label className="gp-topsel"><span className="sr-only">Topic</span><select value={topic} onChange={(e) => { setTopic(e.target.value); setTab("az"); fresh(); if (one) nav("/glossary"); }}>
@@ -122,7 +112,8 @@ export function GlossaryPage() {
           {/* task #748: "Your bookmark" (task #315) moved here from the dashboard's old Learn section, which the 16 Dec pack removed; the Word of the Day link opens it */}
           <div id="your-bookmarks" className="gp-bms"><YourBookmarks terms={TERMS} /></div>
         </aside>
-
+  );
+  const main = (
         <section className="gp-main" aria-labelledby="gp-h">
           {one ? <p className="gp-back"><Link to="/glossary">All {fmtCount(C.terms)} glossary terms</Link></p> : tab === "az" && !query && (<>
             <div className="gp-letters" role="group" aria-label="Letters">{LETTERS.map((l) => <button key={l} type="button" aria-pressed={letter === l} disabled={!counted[l]} onClick={() => { pickLetter(l); fresh(); }}>{l}</button>)}</div>
@@ -146,8 +137,28 @@ export function GlossaryPage() {
               <div>{LETTERS.filter((l) => l !== letter && counted[l]).map((l) => <button key={l} type="button" onClick={() => { pickLetter(l); fresh(); document.getElementById("gp-h")?.scrollIntoView?.({ block: "start", behavior: "smooth" }); }}><b>{l}</b> {counted[l]}</button>)}</div>
             </div>)}
         </section>
+  );
+
+  return (
+    <div className={"wrap gp sp" + (one ? " gp-one" : "")}>
+      <nav className="gp-crumb" aria-label="Breadcrumb"><span>Learn</span><span aria-hidden="true">›</span><span aria-current="page">Glossary</span></nav>
+      <header className="gp-head card" aria-labelledby="gp-title">
+        <div className="gp-head-top">
+          <div><p className="gp-eyebrow">{one ? "Learn · Glossary" : "Learn"}</p><h1 id="gp-title" className="ui-title ui-title--read">{one ? one.term : "Glossary"}</h1><p className="gp-desc">{one ? one.meaning : DESC(C.terms)}</p></div>
+          <nav className="gp-links" aria-label="Related pages"><Link to="/blog">Insights &amp; blog →</Link><Link to="/faq">FAQs →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
+        </div>
+        <label className="gp-search"><Icon name="search" /><input ref={box} type="search" value={q} onChange={(e) => { setQ(e.target.value); fresh(); if (one) nav("/glossary"); }} placeholder={SEARCH_HINT(C.terms)} aria-label="Search the glossary" /><kbd>Ctrl K</kbd></label>
+        {!one && <div className="gp-tiles">{tiles(C).map((x) => <div key={x.k} className="gp-tile"><span>{x.k}</span><b>{fmtCount(x.v)}</b><small>{x.s}</small></div>)}</div>}
+        <p className="gp-edu">{EDU}</p>
+      </header>
+
+      {!one && views}
+
+      <div className="gp-cols">
+        {one ? <>{main}{side}</> : <>{side}{main}</>}
       </div>
 
+      {one && views}
       <PageFaqs inline />
       <p className="gp-foot">{FOOT}</p>
     </div>

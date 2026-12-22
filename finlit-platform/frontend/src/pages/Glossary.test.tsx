@@ -109,7 +109,14 @@ describe("Glossary, as the pack draws it", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Company size (Large, Mid, Small, Micro)" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "What it means" })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 1, name: "Glossary" })).toBeNull();
+    // task #918: the meaning is right under the name, on the first screen, and again in the term's own block; the glossary's counts are not on this page
+    expect(document.querySelector(".gp-head .gp-desc")!.textContent).toMatch(/^FinLit sorts every listed company/);
+    expect(document.querySelector(".gp-row .gp-rm")!.textContent).toMatch(/^FinLit sorts every listed company/);
     expect(screen.getByText(/FinLit does not use mega or nano labels\./)).toBeTruthy();
+    expect(document.querySelector(".gp-tile")).toBeNull();
+    const at = (sel: string) => [...document.querySelectorAll("*")].indexOf(document.querySelector(sel)!);
+    expect(at(".gp-main")).toBeLessThan(at(".gp-side"));     // the term comes before the topics and the views
+    expect(at(".gp-side")).toBeLessThan(at(".gp-tabs"));
     expect(screen.getByRole("link", { name: "All 1,273 glossary terms" })).toBeTruthy();
   });
 });
