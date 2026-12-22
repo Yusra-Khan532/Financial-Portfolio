@@ -362,8 +362,9 @@ def minimum_lines(asked: Sequence[str], row: Dict[str, Any], defs: Dict[str, Any
         line = f"- {name}, the minimum: “{got.group(0).strip()}” [{GLOSSARY_SOURCE}: {t.get('term')}]"
         if cells and isinstance(cells[0].get("value"), (int, float)):
             v, m = float(cells[0]["value"]), float(got.group(1))
-            line += (f"; {cells[0]['quarter']}'s {cells[0]['valueText']} less that {m:g}% is {v - m:+.1f} percentage points, a plain subtraction "
-                     f"[FinLit KPI registry; {GLOSSARY_SOURCE}]")
+            about = "about " if re.search(r"\babout\s+" + re.escape(got.group(1)), got.group(0)) else ""   # never more exact than its source
+            line += (f"; {cells[0]['quarter']}'s {cells[0]['valueText']} less that {about}{m:g}% is {about}{v - m:+.1f} percentage points, a plain "
+                     f"subtraction [FinLit KPI registry; {GLOSSARY_SOURCE}]")
         out.append(line)
     return out
 
