@@ -681,3 +681,24 @@ def test_the_face_value_printed_cleanly_wins_over_a_scans_misreading():
 def test_reliance_standalone_eps_ties_with_the_face_value_of_its_capital_line():
     stand = {t["basis"]: t for t in pl.read(_ril())}["standalone"]
     assert stand["counts"]["dropped"] == 0 and stand["faceValue"] == 10.0
+
+
+# ------------------------------------------------------------------------------------------------ Hero: grouped cells, figures column after column
+def test_grouped_cells_are_put_back_one_row_per_label_and_tie():
+    pages = json.loads((FIX / "hero_jun2026_stand_page.json").read_text(encoding="utf-8"))["pages"]
+    tab = pl.read(pages)[0]
+    assert tab["basis"] == "standalone" and tab["counts"]["kept"] >= 60
+    q = tab["columns"][0]
+    assert q["ties"]["income"] and q["ties"]["expenses"] and q["ties"]["tax"]
+    assert q["row"]["revenueFromOperations"] == pytest.approx(12998.82 * CR) and q["row"]["otherIncome"] == pytest.approx(440.89 * CR)
+    assert q["row"]["costOfMaterialsConsumed"] == pytest.approx(9222.18 * CR) and q["row"]["otherExpenses"] == pytest.approx(1283.43 * CR)
+    assert q["row"]["taxExpense"] == pytest.approx(501.38 * CR)
+
+
+def test_a_group_whose_figures_do_not_number_labels_times_columns_is_left_as_it_is():
+    body = "(a) Revenue\n(b) Other income 1 2\n3\n"                              # 4 figures for 2 labels x 3 columns
+    assert pl._grouped_cells(body, 3) == body.rstrip("\n")
+    ok = "7 Tax expense\nCurrent tax\nDeferred tax\n10.5\n1.5\n20.5\n2.5\n30.5\n3.5\n"
+    assert pl._grouped_cells(ok, 3).splitlines() == ["7 Tax expense", "Current tax 10.5 20.5 30.5", "Deferred tax 1.5 2.5 3.5"]
+    plain = "Revenue 1.0 2.0 3.0\nOther income 4.0 5.0 6.0"                     # rows on their own lines: unchanged
+    assert pl._grouped_cells(plain, 3) == plain

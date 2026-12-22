@@ -117,7 +117,7 @@ def value_of(piece: str) -> Tuple[Optional[float], int]:
 
 
 _BRACKET = re.compile(r"\(([^()]*)\)")
-_PREFIX = re.compile(r"^\s*(?:\d{1,2}\s+)?(?:\(?[ivxlc]{1,5}\)|[ivxlc]{1,5}\s?\.(?=\s)|\(?[a-h]\)|[a-h]\.|\d{1,2}[.)])?\s*", re.I)
+_PREFIX = re.compile(r"^\s*(?:\d{1,2}\s+)?(?:\(?[ivxlc]{1,5}\)|[ivxlc]{1,5}\s?\.(?=\s)|\(?[a-h]\)|\[[a-h]\]|[a-h]\.|\d{1,2}[.)])?\s*", re.I)
 
 
 _ROMAN = re.compile(r"^\s*(?:XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\s+(?=[A-Za-z(])")
@@ -514,6 +514,63 @@ def _mend_decimals(ln: str) -> str:
     return ln
 
 
+_CELL_MARK = re.compile(r"(?:(?<=\s)|^)[\[(][a-h][\])](?=\s)")
+
+
+def _grouped_cells(body: str, ncols: int) -> str:
+    """Rows printed as one grouped cell, as Hero prints them: the labels of a group, one to a line ("[a] Cost of raw materials consumed" ...
+    "[g] Other expenses", or "Current tax", "Deferred tax charge/(credit)"), followed by the group's figures column after column, one or a
+    few to a line. Put back as one line per label, only when the group's figures number exactly (labels x columns) and at least one line
+    holds figures alone; the first column's figures of every label come first. A first label that makes the count fail is tried as the
+    group's heading ("7 Tax expense"). A line starting lowercase continues the label above it. Every figure still has to tie. Pure."""
+    lines = (body or "").splitlines()
+    out: List[str] = []
+    i = 0
+    while i < len(lines):
+        items: List[str] = []
+        figs: List[str] = []
+        j = i
+        while j < len(lines):
+            lab, fs = split_row(lines[j].strip())
+            if not lab:
+                break
+            if items and (lab[:1].islower() or lab[:1] in "-–") and not _CELL_MARK.match(lab) and not fs:
+                items[-1] = f"{items[-1]} {lab}"
+            else:
+                items.append(lab)
+            j += 1
+            if fs:
+                figs.extend(fs)
+                break
+        alone = 0
+        while j < len(lines):
+            lab, fs = split_row(lines[j].strip())
+            if lab or not fs:
+                break
+            figs.extend(fs)
+            alone += 1
+            j += 1
+        fit = None
+        if alone and len(items) >= 2:
+            for head in (0, 1):
+                k = len(items) - head
+                if k >= 2 and len(figs) == k * ncols:
+                    fit = head
+                    break
+        if fit is None:
+            out.append(lines[i])
+            i += 1
+            continue
+        if fit:
+            out.append(items[0])
+        group = items[fit:]
+        k = len(group)
+        for n, sub in enumerate(group):
+            out.append(" ".join([sub] + [figs[c * k + n] for c in range(ncols)]))
+        i = j
+    return "\n".join(out)
+
+
 def rows_of(body: str, ncols: int) -> List[Tuple[str, List[str]]]:
     """The table's rows: (label, figures) with exactly the columns' number of figures, or fewer for a heading. A label with no figures is joined
     to the next line when that line is not a row of its own, and to the figure-only lines after it (at most four), so a wrapped PDF row is one
@@ -528,7 +585,7 @@ def rows_of(body: str, ncols: int) -> List[Tuple[str, List[str]]]:
             out.append((label, figs))
         label, figs = "", []
 
-    for raw in (body or "").splitlines():
+    for raw in _grouped_cells(body, ncols).splitlines():
         ln = re.sub(r"[ \t]+", " ", raw).strip()
         ln = re.sub(r"(?:(?<=\s)|^)\*(?=\(?\d)", "", ln)       # "*10.67": a figure marked not annualised
         if not ln:

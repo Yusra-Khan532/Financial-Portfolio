@@ -153,6 +153,14 @@ Reliance's integrated filing prints the usual six columns, but its text layer gi
 - A face value printed cleanly ("10/- each", "10/· each") is read before a scan's "f 101-".
 - Every figure still has to tie. UltraTech standalone now reads fully: 84 kept, 0 dropped (it was 66 and 24). Tata Steel consolidated went from 102 kept and 12 dropped to 120 and 0; Tata Consumer consolidated from 18 kept to 54. The local proof stays at 194 of 199 lines the same (the 5 differences are the known EPS share-count convention).
 
+### Grouped cells (Hero, 22 Dec 2026)
+
+Hero prints some rows as one grouped cell: the group's labels one to a line ("[a] Cost of raw materials consumed" to "[g] Other expenses", or "Current tax" and "Deferred tax charge/(credit)"), then the group's figures column after column. `_grouped_cells()` puts them back as one row per label.
+- It acts only when the figures number exactly labels × columns and at least one line holds figures alone.
+- A first label that makes the count fail is tried as the group's heading ("7 Tax expense").
+- A line starting lowercase continues the label above it.
+- Every figure still has to tie. Hero standalone went from 27 kept to 67 (1 dropped); Hero consolidated from 52 to 76 (0 dropped).
+
 ### Rows whose label the PDF lost (the coordinator's rule of 22 Dec 2026)
 
 A single tie can hold even when two unlabelled lines are swapped, so a row named only by its place is kept only when its identity is fixed, in one of two ways:
