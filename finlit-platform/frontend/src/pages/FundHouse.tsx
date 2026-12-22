@@ -30,7 +30,7 @@ export function FundHousePage() {
         title={h ? `${h.name}: all funds` : missing ? "No fund house at this address" : "Fund house: all funds"}
         description={h ? `${h.count} ${h.count === 1 ? "fund" : "funds"} ${ABOUT}` : missing ? undefined : `The funds ${ABOUT}`}
         meta={missing ? undefined : h?.disclaimer ?? DISCLAIMER} />
-      <div className="wrap fh-page">
+      <div className={"wrap fh-page" + (q.isPending ? " fh-wait" : "")}>
         {q.isPending && <RowSkeleton label="Loading the fund house's funds…" rows={8} rowHeight={36} />}
         {missing && <p>See <Link to="/funds">all mutual funds and their fund houses</Link>.</p>}
         {q.isError && !missing && <p className="formerr" role="alert">The fund house's list could not be loaded. <RetryButton retry={() => q.refetch()} /></p>}
