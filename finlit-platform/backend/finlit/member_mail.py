@@ -3,7 +3,7 @@
 Which mails are which (measured 18 Dec 2026, every place the backend sends mail):
   * Account mails, never with an unsubscribe (a person asked for them, or the account needs them): sign-up confirmation, password reset
     (code and link), "you already have an account", "mobile number already linked" (auth/routes.py, auth/mailer.py), and the team's own
-    "Raise a Query" notice to the team inbox (page_feedback.py).
+    "Raise a Query" notice to the team inbox (page_feedback.py) and the daily list of errors to the same team (errortrack.py, task #672).
   * Member mails that are not account mails, through this module: the weekly digest (digest.py), rule alerts and the built-in alerts that share
     alertengine.deliver (rotation, target and P&L flags), saved-screen alerts (screens.py), basket alerts (screener/basket_log.py) and Mutual Fund
     Score alerts (mfscore/scorehist.py). While mailpolicy.ALERT_EMAILS is off (the owner, 19 Nov 2026) none of these is sent at all; this is

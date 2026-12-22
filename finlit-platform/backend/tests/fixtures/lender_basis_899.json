@@ -1,0 +1,377 @@
+{
+ "SHRIRAMFIN": {
+  "statement": "consolidated",
+  "generatedAt": "2026-12-19T10:51:40+00:00",
+  "yearly": {
+   "periods": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "rows": {
+    "revenue": [
+     36379.52,
+     41834.42,
+     48132.95
+    ],
+    "total_income": [
+     36412.99,
+     41859.47,
+     48192.65
+    ],
+    "expenses": [
+     26452.82,
+     30910.22,
+     34892.46
+    ],
+    "operating_profit": [
+     26036.06,
+     30024.1,
+     35460.41
+    ],
+    "finance_costs": [
+     15521.76,
+     18454.58,
+     21521.02
+    ],
+    "depreciation": [
+     587.6,
+     645.32,
+     698.9
+    ]
+   }
+  },
+  "quarterly": {
+   "periods": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "rows": {
+    "revenue": [
+     13400.43,
+     13792.48
+    ],
+    "total_income": [
+     13418.74,
+     13801.84
+    ],
+    "expenses": [
+     8793.02,
+     8869.5
+    ],
+    "operating_profit": [
+     9994.65,
+     10067.8
+    ],
+    "finance_costs": [
+     5204.45,
+     4964.9
+    ],
+    "depreciation": [
+     182.79,
+     179.92
+    ]
+   }
+  }
+ },
+ "CHOLAFIN": {
+  "statement": "consolidated",
+  "generatedAt": "2026-12-18T19:39:29+00:00",
+  "yearly": {
+   "periods": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "rows": {
+    "revenue": [
+     19139.62,
+     25845.98,
+     31073.1
+    ],
+    "total_income": [
+     19419.87,
+     26152.76,
+     31538.73
+    ],
+    "expenses": [
+     14814.56,
+     20411.31,
+     24565.69
+    ],
+    "operating_profit": [
+     13753.87,
+     18174.03,
+     21175.43
+    ],
+    "finance_costs": [
+     9230.75,
+     12494.53,
+     14384.13
+    ],
+    "depreciation": [
+     198.06,
+     244.83,
+     283.89
+    ]
+   }
+  },
+  "quarterly": {
+   "periods": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "rows": {
+    "revenue": [
+     8856.29,
+     9394.51
+    ],
+    "total_income": [
+     8956.68,
+     9394.51
+    ],
+    "expenses": [
+     6734.61,
+     7207.46
+    ],
+    "operating_profit": [
+     6204.11,
+     6604.65
+    ],
+    "finance_costs": [
+     4007.37,
+     4334.43
+    ],
+    "depreciation": [
+     75.06,
+     83.17
+    ]
+   }
+  }
+ },
+ "RECLTD": {
+  "statement": "consolidated",
+  "generatedAt": "2026-12-19T12:30:03+00:00",
+  "yearly": {
+   "periods": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "rows": {
+    "revenue": [
+     47504.75,
+     56366.55,
+     59584.16
+    ],
+    "total_income": [
+     47571.23,
+     56434.03,
+     59628.35
+    ],
+    "expenses": [
+     29611.29,
+     36316.56,
+     38843.74
+    ],
+    "operating_profit": [
+     47865.19,
+     54205.98,
+     57005.59
+    ],
+    "finance_costs": [
+     29947.74,
+     34131.29,
+     36238.12
+    ],
+    "depreciation": [
+     23.99,
+     24.7,
+     27.05
+    ]
+   }
+  },
+  "quarterly": {
+   "periods": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "rows": {
+    "revenue": [
+     14434.92,
+     15000.4
+    ],
+    "total_income": [
+     14469.49,
+     15010.43
+    ],
+    "expenses": [
+     9201.19,
+     10619.29
+    ],
+    "operating_profit": [
+     13988.02,
+     13909.9
+    ],
+    "finance_costs": [
+     8747.5,
+     9522.05
+    ],
+    "depreciation": [
+     6.79,
+     6.74
+    ]
+   }
+  }
+ },
+ "LICHSGFIN": {
+  "statement": "consolidated",
+  "generatedAt": "2026-12-13T23:05:52+00:00",
+  "yearly": {
+   "periods": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "rows": {
+    "revenue": [
+     27276.97,
+     28110.08,
+     28837.11
+    ],
+    "total_income": [
+     27277.8,
+     28110.7,
+     28843.49
+    ],
+    "expenses": [
+     21213.43,
+     21234.78,
+     21743.34
+    ],
+    "operating_profit": [
+     24517.86,
+     26501.43,
+     26986.04
+    ],
+    "finance_costs": [
+     18385.09,
+     19528.36,
+     19770.55
+    ],
+    "depreciation": [
+     69.23,
+     97.77,
+     121.72
+    ]
+   }
+  },
+  "quarterly": {
+   "periods": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "rows": {
+    "revenue": [
+     7082.59,
+     7194.22
+    ],
+    "total_income": [
+     7085.58,
+     7194.43
+    ],
+    "expenses": [
+     5186.54,
+     5275.24
+    ],
+    "operating_profit": [
+     6872.55,
+     6971.21
+    ],
+    "finance_costs": [
+     4946.35,
+     5022.76
+    ],
+    "depreciation": [
+     30.15,
+     29.47
+    ]
+   }
+  }
+ },
+ "BAJAJHFL": {
+  "statement": "standalone",
+  "generatedAt": "2026-12-17T19:25:33+00:00",
+  "yearly": {
+   "periods": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "rows": {
+    "revenue": [
+     7617.31,
+     9575.61,
+     11147.2
+    ],
+    "total_income": [
+     null,
+     9575.96,
+     11150.29
+    ],
+    "expenses": [
+     null,
+     6805.73,
+     7817.13
+    ],
+    "operating_profit": [
+     null,
+     8790.29,
+     10136.79
+    ],
+    "finance_costs": [
+     null,
+     5979.26,
+     6759.39
+    ],
+    "depreciation": [
+     null,
+     41.15,
+     47.33
+    ]
+   }
+  },
+  "quarterly": {
+   "periods": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "rows": {
+    "revenue": [
+     3063.02,
+     3250.57
+    ],
+    "total_income": [
+     3063.05,
+     3251.09
+    ],
+    "expenses": [
+     2134.31,
+     2271.36
+    ],
+    "operating_profit": [
+     2830.05,
+     2989.23
+    ],
+    "finance_costs": [
+     1888.49,
+     1996.65
+    ],
+    "depreciation": [
+     12.85,
+     13.37
+    ]
+   }
+  }
+ }
+}
