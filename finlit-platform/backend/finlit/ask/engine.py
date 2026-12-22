@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from ..lazymod import lazy
 
+import asyncio
 import copy
 import csv
 import hashlib
@@ -269,46 +270,108 @@ def provider_errors() -> Tuple[type, ...]:
     return (anthropic.APIError, openai.APIError)
 
 
+STANDIN_BY = 50.0    # task #771: a stand-in engine (or a retry) starts only while the answer has used less than this; later the no-model rung answers
+
+
+def no_answer(result: Dict[str, Any]) -> Optional[str]:
+    """Task #771: why a finished result is no answer for the member (the ladder's reason code), or None when it has text. Task #866: a reply
+    that is only a working note, a plan or a timeout message ("SBI's presentation search timed out") is no answer either ("working_note")."""
+    from . import notes
+    text = (result.get("text") or "").strip()
+    if text:
+        return "working_note" if notes.only_note(text) else None
+    stop = result.get("stop")
+    return "declined" if stop == "refusal" else "slow" if stop == "deadline" else "empty"
+
+
 async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched: Optional[List[Any]], effort: str,
                  claude_client, allow_fallback: bool = True, budget: Optional["service.Budget"] = None,
-                 spent: Optional[Dict[str, float]] = None, max_tokens: Optional[int] = None) -> Dict[str, Any]:
-    """One answer by `engine`, with the next engine of the fallback order standing in when the switch allows it and nothing of the answer
-    reached the member (each stand-in tried once, in turn). Returns service.answer's result plus "engine" and "model" (and "fellBack", the
-    engine that failed first); a provider error that is not covered reaches the caller as before. `messages` ends as the engine that answered
-    left it (its tool rounds, in Claude's shape, for the question memory)."""
+                 spent: Optional[Dict[str, float]] = None, max_tokens: Optional[int] = None, on_failure=None) -> Dict[str, Any]:
+    """One answer by `engine`, with the next engine of the fallback order standing in when the switch allows it (each stand-in tried once, in
+    turn). Returns service.answer's result plus "engine" and "model" (and "fellBack", the engine that failed first); when every engine failed,
+    the last provider error reaches the caller, or the last result with no text (the caller's no-model rungs answer then, ask/ladder.py).
+    `messages` ends as the engine that answered left it (its tool rounds, in Claude's shape, for the question memory).
+
+    Task #771 (FinLit AI B7, never a dead end): a stand-in also answers after a refusal with no text, an empty answer, a deadline with no text,
+    and a failure after the first words (the half answer is cleared with "replace" and the stand-in writes it whole: never a half answer with an
+    error under it). With no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after a short
+    pause. Nothing new starts after STANDIN_BY seconds. `on_failure(engine, reason, exc)` hears each failure (counted, a refused key alerted)."""
+    from . import ladder
+    started = time.monotonic()
     wrote = False
 
     async def watched(event: str, data: Dict[str, Any]) -> None:
         nonlocal wrote
         if event == "text" and data.get("text"):
             wrote = True
+        elif event == "replace":
+            wrote = bool(data.get("text"))
         await emit(event, data)
 
-    first = copy.deepcopy(messages)
-    try:
-        result = await _run_one(engine, st, cfg, gw, first, watched, prefetched, effort, claude_client, budget, max_tokens)
-    except provider_errors() as e:
-        stand_ins = [x for x in usable(st, cfg, spent) if x != engine]
-        if wrote or not allow_fallback or not cfg.get("fallback", True) or not stand_ins:
-            raise
-        failed: Exception = e
-        for other in stand_ins:
-            log.warning("ask engine: %s failed (%s: %s); %s answers instead", NAMES.get(engine, "an engine"), type(failed).__name__,
-                        _one_line(str(getattr(failed, "message", failed))), NAMES.get(other, "another engine"))
-            await emit("status", {"text": "Answering another way"})
-            second = copy.deepcopy(messages)
+    queue: List[str] = [engine]
+    stand_ins: Optional[List[str]] = None
+    retried = False
+    first_failed: Optional[str] = None
+    last_exc: Optional[BaseException] = None
+    last_result: Optional[Dict[str, Any]] = None
+    while queue:
+        now = queue.pop(0)
+        if wrote:                          # the failed engine's words are on the member's screen: cleared, the next one writes it whole
+            await emit("replace", {"text": ""})
+            wrote = False
+        trial = copy.deepcopy(messages)
+        late = time.monotonic() - started > 20
+        try:
+            result = await _run_one(now, st, cfg, gw, trial, watched, prefetched, effort, claude_client,
+                                    (service.normal() if late and now != engine else budget), max_tokens)
+        except provider_errors() as e:
+            why, last_exc, last_result = ("after_words" if wrote else ladder.reason_of(e)), e, None
+            if not allow_fallback:
+                raise
+        else:
+            why = no_answer(result)
+            if why is None:
+                messages[:] = trial
+                out = {**result, "engine": now, "model": model_of(now, st, cfg)}
+                if first_failed:
+                    out["fellBack"] = first_failed
+                return out
+            last_exc, last_result = None, {**result, "engine": now, "model": model_of(now, st, cfg)}
+            if not allow_fallback:
+                messages[:] = trial
+                return last_result
+        first_failed = first_failed or now
+        if on_failure is not None:
             try:
-                result = await _run_one(other, st, cfg, gw, second, watched, prefetched, effort, claude_client, budget, max_tokens)
-            except provider_errors() as e2:
-                if wrote or other == stand_ins[-1]:
-                    raise
-                failed = e2
-                continue
-            messages[:] = second
-            return {**result, "engine": other, "model": model_of(other, st, cfg), "fellBack": engine}
-        raise failed
-    messages[:] = first
-    return {**result, "engine": engine, "model": model_of(engine, st, cfg)}
+                await on_failure(now, why, last_exc)
+            except Exception:   # nosec B110 - hearing a failure never changes the answer
+                pass
+        if stand_ins is None:
+            stand_ins = [x for x in usable(st, cfg, spent) if x != engine] if cfg.get("fallback", True) else []
+            queue += stand_ins
+            if not stand_ins and why in ladder.TRANSIENT and not retried:
+                retried = True
+                queue.append(now)
+        if queue and time.monotonic() - started > STANDIN_BY:
+            log.warning("ask engine: %s failed (%s) after %ss; no time for another engine, FinLit's own data answers", NAMES.get(now, now), why,
+                        int(time.monotonic() - started))
+            break
+        if queue:
+            nxt = queue[0]
+            log.warning("ask engine: %s failed (%s%s); %s", NAMES.get(now, "an engine"), why,
+                        f": {_one_line(str(getattr(last_exc, 'message', last_exc)))}" if last_exc is not None else "",
+                        "asking it once more" if nxt == now else f"{NAMES.get(nxt, 'another engine')} answers instead")
+            await emit("status", {"text": "Answering another way"})
+            if nxt == now:
+                await asyncio.sleep(ladder.RETRY_PAUSE)
+    if wrote:
+        await emit("replace", {"text": ""})
+    if last_exc is not None:
+        raise last_exc
+    assert last_result is not None  # nosec B101 - set whenever no exception was kept
+    if first_failed and last_result.get("engine") != first_failed:
+        last_result["fellBack"] = first_failed
+    return last_result
 
 
 def prices_of(model: str) -> Tuple[Tuple[float, float, float], bool]:

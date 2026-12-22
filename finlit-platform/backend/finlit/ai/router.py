@@ -38,6 +38,8 @@ FACTS_ONLY_NOTE = "Summary unavailable right now; the facts below are complete"
 MAX_INVALID = 2                 # the first answer that fails a check, and the one retry on the next provider
 DEADLINE_S = 90.0               # no new provider is asked after this long
 FACTS_ONLY_RETRY = timedelta(hours=1)
+# HTTP answers that turn a request down before any model runs (a retired model id, a bad key): the call is given back (task #798).
+UNREAD = frozenset({400, 401, 403, 404})
 SKIP_TEXT = {"off": "switched off", "not-built": "client not built", "no-key": "key not set", "no-model": "no model id",
              "public-only": "public text only (member data)", "reserve": "reserve held for the brief", "exhausted": "day's calls used",
              "minute": "minute cap reached", "resting": "rate-limited, resting", "quota": "quota error", "error": "failed",
@@ -158,7 +160,10 @@ class Router:
             kind = providers.kind_of(row)
             try:
                 model = await self.model_for(row)
-                reply = await clients.complete(await self.http(), kind, model, prompt, self.env)
+                from . import ledger      # task #780 (plan F0): every routed call measured, the failed ones too
+                async with ledger.timed(f"router:{task}", str(getattr(kind, "name", None) or row["id"]), model, route=f"router:{task}") as rec:
+                    reply = await clients.complete(await self.http(), kind, model, prompt, self.env)
+                    rec.usage = {"input": int((reply.usage or {}).get("in") or 0), "output": int((reply.usage or {}).get("out") or 0)}
             except QuotaError as e:
                 if self.quota.redis is not None:
                     await self.quota.quota_hit(row, now, e.daily, e.retry_after, e.detail)
@@ -166,6 +171,8 @@ class Router:
                 continue
             except ProviderError as e:
                 await self._outcome(row, now, "error")
+                if e.status in UNREAD and self.quota.redis is not None:
+                    await self.quota.give_back(row, now)
                 note(row, "error", e.detail)
                 continue
             if self.quota.redis is not None:
@@ -174,6 +181,10 @@ class Router:
             for k, v in (getattr(reply, "usage", None) or {}).items():
                 spent[k] = spent.get(k, 0) + int(v or 0)
             checked = validators.check(reply.text, spec)
+            if not member:      # task #782 (plan F1): public inputs only (news and market facts); a call that may hold member text is never kept
+                from . import pairs
+                pairs.keep(f"router:{task}", model, f"{prompt.system}\n\n{prompt.user}", reply.text, "failed" if checked.problems else "passed",
+                           {"problems": len(checked.problems)}, {"task": task, "provider": str(row["id"])})
             if checked.problems:
                 invalid += 1
                 problems += checked.problems

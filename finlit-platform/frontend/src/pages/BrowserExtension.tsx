@@ -54,7 +54,7 @@ export function BrowserExtensionPage() {
 
   return (
     <>
-      <PageHeader wrap title="Browser extension" art="report" learn={false} links={["/glossary", "/mcp"]}
+      <PageHeader wrap title="Browser extension" art="report" learn={false} links={["/glossary"]}
         description="Select a term or company on any web page to see a FinLit card. Free; it reads only your selection." />
       <div className="wrap ext">
         <div className="ext-hero">

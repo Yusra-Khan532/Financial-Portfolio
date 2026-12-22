@@ -1,0 +1,2416 @@
+{
+ "doc_id": "A-B-metals-mining--minerals-mining--industrial-minerals",
+ "industry": "Minerals & Mining",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T05:53:27+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Industrial Minerals",
+  "column": "basic_industry",
+  "value": "Industrial Minerals",
+  "industry": "Minerals & Mining",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-metals-mining--minerals-mining--industrial-minerals",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "apmdc",
+    "name": "The Andhra Pradesh Mineral Development Corporation Ltd",
+    "cin": null,
+    "basic_industry": "Industrial Minerals",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Andhra Pradesh (wholly owned)",
+    "what": "A company wholly owned by the Government of Andhra Pradesh that mines barytes, coal, granite, ball clay and iron ore; its equity is not listed, its bonds are.",
+    "aliases": [
+     "APMDC",
+     "APMDCL",
+     "Andhra Pradesh Mineral Development Corporation"
+    ],
+    "site": null
+   },
+   {
+    "key": "mspl",
+    "name": "MSPL Ltd",
+    "cin": null,
+    "basic_industry": "Industrial Minerals",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Baldota group",
+    "what": "The flagship company of the Karnataka-based Baldota group, which mines iron ore in Bellary, makes iron ore pellets and owns wind farms and ships.",
+    "aliases": [
+     "MSPL Limited",
+     "MSPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "eicl",
+    "name": "EICL Ltd",
+    "cin": null,
+    "basic_industry": "Industrial Minerals",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Karan Thapar group",
+    "what": "A Karan Thapar group company, formerly English Indian Clays, that mines kaolin clay in Kerala and processes it for paper, paint, rubber and other makers.",
+    "aliases": [
+     "EICL Limited",
+     "EICL",
+     "English Indian Clays"
+    ],
+    "site": null
+   },
+   {
+    "key": "gmspl",
+    "name": "Ghanashyam Misra and Sons Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Industrial Minerals",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Misra group",
+    "what": "A Misra group company that mines iron ore at the Gorumahisani block in Mayurbhanj, Odisha, under a 50-year lease won at auction in 2020.",
+    "aliases": [
+     "Ghanashyam Misra & Sons",
+     "GMSPL",
+     "Ghanashyam Misra and Sons"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "apmdc",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY25 (unaudited)",
+    "period_end": "2025-03-31",
+    "value": 2958.69,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+    "page": 7,
+    "quote": "Operating Income Rs. Cr. 2958.69 3841.82"
+   },
+   {
+    "company": "apmdc",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25 (unaudited)",
+    "period_end": "2025-03-31",
+    "value": 707.82,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+    "page": 7,
+    "quote": "PAT Rs. Cr. 707.82 1061.19"
+   },
+   {
+    "company": "apmdc",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3841.82,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+    "page": 7,
+    "quote": "Operating Income Rs. Cr. 2958.69 3841.82"
+   },
+   {
+    "company": "apmdc",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1061.19,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+    "page": 7,
+    "quote": "PAT Rs. Cr. 707.82 1061.19"
+   },
+   {
+    "company": "apmdc",
+    "measure": "share_of_output",
+    "label": "Share of India's baryte production",
+    "period": "as of 22 Aug 2025",
+    "period_end": "2025-08-22",
+    "value": 95,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+    "page": 3,
+    "quote": "currently contributing to ~90-95 per cent of India’s baryte production"
+   },
+   {
+    "company": "mspl",
+    "measure": "revenue",
+    "label": "Operating income, MSPL consolidated",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1613.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=132821",
+    "page": 6,
+    "quote": "Operating income (Rs. crore) 1,842.1 1,613.1"
+   },
+   {
+    "company": "mspl",
+    "measure": "net_profit",
+    "label": "Profit after tax, MSPL consolidated",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 182.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=132821",
+    "page": 6,
+    "quote": "PAT (Rs. crore) 413.4 182.7"
+   },
+   {
+    "company": "mspl",
+    "measure": "capacity",
+    "label": "Iron ore pellet capacity",
+    "period": "as of 31 Jan 2025",
+    "period_end": "2025-01-31",
+    "value": 1.2,
+    "unit": "million tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=132821",
+    "page": 5,
+    "quote": "It also has an iron pellet manufacturing capacity of 1.2 mtpa (being currently increased to around 4 mtpa)"
+   },
+   {
+    "company": "eicl",
+    "measure": "revenue",
+    "label": "Operating income, consolidated",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 169.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140829",
+    "page": 4,
+    "quote": "Operating income 152.1 169.5"
+   },
+   {
+    "company": "eicl",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140829",
+    "page": 4,
+    "quote": "PAT 3.7 5.4"
+   },
+   {
+    "company": "eicl",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "H1 FY26",
+    "period_end": "2025-09-30",
+    "value": 93.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140829",
+    "page": 2,
+    "quote": "a gradual increase in revenues to Rs. 169.6 crore in FY2025 and Rs. 93.6 crore in H1 FY2026"
+   },
+   {
+    "company": "eicl",
+    "measure": "capacity",
+    "label": "Processed clay capacity, Kerala plants",
+    "period": "as of 10 Feb 2026",
+    "period_end": "2026-02-10",
+    "value": 200000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140829",
+    "page": 3,
+    "quote": "combined production capacity of around 2,00,000 MT annually"
+   },
+   {
+    "company": "gmspl",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 89.32,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130225_Ghanashyam_Misra_and_Sons_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 110.45 89.32 90.75"
+   },
+   {
+    "company": "gmspl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2.32,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130225_Ghanashyam_Misra_and_Sons_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 2.80 2.32 2.27"
+   },
+   {
+    "company": "gmspl",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "9MFY26 (unaudited)",
+    "period_end": "2025-12-31",
+    "value": 90.75,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130225_Ghanashyam_Misra_and_Sons_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 110.45 89.32 90.75"
+   },
+   {
+    "company": "gmspl",
+    "measure": "capacity",
+    "label": "Iron ore mining allowed by environmental clearance",
+    "period": "as of 20 Feb 2026",
+    "period_end": "2026-02-20",
+    "value": 7.5,
+    "unit": "lakh tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130225_Ghanashyam_Misra_and_Sons_Private_Limited.pdf",
+    "page": 3,
+    "quote": "the company has environmental clearance to mine 7.5 lakh MT of iron ore per annum"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 15,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 183061,
+  "total_value_text": "1,83,061",
+  "top5_share_pct": 95.5,
+  "top10_share_pct": 99.7,
+  "median_pe": 14.1,
+  "median_pb": 1.9,
+  "median_roe": 12.5,
+  "median_roce": 18.4,
+  "median_operating_margin": 17.9,
+  "median_sales_cagr": 14.6,
+  "median_profit_cagr": 32.0,
+  "median_return_1y": -17.4,
+  "median_dividend_yield": 0.5,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 13.7,
+  "with_pe_ttm": 6,
+  "rose_1y": 2,
+  "fell_1y": 10,
+  "with_return_1y": 12,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 9,
+   "revenue": [
+    12201.0,
+    14986.0,
+    21063.6,
+    17364.7,
+    15149.9
+   ],
+   "net_profit": [
+    2900.1,
+    3057.1,
+    3866.5,
+    4080.0,
+    3011.0
+   ],
+   "revenue_text": [
+    "12,201",
+    "14,986",
+    "21,064",
+    "17,365",
+    "15,150"
+   ],
+   "net_profit_text": [
+    "2,900",
+    "3,057",
+    "3,866",
+    "4,080",
+    "3,011"
+   ],
+   "revenue_yoy_pct": 24.2,
+   "revenue_qoq_pct": -12.8,
+   "net_profit_yoy_pct": 3.8,
+   "net_profit_qoq_pct": -26.2,
+   "op_margin_pct": [
+    27.5,
+    28.2,
+    26.6,
+    33.3,
+    27.7
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 6,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "LLOYDSME",
+   "isin": "INE281B01032",
+   "name": "Lloyds Metals & Energy Ltd",
+   "market_cap": 87928.54,
+   "pe": 16.67,
+   "pb": 5.42,
+   "roe": 32.32,
+   "roce": 20.84,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 1.4,
+   "sales_cagr": 132.22,
+   "profit_cagr": 680.85,
+   "operating_margin": 33.91,
+   "return_1y": 19.22,
+   "ret_3m": -14.51,
+   "ret_6m": -11.08,
+   "pct_from_high": 26.57,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "87,929",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": 5239.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.78,
+   "pe_stored_vs_ttm_pct": -0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 48.0
+  },
+  {
+   "symbol": "NMDC",
+   "isin": "INE584A01023",
+   "name": "NMDC Ltd",
+   "market_cap": 57946.83,
+   "pe": 7.89,
+   "pb": 1.59,
+   "roe": 20.17,
+   "roce": 26.43,
+   "dividend_yield": 5.31,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 22.35,
+   "profit_cagr": 3.49,
+   "operating_margin": 30.35,
+   "return_1y": -11.34,
+   "ret_3m": -18.97,
+   "ret_6m": -24.53,
+   "pct_from_high": 32.39,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "57,947",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": 7427.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.8,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 31.7
+  },
+  {
+   "symbol": "GMDCLTD",
+   "isin": "INE131A01031",
+   "name": "Gujarat Mineral Development Corporation Ltd",
+   "market_cap": 13750.32,
+   "pe": 20.79,
+   "pb": 1.94,
+   "roe": 9.32,
+   "roce": 10.77,
+   "dividend_yield": 2.2,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 14.65,
+   "profit_cagr": null,
+   "operating_margin": 23.91,
+   "return_1y": -16.05,
+   "ret_3m": -22.29,
+   "ret_6m": -30.15,
+   "pct_from_high": 43.95,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "13,750",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": 661.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.79,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.5
+  },
+  {
+   "symbol": "GRAVITA",
+   "isin": "INE024L01027",
+   "name": "Gravita India Ltd",
+   "market_cap": 10409.95,
+   "pe": 27.63,
+   "pb": 4.16,
+   "roe": 15.05,
+   "roce": 18.55,
+   "dividend_yield": 0.55,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 24.78,
+   "profit_cagr": 48.48,
+   "operating_margin": 9.9,
+   "return_1y": -18.65,
+   "ret_3m": -10.06,
+   "ret_6m": -6.4,
+   "pct_from_high": 26.33,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "10,410",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.7
+  },
+  {
+   "symbol": "MOIL",
+   "isin": "INE490G01020",
+   "name": "MOIL Ltd",
+   "market_cap": 4756.47,
+   "pe": 16.13,
+   "pb": 1.68,
+   "roe": 10.42,
+   "roce": 12.99,
+   "dividend_yield": 2.45,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.58,
+   "profit_cagr": 8.65,
+   "operating_margin": 23.01,
+   "return_1y": -26.93,
+   "ret_3m": -4.15,
+   "ret_6m": -20.92,
+   "pct_from_high": 39.99,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "4,756",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": 294.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.13,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.6
+  },
+  {
+   "symbol": "ASHAPURMIN",
+   "isin": "INE348A01023",
+   "name": "Ashapura Minechem Ltd",
+   "market_cap": 3993.47,
+   "pe": 11.29,
+   "pb": 2.22,
+   "roe": 19.64,
+   "roce": 18.29,
+   "dividend_yield": 0.48,
+   "debt_to_equity": 0.79,
+   "sales_cagr": 35.46,
+   "profit_cagr": 35.62,
+   "operating_margin": 9.43,
+   "return_1y": -45.71,
+   "ret_3m": -20.42,
+   "ret_6m": -41.36,
+   "pct_from_high": 54.79,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "3,993",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": 353.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.29,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.2
+  },
+  {
+   "symbol": "ORISSAMINE",
+   "isin": "INE725E01024",
+   "name": "The Orissa Minerals Development Company Ltd",
+   "market_cap": 1868.34,
+   "pe": 552.97,
+   "pb": null,
+   "roe": null,
+   "roce": 22.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 11.77,
+   "profit_cagr": -63.55,
+   "operating_margin": 19.6,
+   "return_1y": -35.3,
+   "ret_3m": -21.62,
+   "ret_6m": -28.28,
+   "pct_from_high": 41.01,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "1,868",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "PCCL",
+   "isin": "INE998U01015",
+   "name": "Petro Carbon & Chemicals Ltd",
+   "market_cap": 891.78,
+   "pe": 14.11,
+   "pb": 5.85,
+   "roe": 41.45,
+   "roce": 42.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.49,
+   "sales_cagr": 94.83,
+   "profit_cagr": 171.67,
+   "operating_margin": 16.23,
+   "return_1y": 89.31,
+   "ret_3m": -16.34,
+   "ret_6m": 33.71,
+   "pct_from_high": 21.49,
+   "sector": "Metals & Mining",
+   "market_cap_text": "892",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "20MICRONS",
+   "isin": "INE144J01027",
+   "name": "20 Microns Ltd",
+   "market_cap": 597.05,
+   "pe": 9.33,
+   "pb": 1.17,
+   "roe": 12.52,
+   "roce": 18.65,
+   "dividend_yield": 0.74,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 14.55,
+   "profit_cagr": 23.79,
+   "operating_margin": 10.89,
+   "return_1y": -11.51,
+   "ret_3m": -18.76,
+   "ret_6m": -8.57,
+   "pct_from_high": 28.94,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "597",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": 64.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.32,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "NILE",
+   "isin": "INE445D01013",
+   "name": "Nile Ltd",
+   "market_cap": 348.8,
+   "pe": 9.01,
+   "pb": 1.08,
+   "roe": 11.96,
+   "roce": 16.76,
+   "dividend_yield": 0.26,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 14.17,
+   "profit_cagr": 32.03,
+   "operating_margin": 5.53,
+   "return_1y": -25.43,
+   "ret_3m": -19.42,
+   "ret_6m": -33.03,
+   "pct_from_high": 43.73,
+   "sector": "Metals & Mining",
+   "market_cap_text": "349",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "GOACARBON",
+   "isin": "INE426D01013",
+   "name": "Goa Carbon Ltd",
+   "market_cap": 338.13,
+   "pe": null,
+   "pb": 2.09,
+   "roe": -16.34,
+   "roce": 1.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.79,
+   "sales_cagr": 14.57,
+   "profit_cagr": 58.56,
+   "operating_margin": 0.63,
+   "return_1y": -6.87,
+   "ret_3m": -2.15,
+   "ret_6m": -12.15,
+   "pct_from_high": 23.81,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "338",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": -26.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "502015",
+   "isin": "INE443A01030",
+   "name": "Asi Industries Ltd",
+   "market_cap": 186.09,
+   "pe": 6.99,
+   "pb": 0.5,
+   "roe": 7.22,
+   "roce": 10.65,
+   "dividend_yield": 1.93,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -2.9,
+   "profit_cagr": 15.64,
+   "operating_margin": 21.66,
+   "return_1y": -26.72,
+   "ret_3m": -14.2,
+   "ret_6m": -17.8,
+   "pct_from_high": 34.1,
+   "sector": "Industrial Minerals",
+   "market_cap_text": "186",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "513498",
+   "isin": "INE308N01012",
+   "name": "Southern Magnesium & Chemicals Lt",
+   "market_cap": 18.74,
+   "pe": null,
+   "pb": 1.48,
+   "roe": -3.01,
+   "roce": -0.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.41,
+   "sales_cagr": 10.82,
+   "profit_cagr": null,
+   "operating_margin": -1.72,
+   "return_1y": -29.5,
+   "ret_3m": -15.29,
+   "ret_6m": -21.64,
+   "pct_from_high": 39.75,
+   "sector": "Metals & Mining",
+   "market_cap_text": "19",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": -0.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "541634",
+   "isin": "INE960Z01014",
+   "name": "Raw Edge Industrial Solutions Ltd",
+   "market_cap": 15.05,
+   "pe": 24.93,
+   "pb": 0.71,
+   "roe": 2.88,
+   "roce": 5.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.79,
+   "sales_cagr": -4.35,
+   "profit_cagr": -20.81,
+   "operating_margin": 4.16,
+   "return_1y": -24.44,
+   "ret_3m": 6.86,
+   "ret_6m": -31.03,
+   "pct_from_high": 44.14,
+   "sector": "Metals & Mining",
+   "market_cap_text": "15",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": 0.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.67,
+   "pe_stored_vs_ttm_pct": 1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531778",
+   "isin": "INE059E01010",
+   "name": "Kachchh Minerals Ltd",
+   "market_cap": 11.93,
+   "pe": null,
+   "pb": 19.17,
+   "roe": -47.47,
+   "roce": -16.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.13,
+   "sales_cagr": -52.26,
+   "profit_cagr": null,
+   "operating_margin": -900.79,
+   "return_1y": 13.13,
+   "ret_3m": -17.67,
+   "ret_6m": -20.74,
+   "pct_from_high": 43.74,
+   "sector": "Metals & Mining",
+   "market_cap_text": "12",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Minerals & Mining",
+   "nse_industry": "Minerals & Mining",
+   "basic_industry": "Industrial Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "LLOYDSME",
+   "name": "Lloyds Metals & Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3651.3,
+    5058.1,
+    6019.7,
+    7354.4,
+    5672.5
+   ],
+   "operating_profit": [
+    1043.1,
+    1759.2,
+    2545.3,
+    2781.5,
+    1803.6
+   ],
+   "net_profit": [
+    572.4,
+    1047.4,
+    1419.5,
+    1726.6,
+    1045.6
+   ],
+   "other_income": [
+    55.5,
+    97.2,
+    11.2,
+    128.3,
+    39.5
+   ],
+   "total_income": [
+    3706.8,
+    5155.3,
+    6030.9,
+    7482.7,
+    5712.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 55.4,
+   "revenue_qoq_pct": -22.9,
+   "net_profit_yoy_pct": 82.7,
+   "op_margin_pct": [
+    28.6,
+    34.8,
+    42.3,
+    37.8,
+    31.8
+   ],
+   "revenue_text": [
+    "3,651",
+    "5,058",
+    "6,020",
+    "7,354",
+    "5,673"
+   ],
+   "net_profit_text": [
+    "572",
+    "1,047",
+    "1,420",
+    "1,727",
+    "1,046"
+   ],
+   "other_income_text": [
+    "55",
+    "97",
+    "11",
+    "128",
+    "40"
+   ],
+   "total_income_text": [
+    "3,707",
+    "5,155",
+    "6,031",
+    "7,483",
+    "5,712"
+   ],
+   "total_income_yoy_pct": 54.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    698,
+    3392,
+    6522,
+    6721,
+    17113
+   ],
+   "net_profit_yearly": [
+    97,
+    -289,
+    1243,
+    1450,
+    3681
+   ],
+   "operating_profit_yearly": [
+    146,
+    810,
+    1728,
+    1953,
+    6140
+   ],
+   "op_margin_yearly_pct": [
+    20.9,
+    23.9,
+    26.5,
+    29.1,
+    35.9
+   ],
+   "revenue_cagr_4y_pct": 122.6,
+   "ttm_net_profit": 5239.1,
+   "pe_ttm": 16.78
+  },
+  {
+   "symbol": "NMDC",
+   "name": "NMDC Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6378.1,
+    7610.8,
+    11343.1,
+    6795.2,
+    6638.2
+   ],
+   "operating_profit": [
+    1993.3,
+    2144.2,
+    2643.5,
+    2468.4,
+    1940.0
+   ],
+   "net_profit": [
+    1698.9,
+    1755.9,
+    2027.2,
+    1976.2,
+    1668.4
+   ],
+   "other_income": [
+    383.3,
+    372.6,
+    432.4,
+    347.3,
+    493.9
+   ],
+   "total_income": [
+    6761.4,
+    7983.4,
+    11775.5,
+    7142.5,
+    7132.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.1,
+   "revenue_qoq_pct": -2.3,
+   "net_profit_yoy_pct": -1.8,
+   "op_margin_pct": [
+    31.3,
+    28.2,
+    23.3,
+    36.3,
+    29.2
+   ],
+   "revenue_text": [
+    "6,378",
+    "7,611",
+    "11,343",
+    "6,795",
+    "6,638"
+   ],
+   "net_profit_text": [
+    "1,699",
+    "1,756",
+    "2,027",
+    "1,976",
+    "1,668"
+   ],
+   "other_income_text": [
+    "383",
+    "373",
+    "432",
+    "347",
+    "494"
+   ],
+   "total_income_text": [
+    "6,761",
+    "7,983",
+    "11,775",
+    "7,143",
+    "7,132"
+   ],
+   "total_income_yoy_pct": 5.5,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15370,
+    25882,
+    17667,
+    21308,
+    32071
+   ],
+   "net_profit_yearly": [
+    6276,
+    9378,
+    5601,
+    5575,
+    7450
+   ],
+   "operating_profit_yearly": [
+    8789,
+    12583,
+    6053,
+    7292,
+    9260
+   ],
+   "op_margin_yearly_pct": [
+    57.2,
+    48.6,
+    34.3,
+    34.2,
+    28.9
+   ],
+   "revenue_cagr_4y_pct": 20.2,
+   "ttm_net_profit": 7427.73,
+   "pe_ttm": 7.8
+  },
+  {
+   "symbol": "GMDCLTD",
+   "name": "Gujarat Mineral Development Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    527.6,
+    579.1,
+    814.0,
+    906.6,
+    903.0
+   ],
+   "operating_profit": [
+    69.5,
+    100.9,
+    104.2,
+    191.0,
+    190.2
+   ],
+   "net_profit": [
+    465.8,
+    133.1,
+    194.1,
+    163.4,
+    170.8
+   ],
+   "other_income": [
+    108.2,
+    101.3,
+    154.9,
+    76.2,
+    83.8
+   ],
+   "total_income": [
+    635.8,
+    680.5,
+    968.9,
+    982.8,
+    986.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 71.2,
+   "revenue_qoq_pct": -0.4,
+   "net_profit_yoy_pct": -63.3,
+   "op_margin_pct": [
+    13.2,
+    17.4,
+    12.8,
+    21.1,
+    21.1
+   ],
+   "revenue_text": [
+    "528",
+    "579",
+    "814",
+    "907",
+    "903"
+   ],
+   "net_profit_text": [
+    "466",
+    "133",
+    "194",
+    "163",
+    "171"
+   ],
+   "other_income_text": [
+    "108",
+    "101",
+    "155",
+    "76",
+    "84"
+   ],
+   "total_income_text": [
+    "636",
+    "680",
+    "969",
+    "983",
+    "987"
+   ],
+   "total_income_yoy_pct": 55.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2732,
+    3501,
+    2463,
+    2851,
+    2653
+   ],
+   "net_profit_yearly": [
+    405,
+    1216,
+    617,
+    686,
+    957
+   ],
+   "operating_profit_yearly": [
+    679,
+    1348,
+    626,
+    639,
+    444
+   ],
+   "op_margin_yearly_pct": [
+    24.8,
+    38.5,
+    25.4,
+    22.4,
+    16.7
+   ],
+   "revenue_cagr_4y_pct": -0.7,
+   "ttm_net_profit": 661.37,
+   "pe_ttm": 20.79
+  },
+  {
+   "symbol": "GRAVITA",
+   "name": "Gravita India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MOIL",
+   "name": "MOIL Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    348.1,
+    359.9,
+    444.5,
+    370.9,
+    369.1
+   ],
+   "operating_profit": [
+    99.5,
+    97.3,
+    139.0,
+    135.8,
+    109.6
+   ],
+   "net_profit": [
+    70.4,
+    52.9,
+    92.6,
+    87.6,
+    61.8
+   ],
+   "other_income": [
+    30.3,
+    16.9,
+    23.4,
+    20.2,
+    15.9
+   ],
+   "total_income": [
+    378.3,
+    376.8,
+    467.9,
+    391.1,
+    385.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.1,
+   "revenue_qoq_pct": -0.5,
+   "net_profit_yoy_pct": -12.3,
+   "op_margin_pct": [
+    28.6,
+    27.0,
+    31.3,
+    36.6,
+    29.7
+   ],
+   "revenue_text": [
+    "348",
+    "360",
+    "444",
+    "371",
+    "369"
+   ],
+   "net_profit_text": [
+    "70",
+    "53",
+    "93",
+    "88",
+    "62"
+   ],
+   "other_income_text": [
+    "30",
+    "17",
+    "23",
+    "20",
+    "16"
+   ],
+   "total_income_text": [
+    "378",
+    "377",
+    "468",
+    "391",
+    "385"
+   ],
+   "total_income_yoy_pct": 1.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1436,
+    1342,
+    1449,
+    1585,
+    1473
+   ],
+   "net_profit_yearly": [
+    377,
+    251,
+    293,
+    382,
+    267
+   ],
+   "operating_profit_yearly": [
+    541,
+    369,
+    438,
+    528,
+    415
+   ],
+   "op_margin_yearly_pct": [
+    37.7,
+    27.5,
+    30.2,
+    33.3,
+    28.2
+   ],
+   "revenue_cagr_4y_pct": 0.6,
+   "ttm_net_profit": 294.93,
+   "pe_ttm": 16.13
+  },
+  {
+   "symbol": "ASHAPURMIN",
+   "name": "Ashapura Minechem Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    952.5,
+    960.4,
+    1968.6,
+    1616.1,
+    1063.4
+   ],
+   "operating_profit": [
+    130.7,
+    114.4,
+    128.0,
+    181.3,
+    125.1
+   ],
+   "net_profit": [
+    96.6,
+    76.0,
+    110.7,
+    115.3,
+    51.6
+   ],
+   "other_income": [
+    1.4,
+    28.7,
+    82.7,
+    7.6,
+    12.6
+   ],
+   "total_income": [
+    953.9,
+    989.1,
+    2051.3,
+    1623.7,
+    1076.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.6,
+   "revenue_qoq_pct": -34.2,
+   "net_profit_yoy_pct": -46.5,
+   "op_margin_pct": [
+    13.7,
+    11.9,
+    6.5,
+    11.2,
+    11.8
+   ],
+   "revenue_text": [
+    "952",
+    "960",
+    "1,969",
+    "1,616",
+    "1,063"
+   ],
+   "net_profit_text": [
+    "97",
+    "76",
+    "111",
+    "115",
+    "52"
+   ],
+   "other_income_text": [
+    "1",
+    "29",
+    "83",
+    "8",
+    "13"
+   ],
+   "total_income_text": [
+    "954",
+    "989",
+    "2,051",
+    "1,624",
+    "1,076"
+   ],
+   "total_income_yoy_pct": 12.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1278,
+    1831,
+    2654,
+    2739,
+    5237
+   ],
+   "net_profit_yearly": [
+    87,
+    117,
+    287,
+    296,
+    401
+   ],
+   "operating_profit_yearly": [
+    99,
+    173,
+    246,
+    370,
+    555
+   ],
+   "op_margin_yearly_pct": [
+    7.8,
+    9.4,
+    9.3,
+    13.5,
+    10.6
+   ],
+   "revenue_cagr_4y_pct": 42.3,
+   "ttm_net_profit": 353.66,
+   "pe_ttm": 11.29
+  },
+  {
+   "symbol": "ORISSAMINE",
+   "name": "The Orissa Minerals Development Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PCCL",
+   "name": "Petro Carbon & Chemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "20MICRONS",
+   "name": "20 Microns Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    230.8,
+    214.8,
+    261.1,
+    244.7,
+    238.2
+   ],
+   "operating_profit": [
+    31.9,
+    27.7,
+    31.8,
+    32.4,
+    27.7
+   ],
+   "net_profit": [
+    17.4,
+    15.0,
+    17.6,
+    17.8,
+    13.7
+   ],
+   "other_income": [
+    1.5,
+    1.6,
+    2.1,
+    1.3,
+    1.3
+   ],
+   "total_income": [
+    232.3,
+    216.4,
+    263.1,
+    246.0,
+    239.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.2,
+   "revenue_qoq_pct": -2.7,
+   "net_profit_yoy_pct": -21.4,
+   "op_margin_pct": [
+    13.8,
+    12.9,
+    12.2,
+    13.2,
+    11.6
+   ],
+   "revenue_text": [
+    "231",
+    "215",
+    "261",
+    "245",
+    "238"
+   ],
+   "net_profit_text": [
+    "17",
+    "15",
+    "18",
+    "18",
+    "14"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "2",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "232",
+    "216",
+    "263",
+    "246",
+    "239"
+   ],
+   "total_income_yoy_pct": 3.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    613,
+    702,
+    777,
+    913,
+    954
+   ],
+   "net_profit_yearly": [
+    35,
+    42,
+    56,
+    62,
+    67
+   ],
+   "operating_profit_yearly": [
+    79,
+    86,
+    105,
+    117,
+    123
+   ],
+   "op_margin_yearly_pct": [
+    12.9,
+    12.2,
+    13.5,
+    12.8,
+    12.9
+   ],
+   "revenue_cagr_4y_pct": 11.7,
+   "ttm_net_profit": 64.03,
+   "pe_ttm": 9.32
+  },
+  {
+   "symbol": "NILE",
+   "name": "Nile Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GOACARBON",
+   "name": "Goa Carbon Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    102.5,
+    193.6,
+    201.1,
+    65.7,
+    255.0
+   ],
+   "operating_profit": [
+    -9.9,
+    -19.6,
+    9.4,
+    -4.4,
+    5.8
+   ],
+   "net_profit": [
+    -21.4,
+    -23.4,
+    4.5,
+    -6.6,
+    -1.0
+   ],
+   "other_income": [
+    2.8,
+    6.4,
+    1.5,
+    4.3,
+    4.2
+   ],
+   "total_income": [
+    105.2,
+    200.0,
+    202.6,
+    70.0,
+    259.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 148.9,
+   "revenue_qoq_pct": 288.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -9.7,
+    -10.2,
+    4.7,
+    -6.7,
+    2.3
+   ],
+   "revenue_text": [
+    "102",
+    "194",
+    "201",
+    "66",
+    "255"
+   ],
+   "net_profit_text": [
+    "−21",
+    "−23",
+    "4",
+    "−7",
+    "−1"
+   ],
+   "other_income_text": [
+    "3",
+    "6",
+    "1",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "105",
+    "200",
+    "203",
+    "70",
+    "259"
+   ],
+   "total_income_yoy_pct": 146.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    766,
+    1364,
+    1057,
+    508,
+    696
+   ],
+   "net_profit_yearly": [
+    38,
+    81,
+    86,
+    -22,
+    -48
+   ],
+   "operating_profit_yearly": [
+    57,
+    144,
+    128,
+    -19,
+    -28
+   ],
+   "op_margin_yearly_pct": [
+    7.4,
+    10.6,
+    12.1,
+    -3.7,
+    -4.0
+   ],
+   "revenue_cagr_4y_pct": -2.4,
+   "ttm_net_profit": -26.46,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "502015",
+   "name": "Asi Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "513498",
+   "name": "Southern Magnesium & Chemicals Lt",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.7,
+    0.6,
+    0.9,
+    0.3,
+    0.3
+   ],
+   "operating_profit": [
+    0.3,
+    -0.1,
+    -0.0,
+    -0.5,
+    -0.2
+   ],
+   "net_profit": [
+    0.2,
+    -0.0,
+    0.1,
+    -0.5,
+    0.1
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.2,
+    0.1,
+    0.2
+   ],
+   "total_income": [
+    1.8,
+    0.7,
+    1.1,
+    0.4,
+    0.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -82.5,
+   "revenue_qoq_pct": -9.4,
+   "net_profit_yoy_pct": -52.4,
+   "op_margin_pct": [
+    16.3,
+    -15.5,
+    -1.1,
+    -146.9,
+    -62.1
+   ],
+   "revenue_text": [
+    "2",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "−0",
+    "0",
+    "−0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "1",
+    "1",
+    "0",
+    "1"
+   ],
+   "total_income_yoy_pct": -70.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2,
+    9,
+    9,
+    12,
+    3
+   ],
+   "net_profit_yearly": [
+    0,
+    4,
+    3,
+    3,
+    0
+   ],
+   "operating_profit_yearly": [
+    1,
+    5,
+    4,
+    4,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    26.5,
+    56.7,
+    45.0,
+    31.5,
+    0.6
+   ],
+   "revenue_cagr_4y_pct": 9.5,
+   "ttm_net_profit": -0.38,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "541634",
+   "name": "Raw Edge Industrial Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8.4,
+    8.7,
+    10.6,
+    10.8,
+    10.2
+   ],
+   "operating_profit": [
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.7
+   ],
+   "net_profit": [
+    -0.2,
+    0.2,
+    0.2,
+    0.2,
+    -0.0
+   ],
+   "other_income": [
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    8.4,
+    9.3,
+    10.6,
+    10.9,
+    10.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.8,
+   "revenue_qoq_pct": -5.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    6.8,
+    7.3,
+    6.7,
+    6.2,
+    6.4
+   ],
+   "revenue_text": [
+    "8",
+    "9",
+    "11",
+    "11",
+    "10"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "8",
+    "9",
+    "11",
+    "11",
+    "10"
+   ],
+   "total_income_yoy_pct": 22.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    45,
+    53,
+    45,
+    45,
+    36
+   ],
+   "net_profit_yearly": [
+    -1,
+    0,
+    -1,
+    -1,
+    0
+   ],
+   "operating_profit_yearly": [
+    3,
+    4,
+    3,
+    3,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    7.6,
+    7.4,
+    7.0,
+    6.8,
+    7.2
+   ],
+   "revenue_cagr_4y_pct": -5.4,
+   "ttm_net_profit": 0.61,
+   "pe_ttm": 24.67
+  },
+  {
+   "symbol": "531778",
+   "name": "Kachchh Minerals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "15 listed companies, worth ₹1.85 lakh Cr. Revenue rose 24% in Jul–Sep 2026 and profit +2.9%; the median stock trades at 16.1× earnings and is down 14% in a year.",
+     "text": "Companies 15 10 with full data Total market value ₹1.85 lakh Cr Largest 5 hold 96% · 11 Dec 2026 Net profit, Jul–Sep 2026 +2.9% 8 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 16.1× Companies with a profit Median 1-year move −14.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Lloyds Metals grew fast; NMDC's profit was flat; mining output fell slightly.",
+     "text": "Jul–Sep Lloyds Metals revenue +55.4%, profit +82.7%; NMDC profit −1.8% (FinLit). 30 Nov IIP mining output −0.6% in October. MoSPI 26 Nov India used 99.4 Mt of finished steel in Apr–Oct 2026 (+7.5%), the main use of iron ore (Ministry of Steel)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that mine iron ore, manganese, bauxite and industrial minerals, or recycle lead.",
+     "text": "Iron ore i miners (NMDC, Lloyds Metals) sell to steelmakers; MOIL mines manganese; GMDC mines lignite and minerals; Gravita recycles lead. Who does what Company What it does Lloyds Metals & Energy Iron ore mining and pellets in Maharashtra NMDC Largest iron ore miner; state-owned Gujarat Mineral Development Corporation Lignite and minerals (Gujarat) Gravita India Lead and aluminium recycling MOIL Manganese ore; state-owned Ashapura Minechem Bentonite and bauxite The Orissa Minerals Development Company Iron ore in Odisha 20 Microns Industrial minerals"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 96% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Iron ore and pellets Lloyds Metals & Energy , NMDC , The Orissa Minerals Development Company ₹1.50 lakh Cr +22.8% ₹2,717 Cr +19.5% Manganese and lignite Gujarat Mineral Development Corporation , MOIL ₹0.19 lakh Cr +45.3% ₹233 Cr −56.6% Recycling and industrial minerals Gravita India , Ashapura Minechem , 20 Microns ₹0.15 lakh Cr +23.0% ₹167 Cr −20.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Steel use rose 7.5% in Apr–Oct 2026, but mining output fell 0.6% in October.",
+     "text": "Measure Latest Period What it tells you Finished steel used 99.4 Mt +7.5% Apr–Oct 2026 Iron ore demand IIP mining −0.6% Oct 2026 Mine output Sources: Ministry of Steel ( PIB ), 26 Nov 2026; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Miners earn on volume times ore prices, minus royalties and freight. Operating margin was 29.8% against 29.4%.",
+     "text": "Ore prices. Revised regularly. Volumes. Mine capacity and approvals. Royalties. Paid to states. Pellets. Lloyds earns more by processing ore."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a miner",
+     "lead": "Read volumes and price per tonne; NMDC's profit was flat.",
+     "text": "Check What it tells you Volumes Output Price per tonne Ore prices Royalty Cost Capacity approvals Growth Median P/E here is 16.1×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 10 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 35.7% below its high and moved −20.3% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 10 11 Dec 2026 Within 10% of 52-week high 0 of 10 11 Dec 2026 Median from 52-week high −35.7% Latest price Median 3-month move −20.3% Weekly closes Value-weighted 3 months −16.7% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can miners grow with steel demand up 7.5%? Lloyds Metals grew fast, but NMDC's profit was flat.",
+     "text": "Supporting Pressuring Steel use +7.5% Mining output −0.6% in October Lloyds Metals growth Ore prices New capacity Royalties What would answer it: ore prices and volumes in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 10 companies that reported, revenue rose 24.4% and net profit rose 2.9%. Profit grew at 2 of 10; the median company's sales grew 24.7%.",
+     "text": "Companies reported 10 of 10 Jul–Sep 2026 Revenue +24.4% ₹16,817 Cr combined Operating profit +26.7% Margin 29.8% (was 29.4%) Net profit +2.9% ₹3,117 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Lloyds Metals & Energy ₹5,673 Cr +55.4% +72.9% 31.8% ₹1,046 Cr +82.7% NMDC ₹6,638 Cr +4.1% −2.7% 29.2% ₹1,668 Cr −1.8% Gujarat Mineral Development Corporation ₹903 Cr +71.2% +173.9% 21.1% ₹171 Cr −63.3% Gravita India ₹1,427 Cr +37.8% – 9.4% ₹102 Cr +6.3% MOIL ₹369 Cr +6.1% – 29.7% ₹62 Cr −12.3% Ashapura Minechem ₹1,063 Cr +11.6% – 11.8% ₹52 Cr −46.5% The Orissa Minerals Development Company ₹29 Cr +47.9% – 31.5% ₹3 Cr From a loss 20 Microns ₹238 Cr +3.2% – 11.6% ₹14 Cr −21.4% Nile ₹222 Cr −19.1% – 2.5% ₹3 Cr −77.1% Goa Carbon ₹255 Cr +148.9% – 2.3% ₹−1 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 10 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Lloyds Metals & Energy is the largest at ₹89,711 Cr, 48% of the group's value; the top five hold 96%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Lloyds Metals & Energy Iron ore mining and pellets in Maharashtra 89,711 16.1× 32.3% +55.4% +27.9% NMDC Largest iron ore miner 58,510 7.9× 20.2% +4.1% −10.3% Gujarat Mineral Development Corporation Lignite and minerals (Gujarat) 13,928 21.2× 9.3% +71.2% −11.8% Gravita India Lead and aluminium recycling 10,968 27.5× 15.1% +37.8% −17.0% MOIL Manganese ore 4,784 16.1× 10.4% +6.1% −26.3% Ashapura Minechem Bentonite and bauxite 3,902 11.0× 19.6% +11.6% −41.4% The Orissa Minerals Development Company Iron ore in Odisha 1,890 567.6× – +47.9% −31.8% 20 Microns Industrial minerals 610 9.5× 12.5% +3.2% −7.7% Nile NILE 349 9.0× 12.0% −19.1% −25.4% Goa Carbon GOACARBON 334 – -16.3% +148.9% −4.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 10 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 7.1% (+0.18 pts in a year) and domestic institutions 5.6% (−0.60 pts); promoters hold 61.5%.",
+     "text": "Foreign institutions 7.1% +0.18 pts in a year Domestic institutions 5.6% −0.60 pts in a year Promoters 61.5% −0.69 pts in a year Over the year, foreign investors added most at NMDC (+1.87 pts); cut most at MOIL (−4.53 pts). Company Promoter Change Foreign Change Domestic Change Lloyds Metals & Energy 61.61% −1.44 pts 1.93% −0.37 pts 2.14% +0.04 pts NMDC 60.79% 0.00 pts 14.91% +1.87 pts 12.51% −1.88 pts Gujarat Mineral Development Corporation 74.00% 0.00 pts 3.72% +0.40 pts 0.59% −0.17 pts Gravita India 55.88% 0.00 pts 11.78% −2.88 pts 4.90% +0.03 pts MOIL 64.68% 0.00 pts 1.52% −4.53 pts 6.61% −0.51 pts Ashapura Minechem 48.09% +0.30 pts 19.19% +1.18 pts 0.30% −0.05 pts The Orissa Minerals Development Company 50.01% 0.00 pts 0.59% +0.06 pts 10.58% −0.37 pts 20 Microns 45.04% 0.00 pts 1.03% +0.77 pts 0.07% −0.11 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 10 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Mining leases, royalties and export duties shape this industry.",
+     "text": "Rule What it does Source Mineral auctions Allot new leases. Ministry of Mines Royalties Per-tonne state charges. State governments Export duty on ore Affects export prices. Ministry of Finance"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Mining output fell 0.6% in October; ore prices and approvals would show first.",
+     "text": "Risk The number that would show it early Ore prices Realisation Approvals Volumes Steel demand Offtake Royalties Costs"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 15 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Who mines iron ore? NMDC and Lloyds Metals among listed companies. How is steel demand? Finished steel use rose 7.5% in Apr–Oct 2026."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Mines MoSPI, IIP for October 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +24.4%, profit +2.9%. Source: FinLit. Lloyds Metals. Profit +82.7%. Source: FinLit. Mining output. −0.6% in October. Source: MoSPI. Valuation. Median P/E 16.1×; median one-year return −14.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +24.4%, operating profit +26.7%, net profit +2.9% on a year earlier, across 10 companies; operating margin 29.8% against 29.4%.",
+     "text": "Revenue ₹16,817 Cr +24.4% YoY Operating profit ₹3,934 Cr +26.7% YoY Operating margin 29.8% was 29.4% Net profit ₹3,117 Cr +2.9% YoY Profit grew at 2 of 10 Year on year In a loss 1 of 10 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −12.2% and operating profit −27.7%. FinLit quarterly results data. Figures cover 10 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 10 companies side by side. ROE runs from -16.3% to 32.3%, median 12.5%; median P/E 16.1×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Lloyds Metals & Energy 89,711 16.1× 5.25× 11.8× 32.3% 20.8% 1.40 35.9% 132.2% +27.9% NMDC 58,510 7.9× 1.59× 5.9× 20.2% 26.4% 0.18 28.9% 22.4% −10.3% Gujarat Mineral Development Corporation 13,928 21.2× 1.98× 13.7× 9.3% 10.8% 0.05 16.7% 14.7% −11.8% Gravita India 10,968 27.5× 4.14× 20.7× 15.1% 18.6% 0.33 10.2% 24.8% −17.0% MOIL 4,784 16.1× 1.67× 8.6× 10.4% 13.0% 0.00 28.1% 4.6% −26.3% Ashapura Minechem 3,902 11.0× 2.16× 7.5× 19.6% 18.3% 0.79 10.6% 35.5% −41.4% The Orissa Minerals Development Company 1,890 567.6× – 90.7× – 22.3% – 9.7% 11.8% −31.8% 20 Microns 610 9.5× 1.19× 5.4× 12.5% 18.6% 0.28 12.9% 14.6% −7.7% Nile 349 9.0× 1.08× 5.3× 12.0% 16.8% 0.04 7.5% 14.2% −25.4% Goa Carbon 334 – 2.05× 60.9× -16.3% 1.9% 2.79 -4.0% 14.6% −4.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 10 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 94% of the group's ₹65,597 Cr of annual revenue, against 96% of its market value. NMDC sells the most (49%).",
+     "text": "NMDC is the largest iron ore miner; Lloyds Metals is growing fast in Maharashtra; MOIL leads manganese; Gravita leads lead recycling. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr NMDC 32,071 48.9% 7,450 23.2% 26.4% 22.4% Lloyds Metals & Energy 17,113 26.1% 3,681 21.5% 20.8% 132.2% Ashapura Minechem 5,237 8.0% 401 7.7% 18.3% 35.5% Gravita India 4,265 6.5% 379 8.9% 18.6% 24.8% Gujarat Mineral Development Corporation 2,653 4.0% 957 36.1% 10.8% 14.7% MOIL 1,473 2.2% 267 18.2% 13.0% 4.6% Nile 1,041 1.6% 55 5.3% 16.8% 14.2% 20 Microns 954 1.5% 67 7.0% 18.6% 14.6% Goa Carbon 696 1.1% −48 -6.9% 1.9% 14.6% The Orissa Minerals Development Company 94 0.1% −3 -3.1% 22.3% 11.8% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 10 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 9 companies with a figure hold more cash than debt; median debt is 0.28× equity. Most stretched: The Orissa Minerals Development Company, with net debt 14.8× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Lloyds Metals & Energy 1.40× 3.0× 20.8% 32.3% NMDC 0.18× 0.6× 26.4% 20.2% Gujarat Mineral Development Corporation 0.05× 0.5× 10.8% 9.3% Gravita India 0.33× 1.5× 18.6% 15.1% MOIL 0.00× Net cash 13.0% 10.4% Ashapura Minechem 0.79× 2.0× 18.3% 19.6% The Orissa Minerals Development Company – 14.8× 22.3% – 20 Microns 0.28× 0.6× 18.6% 12.5% Nile 0.04× Net cash 16.8% 12.0% Goa Carbon 2.79× – 1.9% -16.3% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 10 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Steel use rose 7.5%: steel demand, ore prices and capacity drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Steel demand Ore offtake +7.5% Ore prices Realisation NMDC price changes Capacity Volumes Approvals"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Lloyds Metals' profit rose +82.7%; NMDC's changed −1.8% (FinLit).",
+     "text": "Company What management said When Lloyds Metals Revenue +55.4%, profit +82.7% (FinLit). Jul–Sep 2026 NMDC Revenue +4.1%, profit −1.8% (FinLit). Jul–Sep 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 16.1×, median P/B 1.98×, median EV/EBITDA 10.2×. Lowest P/B: Nile (1.08×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Lloyds Metals & Energy 16.1× 5.25× 11.8× 0.06% NMDC 7.9× 1.59× 5.9× 5.26% Gujarat Mineral Development Corporation 21.2× 1.98× 13.7× 2.17% Gravita India 27.5× 4.14× 20.7× 0.52% MOIL 16.1× 1.67× 8.6× 2.44% Ashapura Minechem 11.0× 2.16× 7.5× 0.49% The Orissa Minerals Development Company 567.6× – 90.7× 0.00% 20 Microns 9.5× 1.19× 5.4× 0.72% Nile 9.0× 1.08× 5.3× 0.26% Goa Carbon – 2.05× 60.9× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 7.1% (+0.18 pts in a year) and domestic institutions 5.6% (−0.60 pts); promoters hold 61.5%.",
+     "text": "Over the year, foreign investors added most at NMDC (+1.87 pts); cut most at MOIL (−4.53 pts). Company Promoter Change Foreign Change Domestic Change Lloyds Metals & Energy 61.61% −1.44 pts 1.93% −0.37 pts 2.14% +0.04 pts NMDC 60.79% 0.00 pts 14.91% +1.87 pts 12.51% −1.88 pts Gujarat Mineral Development Corporation 74.00% 0.00 pts 3.72% +0.40 pts 0.59% −0.17 pts Gravita India 55.88% 0.00 pts 11.78% −2.88 pts 4.90% +0.03 pts MOIL 64.68% 0.00 pts 1.52% −4.53 pts 6.61% −0.51 pts Ashapura Minechem 48.09% +0.30 pts 19.19% +1.18 pts 0.30% −0.05 pts The Orissa Minerals Development Company 50.01% 0.00 pts 0.59% +0.06 pts 10.58% −0.37 pts 20 Microns 45.04% 0.00 pts 1.03% +0.77 pts 0.07% −0.11 pts Nile 50.39% 0.00 pts 0.16% 0.00 pts 0.27% +0.25 pts Goa Carbon 59.72% 0.00 pts 0.38% +0.38 pts 0.02% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 96% of the group's ₹1.85 lakh Cr; Lloyds Metals & Energy alone holds 48%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Lloyds Metals & Energy 89,711 48.5% ₹17,113 Cr NMDC 58,510 31.6% ₹32,071 Cr Gujarat Mineral Development Corporation 13,928 7.5% ₹2,653 Cr Gravita India 10,968 5.9% ₹4,265 Cr MOIL 4,784 2.6% ₹1,473 Cr Ashapura Minechem 3,902 2.1% ₹5,237 Cr The Orissa Minerals Development Company 1,890 1.0% ₹94 Cr 20 Microns 610 0.3% ₹954 Cr Nile 349 0.2% ₹1,041 Cr Goa Carbon 334 0.2% ₹696 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 10 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −20.3%; over a year −14.4%, against +6.4% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Lloyds Metals & Energy −13.5% −13.3% +27.9% −25.1% NMDC −6.7% −21.1% −10.3% −31.7% Gujarat Mineral Development Corporation −12.1% −24.3% −11.8% −43.2% Gravita India −0.2% −12.1% −17.0% −22.4% MOIL +7.1% −6.0% −26.3% −39.6% Ashapura Minechem +0.8% −23.9% −41.4% −55.8% The Orissa Minerals Development Company −7.1% −22.4% −31.8% −40.3% 20 Microns −5.0% −22.6% −7.7% −27.8% Nile −9.9% −19.4% −25.4% −43.7% Goa Carbon −5.2% −16.5% −4.9% −24.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 10 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Lloyds Metals & Energy ₹89,711 Cr Iron ore mining and pellets in Maharashtra Jul–Sep 2026: revenue ₹5,673 Cr ( +55.4% ), operating profit ₹1,804 Cr ( +72.9% ), net profit ₹1,046 Cr ( +82.7% ). P/E 16.1×, ROE 32.3%, debt/equity 1.40, 1 year +27.9% . Open the company report NMDC ₹58,510 Cr Largest iron ore miner; state-owned Jul–Sep 2026: revenue ₹6,638 Cr ( +4.1% ), operating profit ₹1,940 Cr ( −2.7% ), net profit ₹1,668 Cr ( −1.8% ). P/E 7.9×, ROE 20.2%, debt/equity 0.18, 1 year −10.3% . Open the company report Gujarat Mineral Development Corporation ₹13,928 Cr Lignite and minerals (Gujarat) Jul–Sep 2026: revenue ₹903 Cr ( +71.2% ), operating profit ₹190 Cr ( +173.9% ), net profit ₹171 Cr ( −63.3% ). P/E 21.2×, ROE 9.3%, debt/equity 0.05, 1 year −11.8% . Open the company report Gravita India ₹10,968 Cr Lead and aluminium recycling Jul–Sep 2026: revenue ₹1,427 Cr ( +37.8% ), operating profit ₹134 Cr (–), net profit ₹102 Cr ( +6.3% ). P/E 27.5×, ROE 15.1%, debt/equity 0.33, 1 year −17.0% . Open the company report MOIL ₹4,784 Cr Manganese ore; state-owned Jul–Sep 2026: revenue ₹369 Cr ( +6.1% ), operating profit ₹110 Cr (–), net profit ₹62 Cr ( −12.3% ). P/E 16.1×, ROE 10.4%, debt/equity 0.00, 1 year −26.3% . Open the company report Ashapura Minechem ₹3,902 Cr Bentonite and bauxite Jul–Sep 2026: revenue ₹1,063 Cr ( +11.6% ), operating profit ₹125 Cr (–), net profit ₹52 Cr ( −46.5% ). P/E 11.0×, ROE 19.6%, debt/equity 0.79, 1 year −41.4% . Open the company report The Orissa Minerals Development Company ₹1,890 Cr Iron ore in Odisha Jul–Sep 2026: revenue ₹29 Cr ( +47.9% ), operating profit ₹9 Cr (–), net profit ₹3 Cr. P/E 567.6×, ROE –, debt/equity –, 1 year −31.8% . Open the company report 20 Microns ₹610 Cr Industrial minerals Jul–Sep 2026: revenue ₹238 Cr ( +3.2% ), operating profit ₹28 Cr (–), net profit ₹14 Cr ( −21.4% ). P/E 9.5×, ROE 12.5%, debt/equity 0.28, 1 year −7.7% . Open the company report Nile ₹349 Cr . Jul–Sep 2026: revenue ₹222 Cr ( −19.1% ), operating profit ₹5 Cr (–), net profit ₹3 Cr ( −77.1% ). P/E 9.0×, ROE 12.0%, debt/equity 0.04, 1 year −25.4% . Open the company report Goa Carbon ₹334 Cr . Jul–Sep 2026: revenue ₹255 Cr ( +148.9% ), operating profit ₹6 Cr (–), net profit ₹−1 Cr. P/E –, ROE -16.3%, debt/equity 2.79, 1 year −4.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Mining output fell 0.6% in October; ore prices and approvals would show first.",
+     "text": "Risk Most exposed Why Ore prices Companies here Realisation Approvals Companies here Volumes Steel demand Companies here Offtake Royalties Companies here Costs"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Iron ore follows steel use, up 7.5% in Apr–Oct; recycling grows steadily.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Iron ore Steel demand Prices Volumes Manganese Steel alloys Prices Output Recycling Batteries Lead prices Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Who mines iron ore? NMDC and Lloyds Metals among listed companies. How is steel demand? Finished steel use rose 7.5% in Apr–Oct 2026."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Iron ore The main raw material for steel; NMDC revises its prices regularly, following demand from steelmakers."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 10 companies of the 15 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Mines MoSPI, IIP for October 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

@@ -19,12 +19,16 @@ const ROUTE: Record<string, string> = {
   "Insights & blog": "/blog",   // no address in the json ("no page yet: give it a URL or drop it"): /blog, always listed (founder, 6 Dec 2026)
 };
 /** Pages added to the site after the json was written, each by its own task: they are in the menus but not in the json (checked on their own below). */
-/** Task #709 (Chinmay Jain, 13 Dec 2026): News sentiments moved from Research's Analyse a company to Results & news (after News & filings); the json's
+/** Task #709 (Chinmay Jain, 13 Dec 2026): News sentiments moved from Research's Analyse a company to Results & news (after News & filings); task #752
+ *  merged it into News & filings, so it is off the menus (its address leads to /news). The json's
  *  rows are compared without it on both sides, and its new place is checked on its own below. */
 const MOVED_709 = "News sentiments";
 /** Task #751 D1 (Chinmay Jain, the change spec: "Remove F&O Academy from the Learn menu"): the json's F&O Academy row is off the menus on purpose; the
  *  page stays at its address and in search (lib/learnMenu751.test.ts checks that). */
 const REMOVED_751 = "F&O Academy";
+/** 21 Dec 2026 (the owner: "the MCP thing can be only accessed through the admin only ... it should not be open"): the json's Connect AI assistants
+ *  row is off the menus on purpose while /mcp is for administrators only (pages/ConnectAI.tsx). */
+const REMOVED_MCP = "Connect AI assistants";
 const AFTER_JSON = new Set(["Compare funds", "Block and Bulk Deals", "SIP Pulse", "World markets", "Global Desk sources", "FinLit gauges", "Sector and industry docs", "Economy docs", "Sector and economy docs"]);   // task #550 (6 Dec 2026); task #588 (7 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026); task #640 (10 Dec 2026)
 
 describe("task #553: the header menus are header-menus.json's", () => {
@@ -42,7 +46,7 @@ describe("task #553: the header menus are header-menus.json's", () => {
       const flat = (cols: { title?: string; items: unknown[] }[][]) => cols.map((c) => c.map((g) => g.title || ""));
       expect(flat(s.cols), "group titles per column").toEqual(flat(m.cols));
       m.cols.forEach((col, ci) => col.forEach((g0, gi) => {
-        const g = { ...g0, items: g0.items.filter((it) => it.label !== MOVED_709 && it.label !== REMOVED_751) };
+        const g = { ...g0, items: g0.items.filter((it) => it.label !== MOVED_709 && it.label !== REMOVED_751 && it.label !== REMOVED_MCP) };
         const sg = { ...s.cols[ci][gi], items: s.cols[ci][gi].items.filter((it) => !AFTER_JSON.has(it.label) && it.label !== MOVED_709) };
         expect(!!sg.highlight, g.title).toBe(g.highlight);
         // task #660 (SW-9, the 13 Dec v2 pack: "remove the 'moved' label"): the json's "Moved here from Markets" badge on Sectors is dropped on purpose
@@ -58,13 +62,10 @@ describe("task #553: the header menus are header-menus.json's", () => {
       }));
     });
   }
-  it("task #709: News sentiments sits in Results & news right after News & filings, with the json's line and address, and no longer in Research", () => {
-    const row = J.find((m) => m.id === "research")!.cols.flat().flatMap((g) => g.items).find((it) => it.label === MOVED_709)!;
+  it("task #752: News sentiments (task #709 put it after News & filings) is part of News & filings now: in neither menu, its address leads to /news", () => {
     const news = site("news").cols.flat().flatMap((g) => g.items);
-    expect(news.map((it) => it.label)).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News sentiments", "News Journal"]);
-    const it = news.find((x) => x.label === MOVED_709)!;
-    expect([it.to, it.sub]).toEqual([row.href, row.sub]);
-    expect(site("research").cols.flat().flatMap((g) => g.items).some((x) => x.label === MOVED_709)).toBe(false);
+    expect(news.map((it) => it.label)).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News Journal"]);
+    expect(HEADER_MENUS.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).some((x) => x.label === MOVED_709 || x.to === "/timeline")).toBe(false);
   });
   it("task #550's SIP Pulse, added after the json, sits in MF & ETF after ETFs (so in the phone menu too), at /sip-pulse, New for 14 days from 6 Dec", () => {
     const mf = site("funds").cols.flat().flatMap((g) => g.items);
@@ -92,7 +93,7 @@ describe("task #553: the header menus are header-menus.json's", () => {
   });
   it("New follows the site's 14-day rule (lib/nav isNew), not the json's flags: on the pack's date the json's New rows are new", () => {
     const packDay = Date.parse("2026-12-06T12:00:00+05:30");
-    const jsonNew = J.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).filter((it) => it.isNew && it.label !== REMOVED_751).map((it) => it.label);
+    const jsonNew = J.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).filter((it) => it.isNew && it.label !== REMOVED_751 && it.label !== REMOVED_MCP && it.label !== MOVED_709).map((it) => it.label);   // task #752: News sentiments is in /news
     const siteNew = HEADER_MENUS.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).filter((it) => isNew(it, packDay)).map((it) => it.label);
     for (const l of jsonNew) expect(siteNew, l).toContain(l);
   });

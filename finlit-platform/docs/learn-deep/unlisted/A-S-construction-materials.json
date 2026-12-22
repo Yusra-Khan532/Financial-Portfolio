@@ -1,0 +1,252 @@
+{
+ "doc_id": "A-S-construction-materials",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "wonder",
+   "name": "Wonder Cement Limited",
+   "cin": null,
+   "basic_industry": "Cement & Cement Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes ordinary Portland and Portland pozzolana cement at integrated plants in Rajasthan, promoted by the Rajasthan-based R K group, and sells mainly in north, west and central India.",
+   "aliases": [
+    "Wonder Cement"
+   ],
+   "site": null
+  },
+  {
+   "key": "myhome",
+   "name": "My Home Industries Private Limited",
+   "cin": null,
+   "basic_industry": "Cement & Cement Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "My Home Group",
+   "what": "The cement business of the Hyderabad-based My Home Group, with three plants in Telangana and Andhra Pradesh, selling under the MAHA Cement brand.",
+   "aliases": [
+    "My Home Industries",
+    "MAHA Cement"
+   ],
+   "site": null
+  },
+  {
+   "key": "chettinad",
+   "name": "Chettinad Cement Corporation Private Limited",
+   "cin": null,
+   "basic_industry": "Cement & Cement Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The flagship of the Chennai-based Chettinad group, making cement in southern India and Maharashtra since 1967; it holds the listed Anjani Portland Cement as a subsidiary.",
+   "aliases": [
+    "Chettinad Cement"
+   ],
+   "site": null
+  },
+  {
+   "key": "cci",
+   "name": "Cement Corporation of India Limited",
+   "cin": null,
+   "basic_industry": "Cement & Cement Products",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (Ministry of Heavy Industries)",
+   "what": "A central public sector enterprise under the Ministry of Heavy Industries that makes cement.",
+   "aliases": [
+    "Cement Corporation of India",
+    "CCI"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "wonder",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7380,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131246_Wonder_Cement_Limited.pdf",
+   "page": 2,
+   "quote": "In FY25, TOI grew 4% to ₹7,380 crore, driven by ~8% volume growth to 14.07 MT"
+  },
+  {
+   "company": "wonder",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials table, row 'PAT', column 'March 31, 2025 (A)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 505,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131246_Wonder_Cement_Limited.pdf",
+   "page": 4,
+   "quote": "505"
+  },
+  {
+   "company": "wonder",
+   "measure": "volume",
+   "label": "Cement sales volume",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 14.07,
+   "unit": "million tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131246_Wonder_Cement_Limited.pdf",
+   "page": 2,
+   "quote": "In FY25, TOI grew 4% to ₹7,380 crore, driven by ~8% volume growth to 14.07 MT"
+  },
+  {
+   "company": "wonder",
+   "measure": "capacity",
+   "label": "Cement grinding capacity",
+   "period": "as of 31 Oct 2025",
+   "period_end": "2025-10-31",
+   "value": 21.5,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131246_Wonder_Cement_Limited.pdf",
+   "page": 2,
+   "quote": "WCL’s cement grinding capacity increased from 19.0 MTPA (March 31, 2024) to 21.5 MTPA (October 31, 2025)"
+  },
+  {
+   "company": "myhome",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (Key financial indicators table, column 'FY2025')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2933.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141397",
+   "page": 3,
+   "quote": "2,933.8"
+  },
+  {
+   "company": "myhome",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Key financial indicators table, row 'PAT', column 'FY2025')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 70.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141397",
+   "page": 3,
+   "quote": "70.9"
+  },
+  {
+   "company": "myhome",
+   "measure": "volume",
+   "label": "Cement sales volume",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7.4,
+   "unit": "million tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141397",
+   "page": 1,
+   "quote": "MHIPL reported a healthy 9% increase in volumes to 7.4 MMTPA in FY2025"
+  },
+  {
+   "company": "myhome",
+   "measure": "capacity",
+   "label": "Cement grinding capacity",
+   "period": "as of Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 12.6,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141397",
+   "page": 3,
+   "quote": "As of December 2025, it operates cement manufacturing plants in Andhra Pradesh and Telangana, with a combined clinker and grinding capacity of 8.9 MMTPA and 12.6 MMTPA respectively."
+  },
+  {
+   "company": "chettinad",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 5588,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130143_Chettinad_Cement_Corporation_Private_Limited.pdf",
+   "page": 2,
+   "quote": "consolidated total operating income (TOI) of ₹5588 crore in FY24 growing by 8% year-over-year (y-o-y)"
+  },
+  {
+   "company": "chettinad",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Brief Financials table, row 'PAT', column 'March 31, 2024 (A)')",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 193.35,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130143_Chettinad_Cement_Corporation_Private_Limited.pdf",
+   "page": 3,
+   "quote": "193.35"
+  },
+  {
+   "company": "chettinad",
+   "measure": "volume",
+   "label": "Cement sales volume, consolidated",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 11.86,
+   "unit": "million tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130143_Chettinad_Cement_Corporation_Private_Limited.pdf",
+   "page": 2,
+   "quote": "CCCPL’s volumes (consolidated) grew by 14% in FY24 to 11.86 million tonnes (MT) from 10.41 MT in FY23."
+  },
+  {
+   "company": "chettinad",
+   "measure": "capacity",
+   "label": "Cement capacity, consolidated (clinker backed)",
+   "period": "as of 30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 22.35,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130102_Anjani_Portland_Cement_Limited.pdf",
+   "page": 1,
+   "quote": "22.35 MTPA (PY: 20.10 MTPA) on a consolidated basis which, includes two integrated cement units in its subsidiaries as on September 30, 2025"
+  },
+  {
+   "company": "cci",
+   "measure": "revenue",
+   "label": "Turnover (Annexure-I, column 'Turnover (in Rs Cr.) 2024-25')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 325,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.heavyindustries.gov.in/sites/default/files/2025-08/rsauq_1518.pdf",
+   "page": 2,
+   "quote": "325"
+  },
+  {
+   "company": "cci",
+   "measure": "net_profit",
+   "label": "Net profit (Public Enterprises Survey 2024-25, Annexure-I, column '2024-25', ₹ in lakhs)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3105,
+   "unit": "rupees lakh",
+   "source_kind": "regulator_table",
+   "link": "https://heavyindustries.gov.in/sites/default/files/2026-03/lsauq_2941.pdf",
+   "page": 3,
+   "quote": "3105"
+  }
+ ]
+}

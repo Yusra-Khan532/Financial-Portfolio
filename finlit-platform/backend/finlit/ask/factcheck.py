@@ -11,10 +11,13 @@ Answer check's other sets score the shape and the wording; this one scores wheth
   it (correct, partial, wrong). correct = 100, partial = 50, wrong or missing = 0."""
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import json
 import logging
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.factcheck")
 
@@ -154,9 +157,10 @@ JUDGE = ("You check one answer from FinLit AI against the right answer. Question
 POINTS = {"correct": 100.0, "partial": 50.0, "wrong": 0.0, "missing": 0.0}
 
 
+@_ai_feature("factcheck")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def judge(client: Any, model: str, row: Dict[str, Any], answer: str) -> Dict[str, Any]:
     try:
-        msg = await client.messages.create(model=model, max_tokens=200, messages=[{"role": "user", "content": JUDGE.format(
+        msg = await ledger.anthropic(client, "fact-check", route="ask:factcheck", model=model, max_tokens=200, messages=[{"role": "user", "content": JUDGE.format(
             question=row["question"], gold=row["goldText"], answer=(answer or "")[:6000])}])
         text = "".join(getattr(b, "text", "") for b in msg.content)
         v = json.loads(text[text.find("{"): text.rfind("}") + 1])
@@ -175,8 +179,10 @@ async def score(row: Dict[str, Any], answer: str, error: Optional[str], client: 
         ok = matches(row["kind"], float(row["gold"]), answer)
         return {"score": 100.0 if ok else 0.0, "verdict": "correct" if ok else "wrong", "gold": row["goldText"],
                 "why": "the answer states the right figure" if ok else f"the answer does not state {row['goldText']}"}
-    if client is None:
-        return {"score": 0.0, "verdict": "unjudged", "why": "no Claude key for the judge", "gold": row.get("goldText")}
+    if client is None:                # plan F3 (NO-API.md row 14): no judge model, so the right answer's figures are looked for by code
+        from .graders_local import fact_judge
+        j = fact_judge(row, answer)
+        return {"score": POINTS.get(j["verdict"], 0.0), **j, "gold": row.get("goldText")}
     j = await judge(client, model, row, answer)
     return {"score": POINTS.get(j["verdict"], 0.0), **j, "gold": row.get("goldText")}
 

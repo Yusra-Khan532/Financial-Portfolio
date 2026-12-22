@@ -28,6 +28,15 @@ def pg(f):
 TODAY = datetime.now(service.IST).date()
 
 
+@pytest.fixture(autouse=True)
+def _india_today():
+    """India's date read when each test starts (task #864): a constant fixed when the module loads is a day behind once the run crosses
+    00:00 IST, while the code under test reads the date at run time ("since 13 Dec" against the prompt's 21 Dec on #1890)."""
+    global TODAY
+    TODAY = datetime.now(service.IST).date()
+    yield
+
+
 def d(n: int) -> date:
     return TODAY - timedelta(days=n)
 
@@ -199,9 +208,11 @@ async def test_a_member_with_no_holdings_and_no_watchlist_gets_a_plain_answer_wi
 async def test_basic_is_refused_as_before(app):
     m, uid = await member(app, "wn-6@example.com", plan="basic")
     await put_state(app, uid, lists=[{"id": "a", "name": "IT", "symbols": ["TCS"]}])
-    enable(app, FakeClient([]))
+    client = FakeClient([])
+    enable(app, client)
     r, ev = await asked(m, "anything new in my holdings?")
-    assert r.status_code == 403 and ev == []
+    # task #771: Free gets FinLit's own data without a model (it was a 403); "what's new for me" stays a paid answer
+    assert r.status_code == 200 and ev[-1][1]["upgrade"] is True and ev[-1][1]["engine"] == "finlit-data" and client.calls == []
     assert await ask_api.whatsnew_lookup(app.state.store, Ctx(user_id=uid, plan="basic"), "anything new in my holdings?") is None
     view_as = Ctx(user_id=uid, plan="gold", extra={"view_as": "silver"})
     assert await ask_api.whatsnew_lookup(app.state.store, view_as, "anything new in my holdings?") is None
