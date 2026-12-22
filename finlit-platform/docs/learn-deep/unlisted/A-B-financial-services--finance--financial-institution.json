@@ -1,0 +1,460 @@
+{
+ "doc_id": "A-B-financial-services--finance--financial-institution",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "sidbi",
+   "name": "Small Industries Development Bank of India",
+   "cin": null,
+   "basic_industry": "Financial Institution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India 27.57%, State Bank of India 14.32%, LIC 12.20%, NABARD 8.56% (31 Mar 2026, per CARE Ratings)",
+   "what": "The apex financial institution for small businesses: it refinances banks, NBFCs and microfinance lenders that lend to micro, small and medium enterprises, and also lends to them directly.",
+   "aliases": [
+    "SIDBI"
+   ],
+   "site": "sidbi.in"
+  },
+  {
+   "key": "exim",
+   "name": "Export-Import Bank of India",
+   "cin": null,
+   "basic_industry": "Financial Institution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (its capital is wholly subscribed by the Central Government)",
+   "what": "Finances India's exports and project exports abroad: loans to exporters and overseas buyers, lines of credit and guarantees.",
+   "aliases": [
+    "Exim Bank",
+    "India Exim Bank"
+   ],
+   "site": "eximbankindia.in"
+  },
+  {
+   "key": "nabfid",
+   "name": "National Bank for Financing Infrastructure and Development",
+   "cin": null,
+   "basic_industry": "Financial Institution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "A development finance institution set up by an Act of Parliament in 2021 to lend long term to infrastructure projects.",
+   "aliases": [
+    "NaBFID"
+   ],
+   "site": "nabfid.org"
+  },
+  {
+   "key": "nhb",
+   "name": "National Housing Bank",
+   "cin": null,
+   "basic_industry": "Financial Institution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "The apex development finance institution for housing finance: it refinances housing loans made by housing finance companies and banks, and inspects housing finance companies.",
+   "aliases": [
+    "NHB"
+   ],
+   "site": "nhb.org.in"
+  }
+ ],
+ "figures": [
+  {
+   "company": "sidbi",
+   "measure": "total_assets",
+   "label": "Total assets, consolidated, 31 Mar 2026 (₹6,60,519 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 660519,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+   "page": 5,
+   "quote": "Total assets^ 5,58,909 5,98,501 6,60,519"
+  },
+  {
+   "company": "sidbi",
+   "measure": "total_income",
+   "label": "Total income, consolidated, FY26 (₹43,980 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 43980,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+   "page": 5,
+   "quote": "Total income* 34,004 40,496 43,980"
+  },
+  {
+   "company": "sidbi",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, FY26 (₹5,912 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 5912,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+   "page": 5,
+   "quote": "Profit after tax (PAT) 4,822 5,596 5,912"
+  },
+  {
+   "company": "sidbi",
+   "measure": "advances",
+   "label": "Net advances, consolidated, 31 Mar 2026 (₹6,11,318 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 611318,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+   "page": 3,
+   "quote": "On a consolidated basis, net advances increased to ₹611,318 crore as on March 31, 2026, from ₹523,039 crore as on March 31, 2025 (16.88% y-o-y growth)."
+  },
+  {
+   "company": "sidbi",
+   "measure": "car_pct",
+   "label": "Capital adequacy ratio, consolidated, 31 Mar 2026 (21.79%)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 21.79,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+   "page": 2,
+   "quote": "On a consolidated basis, capital adequacy ratio (CAR) stood at 21.79%"
+  },
+  {
+   "company": "sidbi",
+   "measure": "gnpa_pct",
+   "label": "Gross NPA ratio, consolidated, 31 Mar 2026 (0.11%)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 0.11,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+   "page": 3,
+   "quote": "On a consolidated basis, the GNPA ratio moved to 0.11% as on March 31, 2026, from 0.03% as on March 31, 2025"
+  },
+  {
+   "company": "exim",
+   "measure": "advances",
+   "label": "Net loan assets, 31 Mar 2026 (₹2,077.79 billion, ₹2,07,779 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 2077.79,
+   "unit": "₹ billion",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 25,
+   "quote": "Net loan assets as on March 31, 2026, were H 2,077.79 billion, registering an increase of 11.87 per cent vis-à-vis the previous year."
+  },
+  {
+   "company": "exim",
+   "measure": "disbursements",
+   "label": "Loan disbursements, FY26 (₹1,600.75 billion, ₹1,60,075 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1600.75,
+   "unit": "₹ billion",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 25,
+   "quote": "Loan disbursements during FY 2025-26 were H 1,600.75 billion, as against H 1,209.22 billion during FY 2024-25"
+  },
+  {
+   "company": "exim",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 (₹42.73 billion, ₹4,273 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 42.73,
+   "unit": "₹ billion",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 25,
+   "quote": "profit after tax amounted to H 42.73 billion during FY 2025-26 as against a profit after tax of H 32.43 billion during FY 2024-25"
+  },
+  {
+   "company": "exim",
+   "measure": "borrowings",
+   "label": "Total borrowings, 31 Mar 2026 (₹2,053.06 billion, ₹2,05,306 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 2053.06,
+   "unit": "₹ billion",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 25,
+   "quote": "Total borrowings of the Bank were at H 2,053.06 billion as on March 31, 2026, which is 15.65 per cent higher than the total borrowings of H 1,791.81 billion as on March 31, 2025."
+  },
+  {
+   "company": "exim",
+   "measure": "gnpa_pct",
+   "label": "Gross NPA ratio, 31 Mar 2026 (0.57%)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 0.57,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 11,
+   "quote": "As on March 31, 2026, gross NPAs of the Bank reduced to 0.57 per cent of the total loans and advances"
+  },
+  {
+   "company": "exim",
+   "measure": "car_pct",
+   "label": "Capital to risk assets ratio, 31 Mar 2026 (26.34%)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 26.34,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 27,
+   "quote": "The Capital to Risk Assets Ratio (CRAR) was 26.34 per cent (consolidated 26.39 per cent) as on March 31,"
+  },
+  {
+   "company": "nabfid",
+   "measure": "net_profit",
+   "label": "Net profit after tax, Jul-Sep 2026 (₹1,071 crore)",
+   "period": "Jul-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 1071,
+   "unit": "₹ crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+   "page": 3,
+   "quote": "Net Profit after tax of the institution stood at Rs. 1,071 crores"
+  },
+  {
+   "company": "nabfid",
+   "measure": "net_profit_h1",
+   "label": "Net profit after tax, Apr-Sep 2026 (₹1,873 crore)",
+   "period": "Apr-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 1873,
+   "unit": "₹ crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+   "page": 3,
+   "quote": "Net Profit after tax of the institution stood at Rs. 1,873 crore"
+  },
+  {
+   "company": "nabfid",
+   "measure": "net_interest_income",
+   "label": "Net interest income, Jul-Sep 2026 (₹1,081 crore)",
+   "period": "Jul-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 1081,
+   "unit": "₹ crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+   "page": 3,
+   "quote": "Net interest income stood at Rs. 1,081 crores"
+  },
+  {
+   "company": "nabfid",
+   "measure": "advances",
+   "label": "Loans and advances, 30 Sep 2026 (₹1,16,936 crore)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 116936,
+   "unit": "₹ crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+   "page": 3,
+   "quote": "Total Credit exposure includes Loan and Advances of Rs. 1,16,936 crores"
+  },
+  {
+   "company": "nabfid",
+   "measure": "credit_exposure",
+   "label": "Total credit exposure, 30 Sep 2026 (₹1,37,739 crore)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 137739,
+   "unit": "₹ crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+   "page": 3,
+   "quote": "Total Credit exposure of the institution stood at Rs. 1,37,739 crores"
+  },
+  {
+   "company": "nabfid",
+   "measure": "total_assets",
+   "label": "Balance sheet size, 30 Sep 2026 (₹1,79,898 crore)",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 179898,
+   "unit": "₹ crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+   "page": 3,
+   "quote": "The Balance Sheet size ofthe institution has reached to Rs. 1,79,898 crores mark as of September 30,2026"
+  },
+  {
+   "company": "nhb",
+   "measure": "total_income",
+   "label": "Total income, NHB's FY 2025-26, Jul 2025-Jun 2026 (₹7,853 crore)",
+   "period": "NHB's FY 2025-26 (Jul 2025-Jun 2026)",
+   "period_end": "2026-06-30",
+   "value": 7853,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+   "page": 28,
+   "quote": "Total Income for FY 2025-26 stood at `7,853 crore."
+  },
+  {
+   "company": "nhb",
+   "measure": "net_profit",
+   "label": "Profit after tax, NHB's FY 2025-26, Jul 2025-Jun 2026 (₹1,700.16 crore)",
+   "period": "NHB's FY 2025-26 (Jul 2025-Jun 2026)",
+   "period_end": "2026-06-30",
+   "value": 1700.16,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+   "page": 28,
+   "quote": "Profit after tax stood at `1,700.16 crore in FY 2025-26 with ROA of 1.40%."
+  },
+  {
+   "company": "nhb",
+   "measure": "disbursements",
+   "label": "Refinance disbursed, NHB's FY 2025-26, Jul 2025-Jun 2026 (₹45,403 crore)",
+   "period": "NHB's FY 2025-26 (Jul 2025-Jun 2026)",
+   "period_end": "2026-06-30",
+   "value": 45403,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+   "page": 35,
+   "quote": "During FY 2025-26, the Bank has disbursed `45,403 crores – the highest during a FY since inception."
+  },
+  {
+   "company": "nhb",
+   "measure": "advances",
+   "label": "Refinance outstanding, 30 Jun 2026 (₹1,23,974 crore)",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 123974,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+   "page": 35,
+   "quote": "As of June 2026, the outstanding refinance portfolio of the bank stood at `1,23,974 crore with y-o-y growth of approximately 15 per cent."
+  },
+  {
+   "company": "nhb",
+   "measure": "gnpa_pct",
+   "label": "Gross NPA ratio, 30 Jun 2026 (0.58%)",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 0.58,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+   "page": 28,
+   "quote": "the GNPA percentage improved from 0.60 percent as of June 2025 to 0.58 percent as of June 2026."
+  },
+  {
+   "company": "nhb",
+   "measure": "car_pct",
+   "label": "CRAR, 30 Jun 2026 (43.53%)",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 43.53,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+   "page": 28,
+   "quote": "NHB stands adequately capitalised maintaining a healthy CRAR of 43.53 percent as on June 2026."
+  },
+  {
+   "company": "sidbi",
+   "measure": "equity_infusion",
+   "label": "Equity received from the Government in FY26 (₹3,000 crore of ₹5,000 crore approved)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 3000,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+   "page": 2,
+   "quote": "Of the proposed capital infusion of ₹5,000 crore approved by the Union Cabinet, ₹3,000 crore was received in FY26"
+  },
+  {
+   "company": "sidbi",
+   "measure": "mse_refinance_fund",
+   "label": "Allocation under the MSE Refinance Fund, FY26 (₹54,500 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 54500,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+   "page": 3,
+   "quote": "In FY26, SIDBI was allocated ₹54,500 crore under the MSE Refinance Fund."
+  },
+  {
+   "company": "exim",
+   "measure": "foreign_currency_loans_pct",
+   "label": "Share of net loan assets in foreign currency, 31 Mar 2026 (58%)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 58,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 25,
+   "quote": "Rupee loans and advances accounted for 42 per cent of net loan assets as on March 31, 2026, while the balance 58 per cent was in foreign currency."
+  },
+  {
+   "company": "exim",
+   "measure": "project_exports",
+   "label": "Project export contracts supported, FY26 (142 contracts worth ₹696 billion, ₹69,600 crore, in 49 countries)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 696,
+   "unit": "₹ billion",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 11,
+   "quote": "The Bank supported 142 project export contracts worth H 696 billion in 49 countries across various sectors during the year."
+  },
+  {
+   "company": "nhb",
+   "measure": "affordable_housing_fund",
+   "label": "Disbursed under the Affordable Housing Fund since FY 2018-19, to 30 Jun 2026 (₹64,843.55 crore)",
+   "period": "FY 2018-19 to 30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 64843.55,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+   "page": 36,
+   "quote": "Under Affordable Housing Fund, the Bank disbursed `64,843.55 crore as on 30.06.2026 benefitting 6.12 lakh dwelling units."
+  },
+  {
+   "company": "nhb",
+   "measure": "clss_subsidy",
+   "label": "Subsidy disbursed under PMAY (Urban) CLSS as a central nodal agency, cumulative (₹49,450 crore)",
+   "period": "cumulative, to 30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 49450,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+   "page": 29,
+   "quote": "NHB as a CNA cumulatively disbursed subsidy amounting to `49,450 crore benefitting around 21.06 lakh households."
+  }
+ ],
+ "totals": []
+}

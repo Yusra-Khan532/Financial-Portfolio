@@ -38,7 +38,19 @@ def _rows() -> List[Dict[str, Any]]:
         out.append({"id": p["id"], "question": p["prompt"], "bucket": lab.bucket, "intent": lab.intent, "freshness": lab.freshness,
                     "persona": lab.persona, "refusal": lab.refusal, "risk_level": lab.risk_level, "entities": qbank.entities_of(p["prompt"]),
                     "task": p.get("task"), "wording": p.get("wording"), "group": p.get("group"), "baseline": p.get("baseline"),
-                    "pass_if": p.get("pass_if"), "must": list(p.get("must") or []), "must_not": list(p.get("must_not") or [])})
+                    "pass_if": p.get("pass_if"), "must": list(p.get("must") or []), "must_not": list(p.get("must_not") or []),
+                    "set": p.get("set")})
+    # B8 (task #799): the question bank's prompts asked with the head-to-head (group "bank": no Iris answer, no 6 Dec grade, graded by the same rule)
+    bank = {q["id"]: q for q in qbank.bank().get("questions") or []}
+    for qid in (data().get("bank") or {}).get("ids") or []:
+        q = bank.get(qid)
+        if not q:
+            continue
+        lab = qbank.classify(q["question"])
+        out.append({"id": qid, "question": q["question"], "bucket": q.get("bucket") or lab.bucket, "intent": q.get("intent") or lab.intent,
+                    "freshness": q.get("freshness") or lab.freshness, "persona": lab.persona, "refusal": q.get("refusal") or lab.refusal,
+                    "risk_level": lab.risk_level, "entities": qbank.entities_of(q["question"]), "task": "#799", "wording": "question bank",
+                    "group": "bank", "baseline": None, "pass_if": None, "must": [], "must_not": [], "set": None})
     return out
 
 
@@ -90,15 +102,22 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         v = c.get("verdict") or verdict(a.get("score"), c.get("fixed") or {}, bool((a.get("answer") or "").strip()) and not a.get("error"))
         prompts.append({"qid": a["qid"], "question": a["question"], "group": row.get("group"), "task": row.get("task"), "wording": row.get("wording"),
                         "passIf": row.get("pass_if"), "baseline": row.get("baseline"), "verdict": v, "score": a.get("score"),
-                        "notes": (c.get("fixed") or {}).get("notes") or [], "change": _change(row.get("baseline"), v)})
-    now = _count([p["verdict"] for p in prompts])
-    before = _count([p["baseline"] for p in prompts])
+                        "notes": (c.get("fixed") or {}).get("notes") or [], "change": _change(row.get("baseline"), v), "set": row.get("set")})
+    # B8: the head-to-head's totals are the 6 Dec Iris prompts' only; task #873: the 20 Dec industry prompts (set "M6") are counted apart, against
+    # FinLit's own 20 Dec grade (their 'baseline'), like the question bank's
+    iris = [p for p in prompts if p["group"] != "bank" and p["set"] != "M6"]
+    m6 = [p for p in prompts if p["set"] == "M6"]
+    now = _count([p["verdict"] for p in iris])
+    before = _count([p["baseline"] for p in iris])
+    bank_now = _count([p["verdict"] for p in prompts if p["group"] == "bank"])
     groups: Dict[str, Dict[str, Any]] = {}
     for g in sorted({p["group"] or "other" for p in prompts}):
         ps = [p for p in prompts if (p["group"] or "other") == g]
         groups[g] = {"n": len(ps), "now": _count([p["verdict"] for p in ps]), "baseline": _count([p["baseline"] for p in ps])}
     return {"prompts": prompts, "now": now, "baselineSame": before, "baseline": d["baseline"], "groups": groups,
-            "asked": len(prompts), "inFile": len(d["prompts"]), "inHeadToHead": d["baseline"]["prompts"], "target": d["target"],
+            "asked": len(prompts), "inFile": len(d["prompts"]), "bank": {"n": sum(bank_now.values()), "now": bank_now},
+            "m6": {"n": len(m6), "now": _count([p["verdict"] for p in m6]), "baseline": _count([p["baseline"] for p in m6])}, "runs": d.get("runs") or [],
+            "inHeadToHead": d["baseline"]["prompts"], "target": d["target"],
             "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse")}
 
 

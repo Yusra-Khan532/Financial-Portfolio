@@ -50,6 +50,38 @@ cd /opt/finlit/src/finlit-platform
 ENV_FILE=/opt/finlit/.env.aws docker compose -p finlit -f deploy/aws/docker-compose.aws.yml --env-file /opt/finlit/.env.aws ps
 ```
 
+## Memory settings (21 Dec 2026, memory headroom on the 2 GB server)
+
+Postgres's and Redis's memory settings are read from `/opt/finlit/.env.aws`, and when a line is missing compose uses the value the server ran with before:
+
+| env line | default (before) | what it is |
+|---|---|---|
+| `PG_SHARED_BUFFERS` | `256MB` | Postgres's own page cache: shared memory that the kernel cannot reclaim, so it is never in MemAvailable (`free -m` "shared") |
+| `PG_EFFECTIVE_CACHE_SIZE` | `768MB` | only a hint to the query planner; no memory |
+| `PG_WORK_MEM` | `8MB` | per sort or hash step of a query, only while it runs |
+| `PG_MAINTENANCE_WORK_MEM` | `64MB` | VACUUM, CREATE INDEX, and each autovacuum worker |
+| `PG_MAX_CONNECTIONS` | `60` | connection slots (each slot is a little shared memory; each open connection is one process) |
+| `REDIS_MAXMEMORY` | `256mb` | Redis's ceiling (a cache: the oldest keys go first); it frees nothing below what Redis uses |
+
+**Why the env file and not the compose file:** `deploy.sh` runs `up -d db redis caddy backup` on every deploy, so a value changed in the compose file would
+restart the database at the next automatic deploy, whenever that falls. Merging this change restarts nothing: the resolved configuration is identical
+(`backend/tests/test_memory_headroom.py`, and `docker compose config --hash db,redis` gives the same hashes before and after).
+
+**Apply** (the server window, `ubuntu@ip-...`; only in the quiet gap 21:30 to 23:00 IST, after `/api/jobs/status` shows no long job running; one step at a time):
+```bash
+grep -E '^(PG_|REDIS_MAXMEMORY)' /opt/finlit/.env.aws || echo "none set"              # 1. what is set now (nothing, before the first apply)
+echo 'PG_SHARED_BUFFERS=128MB' | sudo tee -a /opt/finlit/.env.aws                     # 2. the one change
+cd /opt/finlit/src/finlit-platform
+ENV_FILE=/opt/finlit/.env.aws docker compose -p finlit -f deploy/aws/docker-compose.aws.yml --env-file /opt/finlit/.env.aws up -d --no-deps --force-recreate db   # 3. about 10-20 s: pages answer 503, jobs retry
+docker exec finlit-db-1 psql -U finlit -d finlit -Atc "SHOW shared_buffers"           # 4. prints 128MB
+```
+**Undo:** delete the `PG_SHARED_BUFFERS` line from `/opt/finlit/.env.aws` and run step 3 again (it prints 256MB at step 4).
+
+**Python processes:** `deploy/start.sh` and `deploy/jobs.sh` set `MALLOC_MMAP_THRESHOLD_=131072` (beside `MALLOC_ARENA_MAX=2`), so every block of 128 KB
+or more that a Python process frees goes back to the kernel at once. Without it, glibc raises the threshold up to 32 MB after the first large free, and
+freed query results and JSON stay in the process. This needs no special step: the website picks it up at its normal zero-downtime deploy, and the jobs
+at their next move (`deploy.sh jobs`). Undo: revert the change.
+
 
 ## Background jobs: first-deploy steps for the job supervisor (see `docs/JOBS.md`)
 

@@ -8,7 +8,6 @@ import { join } from "node:path";
 import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { GROUP_SAYS } from "../components/screener/RuleTopics";
-import { TONE_SAYS } from "../newsSentiments/Masthead";
 import { helpFor, drawWhy } from "./AdvancedCharts";
 import { indexWhy } from "./GraphStudio";
 import fixture from "../../public/demo/stress-page.json";
@@ -55,11 +54,8 @@ describe("Stock screener", () => {
 });
 
 describe("News sentiments", () => {
-  it("15-i1: the tone cards have one (i) saying what the tone is, and that it is not a recommendation", () => {
-    expect(TONE_SAYS).toContain("read from its own wording");
-    expect(TONE_SAYS).toContain("not a recommendation");
-    expect(src("newsSentiments/Masthead.tsx")).toContain('<Info g={{ key: "ns-tone", label: "Tone", what: TONE_SAYS }} />');
-  });
+  // 15-i1 (the tone cards' (i)) went with the page's masthead: task #752 merged News sentiments into News & filings, whose reader says what the tone
+  // is ("It describes the words, not the share", newsFilings/NewsFilingsPage.tsx) and whose footer says it is not advice.
   it("15-d2: small grey and tone text reach 4.5:1 on the raised surfaces in both themes; the count chips are not faded", () => {
     const s = css("news-sentiments.css");
     expect(s).toContain("--ns-tx3: #93A99B");

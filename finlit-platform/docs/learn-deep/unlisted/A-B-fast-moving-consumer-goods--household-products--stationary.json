@@ -1,0 +1,180 @@
+{
+ "doc_id": "A-B-fast-moving-consumer-goods--household-products--stationary",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "verdant_stationery",
+   "name": "Verdant Stationery",
+   "cin": null,
+   "basic_industry": "Stationary",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private limited company incorporated in 2006 and headquartered in Andhra Pradesh that makes paper-based stationery (notebooks, school stationery, art materials, kits and office supplies) in an integrated plant of about 5.74 acres; it supplies state education departments under the Samagra Shiksha Abhiyan and does a significant portion of the conversion manufacturing for ITC's Classmate notebook brand; it holds 100% of Dinakar Process Private Limited since FY25.",
+   "aliases": [
+    "Verdant Stationery Private Limited",
+    "VSPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "verdant_stationery",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 163.56,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "Total Operating Income 163.56"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "ebitda",
+   "label": "EBITDA, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 32.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "EBITDA 32.40"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 17.64,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "PAT 17.64"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "debt",
+   "label": "Total debt, consolidated (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "as on 31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 64.02,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "Total Debt 64.02"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 148.97,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "Total Operating Income 85.89 148.97"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 85.89,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "Total Operating Income 85.89 148.97"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2023 (Apr 2022–Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 94.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 2,
+   "quote": "to Rs.85.89 crore from Rs.94.80 crore in FY23"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "ebitda",
+   "label": "EBITDA, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 10.85,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "EBITDA 10.85 29.56"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "ebitda",
+   "label": "EBITDA, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 29.56,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "EBITDA 10.85 29.56"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 3.31,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "PAT 3.31 16.69"
+  },
+  {
+   "company": "verdant_stationery",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 16.69,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 5,
+   "quote": "PAT 3.31 16.69"
+  },
+  {
+   "label": "Average fund-based limit utilisation, past 12 months (Infomerics, 27 Mar 2026) (read 21 Dec 2026 18:24 IST)",
+   "period": "12 months to Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 95,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr_verdant_stationery_27mar26.pdf",
+   "page": 4,
+   "quote": "average fund-based limit utilisation of the company appears high at ~95% for the past 12 months ended in December 2025",
+   "company": "verdant_stationery",
+   "measure": "working_capital_limit_utilisation"
+  }
+ ]
+}

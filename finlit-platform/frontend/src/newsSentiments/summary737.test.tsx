@@ -4,13 +4,12 @@
 // announcement type and the filing's own fields only.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { FeedTopic } from "../lib/feed";
 import { FAQ } from "./content";
-import { ANNOUNCEMENT_TYPES, typeLabel, type NsItem } from "./model";
-import { Reader } from "./Reader";
+import { ANNOUNCEMENT_TYPES, typeLabel } from "./model";
+import { NEWS_FILINGS_FAQ } from "../content/newsFilingsFaqs";
 import { TEMPLATES, amountOf, filedOn, filingSummary, quoteOf, type SummaryInput } from "./summary";
 
 afterEach(cleanup);
@@ -107,21 +106,19 @@ describe("task #737: the filing summary from a fixed template", () => {
     for (const t of Object.values(TEMPLATES)) expect(t.what + " " + t.noun).not.toMatch(ADVICE);
   });
 
-  it("the page's questions say how In brief is written", () => {
-    const f = FAQ.find((x) => x.q === "How is “In brief” written?");
-    expect(f?.a).toMatch(/^From a fixed template, not by AI: one template for each announcement type/);
+  it("the page's questions say how In brief is written (News sentiments' set, and News & filings' since task #752)", () => {
+    for (const set of [FAQ, NEWS_FILINGS_FAQ.items]) {
+      const f = set.find((x) => x.q === "How is “In brief” written?");
+      expect(f?.a).toMatch(/^From a fixed template, not by AI: one template for each announcement type/);
+    }
   });
 
-  it("the reader shows In brief below the tone card, labelled as a fixed template", () => {
-    const item: NsItem = { id: "1", date: "2026-12-12", symbol: "SALZERELEC", company: "Salzer Electronics", headline: "Schedule of meet", score: null, routine: true,
-      type: "Investor meets, presentations & reports", topic: "documents", subtype: "Analysts/Institutional Investor Meet/Con. Call Updates", pdfUrl: "https://nsearchives.nseindia.com/a.pdf", tone: "none" };
-    const noop = () => undefined;
-    const { container } = render(<MemoryRouter><Reader item={item} related={[]} position="1 of 1 loaded" onPrev={noop} onNext={noop} canPrev={false} canNext={false}
-      digest={{ playing: false, progress: 0, toggle: noop, stop: noop, restart: noop }} watched={false} onToggleWatch={noop} onOnlySymbol={noop} onlySymbol="" onSelect={noop} today={TODAY} /></MemoryRouter>);
-    const brief = screen.getByTestId("ns-brief");
-    expect(brief.textContent).toMatch(/^In briefFixed template, not AISalzer Electronics \(SALZERELEC\) filed investor material on 12 Dec: “Schedule of meet”\./);
-    expect(screen.getByRole("region", { name: "In brief" })).toBe(brief);
-    const order = [...container.querySelectorAll(".ns-gauge, .ns-brief")].map((e) => e.className);
-    expect(order).toEqual(["ns-gauge", "ns-brief"]);                                   // right below the tone card, where the picture marks
+  it("the reader shows In brief below the tone card, labelled as a fixed template (task #752: the News & filings reader)", () => {
+    const PAGE = readFileSync(join(process.cwd(), "src", "newsFilings", "NewsFilingsPage.tsx"), "utf8");
+    const reader = PAGE.slice(PAGE.indexOf("function Reader("), PAGE.indexOf("function Pulse("));
+    expect(reader).toMatch(/<span className="lbl" id="nf-brief-h">In brief<\/span><span [^>]*>Fixed template, not AI<\/span>/);
+    expect(reader).toMatch(/filingSummary\(fromFeed\(w\.item\), today\)\.join\(" "\)/);
+    expect(reader.indexOf("Tone of the wording")).toBeLessThan(reader.indexOf("nf-brief-h"));       // right below the tone card
+    expect(reader.indexOf("nf-brief-h")).toBeLessThan(reader.indexOf("In plain words"));
   });
 });

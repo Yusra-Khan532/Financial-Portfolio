@@ -1,0 +1,495 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--granites-marbles",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "rk_marble",
+   "name": "R K Marble & Granite Private Limited",
+   "cin": null,
+   "basic_industry": "Granites & Marbles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A processor of imported marble, granite and other stones at Kishangarh, Rajasthan, part of the Patni family's R K Marble group, buying marble blocks and slabs mainly from Turkey, Italy, Vietnam, Egypt and Brazil and selling to hotel, residential and office projects.",
+   "aliases": [
+    "RKMGPL",
+    "R K Marble"
+   ],
+   "site": null
+  },
+  {
+   "key": "jyothi",
+   "name": "Jyothi Granite Exports India Private Limited",
+   "cin": null,
+   "basic_industry": "Granites & Marbles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "An Ongole (Andhra Pradesh) processor and exporter of granite slabs in over 15 varieties, mainly to the USA and Europe, whose promoter family owns granite quarries in Andhra Pradesh.",
+   "aliases": [
+    "JGEPL",
+    "Jyothi Granite"
+   ],
+   "site": null
+  },
+  {
+   "key": "advantis",
+   "name": "Advantis Quartz LLP",
+   "cin": null,
+   "basic_industry": "Sanitary Ware",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A maker of engineered stone (quartz slabs) at a plant in Rajsamand district near Udaipur, Rajasthan, which sells mostly abroad, mainly to the USA; CareEdge places it in the Sanitary Ware basic industry.",
+   "aliases": [
+    "AQL",
+    "Advantis Quartz"
+   ],
+   "site": null
+  },
+  {
+   "key": "pesl",
+   "name": "Pokarna Engineered Stone Limited",
+   "cin": null,
+   "basic_industry": "Granites & Marbles",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Pokarna Ltd (POKARNA)",
+   "what": "Pokarna's wholly owned subsidiary that makes and exports engineered quartz surfaces under the Quantra brand with Bretonstone technology from Italy; its results sit inside the listed Pokarna's consolidated results.",
+   "aliases": [
+    "PESL",
+    "Quantra"
+   ],
+   "site": "pokarna.com"
+  },
+  {
+   "key": "neostone",
+   "name": "Midwest Neostone Private Limited",
+   "cin": null,
+   "basic_industry": "Granites & Marbles",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Midwest Ltd (MIDWESTLTD)",
+   "what": "Midwest's wholly owned subsidiary that runs its quartz processing plant at Annangi, Prakasam district, Andhra Pradesh, commissioned in September 2025; its results sit inside the listed Midwest's consolidated results.",
+   "aliases": [
+    "Neostone",
+    "Midwest Neostone"
+   ],
+   "site": "midwest.in"
+  },
+  {
+   "key": "gsfze",
+   "name": "Global Surfaces FZE",
+   "cin": null,
+   "basic_industry": "Granites & Marbles",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Global Surfaces Ltd (GSLSU)",
+   "what": "Global Surfaces' wholly owned engineered quartz plant at Jebel Ali, Dubai (UAE), which began commercial operations on 9 February 2024; its results sit inside the listed Global Surfaces' consolidated results.",
+   "aliases": [
+    "GSF",
+    "Global Surfaces Dubai"
+   ],
+   "site": "globalsurfaces.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "rk_marble",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (CareEdge, 1 Jul 2026), audited (read 21 Dec 2026 20:44 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 192.62,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 192.62 190.10"
+  },
+  {
+   "company": "rk_marble",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (CareEdge, 1 Jul 2026), provisional (read 21 Dec 2026 20:44 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 190.1,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 192.62 190.10"
+  },
+  {
+   "company": "rk_marble",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (CareEdge, 1 Jul 2026), audited (read 21 Dec 2026 20:44 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 11.97,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 11.97 8.31"
+  },
+  {
+   "company": "rk_marble",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (CareEdge, 1 Jul 2026), provisional (read 21 Dec 2026 20:44 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8.31,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 11.97 8.31"
+  },
+  {
+   "company": "rk_marble",
+   "measure": "net_worth",
+   "label": "Net worth at 31 Mar 2026 (CareEdge, 1 Jul 2026) (read 21 Dec 2026 20:44 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 209.39,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+   "page": 2,
+   "quote": "healthy net worth base of ₹209.39 crore as on March 31, 2026"
+  },
+  {
+   "company": "rk_marble",
+   "measure": "capacity",
+   "label": "Installed marble and granite processing capacity at 31 Mar 2026 (CareEdge, 1 Jul 2026) (read 21 Dec 2026 20:44 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 1225000,
+   "unit": "cubic feet a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+   "page": 3,
+   "quote": "RKMGPL had an installed capacity of 12,25,000 cubic feet per annum for marble and granite processing as on March 31, 2026."
+  },
+  {
+   "company": "rk_marble",
+   "measure": "inventory_days",
+   "label": "Inventory holding (CareEdge, 1 Jul 2026) (read 21 Dec 2026 20:44 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 374,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202607120748_R_K_Marble_%26_Granite_Private_Limited.pdf",
+   "page": 2,
+   "quote": "RKMGPL’s inventory level stood high at 374 days in FY26 (PY: 410 days)."
+  },
+  {
+   "company": "jyothi",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (CareEdge, 12 Oct 2026), audited (read 21 Dec 2026 20:44 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 78.75,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 78.75 69.43 34.56"
+  },
+  {
+   "company": "jyothi",
+   "measure": "revenue",
+   "label": "Total operating income, standalone (CareEdge, 12 Oct 2026), unaudited (read 21 Dec 2026 20:44 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 69.43,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 78.75 69.43 34.56"
+  },
+  {
+   "company": "jyothi",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (CareEdge, 12 Oct 2026), unaudited (read 21 Dec 2026 20:44 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1.02,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 1.78 1.02 NA"
+  },
+  {
+   "company": "jyothi",
+   "measure": "export_share",
+   "label": "Share of revenue from exports of granite slabs (CareEdge, 12 Oct 2026) (read 21 Dec 2026 20:44 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 85,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+   "page": 2,
+   "quote": "In FY26, JGEPL derived around 85% of its revenue from exports of granite slabs, primarily to the USA and Europe"
+  },
+  {
+   "company": "jyothi",
+   "measure": "operating_cycle_days",
+   "label": "Operating cycle (CareEdge, 12 Oct 2026) (read 21 Dec 2026 20:44 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 359,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610131007_Jyothi_Granite_Exports_india_Private_Limited.pdf",
+   "page": 1,
+   "quote": "elongated operating cycle of 359 days in FY26 compared with 200 days in FY25"
+  },
+  {
+   "company": "advantis",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge, 15 Sep 2026), audited (read 21 Dec 2026 20:44 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 56.48,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+   "page": 3,
+   "quote": "Total operating income 56.78 56.48 41.62 10.81"
+  },
+  {
+   "company": "advantis",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge, 15 Sep 2026), provisional; the firm did not cooperate with this review (read 21 Dec 2026 20:44 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 41.62,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+   "page": 3,
+   "quote": "Total operating income 56.78 56.48 41.62 10.81"
+  },
+  {
+   "company": "advantis",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge, 15 Sep 2026), audited (read 21 Dec 2026 20:44 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1.1,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 5.57 1.10 - -"
+  },
+  {
+   "company": "advantis",
+   "measure": "export_share",
+   "label": "Export sales as a share of total operating income (CareEdge, 15 Sep 2026) (read 21 Dec 2026 20:44 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 91.76,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+   "page": 2,
+   "quote": "The firm derives majority of its income from exports sales which forms around 91.76% of TOI during FY25 (FY24: 92.41%)."
+  },
+  {
+   "company": "advantis",
+   "measure": "capacity",
+   "label": "Installed quartz slab capacity at 31 Mar 2025 (CareEdge, 15 Sep 2026) (read 21 Dec 2026 20:44 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 245753,
+   "unit": "square metres a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609130951_Advantis_Quartz_LLP.pdf",
+   "page": 3,
+   "quote": "with an installed capacity of 2,45,753 sq. meter per annum (SMPA) as on March 31, 2025."
+  },
+  {
+   "company": "pesl",
+   "measure": "revenue",
+   "label": "Revenue from operations, Form AOC-1 in Pokarna's Annual Report 2025-26 (PDF page 141) (read 21 Dec 2026 20:46 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 54892.45,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+   "page": 141,
+   "quote": "11 Revenue from Operations 54892.45 90114.22"
+  },
+  {
+   "company": "pesl",
+   "measure": "revenue",
+   "label": "Revenue from operations, Form AOC-1 in Pokarna's Annual Report 2025-26 (PDF page 141) (read 21 Dec 2026 20:46 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 90114.22,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+   "page": 141,
+   "quote": "11 Revenue from Operations 54892.45 90114.22"
+  },
+  {
+   "company": "pesl",
+   "measure": "net_profit",
+   "label": "Profit after taxation, Form AOC-1 in Pokarna's Annual Report 2025-26 (PDF page 141) (read 21 Dec 2026 20:46 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 9650.59,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+   "page": 141,
+   "quote": "14 Profit after Taxation 9650.59 20306.70"
+  },
+  {
+   "company": "pesl",
+   "measure": "net_profit",
+   "label": "Profit after taxation, Form AOC-1 in Pokarna's Annual Report 2025-26 (PDF page 141) (read 21 Dec 2026 20:46 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 20306.7,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+   "page": 141,
+   "quote": "14 Profit after Taxation 9650.59 20306.70"
+  },
+  {
+   "company": "pesl",
+   "measure": "us_sales",
+   "label": "Quartz surfaces segment revenue from customers in the USA, Pokarna consolidated segment note (the segment's revenue equals PESL's), Annual Report 2025-26 (PDF page 189) (read 21 Dec 2026 20:46 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 39593.88,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+   "page": 189,
+   "quote": "USA 65.51 - 39593.88 39659.39 632.68 - 77744.00 78376.68"
+  },
+  {
+   "company": "pesl",
+   "measure": "us_sales",
+   "label": "Quartz surfaces segment revenue from customers in the USA, Pokarna consolidated segment note (the segment's revenue equals PESL's), Annual Report 2025-26 (PDF page 189) (read 21 Dec 2026 20:46 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 77744.0,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+   "page": 189,
+   "quote": "USA 65.51 - 39593.88 39659.39 632.68 - 77744.00 78376.68"
+  },
+  {
+   "company": "pesl",
+   "measure": "us_countervailing_duty",
+   "label": "US countervailing duty on PESL's quartz surface entries, final assessment for the third and fourth review periods, Pokarna Annual Report 2025-26 (PDF page 22) (read 21 Dec 2026 20:46 IST)",
+   "period": "Third and fourth US review periods",
+   "period_end": null,
+   "value": 2.34,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+   "page": 22,
+   "quote": "hence the CVD duty of 2.34% as determined in investigation period is final CVD assessment rate"
+  },
+  {
+   "company": "pesl",
+   "measure": "us_antidumping_cash_deposit",
+   "label": "US anti-dumping duty cash deposit rate on PESL's quartz surface products after the third administrative review, Pokarna Annual Report 2025-26 (PDF page 22) (read 21 Dec 2026 20:46 IST)",
+   "period": "From 5 Nov 2025",
+   "period_end": "2025-11-05",
+   "value": 0,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.pokarna.com//wp-content/uploads/2026/07/Annual-Report-2026.pdf",
+   "page": 22,
+   "quote": "PESL’s ADD assessment rate for the third review period continues to be 0% and also the ADD cash deposit continues to be 0% with effect from November 5, 2025."
+  },
+  {
+   "company": "neostone",
+   "measure": "revenue",
+   "label": "Turnover, Form AOC-1 in Midwest's Annual Report 2025-26 (PDF page 40; ₹ in million) (read 21 Dec 2026 20:47 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 18.4,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.midwest.in/static/19b2550101562fa6e4d49fbd104f6306/Midwest_Limited-Annual_Report_2025-26.pdf",
+   "page": 40,
+   "quote": "2 Midwest Neostone 87.10 (98.14) 1708.00 1719.04 - 18.40 (89.65) (28.28) (61.37) - 100.00"
+  },
+  {
+   "company": "neostone",
+   "measure": "net_profit",
+   "label": "Profit after tax, Form AOC-1 in Midwest's Annual Report 2025-26 (PDF page 40; ₹ in million) (read 21 Dec 2026 20:47 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -61.37,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.midwest.in/static/19b2550101562fa6e4d49fbd104f6306/Midwest_Limited-Annual_Report_2025-26.pdf",
+   "page": 40,
+   "quote": "2 Midwest Neostone 87.10 (98.14) 1708.00 1719.04 - 18.40 (89.65) (28.28) (61.37) - 100.00"
+  },
+  {
+   "company": "neostone",
+   "measure": "capacity",
+   "label": "Phase I installed quartz processing capacity, Midwest Annual Report 2025-26 (PDF page 5) (read 21 Dec 2026 20:47 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 303600,
+   "unit": "tonnes a year",
+   "source_kind": "annual_report",
+   "link": "https://www.midwest.in/static/19b2550101562fa6e4d49fbd104f6306/Midwest_Limited-Annual_Report_2025-26.pdf",
+   "page": 5,
+   "quote": "Phase I is commercial with an installed capacity of 303,600 tonnes per annum."
+  },
+  {
+   "company": "gsfze",
+   "measure": "revenue",
+   "label": "Turnover, Form AOC-1 in Global Surfaces' Annual Report 2025-26 (PDF page 36; INR millions) (read 21 Dec 2026 20:47 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1430.21,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://globalsurfaces.com/frontend/images/documents/annual-report-and-related-documents/2025-26/35th%20Annual%20Report%20of%20Global%20Surfaces%20Ltd.pdf",
+   "page": 36,
+   "quote": "Turnover 402.97 1,430.21 120.46"
+  },
+  {
+   "company": "gsfze",
+   "measure": "net_profit",
+   "label": "Profit after taxation, Form AOC-1 in Global Surfaces' Annual Report 2025-26 (PDF page 36; INR millions) (read 21 Dec 2026 20:47 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -391.83,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://globalsurfaces.com/frontend/images/documents/annual-report-and-related-documents/2025-26/35th%20Annual%20Report%20of%20Global%20Surfaces%20Ltd.pdf",
+   "page": 36,
+   "quote": "Profit After Taxation (0.78) (391.83) (28.22)"
+  }
+ ]
+}

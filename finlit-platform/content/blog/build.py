@@ -288,8 +288,8 @@ TOOLS = {
  'mfscore': dict(name='Mutual Fund Score', url=SITE + '/fund-score-screener', plan='', cat='FinLit tool', icon='pie', tone='cream',
      desc='Every fund plan scored out of 100 and ranked against funds like it.', tiles=[], go='See fund scores', why='A plain starting point for choosing a fund.'),
  'funds': dict(name='Mutual funds and ETFs', url=SITE + '/funds', plan='', cat='FinLit tool', icon='coin', tone='mint',
-     desc='Look up 8,500+ fund plans and 350+ ETFs, with prices updated after every close.',
-     tiles=[('8,500+', 'mutual fund plans'), ('350+', 'ETFs'), ('Daily prices', 'Updated after the close'), ('Fund reports', 'Score, returns, risk')],
+     desc='Look up 8,300+ fund plans and 350+ ETFs, with prices updated after every close.',
+     tiles=[('8,300+', 'mutual fund plans'), ('350+', 'ETFs'), ('Daily prices', 'Updated after the close'), ('Fund reports', 'Score, returns, risk')],
      go='Explore funds and ETFs', why='Look up any gold or silver ETF, with its score, returns and risk.'),
  'glossary': dict(name='The FinLit glossary', url=SITE + '/glossary', plan='', cat='Learn', icon='book', tone='mint',
      desc='1,000+ investing terms explained in plain words, free.', tiles=[], go='Open the glossary', why='Every tough word, in plain language.'),
@@ -340,7 +340,7 @@ def header(kind='home'):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap bar">
-<a class="logo" href="/"><img src="/assets/img/finlit-logo-dark.png" alt="FinLit Ventures home" width="116" height="38"></a>
+<a class="logo" href="/"><img src="/assets/img/finlit-logo-dark.png" alt="FinLit Ventures home" width="130" height="38"></a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 <div class="menu" id="site-menu">
 <nav class="site-nav" aria-label="Main">
@@ -358,7 +358,7 @@ def header(kind='home'):
 
 FOOTER = '''<footer class="site-footer">
 <div class="wrap cols">
-<div class="foot-brand"><img src="/assets/img/finlit-logo-dark.png" alt="FinLit Ventures" width="146" height="48" loading="lazy"><p>Research deeper. Invest with clarity.</p></div>
+<div class="foot-brand"><img src="/assets/img/finlit-logo-dark.png" alt="FinLit Ventures" width="164" height="48" loading="lazy"><p>Research deeper. Invest with clarity.</p></div>
 <nav aria-label="Footer">
 <div><h2>Research</h2><a href="/prism">FinLit Prism</a><a href="/research/stress-lab">Stress Lab</a><a href="/sectors">Sector Pulse</a><a href="/screener">Stock screener</a></div>
 <div><h2>Funds</h2><a href="/funds">Mutual funds and ETFs</a><a href="/funds/compare">Compare mutual funds</a><a href="/fund-score-screener">Mutual Fund Score</a></div>
@@ -482,7 +482,7 @@ def build_article(a):
 <body>
 {header('article')}
 <main id="main">
-<div class="print-only print-head"><img src="/assets/img/finlit-logo-light.png" alt="FinLit Ventures" width="94" height="30"><span>{E(a['cat'])} · {hdate(a['date'])}</span></div>
+<div class="print-only print-head"><img src="/assets/img/finlit-logo-light.png" alt="FinLit Ventures" width="102" height="30"><span>{E(a['cat'])} · {hdate(a['date'])}</span></div>
 <div class="wrap a-top">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><a href="/blog/?cat={a['cat'].replace(' ', '+')}">{E(a['cat'])}</a></nav>
 <div class="a-head">

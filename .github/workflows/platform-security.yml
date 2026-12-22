@@ -11,9 +11,13 @@ permissions:
 
 
 # A PR's older run is cancelled when a newer commit is pushed to it, so the shared runners are not kept busy on outdated work.
-# Runs on main are never cancelled: the server's deploy gate (deploy/aws/auto-deploy.sh) needs every main commit's checks, and counts "cancelled" as red.
+# Main (the owner, 21 Dec 2026, "a permanent solution"): one group per workflow, event and branch, never cancelled while running. GitHub then keeps at
+# most ONE main run going and ONE waiting; a newer push replaces the waiting one (its run ends "cancelled" before it starts). On 21 Dec 30 queued main
+# runs of commits already superseded held the free runners while the fix waited. The deploy gate (deploy/aws/auto-deploy.sh) deploys the newest green
+# commit and passes over red or cancelled ones, so a skipped commit is simply never deployed on its own: the newest commit always gets its full run.
+# The event is part of the group so a scheduled run never replaces a push run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

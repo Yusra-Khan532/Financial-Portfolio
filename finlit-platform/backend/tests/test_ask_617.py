@@ -65,7 +65,11 @@ async def test_scoring_right_wrong_missing_and_judged():
     got = await F.score(row, "₹43.41 crore in FY23", None, j)
     assert (got["verdict"], got["score"]) == ("partial", 50.0) and "Right answer: ₹43.41 Cr and ₹52.13 Cr" in j.asked[0]["messages"][0]["content"]
     assert (await F.score(row, "x", None, Judge("not json")))["verdict"] == "unjudged"
-    assert (await F.score(row, "x", None, None))["verdict"] == "unjudged"
+    # FinLit AI plan F3 (NO-API.md row 14, task #832): with no judge model the right answer's figures are looked for by code (it was "unjudged")
+    assert (await F.score(row, "x", None, None))["verdict"] == "wrong"
+    assert (await F.score(row, "₹43.41 crore in FY23", None, None))["verdict"] == "partial"
+    assert (await F.score(row, "₹43.41 Cr in FY23 and ₹52.13 Cr in FY24", None, None))["verdict"] == "correct"
+    assert (await F.score({**row, "goldText": "Yes, the company is debt free"}, "x", None, None))["verdict"] == "unjudged"
 
 
 def test_the_summary_by_kind():

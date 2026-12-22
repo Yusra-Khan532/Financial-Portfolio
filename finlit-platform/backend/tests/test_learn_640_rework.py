@@ -20,13 +20,13 @@ import pytest
 
 from finlit import jsonx, sector_data
 from finlit.jobs import probes, registry
-from finlit.learn import access, chunker, content, live, loader, sanitize, tree
+from finlit.learn import access, chunker, content, live, loader, pack, sanitize, tree
 from finlit.learn import api as learn_api
 from test_auth import new_client, signed_in  # noqa: F401
 from test_auth import app  # noqa: F401  (fixture)
 from test_earnings_api import admin_client
 from test_integration import ingested, store  # noqa: F401
-from test_learn_640 import _seed
+from test_learn_640 import _seed, team_written_doc
 
 PSB, AD = content.PSB, content.AD
 PSB_PATH = "/learn/sectors/financial-services/banks/private-sector-bank"
@@ -42,12 +42,17 @@ def checked(doc_id, view="quick"):
 
 
 HELD_KEYS = ("money", "ind", "read", "buy")
+# the doc whose team-written Quick view is given held sections: one that is not a deep report, since a deep report's Quick view is composed
+# from its Full report (#1923) and the team's text, held or not, no longer stands in. A named doc kept becoming one (Private Sector Bank in A3
+# batch 2, Metals & Mining in A3 even batch 4, Forest Materials in A3 even batch 9, #2049), so it is chosen by a rule: the first doc with a
+# team-written Quick view holding all four HELD_KEYS and the results section the chips test points at (test_learn_640.team_written_doc)
+HELD, HELD_PATH = team_written_doc(HELD_KEYS + ("res",))
 _STORED = content.stored
 
 
 def _stored_with_held(doc_id, view="quick"):
     d = _STORED(doc_id, view)
-    if d and doc_id == PSB and view == "quick":
+    if d and doc_id == HELD and view == "quick":
         for sec in d["sections"]:
             if sec["key"] in HELD_KEYS:
                 sec["body_html"] += '<p>Margin <span class="kd-s">3.1%</span></p>'      # a sample value: the checks hold the section
@@ -56,7 +61,7 @@ def _stored_with_held(doc_id, view="quick"):
 
 @pytest.fixture
 def held_psb(monkeypatch):
-    """Private Sector Bank's Quick view with four sections that fail the checks, everywhere the site builds it (loader, chips)."""
+    """The held doc's (HELD) Quick view with four sections that fail the checks, everywhere the site builds it (loader, chips)."""
     monkeypatch.setattr(content, "stored", _stored_with_held)
     yield set(HELD_KEYS)
 
@@ -131,7 +136,7 @@ def test_2_members_never_receive_a_held_section_and_administrators_see_it_tagged
                 src = next(x for x in d["sections"] if x["key"] == s["key"])
                 assert s["held"] and s["body_html"] == src["body_html"] and s["ask"] is False
     # the four sections given a sample value are held; the v44 text itself holds nothing
-    assert held_counts[(PSB, "quick")] == 4 and sum(held_counts.values()) == 4
+    assert held_counts[(HELD, "quick")] == 4 and sum(held_counts.values()) == 4
 
 
 def test_2_administrator_is_an_admin_not_previewing_a_plan():
@@ -145,23 +150,23 @@ def test_2_administrator_is_an_admin_not_previewing_a_plan():
 @pg
 async def test_2_the_page_the_section_bar_and_finlit_ai_skip_held_sections_for_members(app, held_psb):  # noqa: F811
     await _seed(app.state.store)
-    held = {s["key"] for s in loader.checked(content.stored(PSB))[0]["sections"] if s.get("held")}
+    held = {s["key"] for s in loader.checked(content.stored(HELD))[0]["sections"] if s.get("held")}
     assert held == held_psb
     g = await signed_in(app, "held640g@example.com", plan="gold")
     try:
-        out = (await g.get("/api/learn/doc", params={"path": PSB_PATH})).json()
+        out = (await g.get("/api/learn/doc", params={"path": HELD_PATH})).json()
         assert not held & {s["key"] for s in out["sections"]} and out["reading"]["sections"] == len(out["sections"])
-        ai = (await g.get("/api/learn/ai", params={"id": PSB_PATH, "q": "Explain 'How it makes money' in plain words"})).json()
+        ai = (await g.get("/api/learn/ai", params={"id": HELD_PATH, "q": "Explain 'How it makes money' in plain words"})).json()
         assert not held & {s["key"] for s in ai["sections"]} and "money" not in ai["sections_picked"]
         assert "being checked" not in jsonx.dumps(out).decode()
     finally:
         await g.aclose()
     a = await admin_client(app, "held640a@example.com")
     try:
-        out = (await a.get("/api/learn/doc", params={"path": PSB_PATH})).json()
+        out = (await a.get("/api/learn/doc", params={"path": HELD_PATH})).json()
         got = {s["key"]: s for s in out["sections"]}
         assert held <= set(got) and all(got[k]["held"] and got[k]["body_html"] for k in held)
-        ai = (await a.get("/api/learn/ai", params={"id": PSB_PATH, "q": "x"})).json()
+        ai = (await a.get("/api/learn/ai", params={"id": HELD_PATH, "q": "x"})).json()
         assert not held & {s["key"] for s in ai["sections"]}         # FinLit AI never reads a held section, even for an administrator
     finally:
         await a.aclose()
@@ -209,7 +214,7 @@ async def test_3_the_hub_links_every_page(app):  # noqa: F811
                 nodes.append(i)
                 nodes += i["subs"]
     assert len(nodes) == 290 and all(n["to"] and not n["coming"] for n in nodes)
-    assert h["published"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 45, "coming": 0}
+    assert h["published"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
 
 
 # ------------------------------------------------------------------------------------------------ 4. a sector doc reads its own group
@@ -269,15 +274,22 @@ async def test_5_the_hub_and_every_doc_show_the_same_data_date(app, release):  #
     async with new_client(app) as c:
         hub = (await c.get("/api/learn/hub")).json()
         assert hub["as_of"] == SESSION
+        # task #766 (the team's comparison, point 2): a deep report's page carries the date of the figures it shows: the night's when they were
+        # filled (doc_figures), else the date it was written on; since #1923 its Quick view is composed from the Full report and carries the
+        # same date; every other doc carries the session
+        deep = {d["path"]: (d["doc_id"], d["as_of"]) for d in (jsonx.loads(f.read_bytes()) for f in pack.DEEP.glob("*.json")) if d.get("view") == "full"}
+        async with app.state.store.pool.acquire() as conn:
+            night = {r["doc_id"]: r["as_of"].isoformat() for r in await conn.fetch("SELECT doc_id, as_of FROM doc_figures WHERE as_of IS NOT NULL")}
+        deep = {path: night.get(doc_id) or written for path, (doc_id, written) in deep.items()}
         for path in (PSB_PATH, AD_PATH, MM_PATH):
             for view in ("quick", "full"):
                 out = (await c.get("/api/learn/doc", params={"path": path, "view": view})).json()
-                assert out["as_of"] == SESSION, (path, view)
+                assert out["as_of"] == deep.get(path, SESSION), (path, view)
         # task #723: an economy, index or tool-guide doc's figures are the pack's text, so it carries the text's own date and its meta line
         for path in ("/learn/economy/cpi-inflation", "/learn/indices/nifty-50", "/learn/tools/stock-screener"):
             out = (await c.get("/api/learn/doc", params={"path": path})).json()
             assert out["as_of"] == "2026-12-13" and out["meta"] and "kd-dot" in out["meta"], path
-        psb = (await c.get("/api/learn/doc", params={"path": PSB_PATH})).json()
+        psb = (await c.get("/api/learn/doc", params={"path": MM_PATH})).json()        # a team-written Quick view (not a deep report)
     g = next(s for s in psb["sections"] if s["key"] == "glance")
     assert g["kind"] == "t1_glance" and g["data"]["state"]["date"] == SESSION and "9 Dec 2026" in g["lead"]
     assert "9 Dec close" not in jsonx.dumps(g).decode()
@@ -371,7 +383,7 @@ async def test_6_the_hub_reads_the_economic_calendar(app):  # noqa: F811
 
 
 def test_2_finlit_ai_citation_chips_never_point_at_a_held_section(held_psb):
-    chips = learn_api.chips({"id": PSB_PATH, "query": "Explain 'How it makes money' in plain words"})
-    assert chips == [{"to": PSB_PATH, "label": "From Private Sector Bank"}]
-    shown = learn_api.chips({"id": PSB_PATH, "query": "Explain 'Latest results season' in plain words"})
-    assert shown[0]["to"] == PSB_PATH + "#res"
+    chips = learn_api.chips({"id": HELD_PATH, "query": "Explain 'How it makes money' in plain words"})
+    assert chips == [{"to": HELD_PATH, "label": f"From {tree.by_id()[HELD]['name']}"}]
+    shown = learn_api.chips({"id": HELD_PATH, "query": "Explain 'Latest results season' in plain words"})
+    assert shown[0]["to"] == HELD_PATH + "#res"

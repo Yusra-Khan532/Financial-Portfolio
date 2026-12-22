@@ -1,0 +1,2203 @@
+{
+"note": "Task #752: the same filings through the page's rules (newsFilings/model.ts) and the server's (backend/finlit/filings_desk.py); both tests read this file and must give 'want'.",
+"cases": [
+{
+"title": "Pendency of Litigation(s)/dispute(s)",
+"category": "Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
+"score": null,
+"state": null,
+"topic": "legal",
+"from": "pack sample #1",
+"want": {
+"orig": "Pendency of Litigation(s)/dispute(s)",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Allotment of 6,800 Equity Shares under the Company's Employee Stock Options Scheme, 2016.",
+"category": "ESOP/ESOS/ESPS",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #2",
+"want": {
+"orig": "Allotment of 6,800 Equity Shares under the Company's Employee Stock Options Scheme, 2016.",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "General Updates",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #3",
+"want": {
+"orig": "General Updates",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Demise of Ms. Naheed Patel, Company Secretary & Compliance Officer of the company on December 13",
+"category": "Demise",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #4",
+"want": {
+"orig": "Demise of Ms. Naheed Patel, Company Secretary & Compliance Officer of the company on December 13",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Outcome of Board Meeting held on December 12, 2026.",
+"category": "Outcome of Board Meeting",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #5",
+"want": {
+"orig": "Outcome of Board Meeting held on December 12, 2026.",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "The acquisition/purchase",
+"category": "General Updates",
+"score": null,
+"state": null,
+"topic": "deals",
+"from": "pack sample #6",
+"want": {
+"orig": "The acquisition/purchase",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Disruption of Operations",
+"category": "Disruption of Operations",
+"score": -0.6,
+"state": null,
+"topic": "other",
+"from": "pack sample #7",
+"want": {
+"orig": "Disruption of Operations",
+"tone": "neg",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Declaration of Commercial Operation of fifth part capacity of 6.3 MW of Vanki Wind Energy Project",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #8",
+"want": {
+"orig": "Declaration of Commercial Operation of fifth part capacity of 6.3 MW of Vanki Wind Energy Project",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Receipt of disclosures from member of promoter and promoter group under regulation",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #9",
+"want": {
+"orig": "Receipt of disclosures from member of promoter and promoter group under regulation",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Resignation of Director/KMP/SMP",
+"category": "Resignation of Director/KMP/SMP",
+"score": null,
+"state": null,
+"topic": "people",
+"from": "pack sample #10",
+"want": {
+"orig": "Resignation of Director/KMP/SMP",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Update - Investment In/Acquisition Of Equity Shares Of Yesaryes Energy Private Limited",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "deals",
+"from": "pack sample #11",
+"want": {
+"orig": "Update - Investment In/Acquisition Of Equity Shares Of Yesaryes Energy Private Limited",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Appointment of Mr Upendra Kumar Sinha as Independent Director of the company w.e.f. December 16, 2026",
+"category": "Appointment",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #12",
+"want": {
+"orig": "Appointment of Mr Upendra Kumar Sinha as Independent Director of the company w.e.f. December 16, 2026",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Acquisition - approved the Incorporation of 2 (Two) Wholly owned Subsidiary Companies.",
+"category": "Acquisition",
+"score": 0.02,
+"state": null,
+"topic": "deals",
+"from": "pack sample #13",
+"want": {
+"orig": "Acquisition - approved the Incorporation of 2 (Two) Wholly owned Subsidiary Companies.",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Allotment of 7033162 securities pursuant to Preferential Issue on December 12, 2026",
+"category": "Allotment of Securities",
+"score": 0.02,
+"state": null,
+"topic": "capital",
+"from": "pack sample #14",
+"want": {
+"orig": "Allotment of 7033162 securities pursuant to Preferential Issue on December 12, 2026",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "The updates on Acquisition",
+"category": "Acquisition",
+"score": 0.02,
+"state": null,
+"topic": "deals",
+"from": "pack sample #15",
+"want": {
+"orig": "The updates on Acquisition",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Allotment of Equity Shares upon exercising of options issued under ESOP 2023 Scheme",
+"category": "Updates",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #16",
+"want": {
+"orig": "Allotment of Equity Shares upon exercising of options issued under ESOP 2023 Scheme",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Disclosure under Regulation 8(2) of SEBI (Prohibition of Insider Trading) Regulations, 2015.",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #17",
+"want": {
+"orig": "Disclosure under Regulation 8(2) of SEBI (Prohibition of Insider Trading) Regulations, 2015.",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Grant of Stock Options under ( ABLBL ESOP Scheme 2025 ) and ( ABLBL ESOP Scheme 2026 )",
+"category": "ESOP/ESOS/ESPS",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #18",
+"want": {
+"orig": "Grant of Stock Options under ( ABLBL ESOP Scheme 2025 ) and ( ABLBL ESOP Scheme 2026 )",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Resignation of Mr Vikas Kapoor as Other of the company w.e.f. December 11, 2026.",
+"category": "Resignation",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #19",
+"want": {
+"orig": "Resignation of Mr Vikas Kapoor as Other of the company w.e.f. December 11, 2026.",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Resignation of Director/KMP/SMP",
+"category": "Resignation of Director/KMP/SMP",
+"score": null,
+"state": null,
+"topic": "people",
+"from": "pack sample #20",
+"want": {
+"orig": "Resignation of Director/KMP/SMP",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Resignation of Key Managerial Personnel - Whole-time Director and Chief Financial Officer",
+"category": "Resignation",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #21",
+"want": {
+"orig": "Resignation of Key Managerial Personnel - Whole-time Director and Chief Financial Officer",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "IRDAI Approval - Acquisition of equity shares of HDFC Life Insurance Company",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "deals",
+"from": "pack sample #22",
+"want": {
+"orig": "IRDAI Approval - Acquisition of equity shares of HDFC Life Insurance Company",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Disclosure of information under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements)",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #23",
+"want": {
+"orig": "Disclosure of information under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements)",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "A press release dated December 12, 2026, titled \"Prestige Group Unveils…",
+"category": "Press Release",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #24",
+"want": {
+"orig": "A press release dated December 12, 2026, titled \"Prestige Group Unveils…",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Strikes/lockouts/disturbances",
+"category": "Strikes/Lockouts/Disturbances",
+"score": null,
+"state": null,
+"topic": "other",
+"from": "pack sample #25",
+"want": {
+"orig": "Strikes/lockouts/disturbances",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "General Updates",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #26",
+"want": {
+"orig": "General Updates",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "General Updates",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #27",
+"want": {
+"orig": "General Updates",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Update on the Fire Incident occurred on November 12, 2026.",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #28",
+"want": {
+"orig": "Update on the Fire Incident occurred on November 12, 2026.",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": null,
+"state": null,
+"topic": "results",
+"from": "pack sample #29",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Outcome of Board Meeting held on December 11, 2026.",
+"category": "Outcome of Board Meeting",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #30",
+"want": {
+"orig": "Outcome of Board Meeting held on December 11, 2026.",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Completion of Buy Back with effect from December 03, 2026",
+"category": "Closure of Buy Back",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #31",
+"want": {
+"orig": "Completion of Buy Back with effect from December 03, 2026",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Intimation Under Regulation 30 and 51 of SEBI (LODR), Regulations, 2015 - RBI Penalty",
+"category": "General Updates",
+"score": null,
+"state": null,
+"topic": "legal",
+"from": "pack sample #32",
+"want": {
+"orig": "Intimation Under Regulation 30 and 51 of SEBI (LODR), Regulations, 2015 - RBI Penalty",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "A press release dated December 11, 2026, titled \"Cupid Limited Converts 39 Lakh Warrants…",
+"category": "Press Release",
+"score": 0.02,
+"state": null,
+"topic": "capital",
+"from": "pack sample #33",
+"want": {
+"orig": "A press release dated December 11, 2026, titled \"Cupid Limited Converts 39 Lakh Warrants…",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Disclosure under Regulation 30 of SEBI LODR, 2015 regarding receipt of Provisional Letter of Intent",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "capital",
+"from": "pack sample #34",
+"want": {
+"orig": "Disclosure under Regulation 30 of SEBI LODR, 2015 regarding receipt of Provisional Letter of Intent",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Change in Director(s) of the company.",
+"category": "Change in Director(s)",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #35",
+"want": {
+"orig": "Change in Director(s) of the company.",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Authorization to Chief Financial Officer of the Company",
+"category": "Updates",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #36",
+"want": {
+"orig": "Authorization to Chief Financial Officer of the Company",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "The approval of the Key Information Document (KID) for the proposed issue",
+"category": "Issue of Securities",
+"score": 0.02,
+"state": null,
+"topic": "capital",
+"from": "pack sample #37",
+"want": {
+"orig": "The approval of the Key Information Document (KID) for the proposed issue",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements)",
+"category": "Action(s) taken or orders passed",
+"score": 0.02,
+"state": null,
+"topic": "legal",
+"from": "pack sample #38",
+"want": {
+"orig": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements)",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #39",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #40",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "A press release dated December 11, 2026, titled \"Wipro Expands Designit as a Global Market…",
+"category": "Press Release",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #41",
+"want": {
+"orig": "A press release dated December 11, 2026, titled \"Wipro Expands Designit as a Global Market…",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #42",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #43",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Appointment of Mr. Bhishmendra Dayal as Company Secretary and Compliance Officer.",
+"category": "Change in Management",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #44",
+"want": {
+"orig": "Appointment of Mr. Bhishmendra Dayal as Company Secretary and Compliance Officer.",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Outcome of Board Meeting held on December 11, 2026.",
+"category": "Outcome of Board Meeting",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #45",
+"want": {
+"orig": "Outcome of Board Meeting held on December 11, 2026.",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Outcome of Board Meeting held on December 11, 2026 for Allotment of Warrants",
+"category": "Outcome of Board Meeting",
+"score": 0.02,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #46",
+"want": {
+"orig": "Outcome of Board Meeting held on December 11, 2026 for Allotment of Warrants",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "A press release dated December 11, 2026, titled \"UMC Hospitals, Navi Mumbai…",
+"category": "Press Release",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #47",
+"want": {
+"orig": "A press release dated December 11, 2026, titled \"UMC Hospitals, Navi Mumbai…",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Trading Plan pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+"category": "Trading Plan under PIT",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #48",
+"want": {
+"orig": "Trading Plan pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Resignation of Mr. Arjun Wadhwa as Chief Financial Officer of the company w.e.f. December 15, 2026",
+"category": "Resignation",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #49",
+"want": {
+"orig": "Resignation of Mr. Arjun Wadhwa as Chief Financial Officer of the company w.e.f. December 15, 2026",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "The Board approved buyback of up to 82,50,000 fully paid-up equity shares of the Company",
+"category": "Buyback",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #50",
+"want": {
+"orig": "The Board approved buyback of up to 82,50,000 fully paid-up equity shares of the Company",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Outcome of Board Meeting: the Board approved buyback of up to 82,50,000 equity shares",
+"category": "Outcome of Board Meeting",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #51",
+"want": {
+"orig": "The Board approved buyback of up to 82,50,000 equity shares",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Grant of Employee Stock Options",
+"category": "General Updates",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #52",
+"want": {
+"orig": "Grant of Employee Stock Options",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Grant of Restricted Stock Units",
+"category": "Updates",
+"score": null,
+"state": null,
+"topic": "other",
+"from": "pack sample #53",
+"want": {
+"orig": "Grant of Restricted Stock Units",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "General Updates",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #54",
+"want": {
+"orig": "General Updates",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "General Updates",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #55",
+"want": {
+"orig": "General Updates",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "General Updates",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #56",
+"want": {
+"orig": "General Updates",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Commencement of Sugarcane crushing operations for the Sugar Season 2026 - 2027",
+"category": "Commencement of commercial production/operations",
+"score": null,
+"state": null,
+"topic": "business",
+"from": "pack sample #57",
+"want": {
+"orig": "Commencement of Sugarcane crushing operations for the Sugar Season 2026 - 2027",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Strategic Partnership Agreement with M/s. Infineon Technologies AG",
+"category": "Arrangements for strategic, technical, manufacturing, or marketing tie up",
+"score": null,
+"state": null,
+"topic": "deals",
+"from": "pack sample #58",
+"want": {
+"orig": "Strategic Partnership Agreement with M/s. Infineon Technologies AG",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Incorporation of wholly owned subsidiary.",
+"category": "Acquisition",
+"score": null,
+"state": null,
+"topic": "deals",
+"from": "pack sample #59",
+"want": {
+"orig": "Incorporation of wholly owned subsidiary.",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "A press release dated December 10, 2026, titled \"CUMI partners with Infineon…",
+"category": "Press Release",
+"score": null,
+"state": null,
+"topic": "business",
+"from": "pack sample #60",
+"want": {
+"orig": "A press release dated December 10, 2026, titled \"CUMI partners with Infineon…",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Intimation for receipt of Order from T Second India Private Limited",
+"category": "Bagging/Receiving of orders/contracts",
+"score": null,
+"state": null,
+"topic": "orders",
+"from": "pack sample #61",
+"want": {
+"orig": "Intimation for receipt of Order from T Second India Private Limited",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Price movement",
+"category": "Price movement",
+"score": 0.02,
+"state": null,
+"topic": "legal",
+"from": "pack sample #62",
+"want": {
+"orig": "Price movement",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Clarification / Corrigendum regarding inadvertent clerical error",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #63",
+"want": {
+"orig": "Clarification / Corrigendum regarding inadvertent clerical error",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Allotment of 106400 Shares.",
+"category": "ESOP/ESOS/ESPS",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #64",
+"want": {
+"orig": "Allotment of 106400 Shares.",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Trading Plan pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+"category": "Trading Plan under PIT",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #65",
+"want": {
+"orig": "Trading Plan pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Press Release is attached.",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "business",
+"from": "pack sample #66",
+"want": {
+"orig": "Press Release is attached.",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Mr. Nitin Jain, currently working as Senior Vice President, has been promoted",
+"category": "Change in Management",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #67",
+"want": {
+"orig": "Mr. Nitin Jain, currently working as Senior Vice President, has been promoted",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Submission of financial results for the quarter ended September",
+"category": "Updates",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #68",
+"want": {
+"orig": "Submission of financial results for the quarter ended September",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "A press release dated December 10, 2026, titled \"Aditya Infotech to invest in Taiwan's ThroughTek…",
+"category": "Press Release",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #69",
+"want": {
+"orig": "A press release dated December 10, 2026, titled \"Aditya Infotech to invest in Taiwan's ThroughTek…",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Disclosure as per Regulation 7(2) of SEBI (Prohibition of Insider Trading)",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #70",
+"want": {
+"orig": "Disclosure as per Regulation 7(2) of SEBI (Prohibition of Insider Trading)",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Proceedings of the 32nd AGM of the members",
+"category": "AGM/EGM",
+"score": 0.02,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #71",
+"want": {
+"orig": "Proceedings of the 32nd AGM of the members",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Revised intimation of proceedings of 32nd AGM - correction of meeting timings",
+"category": "AGM/EGM",
+"score": 0.02,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #72",
+"want": {
+"orig": "Revised intimation of proceedings of 32nd AGM - correction of meeting timings",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Incorporation of step down wholly-owned subsidiary company",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "deals",
+"from": "pack sample #73",
+"want": {
+"orig": "Incorporation of step down wholly-owned subsidiary company",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Update on acquisition under Reg. 30 of SEBI (LODR) 2015",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "deals",
+"from": "pack sample #74",
+"want": {
+"orig": "Update on acquisition under Reg. 30 of SEBI (LODR) 2015",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #75",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #76",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Intimation regarding Voluntary Strike off of Wholly owned Subsidiary of the Company",
+"category": "Updates",
+"score": 0.02,
+"state": null,
+"topic": "deals",
+"from": "pack sample #77",
+"want": {
+"orig": "Intimation regarding Voluntary Strike off of Wholly owned Subsidiary of the Company",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Price movement",
+"category": "Price movement",
+"score": 0.02,
+"state": null,
+"topic": "legal",
+"from": "pack sample #78",
+"want": {
+"orig": "Price movement",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Outcome of Board Meeting held on December 10, 2026 to consider Buyback of Equity Shares",
+"category": "Outcome of Board Meeting",
+"score": 0.02,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #79",
+"want": {
+"orig": "Outcome of Board Meeting held on December 10, 2026 to consider Buyback of Equity Shares",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Financials for half year ended 30.09.2026",
+"category": "Updates",
+"score": null,
+"state": null,
+"topic": "other",
+"from": "pack sample #80",
+"want": {
+"orig": "Financials for half year ended 30.09.2026",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Extension of Long Stop Date under the Business Transfer Agreement dated November 14",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #81",
+"want": {
+"orig": "Extension of Long Stop Date under the Business Transfer Agreement dated November 14",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Corporate Announcement",
+"category": "Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #82",
+"want": {
+"orig": "Corporate Announcement",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": null,
+"state": null,
+"topic": "results",
+"from": "pack sample #83",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": null,
+"state": null,
+"topic": "results",
+"from": "pack sample #84",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Audited Financial Results on standalone and consolidated basis for the quarter",
+"category": "Corporate Insolvency Resolution Process",
+"score": null,
+"state": null,
+"topic": "results",
+"from": "pack sample #85",
+"want": {
+"orig": "Audited Financial Results on standalone and consolidated basis for the quarter",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Outcome of Board Meeting held on Wednesday, 9th December, 2026",
+"category": "Board Meeting",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #86",
+"want": {
+"orig": "Outcome of Board Meeting held on Wednesday, 9th December, 2026",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Execution of agreement/sale deed for acquisition of Land",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "deals",
+"from": "pack sample #87",
+"want": {
+"orig": "Execution of agreement/sale deed for acquisition of Land",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Outcome of Board Meeting for raising of funds by way of Convertible warrants",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #88",
+"want": {
+"orig": "Outcome of Board Meeting for raising of funds by way of Convertible warrants",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Notice of Postal Ballot dated 9th December, 2026 along with explanatory statement",
+"category": "AGM/EGM",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #89",
+"want": {
+"orig": "Notice of Postal Ballot dated 9th December, 2026 along with explanatory statement",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Allotment of 96840000 securities pursuant to Bonus",
+"category": "Allotment of Securities",
+"score": 0.02,
+"state": null,
+"topic": "capital",
+"from": "pack sample #90",
+"want": {
+"orig": "Allotment of 96840000 securities pursuant to Bonus",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Machine readable copy of Financial Results for the quarter",
+"category": "Updates",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #91",
+"want": {
+"orig": "Machine readable copy of Financial Results for the quarter",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Allotment of 24000 securities pursuant to ESOP",
+"category": "Allotment of Securities",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #92",
+"want": {
+"orig": "Allotment of 24000 securities pursuant to ESOP",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #93",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)",
+"category": "Insider Trading / SAST",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #94",
+"want": {
+"orig": "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Record date for the purpose of Bonus is 16-Dec-2026.",
+"category": "Record Date",
+"score": 0.02,
+"state": null,
+"topic": "capital",
+"from": "pack sample #95",
+"want": {
+"orig": "Record date for the purpose of Bonus is 16-Dec-2026.",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Bagging/Receiving of orders/contracts",
+"category": "Bagging/Receiving of orders/contracts",
+"score": 0.02,
+"state": null,
+"topic": "orders",
+"from": "pack sample #96",
+"want": {
+"orig": "Bagging/Receiving of orders/contracts",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "A press release dated December 09, 2026, titled \"UniHealth Hospitals Founder…",
+"category": "Press Release",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #97",
+"want": {
+"orig": "A press release dated December 09, 2026, titled \"UniHealth Hospitals Founder…",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Trading Plan pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+"category": "Trading Plan under PIT",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #98",
+"want": {
+"orig": "Trading Plan pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)",
+"category": "Insider Trading / SAST",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #99",
+"want": {
+"orig": "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #100",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Price movement",
+"category": "Price movement",
+"score": 0.02,
+"state": null,
+"topic": "legal",
+"from": "pack sample #101",
+"want": {
+"orig": "Price movement",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements)",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #102",
+"want": {
+"orig": "Intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements)",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Intimation of receipt of work order",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "other",
+"from": "pack sample #103",
+"want": {
+"orig": "Intimation of receipt of work order",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Please find the attached file.",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "other",
+"from": "pack sample #104",
+"want": {
+"orig": "Please find the attached file.",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Update on shifting of registered office of the Company",
+"category": "General Updates",
+"score": null,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #105",
+"want": {
+"orig": "Update on shifting of registered office of the Company",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Cessation of term of Managing Director",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "people",
+"from": "pack sample #106",
+"want": {
+"orig": "Cessation of term of Managing Director",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Voting Results and Scrutinizer's Report of Postal Ballot",
+"category": "AGM/EGM",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #107",
+"want": {
+"orig": "Voting Results and Scrutinizer's Report of Postal Ballot",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)",
+"category": "Insider Trading / SAST",
+"score": 0.02,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #108",
+"want": {
+"orig": "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #109",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Intimation under Regulation 30 on acquisition (material event)",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "deals",
+"from": "pack sample #110",
+"want": {
+"orig": "Intimation under Regulation 30 on acquisition (material event)",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Notice of Postal Ballot for seeking approval of the members",
+"category": "AGM/EGM",
+"score": 0.02,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #111",
+"want": {
+"orig": "Notice of Postal Ballot for seeking approval of the members",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Price movement",
+"category": "Price movement",
+"score": 0.02,
+"state": null,
+"topic": "legal",
+"from": "pack sample #112",
+"want": {
+"orig": "Price movement",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Appointment of Mrs Aruna Pidikiti as Senior Management Personnel",
+"category": "Appointment",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #113",
+"want": {
+"orig": "Appointment of Mrs Aruna Pidikiti as Senior Management Personnel",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Action(s) initiated or orders passed",
+"category": "Action(s) initiated or orders passed",
+"score": 0.02,
+"state": null,
+"topic": "legal",
+"from": "pack sample #114",
+"want": {
+"orig": "Action(s) initiated or orders passed",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Acquisition of Equity Shares in subsidiary companies pursuant to a Share Swap Agreement",
+"category": "Acquisition",
+"score": 0.02,
+"state": null,
+"topic": "deals",
+"from": "pack sample #115",
+"want": {
+"orig": "Acquisition of Equity Shares in subsidiary companies pursuant to a Share Swap Agreement",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Issuance of Equity Shares on a Preferential Allotment Basis pursuant to the Share Swap Agreement",
+"category": "Preferential issue",
+"score": 0.02,
+"state": null,
+"topic": "capital",
+"from": "pack sample #116",
+"want": {
+"orig": "Issuance of Equity Shares on a Preferential Allotment Basis pursuant to the Share Swap Agreement",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Credit Rating",
+"category": "Credit Rating",
+"score": 0.02,
+"state": null,
+"topic": "rating",
+"from": "pack sample #117",
+"want": {
+"orig": "Credit Rating",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Resignation of Mr Madhavan Hariharan as Non-Executive Independent Director",
+"category": "Resignation",
+"score": 0.02,
+"state": null,
+"topic": "people",
+"from": "pack sample #118",
+"want": {
+"orig": "Resignation of Mr Madhavan Hariharan as Non-Executive Independent Director",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Financial results for the period ended September 30, 2026",
+"category": "Outcome of Board Meeting",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #119",
+"want": {
+"orig": "Financial results for the period ended September 30, 2026",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Acquisition of 10000 equity shares of the Company by Director",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "deals",
+"from": "pack sample #120",
+"want": {
+"orig": "Acquisition of 10000 equity shares of the Company by Director",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Credit Rating",
+"category": "Credit Rating",
+"score": 0.6,
+"state": null,
+"topic": "rating",
+"from": "pack sample #121",
+"want": {
+"orig": "Credit Rating",
+"tone": "pos",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Intimation of Board Meeting",
+"category": "Board Meeting",
+"score": 0.02,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #122",
+"want": {
+"orig": "Intimation of Board Meeting",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Receipt of request for reclassification",
+"category": "Others",
+"score": null,
+"state": null,
+"topic": "other",
+"from": "pack sample #123",
+"want": {
+"orig": "Receipt of request for reclassification",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "TV Interview",
+"category": "Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #124",
+"want": {
+"orig": "TV Interview",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Notice of Postal Ballot dated 12 November 2026",
+"category": "Updates",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #125",
+"want": {
+"orig": "Notice of Postal Ballot dated 12 November 2026",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Investment in the Wholly Owned Subsidiary",
+"category": "Acquisition",
+"score": null,
+"state": null,
+"topic": "deals",
+"from": "pack sample #126",
+"want": {
+"orig": "Investment in the Wholly Owned Subsidiary",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)",
+"category": "Insider Trading / SAST",
+"score": null,
+"state": null,
+"topic": "compliance",
+"from": "pack sample #127",
+"want": {
+"orig": "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Board Meeting outcome dated 07/12/2026",
+"category": "Board Meeting",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #128",
+"want": {
+"orig": "Board Meeting outcome dated 07/12/2026",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Board approved alteration in the Memorandum of Association",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #129",
+"want": {
+"orig": "Board approved alteration in the Memorandum of Association",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Intimation of 2nd EGM to be held on 30/12/2026 through VC",
+"category": "AGM/EGM",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #130",
+"want": {
+"orig": "Intimation of 2nd EGM to be held on 30/12/2026 through VC",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Book closure for Extra-Ordinary General Meeting from 24/12",
+"category": "Corp. Action",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "pack sample #131",
+"want": {
+"orig": "Book closure for Extra-Ordinary General Meeting from 24/12",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Allotment of Partly paid-up Equity Shares on Rights Basis",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "capital",
+"from": "pack sample #132",
+"want": {
+"orig": "Allotment of Partly paid-up Equity Shares on Rights Basis",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": null,
+"state": null,
+"topic": "results",
+"from": "pack sample #133",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Monthly Business update for the month ended November, 2026",
+"category": "Company Update",
+"score": null,
+"state": null,
+"topic": "business",
+"from": "pack sample #134",
+"want": {
+"orig": "Monthly Business update for the month ended November, 2026",
+"tone": "",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Reply to Clarification - Financial results",
+"category": "Reply to Clarification- Financial results",
+"score": null,
+"state": null,
+"topic": "results",
+"from": "pack sample #135",
+"want": {
+"orig": "Reply to Clarification - Financial results",
+"tone": "",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "A press release dated December 07, 2026, titled \"BikeWo Green Tech Proposes…",
+"category": "Press Release",
+"score": 0.6,
+"state": null,
+"topic": "capital",
+"from": "pack sample #136",
+"want": {
+"orig": "A press release dated December 07, 2026, titled \"BikeWo Green Tech Proposes…",
+"tone": "pos",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Payment of interest to holders of Secured Non-Convertible Debentures",
+"category": "Updates",
+"score": 0.02,
+"state": null,
+"topic": "capital",
+"from": "pack sample #137",
+"want": {
+"orig": "Payment of interest to holders of Secured Non-Convertible Debentures",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "A press release dated December 07, 2026",
+"category": "Press Release",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #138",
+"want": {
+"orig": "A press release dated December 07, 2026",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "A press release dated December 07, 2026, titled \"AvenuesAI Secures Rs. 90 Crore…",
+"category": "Press Release",
+"score": 0.02,
+"state": null,
+"topic": "business",
+"from": "pack sample #139",
+"want": {
+"orig": "A press release dated December 07, 2026, titled \"AvenuesAI Secures Rs. 90 Crore…",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Awarding of order(s)/contract(s)",
+"category": "Awarding of order(s)/contract(s)",
+"score": 0.02,
+"state": null,
+"topic": "orders",
+"from": "pack sample #140",
+"want": {
+"orig": "Awarding of order(s)/contract(s)",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Clarification - Financial Results",
+"category": "Clarification - Financial Results",
+"score": 0.02,
+"state": null,
+"topic": "results",
+"from": "pack sample #141",
+"want": {
+"orig": "Clarification - Financial Results",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Incorporation of a Wholly owned Subsidiary Company",
+"category": "General Updates",
+"score": 0.02,
+"state": null,
+"topic": "deals",
+"from": "pack sample #142",
+"want": {
+"orig": "Incorporation of a Wholly owned Subsidiary Company",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Business Developments update",
+"category": "Updates",
+"score": 0.6,
+"state": null,
+"topic": "other",
+"from": "pack sample #143",
+"want": {
+"orig": "Business Developments update",
+"tone": "pos",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Special window for transfer and demat of physical shares",
+"category": "Updates",
+"score": 0.02,
+"state": null,
+"topic": "other",
+"from": "pack sample #144",
+"want": {
+"orig": "Special window for transfer and demat of physical shares",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "General Updates: Tata Steel Limited has informed the Exchange regarding Press Release",
+"category": "General Updates",
+"score": 0.3,
+"state": null,
+"topic": "business",
+"from": "edge case",
+"want": {
+"orig": "Press Release",
+"tone": "pos",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Outcome of Board Meeting: ABC LIMITED has informed the Exchange that the board approved a Bonus issue",
+"category": "Outcome of Board Meeting",
+"score": null,
+"state": null,
+"topic": "meetings",
+"from": "edge case",
+"want": {
+"orig": "The board approved a Bonus issue",
+"tone": "",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Credit Rating: “CARE reaffirmed the rating”",
+"category": "Credit Rating",
+"score": -0.3,
+"state": null,
+"topic": "rating",
+"from": "edge case",
+"want": {
+"orig": "CARE reaffirmed the rating",
+"tone": "neg",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Clarification - Financial Results: The Exchange has sought clarification",
+"category": "Clarification - Financial Results",
+"score": -0.7,
+"state": null,
+"topic": "results",
+"from": "edge case",
+"want": {
+"orig": "The Exchange has sought clarification",
+"tone": "neg",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "ESOP/ESOS/ESPS: Allotment of shares under ESOP",
+"category": "ESOP/ESOS/ESPS",
+"score": null,
+"state": "routine",
+"topic": "capital",
+"from": "edge case",
+"want": {
+"orig": "Allotment of shares under ESOP",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Updates: Please find the attached file.",
+"category": "Updates",
+"score": 0.0,
+"state": null,
+"topic": "other",
+"from": "edge case",
+"want": {
+"orig": "Please find the attached file.",
+"tone": "neu",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "Resignation: Resignation of Mr X as Chief Financial Officer",
+"category": "Resignation",
+"score": 0.25,
+"state": null,
+"topic": "people",
+"from": "edge case",
+"want": {
+"orig": "Resignation of Mr X as Chief Financial Officer",
+"tone": "neu",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Resignation: Resignation of Mr Y as Company Secretary",
+"category": "Resignation",
+"score": -0.25,
+"state": null,
+"topic": "people",
+"from": "edge case",
+"want": {
+"orig": "Resignation of Mr Y as Company Secretary",
+"tone": "neu",
+"lv": "std",
+"imp": "lo"
+}
+},
+{
+"title": "Resignation: Resignation of Mr Z as Company Secretary",
+"category": "Resignation",
+"score": -0.26,
+"state": null,
+"topic": "people",
+"from": "edge case",
+"want": {
+"orig": "Resignation of Mr Z as Company Secretary",
+"tone": "neg",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Press Release: XYZ Ltd has informed the Exchange about “XYZ wins a large order from a state utility for transmission towers worth crores of rupees across three states in the next eighteen months and more”",
+"category": "Press Release",
+"score": 0.1,
+"state": "scored",
+"topic": "orders",
+"from": "edge case",
+"want": {
+"orig": "XYZ wins a large order from a state utility for transmission towers worth crores of rupees across three states in the next eighteen months and more…",
+"tone": "neu",
+"lv": "std",
+"imp": "md"
+}
+},
+{
+"title": "Disruption of Operations",
+"category": "Disruption of Operations",
+"score": -0.9,
+"state": null,
+"topic": "other",
+"from": "edge case",
+"want": {
+"orig": "Disruption of Operations",
+"tone": "neg",
+"lv": "key",
+"imp": "hi"
+}
+},
+{
+"title": "Record Date",
+"category": "Record Date",
+"score": null,
+"state": "empty",
+"topic": "capital",
+"from": "edge case",
+"want": {
+"orig": "Record Date",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+},
+{
+"title": "",
+"category": "Updates",
+"score": null,
+"state": null,
+"topic": "other",
+"from": "edge case",
+"want": {
+"orig": "Updates",
+"tone": "",
+"lv": "rtn",
+"imp": "lo"
+}
+}
+]
+}
