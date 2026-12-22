@@ -354,6 +354,13 @@ INDEX_LISTS = {  # code -> (label, niftyindices file)
 from ..sizes import SIZES as CAPS   # task #262: Large, Mid, Small, Micro (finlit/sizes.py)
 
 
+def visitor_count() -> Tuple[int, int]:
+    """(filters, groups) as a signed-out visitor counts them on the screener page (ScreenerPro.tsx counts the /catalog answer the same way): FinLit
+    Prism and the retired score are not offered to them, and a filter shown only through another one's tabs is not counted. Task #913."""
+    shown = [m for m in CATALOG if offered("basic", m.group) and m.key not in HIDDEN]
+    return len(shown), len({m.group for m in shown})
+
+
 def tier_of(key: str) -> str:
     return BY_KEY[key].tier
 

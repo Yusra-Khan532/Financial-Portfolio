@@ -99,7 +99,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | `sameAs`: LinkedIn and Instagram today; X, YouTube, Crunchbase, Facebook, Chrome Web Store as each is confirmed | P5 gives the links, then a small code change. 13 Dec: X, YouTube and Crunchbase confirmed, task #690 |
 | Same name, descriptor and new logo on every profile | **P5** (sharpened 13 Dec: AI answers warn about similarly named companies). 13 Dec: LinkedIn, Instagram, X, the new YouTube channel and Crunchbase done; no Facebook Page (founder's choice) |
 | The site says who FinLit is, apart from similar names (Organization data, `llms.txt`, About) | Code, workspace task #686 (from P9, 13 Dec 2026) |
-| The extension's icon and store pictures still show the retired 28 Nov logo (measured 12 Dec) | **S9 (new)**, then **P7** |
+| The extension's icon and store pictures still show the retired 28 Nov logo (measured 12 Dec) | **S9** (task #677, 18 Dec: version 1.6.0 on the 6 Dec pack's logo, new store pictures, PR open), then **P7** (`P7-CHROME-STORE.md`) |
 | Share image, article logos and social banners on the new logo | Done in S1 (task #661, 13 Dec): `/brand/finlit-share-1200x630.png`, publisher logo `finlit-lockup-light@1x.png`, banners in `/brand/social/` |
 | Knowledge panel: claim it once one appears for "FinLit Ventures" | P5 checks (13 Dec: none yet); P12 re-checks; Founder claims |
 | Wikidata entry | Later: only after independent press coverage exists (never self-written Wikipedia) |

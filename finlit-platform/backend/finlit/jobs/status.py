@@ -245,6 +245,15 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     out["pause"] = {"paused": bool(pause), "until": _iso(pause.until) if pause else None, "untilIST": fmt_ist(pause.until) if pause else None,
                     "resumesAutomatically": True, "setBy": "admin" if pause else None, "legacy": bool(pause and pause.legacy),
                     "note": "Only the heavy bulk loads pause. Results, calendars, quotes, alerts and on-demand builds ignore the switch."}
+    # task #916: the company report queue, so a queue filling up is seen before visitors meet "Many reports are being prepared right now"
+    try:
+        rq = await store.queue_counts() if hasattr(store, "queue_counts") else None
+    except Exception:
+        rq = None
+    out["reportQueue"] = ({**rq, "cap": int((env if env is not None else os.environ).get("QUEUE_MAX_PENDING", "500")),   # config.Settings.queue_max_pending
+                           "note": "companies visitors wait for (their first build; the 'busy' answer starts at the cap) and background refreshes of stored "
+                                   "reports (served after every visitor, at most refreshMax); oldestVisitorSeconds is the longest current wait"}
+                          if rq is not None else {"note": "the report queue could not be read"})
     fresh: Optional[Dict[str, Any]] = None
     canary: Optional[Dict[str, Any]] = None
     try:
