@@ -1300,7 +1300,9 @@ a written answer) and `counted: false`.
 
 **When there is no card** (the written answer runs exactly as before): any word of the question the shape does not account for ("why", "should",
 "outlook", a period or filing, another country, a second topic), a follow-up (history), "Go deeper" (depth deep), the Answer check's test
-questions, a measure the member named that FinLit has no figure for, a doc question about now ("today", "current"), a section the member's plan
+questions, a measure the member named that FinLit has no figure for, a doc question about now ("today", "current"), a doc question that does not
+name the doc's subject itself or points at a page ("this industry", "here", "they": no page reaches a card, so "Which sector grew fastest?" is not
+healthcare's FAQ; the subject rule, `cards.points_at_page` and `cards.names_subject`, shared with the FAQ matcher, 22 Dec 2026), a section the member's plan
 does not open (a Free member never gets a card built from paid text), two docs answering the same question alike, or a card that would read like
 advice (`service.reads_like_advice`). The lookup has 6 s; a card not ready in time is left to the written answer. `ASK_CARDS=off` in
 `/opt/finlit/.env.aws` switches cards off. With no model key at all (`docs/finlit-ai/NO-API.md`: "an answer: card (B3) -> ... never an error"), a first
