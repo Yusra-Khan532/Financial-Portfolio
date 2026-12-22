@@ -28,7 +28,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from . import botlane, scorelive   # botlane (#899): a crawler's builds go to the low queue
-from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism
+from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
@@ -460,12 +460,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from .looplag import LoopWatch
             loop_watch = LoopWatch(redis=app.state.store.redis).start()   # holds of 0.5 s or more are kept for /api/admin/monitoring ("eventLoop")
         app.state.loop_watch = loop_watch
-        host_watch = None
+        host_watch = host_alerts = None
         if store is None:   # task #542 rework (18 Dec 2026): the server's memory, swap, CPU and disk waits once a minute, for /api/admin/monitoring ("host")
             from . import hostwatch
             if hostwatch.enabled():
                 hostwatch.webmem.watch_root("app.state", app.state)   # what the website holds outside its modules (finlit/webmem.py)
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
+                from . import hostalerts   # task #674: one mail to the team when memory or disk runs short, one when it is over
+                host_alerts = asyncio.create_task(hostalerts.run(app))
         db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
         from . import ai_modes   # task #794 (F2): the AI modes read once a minute; local mode never reaches an outside AI host
         ai_modes.install()
@@ -490,6 +492,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             ai_modes_keep.cancel()
         if host_watch:
             host_watch.cancel()
+        if host_alerts:
+            host_alerts.cancel()
         if loop_watch:
             loop_watch.stop()
         lists.cancel()
@@ -530,6 +534,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                        expose_headers=["ETag", "Server-Timing", "Retry-After"], allow_credentials=True, max_age=600)
     app.add_middleware(HealthSafeTrustedHost, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(SecurityHeadersMiddleware)
+    from .edgecache import SharedCacheGuard
+    app.add_middleware(SharedCacheGuard)   # task #673: an answer that sets a cookie, or HTML for a signed-in request, never leaves as `public`
     from .crawlers import CrawlerCount
     app.add_middleware(errortrack.ServerErrors)   # task #672: every answer of 500 or more counted by route and fingerprint ("errors today", errortrack.py)
     app.add_middleware(CrawlerCount)   # task #678: AI and search crawler visits per bot per day (crawlers.py); outside the host check and limits, so refused requests count too
@@ -1165,6 +1171,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return Response(content=content, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie", "Server-Timing": timing})
 
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
+        if name in ("ownership", "financials"):   # task #923: shareholding (Reg 31) and results (Reg 33) due and missing after the feed ended
+            hit = provider_end.mark_hit(name, hit, provider_end.today_ist())
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
         if name in RETIRED_SECTIONS:

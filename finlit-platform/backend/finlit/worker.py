@@ -52,6 +52,75 @@ CORE_PARTS = ("profile", "quote", "pl_annual", "bs_annual", "daily_quotes", "rat
 
 
 
+async def _hold_quote(store: Store, symbol: str, bundle: dict) -> None:
+    """Task #923, B2: the quote the stored report holds, for the build to compare with the bundle's (market.newest_quote): a rebuild from the
+    stored copy or the platform never puts an older price back. One cached read; nothing stored, or a read that fails, changes nothing."""
+    statement = bundle.get("requestedStatement") or bundle.get("statement") or "consolidated"
+    try:
+        hit = await store.get_section(symbol, statement, "summary")
+        held = (jsonx.loads(hit[0]) or {}).get("quote") if hit else None
+    except Exception:
+        held = None
+    if isinstance(held, dict) and held.get("price"):
+        bundle["heldQuote"] = held
+
+
+KEPT_NOTE_S = 3 * 86400     # task #923: how long the "kept the stored report" note stays in Redis (ingest:kept:<symbol>:<statement>)
+
+
+def _n(sec: Any, *path: str) -> int:
+    for k in path:
+        sec = sec.get(k) if isinstance(sec, dict) else None
+    return len(sec) if isinstance(sec, (list, dict)) else 0
+
+
+def thinner_than_stored(new: dict, stored: Dict[str, Any]) -> List[str]:
+    """Task #923, B1 (22 Dec 2026): what a freshly built report lacks that the stored one has: a price, the profile, the yearly P&L, the balance
+    sheet, the quarterly P&L or the ratios. After FinEdge ends a core part may come back as a 404 or an empty answer ("404 everywhere"); the
+    report built from it must never replace a stored one that has those figures. Pure: `stored` is {section: parsed body}."""
+    out: List[str] = []
+    ns, ss = new.get("summary") or {}, stored.get("summary") or {}
+    if not (ns.get("quote") or {}).get("price") and (ss.get("quote") or {}).get("price"):
+        out.append("price")
+    keys = ("sector", "industry", "description")
+    if not any((ns.get("profile") or {}).get(k) for k in keys) and any((ss.get("profile") or {}).get(k) for k in keys):
+        out.append("profile")
+    nf, sf = new.get("financials") or {}, stored.get("financials") or {}
+    for label, path in (("yearly P&L", ("yearly", "pl", "periods")), ("balance sheet", ("yearly", "bs", "periods")),
+                        ("quarterly P&L", ("quarterly", "pl", "periods"))):
+        if not _n(nf, *path) and _n(sf, *path):
+            out.append(label)
+    if not _n(new.get("ratios"), "latest") and _n(stored.get("ratios"), "latest"):
+        out.append("ratios")
+    return out
+
+
+async def _keep_if_thinner(store: Store, symbol: str, bundle: dict, sections: dict) -> None:
+    """Raises FinEdgeError (the stored report is kept, as on any provider failure) when a core part came back as a 404 or empty and the new
+    report would lack figures the stored one has; the reason is noted in Redis (ingest:kept:...) and logged. Reads the store only then."""
+    errors = bundle.get("errors") or {}
+    if not any(errors.get(k) == "404" or not _has_rows(bundle.get(k)) for k in CORE_PARTS):
+        return
+    statement = bundle.get("requestedStatement") or bundle.get("statement") or "consolidated"
+    stored: Dict[str, Any] = {}
+    for name in ("summary", "financials", "ratios"):
+        try:
+            hit = await store.get_section(symbol, statement, name)
+            stored[name] = jsonx.loads(hit[0]) if hit else {}
+        except Exception:
+            stored[name] = {}
+    thinner = thinner_than_stored(sections, stored)
+    if not thinner:
+        return
+    why = f"kept the stored report: this load had no {', '.join(thinner)}, which the stored report has"
+    log.warning("%s %s: %s", symbol, statement, why)
+    try:
+        await store.redis.set(f"ingest:kept:{symbol}:{statement}", json.dumps({"why": why, "missing": thinner, "at": int(time.time())}), ex=KEPT_NOTE_S)
+    except Exception:   # nosec B110 - the note is a convenience; the log line and the run's error carry the same reason
+        pass
+    raise FinEdgeError("bundle", None, why)
+
+
 async def _mf_dashboard_empty(store) -> bool:
     """True while no scheme has a fund size, SIP return or checklist yet (a deploy that added those columns after the last refresh ran): the boot
     refresh then runs even though the last run is recent, so the mutual fund dashboard does not stay empty until the next nightly run."""
@@ -87,7 +156,9 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
     failed_core = sorted(k for k, why in (bundle.get("errors") or {}).items() if (k in CORE_PARTS and why != "404") or why == "keep")
     if failed_core:   # never store a half-loaded report (price 0, empty sections): keep the last good one and try again later
         raise FinEdgeError("bundle", None, "provider did not answer for " + ", ".join(failed_core))
+    await _hold_quote(store, symbol, bundle)
     sections = snapshot.build(bundle)
+    await _keep_if_thinner(store, symbol, bundle, sections)   # task #923: never overwrite a stored report with less
     checks = sections["summary"]["dataQuality"]["checks"]
     if checks["status"] == "rejected":
         # Keep serving the last good snapshot; a human reviews the logged issues.
@@ -217,7 +288,7 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
         status, errors = "rejected", {"quality": exc.issues}
     except Exception as exc:  # one bad stock must never stop a batch
         log.exception("ingest %s failed", symbol)
-        status, errors = "failed", {"error": str(exc)[:500]}
+        status, errors = "failed", {"error": failure_text(exc)}
     await _after_load(store, symbol, statement)
     await _record_failure(store, symbol, statement, status, errors)
     duration = int((time.perf_counter() - started) * 1000)
@@ -309,7 +380,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
         status, errors = "rejected", {"quality": exc.issues}
     except Exception as exc:
         log.exception("ingest %s (rest) failed", symbol)
-        status, errors = "failed", {"error": str(exc)[:500]}
+        status, errors = "failed", {"error": failure_text(exc)}
     duration = int((time.perf_counter() - started) * 1000)
     await store.log_run(symbol, statement, status, client.calls - calls_before, duration, errors)
     log.info("ingest %s %s rest %s in %d ms (%d calls)", symbol, statement, status, duration, client.calls - calls_before)
@@ -400,16 +471,10 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
 
 def fallback_not_older(new_as_of: Optional[str], held_as_of: Optional[str]) -> bool:
     """For #899: may a fallback quote (asked when Dhan has no plausible price) be written over the quote held? Only when its trade time is known
-    and not older than the held quote's (a held quote with no time gives way). A fallback with no time, or one that cannot be read, never is. Pure: tested."""
-    from datetime import datetime as _dt
-    if not new_as_of:
-        return False
-    if not held_as_of:
-        return True
-    try:
-        return _dt.fromisoformat(str(new_as_of)) >= _dt.fromisoformat(str(held_as_of))
-    except (TypeError, ValueError):
-        return False
+    and not older than the held quote's (a held quote with no time gives way). A fallback with no time, or one that cannot be read, never is. Pure: tested.
+    Task #923: the same rule every report build uses (normalize/market.not_older); a time with no offset is Indian time, a date alone its close."""
+    from .normalize.market import not_older
+    return not_older(new_as_of, held_as_of)
 
 
 PRUNE_KEEP_DEFAULT = 2500
@@ -527,9 +592,12 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             fields = await scorelive.apply_live_price(store, symbol, statement, summary)
             if fields:
                 live_scores.append(fields)
+        # handed to the follow-up BEFORE the save (22 Dec 2026): the save is where QUOTES_COMPANY_S can cut a company off, and cut off after the write
+        # reached the database the price was stored while its screener numbers were never refreshed; a follow-up for a save that did not happen only
+        # recomputes the numbers from the price held
+        touched.append((symbol, statement))
         await store.save_snapshot(symbol, statement, {"summary": summary})
         updated += 1
-        touched.append((symbol, statement))
 
     gate = asyncio.Semaphore(QUOTES_AT_ONCE)
     reached = 0
@@ -816,6 +884,12 @@ async def _cited(store: Any) -> List[str]:
     except Exception:
         log.exception("ingest-all: the deep reports' cited companies could not be read; the order without them")
         return []
+
+
+def failure_text(exc: BaseException) -> str:
+    """A failed load's reason (ingest_runs.errors.error): the exception's own words, or its class when it has none (22 Dec 2026, for #899:
+    /api/jobs/ingest counted 340 of 502 failures in 7 days as "no reason recorded": a TimeoutError raised with no message). Pure: tested."""
+    return (" ".join(str(exc).split()) or type(exc).__name__)[:500]
 
 
 INGEST_COMPANY_TIMEOUT_S = 150.0   # one company never holds ingest-all longer than this (as score-all)
@@ -2875,7 +2949,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .kpireg import service as kpireg
             from .mf import record_run
             try:
+                started = time.monotonic()
                 res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+                # task #887 (A14): then the generic operating figures of the companies no registry reader covers, in the minutes left
+                from .kpireg import ops_results as kpiops
+                left = max(0.5, args.max_minutes - (time.monotonic() - started) / 60)
+                try:
+                    res["ops"] = await kpiops.run(store, max_minutes=left, limit=args.limit)
+                except Exception as e:   # noqa: BLE001 - the registry readers' work stands; recorded
+                    res["ops"] = {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:200]}"}
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
@@ -3175,7 +3257,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     await _record_results_run(store, args.cmd, "failed", {}, rep, error=fail_reason(exc))
                     raise
                 print(counts)
-                await _record_results_run(store, args.cmd, "failed" if rep.get("errors") else "ok", counts, rep)
+                from .calendars import run_status as _cal_status
+                await _record_results_run(store, args.cmd, _cal_status(rep), counts, rep)   # #899 B6: "skipped" once FinEdge's access has ended
             elif args.cmd == "refresh-eod":
                 from datetime import date as _date, datetime as _dt, timezone as _tz
                 from . import eod_bhav

@@ -17,6 +17,7 @@ import { useDocTitle } from "../lib/title";
 import "../styles/superinvestors.css";
 import { codeText, coTitle, shortLabel } from "../lib/companyLabel";
 import { PLAN_FOR_SUPERINVESTORS } from "../lib/planGates";
+import { investorRows } from "../lib/earlyData";
 import type { Moved, TrackedPage, TrackedTab } from "../superinvestors/types";
 import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedTab";
 import { InvestorBody } from "../superinvestors/InvestorBody";
@@ -189,7 +190,8 @@ function OneInvestor({ byName }: { byName: boolean }) {
   const nav = useNavigate();
   const { has } = useUI();
   const gold = has(PLAN_FOR_SUPERINVESTORS);
-  const list = useQuery<SiList, ApiError>({ queryKey: ["superinvestors"], queryFn: () => apiGet("/api/superinvestors"), staleTime: 600_000, retry: quickRetry(1), retryDelay: quickDelay });
+  // S6 (task #666): this page's own rows of the open list, not all 2,246 names (857 KB); lib/earlyData asks for the same answer as the site starts
+  const list = useQuery<SiList, ApiError>({ queryKey: ["superinvestors", "one", key], queryFn: () => apiGet(investorRows(key)), staleTime: 600_000, retry: quickRetry(1), retryDelay: quickDelay });
   const path = byName ? `/api/superinvestors/name/${encodeURIComponent(key)}` : `/api/superinvestors/${encodeURIComponent(key)}`;
   const q = useQuery<OnePage, ApiError>({ queryKey: ["superinvestor", byName ? "name" : "one", key, gold], queryFn: () => apiGet(path), enabled: gold && !!key, retry: false, staleTime: 600_000 });
   const tracked = useQuery<TrackedTab, ApiError>({ queryKey: ["superinvestors-tracked"], queryFn: () => apiGet("/api/superinvestors/tracked"), enabled: gold && q.data != null && "kind_of_page" in q.data && q.data.kind_of_page === "tracked", staleTime: 600_000, retry: 1 });
@@ -209,11 +211,13 @@ function OneInvestor({ byName }: { byName: boolean }) {
   if (kept.view) return kept.view;
   const desc = d && d.kind_of_page === "tracked"
     ? <>Named with 1% or more in <b>{d.companies}</b> listed {d.companies === 1 ? "company" : "companies"} under {d.groupedNames === 1 ? "one name" : `${d.groupedNames} names`}, worth <b>{crore(d.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</>
-    : (d ?? brief) ? <>Named with 1% or more in <b>{(d ?? brief)!.companies}</b> listed {(d ?? brief)!.companies === 1 ? "company" : "companies"}, worth <b>{crore((d ?? brief)!.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</> : undefined;
+    : (d ?? brief) ? <>Named with 1% or more in <b>{(d ?? brief)!.companies}</b> listed {(d ?? brief)!.companies === 1 ? "company" : "companies"}, worth <b>{crore((d ?? brief)!.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</>
+      // task #918: while the filings are read, a line of about the same length, so the page does not move down when the figures come
+      : list.isPending || (gold && q.isPending) ? <>Stakes of 1% or more named in listed companies' own shareholding filings, with their value at today's prices. Information only, not investment advice.</> : undefined;
   return (
     <>
       <PageHeader wrap eyebrow={<span className="sx-eye"><Link to={BASE}>Superinvestor portfolios</Link>{gold && d?.kind_of_page === "tracked" && <FollowButton k={d.key} name={d.name} f={f} />}</span>} plan="gold" title={name} links={[BASE, "/research"]} description={desc} />
-      <div className="wrap si">
+      <div className={"wrap si" + (list.isPending ? " ll-route" : "")}>{/* S6: until its rows are in, the page holds a screen's height, so what is under it does not jump */}
         {notFound ? <p className="si-empty">{q.error?.body?.detail as string || "No investor by that name in the stored filings."} <Link to={BASE}>See every investor →</Link></p>
           : moved ? <p className="si-wait sx-moved" role="status">{moved.name}'s names are grouped on one page. Opening it…</p>
           : <Gate tier={PLAN_FOR_SUPERINVESTORS} title="Superinvestor portfolios" points={GATE}>

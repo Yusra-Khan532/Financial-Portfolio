@@ -370,23 +370,29 @@ class FinEdgeClient:
             return await self._get_finedge(path, params, timeout, retries, low, max_wait)
         from . import dataplatform as dp
         mode, refused = dp.route(path, self.settings)
-        if mode == "finedge" and not refused:
+        if refused:
+            dp.maybe_recover(self)       # task #923: a "dark" flag is checked again in the background, never on this call's path
+        if mode in ("finedge", "shadow") and not refused:
+            tee = None
+            if mode == "shadow":
+                if self._shadow is None:
+                    self._shadow = dp.ShadowLane(self.settings)
+                lane = self._shadow
+                tee = lambda body: lane.offer(path, params, body)   # noqa: E731
             try:
-                return await self._get_finedge(path, params, timeout, retries, low, max_wait)
+                body = await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=tee)
             except FinEdgeError as exc:
                 if exc.status in dp.PLAN_ENDED and dp.dataset_of(path) and await dp.confirm_refused(self, path, exc.status):
                     return await self._fallback(path, params, exc)
-                raise
-        if mode == "shadow" and not refused:
-            if self._shadow is None:
-                self._shadow = dp.ShadowLane(self.settings)
-            lane = self._shadow
-            try:
-                return await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=lambda body: lane.offer(path, params, body))
-            except FinEdgeError as exc:
-                if exc.status in dp.PLAN_ENDED and await dp.confirm_refused(self, path, exc.status):
+                # task #923, B1: FinEdge gone dark without a refusal code (timeouts, refused connections, 5xx, 404 on the core datasets)
+                if dp.note_outcome(path, dp.outcome_of(exc.status)) and await dp.confirm_dark(self, path):
                     return await self._fallback(path, params, exc)
                 raise
+            # an empty answer on a core dataset counts too ("404 everywhere" may come as empty 200s); the empty answer itself is still returned
+            # unless the flag was just confirmed, in which case the platform and the stored copy answer instead
+            if dp.note_outcome(path, dp.outcome_of(200, body, answered=True)) and await dp.confirm_dark(self, path):
+                return await self._fallback(path, params, None)
+            return body
         if mode == "frozen":
             got = await dp.frozen(path, params)
             if got is not None:
@@ -402,7 +408,7 @@ class FinEdgeClient:
         The platform could not answer (422: not exactly; any 5xx; a timeout): logged, and FinLit keeps its last good data (the stored copy, else
         the caller keeps the figures it already shows); never a visitor-facing error."""
         from . import dataplatform as dp
-        status = None
+        status, empty = None, None
         if dp.platform_configured(self.settings):
             if self._platform is None:
                 self._platform = dp.platform_client(self.settings)
@@ -419,12 +425,16 @@ class FinEdgeClient:
                 finally:
                     self._platform_sem.release()
             if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
-                return payload
+                if not dp.empty_for(path, payload):
+                    return payload
+                empty = payload      # task #923, B4: no figures where that means "missing": the stored copy first, this empty answer only if it has none
             if dp.cannot_answer(status) or status in (401, 403, 429):
                 dp.note_cannot_answer(path, "no free slot" if waited_out else "no answer" if status is None else f"HTTP {status}")
         got = await dp.frozen(path, params) if stored else None
         if got is not None:
             return got[0]
+        if empty is not None:
+            return empty
         if status == 404:
             raise FinEdgeError(path, 404, "not found on the FinLit Data platform or in the stored copy")
         if original is None and (dp.cannot_answer(status) or status in (401, 403, 429)):

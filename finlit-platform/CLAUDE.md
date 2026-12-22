@@ -10,7 +10,7 @@
 
 **Start here:** read `docs/MAINTAINER-MAP.md` first in every session. It is the one-page map of the code, the jobs, the hosting (AWS EC2 + Caddy behind Cloudflare's proxy, seen live 24 Nov 2026; Cloudflare also gives DNS, email routing and the AMFI/exchange Worker relay), the release flow, the team workspace and the open questions, plus how every change is applied. Keep it current when any of those change.
 
-**The logo in the landing page's recordings (task #849):** The landing page's clips, preview pictures and tour videos carry the logo of task #900 since 22 Dec 2026: their header logo was replaced inside the recordings of 10 Dec by `scripts/patch-landing-logo.py` (the figures in them are still those of 10 Dec), the extension's were retaken by `scripts/record-extension-pictures.mjs`, and their addresses carry `landing/mediaVersion.ts`; the Discover and FinLit AI clips keep the 6 Dec lockup (something covers the logo in them).
+**The logo in the landing page's recordings (task #849):** The landing page's clips, preview pictures and tour videos carry the logo of task #900 since 22 Dec 2026: their header logo was replaced inside the recordings of 10 Dec by `scripts/patch-landing-logo.py` (the figures in them are still those of 10 Dec), the extension's were retaken by `scripts/record-extension-pictures.mjs`, and their addresses carry `landing/mediaVersion.ts`; the Discover and FinLit AI recordings, where something lies over the logo for a while, were patched the same way (`under`), and Reverse valuation was recorded again from a local copy of the site by `scripts/record-local-clip.mjs` (RELIANCE as saved on 29 Sep 2026). Market events & index still shows the page design of Nov 2026: a retake needs a member's session with the exchange feeds. Whenever one of these files changes, change `mediaVersion.ts` too.
 
 ## Current work order (Pranjal Jain, 17 Nov 2026): ONE task at a time, never combined
 
@@ -40,7 +40,7 @@ Report each issue in one message: cause, what changed, test results, what is sti
 
 ## Project facts
 
-- Live site: https://finlitventures.com, https://www.finlitventures.com and https://app.finlitventures.com (AWS EC2 Sydney, 54.253.190.17; Docker Compose + Caddy in `deploy/aws/`).
+- Live site: https://finlitventures.com; https://www.finlitventures.com and the pages of https://app.finlitventures.com redirect to it (the app host keeps `/api`, `/mcp` and `/.well-known` answering, task #706) (AWS EC2 Sydney, 54.253.190.17; Docker Compose + Caddy in `deploy/aws/`).
 - Source of truth: company repo `Yusra-Khan532/Financial-Portfolio`, folder `finlit-platform/` (this folder). Its `main` is deployed automatically by the server about every 5 minutes. Work arrives as a pull request on this repository, squash-merged once every check passes (`docs/TASK-PROMPT.md`). The older route, a sync pull request from the founder's repo `pranshukesavmishra/finlit-platform` made by that repo's `.github/workflows/sync-to-company.yml` (the workflow is in the founder's repo, not in this one; last used 5 Nov 2026), is merged with "Create a merge commit". The company repo's legacy root folders were removed; everything lives in `finlit-platform/`.
 - Background jobs: `docs/JOBS.md` (job supervisor; jobs NEVER stop, see the rule below). Status: `/api/jobs/status`.
 - Open items: the team's task list at https://workspace.finlitventures.com (tasks, their attachments and the team's rework notes) and `docs/KNOWN-ISSUES.md` (every fault the founder reported, with its regression test). `docs/HANDOVER-PROMPT.md` is not in this repository.

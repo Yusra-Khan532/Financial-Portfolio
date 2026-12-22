@@ -10,6 +10,7 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | The registry | `backend/finlit/kpireg/registry.py` | per industry: NSE levels; per KPI: name, definition, unit, filed in, how read, reason when not filed, whether the regulator's format requires it |
 | Rule readers (no model) | `backend/finlit/kpireg/bank_results.py` | banks: the analytical ratios of the SEBI results format (CRAR, CET1, % gross NPA, % net NPA, RoA), 3 quarters per filing |
 | Rule readers of presentations (no model; A14) | `backend/finlit/kpireg/deck_results.py` | IT, pharma and cement: the KPIs these industries print in the investor presentation, the results press release (filed as the results) or the call; a row under a head of periods (one figure per head) or a single unambiguous figure for the document's quarter; units converted with `ask/kpis.unit_factor`, a plausible range per KPI, consolidated preferred, every drop counted |
+| Generic operating figures (no model; A14) | `backend/finlit/kpireg/ops_results.py` | every company NO registry reader covers (by symbol, from `service.READERS` at run time): installed capacity, production, sales volume, capacity utilisation from its kept annual reports, presentations and results releases; quarter and year heads; one unit family per value (mt, mtpa, MW, MU, units, msf, kl, %), never converted across families; reader `ops-generic-1`, KPI ids `ops_*`, its own read log `ops_reads` (migration 331); route `/api/kpi-registry/ops/industry/{slug}`; the fact builder's `kpis` block for an industry the registry does not cover |
 | The model reader (task #763) | `backend/finlit/ask/kpis.py` | presentations and calls (CASA, NIM, PCR, credit cost, RoE...), table `company_kpis`; local rules for it: task #805 (PR #1798) |
 | Table, reasons, job, routes | `backend/finlit/kpireg/service.py` | job `kpi-registry`; `GET /api/kpi-registry`, `/industry/{name or slug}`, `/company/{symbol}` (public, the same for everyone) |
 | Storage | migration 324: `kpi_rule_values`, `kpi_rule_reads` | apart from `company_kpis`, so the model job never removes rule values |
@@ -51,8 +52,25 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
 
-Next, one pull request each with its coverage measured: Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
-Airlines, Hotels, Retail.
+| Power | Power and its five basic industries | capacity_mw, plf, generation_mu, renewable_share | task #805 local rules first, the capped model as fallback (presentations) |
+| Telecom - Services | the industry; cellular and fixed line, infrastructure | subscribers, arpu, churn, towers | same |
+| Ferrous Metals | the industry; Iron & Steel | steel_sales, steel_production, steel_ebitda_t, steel_capacity | same |
+| Non - Ferrous Metals | the industry; Aluminium, Copper, Zinc | metal_production, metal_sales, nf_ebitda_t | same |
+| Fast Moving Consumer Goods | the NSE sector and its industries | volume_growth, gross_margin, ad_spend_pct | same |
+| Chemicals & Petrochemicals | the industry; Specialty, Commodity | capacity_utilisation, export_share | same |
+| Realty | the industry; Residential, Commercial Projects | presales, collections, area_sold | same |
+| Capital Goods | the NSE sector and its industries | order_book, order_inflow, book_to_bill | same |
+| Airline | the basic industry (Transport Services) | passengers, load_factor, fleet | same |
+| Hotels & Resorts | the basic industry (Leisure Services) | occupancy, arr, revpar, rooms | same |
+| Retailing | the industry; Speciality, Diversified | stores, retail_area, ssg | same |
+
+Every industry of UPGRADE-PLAN.md L1a is in the registry (`registry.PLANNED` is empty). Coverage is measured per industry from the live table
+(`/api/kpi-registry/industry/<slug>` -> `coverage`) once the readers have run.
+
+Not comparable across companies (each prints it on its own basis; read against the company's own past, never ranked or charted side by side):
+banks nim, pcr, credit_cost; IT cc_growth, deal_wins, attrition, utilisation, geo_north_america, geo_europe; pharma us_revenue, india_revenue,
+rnd_pct, anda_filed; cement volume, ebitda_per_tonne, realisation (task #887, A14, 22 Dec 2026). The deep report's KPI trend chart draws the
+first comparable one: IT headcount, pharma R&D spend, cement installed capacity.
 
 
 ## Reader v3 (22 Dec 2026, from the live samples of the first v2 run)
