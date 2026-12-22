@@ -152,6 +152,7 @@ class Plan:
     draining: bool = False                 # the move drains: a resumable job with no time promise yields (deploy_gate.yields_to_move)
     alone: Optional[str] = None            # a job too big to share the container: nothing else starts this tick (ALONE_SETTLE_S)
     between: List[str] = field(default_factory=list)   # light jobs let in while `alone` waits for memory (Supervisor._between_ok)
+    alone_info: Optional[Dict[str, Any]] = None        # the run-alone turn's numbers for the status page (22 Dec 2026, for #899)
     starved: List[str] = field(default_factory=list)   # due jobs past their own rhythm plus STARVE_GRACE_H, longest wait first (a fair turn)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
@@ -206,6 +207,7 @@ class Supervisor:
         # recent good run time (resources.runtime_s, read with the weights), and the light jobs started in such a wait (_between_ok)
         self.runtimes: Dict[str, Optional[float]] = {}
         self._between: set = set()
+        self._alone_info: Optional[Dict[str, Any]] = None   # the last decision's run-alone turn (Plan.alone_info), published in the heartbeat
         self._last_busy: float = clock.now().timestamp()   # task #881: a start counts as busy, so the steady wait begins after it
         self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
         self._draining = False                      # the last deploy flag read was a draining (or deploying) one
@@ -391,6 +393,13 @@ class Supervisor:
             busy = [r.job.name for r in self.running.values()] + [j.name for j in plan.start]
             head = f"waiting for memory: {int(avail)} MB free, needs about {need} MB, more than this container has free with no job running ({most} MB): it runs alone"
             between = [n for n in busy if n in self._between or n in plan.between]
+            # 22 Dec 2026 (for #899, the coordinator): the turn's numbers on /api/jobs/status (supervisor heartbeat "aloneTurn"): what it needs, the
+            # most this container has had free with nothing running, what is free now, and what it still waits for
+            end = self._busy_end(plan, now)
+            plan.alone_info = {"job": job.name, "needMb": int(need), "bestFreeMb": most, "freeMb": max(0, int(avail)),
+                               "waitsFor": [n for n in busy if n not in between], "letIn": between,
+                               "runningEndAt": datetime.fromtimestamp(end, now.tzinfo).isoformat(timespec="seconds") if end else None,
+                               "since": now.isoformat(timespec="seconds")}
             if busy and len(between) < len(busy):
                 self._alone_since.pop(job.name, None)
                 return f"{head}; {', '.join(busy)} first finish, nothing new starts beside it"
@@ -670,6 +679,10 @@ class Supervisor:
                 reserved["mb"] += self.weight_mb(job)
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         self._between = {n for n in self._between if n in self.running} | set(plan.between)
+        prev = self._alone_info
+        self._alone_info = plan.alone_info
+        if prev and self._alone_info and prev.get("job") == self._alone_info.get("job"):
+            self._alone_info["since"] = prev.get("since")          # the turn's start, not this tick's
         return plan
 
     async def _load_idle(self, now: datetime) -> None:
@@ -715,16 +728,42 @@ class Supervisor:
             return " (only light jobs go in the gap)"
         since = self._alone_since.get(plan.alone or "")
         if since is None:
-            return " (its wait has not begun)"
-        left = ALONE_SETTLE_S - (now.timestamp() - since)
+            # 22 Dec 2026 (for #899, the coordinator from the live table at 07:30 UTC: market-mood, 520 MB, waited for technicals to finish, and
+            # kpi-registry, due by 08:45 UTC, waited behind it with "its wait has not begun"): while the run-alone job waits for the running jobs to
+            # finish, its wait cannot begin before the last of them is expected to end (each one's start plus its measured run time). A light job
+            # that is done before then, and fits now, goes in that gap too: it never delays the run-alone job. Unknown run times: no gap, as before.
+            end = self._busy_end(plan, now)
+            if end is None:
+                return " (its wait has not begun)"
+            left = end - now.timestamp()
+            ends = f"the running jobs are expected to end in {max(0, int(left))} s"
+        else:
+            left = ALONE_SETTLE_S - (now.timestamp() - since)
+            ends = f"the wait ends in {max(0, int(left))} s"
         rt = self.runtimes.get(job.name)
         if rt is None:
             return " (this job's run time is not measured yet)"
         if rt >= left:
-            return f" (this job takes about {int(rt)} s, the wait ends in {max(0, int(left))} s)"
+            return f" (this job takes about {int(rt)} s, {ends})"
         if self.weight_mb(job) > free_mb - reserved["mb"]:
             return f" (this job needs about {self.weight_mb(job)} MB, {max(0, int(free_mb - reserved['mb']))} MB free)"
         return ""
+
+    def _busy_end(self, plan: Plan, now: datetime) -> Optional[float]:
+        """When the jobs running now (and those starting this tick) are expected to have ended: the latest of each one's start plus its measured run
+        time (resources.runtime_s); None when nothing runs or any of them has no measured run time. Never earlier than now."""
+        ends: List[float] = []
+        for r in self.running.values():
+            rt = self.runtimes.get(r.job.name)
+            if rt is None:
+                return None
+            ends.append(r.started.timestamp() + rt)
+        for j in plan.start:
+            rt = self.runtimes.get(j.name)
+            if rt is None:
+                return None
+            ends.append(now.timestamp() + rt)
+        return max(ends) if ends else None
 
     def alone_names(self) -> List[str]:
         """The jobs that run alone now (for the deploy gate, #881): a running job heavier than the most this container has had free with no job running,
@@ -1145,7 +1184,8 @@ class Supervisor:
                                                "dbOk": self.db_ok, "lastError": self.last_error, "version": _version(),
                                                "runningSince": {n: r.started.timestamp() for n, r in self.running.items()},
                                                "capacityMb": _capacity_mb(),   # this container's memory limit: the status page judges "can never start here" by it
-                                               "alone": self.alone_names()})   # for #881: the deploy gate waits for these as for a long job
+                                               "alone": self.alone_names(),   # for #881: the deploy gate waits for these as for a long job
+                                               "aloneTurn": self._alone_info})   # for #899: the run-alone turn's numbers, for the status page
         except Exception:   # nosec B110 - the heartbeat is best effort; the loop goes on
             pass
         if self.every_cycle is not None and (self._cycle_task is None or self._cycle_task.done()):
