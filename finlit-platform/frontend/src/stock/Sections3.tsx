@@ -28,6 +28,7 @@ import { useLeadership } from "../lib/leadership";
 import { ChartZoom } from "../components/ChartZoom";
 import { PeerBoxes } from "./pack/PeerBoxes";
 import { PeriodCut } from "./PeriodCut";   // task #660 (13-ph3)
+import { yearEnds } from "../lib/yearEnd";   // #899: "year to Sep 2026" beside a non-March year
 
 const v = (n: string) => `var(${n})`;
 
@@ -114,7 +115,8 @@ export function HistoryTable({ r, profile }: { r: Ratios; profile?: unknown }) {
         it and Show all sit outside the sideways-scrolling box, inside the card's padding, and stay in the enlarged view */}
     <PeriodCut periods={hist.periods.length} tail={3}><HScroll className="" label="ratio history" head={<p className="faint tkey tkey-top"><span><i className="tk-g" />Most favourable year</span><span><i className="tk-r" />Weakest</span><span><i />Not coloured where “better” depends on the business</span><span><b>n/m</b> cannot be read that year (for example a negative base)</span><span>Describes; not a recommendation.</span></p>}
       foot={(hidden > 0 || (all && group === "all" && everyRow.length > HEAD_RATIOS.length + 1)) && <p className="rh-more"><button type="button" className="mf-linkbtn" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show the main eight" : `Show all ${everyRow.length}`}</button></p>}><table className="htab">
-      <thead><tr><th className="fp-l">Ratio</th>{hist.periods.map((p, i) => <th key={p} className={i === hist.periods.length - 1 ? "latest" : ""}>{p}</th>)}<th>Change</th><th>Trend</th><th className="rr-col fp-l">What it tells you</th></tr></thead>
+      <thead><tr><th className="fp-l">Ratio</th>{hist.periods.map((p, i) => <th key={p} className={i === hist.periods.length - 1 ? "latest" : ""}>{p}</th>)}<th>Change</th><th>Trend</th><th className="rr-col fp-l">What it tells you</th></tr>
+        {yearEnds(hist.periodEnds) && <tr className="ye-row"><td className="fp-l faint">Year ends</td>{(yearEnds(hist.periodEnds) || []).map((t, i) => <td key={i} className={"faint" + (i === hist.periods.length - 1 ? " latest" : "")} style={{ fontSize: "var(--fs-12)" }}>{t}</td>)}<td /><td /><td /></tr>}</thead>
       <tbody>{rows.map(([k, vals]) => {
         const rd = readings[k];
         const nn = vals.filter((x, i): x is number => x != null && !rd?.nm?.[i]), lo = Math.min(...nn), hi = Math.max(...nn), better = r.glossary[k].better || r.latest[k]?.better;

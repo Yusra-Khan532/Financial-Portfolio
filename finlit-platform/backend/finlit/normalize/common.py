@@ -8,6 +8,8 @@ crore values and plain floats.
 
 from __future__ import annotations
 
+from contextvars import ContextVar
+
 import re
 from datetime import date, datetime, timezone
 from typing import Any, Iterable, Optional
@@ -33,10 +35,15 @@ def to_number(value: Any) -> Optional[float]:
         return None
 
 
-def crore(value: Any, digits: int = 2) -> Optional[float]:
-    """Rupees -> ₹ crore."""
+# 22 Dec 2026 (for #899, the copy rule at full precision): the digits crore() rounds to when its caller gives none. normalize/statements.py
+# _copied_rows sets CRORE_DIGITS to 7 (one rupee) while it judges copies, so two periods that differ by a few lakh are never taken as equal.
+CRORE_DIGITS: ContextVar[int] = ContextVar("crore_digits", default=2)
+
+
+def crore(value: Any, digits: Optional[int] = None) -> Optional[float]:
+    """Rupees -> ₹ crore (to `digits` decimals; by default CRORE_DIGITS, 2)."""
     number = to_number(value)
-    return None if number is None else round(number / RUPEES_PER_CRORE, digits)
+    return None if number is None else round(number / RUPEES_PER_CRORE, CRORE_DIGITS.get() if digits is None else digits)
 
 
 def pct(value: Any, digits: int = 2) -> Optional[float]:
@@ -99,6 +106,19 @@ def fiscal_year_label(period_end: Any, fallback_year: Any = None) -> Optional[st
     if parsed:
         year = parsed.year + (1 if parsed.month > 3 else 0)
         return f"FY{year % 100:02d}"
+    if fallback_year:
+        return f"FY{int(fallback_year) % 100:02d}"
+    return None
+
+
+def year_end_label(period_end: Any, fallback_year: Any = None) -> Optional[str]:
+    """#899 (22 Dec 2026, the coordinator's decision): a company's year named by the calendar year it ends in, as the company names it: the year
+    to Sep 2026 -> 'FY26', to Jun 2026 -> 'FY26', to Dec 2024 -> 'FY24'; to Mar 2026 -> 'FY26' as before. The statement tables and the ratio
+    history use it (statements.year_labels); fiscal_year_label (the April-March year) stays for what is April-March by design, such as the year
+    a dividend was paid in."""
+    parsed = parse_date(period_end)
+    if parsed:
+        return f"FY{parsed.year % 100:02d}"
     if fallback_year:
         return f"FY{int(fallback_year) % 100:02d}"
     return None
