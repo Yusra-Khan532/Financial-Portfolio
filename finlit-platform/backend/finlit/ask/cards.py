@@ -967,8 +967,7 @@ def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[
 
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
-    figures (India's economy, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then its profile or revenue
-    mix (COM), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
+    figures (India's economy, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
     if not enabled() or not question or len(question) > 300:
         return None
     key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
