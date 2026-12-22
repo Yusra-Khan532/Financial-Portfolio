@@ -178,6 +178,14 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
 | 4 `have` | "what FinLit has on this": FinLit holds no figure that answers it, why that can be, nothing guessed, and the FinLit pages with the nearest figures (the companies named, the pages the question's words point to, Learn) | rung 3 found nothing to show |
 | `none` | a real dead end | the scorecard's target is 0 |
 
+**The page sends the question (OWN-AI PR0, 22 Dec 2026).** The ladder only helps if the question reaches it. With no outside key, `GET /api/ask/quota`
+said `enabled: false`, so the panel (`Assistant.tsx`) kept a paying member on the listed questions and the Prism summary said "unavailable". For a
+signed-in member `/quota` now also says `answers: true` and `mode: "local"` (no key, or the ask feature not in outside mode) or `"written"`; the panel
+and the Prism summary send on `enabled || answers`, gated by plan as before. `enabled` keeps its meaning (a model writes), and a visitor's reply is
+unchanged. An answer card that finds nothing tells a member whose plan has written answers to send it as their own question, never that written
+answers are a paid feature. Tests: `backend/tests/test_own_ai_pr0_typed_questions.py`, `frontend/src/components/AssistantPlan621.test.tsx`,
+`frontend/src/stock/PrismAiSummary.test.tsx`.
+
 - An answer from rung 3 or 4 ends with `done` carrying `engine: "finlit-data"`, `fallback` (`data` / `have`), `reason` and `counted: false`: it uses
   no question, is not cached and not kept in the question memory. A stand-in's answer is a written answer and is counted as always.
 - **Every line is describe-only**: each passes the same advice check as a written answer (`service.reads_like_advice`); figures are FinLit's own,
