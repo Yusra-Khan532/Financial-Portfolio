@@ -532,7 +532,8 @@ def web_page(base: str, p: str) -> Dict[str, Any]:
             "isPartOf": {"@type": "WebSite", "name": BRAND, "url": base + "/"}, "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"}}
 
 
-def render_static(base: str, path: str) -> Rendered:
+def render_static(base: str, path: str, listed: str = "") -> Rendered:
+    """`listed`: a hub's own list as HTML (task #921, seo_lists.of), after the page's own words and before the site's shared links."""
     p = clean(path)
     if p == "blog":
         return render_blog_home(base)
@@ -547,7 +548,7 @@ def render_static(base: str, path: str) -> Rendered:
     if own is None:
         return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras + [SITE_NOTE], NAV, p), "index", pg.title)   # the note: task #687
     lead, used = seo_pages.lead_html(own)
-    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
+    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + listed + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
 
 
 def render_private(base: str, path: str) -> Rendered:
@@ -2159,11 +2160,11 @@ def render_paths_hub(base: str) -> Rendered:
         lead += (f'<li><a href="/learn/paths/{_e(x["slug"])}">{_e(x["title"])}</a>: {_e(x["short"])} {len(steps)} steps, starting with '
                  + ", ".join(_e(n) for n, _, _, _ in steps[:3]) + ".</li>")
     lead += f'</ol><p>{_e(hub.get("line", ""))}</p><p><a href="/glossary">All glossary terms, A to Z</a></p><p>{_e(PATHS_NOTE)}</p>'
-    ld = [_crumbs(base, [("Learn", "/learn"), ("Learning paths", "/learn/paths")]),
+    ld = [_crumbs(base, [("Learn", "/learn"), ("Learning paths", "/learn/paths")]), web_page(base, "learn/paths"),     # task #913's WebPage data, as every fixed page
           {"@context": "https://schema.org", "@type": "ItemList", "name": "FinLit learning paths", "url": f"{base}/learn/paths",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["title"], "url": f"{base}/learn/paths/{x['slug']}"} for i, x in enumerate(paths)]}]
     return Rendered(200, _head(base, "learn/paths", pg.title, pg.description, True, ld),
-                    _body(pg.h1, [hub.get("intro", pg.intro)], NAV, "learn/paths", lead=lead,
+                    _body(pg.h1, [hub.get("intro", pg.intro), pg.description], NAV, "learn/paths", lead=lead,
                           lead_links=tuple(f"/learn/paths/{x['slug']}" for x in paths) + ("/glossary",)), "index", pg.title)
 
 
