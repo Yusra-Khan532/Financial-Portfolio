@@ -178,6 +178,14 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
 | 4 `have` | "what FinLit has on this": FinLit holds no figure that answers it, why that can be, nothing guessed, and the FinLit pages with the nearest figures (the companies named, the pages the question's words point to, Learn) | rung 3 found nothing to show |
 | `none` | a real dead end | the scorecard's target is 0 |
 
+**The page sends the question (OWN-AI PR0, 22 Dec 2026).** The ladder only helps if the question reaches it. With no outside key, `GET /api/ask/quota`
+said `enabled: false`, so the panel (`Assistant.tsx`) kept a paying member on the listed questions and the Prism summary said "unavailable". For a
+signed-in member `/quota` now also says `answers: true` and `mode: "local"` (no key, or the ask feature not in outside mode) or `"written"`; the panel
+and the Prism summary send on `enabled || answers`, gated by plan as before. `enabled` keeps its meaning (a model writes), and a visitor's reply is
+unchanged. An answer card that finds nothing tells a member whose plan has written answers to send it as their own question, never that written
+answers are a paid feature. Tests: `backend/tests/test_own_ai_pr0_typed_questions.py`, `frontend/src/components/AssistantPlan621.test.tsx`,
+`frontend/src/stock/PrismAiSummary.test.tsx`.
+
 - An answer from rung 3 or 4 ends with `done` carrying `engine: "finlit-data"`, `fallback` (`data` / `have`), `reason` and `counted: false`: it uses
   no question, is not cached and not kept in the question memory. A stand-in's answer is a written answer and is counted as always.
 - **Every line is describe-only**: each passes the same advice check as a written answer (`service.reads_like_advice`); figures are FinLit's own,
@@ -1292,7 +1300,7 @@ a written answer) and `counted: false`.
 | define | "What is ROE?", "what does EBITDA mean", "define CAGR" | the Glossary entry whose name or alias is exactly the term (meaning, why it matters, how to read it, formula, example); for a term the India economy page measures (repo rate, CPI, WPI, ...) a "Now:" line with today's figure; asked on a company's page, that company's own figure for a ratio |
 | terms | "difference between P/E and P/B", "direct plan vs regular plan" | two Glossary entries side by side in a table (one entry that explains both, like CPI and WPI, is one definition) |
 | economy | "What is the current repo rate?", "India's CPI inflation", "USD INR" | the India economy page's own cards (`/api/macro`): the figure, its period and publisher, the reading before and a year earlier |
-| figures | "What is TCS's P/E?", "Infosys market cap", "HDFC Bank ROCE and P/E" | the company report's ratios and quote, read as the member (their plan's view), each with its period and the date it was updated or priced, plus what the measure means (Glossary) |
+| figures | "What is TCS's P/E?", "Infosys market cap", "HDFC Bank ROCE and P/E" | the company report's ratios and quote, read as the member (their plan's view), each with its period and the date it was updated or priced, plus what the measure means (Glossary). Since 22 Dec 2026 (B3's launch run): working-capital days, the cash conversion cycle = debtor days + inventory days - payable days from the report's ratios, formula and period shown ("How long does Pidilite take to collect cash from customers?", "debtor days"), never for a bank or finance company (the card says why); cash and investments from the balance sheet: cash and bank balances, with the investments total named and not added (it holds long-term and current together) |
 | compare | "compare TCS and Infosys", "HDFC Bank vs ICICI Bank P/E" | the same, side by side in a table, same measures and periods; from FinLit's standard set (market cap, P/E, P/B, ROE, ROCE, net margin, 5-year sales and profit CAGR, debt/equity) a measure one company has no figure for (a bank's ROCE) is left out and named under the table |
 | faq | "How concentrated is the cement industry?" | the answer under that very question in the doc's "Questions people ask" (`<details><summary>` of the section's HTML, about 1,900 pairs) |
 | section | "What are the key risks for the cement industry?", "How does the cement industry make money?" | that doc's section of the topic (risks, growth drivers, how it makes money, policy, what changed, demand, dates ahead, indicators, terms, companies): its one-line answer and its table or sub-headings, the Full report where the plan opens it, else the Quick view |
@@ -1300,7 +1308,9 @@ a written answer) and `counted: false`.
 
 **When there is no card** (the written answer runs exactly as before): any word of the question the shape does not account for ("why", "should",
 "outlook", a period or filing, another country, a second topic), a follow-up (history), "Go deeper" (depth deep), the Answer check's test
-questions, a measure the member named that FinLit has no figure for, a doc question about now ("today", "current"), a section the member's plan
+questions, a measure the member named that FinLit has no figure for, a doc question about now ("today", "current"), a doc question that does not
+name the doc's subject itself or points at a page ("this industry", "here", "they": no page reaches a card, so "Which sector grew fastest?" is not
+healthcare's FAQ; the subject rule, `cards.points_at_page` and `cards.names_subject`, shared with the FAQ matcher, 22 Dec 2026), a section the member's plan
 does not open (a Free member never gets a card built from paid text), two docs answering the same question alike, or a card that would read like
 advice (`service.reads_like_advice`). The lookup has 6 s; a card not ready in time is left to the written answer. `ASK_CARDS=off` in
 `/opt/finlit/.env.aws` switches cards off. With no model key at all (`docs/finlit-ai/NO-API.md`: "an answer: card (B3) -> ... never an error"), a first
