@@ -451,7 +451,7 @@ export function SipCalculator() {
             {s.annualReturn > 30 && <div className="sip-warn" role="note"><b>Worth a second look: allowed, but unusual.</b> {s.annualReturn.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% a year, every year for {duration(r.n)}, is far above what any stock market index has returned over long periods (most have returned about 10% to 15% a year).</div>}
             {step && <StepCompare s={s} r={r} />}
             <p className="sip-basis">A projection at a constant {s.annualReturn.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% a year, not a forecast: {s.compounding === "monthly" ? "annual return ÷ 12 as the monthly rate" : "the effective monthly rate"}, each instalment paid at the {s.timing === "end" ? "end" : "start"} of the month.{" "}
-              <button type="button" className="sip-link" aria-controls="sipOpts" onClick={() => setMore(true)}>Change</button></p>
+              <button type="button" className="sip-link" aria-controls={more ? "sipOpts" : undefined} aria-expanded={more} onClick={() => setMore(true)}>Change</button></p>
             <div className="sip-real">
               <div><span>In today's money{help("real", "In today's money")}</span><b title={rupees(real)}>{money(real)}</b></div>
               <InflationBox value={s.inflation} onChange={(v) => set("inflation", v)} />
@@ -500,7 +500,7 @@ function YearTable({ s }: { s: SipState }) {
   const r = useMemo(() => project(toInput(s)), [s]);
   const step = s.stepKind !== "none";
   return (
-    <div className="sip-tw">
+    <div className="sip-tw" role="region" aria-label="Year-by-year table" tabIndex={0}>{/* task #671: a keyboard can scroll it (narrow screens) */}
       <table className="sip-t">
         <thead><tr><th>Year</th>{step && <th>Monthly SIP</th>}<th>Put in that year</th><th>Total put in</th><th>Value at year end</th><th>Gained</th><th className="bar">Gained share</th></tr></thead>
         <tbody>{r.years.map((y) => {

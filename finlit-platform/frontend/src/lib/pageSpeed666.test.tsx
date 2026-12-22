@@ -130,22 +130,37 @@ describe("the rupee sign's own font file", () => {
   });
 });
 
+/** The files a page's own file imports, all the way down (types left out: they are not in the build). */
+function imported(page: string): Set<string> {
+  const seen = new Set<string>();
+  const walk = (f: string) => {
+    if (seen.has(f)) return; seen.add(f);
+    const src = read(f);
+    for (const m of src.matchAll(/^(?:import|export)\s+(?!type\b)[^"';]*?from\s+"(\.[^"]+)"/gm)) {
+      const at = join(f, "..", m[1]);
+      const file = [at + ".ts", at + ".tsx", at + "/index.ts", at + "/index.tsx"].find((x) => { try { read(x); return true; } catch { return false; } });
+      if (file) walk(file);
+    }
+  };
+  walk(page);
+  return seen;
+}
+
+describe("a Glossary term's page never loads the whole Glossary by itself", () => {
+  it("nothing its page imports reads it, the learning paths included (task #786)", () => {
+    const files = imported("src/pages/Glossary.tsx");
+    expect(files.has("src/learnpaths/paths.tsx")).toBe(true);
+    expect(files.has("src/lib/glossaryStore.ts")).toBe(true);
+    expect([...files].filter((f) => /lib\/glossary\.ts$|learnpaths\/LearningPaths/.test(f))).toEqual([]);
+    expect(imported("src/learnpaths/LearningPaths.tsx").has("src/lib/glossary.ts")).toBe(true);   // the check does find it where it is read
+  });
+});
+
 describe("a fund page does not download the whole Glossary or the whole price list", () => {
   it("nothing the report imports reads the Glossary", () => {
-    const seen = new Set<string>(), hit: string[] = [];
-    const walk = (f: string) => {
-      if (seen.has(f)) return; seen.add(f);
-      if (f.endsWith("lib/glossary.ts")) { hit.push(f); return; }
-      const src = read(f);
-      for (const m of src.matchAll(/^(?:import|export)\s+(?!type\b)[^"';]*?from\s+"(\.[^"]+)"/gm)) {
-        const at = join(f, "..", m[1]);
-        const file = [at + ".ts", at + ".tsx", at + "/index.ts", at + "/index.tsx"].find((x) => { try { read(x); return true; } catch { return false; } });
-        if (file) walk(file);
-      }
-    };
-    walk("src/mf/report/FundReport.tsx");
+    const seen = imported("src/mf/report/FundReport.tsx");
     expect(seen.size).toBeGreaterThan(30);
-    expect(hit).toEqual([]);
+    expect(seen.has("src/lib/glossary.ts")).toBe(false);
   });
   it("the fund house's logo asks for the logo map only, and the footer still credits Logo.dev from that answer", async () => {
     get.mockImplementation((p) => (p === "/api/search/quotes?symbols=" ? Promise.resolve({ fields: [], rows: [], amcLogos: { sbi: "/api/logos/a.png" }, logoCdn: "pk_x" }) : new Promise(() => undefined)));

@@ -62,6 +62,7 @@ const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ defa
 const SectorPagesRoute = lazy(() => import("./sectorPages/SectorPages").then((m) => ({ default: m.SectorPagesRoute })));   // task #753: Sector Pulse and Sector Rotation, one frame
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
 const SectorIndustryPage = lazy(() => import("./pages/SectorIndustry").then((m) => ({ default: m.SectorIndustryPage })));
+const LearningPathsPage = lazy(() => import("./learnpaths/LearningPaths").then((m) => ({ default: m.LearningPathsPage })));   // task #786: learning paths
 const FnoAcademyPage = lazy(() => import("./pages/FnoAcademy").then((m) => ({ default: m.FnoAcademyPage })));   // Learn > F&O Academy
 const LearnHubPage = lazy(() => import("./learn/LearnHub").then((m) => ({ default: m.LearnHubPage })));   // task #640: FinLit Learn hub
 const LearnDocPage = lazy(() => import("./learn/LearnDoc").then((m) => ({ default: m.LearnDocPage })));   // task #640: sector, industry and economy docs
@@ -161,6 +162,7 @@ export default function App() {
             <Route path="data-sources" element={<DataSourcesPage />} />
             <Route path="screener" element={<Screener />} />
             <Route path="query-builder" element={<QueryBuilder />} />
+            <Route path="ai" element={<Navigate to="/?ask=1" replace />} />{/* task #876: /ai opens FinLit AI's panel (the server sends /ai?q=... to /?ask=1&q=...) */}
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}
             {/* task #283: the Basic stock screener is retired with its score; an old link (any query string) opens the Advanced stock screener. The server answers 301 too (finlit/seo.py REDIRECTS). */}
             <Route path="score-screener" element={<Navigate to="/advanced-score-screener" replace />} />
@@ -238,6 +240,8 @@ export default function App() {
             <Route path="learn/sector-signals" element={<LearnSectorSignalsPage />} />
             <Route path="learn/fno-academy" element={<FnoAcademyPage />} />   {/* Learn > F&O Academy (docs/TRADING-LAB.md "F&O Academy") */}
             <Route path="learn/fno-academy/:slug" element={<FnoAcademyPage />} />
+            <Route path="learn/paths" element={<LearningPathsPage />} />   {/* task #786: five ordered paths through the glossary (seo.render_paths_hub) */}
+            <Route path="learn/paths/:slug" element={<LearningPathsPage />} />
             <Route path="learn" element={<LearnHubPage />} />   {/* task #640: FinLit Learn docs (learn/) */}
             <Route path="learn/sectors" element={<Navigate to="/learn" replace />} />{/* task #640: a family has no page of its own (seo.REDIRECTS) */}
             <Route path="learn/economy" element={<Navigate to="/learn" replace />} />

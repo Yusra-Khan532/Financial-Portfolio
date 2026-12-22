@@ -56,8 +56,10 @@ function AskAI({ phone, member }: { phone: boolean; member: boolean }) {
 
 function SearchField({ onSearch }: { onSearch: () => void }) {
   const key = isMac() ? "⌘K" : "Ctrl K";
-  return <button type="button" className="flh-b flh-search" onClick={onSearch} aria-label={`Search companies, funds and indices (${key})`} aria-keyshortcuts={isMac() ? "Meta+K" : "Control+K"}>
-    <HIcon name="lens" size={16} /><span className="flh-long">Search companies, funds, indices</span><span className="flh-short">Search</span><kbd>{key}</kbd>
+  // No aria-label (task #671, WCAG 2.5.3 label in name): the name is the words on screen, which change with the width ("Search companies, funds,
+  // indices" or "Search", then the key); a fixed label cannot contain both. The hidden variant is display:none, so it is left out of the name.
+  return <button type="button" className="flh-b flh-search" onClick={onSearch} aria-keyshortcuts={isMac() ? "Meta+K" : "Control+K"}>
+    <HIcon name="lens" size={16} /><span className="flh-long">Search companies, funds, indices</span><span className="flh-short">Search</span>{" "}<kbd>{key}</kbd>
   </button>;
 }
 
