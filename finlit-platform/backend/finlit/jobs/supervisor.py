@@ -65,9 +65,11 @@ STARVED_WAIT_S = 3600
 # 09:00-15:45 keeps the usual rules on every day, holidays and weekends included, so launch day's own jobs (world, Learn, docs, lists) run by day.
 CAPTURE_DAY_FROM, CAPTURE_DAY_TO = (9, 0), (15, 45)
 # In those hours these jobs, when past their promise, also go before the capture (members' daily data: reports, the screener's scores, Prism,
-# portfolio analytics, the ready-made lists, fund scores and NAVs, indices, macro, flows), with the same two-hour guard for the capture; and
+# portfolio analytics, the ready-made lists, fund scores and NAVs, indices, macro, flows; and company-docs, the company pages' documents, added
+# 22 Dec 2026 at the coordinator's ask: member-facing, past its 30-hour promise it must not wait for the morning), with the same two-hour guard
+# for the capture; and
 # data-shadow (its nightly comparison, 00:00-07:00 IST, needs four clean nights before FinEdge ends) goes before it whenever it is due.
-CAPTURE_YIELDS_TO = ("ingest", "score", "prism", "portfolios", "presets", "score-mf", "mf", "indices", "macro", "flows")
+CAPTURE_YIELDS_TO = ("ingest", "score", "prism", "portfolios", "presets", "score-mf", "mf", "indices", "macro", "flows", "company-docs")
 CAPTURE_GIVES_WAY = ("data-shadow",)
 # 22 Dec 2026 (for #899, the coordinator: listing, a 6-hour promise, 6.8 hours late at 02:10 UTC, waited behind finedge-capture's run-alone turn):
 # a job past a MARKET-FACING promise (kind active or session, or hours under MARKET_PROMISE_H) goes before a due_by job (finedge-capture, overdue

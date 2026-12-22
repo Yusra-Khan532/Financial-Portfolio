@@ -34,6 +34,9 @@ def test_the_hours_are_15_45_to_09_00_every_day_until_finedge_ends():
     assert [n for n, x in live.items() if x.first_off_market] == ["finedge-capture"]
     from finlit.jobs.supervisor import CAPTURE_GIVES_WAY, CAPTURE_YIELDS_TO
     assert set(CAPTURE_YIELDS_TO) <= set(live) and set(CAPTURE_GIVES_WAY) <= set(live)                # every name is a real job
+    assert CAPTURE_YIELDS_TO == ("ingest", "score", "prism", "portfolios", "presets", "score-mf", "mf", "indices", "macro", "flows",
+                                 "company-docs")                                                    # pinned: company-docs added 22 Dec (coordinator)
+    assert CAPTURE_GIVES_WAY == ("data-shadow",)
 
 
 async def _night_with_a_starved_run_alone_job(now, free=100):
@@ -95,3 +98,21 @@ async def test_data_shadow_goes_before_the_capture_when_due_in_capture_hours():
     plan = await sup.plan()
     started = [j.name for j in plan.start]
     assert started[:1] == ["data-shadow"] and "data-shadow" not in plan.demoted                       # the audit lane is its first
+
+
+async def test_company_docs_past_its_promise_goes_before_the_capture_in_capture_hours():
+    """22 Dec 2026 (the coordinator, B7's report: company-docs, 300 MB, waited from 21 Dec 10:21Z, its 30-hour promise 16:21Z): member-facing, past
+    its promise it goes before the capture in capture hours (the capture is demoted, with the two-hour guard); before its promise it waits."""
+    from test_jobs_supervisor import light
+    for late_h, demoted in ((31, ["finedge-capture"]), (20, [])):
+        at = NIGHT + timedelta(hours=1)
+        docs = light("company-docs", 74, weight_mb=300, resumable=True, sla=Sla("hours", 30))
+        sup, clock = make([docs, capture()], free=350, now=at)
+        await sup.state.save(JobState(job="company-docs", first_seen_at=at - timedelta(days=5), last_attempt_at=at - timedelta(hours=late_h),
+                                      last_success_at=at - timedelta(hours=late_h)))
+        await sup.state.save(JobState(job="finedge-capture", first_seen_at=at - timedelta(days=10), last_attempt_at=at - timedelta(minutes=30),
+                                      last_success_at=at - timedelta(minutes=30)))
+        plan = await sup.plan()
+        assert plan.demoted == demoted, late_h
+        if demoted:
+            assert [j.name for j in plan.start][:1] == ["company-docs"] or plan.alone == "company-docs"
