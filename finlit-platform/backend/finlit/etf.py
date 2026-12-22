@@ -1273,12 +1273,65 @@ def _hot_blob(rows: Sequence[dict], items: List[dict]) -> dict:
     return {"items": items, "universe": len(rows), "categories": cats, "groups": groups, **_meta(rows)}
 
 
+# Task #920: the copy a page reads is refreshed behind the visitor. Older than its time (CACHE_SECONDS, TER_SECONDS) it still answers while one
+# rebuild runs; only the first read of a process, a copy past the second limit below (a quiet night, a server that slept) or one dropped by
+# forget_rows waits. A failed rebuild keeps the held copy, is logged, and is tried again RETRY_SECONDS later. Every figure keeps its own date.
+STALE_SECONDS = 1800         # the ETF rows change in the nightly run (and a premium check, which drops them at once)
+TER_STALE_SECONDS = 6 * 3600
+RETRY_SECONDS = 30
+
+
+async def _held_copy(app, name: str, fresh: float, stale: float, build) -> dict:
+    """app.state.<name>, a dict with its time in "at", rebuilt by `build()`: at most one rebuild at a time per process, whoever asks."""
+    st = app.state
+    held = getattr(st, name, None)
+    age = time.time() - held["at"] if held else None
+    if age is not None and age < fresh:
+        return held
+    task = getattr(st, name + "_task", None)
+    if task is None or task.done():
+        if held and time.time() - getattr(st, name + "_failed", 0.0) < RETRY_SECONDS:
+            return held
+        gen = getattr(st, name + "_gen", 0)
+
+        async def run() -> dict:
+            new = await build(gen)
+            if getattr(st, name + "_gen", 0) == gen:       # dropped meanwhile (forget_rows): what was read before the change is not kept
+                setattr(st, name, new)
+            return new
+
+        def ended(t: asyncio.Task) -> None:
+            if not t.cancelled() and t.exception() is not None:   # reading the exception here also keeps asyncio from reporting it as never seen
+                setattr(st, name + "_failed", time.time())
+                log.warning("%s not rebuilt; a copy already held is kept: %s", name, type(t.exception()).__name__)
+
+        task = asyncio.create_task(run())
+        task.add_done_callback(ended)
+        setattr(st, name + "_task", task)
+    if held and age < stale:
+        return held
+    try:
+        return await asyncio.shield(task)                  # one visitor leaving does not end the rebuild for the others
+    except Exception:
+        if held:
+            return held
+        raise
+
+
+def forget_rows(app) -> None:
+    """The held ETF rows are out of date now (a premium was checked): the next read waits for new ones, and a rebuild already running is not kept."""
+    app.state.etf_cache = None
+    app.state.etf_cache_gen = getattr(app.state, "etf_cache_gen", 0) + 1
+    app.state.etf_cache_task = None
+
+
 async def _load(app) -> dict:
-    """All active ETFs (their narrow rows, about 355), kept in this process for two minutes. Order of lookup: this process, Redis (written by the
-    nightly job), Postgres. One short read; nothing runs in the background."""
-    cache = getattr(app.state, "etf_cache", None)
-    if cache and time.time() - cache["at"] < CACHE_SECONDS:
-        return cache
+    """All active ETFs (their narrow rows, about 355), held in this process and refreshed every two minutes behind the visitor (_held_copy)."""
+    return await _held_copy(app, "etf_cache", CACHE_SECONDS, STALE_SECONDS, lambda gen: _build_rows(app, gen))
+
+
+async def _build_rows(app, gen: int = 0) -> dict:
+    """The rows from Redis (written by the nightly job), else Postgres. One short read."""
     store, rows = app.state.store, None
     try:
         raw = await store.redis.get(ALL_KEY)
@@ -1294,7 +1347,8 @@ async def _load(app) -> dict:
         async with store.pool.acquire() as conn:
             rows = [dict(r) for r in await conn.fetch("SELECT * FROM etf_funds WHERE active ORDER BY avg_turnover DESC NULLS LAST, symbol")]
         try:
-            await store.redis.set(ALL_KEY, _pack_rows(rows), ex=DATA_TTL)
+            if getattr(app.state, "etf_cache_gen", 0) == gen:      # never put rows read before a premium check back into the shared copy
+                await store.redis.set(ALL_KEY, _pack_rows(rows), ex=DATA_TTL)
         except Exception:
             pass
     words = {}
@@ -1302,9 +1356,22 @@ async def _load(app) -> dict:
         cat = CATEGORIES.get(r["category"], {}).get("label", "") if r.get("category") else ""
         w = _words(f"{r['display_name']} {r['symbol']} {r.get('scheme_name') or ''} {r.get('short_name') or ''} {r.get('fund_house') or ''} {cat} {r['isin']}")
         words[r["symbol"]] = (w, "".join(w))
-    cache = {"at": time.time(), "rows": rows, "by": {r["symbol"]: r for r in rows}, "words": words, **_meta(rows)}
-    app.state.etf_cache = cache
-    return cache
+    return {"at": time.time(), "rows": rows, "by": {r["symbol"]: r for r in rows}, "words": words, **_meta(rows)}
+
+
+async def held_rows(app) -> Optional[List[dict]]:
+    """Every active ETF's row for a crawler's list (task #921): this process's copy while it is under an hour old, else the Redis copy the nightly job
+    writes, else this process's older one. Never a database read; None when there is no copy."""
+    cache = getattr(app.state, "etf_cache", None)
+    if cache and time.time() - cache["at"] < 3600:
+        return cache["rows"]
+    try:
+        raw = await app.state.store.redis.get(ALL_KEY)
+        if raw:
+            return _unpack_rows(raw)
+    except Exception:                                          # Redis down or an unreadable copy: what this process has
+        log.info("the ETF list's stored copy could not be read")
+    return cache["rows"] if cache else None
 
 
 async def _hot(app) -> Optional[dict]:
@@ -1375,19 +1442,16 @@ def headline(v: dict, reasons: dict, dates: Optional[Sequence[date]], closes: Op
 
 
 async def _ters(app, rows: Sequence[dict]) -> Dict[str, dict]:
-    """Every listed ETF's expense ratio (task #133), read in bulk and kept in this process for half an hour. A failing read gives every ETF the
-    same plain reason instead of breaking the list."""
-    c = getattr(app.state, "etf_ters", None)
-    if c and time.time() - c["at"] < TER_SECONDS:
-        return c["by"]
-    try:
+    """Every listed ETF's expense ratio (task #133), read in bulk, held in this process and refreshed every half hour behind the visitor
+    (_held_copy). When there is no copy and the read fails, every ETF gets the same plain reason instead of breaking the list."""
+    async def build(gen: int) -> dict:
         from . import disclosure                              # noqa: PLC0415  (owned by the fund-facts job)
-        by = await disclosure.etf_ters(app.state.store.pool, [r["isin"] for r in rows])
+        return {"at": time.time(), "by": await disclosure.etf_ters(app.state.store.pool, [r["isin"] for r in rows])}
+    try:
+        return (await _held_copy(app, "etf_ters", TER_SECONDS, TER_STALE_SECONDS, build))["by"]
     except Exception as exc:
         log.warning("etf expense ratios unavailable: %s", type(exc).__name__)
         return {r["isin"]: {"unavailable": "The expense ratio could not be read right now."} for r in rows}
-    app.state.etf_ters = {"at": time.time(), "by": by}
-    return by
 
 
 def _with_ter(item: dict, ters: Dict[str, dict]) -> dict:

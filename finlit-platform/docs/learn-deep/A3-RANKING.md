@@ -31,15 +31,15 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 25 | odd | `A-S-fast-moving-consumer-goods` | Fast Moving Consumer Goods | sector | 431 | 27,10,844 | deep |
 | 26 | even | `A-B-information-technology--it-software--computers-software-consulting` | Computers - Software & Consulting | sub | 105 | 26,69,796 | deep |
 | 27 | odd | `A-I-oil-gas-consumable-fuels--petroleum-products` | Petroleum Products | industry | 24 | 21,82,665 | deep |
-| 28 | even | `A-S-metals-mining` | Metals & Mining | sector | 103 | 21,71,776 |  |
+| 28 | even | `A-S-metals-mining` | Metals & Mining | sector | 103 | 21,71,776 | deep |
 | 29 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing` | Refineries & Marketing | sub | 14 | 21,46,453 | deep |
 | 30 | even | `A-I-automobile-and-auto-components--automobiles` | Automobiles | industry | 28 | 20,78,242 | deep |
 | 31 | odd | `A-S-consumer-services` | Consumer Services | sector | 272 | 20,55,112 | deep |
 | 32 | even | `A-I-financial-services--capital-markets` | Capital Markets | industry | 75 | 20,05,308 | deep |
 | 33 | odd | `A-B-financial-services--banks--public-sector-bank` | Public Sector Bank | sub | 12 | 19,77,374 | deep |
-| 34 | even | `A-M-utilities` | Utilities | macro | 73 | 19,05,690 |  |
+| 34 | even | `A-M-utilities` | Utilities | macro | 73 | 19,05,690 | deep |
 | 35 | odd | `A-I-power--power` | Power | industry | 44 | 18,68,140 | deep |
-| 36 | even | `A-S-power` | Power | sector | 44 | 18,68,140 |  |
+| 36 | even | `A-S-power` | Power | sector | 44 | 18,68,140 | deep |
 | 37 | odd | `A-B-financial-services--finance--non-banking-financial-company` | Non Banking Financial Company (NBFC) | sub | 292 | 18,62,970 | deep |
 | 38 | even | `A-I-consumer-durables--consumer-durables` | Consumer Durables | industry | 307 | 16,45,552 | deep |
 | 39 | odd | `A-S-consumer-durables` | Consumer Durables | sector | 307 | 16,45,552 | deep |
@@ -47,9 +47,9 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 41 | odd | `A-I-automobile-and-auto-components--auto-components` | Auto Components | industry | 184 | 15,35,302 | deep |
 | 42 | even | `A-I-consumer-services--retailing` | Retailing | industry | 87 | 15,03,662 | deep |
 | 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 | deep |
-| 44 | even | `A-B-automobile-and-auto-components--auto-components--auto-components-equipments` | Auto Components & Equipments | sub | 157 | 13,64,085 |  |
+| 44 | even | `A-B-automobile-and-auto-components--auto-components--auto-components-equipments` | Auto Components & Equipments | sub | 157 | 13,64,085 | deep |
 | 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 | deep |
-| 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 |  |
+| 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 | deep |
 | 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 | deep |
 | 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 | deep |
 | 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 | deep |
@@ -238,7 +238,7 @@ Why: the 227 above are the family-A Learn docs that have a Full report. FinLit's
 and 2 industries) with a Quick view only, so no deep report was ever planned for them; the public comparison of 20 Dec 2026 showed reports on 37 of
 them elsewhere (Coal, Packaging, Railway Wagons, Waste Management, Power Trading, Pharmacy Retail and others). They are ranked here the same way (the
 companies `learn/groups.py` places in each, market values from /api/screener/universe of 2026-12-20, made by `backend/scripts/deep_report_rank.py`
-with `rank(..., extra=True)`), as ranks 228 and up. Queue `auto`: the pipeline's (A3-auto, `docs/finlit-ai/A3-AUTO.md`), never an A3 session's. A
+with `rank(..., extra=True)`), as ranks 228 and up. Queue `auto`: the pipeline's (A3-auto, `docs/finlit-ai/A3-AUTO.md`), never an A3 session's. Since 21 Dec 2026, 22:08 UTC (the coordinator) every rank here is hand-written by a named session instead: 228-245 A3-even-2, 246-263 data-even, 264-273 A3-odd-2 and 274-282 A12b (`finlit/learn/autowrite/queue.py` SESSION_HOLDS), so the pipeline skips them; the Queue column stays `auto`. A
 deep report for one of them also gives the doc its Full report.
 
 | Rank | Queue | Doc | Name | Level | Companies | Value (₹ Cr) | Status |

@@ -507,9 +507,16 @@ def keep(pool, ctx: Any, *, question: str, result: Dict[str, Any], topic: Sequen
 
 
 async def drain() -> None:
-    """Waits for the rows being written (tests, and a clean shutdown)."""
-    while _pending:
-        await asyncio.gather(*[*_pending], return_exceptions=True)
+    """Waits for the rows being written in this event loop (tests, and a clean shutdown). A write left by an event loop that has ended (an
+    earlier test's, or the launch smoke set's private app) can never finish: it is let go, never waited on, so drain cannot spin for ever."""
+    loop = asyncio.get_running_loop()
+    while True:
+        for t in [t for t in _pending if t.done() or t.get_loop() is not loop]:
+            _pending.discard(t)
+        mine = [t for t in _pending if t.get_loop() is loop]
+        if not mine:
+            return
+        await asyncio.gather(*mine, return_exceptions=True)
 
 
 # ------------------------------------------------------------------------------------------------ 6. "since you last asked" (task #349 PR 3)

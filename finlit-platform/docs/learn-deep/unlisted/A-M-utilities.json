@@ -1,0 +1,641 @@
+{
+ "doc_id": "A-M-utilities",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "msedcl",
+   "name": "Maharashtra State Electricity Distribution Company Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of Maharashtra (through Maharashtra State Electricity Holding Company)",
+   "what": "The state-owned distribution company that buys power and supplies it to homes, farms and businesses across Maharashtra.",
+   "aliases": [
+    "MSEDCL",
+    "Mahavitaran"
+   ],
+   "site": null
+  },
+  {
+   "key": "uppcl",
+   "name": "Uttar Pradesh Power Corporation Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of Uttar Pradesh",
+   "what": "The state-owned company that buys power for Uttar Pradesh and supplies it through the state's distribution companies.",
+   "aliases": [
+    "UPPCL",
+    "Uttar Pradesh Power Corporation"
+   ],
+   "site": null
+  },
+  {
+   "key": "dvc",
+   "name": "Damodar Valley Corporation",
+   "cin": null,
+   "basic_industry": "Integrated Power Utilities",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India and the governments of West Bengal and Jharkhand",
+   "what": "A statutory corporation that generates and transmits power in the Damodar valley and also runs flood control, irrigation and water supply there.",
+   "aliases": [
+    "DVC"
+   ],
+   "site": null
+  },
+  {
+   "key": "renew",
+   "name": "Renew Private Limited",
+   "cin": null,
+   "basic_industry": "Power Generation",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": null,
+   "what": "A renewable power developer running solar and wind plants across several states, whose parent is listed abroad.",
+   "aliases": [
+    "ReNew",
+    "Renew Power"
+   ],
+   "site": null
+  },
+  {
+   "key": "greenko",
+   "name": "Greenko Energy Holdings",
+   "cin": null,
+   "basic_industry": "Power Generation",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": null,
+   "what": "A renewable power group with wind, solar and hydro plants and pumped-storage projects under construction.",
+   "aliases": [
+    "Greenko"
+   ],
+   "site": null
+  },
+  {
+   "key": "tpddl",
+   "name": "Tata Power Delhi Distribution Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government"
+   ],
+   "parent": "Tata Power Company (51%) and the Government of Delhi (49%)",
+   "what": "Distributes electricity in north and north-west Delhi under a licence from the Delhi regulator.",
+   "aliases": [
+    "TPDDL",
+    "Tata Power-DDL"
+   ],
+   "site": null
+  },
+  {
+   "key": "resustain",
+   "name": "Re Sustainability Limited",
+   "cin": null,
+   "basic_industry": "Waste Management",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Hyderabad environmental services company, formerly Ramky Enviro Engineers, that collects, treats and disposes of industrial and municipal waste.",
+   "aliases": [
+    "Re Sustainability",
+    "Ramky Enviro Engineers"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "msedcl",
+   "measure": "operating_income",
+   "label": "Operating income, FY25 provisional (Acuite); read 20 Dec 2026, 13:09 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 126069.33,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28055-RR-20250618.pdf",
+   "page": 5,
+   "quote": "Operating Income Rs. Cr. 126069.33 116377.47"
+  },
+  {
+   "company": "msedcl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 provisional (Acuite); read 20 Dec 2026, 13:09 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -1967.75,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28055-RR-20250618.pdf",
+   "page": 5,
+   "quote": "PAT Rs. Cr. (1967.75) (4517.35)"
+  },
+  {
+   "company": "msedcl",
+   "measure": "consumers",
+   "label": "Consumers served (Acuite, Jun 2025); read 20 Dec 2026, 13:09 IST",
+   "period": "Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 3.0,
+   "unit": "crore consumers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28055-RR-20250618.pdf",
+   "page": 1,
+   "quote": "serving over 3.00 crore consumers"
+  },
+  {
+   "company": "uppcl",
+   "measure": "operating_revenue",
+   "label": "Operating revenue, standalone, FY26 audited (Brickwork); read 20 Dec 2026, 13:09 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 83989.55,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/UP-Power-Corporation-21Sep2026%20.pdf",
+   "page": 6,
+   "quote": "Operating Revenue Rs. Crs. 73892.75 79936.17 83989.55 25064.30"
+  },
+  {
+   "company": "uppcl",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, FY26 audited (Brickwork); read 20 Dec 2026, 13:09 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -8727.29,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/UP-Power-Corporation-21Sep2026%20.pdf",
+   "page": 6,
+   "quote": "PAT Rs. Crs. -6127.54 -10915.24 -8727.29 -6850.85"
+  },
+  {
+   "company": "uppcl",
+   "measure": "atc_loss",
+   "label": "AT&C loss, FY26 (Brickwork); read 20 Dec 2026, 13:09 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 17.93,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/UP-Power-Corporation-21Sep2026%20.pdf",
+   "page": 5,
+   "quote": "Its AT&C losses declined from 24.85% in FY25 to 17.93% in FY26"
+  },
+  {
+   "company": "dvc",
+   "measure": "operating_income",
+   "label": "Total operating income, FY24 provisional (CARE); read 20 Dec 2026, 13:09 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 25056.0,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+   "page": 4,
+   "quote": "Total operating income 25,411.87 25,056.00"
+  },
+  {
+   "company": "dvc",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24 provisional (CARE); read 20 Dec 2026, 13:09 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 811.42,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+   "page": 4,
+   "quote": "PAT 686 811.42"
+  },
+  {
+   "company": "dvc",
+   "measure": "capacity_mw",
+   "label": "Generation capacity, 10 Dec 2024 (CARE); read 20 Dec 2026, 13:09 IST",
+   "period": "10 Dec 2024",
+   "period_end": "2024-12-10",
+   "value": 6701.1,
+   "unit": "MW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+   "page": 4,
+   "quote": "DVC had a generation capacity of 6,701.1 MW (6,540 MW thermal, 147.2 MW hydel and 13.9 MW Solar)"
+  },
+  {
+   "company": "renew",
+   "measure": "operating_income",
+   "label": "Total operating income, Renew Private Limited consolidated, FY26 audited (CARE); read 20 Dec 2026, 13:09 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 14391,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 8,
+   "quote": "Total operating income 9384 10740 14391"
+  },
+  {
+   "company": "renew",
+   "measure": "net_profit",
+   "label": "Profit after tax, Renew Private Limited consolidated, FY26 audited (CARE); read 20 Dec 2026, 13:09 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1335,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 8,
+   "quote": "Profit after tax (PAT) 683 697 1335"
+  },
+  {
+   "company": "renew",
+   "measure": "capacity_gw",
+   "label": "Operational capacity, 30 Jun 2026 (CARE); read 20 Dec 2026, 13:09 IST",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 13.5,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "The Renew Group’s operational portfolio increased to 13.5 GW as on June 30, 2026"
+  },
+  {
+   "company": "greenko",
+   "measure": "operating_income",
+   "label": "Total operating income, Greenko Energy Holdings consolidated, FY25 audited (CARE); read 20 Dec 2026, 13:09 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5612,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121258_Greenko_Energies_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 5,654 5,913 5,612"
+  },
+  {
+   "company": "greenko",
+   "measure": "capacity_gw",
+   "label": "Operational capacity, end-Sep 2025 (CARE); read 20 Dec 2026, 13:09 IST",
+   "period": "Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 6.7,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121258_Greenko_Energies_Private_Limited.pdf",
+   "page": 3,
+   "quote": "The Greenko Group has an operational capacity of ~6.7 GW as of September 2025 end"
+  },
+  {
+   "company": "tpddl",
+   "measure": "operating_income",
+   "label": "Operating income, consolidated, FY2026 audited (ICRA); read 20 Dec 2026, 13:10 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 10456.3,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144843",
+   "page": 4,
+   "quote": "Operating income 10,003.2 10,456.3"
+  },
+  {
+   "company": "tpddl",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, FY2026 audited (ICRA); read 20 Dec 2026, 13:10 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1300.2,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144843",
+   "page": 4,
+   "quote": "PAT 843.6 1,300.2"
+  },
+  {
+   "company": "tpddl",
+   "measure": "atc_loss",
+   "label": "AT&C loss, FY2026 (ICRA); read 20 Dec 2026, 13:10 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 5.42,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144843",
+   "page": 2,
+   "quote": "5.42% in FY2026 against the target of 6.93% set by the DERC for FY2026"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "installed_capacity_all_india",
+   "label": "All-India installed capacity of power stations (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 569346.92,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_thermal",
+   "label": "All-India thermal capacity: coal, lignite, gas and diesel (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 250869.87,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_coal",
+   "label": "All-India coal capacity (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 225067.51,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_hydro",
+   "label": "All-India large hydro capacity (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 52314.66,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_res",
+   "label": "All-India renewable (RES) capacity, excluding large hydro (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 257382.39,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_nuclear",
+   "label": "All-India nuclear capacity (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 8780.0,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_solar",
+   "label": "All-India solar capacity (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 180537.42,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "5189.26 59769.02 10869.17 1017.52 180537.42 257382.39"
+  },
+  {
+   "measure": "installed_capacity_wind",
+   "label": "All-India wind capacity (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 59769.02,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "5189.26 59769.02 10869.17 1017.52 180537.42 257382.39"
+  },
+  {
+   "measure": "installed_capacity_state",
+   "label": "Capacity owned by the state sector (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 130638.03,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "16 STATE SECTOR 77045.00 900.00 6497.60 216.35 84658.96 27524.94 18454.13 0.00 130638.03"
+  },
+  {
+   "measure": "installed_capacity_private",
+   "label": "Capacity owned by the private sector (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 312150.97,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "17 PVT SECTOR 73092.51 1830.00 5408.50 71.99 80403.00 6001.00 225746.97 0.00 312150.97"
+  },
+  {
+   "measure": "installed_capacity_central",
+   "label": "Capacity owned by the central sector (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 126557.92,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "18 CENTRAL SECTOR 74930.00 3640.00 7237.91 0.00 85807.91 18788.72 13181.29 8780.00 126557.92"
+  },
+  {
+   "measure": "private_res_capacity",
+   "label": "Renewable (RES) capacity owned by the private sector (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "30 Nov 2026",
+   "value": 225746.97,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "17 PVT SECTOR 73092.51 1830.00 5408.50 71.99 80403.00 6001.00 225746.97 0.00 312150.97"
+  },
+  {
+   "measure": "generation_conventional_apr_nov",
+   "label": "All-India generation from thermal, nuclear, hydro and Bhutan imports, Apr-Nov 2026 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 1121026.1,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 3,
+   "quote": "ALL INDIA TOTAL 311964.53 1714950.00 132109.00 122740.42 111874.48 92.91 109.71 1135526.00 1121026.10 1027510.81 98.72 109.10"
+  },
+  {
+   "measure": "generation_conventional_apr_nov_last_year",
+   "label": "The same, Apr-Nov 2025 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2025",
+   "value": 1027510.81,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 3,
+   "quote": "ALL INDIA TOTAL 311964.53 1714950.00 132109.00 122740.42 111874.48 92.91 109.71 1135526.00 1121026.10 1027510.81 98.72 109.10"
+  },
+  {
+   "measure": "generation_conventional_apr_nov_pct_of_last_year",
+   "label": "Apr-Nov 2026 generation as a % of Apr-Nov 2025 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 109.1,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 3,
+   "quote": "ALL INDIA TOTAL 311964.53 1714950.00 132109.00 122740.42 111874.48 92.91 109.71 1135526.00 1121026.10 1027510.81 98.72 109.10"
+  },
+  {
+   "measure": "generation_conventional_nov",
+   "label": "All-India generation from thermal, nuclear, hydro and Bhutan imports, Nov 2026 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Nov 2026",
+   "value": 122740.42,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 3,
+   "quote": "ALL INDIA TOTAL 311964.53 1714950.00 132109.00 122740.42 111874.48 92.91 109.71 1135526.00 1121026.10 1027510.81 98.72 109.10"
+  },
+  {
+   "measure": "generation_conventional_nov_pct_of_last_year",
+   "label": "Nov 2026 generation as a % of Nov 2025 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Nov 2026",
+   "value": 109.71,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 3,
+   "quote": "ALL INDIA TOTAL 311964.53 1714950.00 132109.00 122740.42 111874.48 92.91 109.71 1135526.00 1121026.10 1027510.81 98.72 109.10"
+  },
+  {
+   "measure": "generation_thermal_apr_nov",
+   "label": "All-India thermal generation, Apr-Nov 2026 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 956304.51,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 2,
+   "quote": "TOTAL THERMAL 250869.86 1479037.00 116663.00 109298.26 97855.25 93.69 111.69 957391.00 956304.51 850438.51 99.89 112.45 70.25 64.85 59.23 70.88 69.48 63.81"
+  },
+  {
+   "measure": "generation_thermal_apr_nov_pct_of_last_year",
+   "label": "Thermal generation Apr-Nov 2026 as a % of a year earlier (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 112.45,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 2,
+   "quote": "TOTAL THERMAL 250869.86 1479037.00 116663.00 109298.26 97855.25 93.69 111.69 957391.00 956304.51 850438.51 99.89 112.45 70.25 64.85 59.23 70.88 69.48 63.81"
+  },
+  {
+   "measure": "thermal_plf_apr_nov",
+   "label": "All-India thermal plant load factor, Apr-Nov 2026 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 69.48,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 2,
+   "quote": "TOTAL THERMAL 250869.86 1479037.00 116663.00 109298.26 97855.25 93.69 111.69 957391.00 956304.51 850438.51 99.89 112.45 70.25 64.85 59.23 70.88 69.48 63.81"
+  },
+  {
+   "measure": "thermal_plf_apr_nov_last_year",
+   "label": "All-India thermal plant load factor, Apr-Nov 2025 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2025",
+   "value": 63.81,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 2,
+   "quote": "TOTAL THERMAL 250869.86 1479037.00 116663.00 109298.26 97855.25 93.69 111.69 957391.00 956304.51 850438.51 99.89 112.45 70.25 64.85 59.23 70.88 69.48 63.81"
+  },
+  {
+   "measure": "generation_hydro_apr_nov",
+   "label": "All-India hydro generation, Apr-Nov 2026 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 114758.89,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 2,
+   "quote": "TOTAL HYDRO 52314.66 168769.00 10035.00 8060.89 9816.95 80.33 82.11 132397.00 114758.89 133419.84 86.68 86.01"
+  },
+  {
+   "measure": "generation_hydro_apr_nov_pct_of_last_year",
+   "label": "Hydro generation Apr-Nov 2026 as a % of a year earlier (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 86.01,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 2,
+   "quote": "TOTAL HYDRO 52314.66 168769.00 10035.00 8060.89 9816.95 80.33 82.11 132397.00 114758.89 133419.84 86.68 86.01"
+  },
+  {
+   "measure": "generation_nuclear_apr_nov",
+   "label": "All-India nuclear generation, Apr-Nov 2026 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 43566.61,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 2,
+   "quote": "TOTAL NUCLEAR 8780.00 62734.00 5411.00 5269.36 3860.28 97.38 136.50 41328.00 43566.61 35942.70 105.42 121.21 105.26 83.35 61.06 96.33 84.73 70.23"
+  },
+  {
+   "measure": "generation_nuclear_apr_nov_pct_of_last_year",
+   "label": "Nuclear generation Apr-Nov 2026 as a % of a year earlier (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 121.21,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 2,
+   "quote": "TOTAL NUCLEAR 8780.00 62734.00 5411.00 5269.36 3860.28 97.38 136.50 41328.00 43566.61 35942.70 105.42 121.21 105.26 83.35 61.06 96.33 84.73 70.23"
+  },
+  {
+   "measure": "bhutan_import_apr_nov",
+   "label": "Electricity imported from Bhutan, Apr-Nov 2026 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2026",
+   "value": 6396.09,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 3,
+   "quote": "BHUTAN IMP 0.00 4410.00 0.00 111.91 342.00 0.00 32.72 4410.00 6396.09 7709.76 145.04 82.96"
+  },
+  {
+   "measure": "bhutan_import_apr_nov_last_year",
+   "label": "Electricity imported from Bhutan, Apr-Nov 2025 (CEA); read 20 Dec 2026, 13:08 IST",
+   "period": "Apr-Nov 2025",
+   "value": 7709.76,
+   "unit": "GWh",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-4_2026-NOV.pdf",
+   "page": 3,
+   "quote": "BHUTAN IMP 0.00 4410.00 0.00 111.91 342.00 0.00 32.72 4410.00 6396.09 7709.76 145.04 82.96"
+  }
+ ]
+}

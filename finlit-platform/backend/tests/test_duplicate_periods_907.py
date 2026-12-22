@@ -57,8 +57,9 @@ def test_the_later_period_is_the_copy_and_the_earlier_keeps_its_figures():
     assert q["blanked"] == [{"period": "Mar 2026", "periodEnd": "2026-03-31", "sameAs": "Mar 2025", "sameAsEnd": "2025-03-31",
                              "rule": "later period", "reason": "Same figures as Mar 2025; being checked"}]
     # three equal periods: every one after the first is a copy of the first
+    # (22 Dec 2026: six lines, the share rule's least, normalize/duplicates.COPY_MIN_EQUAL; five equal lines in two repeats are no longer a copy)
     t = {"periods": ["A", "B", "C"], "periodEnds": ["2024-03-31", "2025-03-31", "2026-03-31"],
-         "rows": {k: [5.0, 5.0, 5.0] for k in ("revenue", "expenses", "operating_profit", "profit_before_tax", "net_profit")}}
+         "rows": {k: [5.0, 5.0, 5.0] for k in ("revenue", "expenses", "operating_profit", "profit_before_tax", "tax", "net_profit")}}
     out, added = duplicates.guard_table(t, "pl")
     assert [(b["period"], b["sameAs"]) for b in added] == [("B", "A"), ("C", "A")]
     assert out["rows"]["revenue"] == [5.0, None, None] and t["rows"]["revenue"] == [5.0, 5.0, 5.0]   # the input is not changed
@@ -202,7 +203,7 @@ def test_the_fact_builder_reads_guarded_figures_and_names_the_blanks(monkeypatch
     drf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(drf)   # type: ignore[union-attr]
     monkeypatch.setattr(drf.time, "sleep", lambda s: None)
-    monkeypatch.setattr(drf, "get", lambda base, path: {"items": {"KRISHNAGVK": served("KRISHNAGVK"), "MMTC": served("MMTC")}})
+    monkeypatch.setattr(drf, "get", lambda base, path, *a, **k: {"items": {"KRISHNAGVK": served("KRISHNAGVK"), "MMTC": served("MMTC")}})
     fin = drf.fetch_financials("http://x", ["KRISHNAGVK", "MMTC"], [])
     per, rows = drf.q_rows(fin["KRISHNAGVK"])
     assert per[-1] == "Sep 2026" and rows["revenue"][-1] is None and rows["net_profit"][-1] is None
