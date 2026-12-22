@@ -133,7 +133,10 @@ smaller base beat it, and what is being missed? Measured answer:
 - [ ] L1 ownership and flows per industry; alternate data in industry reports; guidance vs actual (#888)
 - [ ] L2 new aspects (#871): standard 2 in 94 of the 210 deep reports on main before this PR, 106 with it (22 Dec 2026, A12b even batch 2, ranks 42-68: +12; the other A12b batches add their own)
 - [x] L3 one handle per aspect (#862 step c/f): every writer slot is one aspect's, recorded covered or owed with its reason when assembled; aspect-check errors 3,107 to 0 on 205 fact files (21 Dec)
-- [ ] L4 charts, highlights, filing links, what-changed (#890): step a charts merged (PR #1908, 20 Dec); b (#1909), c filing links (#1913) in CI; d, e next
+- [ ] L4 charts, highlights, filing links, what-changed (#890): step a charts merged (PR #1908, 20 Dec); b (#1909), c filing links (#1913) in CI; d, e next.
+  22 Dec (A14): charts per report, measured offline on the 210 reports (207 measurable): 3 before (187 reports), 5 or more after the
+  company-by-company charts (195 reports; revenue growth, operating margin, P/E, one-year return), plus valuation and KPI trends live.
+  Filing marks when served (#2178): 579 of 2,706 sections, 699 marks, from 0.
 - [ ] L5 audit checks (#872)
 - [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889). #868 own reports first merged (PR #1898); #867 point 1 merged (PR #1893). #868 done and live-checked 22 Dec (B3): KPI-row cards from the registry, filed values only (PR #1955), the card's filing link and the industry doc first for 26 industries (PR #1989), NIM/PCR/credit cost never ranked across companies (PR #2000); the owner's signed-in readings passed
 - [ ] Every "after the bigger server" item has a current-server route, measured (#898)
